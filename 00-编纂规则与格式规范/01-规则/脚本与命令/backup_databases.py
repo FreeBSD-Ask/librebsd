@@ -44,10 +44,12 @@ import hashlib
 import json
 import os
 import gzip
+import io
 import shutil
 import sys
 import tarfile
 import tempfile
+from pathlib import Path
 
 try:
     import duckdb
@@ -213,6 +215,23 @@ def sha256_of(path):
     return h.hexdigest()
 
 
+def _extract_members(tar, dst):
+    """对一个已打开的 tar 执行 PEP 706 `data` 过滤解包（可单测的最小面）。"""
+    tar.extractall(dst, filter="data")
+
+
+def _extract_archive(tar_path, dst):
+    """按 PEP 706 `data` 过滤器解包归档成员。
+
+    归档可能来自历史备份槽或人工放置件，成员路径不可信：`data` 过滤器拒绝
+    绝对路径、`..` 越界、指向目的目录之外的链接（硬链／符号链）与设备／FIFO
+    成员，只放行普通文件与目录。Python 3.12+ 支持该过滤器；CI 基线 3.14、
+    本机 3.15 均在范围内。
+    """
+    with tarfile.open(tar_path, "r:") as tar:
+        _extract_members(tar, dst)
+
+
 def verify_archive(gz_path, expect_tables):
     """校验归档体本身（对的是档，不是源库）。
 
@@ -243,10 +262,8 @@ def verify_archive(gz_path, expect_tables):
         # 阶段三：逐个 parquet 用 DuckDB 只读加载并计数
         dst = os.path.join(tmpdir, "out")
         os.makedirs(dst, exist_ok=True)
-        with tarfile.open(tmp_tar, "r:") as tar:
-            # 归档可能来自历史备份槽或人工放置件：显式 data 过滤拒绝路径穿越、链接与设备文件
-            # （PEP 706；Python 3.12+ 支持，本项目运行时 3.15）。
-            tar.extractall(dst, filter="data")
+        # 归档可能来自历史备份槽或人工放置件：显式 data 过滤拒绝路径穿越、链接与设备文件。
+        _extract_archive(tmp_tar, dst)
         # 只读连接不能以无路径形式启动内存库，此处只计数、不落文件
         con = duckdb.connect()
         total, bad = 0, 0
@@ -452,6 +469,100 @@ def cmd_list():
     print("合计 {:.2f} GB（压缩态）".format(total / 1073741824))
 
 
+def _tar_bytes(entries):
+    """在内存里造测试 tar（不落盘）；entries 为 (name, kind) 或 (name, kind, payload)。"""
+    buf = io.BytesIO()
+    with tarfile.open(fileobj=buf, mode="w") as tar:
+        for entry in entries:
+            name, kind = entry[0], entry[1]
+            payload = entry[2] if len(entry) > 2 else b"PAR1"
+            info = tarfile.TarInfo(name)
+            if kind == "file":
+                info.size = len(payload)
+                tar.addfile(info, io.BytesIO(payload))
+                continue
+            if kind == "fifo":
+                info.type = tarfile.FIFOTYPE
+            elif kind == "chardev":
+                info.type = tarfile.CHRTYPE
+                info.devmajor, info.devminor = 1, 3
+            tar.addfile(info)
+    return buf.getvalue()
+
+
+def _extract_rejected(blob):
+    """从内存 tar 解包一次；返回 (是否被拒, 错误类型或 extracted)。"""
+    tmp = tempfile.mkdtemp(prefix="duckdb_archselftest_")
+    try:
+        dst = os.path.join(tmp, "out")
+        os.makedirs(dst)
+        try:
+            with tarfile.open(fileobj=io.BytesIO(blob), mode="r:") as tar:
+                _extract_members(tar, dst)
+        except Exception as exc:  # noqa: BLE001 —— 测试桩只判“是否拒绝”
+            return True, type(exc).__name__
+        return False, "extracted"
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def cmd_selftest():
+    """归档解包过滤的正／负路径自检＋verify_archive 完整性判据（离线）。"""
+    tmp = tempfile.mkdtemp(prefix="duckdb_backup_selftest_")
+    cases = []
+    try:
+        # 正路径：普通成员可解包且内容不变
+        blob = _tar_bytes([("public.parquet", "file")])
+        dst = os.path.join(tmp, "ok_out")
+        os.makedirs(dst)
+        with tarfile.open(fileobj=io.BytesIO(blob), mode="r:") as tar:
+            _extract_members(tar, dst)
+        got = Path(dst, "public.parquet").read_bytes()
+        cases.append(("data 过滤：普通文件正常解包", got == b"PAR1"))
+
+        # 负路径：FIFO 与字符设备等特殊成员应被 data 过滤器拒绝。
+        for label, kind in [("FIFO 特殊文件", "fifo"), ("字符设备", "chardev")]:
+            rejected, detail = _extract_rejected(_tar_bytes([("special", kind)]))
+            cases.append(("data 过滤：%s 被拒（%s）" % (label, detail), rejected))
+
+        # verify_archive：表数不足 → archive_incomplete（不进入 DuckDB 读取）
+        few = os.path.join(tmp, "few.gz")
+        Path(few).write_bytes(gzip.compress(blob))
+        ok, detail = verify_archive(few, 2)
+        cases.append(("verify_archive：表数不足判 archive_incomplete",
+                      not ok and detail.startswith("archive_incomplete")))
+
+        # verify_archive：gzip 尾部截断 → archive_open_failed（EOF／CRC）
+        trunc = os.path.join(tmp, "trunc.gz")
+        Path(trunc).write_bytes(gzip.compress(blob)[:-4])
+        ok, detail = verify_archive(trunc, 1)
+        cases.append(("verify_archive：gzip 截断判 archive_open_failed",
+                      not ok and detail.startswith("archive_open_failed")))
+
+        # verify_archive 正路径：真 parquet 可读（duckdb 为本脚本硬依赖）
+        real_parquet = os.path.join(tmp, "real.parquet")
+        con = duckdb.connect()
+        try:
+            con.execute("COPY (SELECT 42 AS x) TO '%s' (FORMAT PARQUET)"
+                        % real_parquet.replace("\\", "/").replace("'", "''"))
+        finally:
+            con.close()
+        pq_blob = Path(real_parquet).read_bytes()
+        good = os.path.join(tmp, "good.gz")
+        Path(good).write_bytes(
+            gzip.compress(_tar_bytes([("public.parquet", "file", pq_blob)])))
+        ok, detail = verify_archive(good, 1)
+        cases.append(("verify_archive：完整归档 PASS（%s）" % detail, ok))
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+    for label, ok in cases:
+        print("  [%s] %s" % ("PASS" if ok else "FAIL", label))
+    bad = [c for c in cases if not c[1]]
+    print("  selftest：%d 例，未达预期 %d 例" % (len(cases), len(bad)))
+    return 0 if not bad else 1
+
+
 def main():
     # 轮换参数已随 2026-10-14 令改走 DEFAULT_DENSE / DENSE_POLICY（密槽＋日槽），
     # 原「5 槽」表述废止——帮助文本随之更正，勿再标已废止策略。
@@ -463,7 +574,12 @@ def main():
     g.add_argument("--db", metavar="<db_name>", help="单库备份 + 轮换")
     g.add_argument("--prune-only", action="store_true", help="仅轮换清理，不新增备份")
     g.add_argument("--list", action="store_true", help="查看各库备份现状")
+    g.add_argument("--selftest", action="store_true",
+                   help="归档解包过滤与完整性判据的离线自检（不读写备份目录）")
     args = ap.parse_args()
+
+    if args.selftest:
+        return cmd_selftest()
 
     if args.base:
         if not os.path.isdir(args.base):

@@ -45,6 +45,12 @@ jobs:
       - name: 安装页面资产门禁依赖（fontTools==4.62.1＋brotli==1.2.0）
         run: python -m pip install --disable-pip-version-check fonttools==4.62.1 brotli==1.2.0
 
+      # 备份归档自检需要 duckdb 库（不连本地库文件，仅内存库与临时 parquet）。
+      # 版本取仓库运行时基线 2.0.0（唯一声明源 01-规则/脚本与命令/duckdb-version-baseline.txt）；
+      # 2.0.0 提供 cp312-abi3 wheel，Python 3.14 runner 可装。
+      - name: 安装备份自检依赖（duckdb==2.0.0）
+        run: python -m pip install --disable-pip-version-check duckdb==2.0.0
+
       # Node 只服务于末步“Node 语法冒烟”（node --check），不承担包管理（包管理一律 bun）。
       - name: 安装 Node 24
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
@@ -136,6 +142,14 @@ jobs:
 
       - name: Python 语法编译检查（CI 专用，非项目门禁）
         run: python -m compileall -q "$GATES" "$TESTS"
+
+      # 两项安全加固的自检：JSON-LD／UI 文案 `</` 转义（assemble_index）与
+      # 归档解包 data 过滤＋verify_archive 完整性判据（backup_databases）。
+      # 非 continue-on-error：自检不过即整轮失败。
+      - name: 安全加固自检（JSON-LD 转义／归档过滤）
+        run: |
+          python "$GATES/assemble_index.py" --selftest
+          python "$GATES/backup_databases.py" --selftest
 
       - name: Node 语法冒烟（CI 专用，非项目门禁；浏览器套件仅本机可运行）
         run: |
