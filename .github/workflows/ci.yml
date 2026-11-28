@@ -49,7 +49,7 @@ jobs:
       # 版本取仓库运行时基线 2.0.0（唯一声明源 01-规则/脚本与命令/duckdb-version-baseline.txt）；
       # 2.0.0 提供 cp312-abi3 wheel，Python 3.14 runner 可装。
       - name: 安装备份自检依赖（duckdb==2.0.0）
-        run: python -m pip install --disable-pip-version-check duckdb==2.0.0
+        run: python -m pip install --disable-pip-version-check --only-binary :all: duckdb==2.0.0
 
       # Node 只服务于末步“Node 语法冒烟”（node --check），不承担包管理（包管理一律 bun）。
       - name: 安装 Node 24
