@@ -1,0 +1,42 @@
+# SonarCloud 静态分析（2026-11-29 立）
+#
+# 与 ci.yml 分文件的原因：SonarCloud 分析依赖 SonarCloud 服务与 SONAR_TOKEN，
+# 属于外部服务面；ci.yml 只收编可在本地离线复现的门禁，两者失败语义不同。
+# 令牌：仓库 secret `SONAR_TOKEN`（Analysis 权限的 user token，2026-11-29 生成）。
+# 质量门：Sonar way（免费版唯一可用门；自定义门被计划限制拒绝，见 ADR-0023）。
+# 第三方 action 按仓库口径钉定 40 位提交 SHA（行尾注释记语义版本）。
+name: SonarCloud
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sonarcloud:
+    name: SonarCloud 静态分析
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      # SCM 归因（blame）需要完整历史；浅克隆会让 Sonar 报 “SCM provider” 警告并削弱新代码判定。
+      - name: 检出（全历史）
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: 运行 SonarCloud 扫描
+        uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16  # v8.5.1
+        with:
+          # 根目录禁新建文件（AGENTS.md 红线 8），配置件放 .github/ 下由扫描器显式指定。
+          args: -Dproject.settings=.github/sonar-project.properties
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
