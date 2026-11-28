@@ -227,7 +227,7 @@
 
 **门禁纪律**：判据非空、自检连跑、门禁自身会失效三条见 `流程规则/06-门禁体系.md`“目录页与文档门禁判据索引”→“门禁纪律”。
 
-**PR 推送后（Sourcery 复核）**：等 `Sourcery review` 检查结束再判读，按被指行逐条修复或回评说明理由；5 分钟内未出现该检查即不等。判据正文见 `流程规则/08-Git 与提交.md`“PR 与外部复核”。
+**PR 推送后（Sourcery／SonarCloud 复核）**：等 `Sourcery review` 与 `SonarCloud Code Analysis` 检查结束再判读；Sourcery 按被指行逐条修复或回评说明理由，SonarCloud Quality Gate 应为 PASS（工作流 `sonarcloud.yml`，口径见 `ADR-0023`）；5 分钟内未出现该检查即不等。判据正文见 `流程规则/08-Git 与提交.md`“PR 与外部复核”。
 
 ### 三、常触及的规则与运维要点
 
