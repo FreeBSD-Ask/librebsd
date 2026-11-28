@@ -28,3 +28,25 @@ You may not distibute this for a fee, not even "handling" costs.
 ```
 
 落点：V18.1.1.3／1.1.5／1.2.1／1.2.2／1.2.4／1.2.5（supp-V18-b001）；卡哈希由引擎 card_resync 回刷。
+
+
+## 批内追加引文（supp-V18-b007／b008，2026-11-29）
+
+以下四句逐字取自同一文件（行内折行与制表符按渲染口径归一为单空格）：
+
+1. As the version number (0.01) suggests this is not a mature product.
+2. Anyone with questions or suggestions (even bug-reports if you decide to get it working on your system) is encouraged to mail me.
+3. though I will help in any way I can to get it working on your machine (mail me), it isn't really supported. Changes are frequent, and the first "production" version will probably differ wildly from this pre-alpha-release.
+4. Mail me at "torvalds@kruuna.helsinki.fi" if you have any questions.
+
+第 3、4 句含 ASCII 引号，置代码围栏保逐字：
+
+```
+though I will help in any way I can to get it working on your machine (mail me), it isn't really supported. Changes are frequent, and the first "production" version will probably differ wildly from this pre-alpha-release.
+```
+
+```
+Mail me at "torvalds@kruuna.helsinki.fi" if you have any questions.
+```
+
+落点：V18.2.1.2／2.1.3／2.2.3／2.2.4／2.2.5（supp-V18-b007／b008）；卡哈希由引擎 card_resync 回刷。第 3 句为连续段切片（原文前接 “This version is also meant mostly for reading - ie if you are interested in how the system looks like currently.  It will compile and produce a working kernel, and ”，本批自 though 起引）。

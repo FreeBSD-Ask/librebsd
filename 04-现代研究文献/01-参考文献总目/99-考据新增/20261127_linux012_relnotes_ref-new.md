@@ -18,3 +18,18 @@ The Linux copyright will change: I've had a couple of requests to make it compat
 - **证据等级**：作者自撰发布说明属当事人一手（L4），宿主为 kernel.org 官方归档。
 - **本批落点**：V18.1.4.2／1.4.3／1.4.4（supp-V18-b002）
 - **考据日期**：2026-11-27（supp-V18-b002；official_doc／L4）
+
+
+## 批内追加引文（supp-V18-b007／b008，2026-11-29）
+
+以下两句逐字取自同一文件（行内折行按渲染口径归一为单空格）：
+
+1. Ok, everybody used to typing ^Z after they started a long command, and forgot to put it in the background - now it works on linux too. Bash knows the usualy job-control commands: bg, fg, jobs & kill. I hope there will be no nasty surprises. Job control was implemented by tytso@athena.mit.edu.
+
+第 2 句含 ASCII 引号，置代码围栏保逐字：
+
+```
+I propose that the copyright be changed so that it confirms to GNU - pending approval of the persons who have helped write code. I assume this is going to be no problem for anybody: If you have grievances ("I wrote that code assuming the copyright would stay the same") mail me.
+```
+
+落点：V18.2.1.4／2.2.2（supp-V18-b007／b008）；卡哈希由引擎 card_resync 回刷。第 1 句 “usualy” 为原文拼写，照录。
