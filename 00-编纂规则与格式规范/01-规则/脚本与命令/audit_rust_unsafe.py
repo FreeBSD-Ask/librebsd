@@ -6,6 +6,10 @@
   U1 自有 .rs 出现 `unsafe` 关键字（unsafe {}／unsafe fn／unsafe impl／
      unsafe trait／unsafe extern 等）即 FAIL。
   U2 出现 `#[allow(unsafe_code)]` 或其变体即 FAIL（不得以放行属性规避）。
+  U3 自有 crate 的 Cargo.toml 未设 `unsafe_code = "forbid"`：
+     workspace 根须有 `[workspace.lints.rust] unsafe_code = "forbid"`；
+     成员须 `[lints] workspace = true` 或各自 `[lints.rust] unsafe_code = "forbid"`。
+     本仓库当前无 ADR-015 独立汇编模块；该唯一例外落地时应在门禁加显式白名单。
 注释与字符串／字符／raw string 中的 “unsafe” 字样不计。
 
 扫描面：tracked 与未跟踪但未被 .gitignore 排除的 `*.rs`；不扫 .git／
@@ -29,6 +33,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import tomllib
 from pathlib import Path
 
 UNSAFE_RE = re.compile(r"\bunsafe\b")
@@ -156,6 +161,76 @@ def list_rust_files(root: Path) -> list:
     return sorted(set(files))
 
 
+def cargo_tomls(root: Path) -> list:
+    """tracked＋未跟踪非忽略 Cargo.toml；git 不可用时回退磁盘遍历（跳过临时区）。"""
+    try:
+        out = subprocess.run(
+            ["git", "-C", str(root), "ls-files", "-z", "--cached", "--others",
+             "--exclude-standard", "--", "*Cargo.toml"],
+            capture_output=True, check=False,
+        )
+        if out.returncode == 0:
+            raw = out.stdout.decode("utf-8", errors="replace")
+            files = [root / p for p in raw.split("\0") if p]
+            return sorted({p for p in files if p.is_file()})
+    except OSError:
+        pass
+    files = []
+    for p in root.rglob("Cargo.toml"):
+        parts = set(p.parts)
+        if parts & {".git", "node_modules", "target", "script", "_tmp", "review_logs"}:
+            continue
+        files.append(p)
+    return sorted(set(files))
+
+
+def _under(path: Path, parent: Path) -> bool:
+    try:
+        path.relative_to(parent)
+        return True
+    except ValueError:
+        return False
+
+
+def check_cargo_lints(root: Path) -> list:
+    """U3：自有 crate 必须 unsafe_code = forbid（workspace 或 crate 级）。"""
+    problems = []
+    tomls = cargo_tomls(root)
+    if not tomls:
+        return []
+    data = {}
+    for p in tomls:
+        try:
+            data[p] = tomllib.loads(p.read_text(encoding="utf-8-sig"))
+        except (OSError, tomllib.TOMLDecodeError) as exc:
+            problems.append((p, "U3", "Cargo.toml 不可解析：%s" % exc))
+    workspace_roots = []
+    for p, d in data.items():
+        ws = d.get("workspace")
+        if not isinstance(ws, dict):
+            continue
+        lint = ws.get("lints", {}).get("rust", {}).get("unsafe_code")
+        if lint == "forbid":
+            workspace_roots.append(p.parent.resolve())
+        else:
+            problems.append((p, "U3", "workspace 缺 [workspace.lints.rust] unsafe_code = \"forbid\""))
+    for p, d in data.items():
+        pkg = d.get("package")
+        if not isinstance(pkg, dict):
+            continue
+        lints = d.get("lints")
+        if isinstance(lints, dict) and lints.get("workspace") is True:
+            if not any(_under(p.parent.resolve(), ws) for ws in workspace_roots):
+                problems.append((p, "U3", "crate 继承 workspace lints，但 workspace 未设 forbid"))
+        else:
+            lint = None
+            if isinstance(lints, dict):
+                lint = lints.get("rust", {}).get("unsafe_code")
+            if lint != "forbid":
+                problems.append((p, "U3", "crate 缺 [lints.rust] unsafe_code = \"forbid\"，也未 [lints] workspace = true"))
+    return problems
+
+
 def run_check(root: Path, as_json: bool = False) -> int:
     files = list_rust_files(root)
     results = []
@@ -166,14 +241,23 @@ def run_check(root: Path, as_json: bool = False) -> int:
         for line, kind, snippet in hits:
             total += 1
             results.append({"file": rel, "line": line, "kind": kind, "snippet": snippet})
+    cargo = check_cargo_lints(root)
+    for p, kind, msg in cargo:
+        total += 1
+        rel = p.relative_to(root).as_posix() if p.is_relative_to(root) else str(p)
+        results.append({"file": rel, "line": 0, "kind": kind, "snippet": msg})
     if as_json:
-        print(json.dumps({"root": str(root), "files": len(files), "hits": results}, ensure_ascii=False, indent=2))
+        print(json.dumps({"root": str(root), "files": len(files),
+                          "cargo_tomls": len(cargo_tomls(root)), "hits": results},
+                         ensure_ascii=False, indent=2))
     elif total:
         for r in results:
-            print("[FAIL] %s %s:%s %s" % (r["kind"], r["file"], r["line"], r["snippet"]))
-        print("[FAIL] 第五十件：%d 处 Rust unsafe／allow(unsafe_code)" % total)
+            loc = "%s:%s" % (r["file"], r["line"]) if r["line"] else r["file"]
+            print("[FAIL] %s %s %s" % (r["kind"], loc, r["snippet"]))
+        print("[FAIL] 第五十件：%d 处 Rust unsafe／allow(unsafe_code)／Cargo lint 缺失" % total)
     else:
-        print("[PASS] 第五十件：扫描 %d 个 .rs；unsafe 0 处；allow(unsafe_code) 0 处" % len(files))
+        print("[PASS] 第五十件：扫描 %d 个 .rs、%d 个 Cargo.toml；unsafe 0；allow(unsafe_code) 0；unsafe_code=forbid 全设"
+              % (len(files), len(cargo_tomls(root))))
         if not files:
             print("       （零态：本仓库当前无自有 Rust 源码；新增源码即受本门禁约束）")
     return 0 if total == 0 else 1
@@ -214,9 +298,32 @@ def selftest() -> int:
         ok = total >= 1
         print("[%s] 目录扫描 命中 %d 处" % ("PASS" if ok else "FAIL", total))
         passed += 1 if ok else 0
+
+        # U3 Cargo lint：workspace forbid＋成员继承／缺省／缺继承／不可解析
+        def cargo_case(name, root_text, member_text, want_problem):
+            d = base / ("cargo_" + name)
+            _write(d / "Cargo.toml", root_text)
+            _write(d / "crates/x/Cargo.toml", member_text)
+            _write(d / "crates/x/src/lib.rs", "pub fn f() {}\n")
+            got = len(check_cargo_lints(d))
+            ok = (got > 0) == want_problem
+            print("[%s] Cargo %s 期望%s，实得 %d 项" % ("PASS" if ok else "FAIL", name, "有 U3" if want_problem else "无 U3", got))
+            return ok
+
+        ws_ok = "[workspace]\nmembers = [\"crates/x\"]\n\n[workspace.lints.rust]\nunsafe_code = \"forbid\"\n"
+        ws_missing = "[workspace]\nmembers = [\"crates/x\"]\n"
+        member_ok = "[package]\nname = \"x\"\nversion = \"0.1.0\"\n\n[lints]\nworkspace = true\n"
+        member_missing = "[package]\nname = \"x\"\nversion = \"0.1.0\"\n"
+        for name, rt, mt, want in (
+            ("workspace+inherit", ws_ok, member_ok, False),
+            ("workspace-missing", ws_missing, member_ok, True),
+            ("member-missing", ws_ok, member_missing, True),
+            ("malformed", "[workspace\n", member_ok, True),
+        ):
+            passed += 1 if cargo_case(name, rt, mt, want) else 0
     finally:
         shutil.rmtree(base, ignore_errors=True)
-    total_cases = len(cases) + 1
+    total_cases = len(cases) + 1 + 4
     print("[%s] selftest %d/%d" % ("PASS" if passed == total_cases else "FAIL", passed, total_cases))
     return 0 if passed == total_cases else 1
 

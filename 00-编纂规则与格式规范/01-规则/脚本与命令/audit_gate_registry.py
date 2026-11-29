@@ -341,8 +341,9 @@ REGISTRY = [
          selftest="--selftest", in_tests_readme=False),
     dict(no="第五十件", script="00-编纂规则与格式规范/01-规则/脚本与命令/audit_rust_unsafe.py",
          kind="门禁（Rust 编程约束，独立计数）",
-         object="自有 .rs 的 unsafe 关键字与 allow(unsafe_code)；注释／字符串／字符／raw string 不计；"
-                "零态（无 .rs）PASS；第三方依赖 unsafe 不在自有源码判据面",
+         object="U1 自有 .rs 的 unsafe 关键字／U2 allow(unsafe_code)／U3 Cargo.toml 未设 "
+                "unsafe_code = \"forbid\"（workspace 或成员继承）；注释／字符串／字符／raw string 不计；"
+                "临时区 script/ 不在自有 crate 判据面；当前无 ADR-015 汇编例外",
          trigger="新增或修改 Rust 源码、Rust 工具链、CodeQL Rust 后（2026-11-30 立）",
          selftest="--selftest", in_tests_readme=False),
 ]

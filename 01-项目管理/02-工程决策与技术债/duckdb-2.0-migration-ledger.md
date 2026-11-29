@@ -130,3 +130,13 @@
 - **回退**：`changelog` 用 `12-数据库备份/changelog/20261129_210555.duckdb.gz`；4 邮件库用 T2 四份专项备份 `20261129_193311／193334／193340／193406.tar.gz`（均 `dbtool backup` 逻辑导出体，按 `load.sql` 重灌）。
 - **剩余 v1**：303 个库，登记 `duckdb-2.0-v1-exemptions-20261129.tsv`（254 BSD 分片／36 Linux 目录库／10 播客／`rowmine_traversal`／`cankao_refs`／`mapping_unresolved`），复核日 2027-06-30。分片待 T3 余下 Parquet 批、播客待 T7 合并批，避免重复迁移。
 - **口径更正**：ADR-0017 §14 所述“`changelog` 仍 v64／暂缓”至此失效；`changelog` 已为 `v2.0.0+`。
+
+## 九、T13：运行时 2.0.1 升级（2026-11-30）
+
+- **依据**：任务书 §14（ykla 2026-11-30 令）、ADR-0025。
+- **版本**：DuckDB CLI **v2.0.1**（正式 SQL 执行面）；Python duckdb **2.0.1** 装于 user site（普通模式）；基线 `duckdb==2.0.1`。
+- **过渡遗留**：全局 site 仍 2.0.0 且只读，`-I` 隔离模式解析 2.0.0；不作为正式执行面，T14 Rust/CLI 接管后 Python DB 入口退出（ADR-0025 §1、§8）。
+- **全库**：`dbtool registry` 以 2.0.1 重扫 **336 库、0 ERR**；303 `v1.0.0+`／33 `v2.0.0+`；存储 69／64 均可读。
+- **抽样**：`claimdb_guard --db historical_claims` PASS（引擎 2.0.1，524 221 行不变）；`dbtool audit metadata` 0 项；`fact_checks` 备份 `20261130_062924`（2.0.1）。
+- **行为面**：无 `CREATE SECRET`；唯一 `MERGE` 为单源 ON 三元组；无扩展仓库配置；登记“不适用”。
+- **待核**：三备份计划任务 06:51／07:05／07:26 的连续两次日志；`-I` 遗留待管理员提权或 T14 收口消除。
