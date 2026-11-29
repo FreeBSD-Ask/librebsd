@@ -76904,7 +76904,7 @@ function F(k, o) {
     }
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onLayoutChange);
-    if (document.fonts && document.fonts.ready && typeof document.fonts.ready.then === "function") {
+    if (document.fonts) {
       document.fonts.ready.then(onLayoutChange).catch(function () {});
     }
 
@@ -78725,7 +78725,7 @@ function F(k, o) {
     vols.forEach(function (v) {
       var cs = [].slice.call(v.querySelectorAll('h3.chapter[id]'));
       cs.forEach(function (c, i) {
-        if (parseInt((c.id.match(/-ch-(\d+)$/) || [0, 0])[1], 10) !== i + 1) checks.push(['章号连续', v.id]);
+        if (Number.parseInt((c.id.match(/-ch-(\d+)$/) || [0, 0])[1], 10) !== i + 1) checks.push(['章号连续', v.id]);
         var ul = c.nextElementSibling; if (!ul || !ul.classList || !ul.classList.contains('sections')) return;
         var chNo = (c.id.match(/-ch-(\d+)$/) || [0, 0])[1];
         /* 2026-11-06（ADR-0020）：:scope > li 只数节——嵌套小节 ul 不再使索引偏移误报。 */
@@ -78814,7 +78814,7 @@ function F(k, o) {
     /* O-3 修正（2026-10-11）：data-opt-ready=1 的语义须为“plink 注入亦已完成”——
        Worker 异步化后若不门控，冷载实测 ready 早于 plink 套用（ready=1 时 plink=0），
        full_matrix 移动端 412x915 三组合断言读空。异步门控恢复基线语义。 */
-    (__plinkDone || Promise.resolve()).then(function () {
+    Promise.resolve(__plinkDone).then(function () {
       __LB.decorateDialogs();
       __waitStable(300, function () {
 

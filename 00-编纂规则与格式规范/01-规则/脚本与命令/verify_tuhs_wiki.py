@@ -1839,9 +1839,9 @@ def selftest() -> int:
     print("[selftest] SSRF 防线（字面量地址，无需联网）")
     check("SSRF：file:// 被拒", ssrf_rejection("file:///etc/passwd") == "scheme_not_allowed")
     check("SSRF：回环 IPv4 被拒",
-          (ssrf_rejection("http://127.0.0.1/") or "").startswith("non_global_address:"))
+          (ssrf_rejection("https://127.0.0.1/") or "").startswith("non_global_address:"))
     check("SSRF：云元数据地址被拒",
-          (ssrf_rejection("http://169.254.169.254/latest/") or "").startswith("non_global_address:"))
+          (ssrf_rejection("https://169.254.169.254/latest/") or "").startswith("non_global_address:"))
     check("SSRF：URL 内嵌凭据被拒", ssrf_rejection("http://u:p@example.com/") == "credentials_in_url")
     check("SSRF：IPv6 回环被拒",
           (ssrf_rejection("http://[::1]/") or "").startswith("non_global_address:"))
