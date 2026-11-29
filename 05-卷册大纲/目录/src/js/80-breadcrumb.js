@@ -528,7 +528,7 @@
     }
     try { localStorage.setItem("sme-fs", String(pct)); } catch (e) {}
     var rng = document.getElementById("fontRange");
-    if (rng && Math.abs(parseInt(rng.value, 10) - pct) > 0.1) rng.value = String(pct);
+    if (rng && Math.abs(Number.parseInt(rng.value, 10) - pct) > 0.1) rng.value = String(pct);
     var fv = document.getElementById("fontVal");
     if (fv) fv.textContent = Math.round(pct) + "%";
     var fb = document.getElementById("fontSizeToggle");
@@ -557,13 +557,13 @@
   var fontRange = fontMenu.querySelector("#fontRange");
   if (fontRange) fontRange.addEventListener("input", function (e) {
     e.stopPropagation();
-    applyFontSize(parseInt(e.target.value, 10));
+    applyFontSize(Number.parseInt(e.target.value, 10));
   });
   /* 初始应用持久化字号 */
   (function () {
     var v = null; try { v = localStorage.getItem("sme-fs"); } catch (e) {}
-    var pct = parseInt(v, 10);
-    if (isNaN(pct)) pct = 100;
+    var pct = Number.parseInt(v, 10);
+    if (Number.isNaN(pct)) pct = 100;
     if (pct < 80) pct = 80; if (pct > 160) pct = 160;
     applyFontSize(pct);
     window.addEventListener("resize", function () { applyFontSize(curPct); });
@@ -709,7 +709,7 @@
     var bad = [];
     vols.forEach(function (v) {
       var chs = Array.prototype.slice.call(v.querySelectorAll("h3.chapter[id]"));
-      var nums = chs.map(function (c) { return parseInt((c.id.match(/-ch-(\d+)$/) || [0, 0])[1], 10); });
+      var nums = chs.map(function (c) { return Number.parseInt((c.id.match(/-ch-(\d+)$/) || [0, 0])[1], 10); });
       nums.forEach(function (n, i) { if (n !== i + 1) bad.push(v.id + " 章号序列"); });
       chs.forEach(function (c) {
         var ul = c.nextElementSibling; if (!ul || !ul.classList || !ul.classList.contains("sections")) return;
@@ -752,7 +752,7 @@
           var a = li.querySelector(":scope > .src a[data-xref]"); if (!a) return;
           var t = a.getAttribute("href").replace(/^#/, "").match(/^vol-(\d+)/);
           if (!t) return;
-          var vj = parseInt(t[1], 10);
+          var vj = Number.parseInt(t[1], 10);
           if (vj === vi) return;
           var k = Math.min(vi, vj) + "-" + Math.max(vi, vj);
           edges[k] = (edges[k] || 0) + 1;
@@ -769,7 +769,7 @@
     var NFONT = isMobile ? 13 : 11;       // 节点数字字号
     var LINESIZE = isMobile ? 9 : 8;      // 每行最大字数
     var LINEGAP = isMobile ? 15 : 13;     // 行距
-    var NSZ = isMobile ? 10 : 10;         // 节点圆半径
+    var NSZ = 10;                         // 节点圆半径
     var NEWB = isMobile ? 2.0 : 1.4;      // 节点描边宽
     var LW = isMobile ? 1.6 : 0.6;        // leader 线宽
     var N = vols.length, pos = {}, ang = {}, labels = [];

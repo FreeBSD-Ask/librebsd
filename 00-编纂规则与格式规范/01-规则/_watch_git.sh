@@ -35,9 +35,9 @@ MSG="script/_commit_msg.txt"
 LOCK="script/_watch_git.lock"
 
 # ---------- 0. 锁：防并发双跑（陈旧锁自动接管） ----------
-if [ -f "$LOCK" ]; then
+if [[ -f "$LOCK" ]]; then
   LOCK_PID=$(cat "$LOCK" 2>/dev/null)
-  if [ -n "$LOCK_PID" ] && kill -0 "$LOCK_PID" 2>/dev/null; then
+  if [[ -n "$LOCK_PID" ]] && kill -0 "$LOCK_PID" 2>/dev/null; then
     echo "[$NOW] 另一监视器实例运行中 (pid=$LOCK_PID)，退出" >> "$HIST"
     exit 0
   fi
@@ -63,12 +63,12 @@ echo "[$NOW] changed_files=$NUM" > "$LOG"
 
 # ---------- 1.5 五分钟闸门：距上次扫描不足 300 秒则跳过（幂等） ----------
 # 由循环器（90 秒心跳）高频探测，但实际扫描仍严格保持每 5 分钟一次
-if [ -f "$LOG" ]; then
+if [[ -f "$LOG" ]]; then
   LAST=$(sed -n 's/^\[\([0-9-]* [0-9:]*\)\] changed_files=.*/\1/p' "$LOG" | tail -n 1)
-  if [ -n "$LAST" ] && [ "$LAST" != "$NOW" ]; then
+  if [[ -n "$LAST" && "$LAST" != "$NOW" ]]; then
     LAST_EPOCH=$(date -d "$LAST" +%s 2>/dev/null)
     NOW_EPOCH=$(date -d "$NOW" +%s 2>/dev/null)
-    if [ -n "$LAST_EPOCH" ] && [ -n "$NOW_EPOCH" ] && [ $((NOW_EPOCH - LAST_EPOCH)) -lt 300 ]; then
+    if [[ -n "$LAST_EPOCH" && -n "$NOW_EPOCH" && $((NOW_EPOCH - LAST_EPOCH)) -lt 300 ]]; then
       echo "[$NOW] 距上次扫描不足5分钟，跳过 (elapsed=$((NOW_EPOCH - LAST_EPOCH))s)" >> "$HIST"
       exit 0
     fi
@@ -76,15 +76,15 @@ if [ -f "$LOG" ]; then
 fi
 
 # 无改动 → 幂等退出（草稿置占位，避免旧草稿误导）
-if [ -z "$CHANGED" ]; then
+if [[ -z "$CHANGED" ]]; then
   echo "（当前无待提交变更）" > "$MSG"
   echo "[$NOW] 无变更，退出" >> "$HIST"
   exit 0
 fi
 
 # ---------- 2. 路径存在性校验（幽灵路径不动工） ----------
-MISSING=$(printf '%s\n' "$CHANGED" | while IFS= read -r f; do [ -e "$f" ] || echo "$f"; done)
-if [ -n "$MISSING" ]; then
+MISSING=$(printf '%s\n' "$CHANGED" | while IFS= read -r f; do [[ -e "$f" ]] || echo "$f"; done)
+if [[ -n "$MISSING" ]]; then
   echo "[$NOW] ERROR 变更清单含不存在路径:" >> "$HIST"
   printf '%s\n' "$MISSING" >> "$HIST"
   exit 1
@@ -103,7 +103,7 @@ fi
 STATS=$(printf '%s\n' "$CHANGED" | while IFS= read -r f; do
   git diff --cached --numstat -- "$f" 2>/dev/null
 done | awk '{a+=$1; d+=$2} END {print a "+," d "-"}')
-[ -z "$STATS" ] && STATS="0+, 0-"
+[[ -z "$STATS" ]] && STATS="0+, 0-"
 
 # ---------- 5. 撰写提交信息（中文，按卷分组、带语义） ----------
 {

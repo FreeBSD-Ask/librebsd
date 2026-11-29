@@ -842,23 +842,33 @@ def selftest():
                         "003.0.1-书目述评.md"), "# 003.0.1 书目述评\n\n**要点**：文献综述与书目述评。\n")
         volumes = scan_tree(tmp)
         vols, chs, secs, subs = tree_stats(volumes)
-        assert (vols, chs, secs, subs) == (1, 3, 3, 4), (vols, chs, secs, subs)
-        assert "第01卷-测试卷" == volumes[0]["name"]
+        if (vols, chs, secs, subs) != (1, 3, 3, 4):
+            raise AssertionError((vols, chs, secs, subs))
+        if "第01卷-测试卷" != volumes[0]["name"]:
+            raise AssertionError(volumes[0]["name"])
         vocab, vsha = load_vocab()
         kw, rev = build_docs(volumes, vocab, vsha, content_sha(volumes), tmp)
-        assert kw["meta"]["schema"] == SCHEMA_KW
-        assert len(kw["chapters"]) == 3 and len(kw["sections"]) == 3
-        assert kw["sections"]["V01-C001-1.0"]["meta"] is True
-        assert kw["sections"]["V01-C002-2.1"]["meta"] is False
-        assert 3 <= len(kw["sections"]["V01-C002-2.1"]["themes"]) + len(kw["sections"]["V01-C002-2.1"].get("auto") or []) <= 6
-        assert rev["themes"], "反查为空"
+        if kw["meta"]["schema"] != SCHEMA_KW:
+            raise AssertionError(kw["meta"]["schema"])
+        if not (len(kw["chapters"]) == 3 and len(kw["sections"]) == 3):
+            raise AssertionError((len(kw["chapters"]), len(kw["sections"])))
+        if kw["sections"]["V01-C001-1.0"]["meta"] is not True:
+            raise AssertionError(kw["sections"]["V01-C001-1.0"]["meta"])
+        if kw["sections"]["V01-C002-2.1"]["meta"] is not False:
+            raise AssertionError(kw["sections"]["V01-C002-2.1"]["meta"])
+        _meta = kw["sections"]["V01-C002-2.1"]
+        if not 3 <= len(_meta["themes"]) + len(_meta.get("auto") or []) <= 6:
+            raise AssertionError(_meta)
+        if not rev["themes"]:
+            raise AssertionError("反查为空")
         # 负向：题面改字而计数不变
         p = os.path.join(tmp, "第01卷-测试卷", "第002章-进程与文件系统", "002.1-进程管理",
                          "002.1.1-进程调度与fork.md")
         _w(p, "# 002.1.1 进程调度与fork 改\n\n**要点**：进程管理中的调度器与 fork 系统调用。\n")
         volumes2 = scan_tree(tmp)
         kw2, _ = build_docs(volumes2, vocab, vsha, content_sha(volumes2), tmp)
-        assert kw2["sections"]["V01-C002-2.1"]["subs_sha1"] != kw["sections"]["V01-C002-2.1"]["subs_sha1"]
+        if kw2["sections"]["V01-C002-2.1"]["subs_sha1"] == kw["sections"]["V01-C002-2.1"]["subs_sha1"]:
+            raise AssertionError("subs_sha1 未随题面变化")
         print("selftest: PASS（结构／元节／词数／反查／题面漂移均命中）")
         return 0
     except AssertionError as exc:

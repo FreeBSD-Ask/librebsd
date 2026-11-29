@@ -92,7 +92,7 @@ async function combo(name, { w, h, dpr, theme, scheme, fs, touch, deep }) {
     return { zoom: dp && dp.style.zoom, comp: dp ? getComputedStyle(dp).zoom : null };
   });
   const wantZ = (fs || 100) / 100;
-  ok('字号生效', Math.abs(parseFloat(z.comp || 0) - wantZ) < 0.02, JSON.stringify(z));
+  ok('字号生效', Math.abs(Number.parseFloat(z.comp || 0) - wantZ) < 0.02, JSON.stringify(z));
 
   /* 4 零横向溢出 */
   const ov = await page.evaluate(() => ({
@@ -306,7 +306,7 @@ async function combo(name, { w, h, dpr, theme, scheme, fs, touch, deep }) {
         }, 200);
       }, 250);
     }));
-    ok('字号滑杆交互', slider.open && Math.abs(parseFloat(slider.zoom || 0) - 1.4) < 0.02, JSON.stringify(slider));
+    ok('字号滑杆交互', slider.open && Math.abs(Number.parseFloat(slider.zoom || 0) - 1.4) < 0.02, JSON.stringify(slider));
   }
 
   await ctx.close();

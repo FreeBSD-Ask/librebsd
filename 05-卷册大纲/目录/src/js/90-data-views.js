@@ -399,10 +399,10 @@
       'var hay=isCN?html:htmlLower,needle=isCN?nm:nm.toLowerCase();',
       'if(hay.indexOf(needle)<0)return false;',
       'var anchors=[];',
-      'html=html.replace(/<a\\b[^>]*>[\\s\\S]*?<\\/a>/g,function(a){anchors.push(a);return"\\u0000"+(anchors.length-1)+"\\u0000";});',
+      'html=html.replace(/<a\\b[^>]*>[\\s\\S]*?<\\/a>/g,function(a){anchors.push(a);return"\\uE000"+(anchors.length-1)+"\\uE000";});',
       'var re3=new RegExp(nm.replace(/[.*+?^${}()|[\\]\\\\]/g,"\\\\$&")+(/[\\u4e00-\\u9fff]/.test(nm)?"":"(?![\\\\u4e00-\\\\u9fffA-Za-z0-9])"),"gi");',
       'html=html.replace(re3,function(m){nPlink++;changedThis=true;return \'<a class="plink" href="#person-\'+encodeURIComponent(nm)+\'" data-nm="\'+esc(nm)+\'">\'+m+"</a>";});',
-      'html=html.replace(/\\u0000(\\d+)\\u0000/g,function(mm,i){return anchors[+i];});',
+      'html=html.replace(/\\uE000(\\d+)\\uE000/g,function(mm,i){return anchors[+i];});',
       'return false;',
       '});',
       'return html;',
@@ -428,10 +428,10 @@
           var hay = isCN ? html : htmlLower, needle = isCN ? nm : nm.toLowerCase();
           if (hay.indexOf(needle) < 0) return false;
           var anchors = [];
-          html = html.replace(/<a\b[^>]*>[\s\S]*?<\/a>/g, function (a) { anchors.push(a); return '\u0000' + (anchors.length - 1) + '\u0000'; });
+          html = html.replace(/<a\b[^>]*>[\s\S]*?<\/a>/g, function (a) { anchors.push(a); return '\uE000' + (anchors.length - 1) + '\uE000'; });
           var re3 = new RegExp(nm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + (/[\u4e00-\u9fff]/.test(nm) ? '' : '(?![\\u4e00-\\u9fffA-Za-z0-9])'), 'gi');
           html = html.replace(re3, function (m) { nPlink2++; changedThis = true; return '<a class="plink" href="#person-' + encodeURIComponent(nm) + '" data-nm="' + esc(nm) + '">' + m + '</a>'; });
-          html = html.replace(/\u0000(\d+)\u0000/g, function (mm, i) { return anchors[+i]; });
+          html = html.replace(/\uE000(\d+)\uE000/g, function (mm, i) { return anchors[+i]; });
           return false;
         });
         if (changedThis) {
@@ -601,7 +601,7 @@
     if (btnTl) btnTl.addEventListener('click', function () {
       var host = tlPanel.querySelector('#tlView');
       if (!host.dataset.built) {
-        var ks = Object.keys(years).sort();
+        var ks = Object.keys(years).sort(function (a, b) { return a.localeCompare(b); });
         var html = '';
         ks.forEach(function (y) {
           html += '<div class="yr"><b>' + y + '</b><ul>';
@@ -651,7 +651,7 @@
     vols.forEach(function (v) {
       var cs = [].slice.call(v.querySelectorAll('h3.chapter[id]'));
       cs.forEach(function (c, i) {
-        if (parseInt((c.id.match(/-ch-(\d+)$/) || [0, 0])[1], 10) !== i + 1) checks.push(['章号连续', v.id]);
+        if (Number.parseInt((c.id.match(/-ch-(\d+)$/) || [0, 0])[1], 10) !== i + 1) checks.push(['章号连续', v.id]);
         var ul = c.nextElementSibling; if (!ul || !ul.classList || !ul.classList.contains('sections')) return;
         var chNo = (c.id.match(/-ch-(\d+)$/) || [0, 0])[1];
         /* 2026-11-06（ADR-0020）：:scope > li 只数节——嵌套小节 ul 不再使索引偏移误报。 */
@@ -740,13 +740,18 @@
     /* O-3 修正（2026-10-11）：data-opt-ready=1 的语义须为“plink 注入亦已完成”——
        Worker 异步化后若不门控，冷载实测 ready 早于 plink 套用（ready=1 时 plink=0），
        full_matrix 移动端 412x915 三组合断言读空。异步门控恢复基线语义。 */
-    (__plinkDone || Promise.resolve()).then(function () {
+    Promise.resolve(__plinkDone).then(function () {
       __LB.decorateDialogs();
       __waitStable(300, function () {
 
         try { window.dispatchEvent(new Event("resize")); } catch (e) {}
         document.documentElement.setAttribute("data-opt-ready", "1");
       });
+    }).catch(function (err) {
+      if (window.console && console.warn) console.warn(U("diag.r3"), err);
+      document.documentElement.setAttribute("data-opt-ready", "1");
     });
+  }).catch(function (err) {
+    if (window.console && console.warn) console.warn(U("diag.r3"), err);
   });
 })();

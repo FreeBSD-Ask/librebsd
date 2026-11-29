@@ -28,6 +28,8 @@
 | `标准基线与文档治理差距-20261114.md` | 2026-11-14 标准先行基线：20 项标准四问抽取、实测差距、裁定与例外登记 |
 | `Mimosa深扫分析与处置-20261128.md` | Mimosa 全树深扫（2 168 条命中）的五档判定、5 处修复与覆盖缺口披露；附逐条台账 |
 | `Mimosa深扫处置台账-20261128.tsv` | 2 168 条命中逐条处置：finding_id／severity／class／path／line／verdict／category／rationale，未分类 0 |
+| `安全工具补充扫描与处置-20261128.md` | Semgrep 全量补扫（212 条唯一命中）＋SonarQube Secrets 实测＋Claude Security 不可用登记；2 处新修复，附台账 |
+| `Semgrep处置台账-20261128.tsv` | Semgrep 212 条命中逐条处置：path／line／check_id／severity／verdict／category／rationale，未分类 0 |
 | `全链路规格/` | 线级全链路 spec：`F1-F4-全链路规格.md`、`H1-H4-全链路规格.md`、`重构2026-全链路规格.md` |
 
 ## ADR 索引
@@ -56,6 +58,8 @@
 | ADR-0020 | [大纲第四级（小节）结构、targets 注册与卷批并行合并器](ADR/ADR-0020-大纲第四级结构与卷批并行合并器.md) | 已接受 | 2026-11-06 | 2027-02-06 |
 | ADR-0021 | [目录页部署采用 VitePress：装配产物零修改直出 GitHub Pages](ADR/ADR-0021-目录页部署采用VitePress装配产物零修改直出.md) | 已接受 | 2026-11-19 | 2027-02-19 |
 | ADR-0022 | [目录页数据层 persons 段真值归位：catalog.json 改为人物真值库的派生投影](ADR/ADR-0022-目录页数据层persons段真值归位派生化.md) | 已接受 | 2026-11-21 | 2027-02-21 |
+| ADR-0023 | [SonarCloud 静态分析接入：内建 Sonar way 门、代码面取源与覆盖率留白](ADR/ADR-0023-SonarCloud静态分析接入与覆盖率留白.md) | 已接受 | 2026-11-29 | 2027-02-28 |
+| ADR-0024 | [目录页 JSON-LD 转义与备份归档解包过滤：两项安全加固的威胁模型与判据](ADR/ADR-0024-目录页JSON-LD转义与备份归档解包过滤.md) | 已接受 | 2026-11-29 | 2027-02-28 |
 
 新增 ADR 时：编号取现有最大值加一；文件名 `ADR-00NN-<中文短题>.md`；本表同步增行；若替代旧 ADR，在双方状态中写明替代关系。
 

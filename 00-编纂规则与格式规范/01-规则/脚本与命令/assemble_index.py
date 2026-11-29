@@ -438,6 +438,16 @@ def data_uri(path, mime):
     return "data:%s;base64,%s" % (mime, base64.b64encode(path.read_bytes()).decode("ascii"))
 
 
+def _escape_script_json(text):
+    """`<script>` 内嵌 JSON 的 `</` 转义：防数据里的 `</script` 提前闭合元素。
+
+    JSON 字符串中 `\\/` 与 `/` 等价（RFC 8259），故对 JSON 语义无损；只替换 `</`
+    而不动其余 `/`，保持非结束标签的原文可读。JSON-LD 的 hasPart 卷名与 UI 文案
+    都可能由数据注入，二者同口径（2026-11-28 补）。
+    """
+    return text.replace("</", "<\\/")
+
+
 def assemble():
     tpl = read(TPL)
     # 非正文文案层（2026-09-30 立）：先替换 {{UI:<键>}}，再走度量替换，
@@ -492,7 +502,9 @@ def assemble():
         "THEME_JS": read(THEME_JS).strip("\n"),
         "CSS_FORMAT": read(DOC_CSS).strip("\n"),
         "CSS_MODERN": read(MODERN_CSS).strip("\n"),
-        "JSONLD": schema.strip("\n"),
+        # JSON-LD 与 UI_JSON 同属 <script> 内嵌 JSON：hasPart 的卷名由数据注入，
+        # 含 "</" 时会提前闭合 script 元素，故与 UI_JSON 同口径转义为 "<\/"（2026-11-28）。
+        "JSONLD": _escape_script_json(schema.strip("\n")),
         "TOC_STATIC_LEFT": _toc_l,
         "TOC_STATIC_RIGHT": _toc_r,
         "OUTLINE": body,
@@ -503,8 +515,8 @@ def assemble():
         "FAVICON": data_uri(BRAND_FAVICON, "image/x-icon"),
         "TOUCH_ICON": data_uri(BRAND_TOUCH, "image/png"),
         # 非正文文案层 → 行为层运行时映射（同一真相源；"</" 须转义为 "<\/"）
-        "UI_JSON": json.dumps(_ui_runtime, ensure_ascii=False, separators=(",", ":"))
-                   .replace("</", "<\\/"),
+        "UI_JSON": _escape_script_json(
+            json.dumps(_ui_runtime, ensure_ascii=False, separators=(",", ":"))),
     }
     for k, v in subs.items():
         if ("{{%s}}" % k) not in tpl:
@@ -568,7 +580,7 @@ def cmd_check():
 
 
 def cmd_selftest():
-    """数据块归一判据的非空自检（三例）：同载荷异压缩流判同／异载荷判不同／无块文本原样返回。"""
+    """非空自检：数据块归一三例＋JSON-LD／UI 文案的 `</` 转义正负路径三例。"""
     payload = b'{"persons":[1,2,3],"refs":{"1":"x"},"revs":[]}'
     low, high = gzip.compress(payload, 9, mtime=0), gzip.compress(payload, 1, mtime=0)
     other = gzip.compress(payload.replace(b"1,2,3", b"1,2,4"), 9, mtime=0)
@@ -590,6 +602,19 @@ def cmd_selftest():
          _blob_canon(wrap(low)) == _blob_canon(wrap(high))),
         ("异载荷判不同（真漂移照拦）", _blob_canon(wrap(low)) != _blob_canon(wrap(other))),
         ("未含数据块文本原样返回", _blob_canon("abc") == "abc"),
+    ]
+    # JSON-LD／UI 文案的 `</` 转义：正路径（普通 JSON 不动）＋负路径（载荷里的
+    # `</script>` 必须变成 `<\/script>`，迷你 script 块只剩 1 个真实结束标签）。
+    inject = '{"hasPart":[{"name":"x</script><img src=x onerror=alert(1)>"}]}'
+    escaped = _escape_script_json(inject)
+    block = '<script type="application/ld+json">%s</script>' % escaped
+    cases += [
+        ("JSON-LD：</script> 转义为 <\\/script>（载荷不再含结束标签）",
+         "<\\/script>" in escaped and "</script>" not in escaped),
+        ("JSON-LD：普通 JSON 原样（无 </ 时不改写）",
+         _escape_script_json('{"a":"b/c"}') == '{"a":"b/c"}'),
+        ("JSON-LD：迷你 script 块只保留 1 个真实 </script>",
+         block.count("</script>") == 1),
     ]
     bad = [c for c in cases if not c[1]]
     for label, ok in cases:
