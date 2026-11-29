@@ -1,0 +1,86 @@
+db_name	db_path	table_name	status	reason	reserved_until	retired_at	ddl_archived	source_ref
+aic7xxx	03-原始史料库/11-邮件列表史料/01-freebsd/db/aic7xxx.duckdb	ingest_log	reserved	邮件入库审计表；增量入库时按需写入，保留待用	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+cu	03-原始史料库/11-邮件列表史料/01-freebsd/db/cu.duckdb	ingest_log	reserved	邮件入库审计表；增量入库时按需写入，保留待用	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+dev-reviews	03-原始史料库/11-邮件列表史料/01-freebsd/db/dev-reviews.duckdb	ingest_log	reserved	邮件入库审计表；增量入库时按需写入，保留待用	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+freebsd-accessibility	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-accessibility.duckdb	ingest_log	reserved	邮件入库审计表；增量入库时按需写入，保留待用	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+freebsd-ada	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-ada.duckdb	ingest_log	reserved	邮件入库审计表；增量入库时按需写入，保留待用	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+freebsd-enterprisewg	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-enterprisewg.duckdb	ingest_log	reserved	邮件入库审计表；增量入库时按需写入，保留待用	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+freebsd-errata-notifications	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-errata-notifications.duckdb	ingest_log	reserved	邮件入库审计表；增量入库时按需写入，保留待用	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+freebsd-go	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-go.duckdb	ingest_log	reserved	邮件入库审计表；增量入库时按需写入，保留待用	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+freebsd-ocaml	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-ocaml.duckdb	ingest_log	reserved	邮件入库审计表；增量入库时按需写入，保留待用	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+freebsd-reproducibility	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-reproducibility.duckdb	ingest_log	reserved	邮件入库审计表；增量入库时按需写入，保留待用	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+netbsd-advocacy	03-原始史料库/11-邮件列表史料/02-netbsd/db/netbsd-advocacy.duckdb	ingest_log	reserved	邮件入库审计表；增量入库时按需写入，保留待用	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+netbsd-announce	03-原始史料库/11-邮件列表史料/02-netbsd/db/netbsd-announce.duckdb	ingest_log	reserved	邮件入库审计表；增量入库时按需写入，保留待用	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+netbsd-bugs	03-原始史料库/11-邮件列表史料/02-netbsd/db/netbsd-bugs.duckdb	ingest_log	reserved	邮件入库审计表；增量入库时按需写入，保留待用	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+netbsd-desktop	03-原始史料库/11-邮件列表史料/02-netbsd/db/netbsd-desktop.duckdb	ingest_log	reserved	邮件入库审计表；增量入库时按需写入，保留待用	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+netbsd-syzbot	03-原始史料库/11-邮件列表史料/02-netbsd/db/netbsd-syzbot.duckdb	ingest_log	reserved	邮件入库审计表；增量入库时按需写入，保留待用	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+pkgsrc-bugs	03-原始史料库/11-邮件列表史料/02-netbsd/db/pkgsrc-bugs.duckdb	ingest_log	reserved	邮件入库审计表；增量入库时按需写入，保留待用	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+pkgsrc-users	03-原始史料库/11-邮件列表史料/02-netbsd/db/pkgsrc-users.duckdb	ingest_log	reserved	邮件入库审计表；增量入库时按需写入，保留待用	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+pkgsrc-wip-review	03-原始史料库/11-邮件列表史料/02-netbsd/db/pkgsrc-wip-review.duckdb	ingest_log	reserved	邮件入库审计表；增量入库时按需写入，保留待用	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+port-amd64	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-amd64.duckdb	ingest_log	reserved	邮件入库审计表；增量入库时按需写入，保留待用	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+port-amiga	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-amiga.duckdb	ingest_log	reserved	邮件入库审计表；增量入库时按需写入，保留待用	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+port-amigappc	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-amigappc.duckdb	ingest_log	reserved	邮件入库审计表；增量入库时按需写入，保留待用	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+port-arc	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-arc.duckdb	ingest_log	reserved	邮件入库审计表；增量入库时按需写入，保留待用	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+port-arm	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-arm.duckdb	ingest_log	reserved	邮件入库审计表；增量入库时按需写入，保留待用	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+port-macppc	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-macppc.duckdb	ingest_log	reserved	邮件入库审计表；增量入库时按需写入，保留待用	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+port-mips	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-mips.duckdb	ingest_log	reserved	邮件入库审计表；增量入库时按需写入，保留待用	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+port-mipsco	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-mipsco.duckdb	ingest_log	reserved	邮件入库审计表；增量入库时按需写入，保留待用	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+port-mvme68k	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-mvme68k.duckdb	ingest_log	reserved	邮件入库审计表；增量入库时按需写入，保留待用	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+port-sparc64	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-sparc64.duckdb	ingest_log	reserved	邮件入库审计表；增量入库时按需写入，保留待用	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+port-sun2	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-sun2.duckdb	ingest_log	reserved	邮件入库审计表；增量入库时按需写入，保留待用	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+port-sun3	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-sun3.duckdb	ingest_log	reserved	邮件入库审计表；增量入库时按需写入，保留待用	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+port-vax	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-vax.duckdb	ingest_log	reserved	邮件入库审计表；增量入库时按需写入，保留待用	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+regional-helsinki	03-原始史料库/11-邮件列表史料/02-netbsd/db/regional-helsinki.duckdb	ingest_log	reserved	邮件入库审计表；增量入库时按需写入，保留待用	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+tech-misc	03-原始史料库/11-邮件列表史料/02-netbsd/db/tech-misc.duckdb	ingest_log	reserved	邮件入库审计表；增量入库时按需写入，保留待用	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+tech-multimedia	03-原始史料库/11-邮件列表史料/02-netbsd/db/tech-multimedia.duckdb	ingest_log	reserved	邮件入库审计表；增量入库时按需写入，保留待用	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+tech-net	03-原始史料库/11-邮件列表史料/02-netbsd/db/tech-net.duckdb	ingest_log	reserved	邮件入库审计表；增量入库时按需写入，保留待用	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+tech-perform	03-原始史料库/11-邮件列表史料/02-netbsd/db/tech-perform.duckdb	ingest_log	reserved	邮件入库审计表；增量入库时按需写入，保留待用	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+tech-pkg	03-原始史料库/11-邮件列表史料/02-netbsd/db/tech-pkg.duckdb	ingest_log	reserved	邮件入库审计表；增量入库时按需写入，保留待用	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+tech-ports	03-原始史料库/11-邮件列表史料/02-netbsd/db/tech-ports.duckdb	ingest_log	reserved	邮件入库审计表；增量入库时按需写入，保留待用	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+tech-repository	03-原始史料库/11-邮件列表史料/02-netbsd/db/tech-repository.duckdb	ingest_log	reserved	邮件入库审计表；增量入库时按需写入，保留待用	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+tech-security	03-原始史料库/11-邮件列表史料/02-netbsd/db/tech-security.duckdb	ingest_log	reserved	邮件入库审计表；增量入库时按需写入，保留待用	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+tech-smp	03-原始史料库/11-邮件列表史料/02-netbsd/db/tech-smp.duckdb	ingest_log	reserved	邮件入库审计表；增量入库时按需写入，保留待用	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+tech-toolchain	03-原始史料库/11-邮件列表史料/02-netbsd/db/tech-toolchain.duckdb	ingest_log	reserved	邮件入库审计表；增量入库时按需写入，保留待用	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+tech-userlevel	03-原始史料库/11-邮件列表史料/02-netbsd/db/tech-userlevel.duckdb	ingest_log	reserved	邮件入库审计表；增量入库时按需写入，保留待用	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+dslinux_persons	03-原始史料库/11-邮件列表史料/05-linux-kernel/mining/05-数据库/dslinux_persons.duckdb	term	reserved	术语索引设计位；待术语表落地	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+usenet_mail	03-原始史料库/11-邮件列表史料/07-usenet/duckdb/usenet_mail.duckdb	ingest_log	reserved	邮件入库审计表；增量入库时按需写入，保留待用	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+bsd-conferences-youtube	03-原始史料库/14-播客史料/bsd-conferences-youtube.duckdb	citations	reserved	播客 0 集库；T7 标记 pending_ingest，90 日复核	2027-02-28		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+bsd-conferences-youtube	03-原始史料库/14-播客史料/bsd-conferences-youtube.duckdb	episodes	reserved	播客 0 集库；T7 标记 pending_ingest，90 日复核	2027-02-28		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+bsd-conferences-youtube	03-原始史料库/14-播客史料/bsd-conferences-youtube.duckdb	outline_mappings	reserved	播客大纲映射表；卷册映射落地时启用	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+bsd-conferences-youtube	03-原始史料库/14-播客史料/bsd-conferences-youtube.duckdb	segments	reserved	播客 0 集库；T7 标记 pending_ingest，90 日复核	2027-02-28		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+bsd-conferences-youtube	03-原始史料库/14-播客史料/bsd-conferences-youtube.duckdb	source_info	reserved	播客 0 集库；T7 标记 pending_ingest，90 日复核	2027-02-28		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+bsd-conferences-youtube	03-原始史料库/14-播客史料/bsd-conferences-youtube.duckdb	transcripts	reserved	播客 0 集库；T7 标记 pending_ingest，90 日复核	2027-02-28		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+bsdtalk	03-原始史料库/14-播客史料/bsdtalk.duckdb	outline_mappings	reserved	播客大纲映射表；卷册映射落地时启用	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+floss-weekly	03-原始史料库/14-播客史料/floss-weekly.duckdb	outline_mappings	reserved	播客大纲映射表；卷册映射落地时启用	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+freebsd-fridays	03-原始史料库/14-播客史料/freebsd-fridays.duckdb	citations	reserved	播客 0 集库；T7 标记 pending_ingest，90 日复核	2027-02-28		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+freebsd-fridays	03-原始史料库/14-播客史料/freebsd-fridays.duckdb	episodes	reserved	播客 0 集库；T7 标记 pending_ingest，90 日复核	2027-02-28		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+freebsd-fridays	03-原始史料库/14-播客史料/freebsd-fridays.duckdb	outline_mappings	reserved	播客大纲映射表；卷册映射落地时启用	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+freebsd-fridays	03-原始史料库/14-播客史料/freebsd-fridays.duckdb	segments	reserved	播客 0 集库；T7 标记 pending_ingest，90 日复核	2027-02-28		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+freebsd-fridays	03-原始史料库/14-播客史料/freebsd-fridays.duckdb	source_info	reserved	播客 0 集库；T7 标记 pending_ingest，90 日复核	2027-02-28		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+freebsd-fridays	03-原始史料库/14-播客史料/freebsd-fridays.duckdb	transcripts	reserved	播客 0 集库；T7 标记 pending_ingest，90 日复核	2027-02-28		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+freebsd-office-hours	03-原始史料库/14-播客史料/freebsd-office-hours.duckdb	citations	reserved	播客 0 集库；T7 标记 pending_ingest，90 日复核	2027-02-28		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+freebsd-office-hours	03-原始史料库/14-播客史料/freebsd-office-hours.duckdb	episodes	reserved	播客 0 集库；T7 标记 pending_ingest，90 日复核	2027-02-28		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+freebsd-office-hours	03-原始史料库/14-播客史料/freebsd-office-hours.duckdb	outline_mappings	reserved	播客大纲映射表；卷册映射落地时启用	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+freebsd-office-hours	03-原始史料库/14-播客史料/freebsd-office-hours.duckdb	segments	reserved	播客 0 集库；T7 标记 pending_ingest，90 日复核	2027-02-28		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+freebsd-office-hours	03-原始史料库/14-播客史料/freebsd-office-hours.duckdb	source_info	reserved	播客 0 集库；T7 标记 pending_ingest，90 日复核	2027-02-28		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+freebsd-office-hours	03-原始史料库/14-播客史料/freebsd-office-hours.duckdb	transcripts	reserved	播客 0 集库；T7 标记 pending_ingest，90 日复核	2027-02-28		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+nerding-out-with-victor	03-原始史料库/14-播客史料/nerding-out-with-victor.duckdb	outline_mappings	reserved	播客大纲映射表；卷册映射落地时启用	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+software-engineering-daily	03-原始史料库/14-播客史料/software-engineering-daily.duckdb	outline_mappings	reserved	播客大纲映射表；卷册映射落地时启用	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+the-changelog	03-原始史料库/14-播客史料/the-changelog.duckdb	outline_mappings	reserved	播客大纲映射表；卷册映射落地时启用	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+youtube	03-原始史料库/14-播客史料/youtube.duckdb	outline_mappings	reserved	播客大纲映射表；卷册映射落地时启用	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+causal_graph	04-现代研究文献/causal_graph.duckdb	causal_arrow_evidence	reserved	空设计原型；保留以维持 claimdb_guard G1 基线，待建设或专项退役	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+causal_graph	04-现代研究文献/causal_graph.duckdb	causal_arrow_status_log	reserved	空设计原型；保留以维持 claimdb_guard G1 基线，待建设或专项退役	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+causal_graph	04-现代研究文献/causal_graph.duckdb	causal_counterfactual	reserved	空设计原型；保留以维持 claimdb_guard G1 基线，待建设或专项退役	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+causal_graph	04-现代研究文献/causal_graph.duckdb	chain_cross_ref	reserved	空设计原型；保留以维持 claimdb_guard G1 基线，待建设或专项退役	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+historical_claims	04-现代研究文献/historical_claims.duckdb	claim_entity	reserved	五层模型 L4/L5 设计位；被 06a-史学数据库DDL.sql 与 audit_databases.py 引用，未实现	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+historical_claims	04-现代研究文献/historical_claims.duckdb	claim_relation	reserved	五层模型 L4/L5 设计位；被 06a-史学数据库DDL.sql 与 audit_databases.py 引用，未实现	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+historical_claims	04-现代研究文献/historical_claims.duckdb	controversy_position	reserved	五层模型 L4/L5 设计位；被 06a-史学数据库DDL.sql 与 audit_databases.py 引用，未实现	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+historical_claims	04-现代研究文献/historical_claims.duckdb	cross_ref	reserved	五层模型 L4/L5 设计位；被 06a-史学数据库DDL.sql 与 audit_databases.py 引用，未实现	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+historical_claims	04-现代研究文献/historical_claims.duckdb	interp_claim	reserved	五层模型 L4/L5 设计位；被 06a-史学数据库DDL.sql 与 audit_databases.py 引用，未实现	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+historical_claims	04-现代研究文献/historical_claims.duckdb	interp_evidence	reserved	五层模型 L4/L5 设计位；被 06a-史学数据库DDL.sql 与 audit_databases.py 引用，未实现	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+historical_claims	04-现代研究文献/historical_claims.duckdb	interpretation	reserved	五层模型 L4/L5 设计位；被 06a-史学数据库DDL.sql 与 audit_databases.py 引用，未实现	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+historical_claims	04-现代研究文献/historical_claims.duckdb	narrative_citation	reserved	五层模型 L4/L5 设计位；被 06a-史学数据库DDL.sql 与 audit_databases.py 引用，未实现	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+historical_claims	04-现代研究文献/historical_claims.duckdb	narrative_unit	reserved	五层模型 L4/L5 设计位；被 06a-史学数据库DDL.sql 与 audit_databases.py 引用，未实现	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+fact_checks	07-事实核查记录/fact_checks.duckdb	blocks	reserved	事实核查块表；块级核查启用时写入	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+cankao_refs	08-核查报告与多轮复核/13-deepseek-cankao消解归档/cankao_refs.duckdb	review_log	reserved	参考文献复核日志；复核流程启用时写入	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
+mapping_unresolved	08-核查报告与多轮复核/重构2026/_prep_20260915/mapping_unresolved.duckdb	mapping_unresolved	reserved	56→240 映射未决存档库；已全部回填，保留审计凭证	2027-06-30		no	数据库逐库逐表分析-20261129 §10 D-16；任务书 §13.4 T4
