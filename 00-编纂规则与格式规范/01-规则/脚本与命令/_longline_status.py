@@ -1160,9 +1160,10 @@ def progress_report(res):
         print("%-46s %12s %12s" % ("  （闭环库比）", "%d/%d" % (m2["closed_libs"], m2["libs"]),
                                    "%.1f%%" % (m2["closed_libs"] / m2["libs"] * 100)))
     print("-" * 118)
+    _tot_pct = (tot_d / tot_n * 100) if tot_n else 0.0
     print("%-46s %12s %12s %9.2f%%" % ("合计（usenet 全库 ＋ mail2d）",
                                        "{:,}".format(tot_d), "{:,}".format(tot_n),
-                                       tot_d / tot_n * 100))
+                                       _tot_pct))
     print("%-46s %12s" % ("剩余待读", "{:,}".format(tot_n - tot_d)))
     print("  注：mail2d 覆盖数取自 `_report_today_total.py`（现跑）；其口径为"
           "「completed 库按全库计 ＋ 非闭环库按现存 spec 区间」（后者为**下界**）。")

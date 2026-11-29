@@ -209,26 +209,32 @@ def selftest():
             "# 1.1 Beta 起源\n")
         rows = scan(tmp)
         base, derived = build(rows, {})
-        assert len(base) == 1 and base["1"]["subs"] == ["1.1 beta起源"], base
-        assert "alpha" in base["1"]["keywords"] and "beta" in base["1"]["keywords"], derived
+        if not (len(base) == 1 and base["V01-C001"]["subs"] == ["1.1 beta起源"]):
+            raise AssertionError(base)
+        if not ("alpha" in base["V01-C001"]["keywords"] and "beta" in base["V01-C001"]["keywords"]):
+            raise AssertionError(derived)
 
         io.open(os.path.join(c1, "概述.md"), "w", encoding="utf-8", newline="\n").write(
             "# 第 1 章 Alpha 新史\n")
         d1 = diff(base, build(scan(tmp), base)[0])
-        assert any("题面" in x for x in d1), d1
+        if not any("题面" in x for x in d1):
+            raise AssertionError(d1)
 
         c2 = os.path.join(tmp, "第01卷-t", "第2章-b")
         os.makedirs(c2)
         io.open(os.path.join(c2, "概述.md"), "w", encoding="utf-8", newline="\n").write(
             "# 第 2 章 Gamma\n")
         d2 = diff(base, build(scan(tmp), base)[0])
-        assert any("新增章" in x for x in d2), d2
+        if not any("新增章" in x for x in d2):
+            raise AssertionError(d2)
 
         base2, _ = build(scan(tmp), base)
-        assert "2" in base2, base2
+        if "V01-C002" not in base2:
+            raise AssertionError(base2)
         shutil.rmtree(c2)
         d3 = diff(base2, build(scan(tmp), base2)[0])
-        assert any("消失章" in x for x in d3), d3
+        if not any("消失章" in x for x in d3):
+            raise AssertionError(d3)
         print("selftest: PASS（题面漂移／新增章／消失章三类均被捕获）")
         return 0
     except AssertionError as exc:

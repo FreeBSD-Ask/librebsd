@@ -43,7 +43,7 @@ jobs:
       # 版本钉定＝第九件本机验证通过的组合（4.62.1／1.2.0）：woff2 解析对版本敏感，
       # 浮动装新易让资产门禁在 CI 侧与本地判定漂移；升级须本地复跑第九件后再改此行。
       - name: 安装页面资产门禁依赖（fontTools==4.62.1＋brotli==1.2.0）
-        run: python -m pip install --disable-pip-version-check fonttools==4.62.1 brotli==1.2.0
+        run: "python -m pip install --disable-pip-version-check --only-binary=:all: fonttools==4.62.1 brotli==1.2.0"
 
       # 备份归档自检需要 duckdb 库（不连本地库文件，仅内存库与临时 parquet）。
       # 版本取仓库运行时基线 2.0.0（唯一声明源 01-规则/脚本与命令/duckdb-version-baseline.txt）；

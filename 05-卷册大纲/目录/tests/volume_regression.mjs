@@ -34,7 +34,7 @@ if (vi < 0 || !argv[vi + 1]) {
   console.error('用法：node tests/volume_regression.mjs --vol V01 [--headless]');
   process.exit(2);
 }
-const VOL_NO = parseInt(String(argv[vi + 1]).replace(/^[Vv]/, ''), 10);
+const VOL_NO = Number.parseInt(String(argv[vi + 1]).replace(/^[Vv]/, ''), 10);
 const HEADLESS = argv.includes('--headless');
 
 const CN = { 零: 0, 一: 1, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9 };
