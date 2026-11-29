@@ -30,7 +30,7 @@ INDEX_HEADING4_RE = re.compile(r"^####\s+(\d+)\.(\d+)\s")
 INDEX_HEADING3_RE = re.compile(r"^###\s+(\d+)\.(\d+)\s")
 
 GAP_HINT_RE = re.compile(r"(未出现|非拆分导致缺失|无此节号|原文件即无)")
-INTERVIEW_FILE_RE = re.compile(r"^采访录(\u003a|:)?", re.UNICODE)
+INTERVIEW_FILE_RE = re.compile(r"^采访录:?", re.UNICODE)
 
 MAX_CHAP = 157
 

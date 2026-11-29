@@ -76904,8 +76904,8 @@ function F(k, o) {
     }
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onLayoutChange);
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(onLayoutChange);
+    if (document.fonts && document.fonts.ready && typeof document.fonts.ready.then === "function") {
+      document.fonts.ready.then(onLayoutChange).catch(function () {});
     }
 
     var pendingInitialHash = false;
@@ -77688,7 +77688,7 @@ function F(k, o) {
     }
     try { localStorage.setItem("sme-fs", String(pct)); } catch (e) {}
     var rng = document.getElementById("fontRange");
-    if (rng && Math.abs(parseInt(rng.value, 10) - pct) > 0.1) rng.value = String(pct);
+    if (rng && Math.abs(Number.parseInt(rng.value, 10) - pct) > 0.1) rng.value = String(pct);
     var fv = document.getElementById("fontVal");
     if (fv) fv.textContent = Math.round(pct) + "%";
     var fb = document.getElementById("fontSizeToggle");
@@ -77717,13 +77717,13 @@ function F(k, o) {
   var fontRange = fontMenu.querySelector("#fontRange");
   if (fontRange) fontRange.addEventListener("input", function (e) {
     e.stopPropagation();
-    applyFontSize(parseInt(e.target.value, 10));
+    applyFontSize(Number.parseInt(e.target.value, 10));
   });
   /* 初始应用持久化字号 */
   (function () {
     var v = null; try { v = localStorage.getItem("sme-fs"); } catch (e) {}
-    var pct = parseInt(v, 10);
-    if (isNaN(pct)) pct = 100;
+    var pct = Number.parseInt(v, 10);
+    if (Number.isNaN(pct)) pct = 100;
     if (pct < 80) pct = 80; if (pct > 160) pct = 160;
     applyFontSize(pct);
     window.addEventListener("resize", function () { applyFontSize(curPct); });
@@ -77869,7 +77869,7 @@ function F(k, o) {
     var bad = [];
     vols.forEach(function (v) {
       var chs = Array.prototype.slice.call(v.querySelectorAll("h3.chapter[id]"));
-      var nums = chs.map(function (c) { return parseInt((c.id.match(/-ch-(\d+)$/) || [0, 0])[1], 10); });
+      var nums = chs.map(function (c) { return Number.parseInt((c.id.match(/-ch-(\d+)$/) || [0, 0])[1], 10); });
       nums.forEach(function (n, i) { if (n !== i + 1) bad.push(v.id + " 章号序列"); });
       chs.forEach(function (c) {
         var ul = c.nextElementSibling; if (!ul || !ul.classList || !ul.classList.contains("sections")) return;
@@ -77912,7 +77912,7 @@ function F(k, o) {
           var a = li.querySelector(":scope > .src a[data-xref]"); if (!a) return;
           var t = a.getAttribute("href").replace(/^#/, "").match(/^vol-(\d+)/);
           if (!t) return;
-          var vj = parseInt(t[1], 10);
+          var vj = Number.parseInt(t[1], 10);
           if (vj === vi) return;
           var k = Math.min(vi, vj) + "-" + Math.max(vi, vj);
           edges[k] = (edges[k] || 0) + 1;
@@ -77929,7 +77929,7 @@ function F(k, o) {
     var NFONT = isMobile ? 13 : 11;       // 节点数字字号
     var LINESIZE = isMobile ? 9 : 8;      // 每行最大字数
     var LINEGAP = isMobile ? 15 : 13;     // 行距
-    var NSZ = isMobile ? 10 : 10;         // 节点圆半径
+    var NSZ = 10;                         // 节点圆半径
     var NEWB = isMobile ? 2.0 : 1.4;      // 节点描边宽
     var LW = isMobile ? 1.6 : 0.6;        // leader 线宽
     var N = vols.length, pos = {}, ang = {}, labels = [];
@@ -78473,10 +78473,10 @@ function F(k, o) {
       'var hay=isCN?html:htmlLower,needle=isCN?nm:nm.toLowerCase();',
       'if(hay.indexOf(needle)<0)return false;',
       'var anchors=[];',
-      'html=html.replace(/<a\\b[^>]*>[\\s\\S]*?<\\/a>/g,function(a){anchors.push(a);return"\\u0000"+(anchors.length-1)+"\\u0000";});',
+      'html=html.replace(/<a\\b[^>]*>[\\s\\S]*?<\\/a>/g,function(a){anchors.push(a);return"\\uE000"+(anchors.length-1)+"\\uE000";});',
       'var re3=new RegExp(nm.replace(/[.*+?^${}()|[\\]\\\\]/g,"\\\\$&")+(/[\\u4e00-\\u9fff]/.test(nm)?"":"(?![\\\\u4e00-\\\\u9fffA-Za-z0-9])"),"gi");',
       'html=html.replace(re3,function(m){nPlink++;changedThis=true;return \'<a class="plink" href="#person-\'+encodeURIComponent(nm)+\'" data-nm="\'+esc(nm)+\'">\'+m+"</a>";});',
-      'html=html.replace(/\\u0000(\\d+)\\u0000/g,function(mm,i){return anchors[+i];});',
+      'html=html.replace(/\\uE000(\\d+)\\uE000/g,function(mm,i){return anchors[+i];});',
       'return false;',
       '});',
       'return html;',
@@ -78502,10 +78502,10 @@ function F(k, o) {
           var hay = isCN ? html : htmlLower, needle = isCN ? nm : nm.toLowerCase();
           if (hay.indexOf(needle) < 0) return false;
           var anchors = [];
-          html = html.replace(/<a\b[^>]*>[\s\S]*?<\/a>/g, function (a) { anchors.push(a); return '\u0000' + (anchors.length - 1) + '\u0000'; });
+          html = html.replace(/<a\b[^>]*>[\s\S]*?<\/a>/g, function (a) { anchors.push(a); return '\uE000' + (anchors.length - 1) + '\uE000'; });
           var re3 = new RegExp(nm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + (/[\u4e00-\u9fff]/.test(nm) ? '' : '(?![\\u4e00-\\u9fffA-Za-z0-9])'), 'gi');
           html = html.replace(re3, function (m) { nPlink2++; changedThis = true; return '<a class="plink" href="#person-' + encodeURIComponent(nm) + '" data-nm="' + esc(nm) + '">' + m + '</a>'; });
-          html = html.replace(/\u0000(\d+)\u0000/g, function (mm, i) { return anchors[+i]; });
+          html = html.replace(/\uE000(\d+)\uE000/g, function (mm, i) { return anchors[+i]; });
           return false;
         });
         if (changedThis) {
@@ -78675,7 +78675,7 @@ function F(k, o) {
     if (btnTl) btnTl.addEventListener('click', function () {
       var host = tlPanel.querySelector('#tlView');
       if (!host.dataset.built) {
-        var ks = Object.keys(years).sort();
+        var ks = Object.keys(years).sort(function (a, b) { return a.localeCompare(b); });
         var html = '';
         ks.forEach(function (y) {
           html += '<div class="yr"><b>' + y + '</b><ul>';
@@ -78821,7 +78821,12 @@ function F(k, o) {
         try { window.dispatchEvent(new Event("resize")); } catch (e) {}
         document.documentElement.setAttribute("data-opt-ready", "1");
       });
+    }).catch(function (err) {
+      if (window.console && console.warn) console.warn(U("diag.r3"), err);
+      document.documentElement.setAttribute("data-opt-ready", "1");
     });
+  }).catch(function (err) {
+    if (window.console && console.warn) console.warn(U("diag.r3"), err);
   });
 })();
 

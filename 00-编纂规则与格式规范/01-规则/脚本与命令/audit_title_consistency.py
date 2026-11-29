@@ -163,7 +163,7 @@ def _cn_vol(s):
         return (_CN_DIGIT.get(a, 1) if a else 1) * 10 + (_CN_DIGIT.get(b, 0) if b else 0)
     return _CN_DIGIT.get(s, 0)
 REVIEW_AI = ("图景", "维度", "对位", "坐标", "版图", "生态", "张力", "轨迹", "格局", "画像")
-PATTERN_TECH = re.compile(r"[A-Za-z]{2,}|POSIX|IEEE|ANSI|ISO|RFC|USENIX|ACM")
+PATTERN_TECH = re.compile(r"[A-Za-z]{2,}")
 STANDARD = re.compile(r"(IEEE\s*Std|POSIX|ISO/IEC|ANSI|RFC\s*\d+|USENIX)")
 YEAR_IN = re.compile(r"\d{4}")
 BAD_PAREN = re.compile(r"\(\s*\d{4}|\d{4}\s*\)")

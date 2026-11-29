@@ -114,7 +114,8 @@ const tMerge = Date.now()
 function fastCopy(from: string, to: string) {
   if (!existsSync(from)) return
   if (process.platform === 'win32') {
-    const r = spawnSync('robocopy', [from, to, '/E', '/MT:16', '/R:1', '/W:1', '/NFL', '/NDL', '/NJH', '/NJS'], { stdio: 'ignore' })
+    const robocopy = `${process.env.SystemRoot || 'C:\\Windows'}\\System32\\robocopy.exe`;
+    const r = spawnSync(robocopy, [from, to, '/E', '/MT:16', '/R:1', '/W:1', '/NFL', '/NDL', '/NJH', '/NJS'], { stdio: 'ignore' })
     if (r.status !== null && r.status >= 8) throw new Error(`robocopy ${from} → ${to} exit=${r.status}`)
     return
   }
@@ -151,7 +152,7 @@ function routeOf(rel: string): string {
   if (rel.endsWith('/index.html')) return `/${rel.slice(0, -'index.html'.length)}`
   return `/${rel.replace(/\.html$/, '')}`
 }
-const routes = htmlRels.map(routeOf).sort()
+const routes = htmlRels.map(routeOf).sort((a, b) => a.localeCompare(b))
 const urls = routes.map((r) => `  <url><loc>${origin}${r}</loc></url>`)
 writeFileSync(
   path.join(DIST, 'sitemap.xml'),

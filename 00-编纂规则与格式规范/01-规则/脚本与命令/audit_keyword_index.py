@@ -78,8 +78,7 @@ def check_dir(out_dir=ROOT, structure=True):
         problems.append(("A2", "meta.sections=%r，实有 %d" % (meta.get("sections"), len(secs))))
     if meta.get("chapters") != len(kw.get("chapters") or {}):
         problems.append(("A2", "meta.chapters 与章键数不符"))
-    if meta.get("subsections") != sum(len(r.get("themes") or []) >= 0 and r.get("subs", 0)
-                                       for r in secs.values()):
+    if meta.get("subsections") != sum(r.get("subs", 0) for r in secs.values()):
         problems.append(("A2", "meta.subsections 与节 subs 合计不符"))
     share = {}
     share_norm = {}

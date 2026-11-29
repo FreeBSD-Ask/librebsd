@@ -315,12 +315,12 @@ function linkVisible(link) {
   const zoomRes = await page.evaluate(() => {
     const t = document.querySelector('#optGraph text.graph-label');
     if (!t) return 'none';
-    const before = parseFloat(getComputedStyle(t).fontSize);
+    const before = Number.parseFloat(getComputedStyle(t).fontSize);
     t.dispatchEvent(new MouseEvent('click', { bubbles: true }));
-    const afterClick = parseFloat(getComputedStyle(t).fontSize);
+    const afterClick = Number.parseFloat(getComputedStyle(t).fontSize);
     const cls = t.classList.contains('zoomed');
     t.dispatchEvent(new MouseEvent('click', { bubbles: true }));
-    const afterClick2 = parseFloat(getComputedStyle(t).fontSize);
+    const afterClick2 = Number.parseFloat(getComputedStyle(t).fontSize);
     return { before, afterClick, cls, afterClick2 };
   });
   record('T7c 图谱点击放大/还原', zoomRes !== 'none' && zoomRes.afterClick > zoomRes.before && zoomRes.cls === true && zoomRes.afterClick2 === zoomRes.before, JSON.stringify(zoomRes));
@@ -434,9 +434,9 @@ function linkVisible(link) {
       const dr = document.getElementById('tocDrawer');
       const sc = document.querySelector('.toc-scrim');
       if (!bc || !dr) return { ok: false, why: 'missing' };
-      const zbc = parseInt(getComputedStyle(bc).zIndex) || 0;
-      const zdr = parseInt(getComputedStyle(dr).zIndex) || 0;
-      const zsc = sc ? (parseInt(getComputedStyle(sc).zIndex) || 0) : 0;
+      const zbc = Number.parseInt(getComputedStyle(bc).zIndex) || 0;
+      const zdr = Number.parseInt(getComputedStyle(dr).zIndex) || 0;
+      const zsc = sc ? (Number.parseInt(getComputedStyle(sc).zIndex) || 0) : 0;
       // 命中测试：面包屑中心处的最上层元素不应是面包屑自身（抽屉打开时）
       const r = bc.getBoundingClientRect();
       const el = document.elementFromPoint(r.x + Math.min(40, r.width / 2), r.y + r.height / 2);
@@ -590,7 +590,7 @@ function linkVisible(link) {
     const k = r[0] + SEP + r[1];
     csvChCnt[k] = (csvChCnt[k] || 0) + 1;
   });
-  const cntEq = (a, b) => { const ka = Object.keys(a).sort(), kb = Object.keys(b).sort();
+  const cntEq = (a, b) => { const ka = Object.keys(a).sort((x, y) => x.localeCompare(y)), kb = Object.keys(b).sort((x, y) => x.localeCompare(y));
     if (ka.length !== kb.length) return false;
     for (let i = 0; i < ka.length; i++) { if (ka[i] !== kb[i] || a[ka[i]] !== b[kb[i]]) return false; }
     return true; };

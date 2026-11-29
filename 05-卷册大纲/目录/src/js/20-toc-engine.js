@@ -359,8 +359,8 @@
     }
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onLayoutChange);
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(onLayoutChange);
+    if (document.fonts && document.fonts.ready && typeof document.fonts.ready.then === "function") {
+      document.fonts.ready.then(onLayoutChange).catch(function () {});
     }
 
     var pendingInitialHash = false;

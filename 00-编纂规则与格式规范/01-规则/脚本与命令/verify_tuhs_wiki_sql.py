@@ -233,6 +233,25 @@ def _parse_target(url: str) -> Tuple[str, str, int]:
     return parts.scheme, host, port
 
 
+# NAT64（RFC 6052 知名前缀 64:ff9b::/96、RFC 8215 本地前缀 64:ff9b:1::/48）与
+# 6to4（RFC 3056 2002::/16）把 IPv4 嵌在 IPv6 里；`is_global` 只看外层，需解嵌再判，
+# 否则 `64:ff9b::7f00:1` 这类地址会被当作全球地址放行。
+_EMBEDDED_V4_PREFIXES = (
+    ipaddress.ip_network("64:ff9b::/96"),
+    ipaddress.ip_network("64:ff9b:1::/48"),
+    ipaddress.ip_network("2002::/16"),
+)
+
+
+def _embedded_ipv4(addr: ipaddress.IPv6Address) -> Optional[ipaddress.IPv4Address]:
+    """抽取 NAT64／6to4 地址内嵌的 IPv4；非此类地址返回 None。"""
+    if addr in _EMBEDDED_V4_PREFIXES[0] or addr in _EMBEDDED_V4_PREFIXES[1]:
+        return ipaddress.IPv4Address(int(addr) & 0xFFFFFFFF)
+    if addr in _EMBEDDED_V4_PREFIXES[2]:
+        return ipaddress.IPv4Address((int(addr) >> 80) & 0xFFFFFFFF)
+    return None
+
+
 def _resolve_global(host: str, port: int, timeout: float) -> List[str]:
     """限时解析主机名，返回可连接的全局地址表；任一解析结果非全局即整体拒绝。
 
@@ -259,6 +278,10 @@ def _resolve_global(host: str, port: int, timeout: float) -> List[str]:
         addr = ipaddress.ip_address(str(info[4][0]).split("%", 1)[0])
         if not addr.is_global:
             raise SsrfBlocked(f"non_global_address:{addr}")
+        if isinstance(addr, ipaddress.IPv6Address):
+            embedded = _embedded_ipv4(addr)
+            if embedded is not None and not embedded.is_global:
+                raise SsrfBlocked(f"non_global_embedded:{embedded}")
         if str(addr) not in addresses:
             addresses.append(str(addr))
     if not addresses:
@@ -1168,6 +1191,18 @@ def selftest() -> int:
           (ssrf_rejection("http://[::1]/") or "").startswith("non_global_address:"))
     check("SSRF：畸形 IPv6 方括号按拒绝记录（不抛异常）",
           (ssrf_rejection("http://[::1/") or "").startswith("malformed_url:"))
+    check("SSRF：NAT64 知名前缀内嵌回环被拒",
+          (ssrf_rejection("http://[64:ff9b::7f00:1]/") or "").startswith("non_global_embedded:"))
+    check("SSRF：NAT64 本地前缀内嵌回环被拒",
+          ssrf_rejection("http://[64:ff9b:1::7f00:1]/") is not None)
+    check("SSRF：6to4 内嵌回环被拒",
+          ssrf_rejection("http://[2002:7f00:1::]/") is not None)
+    check("SSRF：内嵌 IPv4 解嵌（NAT64 本地前缀）",
+          _embedded_ipv4(ipaddress.ip_address("64:ff9b:1::7f00:1")) == ipaddress.ip_address("127.0.0.1"))
+    check("SSRF：内嵌 IPv4 解嵌（6to4）",
+          _embedded_ipv4(ipaddress.ip_address("2002:7f00:1::")) == ipaddress.ip_address("127.0.0.1"))
+    check("SSRF：NAT64 内嵌公网地址不误杀",
+          ssrf_rejection("http://[64:ff9b::808:808]/") is None)
     check("SSRF：端口非法被拒", ssrf_rejection("http://example.com:70000/") == "invalid_port")
 
     if not SCHEMA_SQL.exists():
