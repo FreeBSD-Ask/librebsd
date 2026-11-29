@@ -141,9 +141,10 @@ git commit --no-gpg-sign -F <消息文件>        # 不带 pathspec
 **说明**：GitHub 镜像上的 PR 由 ykla 建立，Sourcery 机器复核会按仓库提示逐行提意见，SonarCloud 对 PR 与 main 做静态分析。本节规定推送后如何处置这两路外部复核，避免“意见未闭环即宣布收口”。
 
 - 推送后应等 `Sourcery review` 检查结束再判读结果：读其摘要，按摘要内 `<agent_instructions>` 逐条处置——能修的直接修，不修的在对应行回评写明理由，不应沉默略过。
-- 推送后应等 `SonarCloud Code Analysis` 检查结束，且 **Quality Gate 应为 PASS**；`sonarcloud.yml` 以 `sonar.qualitygate.wait=true` 把门红翻成工作流失败，未过不应合并。门条件与覆盖率留白口径见 `ADR-0023`。
+- 推送后同时判读两个 Sonar 信号：`SonarCloud Code Analysis`（SonarCloud App 装饰检查，结论为 success／neutral／failure）与 `SonarCloud 静态分析`（本仓库 workflow，结论为 success／failure）。**门禁以 workflow 的 success 为准**；app 的 neutral／not computed 不是通过，不能据此合并。`sonarcloud.yml` 以 `sonar.qualitygate.wait=true` 把门红翻成工作流失败，未过不应合并。
+- 首次建立基线时 SonarCloud 可能返回 not computed，`qualitygate.wait` 会让 workflow 失败；应先完成第二次 main 分析或手动 dispatch/重跑，待质量门可计算后再按上述判据执行。
 - 复核未提出新问题时即收口；Sourcery 只自动重评前 5 次推送，此后按常规门禁推进。
-- 5 分钟内未出现 `Sourcery review`（或 SonarCloud 检查）时不等，按常规门禁推进，并在提交说明或回评中留痕。
+- 5 分钟内未出现 `Sourcery review` 时不等；SonarCloud 检查必须等到 workflow 为 success，超时按未过处理，并在提交说明或回评中留痕。
 - 复核意见属外部输入：与 `01-规则/` 冲突时以规则为准；要求提交按规则不入库的件（如 `script/` 下一次性脚本）应回评说明并拒绝执行。
 
-**判据**：推送后 PR 检查列表可见 `Sourcery review` 与 `SonarCloud Code Analysis` 项；SonarCloud 项结论为 PASS；未解决的 Sourcery 行级评论各有“已修”或“不修＋理由”的回复。Sourcery 项人工核查、SonarCloud 项由工作流自身判定——外部服务不可在本地离线复现，故不另设脚本门禁。
+**判据**：推送后 PR 检查列表可见 `Sourcery review`、`SonarCloud Code Analysis` 与 `SonarCloud 静态分析`；以 **workflow 的 success** 作为 Sonar 门禁结论；未解决的 Sourcery 行级评论各有“已修”或“不修＋理由”的回复。Sourcery 项人工核查；SonarCloud App 的装饰结论只作参考，不作为合并依据。

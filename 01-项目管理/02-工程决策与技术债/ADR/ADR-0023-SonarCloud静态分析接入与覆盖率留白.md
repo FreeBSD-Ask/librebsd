@@ -24,12 +24,12 @@
 
 - 能力：PR 与 main 都有独立静态分析结论，`SonarCloud Code Analysis` 检查成为可见门；Python／JS／CSS／HTML 的可靠性、安全热点、重复率与可维护性评级进入机器判据。
 - 受益者：维护者与评审者；后续安全线（Mimosa／Semgrep）可与 Sonar 结论交叉。
-- 验证方式：`gh pr checks`／`gh api repos/.../commits/<sha>/check-runs` 可见 `SonarCloud Code Analysis`；`sonar api GET /api/qualitygates/project_status` 返回 `status=OK`。
+- 验证方式：`gh pr checks`／`gh api repos/.../commits/<sha>/check-runs` 同时可见 `SonarCloud Code Analysis`（App 装饰）与 `SonarCloud 静态分析`（workflow）；**以 workflow 的 success 作为门禁结论**，App 的 neutral／not computed 不算通过。PR 的 `/api/qualitygates/project_status` 应为 `OK`；main 首次分析为 `not computed`，完成第二次分析或手动 dispatch/重跑后才可计算。
 
 ## 4. 负面
 
 - 成本：每次 push／PR 增加约 2—5 分钟分析；SonarCloud 免费版仅内建门，无法按项目调整条件；`sonar.qualitygate.wait=true` 会让门红直接表现为工作流失败。
-- 风险：①免费版对自定义门的限制使“覆盖率留白”只能靠 `sonar.coverage.exclusions` 表达，若日后误删该行，存量无测试代码会让新代码覆盖率判据恒红；②`sonar.sources=.` 会把一次性脚本与历史工具一并纳入，存量问题形成基线噪声；③`SONAR_TOKEN` 是 Analysis 权限凭据，轮换与撤销需人工跟进。
+- 风险：①免费版对自定义门的限制使“覆盖率留白”只能靠 `sonar.coverage.exclusions` 表达，若日后误删该行，存量无测试代码会让新代码覆盖率判据恒红；GitHub check 摘要中的 `0.0% Coverage on New Code` 是“未采集”而非“达标通过”，判读时须结合本 ADR；②`sonar.sources=.` 会把一次性脚本与历史工具一并纳入，存量问题形成基线噪声（`script/**` 已在 `sonar.exclusions` 排除，ADR 早前“一并纳入”的表述按当前配置修正）；③`SONAR_TOKEN` 的实际 scope 未从仓库侧证实为独立 Analysis 权限，轮换与撤销需人工跟进；④fork PR 与 Dependabot PR 拿不到仓库 secret，工作流已显式跳过，不能把其 skipped 当作 Sonar 通过。
 - 存量债务：首次 main 分析实测 45 bug／189 漏洞／132 code smell（54 719 ncloc）；基线只把质量门的作用面限定为新增代码，不等于债务已清，偿还随各脚本线触碰时推进。
 - 边界：不替代 `ci.yml` 的离线门禁套件（Sonar 结果依赖外部服务，不可离线复现）；不承担文档语料（Markdown／TSV）的质量判定；不承担依赖漏洞（SCA 在当前计划不可用）。
 
@@ -78,9 +78,9 @@
 - 对手：误配置、令牌泄露、第三方 action 供应链篡改、外部服务不可用。
 - 攻击面：GitHub Actions 第三方 action、仓库 secret、SonarCloud SaaS 接口。
 - 信任边界：SonarCloud 服务侧执行分析；仓库侧只提供只读源码与 secret；工作流 `permissions` 仅 `contents: read` 与 `pull-requests: read`。
-- 现有控制：action 40 位 SHA 钉定；token 为 Analysis 权限最小 token；`sonar.qualitygate.wait=true` 使门红可见；排除项防止第三方与生成物进入分析面。
-- 残余风险：免费版门条件不可调；`SONAR_TOKEN` 需人工轮换；SonarCloud 规则集升级可能引入新告警。
-- 证据：PR check-run 的 `SonarCloud Code Analysis` 结论；`/api/qualitygates/project_status` 返回 `OK`；`gh secret list` 可见令牌名（值不可见）。
+- 现有控制：action 40 位 SHA 钉定；`SONAR_TOKEN` 仅放入仓库 secret，fork／Dependabot PR 跳过；`sonar.qualitygate.wait=true` 使门红可见；排除项防止第三方与生成物进入分析面。
+- 残余风险：免费版门条件不可调；`SONAR_TOKEN` 的实际 scope 未能从仓库侧证实为最小权限，需人工轮换与审计；SonarCloud 规则集升级可能引入新告警。
+- 证据：PR 的 `SonarCloud 静态分析` workflow 结论为 success、`SonarCloud Code Analysis` App 装饰为 success；`/api/qualitygates/project_status?pullRequest=<n>` 为 `OK`；main 首次分析为 `not computed`，重跑后转 success；`gh secret list` 可见令牌名（值不可见）。
 - 代价：每次分析 2—5 分钟；令牌管理与计划能力跟踪。
 - 失效条件：SonarCloud 计划升级／降级、GitHub App 断开、令牌撤销。
 
