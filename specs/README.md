@@ -1,0 +1,34 @@
+# specs 索引
+
+**性质**：`specs/` 的唯一索引与配对表。
+**规则**：`00-编纂规则与格式规范/01-规则/工程实践规则.md` §13（2026-11-29 立）。
+**门禁**：`00-编纂规则与格式规范/01-规则/脚本与命令/audit_spec_pairing.py`（第四十九件）。
+
+## 编号与配对规则
+
+- **号段**：`specs/<NNN>-<slug>/` 与建议书 `<NNN>-<标题>-<YYYYMMDD>.md` 共用三位编号；从 001 起连续，不跳号、不复用；作废保留号位并标 `retired`。
+- **历史豁免**：001—006 为 spec-only 历史件，建议书栏记 `—（历史豁免）`；自 007 起强制配对，不追溯改写。
+- **四件套**：`spec.md`／`plan.md`／`tasks.md`／`checklist.md` 为最小集，缺一即不成立；`research.md`、`data-model.md`、`contracts/` 等为可选扩展件。
+- **配对**：`spec.md` frontmatter 的 `recommendation:` 指向建议书；建议书头部“配对规格”指回 spec 包；任务书形态的 G0 文件与建议书同权，按同号配对。
+- **状态**：`draft` → `approved` → `in-progress` → `closed`／`retired`；建议书与 spec 状态应一致。
+- **落点**：建议书置 `01-项目管理/01-编纂规划与报告归档/`；spec 包置 `specs/`；不新增根目录。
+
+## 索引
+
+| 编号 | slug | 建议书 | 四件套 | 状态 | 备注 |
+| ---- | ---- | ------ | ------ | ---- | ---- |
+| 001 | oaa-f1f4-next-batch | —（历史豁免） | 齐 | 历史 | 原始输入见 `spec.md`；无 frontmatter |
+| 002 | dvd6-journal-db | —（历史豁免） | 齐 | 历史 | 含 `contracts/`、`data-model.md`、`quickstart.md`、`research.md` |
+| 003 | login-claim-outline | —（历史豁免） | 齐 | 历史 | 含 `final-report.md` 与扩展件 |
+| 004 | refactor2026-backlog-merge | —（历史豁免） | 齐 | 历史 | 含 `contracts/` 与扩展件 |
+| 005 | outline-landing-execution | —（历史豁免） | 齐 | 历史 | 含 `dryrun-20261024.md` 与扩展件 |
+| 006 | toolchain-db-standardization | —（历史豁免） | 齐 | 已收口 | 含 `BINDING.tsv`、`axiomatic/`、`subspecs/`、`deliverables/` |
+| 007 | project-structure-standardization | [007-项目结构标准化建议书-20261129.md](../01-项目管理/01-编纂规划与报告归档/007-项目结构标准化建议书-20261129.md) | 齐 | approved（v1.1；授权搬迁／改名／删除；不实施） | Phase 1—3 未启动；R14 仅授权 |
+| 008 | axiomatic-proof | [008-公理化证明任务书-20261130.md](../01-项目管理/01-编纂规划与报告归档/008-公理化证明任务书-20261130.md)（任务书形态） | 齐 | draft（待批） | 历史编纂公理化证明；008 编号不变；P1—P5 未启动 |
+
+## 维护口径
+
+- 新增 spec 包：先建目录与四件套，再补本表一行，最后跑第四十九件。
+- 改名或改状态：同批改本表与 `spec.md` frontmatter，跑第四十九件。
+- 作废：保留目录与号位，状态改 `retired`，本表备注写原因；不删号、不复用。
+- 本表由人工维护；第四十九件只读校验，不自动改写。

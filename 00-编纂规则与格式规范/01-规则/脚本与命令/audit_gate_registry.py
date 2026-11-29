@@ -332,6 +332,19 @@ REGISTRY = [
                 "B8 孤儿未入表／B9 one-shot 清单禁 tracked＋TTL 统计／B10 dashboard 计数一致／B11 两 TSV 直角引号 0",
          trigger="工具总表重生成后、新增或删除固定脚本后、每批收口（2026-11-28 立）",
          selftest="--selftest", in_tests_readme=False),
+    dict(no="第四十九件", script="00-编纂规则与格式规范/01-规则/脚本与命令/audit_spec_pairing.py",
+         kind="门禁（建议书—spec 配对，独立计数）",
+         object="specs/ 三位编号连续（N1）、四件套齐备（N2）、建议书同号配对（N3）、"
+                "frontmatter 必填（N4）、specs/README.md 索引双向覆盖（N5）、无游离目录（N6）、"
+                "建议书／任务书反向配对（N7）；001—006 历史豁免",
+         trigger="新增或修改建议书／specs 包后、每批收口（2026-11-29 立）",
+         selftest="--selftest", in_tests_readme=False),
+    dict(no="第五十件", script="00-编纂规则与格式规范/01-规则/脚本与命令/audit_rust_unsafe.py",
+         kind="门禁（Rust 编程约束，独立计数）",
+         object="自有 .rs 的 unsafe 关键字与 allow(unsafe_code)；注释／字符串／字符／raw string 不计；"
+                "零态（无 .rs）PASS；第三方依赖 unsafe 不在自有源码判据面",
+         trigger="新增或修改 Rust 源码、Rust 工具链、CodeQL Rust 后（2026-11-30 立）",
+         selftest="--selftest", in_tests_readme=False),
 ]
 
 
@@ -430,6 +443,8 @@ STAGE_MAP = {
     "verify_tuhs_wiki.py": "G4",
     "verify_tuhs_wiki_sql.py": "G4",
     "audit_tool_registry.py": "G5",
+    "audit_spec_pairing.py": "G1,G5",
+    "audit_rust_unsafe.py": "G3,G4",
 }
 
 
