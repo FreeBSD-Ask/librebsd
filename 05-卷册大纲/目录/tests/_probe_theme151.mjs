@@ -94,4 +94,7 @@ const FILE_URL = () => 'file:///' + path.resolve('index.html').replace(/\\/g, '/
   await page2.close();
   console.log(JSON.stringify(out, null, 1));
   await browser.close();
-})();
+})().catch(function (err) {
+  console.error(err);
+  process.exitCode = 1;
+});

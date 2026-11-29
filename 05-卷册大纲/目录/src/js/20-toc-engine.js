@@ -359,7 +359,7 @@
     }
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onLayoutChange);
-    if (document.fonts && document.fonts.ready && typeof document.fonts.ready.then === "function") {
+    if (document.fonts) {
       document.fonts.ready.then(onLayoutChange).catch(function () {});
     }
 
