@@ -24,6 +24,12 @@ concurrency:
 jobs:
   sonarcloud:
     name: SonarCloud 静态分析
+    # fork PR 与 Dependabot PR 拿不到仓库 secret，直接跑只会制造必红；
+    # 这两类 PR 由维护者在合并前/后手动 dispatch 分析。
+    if: >-
+      github.event_name != 'pull_request' ||
+      (github.event.pull_request.head.repo.full_name == github.repository &&
+       github.actor != 'dependabot[bot]')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -37,6 +43,10 @@ jobs:
         uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16  # v8.5.1
         with:
           # 根目录禁新建文件（AGENTS.md 红线 8），配置件放 .github/ 下由扫描器显式指定。
-          args: -Dproject.settings=.github/sonar-project.properties
+          # projectVersion 每次用提交 SHA：previous_version 新代码口径随分析推进，
+          # 不再永久锚定在首次基线。
+          args: >-
+            -Dproject.settings=.github/sonar-project.properties
+            -Dsonar.projectVersion=${{ github.sha }}
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
