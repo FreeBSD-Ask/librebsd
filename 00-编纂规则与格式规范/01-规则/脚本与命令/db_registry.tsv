@@ -1,5 +1,5 @@
 db_name	path	tables	rows	storage_version	bytes	note
-changelog	01-项目管理/00-变更记录/changelog.duckdb	3	3810	v2.0.0+	30420992	
+changelog	01-项目管理/00-变更记录/changelog.duckdb	3	3811	v2.0.0+	30683136	
 sacred_sources	02-sacred源材料/sacred_sources.duckdb	6	3985	v2.0.0+	4468736	
 phoronix_news	03-原始史料库/01-代码仓库史料/01-数据库本体/phoronix_news.duckdb	7	875	v2.0.0+	2109440	
 资料数据库	03-原始史料库/01-代码仓库史料/01-数据库本体/资料数据库.duckdb	10	44703	v2.0.0+	10235904	
@@ -309,12 +309,12 @@ sysd_val	03-原始史料库/11-邮件列表史料/05-linux-kernel/mining/05b-lkm
 outline_orphans	03-原始史料库/11-邮件列表史料/05-linux-kernel/mining/outline_orphans.duckdb	4	18785	v1.0.0+	9449472	
 other-bsd_mail	03-原始史料库/11-邮件列表史料/06-other-bsd/duckdb/other-bsd_mail.duckdb	4	5450	v2.0.0+	20983808	
 usenet_mail	03-原始史料库/11-邮件列表史料/07-usenet/duckdb/usenet_mail.duckdb	4	234622	v2.0.0+	790376448	
-bsd-conferences-youtube	03-原始史料库/14-播客史料/bsd-conferences-youtube.duckdb	9	9	v1.0.0+	1323008	
+bsd-conferences-youtube	03-原始史料库/14-播客史料/bsd-conferences-youtube.duckdb	9	9	v1.0.0+	1585152	
 bsd-now	03-原始史料库/14-播客史料/bsd-now.duckdb	8	621296	v1.0.0+	173289472	
 bsdtalk	03-原始史料库/14-播客史料/bsdtalk.duckdb	9	90338	v1.0.0+	29634560	
 floss-weekly	03-原始史料库/14-播客史料/floss-weekly.duckdb	9	550	v1.0.0+	4206592	
-freebsd-fridays	03-原始史料库/14-播客史料/freebsd-fridays.duckdb	9	9	v1.0.0+	1585152	
-freebsd-office-hours	03-原始史料库/14-播客史料/freebsd-office-hours.duckdb	9	9	v1.0.0+	1323008	
+freebsd-fridays	03-原始史料库/14-播客史料/freebsd-fridays.duckdb	9	9	v1.0.0+	2109440	
+freebsd-office-hours	03-原始史料库/14-播客史料/freebsd-office-hours.duckdb	9	9	v1.0.0+	1585152	
 nerding-out-with-victor	03-原始史料库/14-播客史料/nerding-out-with-victor.duckdb	9	579	v1.0.0+	4206592	
 software-engineering-daily	03-原始史料库/14-播客史料/software-engineering-daily.duckdb	9	72	v1.0.0+	4468736	
 the-changelog	03-原始史料库/14-播客史料/the-changelog.duckdb	9	518	v1.0.0+	4730880	
