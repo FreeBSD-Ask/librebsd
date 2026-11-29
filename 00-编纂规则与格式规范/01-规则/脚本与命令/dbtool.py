@@ -148,7 +148,7 @@ def cmd_registry(args):
         except Exception as e:
             rows.append([db_name(p), rel, "ERR", "", "", p.stat().st_size, str(e)[:120]])
     with open(REGISTRY, "w", encoding="utf-8", newline="") as f:
-        w = csv.writer(f, delimiter="\t")
+        w = csv.writer(f, delimiter="\t", lineterminator="\n")
         w.writerow(["db_name", "path", "tables", "rows", "storage_version", "bytes", "note"])
         w.writerows(rows)
     print(f"[OK] {len(rows)} 库 -> {REGISTRY}")
