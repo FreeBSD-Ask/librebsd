@@ -110,12 +110,19 @@ def collect_db(p):
     con = connect(p)
     try:
         tables = con.execute(
-            "SELECT table_name, estimated_size, column_count, index_count, has_primary_key "
+            "SELECT table_name, estimated_size, column_count, index_count, has_primary_key, comment "
             "FROM duckdb_tables() WHERE schema_name='main' ORDER BY table_name"
         ).fetchall()
         cols = con.execute(
-            "SELECT table_name, column_name, data_type, is_nullable, column_default, comment "
-            "FROM duckdb_columns() WHERE schema_name='main' ORDER BY table_name, column_index"
+            """
+            SELECT c.table_name, c.column_name, c.data_type, c.is_nullable,
+                   c.column_default, c.comment
+            FROM duckdb_columns() c
+            WHERE c.schema_name='main'
+              AND (c.table_name IN (SELECT table_name FROM duckdb_tables() WHERE schema_name='main')
+                OR c.table_name IN (SELECT view_name FROM duckdb_views() WHERE schema_name='main' AND NOT internal))
+            ORDER BY c.table_name, c.column_index
+            """
         ).fetchall()
         cons = con.execute(
             "SELECT table_name, constraint_type, constraint_text FROM duckdb_constraints() WHERE schema_name='main'"
@@ -196,7 +203,7 @@ def cmd_contract(args):
             "tables": [
                 {"name": t, "estimated_rows": est, "columns": cols.get(t, []),
                  "constraints": cons.get(t, []), "indexes": idx.get(t, [])}
-                for (t, est, _cc, _ic, _pk) in d["tables"]
+                for (t, est, _cc, _ic, _pk, *_rest) in d["tables"]
             ],
         }
         stem = db_name(p)
@@ -246,8 +253,9 @@ def audit_types(p):
 def audit_metadata(p):
     out = []
     d = collect_db(p)
-    for (t, *_rest) in d["tables"]:
-        out.append(finding("WARN", db_name(p), t, "", "NO_TABLE_COMMENT", ""))
+    for (t, _est, _cc, _ic, _pk, comment) in d["tables"]:
+        if not comment:
+            out.append(finding("WARN", db_name(p), t, "", "NO_TABLE_COMMENT", ""))
     for (t, c, _dt, _n, _d, comment) in d["cols"]:
         if not comment:
             out.append(finding("WARN", db_name(p), t, c, "NO_COLUMN_COMMENT", ""))

@@ -1,0 +1,58 @@
+kind	db_name	table_name	family	note
+db	historical_claims		09-功能库	证据链主库
+db	references_fulltext		09-功能库	参考文献全文库
+db	cross_indexes		09-功能库	交叉索引库
+db	metadata_interfaces		09-功能库	元数据接口库
+db	doubts_standalone		09-功能库	存疑库
+db	changelog		09-功能库	变更记录库
+db	tuhs_wiki		09-功能库	TUHS Wiki 语料库
+db	mapping		09-功能库	大纲映射库
+db	login-zazhi		09-功能库	login 杂志库
+db	openbsd_mail		04-邮件合并	OpenBSD 合并库
+db	dragonfly_mail		04-邮件合并	DragonFly 合并库
+db	other-bsd_mail		04-邮件合并	其他 BSD 合并库
+db	usenet_mail		04-邮件合并	Usenet 合并库
+db	freebsd		11-代码库	FreeBSD 提交库
+db	netbsd		11-代码库	NetBSD 提交库
+db	openbsd		11-代码库	OpenBSD 提交库
+db	dragonfly		11-代码库	DragonFly 提交库
+db	openzfs		11-代码库	OpenZFS 提交库
+db	bsd-derivatives		11-代码库	BSD 衍生项目提交库
+db	illumos-gate		11-代码库	illumos 提交库
+db	openssh-apple		11-代码库	OpenSSH Apple 提交库
+db	openssh		11-代码库	OpenSSH 提交库
+db	darwin		11-代码库	Darwin 提交库
+db	linux-kernel		11-代码库	Linux 内核提交库
+db	youtube		10-播客	YouTube 转写库
+db	bsd-now		10-播客	BSD Now
+db	bsdtalk		10-播客	BSDTalk
+db	floss-weekly		10-播客	FLOSS Weekly
+db	nerding-out-with-victor		10-播客	Nerding Out with Victor
+db	the-changelog		10-播客	The Changelog
+db	software-engineering-daily		10-播客	Software Engineering Daily
+db	bsd-conferences-youtube		10-播客	BSD Conferences YouTube（pending_ingest）
+db	freebsd-fridays		10-播客	FreeBSD Fridays（pending_ingest）
+db	freebsd-office-hours		10-播客	FreeBSD Office Hours（pending_ingest）
+table	historical_claims	raw_source	核心表	源主表
+table	historical_claims	evidence	核心表	证据主表
+table	historical_claims	claim	核心表	claim 主表
+table	historical_claims	claim_evidence	核心表	claim→evidence 连接表
+table	historical_claims	source_chapter	核心表	源→章映射表
+table	historical_claims	source_chapter_current	核心表	源→章当前视图/双真值
+table	historical_claims	reanchor_register	核心表	重锚登记表
+table	historical_claims	provenance_history	核心表	溯源历史表
+table	references_fulltext	reference	核心表	文献著录主表（原 references）
+table	references_fulltext	fulltext_blocks	核心表	全文块表
+table	cross_indexes	person_records	核心表	人物记录混装表
+table	cross_indexes	person_bio_research	核心表	人物传记研究表
+table	metadata_interfaces	build_citation_records	核心表	构建与引文记录表（历史）
+table	doubts_standalone	doubts_to_resolve	核心表	存疑主表
+table	changelog	entries	核心表	变更条目表
+table	*	messages	核心表	4 邮件合并库 messages（openbsd/dragonfly/other-bsd/usenet）
+table	*	commits	核心表	11 代码库 commits（freebsd/netbsd/openbsd/dragonfly/openzfs/bsd-derivatives/illumos-gate/openssh-apple/openssh/darwin/linux-kernel）
+table	*	commit_files	核心表	11 代码库 commit_files
+table	*	episodes	核心表	10 播客库 episodes
+table	*	segments	核心表	10 播客库 segments
+table	tuhs_wiki	pages	核心表	Wiki 页面表
+table	mapping	mapping	核心表	大纲映射主表
+table	login-zazhi	articles	核心表	login 杂志文章表
