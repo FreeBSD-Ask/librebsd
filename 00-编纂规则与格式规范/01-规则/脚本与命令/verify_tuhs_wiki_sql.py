@@ -1192,17 +1192,17 @@ def selftest() -> int:
     check("SSRF：畸形 IPv6 方括号按拒绝记录（不抛异常）",
           (ssrf_rejection("http://[::1/") or "").startswith("malformed_url:"))
     check("SSRF：NAT64 知名前缀内嵌回环被拒",
-          (ssrf_rejection("http://[64:ff9b::7f00:1]/") or "").startswith("non_global_embedded:"))
+          (ssrf_rejection("https://[64:ff9b::7f00:1]/") or "").startswith("non_global_embedded:"))
     check("SSRF：NAT64 本地前缀内嵌回环被拒",
-          ssrf_rejection("http://[64:ff9b:1::7f00:1]/") is not None)
+          ssrf_rejection("https://[64:ff9b:1::7f00:1]/") is not None)
     check("SSRF：6to4 内嵌回环被拒",
-          ssrf_rejection("http://[2002:7f00:1::]/") is not None)
+          ssrf_rejection("https://[2002:7f00:1::]/") is not None)
     check("SSRF：内嵌 IPv4 解嵌（NAT64 本地前缀）",
           _embedded_ipv4(ipaddress.ip_address("64:ff9b:1::7f00:1")) == ipaddress.ip_address("127.0.0.1"))
     check("SSRF：内嵌 IPv4 解嵌（6to4）",
           _embedded_ipv4(ipaddress.ip_address("2002:7f00:1::")) == ipaddress.ip_address("127.0.0.1"))
     check("SSRF：NAT64 内嵌公网地址不误杀",
-          ssrf_rejection("http://[64:ff9b::808:808]/") is None)
+          ssrf_rejection("https://[64:ff9b::808:808]/") is None)
     check("SSRF：端口非法被拒", ssrf_rejection("http://example.com:70000/") == "invalid_port")
 
     if not SCHEMA_SQL.exists():
