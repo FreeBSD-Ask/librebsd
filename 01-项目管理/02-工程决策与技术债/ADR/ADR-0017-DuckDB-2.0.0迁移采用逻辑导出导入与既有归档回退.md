@@ -155,6 +155,14 @@ ykla 当日“批准继续迁移”后执行完毕，逐库台账见 `duckdb-2.0
 **结论**：迁移结果不变（25 库确为 v2.0.0 格式），此前“999 待核”一项**撤回**；
 判据更正写入 `流程规则.md`“存储版本的读取口径”，禁止再以文件头偏移 12 判定。
 
+## 16. T11 执行结果（2026-11-29，changelog 转入）
+
+- **触发**：任务书 §13.4 T11；大纲落地批收口后 `changelog` 由暂缓转为迁移。
+- **范围**：`changelog`＋`openbsd_mail`／`dragonfly_mail`／`other-bsd_mail`／`usenet_mail` 共 5 库；方法同 §1 `EXPORT DATABASE (FORMAT PARQUET)` → 新库 `IMPORT DATABASE` → `os.replace`。
+- **等价核对**：表／视图／列／约束／索引／逐表行数／抽样 100 行 SHA-256／`schema_meta` 5/5 PASS；storage `v1.0.0+`→`v2.0.0+`。
+- **v1 豁免**：剩余 303 个 v1 库登记 `duckdb-2.0-v1-exemptions-20261129.tsv`（分片待 Parquet 批、播客待 T7 合并批），复核 2027-06-30。
+- **口径**：§14 所述“`changelog` 仍 v64／暂缓”至此失效；`changelog` 已 `v2.0.0+`。逐库结果见 `duckdb-2.0-migration-ledger.md` §八。
+
 ## 附：替代方案与取舍
 
 | 方案 | 正面 | 负面 | 为何未选 |

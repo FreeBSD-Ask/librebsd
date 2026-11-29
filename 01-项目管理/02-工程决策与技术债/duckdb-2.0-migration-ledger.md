@@ -112,3 +112,21 @@
 - **功能验收**：`script/_ddj_state.py` 在 2.0.0 下跑通——四库 10 表、行数与迁移前一致，G4 互斥 True、US2 闭合 True、`key_facts` 悬空 0；`T025 全绿` 仍 False 系 `figures uncertain 4,565`（2026-10-11 令①豁免），**非本批回归**。
 - **顺带实测（此前记“不可复测”）**：`historical_claims.duckdb` 现可读（`v2.0.0+`），`claim` 全库 **492 813** 行，`CL-21-*` **3 950** 条（号段 `CL-21-00001`~`CL-21-03950`），与第21卷卷末书目述评 bullet 3 950 **一一对应**；故此前记录的 claim 3 619 与“bullet 与 claim 差 331”是陈旧结论，**作废**（判读 4 171 与 claim 3 950 之差 221 为 `no_ingest` 行）。
 - **残留**：69 个一次性脚本仍引用已删工程目录（`_batches`／`_local`／`_src*` 等），其数据已随 2026-11-07 删除令消失，不回家；过渡目录 `_mig2_20261107` 用后即删。
+
+## 八、T11 收口：changelog＋4 邮件合并库（2026-11-29）
+
+- **依据**：任务书 §13.4 T11；ADR-0017 逻辑导出导入与既有归档回退。
+- **范围**：`changelog`、`openbsd_mail`、`dragonfly_mail`、`other-bsd_mail`、`usenet_mail` 共 5 库；单库串行 `EXPORT DATABASE (FORMAT PARQUET)` → 新库 `IMPORT DATABASE` → 等价核对 → `os.replace` 原子替换。
+- **等价核对**：表清单／视图／列定义／约束／索引／逐表行数／抽样 100 行 SHA-256（全列 `COLUMNS(*)::VARCHAR ORDER BY ALL`）／`schema_meta` 全 PASS，5/5；无 `MIGRATION_DRIFT`。
+
+| 库 | 迁移后字节 | 表 | 视图 | 行数 | storage |
+| -- | ---------: | -: | ---: | ---: | ------- |
+| changelog | 29 896 704 | 3 | 0 | 3 807 | `v2.0.0+` |
+| openbsd_mail | 757 608 448 | 4 | 1 | 154 810 | `v2.0.0+` |
+| dragonfly_mail | 215 232 512 | 4 | 1 | 72 110 | `v2.0.0+` |
+| other-bsd_mail | 20 983 808 | 4 | 1 | 5 450 | `v2.0.0+` |
+| usenet_mail | 790 376 448 | 4 | 1 | 234 622 | `v2.0.0+` |
+
+- **回退**：`changelog` 用 `12-数据库备份/changelog/20261129_210555.duckdb.gz`；4 邮件库用 T2 四份专项备份 `20261129_193311／193334／193340／193406.tar.gz`（均 `dbtool backup` 逻辑导出体，按 `load.sql` 重灌）。
+- **剩余 v1**：303 个库，登记 `duckdb-2.0-v1-exemptions-20261129.tsv`（254 BSD 分片／36 Linux 目录库／10 播客／`rowmine_traversal`／`cankao_refs`／`mapping_unresolved`），复核日 2027-06-30。分片待 T3 余下 Parquet 批、播客待 T7 合并批，避免重复迁移。
+- **口径更正**：ADR-0017 §14 所述“`changelog` 仍 v64／暂缓”至此失效；`changelog` 已为 `v2.0.0+`。
