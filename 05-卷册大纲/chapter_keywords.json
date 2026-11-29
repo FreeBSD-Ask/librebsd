@@ -7,9 +7,9 @@
   "sections": 3918,
   "subsections": 19363,
   "vocab_sha256": "7d0ba5a490ea1d4c686c9078dda70cd93873c2edbc25deeb1a38d5dd2d8f1022",
-  "content_sha256": "77f4982b5315abb2489a79af5885f6de3deb12b8688a37e20013246210724212",
+  "content_sha256": "bab9049cdf97ed1bbdaf4eda67e2b667415cd97a8a3055f00053793edf4a2db9",
   "extract": "title+body",
-  "generated_at": "2026-11-28T13:29:39+08:00"
+  "generated_at": "2026-11-29T00:41:02+08:00"
  },
  "themes": {
   "TH-BIZ-000": {
@@ -5072,8 +5072,13 @@
    "title": "Linux 早期协作与共同体（1991–1994）",
    "domains": [],
    "themes": [
-    "TH-GOV-005",
-    "TH-NET-009"
+    "TH-BIZ-024",
+    "TH-BIZ-025",
+    "TH-GOV-037",
+    "TH-HIS-001",
+    "TH-HW-010",
+    "TH-NET-009",
+    "TH-REL-001"
    ],
    "sections": 2
   },
@@ -11224,9 +11229,9 @@
     "TH-BIZ-018",
     "TH-BIZ-020",
     "TH-GOV-019",
+    "TH-NET-033",
     "TH-BIZ-008",
-    "TH-BIZ-014",
-    "TH-BIZ-022"
+    "TH-BIZ-014"
    ],
    "sections": 6
   },
@@ -14074,14 +14079,14 @@
    "meta": false,
    "domains": [
     "TH-BIZ-000",
-    "TH-HIS-000",
-    "TH-NET-000"
+    "TH-NET-000",
+    "TH-HIS-000"
    ],
    "themes": [
     "TH-BIZ-021",
     "TH-BIZ-014",
-    "TH-HIS-001",
     "TH-NET-009",
+    "TH-HIS-001",
     "TH-HW-010",
     "TH-HIS-011"
    ],
@@ -22848,13 +22853,17 @@
    "title": "Linux 早期邮件列表与协作开发",
    "meta": false,
    "domains": [
-    "TH-GOV-000",
-    "TH-NET-000"
+    "TH-BIZ-000",
+    "TH-HIS-000",
+    "TH-GOV-000"
    ],
    "themes": [
-    "TH-GOV-005",
-    "TH-NET-009",
-    "TH-GOV-006"
+    "TH-BIZ-025",
+    "TH-BIZ-024",
+    "TH-HIS-001",
+    "TH-GOV-037",
+    "TH-HW-010",
+    "TH-REL-001"
    ],
    "projects": [],
    "technical_terms": [],
@@ -22867,12 +22876,12 @@
    "meta": false,
    "domains": [
     "TH-NET-000",
-    "TH-GOV-000"
+    "TH-BIZ-000"
    ],
    "themes": [
     "TH-NET-009",
-    "TH-GOV-005",
-    "TH-GOV-006"
+    "TH-BIZ-024",
+    "TH-BIZ-025"
    ],
    "projects": [],
    "technical_terms": [],
@@ -61103,8 +61112,8 @@
    "themes": [
     "TH-BIZ-014",
     "TH-OS-029",
-    "TH-BIZ-024",
     "TH-REL-004",
+    "TH-BIZ-024",
     "TH-REL-009",
     "TH-REL-001"
    ],
@@ -74973,7 +74982,7 @@
    "projects": [],
    "technical_terms": [],
    "subs": 5,
-   "subs_sha1": "2cc6e31e98bbcc9081810f954e8449518cd02ba2"
+   "subs_sha1": "c9924611b4a1962d0e96eb505f66598918897496"
   },
   "V68-C004-4.2": {
    "chapter": "V68-C004",
@@ -74995,7 +75004,7 @@
    "projects": [],
    "technical_terms": [],
    "subs": 5,
-   "subs_sha1": "5fd8549c3084f6a50c28b1597f152b4c78b8072d"
+   "subs_sha1": "d8f0b3282c019dfe11ec7284662262e98e620ec1"
   },
   "V68-C004-4.3": {
    "chapter": "V68-C004",
@@ -75012,7 +75021,7 @@
    "projects": [],
    "technical_terms": [],
    "subs": 5,
-   "subs_sha1": "b4b153c7a3cd38fcba4aaea37230b17f9a41135c"
+   "subs_sha1": "adaf383d8f1f8f56f8355fb778999a1134fa1ccb"
   },
   "V68-C004-4.4": {
    "chapter": "V68-C004",
@@ -75027,14 +75036,14 @@
     "TH-HW-010",
     "TH-HIS-001",
     "TH-GOV-024",
-    "TH-BIZ-022",
     "TH-LANG-018",
+    "TH-BIZ-022",
     "TH-GOV-025"
    ],
    "projects": [],
    "technical_terms": [],
    "subs": 5,
-   "subs_sha1": "e3794ad47705e37892be2fc3d87bd2a75fdf8677"
+   "subs_sha1": "527b816b3be3a01a13fc1c8bfa7202ebbbadf744"
   },
   "V68-C004-4.5": {
    "chapter": "V68-C004",
@@ -75052,7 +75061,7 @@
    "projects": [],
    "technical_terms": [],
    "subs": 5,
-   "subs_sha1": "b4928a12bea4cb59e3484249cab985c335319ee5"
+   "subs_sha1": "e510a29f7694cb646f182d4fd2f7606be04c6095"
   },
   "V68-C004-4.6": {
    "chapter": "V68-C004",
@@ -75070,7 +75079,7 @@
    "projects": [],
    "technical_terms": [],
    "subs": 5,
-   "subs_sha1": "b6fd38b2d652c837309eb94f4044a39eb3bfbb50"
+   "subs_sha1": "050c76bb0e70848ace626f8b0dda28c688bec874"
   },
   "V68-C004-4.7": {
    "chapter": "V68-C004",
@@ -75088,7 +75097,7 @@
    "projects": [],
    "technical_terms": [],
    "subs": 5,
-   "subs_sha1": "46c7001eaa3fab55642dca8f1ec87b827cd66361"
+   "subs_sha1": "bcc29cce43352f5404f7687b6c9e4703e330adb8"
   },
   "V68-C004-4.8": {
    "chapter": "V68-C004",
@@ -75106,7 +75115,7 @@
    "projects": [],
    "technical_terms": [],
    "subs": 5,
-   "subs_sha1": "302bd74c88d01eb61d9e8f035f95ebc3ead0459b"
+   "subs_sha1": "1f7543390fc462ab008cb9be39168d75580e0cb0"
   },
   "V68-C004-4.9": {
    "chapter": "V68-C004",
@@ -75124,7 +75133,7 @@
    "projects": [],
    "technical_terms": [],
    "subs": 5,
-   "subs_sha1": "4a4fe4e943d876f230df66b5e7a29df2b8f84458"
+   "subs_sha1": "4c5372d4359e6b2b0ce6944ac63ed1d94014fa24"
   },
   "V68-C004-4.10": {
    "chapter": "V68-C004",
@@ -75142,7 +75151,7 @@
    "projects": [],
    "technical_terms": [],
    "subs": 5,
-   "subs_sha1": "3a84538e2666bd1c9de205e92889dea477626272"
+   "subs_sha1": "1b006163f184ccc37f5f6aba61319019e557dace"
   },
   "V68-C004-4.11": {
    "chapter": "V68-C004",
@@ -75160,7 +75169,7 @@
    "projects": [],
    "technical_terms": [],
    "subs": 5,
-   "subs_sha1": "83f9d4360af524f938fc334e498ddd99e4b59a0d"
+   "subs_sha1": "e43fdb09a812ff92beb9cc8369bd8ff5e09f00b8"
   },
   "V68-C004-4.12": {
    "chapter": "V68-C004",
@@ -75178,7 +75187,7 @@
    "projects": [],
    "technical_terms": [],
    "subs": 5,
-   "subs_sha1": "534d9a096257170bddd220e6e45d9146585b019d"
+   "subs_sha1": "f05ba697bb9917daa2f3ec89dbf4c49bcebb60ac"
   },
   "V68-C004-4.13": {
    "chapter": "V68-C004",
@@ -75197,7 +75206,7 @@
    "projects": [],
    "technical_terms": [],
    "subs": 5,
-   "subs_sha1": "fd00e6a1a527bebc81ad8560b460f5e0da1f8ba7"
+   "subs_sha1": "13cd7b3667bf0383db88e1c668d51bbbd9d211bb"
   },
   "V68-C005-5.1": {
    "chapter": "V68-C005",
@@ -81185,7 +81194,7 @@
     "TH-BIZ-020",
     "TH-HIS-003",
     "TH-BIZ-030",
-    "TH-BIZ-024"
+    "TH-NET-033"
    ],
    "projects": [],
    "technical_terms": [],
@@ -83100,7 +83109,7 @@
     "TH-LAW-026",
     "TH-BIZ-008",
     "TH-REL-026",
-    "TH-BIZ-024"
+    "TH-REL-004"
    ],
    "projects": [],
    "technical_terms": [],
@@ -85884,8 +85893,8 @@
    "add": [
     "TH-HW-010",
     "TH-OS-031",
-    "TH-BIZ-024",
-    "TH-NET-033"
+    "TH-NET-033",
+    "TH-BIZ-024"
    ]
   },
   "V01-C003-3.4.6": {
@@ -87347,8 +87356,8 @@
     "TH-HIS-003",
     "TH-OS-025",
     "TH-LANG-034",
-    "TH-BIZ-012",
     "TH-HW-020",
+    "TH-BIZ-012",
     "TH-HW-010"
    ]
   },
@@ -88408,6 +88417,21 @@
    "add": [
     "TH-GOV-022",
     "TH-REL-003"
+   ]
+  },
+  "V09-C002-2.5.3": {
+   "add": [
+    "TH-HIS-001"
+   ]
+  },
+  "V09-C002-2.5.4": {
+   "add": [
+    "TH-HIS-001"
+   ]
+  },
+  "V09-C002-2.5.5": {
+   "add": [
+    "TH-HIS-001"
    ]
   },
   "V09-C003-3.2.1": {
@@ -89498,8 +89522,8 @@
   "V12-C004-4.4.4": {
    "add": [
     "TH-OS-011",
-    "TH-HW-010",
     "TH-HW-037",
+    "TH-HW-010",
     "TH-OS-013",
     "TH-SEC-032",
     "TH-REL-009"
@@ -89921,8 +89945,8 @@
     "TH-HIS-042",
     "TH-LANG-018",
     "TH-BIZ-008",
-    "TH-GOV-015",
-    "TH-LAW-021"
+    "TH-LAW-021",
+    "TH-GOV-015"
    ]
   },
   "V15-C003-3.3.4": {
@@ -90344,6 +90368,32 @@
     "TH-BIZ-012",
     "TH-HW-010",
     "TH-HIS-001"
+   ]
+  },
+  "V18-C002-2.1.1": {
+   "add": [
+    "TH-GOV-015"
+   ]
+  },
+  "V18-C002-2.1.3": {
+   "add": [
+    "TH-GOV-005"
+   ]
+  },
+  "V18-C002-2.1.4": {
+   "add": [
+    "TH-GOV-005"
+   ]
+  },
+  "V18-C002-2.1.5": {
+   "add": [
+    "TH-HIS-040",
+    "TH-GOV-015"
+   ]
+  },
+  "V18-C002-2.1.6": {
+   "add": [
+    "TH-NET-017"
    ]
   },
   "V18-C003-3.2.1": {
@@ -92167,7 +92217,7 @@
     "TH-LAW-017",
     "TH-LAW-001",
     "TH-LAW-013",
-    "TH-GOV-015"
+    "TH-LAW-021"
    ]
   },
   "V23-C002-2.2.2": {
@@ -94945,7 +94995,8 @@
    "add": [
     "TH-GOV-028",
     "TH-FS-023",
-    "TH-LAW-026"
+    "TH-LAW-026",
+    "TH-HW-020"
    ]
   },
   "V33-C002-2.1.6": {
@@ -107699,8 +107750,8 @@
    "add": [
     "TH-LAW-003",
     "TH-LANG-026",
-    "TH-BIZ-024",
     "TH-REL-004",
+    "TH-BIZ-024",
     "TH-LANG-009"
    ]
   },
@@ -110831,8 +110882,8 @@
   },
   "V66-C002-2.8.1": {
    "add": [
-    "TH-HIS-004",
     "TH-NET-002",
+    "TH-HIS-004",
     "TH-HW-010",
     "TH-NET-030"
    ]
@@ -114262,9 +114313,9 @@
     "TH-REL-004"
    ]
   },
-  "V73-C002-2.3.2": {
+  "V73-C002-2.3.4": {
    "add": [
-    "TH-NET-033"
+    "TH-BIZ-024"
    ]
   },
   "V73-C002-2.4.1": {
@@ -115156,12 +115207,8 @@
   },
   "V75-C003-3.13.1": {
    "add": [
+    "TH-BIZ-024",
     "TH-HIS-004"
-   ]
-  },
-  "V75-C003-3.13.3": {
-   "add": [
-    "TH-REL-004"
    ]
   },
   "V75-C003-3.14.1": {
