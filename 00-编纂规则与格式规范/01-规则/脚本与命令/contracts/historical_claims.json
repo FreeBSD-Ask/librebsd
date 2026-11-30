@@ -1,6 +1,6 @@
 {
   "db": "historical_claims",
-  "generated_at": 1796015598,
+  "generated_at": 1796069906,
   "path": "04-现代研究文献/historical_claims.duckdb",
   "tables": [
     {
@@ -212,55 +212,65 @@
     {
       "columns": [
         {
-          "comment": "表内唯一标识；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "id",
           "nullable": true,
           "type": "BIGINT"
         },
         {
-          "comment": "claim 标识，关联 claim.claim_id；值域：对应表主键值；出处：源记录/本表派生。",
+          "comment": null,
           "name": "claim_id",
           "nullable": false,
           "type": "VARCHAR"
         },
         {
-          "comment": "证据标识，关联 evidence.evidence_id；值域：对应表主键值；出处：源记录/本表派生。",
+          "comment": null,
           "name": "evidence_id",
           "nullable": false,
           "type": "VARCHAR"
         },
         {
-          "comment": "claim→evidence 链接角色；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "role",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "证据支持强度；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "strength",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "链接处置（accept／reject 等）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "disposition",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "回链检索日志引用；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "search_log_ref",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "创建时间（ISO 8601）；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "comment": null,
           "name": "created_at",
           "nullable": true,
           "type": "VARCHAR"
         }
       ],
       "constraints": [
+        {
+          "constraint_text": "FOREIGN KEY (claim_id) REFERENCES claim(claim_id)",
+          "constraint_type": "FOREIGN KEY",
+          "table_name": "claim_evidence"
+        },
+        {
+          "constraint_text": "FOREIGN KEY (evidence_id) REFERENCES evidence(evidence_id)",
+          "constraint_type": "FOREIGN KEY",
+          "table_name": "claim_evidence"
+        },
         {
           "constraint_text": "NOT NULL",
           "constraint_type": "NOT NULL",
@@ -277,14 +287,7 @@
           "table_name": "claim_evidence"
         }
       ],
-      "indexes": [
-        {
-          "expressions": "[evidence_id]",
-          "index_name": "idx_claim_evidence_evidence",
-          "is_unique": false,
-          "table_name": "claim_evidence"
-        }
-      ],
+      "indexes": [],
       "name": "claim_evidence"
     },
     {
@@ -882,103 +885,108 @@
     {
       "columns": [
         {
-          "comment": "证据唯一标识（主键）；值域：对应表主键值；出处：源记录/本表派生。",
+          "comment": null,
           "name": "evidence_id",
           "nullable": false,
           "type": "VARCHAR"
         },
         {
-          "comment": "源标识，关联 raw_source.source_id；值域：对应表主键值；出处：源记录/本表派生。",
+          "comment": null,
           "name": "source_id",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "anchor",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "逐字引文；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "quote",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "引文语言；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "quote_lang",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "证据事实的中文化陈述；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "fact_text",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "证据类型（quote／timeline_event／fact 等）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "evidence_kind",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "日期/时间字段；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "comment": null,
           "name": "event_date",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "日期/时间字段；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "comment": null,
           "name": "event_date_precision",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "置信度或证据强度；值域：数值型；非负或 0—1（评分）；出处：源记录/本表派生。",
+          "comment": null,
           "name": "confidence",
           "nullable": true,
           "type": "DOUBLE"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "extracted_by",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "extraction_review",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "legacy_refs",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "创建时间（ISO 8601）；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "comment": null,
           "name": "created_at",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "更新时间（ISO 8601）；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "comment": null,
           "name": "updated_at",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "链接完整性状态（linked／missing）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "link_status",
           "nullable": true,
           "type": "VARCHAR"
         }
       ],
       "constraints": [
+        {
+          "constraint_text": "FOREIGN KEY (source_id) REFERENCES raw_source(source_id)",
+          "constraint_type": "FOREIGN KEY",
+          "table_name": "evidence"
+        },
         {
           "constraint_text": "NOT NULL",
           "constraint_type": "NOT NULL",
@@ -990,14 +998,7 @@
           "table_name": "evidence"
         }
       ],
-      "indexes": [
-        {
-          "expressions": "[source_id]",
-          "index_name": "idx_evidence_source",
-          "is_unique": false,
-          "table_name": "evidence"
-        }
-      ],
+      "indexes": [],
       "name": "evidence"
     },
     {
@@ -1389,6 +1390,109 @@
     {
       "columns": [
         {
+          "comment": null,
+          "name": "evidence_id",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "source_id",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "anchor",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "quote",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "quote_lang",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "fact_text",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "evidence_kind",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "event_date",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "event_date_precision",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "confidence",
+          "nullable": true,
+          "type": "DOUBLE"
+        },
+        {
+          "comment": null,
+          "name": "extracted_by",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "extraction_review",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "legacy_refs",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "created_at",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "updated_at",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "link_status",
+          "nullable": true,
+          "type": "VARCHAR"
+        }
+      ],
+      "constraints": [],
+      "indexes": [],
+      "name": "quarantine_evidence_source_missing_20261201"
+    },
+    {
+      "columns": [
+        {
           "comment": "源标识，关联 raw_source.source_id；值域：对应表主键值；出处：源记录/本表派生。",
           "name": "source_id",
           "nullable": true,
@@ -1584,6 +1688,49 @@
       "constraints": [],
       "indexes": [],
       "name": "quarantine_raw_source_dup_20261129"
+    },
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "id",
+          "nullable": true,
+          "type": "BIGINT"
+        },
+        {
+          "comment": null,
+          "name": "source_id",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "vol",
+          "nullable": true,
+          "type": "BIGINT"
+        },
+        {
+          "comment": null,
+          "name": "ch",
+          "nullable": true,
+          "type": "BIGINT"
+        },
+        {
+          "comment": null,
+          "name": "sec",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "link_type",
+          "nullable": true,
+          "type": "VARCHAR"
+        }
+      ],
+      "constraints": [],
+      "indexes": [],
+      "name": "quarantine_source_chapter_orphan_20261201"
     },
     {
       "columns": [
@@ -2122,43 +2269,89 @@
     {
       "columns": [
         {
-          "comment": "表内唯一标识；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "id",
-          "nullable": true,
+          "nullable": false,
           "type": "BIGINT"
         },
         {
-          "comment": "源标识，关联 raw_source.source_id；值域：对应表主键值；出处：源记录/本表派生。",
+          "comment": null,
           "name": "source_id",
-          "nullable": true,
+          "nullable": false,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（BIGINT）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "vol",
-          "nullable": true,
+          "nullable": false,
           "type": "BIGINT"
         },
         {
-          "comment": "字段（BIGINT）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "ch",
-          "nullable": true,
+          "nullable": false,
           "type": "BIGINT"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "sec",
-          "nullable": true,
+          "nullable": false,
           "type": "VARCHAR"
         },
         {
-          "comment": "地址或路径字段；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "link_type",
-          "nullable": true,
+          "nullable": false,
           "type": "VARCHAR"
         }
       ],
-      "constraints": [],
+      "constraints": [
+        {
+          "constraint_text": "FOREIGN KEY (source_id) REFERENCES raw_source(source_id)",
+          "constraint_type": "FOREIGN KEY",
+          "table_name": "source_chapter"
+        },
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "source_chapter"
+        },
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "source_chapter"
+        },
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "source_chapter"
+        },
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "source_chapter"
+        },
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "source_chapter"
+        },
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "source_chapter"
+        },
+        {
+          "constraint_text": "PRIMARY KEY(id)",
+          "constraint_type": "PRIMARY KEY",
+          "table_name": "source_chapter"
+        },
+        {
+          "constraint_text": "UNIQUE(source_id, vol, ch, sec, link_type)",
+          "constraint_type": "UNIQUE",
+          "table_name": "source_chapter"
+        }
+      ],
       "indexes": [],
       "name": "source_chapter"
     },
