@@ -11,7 +11,7 @@ use walkdir::WalkDir;
 
 use crate::duck::{quote_literal, run_sql_stdin};
 
-const SCOPE: &[(&str, &str)] = &[
+pub(crate) const SCOPE: &[(&str, &str)] = &[
     ("changelog", r"01-项目管理\00-变更记录\changelog.duckdb"),
     ("sacred_sources", r"02-sacred源材料\sacred_sources.duckdb"),
     (

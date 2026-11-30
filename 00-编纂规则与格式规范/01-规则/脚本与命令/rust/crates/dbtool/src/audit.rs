@@ -22,6 +22,8 @@ pub enum What {
     Vocab,
     Guard,
     GuardWrite,
+    GuardAll,
+    GuardReset,
     All,
 }
 
@@ -55,6 +57,8 @@ impl What {
             What::Vocab => db_gates::audit_vocab(db, tables, cols, vocab),
             What::Guard => Vec::new(),
             What::GuardWrite => Vec::new(),
+            What::GuardAll => Vec::new(),
+            What::GuardReset => Vec::new(),
             What::All => {
                 let mut out = db_gates::naming::audit_naming(db, tables, cols);
                 out.extend(db_gates::types::audit_types(db, cols));
@@ -309,7 +313,7 @@ fn guard_claims_stats(db: &Path) -> Result<Value> {
 fn guard_generic_stats(db: &Path) -> Result<Value> {
     let sql = format!(
         "ATTACH {} AS m (READ_ONLY);\nUSE m;\nSELECT table_name FROM information_schema.tables \
-         WHERE table_schema='main' AND table_type='BASE TABLE' ORDER BY 1;\n",
+         WHERE table_schema='main' ORDER BY 1;\n",
         quote_literal(&crate::backup::win_path(db))
     );
     let text = run_sql_stdin(&sql, true)?;
@@ -451,7 +455,13 @@ fn guard_generic_verdict(name: &str, stats: &Value, state: &Value) -> (String, V
     (["PASS", "WARN", "FAIL"][verdict].to_string(), reasons)
 }
 
-fn run_guard(root: &Path, db_filter: Option<&str>, json: bool, write: bool) -> Result<i32> {
+fn run_guard(
+    root: &Path,
+    db_filter: Option<&str>,
+    json: bool,
+    write: bool,
+    force: bool,
+) -> Result<i32> {
     let Some(name) = db_filter else {
         anyhow::bail!("audit guard 需要 --db <库名>")
     };
@@ -503,8 +513,11 @@ fn run_guard(root: &Path, db_filter: Option<&str>, json: bool, write: bool) -> R
         }
         println!("  裁决: {verdict}");
     }
-    if verdict == "FAIL" {
+    if verdict == "FAIL" && !force {
         return Ok(1);
+    }
+    if force {
+        println!("  [强制] 跳过 FAIL 拦截，按当前状态重置基线");
     }
     if write {
         let generic = guard_generic_stats(&db)?;
@@ -544,9 +557,103 @@ fn run_guard(root: &Path, db_filter: Option<&str>, json: bool, write: bool) -> R
     Ok(0)
 }
 
+fn run_guard_all(root: &Path, json: bool) -> Result<i32> {
+    let state = guard_state(root);
+    let jobs: Vec<(&str, &str)> = crate::backup::SCOPE
+        .iter()
+        .map(|(name, rel)| (*name, *rel))
+        .collect();
+    let results = crate::duck::parallel_map(
+        jobs,
+        crate::duck::worker_count().min(4),
+        |(name, rel)| -> Result<Option<(String, String, Vec<String>, Value)>> {
+            let db = root.join(rel.replace('\\', "/"));
+            if !db.is_file() {
+                return Ok(None);
+            }
+            let stats = guard_generic_stats(&db)?;
+            let (verdict, reasons) = guard_generic_verdict(name, &stats, &state);
+            Ok(Some((name.to_string(), verdict, reasons, stats)))
+        },
+    );
+    let mut rows = Vec::new();
+    let mut fails = 0;
+    for r in results {
+        let Some((name, verdict, reasons, stats)) = r? else {
+            continue;
+        };
+        if verdict == "FAIL" {
+            fails += 1;
+        }
+        if !json {
+            println!(
+                "  {:<24} {} 表 {} 行 {}",
+                name,
+                if verdict == "FAIL" { "FAIL" } else { "OK  " },
+                stats
+                    .get("tables")
+                    .and_then(Value::as_object)
+                    .map(|m| m.len())
+                    .unwrap_or(0),
+                stats.get("total_rows").and_then(Value::as_i64).unwrap_or(0)
+            );
+            if verdict == "FAIL" {
+                for reason in &reasons {
+                    println!("        - {reason}");
+                }
+            }
+        }
+        rows.push(serde_json::json!({
+            "db": name,
+            "verdict": verdict,
+            "reasons": reasons,
+            "stats": stats,
+        }));
+    }
+    if json {
+        println!("{}", serde_json::to_string_pretty(&rows)?);
+    }
+    if fails > 0 {
+        println!("== 裁决: FAIL（{fails} 库）——修复前禁写 ==");
+        return Ok(1);
+    }
+    if !json {
+        println!("== 裁决: PASS（{} 库）==", rows.len());
+    }
+    let mut next = state.clone();
+    if !next.get("dbs").map(Value::is_object).unwrap_or(false) {
+        next["dbs"] = serde_json::json!({});
+    }
+    for row in &rows {
+        let name = row.get("db").and_then(Value::as_str).unwrap_or("");
+        let stats = row.get("stats").cloned().unwrap_or(Value::Null);
+        next["dbs"][name] = serde_json::json!({
+            "total_rows": stats.get("total_rows").and_then(Value::as_i64).unwrap_or(0),
+            "tables": stats.get("tables").cloned().unwrap_or_else(|| serde_json::json!({})),
+            "at": chrono::Local::now().format("%Y-%m-%dT%H:%M:%S").to_string(),
+        });
+    }
+    next["updated_at"] =
+        serde_json::json!(chrono::Local::now().format("%Y-%m-%dT%H:%M:%S").to_string());
+    fs::write(
+        root.join("12-数据库备份/claimdb_guard_state.json"),
+        serde_json::to_string_pretty(&next)? + "\n",
+    )?;
+    Ok(0)
+}
+
 pub fn run(root: &Path, what: What, db_filter: Option<&str>, json: bool) -> Result<i32> {
-    if matches!(what, What::Guard | What::GuardWrite) {
-        return run_guard(root, db_filter, json, matches!(what, What::GuardWrite));
+    if matches!(what, What::Guard | What::GuardWrite | What::GuardReset) {
+        return run_guard(
+            root,
+            db_filter,
+            json,
+            matches!(what, What::GuardWrite | What::GuardReset),
+            matches!(what, What::GuardReset),
+        );
+    }
+    if matches!(what, What::GuardAll) {
+        return run_guard_all(root, json);
     }
     let mut findings = Vec::new();
     let counts = crate::contract::stem_counts(root);
