@@ -20,6 +20,7 @@ pub enum What {
     Orphans,
     SchemaContract,
     Vocab,
+    Guard,
     All,
 }
 
@@ -51,6 +52,7 @@ impl What {
                 db_gates::audit_schema_contract(db, tables, cols, constraints, contract)
             }
             What::Vocab => db_gates::audit_vocab(db, tables, cols, vocab),
+            What::Guard => Vec::new(),
             What::All => {
                 let mut out = db_gates::naming::audit_naming(db, tables, cols);
                 out.extend(db_gates::types::audit_types(db, cols));
@@ -258,49 +260,302 @@ fn compute_vocab(db: &Path, cat: &catalog::Catalog) -> Vec<VocabRow> {
         .collect()
 }
 
-pub fn run(root: &Path, what: What, db_filter: Option<&str>, json: bool) -> Result<i32> {
-    let mut findings = Vec::new();
-    let counts = crate::contract::stem_counts(root);
+fn guard_state(root: &Path) -> Value {
+    fs::read_to_string(root.join("12-数据库备份/claimdb_guard_state.json"))
+        .ok()
+        .and_then(|s| serde_json::from_str(&s).ok())
+        .unwrap_or_else(|| serde_json::json!({"claims": {}, "dbs": {}, "v": 1}))
+}
+
+fn guard_resolve(root: &Path, name: &str) -> Result<std::path::PathBuf> {
     for db in scan_dbs(root) {
-        let name = db_name(&db);
-        if let Some(only) = db_filter {
-            if only != name {
-                continue;
+        if db_name(&db) == name {
+            return Ok(db);
+        }
+    }
+    anyhow::bail!("未找到数据库：{name}")
+}
+
+fn guard_has_claims(db: &Path) -> Result<bool> {
+    let sql = format!(
+        "ATTACH {} AS m (READ_ONLY);\nUSE m;\nSELECT table_name, column_name FROM information_schema.columns \
+         WHERE table_schema='main' AND table_name='evidence' AND column_name='fact_text';\n",
+        quote_literal(&crate::backup::win_path(db))
+    );
+    let text = run_sql_stdin(&sql, true)?;
+    let v: Value = serde_json::from_str(text.trim()).unwrap_or(Value::Null);
+    Ok(v.as_array().map(|a| !a.is_empty()).unwrap_or(false))
+}
+
+fn guard_claims_stats(db: &Path) -> Result<Value> {
+    let sql = format!(
+        "ATTACH {} AS m (READ_ONLY);\nUSE m;\nSELECT\n\
+         (SELECT count(*) FROM evidence) AS rows,\n\
+         (SELECT count(*) FROM (SELECT fact_text FROM evidence GROUP BY 1)) AS fact_distinct,\n\
+         (SELECT coalesce(max(c),0) FROM (SELECT count(*) c FROM evidence GROUP BY fact_text)) AS top_fact,\n\
+         (SELECT coalesce(max(c),0) FROM (SELECT count(*) c FROM evidence GROUP BY updated_at)) AS top_upd;\n",
+        quote_literal(&crate::backup::win_path(db))
+    );
+    let text = run_sql_stdin(&sql, true)?;
+    let v: Value = serde_json::from_str(text.trim()).unwrap_or(Value::Null);
+    Ok(v.as_array()
+        .and_then(|a| a.first())
+        .cloned()
+        .unwrap_or(Value::Null))
+}
+
+fn guard_generic_stats(db: &Path) -> Result<Value> {
+    let sql = format!(
+        "ATTACH {} AS m (READ_ONLY);\nUSE m;\nSELECT table_name FROM information_schema.tables \
+         WHERE table_schema='main' AND table_type='BASE TABLE' ORDER BY 1;\n",
+        quote_literal(&crate::backup::win_path(db))
+    );
+    let text = run_sql_stdin(&sql, true)?;
+    let v: Value = serde_json::from_str(text.trim()).unwrap_or(Value::Null);
+    let names: Vec<String> = v
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter_map(|r| r.get("table_name")?.as_str().map(str::to_string))
+        .collect();
+    if names.is_empty() {
+        return Ok(serde_json::json!({"total_rows": 0, "tables": {}}));
+    }
+    let parts: Vec<String> = names
+        .iter()
+        .map(|t| {
+            format!(
+                "SELECT {} AS t, count(*) AS n FROM {}",
+                quote_literal(t),
+                quote_ident(t)
+            )
+        })
+        .collect();
+    let sql = format!(
+        "ATTACH {} AS m (READ_ONLY);\nUSE m;\n{};\n",
+        quote_literal(&crate::backup::win_path(db)),
+        parts.join(" UNION ALL ")
+    );
+    let text = run_sql_stdin(&sql, true)?;
+    let v: Value = serde_json::from_str(text.trim()).unwrap_or(Value::Null);
+    let mut tables = serde_json::Map::new();
+    let mut total = 0i64;
+    for r in v.as_array().into_iter().flatten() {
+        let t = r.get("t").and_then(Value::as_str).unwrap_or("").to_string();
+        let n = r.get("n").and_then(Value::as_i64).unwrap_or(0);
+        total += n;
+        tables.insert(t, serde_json::json!(n));
+    }
+    Ok(serde_json::json!({"total_rows": total, "tables": tables}))
+}
+
+fn guard_claims_verdict(stats: &Value, state: &Value) -> (String, Vec<String>) {
+    let rows = stats.get("rows").and_then(Value::as_i64).unwrap_or(0);
+    let fact_distinct = stats
+        .get("fact_distinct")
+        .and_then(Value::as_i64)
+        .unwrap_or(0);
+    let top_fact = stats.get("top_fact").and_then(Value::as_i64).unwrap_or(0);
+    let top_upd = stats.get("top_upd").and_then(Value::as_i64).unwrap_or(0);
+    let fact_pct = if rows > 0 {
+        top_fact as f64 / rows as f64
+    } else {
+        0.0
+    };
+    let upd_pct = if rows > 0 {
+        top_upd as f64 / rows as f64
+    } else {
+        0.0
+    };
+    let mut verdict = 0;
+    let mut reasons = Vec::new();
+    if fact_pct > 0.25 {
+        verdict = 2;
+        reasons.push(format!(
+            "S1 fact_text 单值集中 {:.1}% > 25%（广播形态高危）",
+            fact_pct * 100.0
+        ));
+    } else if fact_pct > 0.05 {
+        verdict = verdict.max(1);
+        reasons.push(format!(
+            "S1 fact_text 单值集中 {:.1}% > 5%（需人工目验）",
+            fact_pct * 100.0
+        ));
+    }
+    let old = state.get("claims");
+    if let Some(sd) = old
+        .and_then(|c| c.get("fact_distinct"))
+        .and_then(Value::as_i64)
+    {
+        if sd > 0 && (fact_distinct as f64) < sd as f64 * 0.5 {
+            verdict = 2;
+            reasons.push(format!(
+                "S2 fact_text distinct 骤降 {} < 快照 {} × 0.5",
+                fact_distinct, sd
+            ));
+        }
+    }
+    if upd_pct > 0.5 {
+        verdict = 2;
+        reasons.push(format!(
+            "S3 updated_at 单值集中 {:.1}% > 50%（全表同刻写入特征）",
+            upd_pct * 100.0
+        ));
+    }
+    if let Some(sr) = old.and_then(|c| c.get("rows")).and_then(Value::as_i64) {
+        if sr > 0 && (rows as f64) < sr as f64 * 0.9 {
+            verdict = 2;
+            reasons.push(format!("S4 evidence 行数骤降 {} < 快照 {} × 0.9", rows, sr));
+        }
+    }
+    if reasons.is_empty() {
+        reasons.push("S1—S4 绝对判据与快照比值均通过".to_string());
+    }
+    (["PASS", "WARN", "FAIL"][verdict].to_string(), reasons)
+}
+
+fn guard_generic_verdict(name: &str, stats: &Value, state: &Value) -> (String, Vec<String>) {
+    let total = stats.get("total_rows").and_then(Value::as_i64).unwrap_or(0);
+    let tables = stats.get("tables").and_then(Value::as_object);
+    let mut verdict = 0;
+    let mut reasons = Vec::new();
+    if let Some(prev) = state.get("dbs").and_then(|d| d.get(name)) {
+        if let Some(pt) = prev.get("tables").and_then(Value::as_object) {
+            let missing: Vec<&str> = pt
+                .keys()
+                .filter(|t| !tables.map(|x| x.contains_key(*t)).unwrap_or(false))
+                .map(String::as_str)
+                .take(5)
+                .collect();
+            if !missing.is_empty() {
+                verdict = 2;
+                reasons.push(format!("G1 表消失：{}", missing.join("、")));
             }
         }
-        let rel = db
-            .strip_prefix(root)
-            .unwrap_or(&db)
-            .to_string_lossy()
-            .replace('\\', "/");
-        let cat = catalog::load(&db)?;
-        let contract = load_contract(
-            root,
-            &name,
-            &rel,
-            counts.get(&name).copied().unwrap_or(0) > 1,
-        );
-        let orphans = if matches!(what, What::Orphans | What::All) {
-            compute_orphans(&db, &cat)
-        } else {
-            Vec::new()
-        };
-        let vocab = if matches!(what, What::Vocab | What::All) {
-            compute_vocab(&db, &cat)
-        } else {
-            Vec::new()
-        };
-        findings.extend(what.gate(
-            &name,
-            &GateInput {
-                tables: &cat.tables,
-                cols: &cat.cols,
-                constraints: &cat.constraints,
-                contract: contract.as_ref(),
-                orphans: &orphans,
-                vocab: &vocab,
-            },
+        if let Some(pr) = prev.get("total_rows").and_then(Value::as_i64) {
+            if pr > 0 && (total as f64) < pr as f64 * 0.9 {
+                verdict = 2;
+                reasons.push(format!("G2 总行数骤降 {} < 快照 {} × 0.9", total, pr));
+            }
+        }
+    }
+    if reasons.is_empty() {
+        reasons.push(format!(
+            "表 {} 张、总行数 {}",
+            tables.map(|t| t.len()).unwrap_or(0),
+            total
         ));
+    }
+    (["PASS", "WARN", "FAIL"][verdict].to_string(), reasons)
+}
+
+fn run_guard(root: &Path, db_filter: Option<&str>, json: bool) -> Result<i32> {
+    let Some(name) = db_filter else {
+        anyhow::bail!("audit guard 需要 --db <库名>")
+    };
+    let db = guard_resolve(root, name)?;
+    let state = guard_state(root);
+    let (verdict, reasons, stats) = if guard_has_claims(&db)? {
+        let s = guard_claims_stats(&db)?;
+        let (v, r) = guard_claims_verdict(&s, &state);
+        (v, r, s)
+    } else {
+        let s = guard_generic_stats(&db)?;
+        let (v, r) = guard_generic_verdict(name, &s, &state);
+        (v, r, s)
+    };
+    if json {
+        println!(
+            "{}",
+            serde_json::to_string_pretty(&serde_json::json!({
+                "db": name,
+                "verdict": verdict,
+                "reasons": reasons,
+                "stats": stats,
+            }))?
+        );
+    } else {
+        println!("== dbtool audit guard · {name} ==");
+        if let (Some(rows), Some(fd), Some(tf), Some(tu)) = (
+            stats.get("rows").and_then(Value::as_i64),
+            stats.get("fact_distinct").and_then(Value::as_i64),
+            stats.get("top_fact").and_then(Value::as_i64),
+            stats.get("top_upd").and_then(Value::as_i64),
+        ) {
+            println!(
+                "  行数={rows}  distinct={fd}  单值占比={:.4}%  updated_at 单值占比={:.4}%",
+                if rows > 0 {
+                    tf as f64 / rows as f64 * 100.0
+                } else {
+                    0.0
+                },
+                if rows > 0 {
+                    tu as f64 / rows as f64 * 100.0
+                } else {
+                    0.0
+                }
+            );
+        }
+        for r in &reasons {
+            println!("  - {r}");
+        }
+        println!("  裁决: {verdict}");
+    }
+    Ok(if verdict == "FAIL" { 1 } else { 0 })
+}
+
+pub fn run(root: &Path, what: What, db_filter: Option<&str>, json: bool) -> Result<i32> {
+    if matches!(what, What::Guard) {
+        return run_guard(root, db_filter, json);
+    }
+    let mut findings = Vec::new();
+    let counts = crate::contract::stem_counts(root);
+    let dbs: Vec<std::path::PathBuf> = scan_dbs(root)
+        .into_iter()
+        .filter(|db| db_filter.map(|only| db_name(db) == only).unwrap_or(true))
+        .collect();
+    let per_db = crate::duck::parallel_map(
+        dbs,
+        crate::duck::worker_count(),
+        |db| -> Result<Vec<Finding>> {
+            let name = db_name(&db);
+            let rel = db
+                .strip_prefix(root)
+                .unwrap_or(&db)
+                .to_string_lossy()
+                .replace('\\', "/");
+            let cat = catalog::load(&db)?;
+            let contract = load_contract(
+                root,
+                &name,
+                &rel,
+                counts.get(&name).copied().unwrap_or(0) > 1,
+            );
+            let orphans = if matches!(what, What::Orphans | What::All) {
+                compute_orphans(&db, &cat)
+            } else {
+                Vec::new()
+            };
+            let vocab = if matches!(what, What::Vocab | What::All) {
+                compute_vocab(&db, &cat)
+            } else {
+                Vec::new()
+            };
+            Ok(what.gate(
+                &name,
+                &GateInput {
+                    tables: &cat.tables,
+                    cols: &cat.cols,
+                    constraints: &cat.constraints,
+                    contract: contract.as_ref(),
+                    orphans: &orphans,
+                    vocab: &vocab,
+                },
+            ))
+        },
+    );
+    for row in per_db {
+        findings.extend(row?);
     }
     if json {
         println!("{}", serde_json::to_string_pretty(&findings)?);
@@ -319,4 +574,68 @@ pub fn run(root: &Path, what: What, db_filter: Option<&str>, json: bool) -> Resu
     }
     let failed = findings.iter().any(|f| f.level == Level::Fail);
     Ok(if failed { 1 } else { 0 })
+}
+
+#[cfg(test)]
+mod guard_tests {
+    use super::*;
+    use serde_json::json;
+
+    fn claims(rows: i64, distinct: i64, top_fact: i64, top_upd: i64) -> Value {
+        json!({
+            "rows": rows,
+            "fact_distinct": distinct,
+            "top_fact": top_fact,
+            "top_upd": top_upd,
+        })
+    }
+
+    #[test]
+    fn s1_broadcast_fails() {
+        let (v, _) = guard_claims_verdict(&claims(100, 100, 30, 0), &json!({"claims": {}}));
+        assert_eq!(v, "FAIL");
+    }
+
+    #[test]
+    fn s2_distinct_drop_fails() {
+        let (v, _) = guard_claims_verdict(
+            &claims(100, 10, 1, 0),
+            &json!({"claims": {"fact_distinct": 100, "rows": 100}}),
+        );
+        assert_eq!(v, "FAIL");
+    }
+
+    #[test]
+    fn s4_rows_drop_fails() {
+        let (v, _) = guard_claims_verdict(
+            &claims(50, 50, 1, 0),
+            &json!({"claims": {"fact_distinct": 50, "rows": 100}}),
+        );
+        assert_eq!(v, "FAIL");
+    }
+
+    #[test]
+    fn claims_clean_passes() {
+        let (v, _) = guard_claims_verdict(
+            &claims(1000, 999, 1, 10),
+            &json!({"claims": {"fact_distinct": 999, "rows": 1000}}),
+        );
+        assert_eq!(v, "PASS");
+    }
+
+    #[test]
+    fn g1_missing_table_fails() {
+        let stats = json!({"total_rows": 10, "tables": {"a": 10}});
+        let state = json!({"dbs": {"x": {"total_rows": 10, "tables": {"a": 10, "b": 0}}}});
+        let (v, _) = guard_generic_verdict("x", &stats, &state);
+        assert_eq!(v, "FAIL");
+    }
+
+    #[test]
+    fn generic_clean_passes() {
+        let stats = json!({"total_rows": 10, "tables": {"a": 10}});
+        let state = json!({"dbs": {"x": {"total_rows": 10, "tables": {"a": 10}}}});
+        let (v, _) = guard_generic_verdict("x", &stats, &state);
+        assert_eq!(v, "PASS");
+    }
 }

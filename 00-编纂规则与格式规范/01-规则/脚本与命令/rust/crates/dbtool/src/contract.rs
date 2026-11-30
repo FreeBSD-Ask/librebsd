@@ -33,98 +33,113 @@ pub fn run(root: &Path, db_filter: Option<&str>, all: bool, write: bool) -> Resu
     if !all && db_filter.is_none() {
         bail!("contract 需要 --db <名> 或 --all");
     }
+    let counts = stem_counts(root);
+    let dbs: Vec<std::path::PathBuf> = scan_dbs(root)
+        .into_iter()
+        .filter(|db| db_filter.map(|only| db_name(db) == only).unwrap_or(true))
+        .collect();
+    let dir = contracts_dir(root);
+    if write {
+        fs::create_dir_all(&dir)?;
+    }
+    let results = crate::duck::parallel_map(
+        dbs,
+        crate::duck::worker_count(),
+        |db| -> Result<(String, usize, bool)> {
+            let name = db_name(&db);
+            let rel = db
+                .strip_prefix(root)
+                .unwrap_or(&db)
+                .to_string_lossy()
+                .replace('\\', "/");
+            let stem = stem_for(&name, &rel, counts.get(&name).copied().unwrap_or(0) > 1);
+            let cat = catalog::load(&db)?;
+            let constraints = query_rows(
+                &db,
+                "SELECT table_name, constraint_type, constraint_text FROM duckdb_constraints() WHERE schema_name='main' ORDER BY table_name, constraint_type",
+            )?;
+            let indexes = query_rows(
+                &db,
+                "SELECT table_name, index_name, is_unique, expressions FROM duckdb_indexes() WHERE schema_name='main' ORDER BY table_name, index_name",
+            )?;
+            let mut tables = Vec::new();
+            for t in &cat.tables {
+                let cols: Vec<Value> = cat
+                    .cols
+                    .iter()
+                    .filter(|c| c.table == t.name)
+                    .map(|c| {
+                        json!({
+                            "name": c.name,
+                            "type": c.data_type,
+                            "nullable": c.nullable,
+                            "comment": c.comment,
+                        })
+                    })
+                    .collect();
+                let cons: Vec<Value> = constraints
+                    .iter()
+                    .filter(|v| {
+                        v.get("table_name").and_then(Value::as_str) == Some(t.name.as_str())
+                    })
+                    .cloned()
+                    .collect();
+                let idx: Vec<Value> = indexes
+                    .iter()
+                    .filter(|v| {
+                        v.get("table_name").and_then(Value::as_str) == Some(t.name.as_str())
+                    })
+                    .cloned()
+                    .collect();
+                tables.push(json!({
+                    "name": t.name,
+                    "columns": cols,
+                    "constraints": cons,
+                    "indexes": idx,
+                }));
+            }
+            let generated = SystemTime::now()
+                .duration_since(UNIX_EPOCH)
+                .map(|d| d.as_secs())
+                .unwrap_or(0);
+            let doc = json!({
+                "db": name,
+                "path": rel,
+                "generated_at": generated,
+                "tables": tables,
+            });
+            let mut changed = false;
+            if write {
+                let path = dir.join(format!("{stem}.json"));
+                let unchanged = fs::read_to_string(&path)
+                    .ok()
+                    .and_then(|old| serde_json::from_str::<Value>(&old).ok())
+                    .map(|old| {
+                        old.get("tables") == doc.get("tables")
+                            && old.get("path") == doc.get("path")
+                            && old.get("db") == doc.get("db")
+                    })
+                    .unwrap_or(false);
+                if !unchanged {
+                    fs::write(&path, serde_json::to_string_pretty(&doc)? + "\n")?;
+                    changed = true;
+                }
+            }
+            Ok((name, cat.tables.len(), changed))
+        },
+    );
     let mut count = 0;
     let mut written = 0;
-    let counts = stem_counts(root);
-    for db in scan_dbs(root) {
-        let name = db_name(&db);
-        if let Some(only) = db_filter {
-            if only != name {
-                continue;
-            }
-        }
-        let rel = db
-            .strip_prefix(root)
-            .unwrap_or(&db)
-            .to_string_lossy()
-            .replace('\\', "/");
-        let stem = stem_for(&name, &rel, counts.get(&name).copied().unwrap_or(0) > 1);
-        let cat = catalog::load(&db)?;
-        let constraints = query_rows(
-            &db,
-            "SELECT table_name, constraint_type, constraint_text FROM duckdb_constraints() WHERE schema_name='main' ORDER BY table_name, constraint_type",
-        )?;
-        let indexes = query_rows(
-            &db,
-            "SELECT table_name, index_name, is_unique, expressions FROM duckdb_indexes() WHERE schema_name='main' ORDER BY table_name, index_name",
-        )?;
-        let mut tables = Vec::new();
-        for t in &cat.tables {
-            let cols: Vec<Value> = cat
-                .cols
-                .iter()
-                .filter(|c| c.table == t.name)
-                .map(|c| {
-                    json!({
-                        "name": c.name,
-                        "type": c.data_type,
-                        "nullable": c.nullable,
-                        "comment": c.comment,
-                    })
-                })
-                .collect();
-            let cons: Vec<Value> = constraints
-                .iter()
-                .filter(|v| v.get("table_name").and_then(Value::as_str) == Some(t.name.as_str()))
-                .cloned()
-                .collect();
-            let idx: Vec<Value> = indexes
-                .iter()
-                .filter(|v| v.get("table_name").and_then(Value::as_str) == Some(t.name.as_str()))
-                .cloned()
-                .collect();
-            tables.push(json!({
-                "name": t.name,
-                "columns": cols,
-                "constraints": cons,
-                "indexes": idx,
-            }));
-        }
-        let generated = SystemTime::now()
-            .duration_since(UNIX_EPOCH)
-            .map(|d| d.as_secs())
-            .unwrap_or(0);
-        let doc = json!({
-            "db": name,
-            "path": rel,
-            "generated_at": generated,
-            "tables": tables,
-        });
+    for r in results {
+        let (name, tables, changed) = r?;
+        count += 1;
         if write {
-            let dir = contracts_dir(root);
-            fs::create_dir_all(&dir)?;
-            let path = dir.join(format!("{stem}.json"));
-            let unchanged = fs::read_to_string(&path)
-                .ok()
-                .and_then(|old| serde_json::from_str::<Value>(&old).ok())
-                .map(|old| {
-                    old.get("tables") == doc.get("tables")
-                        && old.get("path") == doc.get("path")
-                        && old.get("db") == doc.get("db")
-                })
-                .unwrap_or(false);
-            if !unchanged {
-                fs::write(&path, serde_json::to_string_pretty(&doc)? + "\n")?;
+            if changed {
                 written += 1;
             }
         } else {
-            println!(
-                "[DRY] {}（{} 表）；加 --write 写契约",
-                name,
-                cat.tables.len()
-            );
+            println!("[DRY] {}（{} 表）；加 --write 写契约", name, tables);
         }
-        count += 1;
     }
     if write {
         println!(

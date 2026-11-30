@@ -567,13 +567,19 @@ pub fn run(root: &Path, args: BackupArgs) -> Result<()> {
         return Ok(());
     }
     if args.all {
+        let jobs: Vec<(&str, &str)> = SCOPE
+            .iter()
+            .filter(|(name, _)| !ALL_SKIP.contains(name))
+            .map(|(name, rel)| (*name, *rel))
+            .collect();
+        let results =
+            crate::duck::parallel_map(jobs, crate::duck::worker_count().min(4), |(name, rel)| {
+                backup_one(root, name, rel, &log_path)
+            });
         let mut ok = 0usize;
         let mut failed = 0usize;
-        for (name, rel) in SCOPE {
-            if ALL_SKIP.contains(name) {
-                continue;
-            }
-            if let Some(m) = backup_one(root, name, rel, &log_path)? {
+        for r in results {
+            if let Some(m) = r? {
                 if m.get("integrity").and_then(Value::as_str) == Some("ok") {
                     ok += 1;
                 } else {

@@ -83,36 +83,41 @@ fn storage_version(db: &Path) -> Result<String> {
 
 pub fn run(root: &Path, write: bool) -> Result<()> {
     let dbs = scan_dbs(root);
+    let n = dbs.len();
+    let rows =
+        crate::duck::parallel_map(dbs, crate::duck::worker_count(), |db| -> Result<String> {
+            let cat = catalog::load(&db)?;
+            let names: Vec<String> = cat.tables.iter().map(|t| t.name.clone()).collect();
+            let rows = count_rows(&db, &names)?;
+            let storage = storage_version(&db)?;
+            let bytes = fs::metadata(&db).map(|m| m.len()).unwrap_or(0);
+            let rel = db
+                .strip_prefix(root)
+                .unwrap_or(&db)
+                .to_string_lossy()
+                .replace('\\', "/");
+            Ok(format!(
+                "{}\t{}\t{}\t{}\t{}\t{}\t",
+                db_name(&db),
+                rel,
+                names.len(),
+                rows,
+                storage,
+                bytes
+            ))
+        });
     let mut lines = vec!["db_name\tpath\ttables\trows\tstorage_version\tbytes\tnote".to_string()];
-    for db in &dbs {
-        let cat = catalog::load(db)?;
-        let names: Vec<String> = cat.tables.iter().map(|t| t.name.clone()).collect();
-        let rows = count_rows(db, &names)?;
-        let storage = storage_version(db)?;
-        let bytes = fs::metadata(db).map(|m| m.len()).unwrap_or(0);
-        let rel = db
-            .strip_prefix(root)
-            .unwrap_or(db)
-            .to_string_lossy()
-            .replace('\\', "/");
-        lines.push(format!(
-            "{}\t{}\t{}\t{}\t{}\t{}\t",
-            db_name(db),
-            rel,
-            names.len(),
-            rows,
-            storage,
-            bytes
-        ));
+    for row in rows {
+        lines.push(row?);
     }
     let path = registry_path(root);
     if write {
         fs::write(&path, lines.join("\n") + "\n")?;
-        println!("[OK] {} 库 -> {}", dbs.len(), path.display());
+        println!("[OK] {} 库 -> {}", n, path.display());
     } else {
-        println!("[DRY] {} 库；加 --write 写 {}", dbs.len(), path.display());
+        println!("[DRY] {} 库；加 --write 写 {}", n, path.display());
     }
-    if dbs.is_empty() {
+    if n == 0 {
         bail!("未扫描到 .duckdb");
     }
     Ok(())

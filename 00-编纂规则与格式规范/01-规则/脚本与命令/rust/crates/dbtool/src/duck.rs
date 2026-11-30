@@ -93,3 +93,87 @@ pub fn quote_ident(name: &str) -> String {
 pub fn quote_literal(text: &str) -> String {
     format!("'{}'", text.replace('\'', "''"))
 }
+
+/// 有界并行映射；保持输入顺序。零 unsafe、零第三方依赖。
+pub fn parallel_map<T, R, F>(items: Vec<T>, workers: usize, f: F) -> Vec<R>
+where
+    T: Send,
+    R: Send,
+    F: Fn(T) -> R + Sync,
+{
+    if items.is_empty() {
+        return Vec::new();
+    }
+    let workers = workers.max(1).min(items.len());
+    if workers == 1 {
+        return items.into_iter().map(f).collect();
+    }
+    let queue = std::sync::Arc::new(std::sync::Mutex::new(
+        items
+            .into_iter()
+            .enumerate()
+            .collect::<std::collections::VecDeque<_>>(),
+    ));
+    let (tx, rx) = std::sync::mpsc::channel();
+    let f_ref = &f;
+    std::thread::scope(|scope| {
+        for _ in 0..workers {
+            let queue = std::sync::Arc::clone(&queue);
+            let tx = tx.clone();
+            scope.spawn(move || {
+                loop {
+                    let item = {
+                        let mut q = queue.lock().expect("parallel queue poisoned");
+                        q.pop_front()
+                    };
+                    let Some((idx, item)) = item else {
+                        break;
+                    };
+                    if tx.send((idx, f_ref(item))).is_err() {
+                        break;
+                    }
+                }
+            });
+        }
+        drop(tx);
+    });
+    let mut out: Vec<(usize, R)> = rx.into_iter().collect();
+    out.sort_by_key(|(idx, _)| *idx);
+    out.into_iter().map(|(_, item)| item).collect()
+}
+
+/// 数据库 I/O 并行度：可用核数，上限 8，至少 1。
+pub fn worker_count() -> usize {
+    std::thread::available_parallelism()
+        .map(|n| n.get())
+        .unwrap_or(4)
+        .clamp(1, 8)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::sync::atomic::{AtomicUsize, Ordering};
+
+    #[test]
+    fn parallel_map_preserves_order() {
+        let items: Vec<usize> = (0..100).collect();
+        let out = parallel_map(items, 8, |x| x * 2);
+        assert_eq!(out, (0..100).map(|x| x * 2).collect::<Vec<_>>());
+    }
+
+    #[test]
+    fn parallel_map_actually_runs_concurrently() {
+        let active = AtomicUsize::new(0);
+        let peak = AtomicUsize::new(0);
+        let out = parallel_map((0..64).collect(), 4, |x| {
+            let now = active.fetch_add(1, Ordering::SeqCst) + 1;
+            peak.fetch_max(now, Ordering::SeqCst);
+            std::thread::sleep(std::time::Duration::from_millis(2));
+            active.fetch_sub(1, Ordering::SeqCst);
+            x + 1
+        });
+        assert_eq!(out.len(), 64);
+        assert!(peak.load(Ordering::SeqCst) > 1, "未观察到并发");
+    }
+}
