@@ -1,6 +1,6 @@
 {
   "db": "dragonfly",
-  "generated_at": 1796003136,
+  "generated_at": 1796015493,
   "path": "03-原始史料库/01-代码仓库史料/05-DragonFlyBSD/db/duckdb/dragonfly.duckdb",
   "tables": [
     {
@@ -27,7 +27,7 @@
           "comment": "日期/时间字段；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
           "name": "commit_date",
           "nullable": true,
-          "type": "VARCHAR"
+          "type": "TIMESTAMP"
         }
       ],
       "constraints": [],
@@ -37,49 +37,54 @@
     {
       "columns": [
         {
-          "comment": "表内唯一标识；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "id",
           "nullable": false,
           "type": "BIGINT"
         },
         {
-          "comment": "代码仓库名，关联 repos.repo_name；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "repo_name",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "版本库提交对象名（哈希）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "commit_hash",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "地址或路径字段；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "file_path",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "记录状态；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "status",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（BIGINT）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "additions",
           "nullable": true,
           "type": "BIGINT"
         },
         {
-          "comment": "字段（BIGINT）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "deletions",
           "nullable": true,
           "type": "BIGINT"
         }
       ],
       "constraints": [
+        {
+          "constraint_text": "FOREIGN KEY (repo_name, commit_hash) REFERENCES commits(repo_name, commit_hash)",
+          "constraint_type": "FOREIGN KEY",
+          "table_name": "commit_files"
+        },
         {
           "constraint_text": "NOT NULL",
           "constraint_type": "NOT NULL",
@@ -89,30 +94,59 @@
           "constraint_text": "PRIMARY KEY(id)",
           "constraint_type": "PRIMARY KEY",
           "table_name": "commit_files"
-        }
-      ],
-      "indexes": [
+        },
         {
-          "expressions": "[commit_hash]",
-          "index_name": "idx_commit_files_commit_hash",
-          "is_unique": false,
+          "constraint_text": "UNIQUE(repo_name, commit_hash, file_path)",
+          "constraint_type": "UNIQUE",
           "table_name": "commit_files"
         }
       ],
+      "indexes": [],
       "name": "commit_files"
+    },
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "repo_name",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "commit_hash",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "parent_hash",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "parent_index",
+          "nullable": true,
+          "type": "BIGINT"
+        }
+      ],
+      "constraints": [],
+      "indexes": [],
+      "name": "commit_parent"
     },
     {
       "columns": [
         {
           "comment": "提交对象名（主键组成）；值域：见列类型与契约；出处：源记录/本表派生。",
           "name": "commit_hash",
-          "nullable": true,
+          "nullable": false,
           "type": "VARCHAR"
         },
         {
           "comment": "代码仓库名（主键组成）；值域：见列类型与契约；出处：源记录/本表派生。",
           "name": "repo_name",
-          "nullable": true,
+          "nullable": false,
           "type": "VARCHAR"
         },
         {
@@ -131,7 +165,7 @@
           "comment": "日期/时间字段；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
           "name": "author_date",
           "nullable": true,
-          "type": "VARCHAR"
+          "type": "TIMESTAMP"
         },
         {
           "comment": "文本字段；值域：见列类型与契约；出处：源记录/本表派生。",
@@ -149,7 +183,7 @@
           "comment": "日期/时间字段；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
           "name": "committer_date",
           "nullable": true,
-          "type": "VARCHAR"
+          "type": "TIMESTAMP"
         },
         {
           "comment": "文本字段；值域：见列类型与契约；出处：源记录/本表派生。",
@@ -176,65 +210,25 @@
           "type": "VARCHAR"
         }
       ],
-      "constraints": [],
-      "indexes": [
+      "constraints": [
         {
-          "expressions": "[commit_hash]",
-          "index_name": "idx_commits_commit_hash",
-          "is_unique": false,
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "commits"
+        },
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "commits"
+        },
+        {
+          "constraint_text": "PRIMARY KEY(repo_name, commit_hash)",
+          "constraint_type": "PRIMARY KEY",
           "table_name": "commits"
         }
       ],
-      "name": "commits"
-    },
-    {
-      "columns": [
-        {
-          "comment": "代码仓库名，关联 repos.repo_name；值域：见列类型与契约；出处：源记录/本表派生。",
-          "name": "repo_name",
-          "nullable": true,
-          "type": "VARCHAR"
-        },
-        {
-          "comment": "文本字段；值域：见列类型与契约；出处：源记录/本表派生。",
-          "name": "author_name",
-          "nullable": true,
-          "type": "VARCHAR"
-        },
-        {
-          "comment": "文本字段；值域：见列类型与契约；出处：源记录/本表派生。",
-          "name": "author_email",
-          "nullable": true,
-          "type": "VARCHAR"
-        },
-        {
-          "comment": "计数值/数值字段；值域：数值型；非负或 0—1（评分）；出处：源记录/本表派生。",
-          "name": "commit_count",
-          "nullable": true,
-          "type": "BIGINT"
-        },
-        {
-          "comment": "日期/时间字段；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
-          "name": "first_commit_date",
-          "nullable": true,
-          "type": "VARCHAR"
-        },
-        {
-          "comment": "日期/时间字段；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
-          "name": "last_commit_date",
-          "nullable": true,
-          "type": "VARCHAR"
-        },
-        {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
-          "name": "active_years",
-          "nullable": true,
-          "type": "VARCHAR"
-        }
-      ],
-      "constraints": [],
       "indexes": [],
-      "name": "contributors"
+      "name": "commits"
     },
     {
       "columns": [
@@ -254,7 +248,7 @@
           "comment": "更新时间（ISO 8601）；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
           "name": "updated_at",
           "nullable": true,
-          "type": "VARCHAR"
+          "type": "TIMESTAMP"
         }
       ],
       "constraints": [],
@@ -307,6 +301,134 @@
     {
       "columns": [
         {
+          "comment": null,
+          "name": "id",
+          "nullable": true,
+          "type": "BIGINT"
+        },
+        {
+          "comment": null,
+          "name": "repo_name",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "commit_hash",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "file_path",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "status",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "additions",
+          "nullable": true,
+          "type": "BIGINT"
+        },
+        {
+          "comment": null,
+          "name": "deletions",
+          "nullable": true,
+          "type": "BIGINT"
+        }
+      ],
+      "constraints": [],
+      "indexes": [],
+      "name": "quarantine_commit_files_dup"
+    },
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "commit_hash",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "repo_name",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "author_name",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "author_email",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "author_date",
+          "nullable": true,
+          "type": "TIMESTAMP"
+        },
+        {
+          "comment": null,
+          "name": "committer_name",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "committer_email",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "committer_date",
+          "nullable": true,
+          "type": "TIMESTAMP"
+        },
+        {
+          "comment": null,
+          "name": "message_subject",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "message_body",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "parent_hashes",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "signed_off_by",
+          "nullable": true,
+          "type": "VARCHAR"
+        }
+      ],
+      "constraints": [],
+      "indexes": [],
+      "name": "quarantine_commit_sentinel"
+    },
+    {
+      "columns": [
+        {
           "comment": "代码仓库名，关联 repos.repo_name；值域：见列类型与契约；出处：源记录/本表派生。",
           "name": "repo_name",
           "nullable": true,
@@ -334,7 +456,7 @@
           "comment": "日期/时间字段；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
           "name": "clone_date",
           "nullable": true,
-          "type": "VARCHAR"
+          "type": "TIMESTAMP"
         },
         {
           "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
@@ -370,13 +492,13 @@
           "comment": "日期/时间字段；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
           "name": "earliest_commit_date",
           "nullable": true,
-          "type": "VARCHAR"
+          "type": "TIMESTAMP"
         },
         {
           "comment": "日期/时间字段；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
           "name": "latest_commit_date",
           "nullable": true,
-          "type": "VARCHAR"
+          "type": "TIMESTAMP"
         },
         {
           "comment": "计数值/数值字段；值域：数值型；非负或 0—1（评分）；出处：源记录/本表派生。",
@@ -486,7 +608,7 @@
           "comment": "日期/时间字段；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
           "name": "tagger_date",
           "nullable": true,
-          "type": "VARCHAR"
+          "type": "TIMESTAMP"
         },
         {
           "comment": "文本字段；值域：见列类型与契约；出处：源记录/本表派生。",
@@ -510,7 +632,7 @@
           "comment": "日期/时间字段；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
           "name": "target_commit_date",
           "nullable": true,
-          "type": "VARCHAR"
+          "type": "TIMESTAMP"
         }
       ],
       "constraints": [],

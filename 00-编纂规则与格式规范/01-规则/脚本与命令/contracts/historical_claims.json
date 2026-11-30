@@ -1,6 +1,6 @@
 {
   "db": "historical_claims",
-  "generated_at": 1796003246,
+  "generated_at": 1796015598,
   "path": "04-现代研究文献/historical_claims.duckdb",
   "tables": [
     {
@@ -1778,6 +1778,36 @@
           "name": "updated_at",
           "nullable": true,
           "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "locator_kind",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "local_path",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "text_column",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "text_hash",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "revision",
+          "nullable": true,
+          "type": "BIGINT"
         }
       ],
       "constraints": [
@@ -1794,6 +1824,121 @@
       ],
       "indexes": [],
       "name": "raw_source"
+    },
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "history_id",
+          "nullable": false,
+          "type": "BIGINT"
+        },
+        {
+          "comment": null,
+          "name": "source_id",
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "revision",
+          "nullable": false,
+          "type": "BIGINT"
+        },
+        {
+          "comment": null,
+          "name": "old_content_hash",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "new_content_hash",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "old_text_hash",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "new_text_hash",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "changed_fields",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "reason",
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "actor",
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "batch_id",
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "at",
+          "nullable": true,
+          "type": "TIMESTAMP"
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "raw_source_history"
+        },
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "raw_source_history"
+        },
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "raw_source_history"
+        },
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "raw_source_history"
+        },
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "raw_source_history"
+        },
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "raw_source_history"
+        },
+        {
+          "constraint_text": "PRIMARY KEY(history_id)",
+          "constraint_type": "PRIMARY KEY",
+          "table_name": "raw_source_history"
+        }
+      ],
+      "indexes": [],
+      "name": "raw_source_history"
     },
     {
       "columns": [

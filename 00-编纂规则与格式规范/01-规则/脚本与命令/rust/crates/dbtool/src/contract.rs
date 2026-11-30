@@ -34,6 +34,7 @@ pub fn run(root: &Path, db_filter: Option<&str>, all: bool, write: bool) -> Resu
         bail!("contract 需要 --db <名> 或 --all");
     }
     let mut count = 0;
+    let mut written = 0;
     let counts = stem_counts(root);
     for db in scan_dbs(root) {
         let name = db_name(&db);
@@ -102,10 +103,20 @@ pub fn run(root: &Path, db_filter: Option<&str>, all: bool, write: bool) -> Resu
         if write {
             let dir = contracts_dir(root);
             fs::create_dir_all(&dir)?;
-            fs::write(
-                dir.join(format!("{stem}.json")),
-                serde_json::to_string_pretty(&doc)? + "\n",
-            )?;
+            let path = dir.join(format!("{stem}.json"));
+            let unchanged = fs::read_to_string(&path)
+                .ok()
+                .and_then(|old| serde_json::from_str::<Value>(&old).ok())
+                .map(|old| {
+                    old.get("tables") == doc.get("tables")
+                        && old.get("path") == doc.get("path")
+                        && old.get("db") == doc.get("db")
+                })
+                .unwrap_or(false);
+            if !unchanged {
+                fs::write(&path, serde_json::to_string_pretty(&doc)? + "\n")?;
+                written += 1;
+            }
         } else {
             println!(
                 "[DRY] {}（{} 表）；加 --write 写契约",
@@ -117,8 +128,9 @@ pub fn run(root: &Path, db_filter: Option<&str>, all: bool, write: bool) -> Resu
     }
     if write {
         println!(
-            "[OK] 契约 {} 库 -> {}",
+            "[OK] 契约 {} 库（变更 {}）-> {}",
             count,
+            written,
             contracts_dir(root).display()
         );
     }
