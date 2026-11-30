@@ -83,6 +83,7 @@ enum Cmd {
         reason: Option<String>,
     },
     Show,
+    Selftest,
 }
 
 fn now_iso() -> String {
@@ -543,6 +544,92 @@ fn cmd_show(base: &Path) -> Result<i32> {
     Ok(0)
 }
 
+fn cmd_selftest() -> Result<i32> {
+    let base = std::env::temp_dir().join(format!("wl_selftest_{}", std::process::id()));
+    let _ = fs::remove_dir_all(&base);
+    fs::create_dir_all(base.join("04-现代研究文献"))?;
+    fs::create_dir_all(base.join("12-数据库备份"))?;
+    let db = base.join("04-现代研究文献/historical_claims.duckdb");
+    let sql = format!(
+        "ATTACH {} AS m;\nUSE m;\nCREATE TABLE claim(claim_id VARCHAR);\n\
+         INSERT INTO claim VALUES ('CL-RM-000001'),('CL-RM-000007');\n",
+        quote_literal(&db.to_string_lossy().replace('\\', "/"))
+    );
+    run_duckdb_json(&sql)?;
+    let ok = (|| -> Result<bool> {
+        let c1 = cmd_acquire(
+            &base,
+            "historical_claims",
+            "selftest",
+            "db",
+            Some("selftest-session"),
+            Some(&db),
+            Some(2),
+            3600,
+            false,
+            None,
+            None,
+            false,
+        )?;
+        if c1 != 0 {
+            return Ok(false);
+        }
+        let lp = lock_path(&base, "historical_claims", "selftest", "db")?;
+        let payload = read_json(&lp)?;
+        if payload.get("min_claim_id").and_then(Value::as_i64) != Some(8)
+            || payload.get("max_claim_id").and_then(Value::as_i64) != Some(9)
+        {
+            return Ok(false);
+        }
+        let c2 = cmd_acquire(
+            &base,
+            "historical_claims",
+            "selftest",
+            "db",
+            Some("other-session"),
+            Some(&db),
+            Some(2),
+            3600,
+            false,
+            None,
+            None,
+            false,
+        )?;
+        if c2 != 1 {
+            return Ok(false);
+        }
+        let c3 = cmd_release(
+            &base,
+            "historical_claims",
+            "selftest",
+            "db",
+            Some("selftest-session"),
+            Some(2),
+            Some(2),
+            false,
+        )?;
+        if c3 != 0 || lp.exists() {
+            return Ok(false);
+        }
+        Ok(true)
+    })();
+    let _ = fs::remove_dir_all(&base);
+    match ok {
+        Ok(true) => {
+            println!("[PASS] dbtool-lock selftest：acquire→冲突→release 全通过");
+            Ok(0)
+        }
+        Ok(false) => {
+            println!("[FAIL] dbtool-lock selftest：断言未命中");
+            Ok(1)
+        }
+        Err(e) => {
+            println!("[FAIL] dbtool-lock selftest：{e:#}");
+            Ok(2)
+        }
+    }
+}
+
 fn run() -> Result<i32> {
     let cli = Cli::parse();
     let base = repo_root(cli.base.as_deref())?;
@@ -601,6 +688,7 @@ fn run() -> Result<i32> {
             reason,
         } => cmd_abort(&base, &db, &tag, &scope, reason.as_deref()),
         Cmd::Show => cmd_show(&base),
+        Cmd::Selftest => cmd_selftest(),
     }
 }
 
