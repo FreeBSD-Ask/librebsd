@@ -1,5 +1,7 @@
 use anyhow::{Result, bail};
 use serde_json::{Value, json};
+use sha2::{Digest, Sha256};
+use std::collections::BTreeMap;
 use std::fs;
 use std::path::Path;
 use std::time::{SystemTime, UNIX_EPOCH};
@@ -9,11 +11,30 @@ use crate::duck::query_rows;
 use crate::paths::contracts_dir;
 use crate::registry::{db_name, scan_dbs};
 
+pub fn stem_for(name: &str, rel: &str, duplicated: bool) -> String {
+    if !duplicated {
+        return name.to_string();
+    }
+    let mut h = Sha256::new();
+    h.update(rel.as_bytes());
+    let hex = format!("{:x}", h.finalize());
+    format!("{name}__{}", &hex[..8])
+}
+
+pub fn stem_counts(root: &Path) -> BTreeMap<String, usize> {
+    let mut counts = BTreeMap::new();
+    for db in scan_dbs(root) {
+        *counts.entry(db_name(&db)).or_insert(0) += 1;
+    }
+    counts
+}
+
 pub fn run(root: &Path, db_filter: Option<&str>, all: bool, write: bool) -> Result<()> {
     if !all && db_filter.is_none() {
         bail!("contract 需要 --db <名> 或 --all");
     }
     let mut count = 0;
+    let counts = stem_counts(root);
     for db in scan_dbs(root) {
         let name = db_name(&db);
         if let Some(only) = db_filter {
@@ -21,6 +42,12 @@ pub fn run(root: &Path, db_filter: Option<&str>, all: bool, write: bool) -> Resu
                 continue;
             }
         }
+        let rel = db
+            .strip_prefix(root)
+            .unwrap_or(&db)
+            .to_string_lossy()
+            .replace('\\', "/");
+        let stem = stem_for(&name, &rel, counts.get(&name).copied().unwrap_or(0) > 1);
         let cat = catalog::load(&db)?;
         let constraints = query_rows(
             &db,
@@ -66,11 +93,6 @@ pub fn run(root: &Path, db_filter: Option<&str>, all: bool, write: bool) -> Resu
             .duration_since(UNIX_EPOCH)
             .map(|d| d.as_secs())
             .unwrap_or(0);
-        let rel = db
-            .strip_prefix(root)
-            .unwrap_or(&db)
-            .to_string_lossy()
-            .replace('\\', "/");
         let doc = json!({
             "db": name,
             "path": rel,
@@ -81,7 +103,7 @@ pub fn run(root: &Path, db_filter: Option<&str>, all: bool, write: bool) -> Resu
             let dir = contracts_dir(root);
             fs::create_dir_all(&dir)?;
             fs::write(
-                dir.join(format!("{}.json", name)),
+                dir.join(format!("{stem}.json")),
                 serde_json::to_string_pretty(&doc)? + "\n",
             )?;
         } else {

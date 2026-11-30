@@ -1,0 +1,205 @@
+{
+  "db": "_work_core",
+  "generated_at": 1796003234,
+  "path": "03-原始史料库/11-邮件列表史料/05-linux-kernel/mining/04-脚本/_work_core.duckdb",
+  "tables": [
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "from_email",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "message_count",
+          "nullable": true,
+          "type": "HUGEINT"
+        },
+        {
+          "comment": null,
+          "name": "list_count",
+          "nullable": true,
+          "type": "BIGINT"
+        },
+        {
+          "comment": null,
+          "name": "first_year",
+          "nullable": true,
+          "type": "INTEGER"
+        },
+        {
+          "comment": null,
+          "name": "last_year",
+          "nullable": true,
+          "type": "INTEGER"
+        }
+      ],
+      "constraints": [],
+      "indexes": [],
+      "name": "email_agg"
+    },
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "from_email",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "from_name",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "total_name",
+          "nullable": true,
+          "type": "HUGEINT"
+        }
+      ],
+      "constraints": [],
+      "indexes": [],
+      "name": "name_cnt"
+    },
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "person_name",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "from_email",
+          "nullable": true,
+          "type": "VARCHAR"
+        }
+      ],
+      "constraints": [],
+      "indexes": [],
+      "name": "person_email"
+    },
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "list_name",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "from_email",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "from_name",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "cnt",
+          "nullable": true,
+          "type": "BIGINT"
+        },
+        {
+          "comment": null,
+          "name": "fy",
+          "nullable": true,
+          "type": "INTEGER"
+        },
+        {
+          "comment": null,
+          "name": "ly",
+          "nullable": true,
+          "type": "INTEGER"
+        }
+      ],
+      "constraints": [],
+      "indexes": [],
+      "name": "sender_raw"
+    },
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "from_email",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "from_name",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "message_count",
+          "nullable": true,
+          "type": "HUGEINT"
+        },
+        {
+          "comment": null,
+          "name": "list_count",
+          "nullable": true,
+          "type": "BIGINT"
+        },
+        {
+          "comment": null,
+          "name": "first_year",
+          "nullable": true,
+          "type": "INTEGER"
+        },
+        {
+          "comment": null,
+          "name": "last_year",
+          "nullable": true,
+          "type": "INTEGER"
+        }
+      ],
+      "constraints": [],
+      "indexes": [],
+      "name": "sender_stats"
+    },
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "list_name",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "from_email",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "year",
+          "nullable": true,
+          "type": "INTEGER"
+        },
+        {
+          "comment": null,
+          "name": "cnt",
+          "nullable": true,
+          "type": "BIGINT"
+        }
+      ],
+      "constraints": [],
+      "indexes": [],
+      "name": "year_raw"
+    }
+  ]
+}

@@ -1,13 +1,16 @@
-use anyhow::{Result, bail};
+use anyhow::Result;
 use clap::{Parser, Subcommand};
 use std::fs;
 use std::path::PathBuf;
 use std::process::ExitCode;
 
 mod audit;
+mod backup;
+mod backup_outline;
 mod catalog;
 mod contract;
 mod duck;
+mod migrate;
 mod paths;
 mod registry;
 
@@ -61,17 +64,40 @@ enum Cmd {
         #[arg(long)]
         write: bool,
     },
-    /// 备份（T14 后续实现）
+    /// 备份（28 库范围；密槽＋日槽；EXPORT→tar→gz＋三段校验）
     Backup {
+        /// 全量备份（跳过 historical_claims，由其专项任务独担）
         #[arg(long)]
-        db: String,
+        all: bool,
+        /// 单库备份
+        #[arg(long)]
+        db: Option<String>,
+        /// 仅轮换清理
+        #[arg(long)]
+        prune_only: bool,
+        /// 查看各库备份现状
+        #[arg(long)]
+        list: bool,
     },
-    /// 迁移（T14 后续实现）
+    /// 05-卷册大纲 目录备份（密槽＋日槽）
+    BackupOutline {
+        #[arg(long)]
+        backup: bool,
+        #[arg(long)]
+        prune_only: bool,
+        #[arg(long)]
+        list: bool,
+    },
+    /// 逻辑导出导入重建（默认 dry-run）
     Migrate {
         #[arg(long)]
         db: String,
-        #[arg(long)]
+        /// v2（逻辑导出导入重建）
+        #[arg(long, default_value = "v2")]
         direction: String,
+        /// 等价核对通过后替换源库
+        #[arg(long)]
+        apply: bool,
     },
 }
 
@@ -115,11 +141,45 @@ fn run(cli: Cli) -> Result<ExitCode> {
             contract::run(&root, db.as_deref(), all, write)?;
             Ok(ExitCode::SUCCESS)
         }
-        Cmd::Backup { db } => {
-            bail!("backup 尚未在 T14 骨架实现：{}", db)
+        Cmd::Backup {
+            all,
+            db,
+            prune_only,
+            list,
+        } => {
+            backup::run(
+                &root,
+                backup::BackupArgs {
+                    all,
+                    db,
+                    prune_only,
+                    list,
+                },
+            )?;
+            Ok(ExitCode::SUCCESS)
         }
-        Cmd::Migrate { db, direction } => {
-            bail!("migrate 尚未在 T14 骨架实现：{} {}", db, direction)
+        Cmd::BackupOutline {
+            backup,
+            prune_only,
+            list,
+        } => {
+            backup_outline::run(
+                &root,
+                backup_outline::OutlineArgs {
+                    backup,
+                    prune_only,
+                    list,
+                },
+            )?;
+            Ok(ExitCode::SUCCESS)
+        }
+        Cmd::Migrate {
+            db,
+            direction,
+            apply,
+        } => {
+            migrate::run(&root, &db, &direction, apply)?;
+            Ok(ExitCode::SUCCESS)
         }
     }
 }

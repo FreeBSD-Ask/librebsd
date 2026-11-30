@@ -1,0 +1,128 @@
+{
+  "db": "dslinux_keywords",
+  "generated_at": 1796003235,
+  "path": "03-原始史料库/11-邮件列表史料/05-linux-kernel/mining/05-数据库/dslinux_keywords.duckdb",
+  "tables": [
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "hit_id",
+          "nullable": true,
+          "type": "BIGINT"
+        },
+        {
+          "comment": null,
+          "name": "keyword",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "list_name",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "message_pk",
+          "nullable": true,
+          "type": "BIGINT"
+        },
+        {
+          "comment": null,
+          "name": "matched_field",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "msg_date",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "noisy",
+          "nullable": true,
+          "type": "BOOLEAN"
+        }
+      ],
+      "constraints": [],
+      "indexes": [],
+      "name": "hit"
+    },
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "term_id",
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "term_name",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "term_type",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "total_hits",
+          "nullable": true,
+          "type": "BIGINT"
+        },
+        {
+          "comment": null,
+          "name": "first_year",
+          "nullable": true,
+          "type": "INTEGER"
+        },
+        {
+          "comment": null,
+          "name": "last_year",
+          "nullable": true,
+          "type": "INTEGER"
+        },
+        {
+          "comment": null,
+          "name": "note",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "status",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "created_at",
+          "nullable": true,
+          "type": "TIMESTAMP"
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "term"
+        },
+        {
+          "constraint_text": "PRIMARY KEY(term_id)",
+          "constraint_type": "PRIMARY KEY",
+          "table_name": "term"
+        }
+      ],
+      "indexes": [],
+      "name": "term"
+    }
+  ]
+}

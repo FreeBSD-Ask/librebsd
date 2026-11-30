@@ -1,0 +1,179 @@
+{
+  "db": "linux-mail-core-figures",
+  "generated_at": 1796003229,
+  "path": "03-原始史料库/11-邮件列表史料/05-linux-kernel/db/linux-mail-core-figures.duckdb",
+  "tables": [
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "person_name",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "aliases",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "source_type",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "message_count",
+          "nullable": true,
+          "type": "BIGINT"
+        },
+        {
+          "comment": null,
+          "name": "list_count",
+          "nullable": true,
+          "type": "INTEGER"
+        },
+        {
+          "comment": null,
+          "name": "first_year",
+          "nullable": true,
+          "type": "INTEGER"
+        },
+        {
+          "comment": null,
+          "name": "last_year",
+          "nullable": true,
+          "type": "INTEGER"
+        },
+        {
+          "comment": null,
+          "name": "year_distribution",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "per_list_counts",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "is_robot_excluded",
+          "nullable": true,
+          "type": "BOOLEAN"
+        },
+        {
+          "comment": null,
+          "name": "source_scope",
+          "nullable": true,
+          "type": "VARCHAR"
+        }
+      ],
+      "constraints": [],
+      "indexes": [],
+      "name": "core_figure_stats"
+    },
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "key",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "value",
+          "nullable": true,
+          "type": "VARCHAR"
+        }
+      ],
+      "constraints": [],
+      "indexes": [],
+      "name": "db_meta"
+    },
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "key",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "value",
+          "nullable": true,
+          "type": "VARCHAR"
+        }
+      ],
+      "constraints": [],
+      "indexes": [],
+      "name": "schema_meta"
+    },
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "from_name",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "from_email",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "canonical_person",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "message_count",
+          "nullable": true,
+          "type": "BIGINT"
+        },
+        {
+          "comment": null,
+          "name": "list_count",
+          "nullable": true,
+          "type": "INTEGER"
+        },
+        {
+          "comment": null,
+          "name": "first_year",
+          "nullable": true,
+          "type": "INTEGER"
+        },
+        {
+          "comment": null,
+          "name": "last_year",
+          "nullable": true,
+          "type": "INTEGER"
+        },
+        {
+          "comment": null,
+          "name": "is_bot",
+          "nullable": true,
+          "type": "BOOLEAN"
+        },
+        {
+          "comment": null,
+          "name": "source_scope",
+          "nullable": true,
+          "type": "VARCHAR"
+        }
+      ],
+      "constraints": [],
+      "indexes": [],
+      "name": "sender_stats"
+    }
+  ]
+}

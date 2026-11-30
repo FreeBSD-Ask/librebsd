@@ -1,0 +1,185 @@
+{
+  "db": "outline_orphans",
+  "generated_at": 1796003239,
+  "path": "03-原始史料库/11-邮件列表史料/05-linux-kernel/mining/outline_orphans.duckdb",
+  "tables": [
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "src_path",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "line_no",
+          "nullable": true,
+          "type": "INTEGER"
+        },
+        {
+          "comment": null,
+          "name": "block_marker",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "content",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "reason",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "moved_at",
+          "nullable": true,
+          "type": "VARCHAR"
+        }
+      ],
+      "constraints": [],
+      "indexes": [],
+      "name": "db_ref_boilerplate"
+    },
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "src_path",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "line_no",
+          "nullable": true,
+          "type": "INTEGER"
+        },
+        {
+          "comment": null,
+          "name": "block_marker",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "content",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "reason",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "moved_at",
+          "nullable": true,
+          "type": "VARCHAR"
+        }
+      ],
+      "constraints": [],
+      "indexes": [],
+      "name": "deep_analysis_boilerplate"
+    },
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "src_path",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "line_no",
+          "nullable": true,
+          "type": "INTEGER"
+        },
+        {
+          "comment": null,
+          "name": "claim_id",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "content",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "kept_in",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "reason",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "moved_at",
+          "nullable": true,
+          "type": "VARCHAR"
+        }
+      ],
+      "constraints": [],
+      "indexes": [],
+      "name": "deep_claim_rearranged"
+    },
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "src_path",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "line_no",
+          "nullable": true,
+          "type": "INTEGER"
+        },
+        {
+          "comment": null,
+          "name": "content",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "kept_in",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "reason",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "moved_at",
+          "nullable": true,
+          "type": "VARCHAR"
+        }
+      ],
+      "constraints": [],
+      "indexes": [],
+      "name": "mail_insight_rearranged"
+    }
+  ]
+}

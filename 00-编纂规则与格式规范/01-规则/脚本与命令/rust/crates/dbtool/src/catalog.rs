@@ -1,5 +1,5 @@
 use anyhow::Result;
-use db_gates::{ColumnMeta, TableMeta};
+use db_gates::{ColumnMeta, ConstraintMeta, TableMeta};
 use std::path::Path;
 
 use crate::duck::query_rows;
@@ -7,6 +7,7 @@ use crate::duck::query_rows;
 pub struct Catalog {
     pub tables: Vec<TableMeta>,
     pub cols: Vec<ColumnMeta>,
+    pub constraints: Vec<ConstraintMeta>,
 }
 
 pub fn load(db: &Path) -> Result<Catalog> {
@@ -53,5 +54,24 @@ pub fn load(db: &Path) -> Result<Catalog> {
             })
         })
         .collect();
-    Ok(Catalog { tables, cols })
+    let cons_rows = query_rows(
+        db,
+        "SELECT table_name, constraint_type, constraint_text FROM duckdb_constraints() \
+         WHERE schema_name='main' ORDER BY table_name, constraint_type",
+    )?;
+    let constraints = cons_rows
+        .iter()
+        .filter_map(|r| {
+            Some(ConstraintMeta {
+                table: r.get("table_name")?.as_str()?.to_string(),
+                constraint_type: r.get("constraint_type")?.as_str()?.to_string(),
+                constraint_text: r.get("constraint_text")?.as_str()?.to_string(),
+            })
+        })
+        .collect();
+    Ok(Catalog {
+        tables,
+        cols,
+        constraints,
+    })
 }

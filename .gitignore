@@ -37,6 +37,7 @@ $RECYCLE.BIN/
 *.ps1
 *.pyc
 *.json
+!00-编纂规则与格式规范/01-规则/脚本与命令/contracts/*.json
 /script
 *.db-wal
 *.db-shm

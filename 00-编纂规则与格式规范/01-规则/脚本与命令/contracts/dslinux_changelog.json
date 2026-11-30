@@ -1,0 +1,49 @@
+{
+  "db": "dslinux_changelog",
+  "generated_at": 1796003234,
+  "path": "03-原始史料库/11-邮件列表史料/05-linux-kernel/mining/05-数据库/dslinux_changelog.duckdb",
+  "tables": [
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "id",
+          "nullable": false,
+          "type": "INTEGER"
+        },
+        {
+          "comment": null,
+          "name": "date",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "summary",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "detail",
+          "nullable": true,
+          "type": "VARCHAR"
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "entries"
+        },
+        {
+          "constraint_text": "PRIMARY KEY(id)",
+          "constraint_type": "PRIMARY KEY",
+          "table_name": "entries"
+        }
+      ],
+      "indexes": [],
+      "name": "entries"
+    }
+  ]
+}

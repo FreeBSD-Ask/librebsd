@@ -1,0 +1,614 @@
+use anyhow::{Context, Result, bail};
+use chrono::{Local, NaiveDateTime};
+use serde_json::{Value, json};
+use sha2::{Digest, Sha256};
+use std::fs::{self, OpenOptions};
+use std::io::{BufRead, BufReader, Write};
+use std::path::{Path, PathBuf};
+use std::process::Command;
+use std::time::{SystemTime, UNIX_EPOCH};
+use walkdir::WalkDir;
+
+use crate::duck::{quote_literal, run_sql_stdin};
+
+const SCOPE: &[(&str, &str)] = &[
+    ("changelog", r"01-项目管理\00-变更记录\changelog.duckdb"),
+    ("sacred_sources", r"02-sacred源材料\sacred_sources.duckdb"),
+    (
+        "phoronix_news",
+        r"03-原始史料库\01-代码仓库史料\01-数据库本体\phoronix_news.duckdb",
+    ),
+    (
+        "资料数据库",
+        r"03-原始史料库\01-代码仓库史料\01-数据库本体\资料数据库.duckdb",
+    ),
+    ("original_sources", r"03-原始史料库\original_sources.duckdb"),
+    (
+        "tuhs_wiki",
+        r"03-原始史料库\16-TUHS-Wiki史料\tuhs_wiki.duckdb",
+    ),
+    (
+        "login-zazhi",
+        r"03-原始史料库\15-login杂志史料\login-zazhi.duckdb",
+    ),
+    ("research_notes", r"04-现代研究文献\research_notes.duckdb"),
+    (
+        "historical_claims",
+        r"04-现代研究文献\historical_claims.duckdb",
+    ),
+    ("causal_graph", r"04-现代研究文献\causal_graph.duckdb"),
+    (
+        "references_fulltext",
+        r"04-现代研究文献\05-参考文献全文数据库\references_fulltext.duckdb",
+    ),
+    (
+        "doubts_standalone",
+        r"04-现代研究文献\06-存疑数据库\doubts_standalone.duckdb",
+    ),
+    ("fact_checks", r"07-事实核查记录\fact_checks.duckdb"),
+    (
+        "review_reports",
+        r"08-核查报告与多轮复核\review_reports.duckdb",
+    ),
+    ("cross_indexes", r"10-交叉索引\cross_indexes.duckdb"),
+    (
+        "metadata_interfaces",
+        r"11-元数据接口\metadata_interfaces.duckdb",
+    ),
+    (
+        "freebsd",
+        r"03-原始史料库\01-代码仓库史料\02-FreeBSD\db\duckdb\freebsd.duckdb",
+    ),
+    (
+        "netbsd",
+        r"03-原始史料库\01-代码仓库史料\03-NetBSD\db\duckdb\netbsd.duckdb",
+    ),
+    (
+        "openbsd",
+        r"03-原始史料库\01-代码仓库史料\04-OpenBSD\db\duckdb\openbsd.duckdb",
+    ),
+    (
+        "dragonfly",
+        r"03-原始史料库\01-代码仓库史料\05-DragonFlyBSD\db\duckdb\dragonfly.duckdb",
+    ),
+    (
+        "openzfs",
+        r"03-原始史料库\01-代码仓库史料\06-OpenZFS\db\duckdb\openzfs.duckdb",
+    ),
+    (
+        "bsd-derivatives",
+        r"03-原始史料库\01-代码仓库史料\07-BSD衍生项目\db\duckdb\bsd-derivatives.duckdb",
+    ),
+    (
+        "cross_source_identity",
+        r"03-原始史料库\01-代码仓库史料\08-跨项目对比\db\duckdb\cross_source_identity.duckdb",
+    ),
+    (
+        "illumos-gate",
+        r"03-原始史料库\01-代码仓库史料\08-跨项目对比\db\duckdb\illumos-gate.duckdb",
+    ),
+    (
+        "openssh-apple",
+        r"03-原始史料库\01-代码仓库史料\08-跨项目对比\db\duckdb\openssh-apple.duckdb",
+    ),
+    (
+        "openssh",
+        r"03-原始史料库\01-代码仓库史料\08-跨项目对比\db\duckdb\openssh.duckdb",
+    ),
+    (
+        "darwin",
+        r"03-原始史料库\01-代码仓库史料\09-Darwin\db\duckdb\darwin.duckdb",
+    ),
+    (
+        "linux-kernel",
+        r"03-原始史料库\01-代码仓库史料\10-LinuxKernel\db\duckdb\linux-kernel.duckdb",
+    ),
+];
+
+const ALL_SKIP: &[&str] = &["historical_claims"];
+const DAILY_SLOTS: &[i64] = &[1, 2, 3, 4, 7, 15];
+const LIGHT_SLOT: &[&str] = &[
+    "freebsd",
+    "netbsd",
+    "openbsd",
+    "dragonfly",
+    "openzfs",
+    "bsd-derivatives",
+    "cross_source_identity",
+    "illumos-gate",
+    "openssh-apple",
+    "openssh",
+    "darwin",
+    "linux-kernel",
+    "login-zazhi",
+];
+
+pub struct BackupArgs {
+    pub all: bool,
+    pub db: Option<String>,
+    pub prune_only: bool,
+    pub list: bool,
+}
+
+struct Policy {
+    dense_minutes: i64,
+    dense_window_hours: i64,
+    daily_slots: &'static [i64],
+}
+
+fn policy(name: &str) -> Policy {
+    Policy {
+        dense_minutes: 30,
+        dense_window_hours: if LIGHT_SLOT.contains(&name) { 0 } else { 24 },
+        daily_slots: DAILY_SLOTS,
+    }
+}
+
+fn backup_root(root: &Path) -> PathBuf {
+    root.join("12-数据库备份")
+}
+
+fn rel_to_path(root: &Path, rel: &str) -> PathBuf {
+    root.join(rel.replace('\\', "/"))
+}
+
+pub(crate) fn win_path(p: &Path) -> String {
+    p.to_string_lossy().replace('\\', "/")
+}
+
+fn now_stamp() -> String {
+    Local::now().format("%Y%m%d_%H%M%S").to_string()
+}
+
+pub(crate) fn tmp_dir(prefix: &str) -> PathBuf {
+    let nanos = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map(|d| d.as_nanos())
+        .unwrap_or(0);
+    std::env::temp_dir().join(format!("{}_{}_{}", prefix, std::process::id(), nanos))
+}
+
+fn sha256_of(path: &Path) -> Result<String> {
+    use std::io::Read;
+    let mut f = fs::File::open(path)?;
+    let mut h = Sha256::new();
+    let mut buf = vec![0u8; 1 << 20];
+    loop {
+        let n = f.read(&mut buf)?;
+        if n == 0 {
+            break;
+        }
+        h.update(&buf[..n]);
+    }
+    Ok(format!("{:x}", h.finalize()))
+}
+
+fn parquet_files(dir: &Path) -> Vec<PathBuf> {
+    WalkDir::new(dir)
+        .into_iter()
+        .filter_map(|e| e.ok())
+        .filter(|e| e.file_type().is_file())
+        .map(|e| e.into_path())
+        .filter(|p| p.extension().and_then(|s| s.to_str()) == Some("parquet"))
+        .collect()
+}
+
+fn parse_json_n(text: &str) -> i64 {
+    let v: Value = serde_json::from_str(text.trim()).unwrap_or(Value::Null);
+    v.as_array()
+        .and_then(|a| a.first())
+        .and_then(|r| r.get("n"))
+        .and_then(Value::as_i64)
+        .unwrap_or(0)
+}
+
+pub(crate) fn table_count(db: &Path) -> Result<i64> {
+    let sql = format!(
+        "ATTACH {} AS src (READ_ONLY);\nUSE src;\nSELECT count(*) AS n FROM information_schema.tables \
+         WHERE table_schema='main' AND table_type='BASE TABLE';\n",
+        quote_literal(&win_path(db))
+    );
+    Ok(parse_json_n(&run_sql_stdin(&sql, true)?))
+}
+
+fn run_checked(cmd: &mut Command, what: &str) -> Result<()> {
+    let out = cmd.output().with_context(|| format!("无法执行 {}", what))?;
+    if !out.status.success() {
+        bail!(
+            "{} 失败：{}",
+            what,
+            String::from_utf8_lossy(&out.stderr).trim()
+        );
+    }
+    Ok(())
+}
+
+pub(crate) fn export_db(db: &Path, out_dir: &Path) -> Result<()> {
+    fs::create_dir_all(out_dir)?;
+    let sql = format!(
+        "ATTACH {} AS src (READ_ONLY);\nUSE src;\nEXPORT DATABASE {} (FORMAT PARQUET);\n",
+        quote_literal(&win_path(db)),
+        quote_literal(&win_path(out_dir))
+    );
+    run_sql_stdin(&sql, false)?;
+    Ok(())
+}
+
+fn make_archive(out_dir: &Path, gz_path: &Path) -> Result<()> {
+    if gz_path.exists() {
+        bail!("目标归档已存在：{}", gz_path.display());
+    }
+    run_checked(
+        Command::new("tar")
+            .arg("-czf")
+            .arg(gz_path)
+            .arg("-C")
+            .arg(out_dir)
+            .arg("."),
+        "tar -czf",
+    )
+}
+
+fn verify_archive(gz_path: &Path, expect_tables: i64) -> (bool, String) {
+    let dir = tmp_dir("duckdb_archchk");
+    let result = (|| -> Result<(bool, String)> {
+        fs::create_dir_all(&dir)?;
+        run_checked(
+            Command::new("tar")
+                .arg("-xzf")
+                .arg(gz_path)
+                .arg("-C")
+                .arg(&dir),
+            "tar -xzf",
+        )?;
+        let pq = parquet_files(&dir);
+        if (pq.len() as i64) < expect_tables {
+            return Ok((
+                false,
+                format!("archive_incomplete: {}/{} tables", pq.len(), expect_tables),
+            ));
+        }
+        if pq.is_empty() {
+            return Ok((false, "archive_incomplete: 0 tables".to_string()));
+        }
+        let parts: Vec<String> = pq
+            .iter()
+            .map(|p| {
+                format!(
+                    "(SELECT count(*) FROM read_parquet({}))",
+                    quote_literal(&win_path(p))
+                )
+            })
+            .collect();
+        let sql = format!("SELECT {} AS n;\n", parts.join(" + "));
+        let text = run_sql_stdin(&sql, true)?;
+        let total = parse_json_n(&text);
+        Ok((
+            true,
+            format!("verified: {} tables / {} rows", pq.len(), total),
+        ))
+    })();
+    let _ = fs::remove_dir_all(&dir);
+    match result {
+        Ok(v) => v,
+        Err(e) => (
+            false,
+            format!(
+                "archive_open_failed: {}",
+                format!("{e:#}").chars().take(80).collect::<String>()
+            ),
+        ),
+    }
+}
+
+fn desktop_log_path() -> Option<PathBuf> {
+    let home = std::env::var_os("USERPROFILE").map(PathBuf::from)?;
+    for cand in [home.join("Desktop"), home.join("OneDrive").join("Desktop")] {
+        if cand.is_dir() {
+            return Some(cand.join("数据库备份.txt"));
+        }
+    }
+    Some(home.join("Desktop").join("数据库备份.txt"))
+}
+
+pub(crate) fn record_run_log(ok: bool, text: &str) {
+    let Some(p) = desktop_log_path() else {
+        return;
+    };
+    let now = Local::now();
+    let cutoff = now.naive_local() - chrono::Duration::days(15);
+    let mut kept: Vec<String> = Vec::new();
+    if let Ok(f) = fs::File::open(&p) {
+        for line in BufReader::new(f).lines().map_while(Result::ok) {
+            let line = line.trim().to_string();
+            if line.is_empty() {
+                continue;
+            }
+            match NaiveDateTime::parse_from_str(&line[..line.len().min(19)], "%Y-%m-%d %H:%M:%S") {
+                Ok(t) if t >= cutoff => kept.push(line),
+                Ok(_) => {}
+                Err(_) => kept.push(line),
+            }
+        }
+    }
+    kept.push(format!(
+        "{} | {} | {}",
+        now.format("%Y-%m-%d %H:%M:%S"),
+        if ok { "成功" } else { "失败" },
+        text
+    ));
+    if let Some(parent) = p.parent() {
+        let _ = fs::create_dir_all(parent);
+    }
+    if let Ok(mut f) = fs::File::create(&p) {
+        let _ = f.write_all((kept.join("\n") + "\n").as_bytes());
+    }
+}
+
+fn write_manifest(db_dir: &Path, log_path: &Path, manifest: &Value, stamp: &str) -> Result<()> {
+    let path = db_dir.join(format!("{stamp}.json"));
+    fs::write(&path, serde_json::to_string_pretty(manifest)? + "\n")?;
+    let mut f = OpenOptions::new()
+        .create(true)
+        .append(true)
+        .open(log_path)?;
+    let mut row = manifest.clone();
+    if let Some(obj) = row.as_object_mut() {
+        obj.insert("op".to_string(), Value::String("backup".to_string()));
+    }
+    f.write_all((serde_json::to_string(&row)? + "\n").as_bytes())?;
+    Ok(())
+}
+
+fn backup_one(root: &Path, name: &str, rel: &str, log_path: &Path) -> Result<Option<Value>> {
+    let src = rel_to_path(root, rel);
+    if !src.exists() {
+        println!("[跳过] 源不存在: {name}");
+        return Ok(None);
+    }
+    let db_dir = backup_root(root).join(name);
+    fs::create_dir_all(&db_dir)?;
+    let stamp = now_stamp();
+    let tmp = tmp_dir("duckdb_bak");
+    fs::create_dir_all(&tmp)?;
+    let gz = db_dir.join(format!("{stamp}.duckdb.gz"));
+    let src_size = fs::metadata(&src).map(|m| m.len()).unwrap_or(0);
+    let sha = sha256_of(&src).unwrap_or_default();
+
+    let outcome = (|| -> Result<Value> {
+        let tables = table_count(&src)?;
+        export_db(&src, &tmp)?;
+        let exported = parquet_files(&tmp).len() as i64;
+        let mut integrity = if exported < tables {
+            format!("export_incomplete: {exported}/{tables} tables")
+        } else {
+            "ok".to_string()
+        };
+        make_archive(&tmp, &gz)?;
+        let (ok, detail) = verify_archive(&gz, tables);
+        if !ok {
+            integrity = detail.clone();
+        }
+        println!(
+            "[备份] {} -> {}.duckdb.gz ({:.1}MB -> gz {:.1}MB, integrity={})",
+            name,
+            stamp,
+            src_size as f64 / 1048576.0,
+            fs::metadata(&gz).map(|m| m.len()).unwrap_or(0) as f64 / 1048576.0,
+            integrity
+        );
+        Ok(json!({
+            "db_name": name,
+            "source_path": rel,
+            "backup_file": format!("{stamp}.duckdb.gz"),
+            "timestamp": stamp,
+            "size_bytes": src_size,
+            "compressed_size_bytes": fs::metadata(&gz).map(|m| m.len()).unwrap_or(0),
+            "table_count": tables,
+            "sha256": sha,
+            "archive_format": "parquet-tar-gz",
+            "integrity": integrity,
+            "archive_verified": ok,
+            "archive_detail": detail,
+        }))
+    })();
+
+    let manifest = match outcome {
+        Ok(v) => v,
+        Err(e) => {
+            let integrity = format!(
+                "export_failed: {}",
+                format!("{e:#}").chars().take(100).collect::<String>()
+            );
+            println!("[备份] {name} 失败：{integrity}");
+            json!({
+                "db_name": name,
+                "source_path": rel,
+                "backup_file": Value::Null,
+                "timestamp": stamp,
+                "size_bytes": src_size,
+                "compressed_size_bytes": 0,
+                "sha256": sha,
+                "integrity": integrity,
+            })
+        }
+    };
+    write_manifest(&db_dir, log_path, &manifest, &stamp)?;
+    let _ = fs::remove_dir_all(&tmp);
+    Ok(Some(manifest))
+}
+
+fn parse_stamp(fname: &str) -> Option<NaiveDateTime> {
+    let mut base = fname;
+    for suffix in [".duckdb.gz", ".duckdb", ".db.gz", ".db"] {
+        if let Some(rest) = base.strip_suffix(suffix) {
+            base = rest;
+            break;
+        }
+    }
+    NaiveDateTime::parse_from_str(base, "%Y%m%d_%H%M%S").ok()
+}
+
+fn stamps(name: &str, root: &Path) -> Vec<(NaiveDateTime, String)> {
+    let dir = backup_root(root).join(name);
+    let mut out = Vec::new();
+    if let Ok(rd) = fs::read_dir(&dir) {
+        for e in rd.flatten() {
+            let Some(f) = e.file_name().to_str().map(str::to_string) else {
+                continue;
+            };
+            if let Some(ts) = parse_stamp(&f) {
+                out.push((ts, f));
+            }
+        }
+    }
+    out.sort_by_key(|(ts, _)| std::cmp::Reverse(*ts));
+    out
+}
+
+fn prune_one(root: &Path, name: &str, now: NaiveDateTime) -> (Vec<String>, Vec<String>) {
+    let stamped = stamps(name, root);
+    let mut keep: Vec<String> = Vec::new();
+    if let Some((_, latest)) = stamped.first() {
+        let p = policy(name);
+        let window_start = now - chrono::Duration::hours(p.dense_window_hours);
+        let mut buckets: std::collections::HashMap<i64, &String> = std::collections::HashMap::new();
+        for (ts, f) in &stamped {
+            if *ts >= window_start {
+                let age = (now - *ts).num_seconds();
+                let key = age / (p.dense_minutes * 60);
+                buckets.entry(key).or_insert(f);
+            }
+        }
+        keep.extend(buckets.values().map(|s| (*s).clone()));
+        for days in p.daily_slots {
+            for (ts, f) in &stamped {
+                if keep.contains(f) {
+                    continue;
+                }
+                if (now - *ts).num_seconds() >= days * 86400 {
+                    keep.push(f.clone());
+                    break;
+                }
+            }
+        }
+        if !keep.contains(latest) {
+            keep.push(latest.clone());
+        }
+    }
+    let removed = stamped
+        .iter()
+        .map(|(_, f)| f.clone())
+        .filter(|f| !keep.contains(f))
+        .collect();
+    (keep, removed)
+}
+
+fn prune_execute(root: &Path, name: &str, removed: &[String]) {
+    let dir = backup_root(root).join(name);
+    for f in removed {
+        let mut base = f.as_str();
+        for suffix in [".duckdb.gz", ".db.gz", ".duckdb", ".db"] {
+            if let Some(rest) = f.strip_suffix(suffix) {
+                base = rest;
+                break;
+            }
+        }
+        for target in [f.clone(), format!("{base}.json")] {
+            let _ = fs::remove_file(dir.join(target));
+        }
+    }
+    if !removed.is_empty() {
+        println!("[轮换] {name} 清理 {} 份", removed.len());
+    }
+}
+
+pub(crate) fn scope_rel(name: &str) -> Option<&'static str> {
+    SCOPE.iter().find(|(n, _)| *n == name).map(|(_, r)| *r)
+}
+
+fn cmd_list(root: &Path) {
+    let now = Local::now().naive_local();
+    let mut total = 0u64;
+    for (name, _) in SCOPE {
+        let dir = backup_root(root).join(name);
+        let files: Vec<_> = stamps(name, root);
+        let size: u64 = files
+            .iter()
+            .filter_map(|(_, f)| fs::metadata(dir.join(f)).ok())
+            .map(|m| m.len())
+            .sum();
+        total += size;
+        let (keep, _) = prune_one(root, name, now);
+        println!(
+            "{:<24} 备份 {} 份 | {:.1} MB（压缩态） | 轮换后保留 {} 份",
+            name,
+            files.len(),
+            size as f64 / 1048576.0,
+            keep.len()
+        );
+    }
+    println!("合计 {:.2} GB（压缩态）", total as f64 / 1073741824.0);
+}
+
+pub fn run(root: &Path, args: BackupArgs) -> Result<()> {
+    let log_path = backup_root(root).join("backup_log.jsonl");
+    fs::create_dir_all(backup_root(root))?;
+    if args.list {
+        cmd_list(root);
+        return Ok(());
+    }
+    let now = Local::now().naive_local();
+    if args.prune_only {
+        for (name, _) in SCOPE {
+            let (_, removed) = prune_one(root, name, now);
+            prune_execute(root, name, &removed);
+        }
+        return Ok(());
+    }
+    if args.all {
+        let mut ok = 0usize;
+        let mut failed = 0usize;
+        for (name, rel) in SCOPE {
+            if ALL_SKIP.contains(name) {
+                continue;
+            }
+            if let Some(m) = backup_one(root, name, rel, &log_path)? {
+                if m.get("integrity").and_then(Value::as_str) == Some("ok") {
+                    ok += 1;
+                } else {
+                    failed += 1;
+                }
+            }
+        }
+        for (name, _) in SCOPE {
+            let (_, removed) = prune_one(root, name, now);
+            prune_execute(root, name, &removed);
+        }
+        record_run_log(
+            failed == 0,
+            &format!("dbtool backup --all：成功 {ok} 库，失败 {failed} 库"),
+        );
+        if failed > 0 {
+            bail!("{failed} 库备份完整性失败");
+        }
+        return Ok(());
+    }
+    if let Some(name) = args.db {
+        let rel = scope_rel(&name).ok_or_else(|| anyhow::anyhow!("不在备份范围：{name}"))?;
+        let m = backup_one(root, &name, rel, &log_path)?;
+        let (_, removed) = prune_one(root, &name, now);
+        prune_execute(root, &name, &removed);
+        let good = m
+            .as_ref()
+            .and_then(|v| v.get("integrity"))
+            .and_then(Value::as_str)
+            == Some("ok");
+        record_run_log(good, &format!("dbtool backup --db {name}"));
+        if !good {
+            bail!("{name} 备份完整性失败");
+        }
+        return Ok(());
+    }
+    bail!("请指定 --all、--db <name>、--prune-only 或 --list")
+}

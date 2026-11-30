@@ -1,0 +1,115 @@
+{
+  "db": "netdev_val",
+  "generated_at": 1796003238,
+  "path": "03-原始史料库/11-邮件列表史料/05-linux-kernel/mining/05b-lkml专题/05-数据库/netdev_val.duckdb",
+  "tables": [
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "id",
+          "nullable": false,
+          "type": "BIGINT"
+        },
+        {
+          "comment": null,
+          "name": "subject",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "from_name",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "from_email",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "year",
+          "nullable": true,
+          "type": "INTEGER"
+        },
+        {
+          "comment": null,
+          "name": "body",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "total_score",
+          "nullable": true,
+          "type": "INTEGER"
+        },
+        {
+          "comment": null,
+          "name": "family_hits",
+          "nullable": true,
+          "type": "INTEGER"
+        },
+        {
+          "comment": null,
+          "name": "lic_hits",
+          "nullable": true,
+          "type": "INTEGER"
+        },
+        {
+          "comment": null,
+          "name": "init_hits",
+          "nullable": true,
+          "type": "INTEGER"
+        },
+        {
+          "comment": null,
+          "name": "tech_hits",
+          "nullable": true,
+          "type": "INTEGER"
+        },
+        {
+          "comment": null,
+          "name": "has_bsd",
+          "nullable": true,
+          "type": "BOOLEAN"
+        },
+        {
+          "comment": null,
+          "name": "has_gpl",
+          "nullable": true,
+          "type": "BOOLEAN"
+        },
+        {
+          "comment": null,
+          "name": "top_hits",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "body_sha256",
+          "nullable": true,
+          "type": "VARCHAR"
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "scored"
+        },
+        {
+          "constraint_text": "PRIMARY KEY(id)",
+          "constraint_type": "PRIMARY KEY",
+          "table_name": "scored"
+        }
+      ],
+      "indexes": [],
+      "name": "scored"
+    }
+  ]
+}

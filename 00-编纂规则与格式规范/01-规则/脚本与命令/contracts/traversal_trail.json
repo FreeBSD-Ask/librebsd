@@ -1,0 +1,353 @@
+{
+  "db": "traversal_trail",
+  "generated_at": 1796003233,
+  "path": "03-原始史料库/11-邮件列表史料/05-linux-kernel/mining/02-遍历留痕/traversal_trail.duckdb",
+  "tables": [
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "seq",
+          "nullable": false,
+          "type": "INTEGER"
+        },
+        {
+          "comment": null,
+          "name": "db_name",
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "key_tables",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "rows_total",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "grp",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "verdict",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "pk_notes",
+          "nullable": true,
+          "type": "VARCHAR"
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "catalog"
+        },
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "catalog"
+        },
+        {
+          "constraint_text": "PRIMARY KEY(seq)",
+          "constraint_type": "PRIMARY KEY",
+          "table_name": "catalog"
+        }
+      ],
+      "indexes": [],
+      "name": "catalog"
+    },
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "db_name",
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "rows_total",
+          "nullable": true,
+          "type": "INTEGER"
+        },
+        {
+          "comment": null,
+          "name": "exempt_pr",
+          "nullable": true,
+          "type": "INTEGER"
+        },
+        {
+          "comment": null,
+          "name": "exempt_bot",
+          "nullable": true,
+          "type": "INTEGER"
+        },
+        {
+          "comment": null,
+          "name": "total_volume",
+          "nullable": true,
+          "type": "INTEGER"
+        },
+        {
+          "comment": null,
+          "name": "audited",
+          "nullable": true,
+          "type": "BOOLEAN"
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "exempt_counts"
+        },
+        {
+          "constraint_text": "PRIMARY KEY(db_name)",
+          "constraint_type": "PRIMARY KEY",
+          "table_name": "exempt_counts"
+        }
+      ],
+      "indexes": [],
+      "name": "exempt_counts"
+    },
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "rule_id",
+          "nullable": false,
+          "type": "INTEGER"
+        },
+        {
+          "comment": null,
+          "name": "rule_class",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "rule_name",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "match_expr",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "note",
+          "nullable": true,
+          "type": "VARCHAR"
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "exempt_rules"
+        },
+        {
+          "constraint_text": "PRIMARY KEY(rule_id)",
+          "constraint_type": "PRIMARY KEY",
+          "table_name": "exempt_rules"
+        }
+      ],
+      "indexes": [],
+      "name": "exempt_rules"
+    },
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "db_name",
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "page",
+          "nullable": false,
+          "type": "INTEGER"
+        },
+        {
+          "comment": null,
+          "name": "pk_start",
+          "nullable": true,
+          "type": "BIGINT"
+        },
+        {
+          "comment": null,
+          "name": "pk_end",
+          "nullable": true,
+          "type": "BIGINT"
+        },
+        {
+          "comment": null,
+          "name": "rows_read",
+          "nullable": true,
+          "type": "INTEGER"
+        },
+        {
+          "comment": null,
+          "name": "cand",
+          "nullable": true,
+          "type": "INTEGER"
+        },
+        {
+          "comment": null,
+          "name": "no_value",
+          "nullable": true,
+          "type": "INTEGER"
+        },
+        {
+          "comment": null,
+          "name": "needs_recheck",
+          "nullable": true,
+          "type": "INTEGER"
+        },
+        {
+          "comment": null,
+          "name": "themes",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "no_val_examples",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "cand_no",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "ts",
+          "nullable": true,
+          "type": "VARCHAR"
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "review_logs"
+        },
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "review_logs"
+        },
+        {
+          "constraint_text": "PRIMARY KEY(db_name, page)",
+          "constraint_type": "PRIMARY KEY",
+          "table_name": "review_logs"
+        }
+      ],
+      "indexes": [],
+      "name": "review_logs"
+    },
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "id",
+          "nullable": false,
+          "type": "INTEGER"
+        },
+        {
+          "comment": null,
+          "name": "db_name",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "page",
+          "nullable": true,
+          "type": "INTEGER"
+        },
+        {
+          "comment": null,
+          "name": "pk",
+          "nullable": true,
+          "type": "BIGINT"
+        },
+        {
+          "comment": null,
+          "name": "subject",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "reason",
+          "nullable": true,
+          "type": "VARCHAR"
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "review_no_value"
+        },
+        {
+          "constraint_text": "PRIMARY KEY(id)",
+          "constraint_type": "PRIMARY KEY",
+          "table_name": "review_no_value"
+        }
+      ],
+      "indexes": [],
+      "name": "review_no_value"
+    },
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "key",
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "value",
+          "nullable": true,
+          "type": "VARCHAR"
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "trail_meta"
+        },
+        {
+          "constraint_text": "PRIMARY KEY(\"key\")",
+          "constraint_type": "PRIMARY KEY",
+          "table_name": "trail_meta"
+        }
+      ],
+      "indexes": [],
+      "name": "trail_meta"
+    }
+  ]
+}

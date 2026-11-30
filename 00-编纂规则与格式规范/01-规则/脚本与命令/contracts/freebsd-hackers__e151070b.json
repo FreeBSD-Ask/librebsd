@@ -1,0 +1,376 @@
+{
+ "db": "freebsd-hackers",
+ "path": "03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-hackers.duckdb",
+ "storage_version": "v1.0.0+",
+ "generated_at": "2026-11-29T15:51:04",
+ "tables": [
+  {
+   "name": "ingest_log",
+   "estimated_rows": 362,
+   "columns": [
+    {
+     "name": "id",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "list_id",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "source_file",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "kind",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "messages_fetched",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "messages_inserted",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "messages_duplicate",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "started_at",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "finished_at",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "status",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "note",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    }
+   ],
+   "constraints": [],
+   "indexes": []
+  },
+  {
+   "name": "lists",
+   "estimated_rows": 1,
+   "columns": [
+    {
+     "name": "id",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "project",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "list_name",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "list_address",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "category",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "active",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "first_year",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "last_year",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "message_count",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "source_type",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "archive_url",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "status",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "note",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    }
+   ],
+   "constraints": [],
+   "indexes": []
+  },
+  {
+   "name": "messages",
+   "estimated_rows": 201463,
+   "columns": [
+    {
+     "name": "id",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "list_id",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "message_id",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "in_reply_to",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "thread_refs",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "subject",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "from_name",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "from_email",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "to_text",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "cc_text",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "date",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "year",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "month",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "body",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "body_html",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "raw_headers",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "source_file",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "source_offset",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "archive_url",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "msg_hash",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "date_local",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "quality_flag",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    }
+   ],
+   "constraints": [],
+   "indexes": []
+  },
+  {
+   "name": "schema_meta",
+   "estimated_rows": 10,
+   "columns": [
+    {
+     "name": "key",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "value",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    }
+   ],
+   "constraints": [],
+   "indexes": []
+  }
+ ]
+}

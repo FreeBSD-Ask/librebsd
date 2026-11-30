@@ -1,0 +1,350 @@
+{
+  "db": "usenet_mail",
+  "generated_at": 1796003239,
+  "path": "03-原始史料库/11-邮件列表史料/07-usenet/duckdb/usenet_mail.duckdb",
+  "tables": [
+    {
+      "columns": [
+        {
+          "comment": "表内唯一标识；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "id",
+          "nullable": true,
+          "type": "BIGINT"
+        },
+        {
+          "comment": "邮件列表标识，关联 lists.list_id；值域：对应表主键值；出处：源记录/本表派生。",
+          "name": "list_id",
+          "nullable": true,
+          "type": "BIGINT"
+        },
+        {
+          "comment": "地址或路径字段；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "source_file",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "类型/种类；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "kind",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "字段（BIGINT）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "messages_fetched",
+          "nullable": true,
+          "type": "BIGINT"
+        },
+        {
+          "comment": "字段（BIGINT）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "messages_inserted",
+          "nullable": true,
+          "type": "BIGINT"
+        },
+        {
+          "comment": "字段（BIGINT）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "messages_duplicate",
+          "nullable": true,
+          "type": "BIGINT"
+        },
+        {
+          "comment": "日期/时间字段；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "name": "started_at",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "日期/时间字段；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "name": "finished_at",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "记录状态；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "status",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "note",
+          "nullable": true,
+          "type": "VARCHAR"
+        }
+      ],
+      "constraints": [],
+      "indexes": [],
+      "name": "ingest_log"
+    },
+    {
+      "columns": [
+        {
+          "comment": "邮件列表标识，关联 lists.list_id；值域：对应表主键值；出处：源记录/本表派生。",
+          "name": "list_id",
+          "nullable": false,
+          "type": "BIGINT"
+        },
+        {
+          "comment": "所属项目；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "project",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "邮件列表名称；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "list_name",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "list_address",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "category",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "布尔标志；值域：TRUE／FALSE；出处：源记录/本表派生。",
+          "name": "active",
+          "nullable": true,
+          "type": "BIGINT"
+        },
+        {
+          "comment": "字段（BIGINT）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "first_year",
+          "nullable": true,
+          "type": "BIGINT"
+        },
+        {
+          "comment": "字段（BIGINT）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "last_year",
+          "nullable": true,
+          "type": "BIGINT"
+        },
+        {
+          "comment": "消息数；值域：数值型；非负或 0—1（评分）；出处：源记录/本表派生。",
+          "name": "message_count",
+          "nullable": true,
+          "type": "BIGINT"
+        },
+        {
+          "comment": "源类型（official_doc／mailing_list 等）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "source_type",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "地址或路径字段；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "archive_url",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "记录状态；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "status",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "note",
+          "nullable": true,
+          "type": "VARCHAR"
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "lists"
+        },
+        {
+          "constraint_text": "PRIMARY KEY(list_id)",
+          "constraint_type": "PRIMARY KEY",
+          "table_name": "lists"
+        }
+      ],
+      "indexes": [],
+      "name": "lists"
+    },
+    {
+      "columns": [
+        {
+          "comment": "消息代理主键；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "id",
+          "nullable": false,
+          "type": "BIGINT"
+        },
+        {
+          "comment": "邮件列表标识，关联 lists.list_id；值域：对应表主键值；出处：源记录/本表派生。",
+          "name": "list_id",
+          "nullable": true,
+          "type": "BIGINT"
+        },
+        {
+          "comment": "邮件的 RFC 822 Message-ID 自然键；值域：对应表主键值；出处：源记录/本表派生。",
+          "name": "message_id",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "in_reply_to",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "thread_refs",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "邮件主题；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "subject",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "发件人显示名；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "from_name",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "发件人邮箱；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "from_email",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "收件人文本（原 to 列）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "to_text",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "抄送文本（原 cc 列）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "cc_text",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "日期（源记录格式或迁移后类型）；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "name": "date",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "年份；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "year",
+          "nullable": true,
+          "type": "BIGINT"
+        },
+        {
+          "comment": "月份（1—12）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "month",
+          "nullable": true,
+          "type": "BIGINT"
+        },
+        {
+          "comment": "邮件或记录正文；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "body",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "正文 HTML 版本；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "body_html",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "原始邮件头；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "raw_headers",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "地址或路径字段；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "source_file",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "计数值/数值字段；值域：数值型；非负或 0—1（评分）；出处：源记录/本表派生。",
+          "name": "source_offset",
+          "nullable": true,
+          "type": "BIGINT"
+        },
+        {
+          "comment": "地址或路径字段；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "archive_url",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "消息内容哈希；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "msg_hash",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "日期/时间字段；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "name": "date_local",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "quality_flag",
+          "nullable": true,
+          "type": "VARCHAR"
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "messages"
+        },
+        {
+          "constraint_text": "PRIMARY KEY(id)",
+          "constraint_type": "PRIMARY KEY",
+          "table_name": "messages"
+        },
+        {
+          "constraint_text": "UNIQUE(message_id, list_id)",
+          "constraint_type": "UNIQUE",
+          "table_name": "messages"
+        }
+      ],
+      "indexes": [],
+      "name": "messages"
+    },
+    {
+      "columns": [
+        {
+          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "key",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "value",
+          "nullable": true,
+          "type": "VARCHAR"
+        }
+      ],
+      "constraints": [],
+      "indexes": [],
+      "name": "schema_meta"
+    }
+  ]
+}

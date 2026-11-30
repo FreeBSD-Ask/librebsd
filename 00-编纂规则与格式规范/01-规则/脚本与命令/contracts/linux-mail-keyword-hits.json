@@ -1,0 +1,143 @@
+{
+  "db": "linux-mail-keyword-hits",
+  "generated_at": 1796003229,
+  "path": "03-原始史料库/11-邮件列表史料/05-linux-kernel/db/linux-mail-keyword-hits.duckdb",
+  "tables": [
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "key",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "value",
+          "nullable": true,
+          "type": "VARCHAR"
+        }
+      ],
+      "constraints": [],
+      "indexes": [],
+      "name": "db_meta"
+    },
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "keyword",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "list_name",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "message_id",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "message_rowid",
+          "nullable": true,
+          "type": "BIGINT"
+        },
+        {
+          "comment": null,
+          "name": "msg_date",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "matched_field",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "noisy",
+          "nullable": true,
+          "type": "BOOLEAN"
+        }
+      ],
+      "constraints": [],
+      "indexes": [],
+      "name": "keyword_hits"
+    },
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "keyword",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "total_hits",
+          "nullable": true,
+          "type": "BIGINT"
+        },
+        {
+          "comment": null,
+          "name": "list_count",
+          "nullable": true,
+          "type": "INTEGER"
+        },
+        {
+          "comment": null,
+          "name": "first_year",
+          "nullable": true,
+          "type": "INTEGER"
+        },
+        {
+          "comment": null,
+          "name": "last_year",
+          "nullable": true,
+          "type": "INTEGER"
+        },
+        {
+          "comment": null,
+          "name": "noisy",
+          "nullable": true,
+          "type": "BOOLEAN"
+        },
+        {
+          "comment": null,
+          "name": "clean",
+          "nullable": true,
+          "type": "BOOLEAN"
+        }
+      ],
+      "constraints": [],
+      "indexes": [],
+      "name": "keyword_hits_summary"
+    },
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "key",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "value",
+          "nullable": true,
+          "type": "VARCHAR"
+        }
+      ],
+      "constraints": [],
+      "indexes": [],
+      "name": "schema_meta"
+    }
+  ]
+}

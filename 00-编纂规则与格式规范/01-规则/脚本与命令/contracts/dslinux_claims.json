@@ -1,0 +1,262 @@
+{
+  "db": "dslinux_claims",
+  "generated_at": 1796003235,
+  "path": "03-原始史料库/11-邮件列表史料/05-linux-kernel/mining/05-数据库/dslinux_claims.duckdb",
+  "tables": [
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "claim_id",
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "claim_text",
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "claim_type",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "time_start",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "time_end",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "time_precision",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "evidence_level",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "wording_gate",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "status",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "source_ref",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "claim_hash",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "dedup_note",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "created_by",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "reviewed_by",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "created_at",
+          "nullable": true,
+          "type": "TIMESTAMP"
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "claim"
+        },
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "claim"
+        },
+        {
+          "constraint_text": "PRIMARY KEY(claim_id)",
+          "constraint_type": "PRIMARY KEY",
+          "table_name": "claim"
+        }
+      ],
+      "indexes": [],
+      "name": "claim"
+    },
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "claim_id",
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "evidence_id",
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "role",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "strength",
+          "nullable": true,
+          "type": "VARCHAR"
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "claim_evidence"
+        },
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "claim_evidence"
+        },
+        {
+          "constraint_text": "PRIMARY KEY(claim_id, evidence_id)",
+          "constraint_type": "PRIMARY KEY",
+          "table_name": "claim_evidence"
+        }
+      ],
+      "indexes": [],
+      "name": "claim_evidence"
+    },
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "evidence_id",
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "quote",
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "evidence_kind",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "source_ref",
+          "nullable": true,
+          "type": "VARCHAR"
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "evidence"
+        },
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "evidence"
+        },
+        {
+          "constraint_text": "PRIMARY KEY(evidence_id)",
+          "constraint_type": "PRIMARY KEY",
+          "table_name": "evidence"
+        }
+      ],
+      "indexes": [],
+      "name": "evidence"
+    },
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "source_id",
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "db_path",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "db_table",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "pk",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "raw_json",
+          "nullable": true,
+          "type": "VARCHAR"
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "raw_source"
+        },
+        {
+          "constraint_text": "PRIMARY KEY(source_id)",
+          "constraint_type": "PRIMARY KEY",
+          "table_name": "raw_source"
+        }
+      ],
+      "indexes": [],
+      "name": "raw_source"
+    }
+  ]
+}

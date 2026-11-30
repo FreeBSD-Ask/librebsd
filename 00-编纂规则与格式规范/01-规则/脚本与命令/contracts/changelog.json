@@ -1,0 +1,188 @@
+{
+  "db": "changelog",
+  "generated_at": 1796003133,
+  "path": "01-项目管理/00-变更记录/changelog.duckdb",
+  "tables": [
+    {
+      "columns": [
+        {
+          "comment": "表内唯一标识；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "id",
+          "nullable": false,
+          "type": "BIGINT"
+        },
+        {
+          "comment": "日期（源记录格式或迁移后类型）；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "name": "date",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "字段（BIGINT）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "entry_order",
+          "nullable": true,
+          "type": "BIGINT"
+        },
+        {
+          "comment": "摘要；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "summary",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "文本字段；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "content",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "创建时间（ISO 8601）；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "name": "created_at",
+          "nullable": true,
+          "type": "VARCHAR"
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "entries"
+        },
+        {
+          "constraint_text": "PRIMARY KEY(id)",
+          "constraint_type": "PRIMARY KEY",
+          "table_name": "entries"
+        }
+      ],
+      "indexes": [],
+      "name": "entries"
+    },
+    {
+      "columns": [
+        {
+          "comment": "表内唯一标识；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "id",
+          "nullable": false,
+          "type": "BIGINT"
+        },
+        {
+          "comment": "地址或路径字段；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "path",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "SHA-256 摘要；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "sha256",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "字段（BIGINT）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "bytes",
+          "nullable": true,
+          "type": "BIGINT"
+        },
+        {
+          "comment": "日期/时间字段；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "name": "captured_at",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "文本字段；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "content_gzip",
+          "nullable": true,
+          "type": "BLOB"
+        },
+        {
+          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "batch",
+          "nullable": true,
+          "type": "VARCHAR"
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "file_archive"
+        },
+        {
+          "constraint_text": "PRIMARY KEY(id)",
+          "constraint_type": "PRIMARY KEY",
+          "table_name": "file_archive"
+        }
+      ],
+      "indexes": [],
+      "name": "file_archive"
+    },
+    {
+      "columns": [
+        {
+          "comment": "文本字段；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "schema_name",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "schema_version",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "日期/时间字段；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "name": "built_at",
+          "nullable": true,
+          "type": "TIMESTAMP WITH TIME ZONE"
+        },
+        {
+          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "source_snapshot",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "generator",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "git_commit",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "计数值/数值字段；值域：数值型；非负或 0—1（评分）；出处：源记录/本表派生。",
+          "name": "row_count",
+          "nullable": true,
+          "type": "BIGINT"
+        },
+        {
+          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "checksum",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "地址或路径字段；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "quality_profile",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "备注；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "notes",
+          "nullable": true,
+          "type": "VARCHAR"
+        }
+      ],
+      "constraints": [],
+      "indexes": [],
+      "name": "schema_meta"
+    }
+  ]
+}

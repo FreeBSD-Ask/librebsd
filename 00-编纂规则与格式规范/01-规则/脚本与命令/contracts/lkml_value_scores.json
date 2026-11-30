@@ -1,0 +1,152 @@
+{
+  "db": "lkml_value_scores",
+  "generated_at": 1796003238,
+  "path": "03-原始史料库/11-邮件列表史料/05-linux-kernel/mining/05b-lkml专题/05-数据库/lkml_value_scores.duckdb",
+  "tables": [
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "id",
+          "nullable": true,
+          "type": "BIGINT"
+        },
+        {
+          "comment": null,
+          "name": "message_id",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "subject",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "from_name",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "from_email",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "date",
+          "nullable": true,
+          "type": "TIMESTAMP"
+        },
+        {
+          "comment": null,
+          "name": "year",
+          "nullable": true,
+          "type": "INTEGER"
+        },
+        {
+          "comment": null,
+          "name": "blen",
+          "nullable": true,
+          "type": "INTEGER"
+        },
+        {
+          "comment": null,
+          "name": "kw_json",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "a1",
+          "nullable": true,
+          "type": "DOUBLE"
+        },
+        {
+          "comment": null,
+          "name": "a1t",
+          "nullable": true,
+          "type": "DOUBLE"
+        },
+        {
+          "comment": null,
+          "name": "a2",
+          "nullable": true,
+          "type": "DOUBLE"
+        },
+        {
+          "comment": null,
+          "name": "a3",
+          "nullable": true,
+          "type": "DOUBLE"
+        },
+        {
+          "comment": null,
+          "name": "fig_cls",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "fig_on",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "anchor",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "anchor_hits",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "score",
+          "nullable": true,
+          "type": "DOUBLE"
+        },
+        {
+          "comment": null,
+          "name": "body",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "is_patch",
+          "nullable": true,
+          "type": "INTEGER"
+        },
+        {
+          "comment": null,
+          "name": "is_bot",
+          "nullable": true,
+          "type": "INTEGER"
+        },
+        {
+          "comment": null,
+          "name": "is_relay",
+          "nullable": true,
+          "type": "INTEGER"
+        },
+        {
+          "comment": null,
+          "name": "is_dup_body",
+          "nullable": true,
+          "type": "INTEGER"
+        }
+      ],
+      "constraints": [],
+      "indexes": [],
+      "name": "value_score"
+    }
+  ]
+}

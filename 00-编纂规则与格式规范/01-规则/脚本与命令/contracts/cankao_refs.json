@@ -1,0 +1,892 @@
+{
+  "db": "cankao_refs",
+  "generated_at": 1796003248,
+  "path": "08-核查报告与多轮复核/13-deepseek-cankao消解归档/cankao_refs.duckdb",
+  "tables": [
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "dkc",
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "verdict",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "checked_at",
+          "nullable": true,
+          "type": "TIMESTAMP"
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "batch3_review"
+        },
+        {
+          "constraint_text": "PRIMARY KEY(dkc)",
+          "constraint_type": "PRIMARY KEY",
+          "table_name": "batch3_review"
+        }
+      ],
+      "indexes": [],
+      "name": "batch3_review"
+    },
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "dkc",
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "verdict",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "checked_at",
+          "nullable": true,
+          "type": "TIMESTAMP"
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "batch4_review"
+        },
+        {
+          "constraint_text": "PRIMARY KEY(dkc)",
+          "constraint_type": "PRIMARY KEY",
+          "table_name": "batch4_review"
+        }
+      ],
+      "indexes": [],
+      "name": "batch4_review"
+    },
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "dkc",
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "verdict",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "checked_at",
+          "nullable": true,
+          "type": "TIMESTAMP"
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "batch5_review"
+        },
+        {
+          "constraint_text": "PRIMARY KEY(dkc)",
+          "constraint_type": "PRIMARY KEY",
+          "table_name": "batch5_review"
+        }
+      ],
+      "indexes": [],
+      "name": "batch5_review"
+    },
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "dkc",
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "hit",
+          "nullable": true,
+          "type": "BOOLEAN"
+        },
+        {
+          "comment": null,
+          "name": "repo_db",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "commit_key",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "detail",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "checked_at",
+          "nullable": true,
+          "type": "TIMESTAMP"
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "commit_check"
+        },
+        {
+          "constraint_text": "PRIMARY KEY(dkc)",
+          "constraint_type": "PRIMARY KEY",
+          "table_name": "commit_check"
+        }
+      ],
+      "indexes": [],
+      "name": "commit_check"
+    },
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "dkc",
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "verdict",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "checked_at",
+          "nullable": true,
+          "type": "TIMESTAMP"
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "commit_verdict"
+        },
+        {
+          "constraint_text": "PRIMARY KEY(dkc)",
+          "constraint_type": "PRIMARY KEY",
+          "table_name": "commit_verdict"
+        }
+      ],
+      "indexes": [],
+      "name": "commit_verdict"
+    },
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "dkc",
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "verdict",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "checked_at",
+          "nullable": true,
+          "type": "TIMESTAMP"
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "conf_check"
+        },
+        {
+          "constraint_text": "PRIMARY KEY(dkc)",
+          "constraint_type": "PRIMARY KEY",
+          "table_name": "conf_check"
+        }
+      ],
+      "indexes": [],
+      "name": "conf_check"
+    },
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "dkc",
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "found",
+          "nullable": true,
+          "type": "BOOLEAN"
+        },
+        {
+          "comment": null,
+          "name": "match_paths",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "match_methods",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "checked_at",
+          "nullable": true,
+          "type": "TIMESTAMP"
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "local_check"
+        },
+        {
+          "constraint_text": "PRIMARY KEY(dkc)",
+          "constraint_type": "PRIMARY KEY",
+          "table_name": "local_check"
+        }
+      ],
+      "indexes": [],
+      "name": "local_check"
+    },
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "dkc",
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "hit",
+          "nullable": true,
+          "type": "BOOLEAN"
+        },
+        {
+          "comment": null,
+          "name": "mail_db",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "msg_id",
+          "nullable": true,
+          "type": "BIGINT"
+        },
+        {
+          "comment": null,
+          "name": "subject",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "from_name",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "msg_date",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "checked_at",
+          "nullable": true,
+          "type": "TIMESTAMP"
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "mail_check"
+        },
+        {
+          "constraint_text": "PRIMARY KEY(dkc)",
+          "constraint_type": "PRIMARY KEY",
+          "table_name": "mail_check"
+        }
+      ],
+      "indexes": [],
+      "name": "mail_check"
+    },
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "dkc",
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "verdict",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "local_path",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "checked_at",
+          "nullable": true,
+          "type": "TIMESTAMP"
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "official_check"
+        },
+        {
+          "constraint_text": "PRIMARY KEY(dkc)",
+          "constraint_type": "PRIMARY KEY",
+          "table_name": "official_check"
+        }
+      ],
+      "indexes": [],
+      "name": "official_check"
+    },
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "ref_id",
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "vol",
+          "nullable": false,
+          "type": "INTEGER"
+        },
+        {
+          "comment": null,
+          "name": "ch",
+          "nullable": false,
+          "type": "INTEGER"
+        },
+        {
+          "comment": null,
+          "name": "src",
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "outline_file",
+          "nullable": true,
+          "type": "VARCHAR"
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "ref_chapters"
+        },
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "ref_chapters"
+        },
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "ref_chapters"
+        },
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "ref_chapters"
+        },
+        {
+          "constraint_text": "PRIMARY KEY(ref_id, vol, ch, src)",
+          "constraint_type": "PRIMARY KEY",
+          "table_name": "ref_chapters"
+        }
+      ],
+      "indexes": [],
+      "name": "ref_chapters"
+    },
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "ref_id",
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "author",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "year",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "title",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "title_norm",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "cat",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "sub",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "bibliography_entry",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "source_url",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "file_path",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "file_format",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "file_size",
+          "nullable": true,
+          "type": "INTEGER"
+        },
+        {
+          "comment": null,
+          "name": "sha256_16",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "download_status",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "download_date",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "review_status",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "reviewed_at",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "review_note",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "cnt",
+          "nullable": true,
+          "type": "INTEGER"
+        },
+        {
+          "comment": null,
+          "name": "created_at",
+          "nullable": true,
+          "type": "TIMESTAMP"
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "reference"
+        },
+        {
+          "constraint_text": "PRIMARY KEY(ref_id)",
+          "constraint_type": "PRIMARY KEY",
+          "table_name": "reference"
+        }
+      ],
+      "indexes": [],
+      "name": "reference"
+    },
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "dkc",
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "verdict",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "checked_at",
+          "nullable": true,
+          "type": "TIMESTAMP"
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "retry_review"
+        },
+        {
+          "constraint_text": "PRIMARY KEY(dkc)",
+          "constraint_type": "PRIMARY KEY",
+          "table_name": "retry_review"
+        }
+      ],
+      "indexes": [],
+      "name": "retry_review"
+    },
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "ref_id",
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "verdict",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "evidence",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "checked_at",
+          "nullable": true,
+          "type": "TIMESTAMP"
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "review2"
+        },
+        {
+          "constraint_text": "PRIMARY KEY(ref_id)",
+          "constraint_type": "PRIMARY KEY",
+          "table_name": "review2"
+        }
+      ],
+      "indexes": [],
+      "name": "review2"
+    },
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "ref_id",
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "verdict",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "checked_at",
+          "nullable": true,
+          "type": "TIMESTAMP"
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "review3"
+        },
+        {
+          "constraint_text": "PRIMARY KEY(ref_id)",
+          "constraint_type": "PRIMARY KEY",
+          "table_name": "review3"
+        }
+      ],
+      "indexes": [],
+      "name": "review3"
+    },
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "review_id",
+          "nullable": false,
+          "type": "INTEGER"
+        },
+        {
+          "comment": null,
+          "name": "ref_id",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "verdict",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "note",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "reviewed_at",
+          "nullable": true,
+          "type": "TIMESTAMP"
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "review_log"
+        },
+        {
+          "constraint_text": "PRIMARY KEY(review_id)",
+          "constraint_type": "PRIMARY KEY",
+          "table_name": "review_log"
+        }
+      ],
+      "indexes": [],
+      "name": "review_log"
+    },
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "key",
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "value",
+          "nullable": true,
+          "type": "VARCHAR"
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "schema_meta"
+        },
+        {
+          "constraint_text": "PRIMARY KEY(\"key\")",
+          "constraint_type": "PRIMARY KEY",
+          "table_name": "schema_meta"
+        }
+      ],
+      "indexes": [],
+      "name": "schema_meta"
+    },
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "dkc",
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "hit",
+          "nullable": true,
+          "type": "BOOLEAN"
+        },
+        {
+          "comment": null,
+          "name": "src_kind",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "key_id",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "checked_at",
+          "nullable": true,
+          "type": "TIMESTAMP"
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "security_check"
+        },
+        {
+          "constraint_text": "PRIMARY KEY(dkc)",
+          "constraint_type": "PRIMARY KEY",
+          "table_name": "security_check"
+        }
+      ],
+      "indexes": [],
+      "name": "security_check"
+    },
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "scan_id",
+          "nullable": false,
+          "type": "INTEGER"
+        },
+        {
+          "comment": null,
+          "name": "scan_stage",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "scope",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "stat_key",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "stat_val",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "note",
+          "nullable": true,
+          "type": "VARCHAR"
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "source_scan"
+        },
+        {
+          "constraint_text": "PRIMARY KEY(scan_id)",
+          "constraint_type": "PRIMARY KEY",
+          "table_name": "source_scan"
+        }
+      ],
+      "indexes": [],
+      "name": "source_scan"
+    }
+  ]
+}

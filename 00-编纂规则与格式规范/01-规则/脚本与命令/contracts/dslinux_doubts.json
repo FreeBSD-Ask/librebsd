@@ -1,0 +1,72 @@
+{
+  "db": "dslinux_doubts",
+  "generated_at": 1796003235,
+  "path": "03-原始史料库/11-邮件列表史料/05-linux-kernel/mining/05-数据库/dslinux_doubts.duckdb",
+  "tables": [
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "doubt_id",
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "question",
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "source_ref",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "verdict",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "note",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "status",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "created_at",
+          "nullable": true,
+          "type": "VARCHAR"
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "doubt"
+        },
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "doubt"
+        },
+        {
+          "constraint_text": "PRIMARY KEY(doubt_id)",
+          "constraint_type": "PRIMARY KEY",
+          "table_name": "doubt"
+        }
+      ],
+      "indexes": [],
+      "name": "doubt"
+    }
+  ]
+}

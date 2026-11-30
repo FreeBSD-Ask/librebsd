@@ -1,0 +1,610 @@
+{
+  "db": "software-engineering-daily",
+  "generated_at": 1796003242,
+  "path": "03-原始史料库/14-播客史料/software-engineering-daily.duckdb",
+  "tables": [
+    {
+      "columns": [
+        {
+          "comment": "表内唯一标识；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "id",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "播客单集标识，关联 episodes.id；值域：对应表主键值；出处：源记录/本表派生。",
+          "name": "episode_id",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "bibliography_entry",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "地址或路径字段；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "source_url",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "记录状态；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "status",
+          "nullable": true,
+          "type": "VARCHAR"
+        }
+      ],
+      "constraints": [],
+      "indexes": [],
+      "name": "citations"
+    },
+    {
+      "columns": [
+        {
+          "comment": "单集代理主键；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "id",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "计数值/数值字段；值域：数值型；非负或 0—1（评分）；出处：源记录/本表派生。",
+          "name": "episode_number",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "题名或标题；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "title",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "发布日期；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "name": "publish_date",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "guid",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "地址或路径字段；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "link",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "时长（秒）；值域：数值型；非负或 0—1（评分）；出处：源记录/本表派生。",
+          "name": "duration_seconds",
+          "nullable": true,
+          "type": "INTEGER"
+        },
+        {
+          "comment": "文本字段；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "description",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "keywords",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "hosts",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "地址或路径字段；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "audio_url",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "audio_type",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "音频字节数；值域：数值型；非负或 0—1（评分）；出处：源记录/本表派生。",
+          "name": "audio_length",
+          "nullable": true,
+          "type": "BIGINT"
+        },
+        {
+          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "selection_status",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "日期/时间字段；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "name": "scraped_at",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "源标识，关联 raw_source.source_id；值域：对应表主键值；出处：源记录/本表派生。",
+          "name": "source_id",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "日期/时间字段；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "name": "audio_deleted_at",
+          "nullable": true,
+          "type": "VARCHAR"
+        }
+      ],
+      "constraints": [],
+      "indexes": [],
+      "name": "episodes"
+    },
+    {
+      "columns": [
+        {
+          "comment": "表内唯一标识；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "id",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "播客单集标识，关联 episodes.id；值域：对应表主键值；出处：源记录/本表派生。",
+          "name": "episode_id",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "播客分段标识，关联 segments.id；值域：对应表主键值；出处：源记录/本表派生。",
+          "name": "segment_id",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "关联标识，值域为对应表主键；值域：对应表主键值；出处：源记录/本表派生。",
+          "name": "chapter_id",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "卷标识/卷号；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "volume",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "文本字段；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "chapter_title",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "关联标识，值域为对应表主键；值域：对应表主键值；出处：源记录/本表派生。",
+          "name": "section_id",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "计数值/数值字段；值域：数值型；非负或 0—1（评分）；出处：源记录/本表派生。",
+          "name": "relevance_score",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "key_points",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "mapping_type",
+          "nullable": true,
+          "type": "VARCHAR"
+        }
+      ],
+      "constraints": [],
+      "indexes": [],
+      "name": "outline_mappings"
+    },
+    {
+      "columns": [
+        {
+          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "key",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "value",
+          "nullable": true,
+          "type": "VARCHAR"
+        }
+      ],
+      "constraints": [],
+      "indexes": [],
+      "name": "schema_meta"
+    },
+    {
+      "columns": [
+        {
+          "comment": "分段代理主键；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "id",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "播客单集标识，关联 episodes.id；值域：对应表主键值；出处：源记录/本表派生。",
+          "name": "episode_id",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "播客转写标识，关联 transcripts.id；值域：对应表主键值；出处：源记录/本表派生。",
+          "name": "transcript_id",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "分段序号；值域：数值型；非负或 0—1（评分）；出处：源记录/本表派生。",
+          "name": "segment_index",
+          "nullable": true,
+          "type": "INTEGER"
+        },
+        {
+          "comment": "分段起始秒；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "name": "start_time",
+          "nullable": true,
+          "type": "DECIMAL(12,3)"
+        },
+        {
+          "comment": "分段结束秒；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "name": "end_time",
+          "nullable": true,
+          "type": "DECIMAL(12,3)"
+        },
+        {
+          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "speaker",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "文本字段；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "text",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "字段（BOOLEAN）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "orphan_source",
+          "nullable": true,
+          "type": "BOOLEAN"
+        }
+      ],
+      "constraints": [],
+      "indexes": [],
+      "name": "segments"
+    },
+    {
+      "columns": [
+        {
+          "comment": "表内唯一标识；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "id",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "播客单集标识，关联 episodes.id；值域：对应表主键值；出处：源记录/本表派生。",
+          "name": "episode_id",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "地址或路径字段；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "audio_url",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "SHA-256 摘要；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "sha256",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "文件字节数；值域：数值型；非负或 0—1（评分）；出处：源记录/本表派生。",
+          "name": "file_size",
+          "nullable": true,
+          "type": "BIGINT"
+        },
+        {
+          "comment": "日期/时间字段；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "name": "downloaded_at",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "media_format",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "时长（秒）；值域：数值型；非负或 0—1（评分）；出处：源记录/本表派生。",
+          "name": "duration_seconds",
+          "nullable": true,
+          "type": "DECIMAL(12,3)"
+        },
+        {
+          "comment": "地址或路径字段；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "source_url",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "日期/时间字段；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "name": "audio_deleted_at",
+          "nullable": true,
+          "type": "VARCHAR"
+        }
+      ],
+      "constraints": [],
+      "indexes": [],
+      "name": "source_info"
+    },
+    {
+      "columns": [
+        {
+          "comment": "表内唯一标识；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "id",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "文本字段；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "source_name",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "地址或路径字段；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "source_url",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "源类型（official_doc／mailing_list 等）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "source_type",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "文本字段；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "description",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "地址或路径字段；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "rss_url",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "文本字段；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "content_type",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "单集数；值域：数值型；非负或 0—1（评分）；出处：源记录/本表派生。",
+          "name": "episode_count",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "value_rating",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "日期/时间字段；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "name": "registered_at",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "布尔标志；值域：TRUE／FALSE；出处：源记录/本表派生。",
+          "name": "has_transcript",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "bsd_relevance",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "地址或路径字段；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "archive_url",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "host",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "ingest_status",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "review_after",
+          "nullable": true,
+          "type": "VARCHAR"
+        }
+      ],
+      "constraints": [],
+      "indexes": [],
+      "name": "sources"
+    },
+    {
+      "columns": [
+        {
+          "comment": "表内唯一标识；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "id",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "播客单集标识，关联 episodes.id；值域：对应表主键值；出处：源记录/本表派生。",
+          "name": "episode_id",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "文本字段；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "full_text",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "model",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "language",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "转写时间；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "name": "transcribed_at",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "review_status",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "复核时间；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "name": "reviewed_at",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "质量评分（FLOAT）；值域：数值型；非负或 0—1（评分）；出处：源记录/本表派生。",
+          "name": "quality_score",
+          "nullable": true,
+          "type": "FLOAT"
+        },
+        {
+          "comment": "质量标记数组；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "quality_flags",
+          "nullable": true,
+          "type": "VARCHAR[]"
+        },
+        {
+          "comment": "日期/时间字段；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "name": "quality_checked_at",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "字段（BOOLEAN）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "orphan_source",
+          "nullable": true,
+          "type": "BOOLEAN"
+        }
+      ],
+      "constraints": [],
+      "indexes": [],
+      "name": "transcripts"
+    },
+    {
+      "columns": [
+        {
+          "comment": "表内唯一标识；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "id",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "关联标识，值域为对应表主键；值域：对应表主键值；出处：源记录/本表派生。",
+          "name": "file_id",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "operation",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "field_changed",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "old_value",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "new_value",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "日期/时间字段；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "name": "timestamp",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "operated_by",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": "备注；值域：见列类型与契约；出处：源记录/本表派生。",
+          "name": "notes",
+          "nullable": true,
+          "type": "VARCHAR"
+        }
+      ],
+      "constraints": [],
+      "indexes": [],
+      "name": "update_log"
+    }
+  ]
+}

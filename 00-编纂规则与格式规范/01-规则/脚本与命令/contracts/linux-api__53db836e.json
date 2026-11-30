@@ -1,0 +1,284 @@
+{
+ "db": "linux-api",
+ "path": "03-原始史料库/11-邮件列表史料/05-linux-kernel/db/linux-api.duckdb",
+ "storage_version": "v1.0.0+",
+ "generated_at": "2026-11-29T15:51:18",
+ "tables": [
+  {
+   "name": "ingest_log",
+   "estimated_rows": 1,
+   "columns": [
+    {
+     "name": "list_name",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "epoch",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "blobs_seen",
+     "type": "BIGINT",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "inserted",
+     "type": "BIGINT",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "duplicates",
+     "type": "BIGINT",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "parse_fail",
+     "type": "BIGINT",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "status",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "finished_at",
+     "type": "TIMESTAMP",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    }
+   ],
+   "constraints": [],
+   "indexes": []
+  },
+  {
+   "name": "lists",
+   "estimated_rows": 1,
+   "columns": [
+    {
+     "name": "list_id",
+     "type": "INTEGER",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "list_name",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "description",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "first_year",
+     "type": "INTEGER",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "last_year",
+     "type": "INTEGER",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "message_count",
+     "type": "BIGINT",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    }
+   ],
+   "constraints": [
+    {
+     "type": "PRIMARY KEY",
+     "text": "PRIMARY KEY(list_id)"
+    },
+    {
+     "type": "NOT NULL",
+     "text": "NOT NULL"
+    }
+   ],
+   "indexes": [
+    {
+     "name": "uq_lists_name",
+     "unique": true
+    }
+   ]
+  },
+  {
+   "name": "messages",
+   "estimated_rows": 64426,
+   "columns": [
+    {
+     "name": "id",
+     "type": "BIGINT",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "list_id",
+     "type": "INTEGER",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "message_id",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "in_reply_to",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "thread_refs",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "subject",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "from_name",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "from_email",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "to",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "cc",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "date",
+     "type": "TIMESTAMP",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "date_local",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "year",
+     "type": "INTEGER",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "month",
+     "type": "INTEGER",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "body",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "msg_hash",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "source_repo",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    },
+    {
+     "name": "quality_flag",
+     "type": "VARCHAR",
+     "nullable": false,
+     "default": null,
+     "comment": null
+    }
+   ],
+   "constraints": [
+    {
+     "type": "PRIMARY KEY",
+     "text": "PRIMARY KEY(id)"
+    },
+    {
+     "type": "NOT NULL",
+     "text": "NOT NULL"
+    }
+   ],
+   "indexes": [
+    {
+     "name": "uq_msg",
+     "unique": true
+    }
+   ]
+  }
+ ]
+}
