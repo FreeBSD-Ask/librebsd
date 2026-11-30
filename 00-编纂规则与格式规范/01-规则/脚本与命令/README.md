@@ -241,7 +241,7 @@ F 线四份任务书、`_HANDOFF_OAA.md` 与本目录 `oaa_*.py` 之外被引用
 - **副本关系（2026-09-18 起）**：本目录下的 `.py` 为**权威副本**，不再要求与 `script/` 保持同步（仅 3 个在 `script/` 有同名文件，且多为备份件）；反向同步（本目录 → `script/`）不执行
 - **唯一写者例外（ADR-0012，2026-10-22）**：`embed.py`（直写 `index.html` 数据块）与 `font_subset_rebuild.py`（直写 `assets/doc.css`）属**写盘后应跑装配校验**的有意识例外，**不是**唯一写者原则的豁免——两件写盘后强制调用 `assemble_index.py`（`--check` 或重装配），非零即 `[assembly] FAIL`＋`exit 3`；装配唯一写者仍是 `assemble_index.py`
 - **新增脚本流程**：当规则文件新增引用某脚本时，应将该脚本放入本目录，并在本 README 索引中追加条目；若为门禁脚本，还应在 `流程规则.md` 与 `AGENTS.md` 修改规范中登记，并按“判据非空”纪律以负向用例实测后方可采信
-- **Rust DB 六道门禁（第五十一件，2026-11-30 立）**：`rust/crates/db-gates/src/schema_contract.rs` 等六件实现 `dbtool audit naming|types|metadata|schema-contract|vocab|orphans`；契约比对、词表子集、逻辑外键孤儿；`cargo test` 负向自检 8 项。代表文件 `schema_contract.rs` 登记于 `audit_gate_registry.py` REGISTRY，阶段 G3／G4。
+- **Rust DB 六道门禁＋写库哨兵（第五十一件，2026-11-30 立）**：`rust/crates/db-gates/src/schema_contract.rs` 等六件实现 `dbtool audit naming|types|metadata|schema-contract|vocab|orphans`；契约比对、词表子集、逻辑外键孤儿；`audit guard|guard-write|guard-all|guard-reset|guard-path` 实现 S1—S4＋G1—G2 写库哨兵。`cargo test` 18 项（8 门禁＋10 哨兵／并发）。代表文件 `schema_contract.rs` 登记于 `audit_gate_registry.py` REGISTRY，阶段 G3／G4。
 
 ## 文件编码与格式
 

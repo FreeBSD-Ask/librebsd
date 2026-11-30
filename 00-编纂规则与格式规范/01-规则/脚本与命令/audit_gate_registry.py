@@ -347,11 +347,12 @@ REGISTRY = [
          trigger="新增或修改 Rust 源码、Rust 工具链、CodeQL Rust 后（2026-11-30 立）",
          selftest="--selftest", in_tests_readme=False),
     dict(no="第五十一件", script="00-编纂规则与格式规范/01-规则/脚本与命令/rust/crates/db-gates/src/schema_contract.rs",
-         kind="门禁（Rust DB 六道，独立计数）",
+         kind="门禁（Rust DB 六道＋写库哨兵，独立计数）",
          object="dbtool audit naming／types／metadata／schema-contract／vocab／orphans："
                 "标识符、类型、注释、契约（表／列／约束）、词表、孤儿；"
-                "schema_contract.rs 为六道共用模型与契约判据的代表文件",
-         trigger="核心库结构、契约、词表或逻辑外键变更后；每批 DB 收口（2026-11-30 立）",
+                "guard／guard-write／guard-all／guard-reset／guard-path：S1—S4＋G1—G2 写库哨兵；"
+                "schema_contract.rs 为共用模型与契约判据的代表文件",
+         trigger="核心库结构、契约、词表或逻辑外键变更后；批量写库前；每批 DB 收口（2026-11-30 立）",
          selftest="cargo test", in_tests_readme=False),
 ]
 

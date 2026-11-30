@@ -871,6 +871,12 @@ mod guard_tests {
     }
 
     #[test]
+    fn s3_same_timestamp_fails() {
+        let (v, _) = guard_claims_verdict(&claims(100, 100, 1, 60), &json!({"claims": {}}));
+        assert_eq!(v, "FAIL");
+    }
+
+    #[test]
     fn g1_missing_table_fails() {
         let stats = json!({"total_rows": 10, "tables": {"a": 10}});
         let state = json!({"dbs": {"x": {"total_rows": 10, "tables": {"a": 10, "b": 0}}}});
@@ -884,5 +890,13 @@ mod guard_tests {
         let state = json!({"dbs": {"x": {"total_rows": 10, "tables": {"a": 10}}}});
         let (v, _) = guard_generic_verdict("x", &stats, &state);
         assert_eq!(v, "PASS");
+    }
+
+    #[test]
+    fn g2_rows_drop_fails() {
+        let stats = json!({"total_rows": 50, "tables": {"a": 50}});
+        let state = json!({"dbs": {"x": {"total_rows": 100, "tables": {"a": 100}}}});
+        let (v, _) = guard_generic_verdict("x", &stats, &state);
+        assert_eq!(v, "FAIL");
     }
 }
