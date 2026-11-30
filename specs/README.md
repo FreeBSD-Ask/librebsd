@@ -6,7 +6,7 @@
 
 ## 编号与配对规则
 
-- **号段**：`specs/<NNN>-<slug>/` 与建议书 `<NNN>-<标题>-<YYYYMMDD>.md` 共用三位编号；从 001 起连续，不跳号、不复用；作废保留号位并标 `retired`。
+- **号段**：`specs/<NNN>-<slug>/` 与建议书 `<NNN>-<标题>-<YYYYMMDD>.md` 共用三位编号；从 001 起连续，不跳号、不复用；作废保留号位并标 `retired`；经用户明示并入他号者，删行并在表下说明（如原 008 并入 007），其号位可经用户明示释放给新任务书（新 008 须重新立项，不复用原内容）。
 - **历史豁免**：001—006 为 spec-only 历史件，建议书栏记 `—（历史豁免）`；自 007 起强制配对，不追溯改写。
 - **四件套**：`spec.md`／`plan.md`／`tasks.md`／`checklist.md` 为最小集，缺一即不成立；`research.md`、`data-model.md`、`contracts/` 等为可选扩展件。
 - **配对**：`spec.md` frontmatter 的 `recommendation:` 指向建议书；建议书头部“配对规格”指回 spec 包；任务书形态的 G0 文件与建议书同权，按同号配对。
@@ -23,8 +23,9 @@
 | 004 | refactor2026-backlog-merge | —（历史豁免） | 齐 | 历史 | 含 `contracts/` 与扩展件 |
 | 005 | outline-landing-execution | —（历史豁免） | 齐 | 历史 | 含 `dryrun-20261024.md` 与扩展件 |
 | 006 | toolchain-db-standardization | —（历史豁免） | 齐 | 已收口 | 含 `BINDING.tsv`、`axiomatic/`、`subspecs/`、`deliverables/` |
-| 007 | project-structure-standardization | [007-项目结构标准化建议书-20261129.md](../01-项目管理/01-编纂规划与报告归档/007-项目结构标准化建议书-20261129.md) | 齐 | approved（v1.1；授权搬迁／改名／删除；不实施） | Phase 1—3 未启动；R14 仅授权 |
-| 008 | axiomatic-proof | [008-公理化证明任务书-20261130.md](../01-项目管理/01-编纂规划与报告归档/008-公理化证明任务书-20261130.md)（任务书形态） | 齐 | draft（待批） | 历史编纂公理化证明；008 编号不变；P1—P5 未启动 |
+| 007 | project-structure-standardization | [007-项目结构标准化建议书-20261129.md](../01-项目管理/01-编纂规划与报告归档/007-项目结构标准化建议书-20261129.md) | 齐 | approved（v1.2；结构部分不实施；原 008 annex 为 draft） | Phase 1—3 未启动；R14 授权；原 008 于 2026-11-30 并入 007 附录 C，原 008 顶级编号释放，新任务书自 008 起；子规格 `annex-008-axiomatic-proof/` |
+
+**008 号说明**：原 008 公理化证明任务书与 spec 已于 2026-11-30 并入 007（任务书附录 C＋`specs/007-project-structure-standardization/annex-008-axiomatic-proof/`）；原 008 顶级编号已释放。按 ykla 2026-11-30 令，新任务书从 008 起另立；新的 008 须重新立项，不复用原 008 内容。索引暂不保留旧 008 行。
 
 ## 维护口径
 

@@ -1,7 +1,7 @@
-# 实施计划：历史编纂的公理化证明（008）
+# 实施计划：历史编纂的公理化证明（原 008，并入 007）
 
-**规格**：`specs/008-axiomatic-proof/spec.md`
-**任务书**：`01-项目管理/01-编纂规划与报告归档/008-公理化证明任务书-20261130.md`
+**规格**：`specs/007-project-structure-standardization/annex-008-axiomatic-proof/spec.md`
+**任务书**：`01-项目管理/01-编纂规划与报告归档/007-项目结构标准化建议书-20261129.md`
 **日期**：2026-11-30
 **状态**：draft（待批；本批只形成任务书与四件套，不执行证明）
 **项目性质**：历史学科学技术史编纂项目；本计划证明历史编纂方法的结构可靠性，不证历史真值。
@@ -40,18 +40,18 @@
 
 | 类型 | 路径 | 动作 | 说明 |
 | ---- | ---- | ---- | ---- |
-| 任务书 | `01-项目管理/01-编纂规划与报告归档/008-公理化证明任务书-20261130.md` | 新增 | G0；历史编纂定位 |
-| 规格 | `specs/008-axiomatic-proof/spec.md` | 新增 | FR-001—013 |
-| 计划 | `specs/008-axiomatic-proof/plan.md` | 新增 | 本件 |
-| 任务 | `specs/008-axiomatic-proof/tasks.md` | 新增 | P0—P5 |
-| 验收 | `specs/008-axiomatic-proof/checklist.md` | 新增 | Check 001—062 |
+| 任务书 | `01-项目管理/01-编纂规划与报告归档/007-项目结构标准化建议书-20261129.md` | 新增 | G0；历史编纂定位 |
+| 规格 | `specs/007-project-structure-standardization/annex-008-axiomatic-proof/spec.md` | 新增 | FR-001—013 |
+| 计划 | `specs/007-project-structure-standardization/annex-008-axiomatic-proof/plan.md` | 新增 | 本件 |
+| 任务 | `specs/007-project-structure-standardization/annex-008-axiomatic-proof/tasks.md` | 新增 | P0—P5 |
+| 验收 | `specs/007-project-structure-standardization/annex-008-axiomatic-proof/checklist.md` | 新增 | Check 001—062 |
 | 索引 | `specs/README.md` | 增补 008 行 | 001—008 |
 
 ### 2.2 P1 形式系统
 
 | 类型 | 路径 | 动作 | 说明 |
 | ---- | ---- | ---- | ---- |
-| 主文 | `specs/008-axiomatic-proof/formal/公理化体系.md` | 新增 | 签名、A01—A30、D1—D8、T1—T20 |
+| 主文 | `specs/007-project-structure-standardization/annex-008-axiomatic-proof/formal/公理化体系.md` | 新增 | 签名、A01—A30、D1—D8、T1—T20 |
 | Lean | `formal/Axioms.lean`／`Proofs.lean` | 新增 | 核心引理 |
 | TLA+ | `formal/Axioms.tla` | 新增 | 审阅状态机 |
 | Alloy | `formal/axioms.als` | 新增 | 史料—证据—claim 关系 |

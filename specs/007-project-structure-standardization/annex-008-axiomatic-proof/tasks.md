@@ -1,9 +1,9 @@
-# 任务清单：历史编纂的公理化证明（008）
+# 任务清单：历史编纂的公理化证明（原 008，并入 007）
 
-**规格**：`specs/008-axiomatic-proof/spec.md`
-**计划**：`specs/008-axiomatic-proof/plan.md`
-**验收**：`specs/008-axiomatic-proof/checklist.md`
-**任务书**：`01-项目管理/01-编纂规划与报告归档/008-公理化证明任务书-20261130.md`
+**规格**：`specs/007-project-structure-standardization/annex-008-axiomatic-proof/spec.md`
+**计划**：`specs/007-project-structure-standardization/annex-008-axiomatic-proof/plan.md`
+**验收**：`specs/007-project-structure-standardization/annex-008-axiomatic-proof/checklist.md`
+**任务书**：`01-项目管理/01-编纂规划与报告归档/007-项目结构标准化建议书-20261129.md`
 **日期**：2026-11-30｜**风险级别**：高｜**复核轮次**：1
 **批准状态**：draft（待批）；本批只完成 Phase 0；P1—P5 未启动。
 **编号纪律**：T001—T050 编号不变；本次修订只改任务内容，不新增、不删除、不重排。

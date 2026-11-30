@@ -1,8 +1,8 @@
-# 验收检查点：历史编纂的公理化证明（008）
+# 验收检查点：历史编纂的公理化证明（原 008，并入 007）
 
-**规格**：`specs/008-axiomatic-proof/spec.md`
-**任务**：`specs/008-axiomatic-proof/tasks.md`
-**任务书**：`01-项目管理/01-编纂规划与报告归档/008-公理化证明任务书-20261130.md`
+**规格**：`specs/007-project-structure-standardization/annex-008-axiomatic-proof/spec.md`
+**任务**：`specs/007-project-structure-standardization/annex-008-axiomatic-proof/tasks.md`
+**任务书**：`01-项目管理/01-编纂规划与报告归档/007-项目结构标准化建议书-20261129.md`
 **日期**：2026-11-30
 
 语义：每项二值判定；`[x]` 表示经复核通过；生成时一律 `[ ]`。
@@ -16,7 +16,7 @@
 - [x] Check 004：`plan.md` 存在，含历史形式化路线、文件地图、门禁计划、回退（来源：FR-002）
 - [x] Check 005：`tasks.md` 存在，P0—P5 有 FR 引用与退出判据（来源：FR-002）
 - [x] Check 006：`checklist.md` 存在，本件即证据（来源：FR-002）
-- [x] Check 007：四件套均为非空文件，位于 `specs/008-axiomatic-proof/`（来源：FR-002）
+- [x] Check 007：四件套均为非空文件，位于 `specs/007-project-structure-standardization/annex-008-axiomatic-proof/`（来源：FR-002）
 - [x] Check 008：本批未创建 `formal/` 证明文件（来源：任务书 §八；证据：目录清单）
 - [x] Check 009：本批未写库、未搬迁、未删除、未改 05（来源：FR-013；证据：`git status`）
 - [x] Check 010：本批未改 006／007（006 的 S09 三件属前序 007 批，007 目录为未跟踪新增；008 未改其内容）；008 编号未变（来源：FR-013；证据：`git status`、diff）
@@ -26,7 +26,7 @@
 - [x] Check 011：`specs/` 编号 001—008 连续，无缺口（来源：FR-013；证据：第四十九件 N1）
 - [x] Check 012：`specs/008` 目录名匹配 `^\d{3}-[a-z0-9][a-z0-9-]*$`（来源：FR-013）
 - [x] Check 013：`spec.md` frontmatter 含 `recommendation:` 并指向 008 任务书（来源：FR-013）
-- [x] Check 014：任务书头部“配对规格”指向 `specs/008-axiomatic-proof/`（来源：FR-013）
+- [x] Check 014：任务书头部“配对规格”指向 `specs/007-project-structure-standardization/annex-008-axiomatic-proof/`（来源：FR-013）
 - [x] Check 015：任务书文件名以 `008-` 开头，日期 `YYYYMMDD`（来源：FR-013）
 - [x] Check 016：`specs/README.md` 覆盖 001—008，每号恰一行（来源：FR-013）
 - [x] Check 017：001—007 历史豁免保持；008 任务书形态登记（来源：FR-013）

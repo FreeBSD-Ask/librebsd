@@ -1,0 +1,342 @@
+source_db	source_table	source_type	rows	local_path	locator_kind	id_column	text_table	text_column	status	note
+freebsd-ports	messages	mailing_list	81237	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-ports.duckdb	db_text	id	messages	body	db_text
+tech-kern	messages	mailing_list	72045	03-原始史料库/11-邮件列表史料/02-netbsd/db/tech-kern.duckdb	db_text	id	messages	body	db_text
+usenet_mail	messages	mailing_list	59496	03-原始史料库/11-邮件列表史料/07-usenet/duckdb/usenet_mail.duckdb	db_text	id	messages	body	db_text
+freebsd-hackers	messages	mailing_list	42647	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-hackers.duckdb	db_text	id	messages	body	db_text
+freebsd-questions	messages	mailing_list	27664	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-questions.duckdb	db_text	id	messages	body	db_text
+openbsd_mail	messages	mailing_list	23562	03-原始史料库/11-邮件列表史料/03-openbsd/duckdb/openbsd_mail.duckdb	db_text	id	messages	body	db_text
+freebsd-net	messages	mailing_list	15875	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-net.duckdb	db_text	id	messages	body	db_text
+freebsd-security	messages	mailing_list	14529	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-security.duckdb	db_text	id	messages	body	db_text
+freebsd-bugs	messages	mailing_list	11524	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-bugs.duckdb	db_text	id	messages	body	db_text
+03-原始史料库/01-代码仓库史料/01-数据库本体/资料数据库.db	materials	official_doc	11408	03-原始史料库/01-代码仓库史料/01-数据库本体/资料数据库.duckdb	catalog_only	id	materials		catalog_only
+freebsd-fs	messages	mailing_list	10157	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-fs.duckdb	db_text	id	messages	body	db_text
+03-原始史料库/01-代码仓库史料/01-数据库本体/资料数据库.db	materials	pending	10064	03-原始史料库/01-代码仓库史料/01-数据库本体/资料数据库.duckdb	catalog_only	id	materials		catalog_only
+freebsd-stable	messages	mailing_list	8810	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-stable.duckdb	db_text	id	messages	body	db_text
+freebsd-current	messages	mailing_list	7510	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-current.duckdb	db_text	id	messages	body	db_text
+pkgsrc-users	messages	mailing_list	6850	03-原始史料库/11-邮件列表史料/02-netbsd/db/pkgsrc-users.duckdb	db_text	id	messages	body	db_text
+freebsd-arm	messages	mailing_list	6265	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-arm.duckdb	db_text	id	messages	body	db_text
+freebsd-doc	messages	mailing_list	5616	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-doc.duckdb	db_text	id	messages	body	db_text
+freebsd-mobile	messages	mailing_list	5577	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-mobile.duckdb	db_text	id	messages	body	db_text
+freebsd-ppc	messages	mailing_list	5402	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-ppc.duckdb	db_text	id	messages	body	db_text
+freebsd-scsi	messages	mailing_list	4829	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-scsi.duckdb	db_text	id	messages	body	db_text
+freebsd-java	messages	mailing_list	4714	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-java.duckdb	db_text	id	messages	body	db_text
+freebsd-isp	messages	mailing_list	4452	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-isp.duckdb	db_text	id	messages	body	db_text
+freebsd-multimedia	messages	mailing_list	4344	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-multimedia.duckdb	db_text	id	messages	body	db_text
+freebsd-alpha	messages	mailing_list	4137	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-alpha.duckdb	db_text	id	messages	body	db_text
+04-现代研究文献/05-参考文献全文数据库/references_fulltext.db	references	academic_work	4097	04-现代研究文献/05-参考文献全文数据库/references_fulltext.duckdb	db_fulltext	reference_id	fulltext	content	db_fulltext
+freebsd-hardware	messages	mailing_list	3965	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-hardware.duckdb	db_text	id	messages	body	db_text
+freebsd-emulation	messages	mailing_list	3957	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-emulation.duckdb	db_text	id	messages	body	db_text
+freebsd-amd64	messages	mailing_list	3506	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-amd64.duckdb	db_text	id	messages	body	db_text
+tech-pkg	messages	mailing_list	3203	03-原始史料库/11-邮件列表史料/02-netbsd/db/tech-pkg.duckdb	db_text	id	messages	body	db_text
+port-alpha	messages	mailing_list	2692	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-alpha.duckdb	db_text	id	messages	body	db_text
+freebsd-advocacy	messages	mailing_list	2547	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-advocacy.duckdb	db_text	id	messages	body	db_text
+freebsd-sparc64	messages	mailing_list	2361	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-sparc64.duckdb	db_text	id	messages	body	db_text
+freebsd-chat	messages	mailing_list	2303	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-chat.duckdb	db_text	id	messages	body	db_text
+port-arm	messages	mailing_list	2087	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-arm.duckdb	db_text	id	messages	body	db_text
+dragonfly_mail	messages	mailing_list	2042	03-原始史料库/11-邮件列表史料/04-dragonfly/duckdb/dragonfly_mail.duckdb	db_text	id	messages	body	db_text
+freebsd-acpi	messages	mailing_list	1891	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-acpi.duckdb	db_text	id	messages	body	db_text
+freebsd-smp	messages	mailing_list	1850	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-smp.duckdb	db_text	id	messages	body	db_text
+freebsd-gecko	messages	mailing_list	1778	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-gecko.duckdb	db_text	id	messages	body	db_text
+ddj	articles	magazine-article	1739	dvd6/ddj/ddj.duckdb	db_text	article_id	articles	body_text	db_text
+freebsd-python	messages	mailing_list	1675	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-python.duckdb	db_text	id	messages	body	db_text
+cu	messages	mailing_list	1636	03-原始史料库/11-邮件列表史料/01-freebsd/db/cu.duckdb	db_text	id	messages	body	db_text
+04-现代研究文献/05-参考文献全文数据库/references_fulltext.duckdb	references	academic_work	1578	04-现代研究文献/05-参考文献全文数据库/references_fulltext.duckdb	db_fulltext	reference_id	fulltext	content	db_fulltext
+youtube	episodes	podcast	1422	03-原始史料库/14-播客史料/youtube.duckdb	catalog_only	id	episodes	description	catalog_only
+cuj	articles	magazine-article	1383	dvd6/ddj/cuj.duckdb	db_text	article_id	articles	body_text	db_text
+login-zazhi	articles	magazine-article	1367	03-原始史料库/15-login杂志史料/login-zazhi.duckdb	db_text	article_id	articles	body_text	db_text
+freebsd-isdn	messages	mailing_list	1181	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-isdn.duckdb	db_text	id	messages	body	db_text
+tech-userlevel	messages	mailing_list	1177	03-原始史料库/11-邮件列表史料/02-netbsd/db/tech-userlevel.duckdb	db_text	id	messages	body	db_text
+freebsd-ipfw	messages	mailing_list	1170	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-ipfw.duckdb	db_text	id	messages	body	db_text
+03-原始史料库/01-代码仓库史料/01-数据库本体/资料数据库.db	materials	code_artifact	1119	03-原始史料库/01-代码仓库史料/01-数据库本体/资料数据库.duckdb	catalog_only	id	materials		catalog_only
+freebsd-arch	messages	mailing_list	1098	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-arch.duckdb	db_text	id	messages	body	db_text
+freebsd-www	messages	mailing_list	1083	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-www.duckdb	db_text	id	messages	body	db_text
+freebsd-perl	messages	mailing_list	1022	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-perl.duckdb	db_text	id	messages	body	db_text
+freebsd-newbies	messages	mailing_list	906	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-newbies.duckdb	db_text	id	messages	body	db_text
+freebsd-hubs	messages	mailing_list	895	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-hubs.duckdb	db_text	id	messages	body	db_text
+freebsd-i386	messages	mailing_list	846	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-i386.duckdb	db_text	id	messages	body	db_text
+04-现代研究文献/05-参考文献全文数据库/references_fulltext.duckdb	references	official_doc	842	04-现代研究文献/05-参考文献全文数据库/references_fulltext.duckdb	db_fulltext	reference_id	fulltext	content	db_fulltext
+03-原始史料库/01-代码仓库史料/01-数据库本体/资料数据库.db	materials	mailing_list	798	03-原始史料库/01-代码仓库史料/01-数据库本体/资料数据库.duckdb	catalog_only	id	materials		catalog_only
+freebsd-pf	messages	mailing_list	789	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-pf.duckdb	db_text	id	messages	body	db_text
+freebsd-desktop	messages	mailing_list	729	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-desktop.duckdb	db_text	id	messages	body	db_text
+tech-net	messages	mailing_list	720	03-原始史料库/11-邮件列表史料/02-netbsd/db/tech-net.duckdb	db_text	id	messages	body	db_text
+freebsd-geom	messages	mailing_list	638	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-geom.duckdb	db_text	id	messages	body	db_text
+freebsd-apache	messages	mailing_list	568	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-apache.duckdb	db_text	id	messages	body	db_text
+freebsd-chromium	messages	mailing_list	525	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-chromium.duckdb	db_text	id	messages	body	db_text
+freebsd-x11	messages	mailing_list	498	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-x11.duckdb	db_text	id	messages	body	db_text
+tpj	articles	magazine-article	491	dvd6/ddj/tpj.duckdb	db_text	article_id	articles	body_text	db_text
+freebsd-ia64	messages	mailing_list	486	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-ia64.duckdb	db_text	id	messages	body	db_text
+freebsd-openoffice	messages	mailing_list	470	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-openoffice.duckdb	db_text	id	messages	body	db_text
+sa	articles	magazine-article	466	dvd6/ddj/sa.duckdb	db_text	article_id	articles	body_text	db_text
+freebsd-mips	messages	mailing_list	438	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-mips.duckdb	db_text	id	messages	body	db_text
+03-原始史料库/01-代码仓库史料/01-数据库本体/资料数据库.db	materials	academic_work	427	03-原始史料库/01-代码仓库史料/01-数据库本体/资料数据库.duckdb	catalog_only	id	materials		catalog_only
+freebsd-office	messages	mailing_list	346	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-office.duckdb	db_text	id	messages	body	db_text
+03-原始史料库/01-代码仓库史料/01-数据库本体/资料数据库.db	materials	reference_book	303	03-原始史料库/01-代码仓库史料/01-数据库本体/资料数据库.duckdb	catalog_only	id	materials		catalog_only
+usenet_mail	messages	mail_usenet	292	03-原始史料库/11-邮件列表史料/07-usenet/duckdb/usenet_mail.duckdb	db_text	id	messages	body	db_text
+freebsd-elastic	messages	mailing_list	287	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-elastic.duckdb	db_text	id	messages	body	db_text
+port-vax	messages	mailing_list	218	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-vax.duckdb	db_text	id	messages	body	db_text
+login-zazhi	articles	magazine-ad	131	03-原始史料库/15-login杂志史料/login-zazhi.duckdb	db_text	article_id	articles	body_text	db_text
+freebsd.duckdb	tags	code_repo_tag	120	03-原始史料库/01-代码仓库史料/02-FreeBSD/db/duckdb/freebsd.duckdb	catalog_only	tag_name	tags		catalog_only
+04-现代研究文献/05-参考文献全文数据库/references_fulltext.duckdb	references	web_archive	114	04-现代研究文献/05-参考文献全文数据库/references_fulltext.duckdb	db_fulltext	reference_id	fulltext	content	db_fulltext
+freebsd.duckdb	commits	code_repo_commit	92	03-原始史料库/01-代码仓库史料/02-FreeBSD/db/duckdb/freebsd.duckdb	catalog_only	commit_hash	commits		catalog_only
+usenet_mail	messages	newsgroup-post	57	03-原始史料库/11-邮件列表史料/07-usenet/duckdb/usenet_mail.duckdb	db_text	id	messages	body	db_text
+03-原始史料库/01-代码仓库史料/09-Darwin/db/darwin.db	commits	code_artifact	42	03-原始史料库/01-代码仓库史料/09-Darwin/db/duckdb/darwin.duckdb	db_text	commit_hash	commits	message_body	db_text
+freebsd-pkgbase	messages	mailing_list	40	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-pkgbase.duckdb	db_text	id	messages	body	db_text
+04-现代研究文献/05-参考文献全文数据库/references_fulltext.duckdb	references	talk_interview	39	04-现代研究文献/05-参考文献全文数据库/references_fulltext.duckdb	db_fulltext	reference_id	fulltext	content	db_fulltext
+04-现代研究文献/05-参考文献全文数据库/references_fulltext.duckdb	references	news	37	04-现代研究文献/05-参考文献全文数据库/references_fulltext.duckdb	db_fulltext	reference_id	fulltext	content	db_fulltext
+netbsd.duckdb	tech_features	code_repository_analysis	37	03-原始史料库/01-代码仓库史料/03-NetBSD/db/duckdb/netbsd.duckdb	catalog_only	id	tech_features		catalog_only
+04-现代研究文献/05-参考文献全文数据库/references_fulltext.db	references	official_doc	36	04-现代研究文献/05-参考文献全文数据库/references_fulltext.duckdb	db_fulltext	reference_id	fulltext	content	db_fulltext
+references_fulltext.duckdb	references	academic_paper	35	04-现代研究文献/05-参考文献全文数据库/references_fulltext.duckdb	db_fulltext	reference_id	fulltext	content	db_fulltext
+04-现代研究文献/05-参考文献全文数据库/references_fulltext.duckdb	references	magazine-article	34	04-现代研究文献/05-参考文献全文数据库/references_fulltext.duckdb	db_fulltext	reference_id	fulltext	content	db_fulltext
+04-现代研究文献/05-参考文献全文数据库/references_fulltext.duckdb	references	reference_book	34	04-现代研究文献/05-参考文献全文数据库/references_fulltext.duckdb	db_fulltext	reference_id	fulltext	content	db_fulltext
+tech-security	messages	mailing_list	33	03-原始史料库/11-邮件列表史料/02-netbsd/db/tech-security.duckdb	db_text	id	messages	body	db_text
+04-现代研究文献/05-参考文献全文数据库/references_fulltext.db	references	banned	26	04-现代研究文献/05-参考文献全文数据库/references_fulltext.duckdb	db_fulltext	reference_id	fulltext	content	db_fulltext
+ctm-users	messages	mailing_list	19	03-原始史料库/11-邮件列表史料/01-freebsd/db/ctm-users.duckdb	db_text	id	messages	body	db_text
+lkml	messages	mailing_list	19	03-原始史料库/11-邮件列表史料/05-linux-kernel/db/lkml.duckdb	db_text	id	messages	body	db_text
+port-amiga	messages	mailing_list	19	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-amiga.duckdb	db_text	id	messages	body	db_text
+freebsd-afs	messages	mailing_list	18	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-afs.duckdb	db_text	id	messages	body	db_text
+freebsd-ruby	messages	mailing_list	18		external_pending	id	messages	body	external_pending	missing_local_source
+freebsd.duckdb	contributors	code_repo_analysis	18	03-原始史料库/01-代码仓库史料/02-FreeBSD/db/duckdb/freebsd.duckdb	catalog_only	id	contributors		catalog_only
+references_fulltext.duckdb	timeline_events	timeline_event	18	04-现代研究文献/05-参考文献全文数据库/references_fulltext.duckdb	catalog_only	id	timeline_events		catalog_only
+tech-repository	messages	mailing_list	18	03-原始史料库/11-邮件列表史料/02-netbsd/db/tech-repository.duckdb	db_text	id	messages	body	db_text
+04-现代研究文献/05-参考文献全文数据库/references_fulltext.db	references	magazine-article	17	04-现代研究文献/05-参考文献全文数据库/references_fulltext.duckdb	db_fulltext	reference_id	fulltext	content	db_fulltext
+freebsd-performance	messages	mailing_list	17	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-performance.duckdb	db_text	id	messages	body	db_text
+freebsd-usb	messages	mailing_list	17	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-usb.duckdb	db_text	id	messages	body	db_text
+freebsd.duckdb	tech_features	code_repo_analysis	17	03-原始史料库/01-代码仓库史料/02-FreeBSD/db/duckdb/freebsd.duckdb	catalog_only	id	tech_features		catalog_only
+tech-crypto	messages	mailing_list	17	03-原始史料库/11-邮件列表史料/02-netbsd/db/tech-crypto.duckdb	db_text	id	messages	body	db_text
+freebsd-jail	messages	mailing_list	16	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-jail.duckdb	db_text	id	messages	body	db_text
+freebsd-platforms	messages	mailing_list	16	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-platforms.duckdb	db_text	id	messages	body	db_text
+freebsd-rc	messages	mailing_list	16	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-rc.duckdb	db_text	id	messages	body	db_text
+freebsd-testing	messages	mailing_list	16	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-testing.duckdb	db_text	id	messages	body	db_text
+freebsd-virtualization	messages	mailing_list	16	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-virtualization.duckdb	db_text	id	messages	body	db_text
+pkgsrc-wip-review	messages	mailing_list	16	03-原始史料库/11-邮件列表史料/02-netbsd/db/pkgsrc-wip-review.duckdb	db_text	id	messages	body	db_text
+port-sgimips	messages	mailing_list	16	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-sgimips.duckdb	db_text	id	messages	body	db_text
+tech-toolchain	messages	mailing_list	16	03-原始史料库/11-邮件列表史料/02-netbsd/db/tech-toolchain.duckdb	db_text	id	messages	body	db_text
+aic7xxx	messages	mailing_list	15	03-原始史料库/11-邮件列表史料/01-freebsd/db/aic7xxx.duckdb	db_text	id	messages	body	db_text
+current-users	messages	mailing_list	15	03-原始史料库/11-邮件列表史料/02-netbsd/db/current-users.duckdb	db_text	id	messages	body	db_text
+freebsd-announce	messages	mailing_list	15	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-announce.duckdb	db_text	id	messages	body	db_text
+freebsd-atm	messages	mailing_list	15	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-atm.duckdb	db_text	id	messages	body	db_text
+freebsd-audit	messages	mailing_list	15	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-audit.duckdb	db_text	id	messages	body	db_text
+freebsd-bluetooth	messages	mailing_list	15	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-bluetooth.duckdb	db_text	id	messages	body	db_text
+freebsd-drivers	messages	mailing_list	15	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-drivers.duckdb	db_text	id	messages	body	db_text
+freebsd-eclipse	messages	mailing_list	15	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-eclipse.duckdb	db_text	id	messages	body	db_text
+freebsd-embedded	messages	mailing_list	15	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-embedded.duckdb	db_text	id	messages	body	db_text
+freebsd-enlightenment	messages	mailing_list	15	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-enlightenment.duckdb	db_text	id	messages	body	db_text
+freebsd-firewire	messages	mailing_list	15	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-firewire.duckdb	db_text	id	messages	body	db_text
+freebsd-go	messages	mailing_list	15	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-go.duckdb	db_text	id	messages	body	db_text
+freebsd-i18n	messages	mailing_list	15	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-i18n.duckdb	db_text	id	messages	body	db_text
+freebsd-libh	messages	mailing_list	15	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-libh.duckdb	db_text	id	messages	body	db_text
+freebsd-mono	messages	mailing_list	15	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-mono.duckdb	db_text	id	messages	body	db_text
+freebsd-pkg	messages	mailing_list	15	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-pkg.duckdb	db_text	id	messages	body	db_text
+freebsd-qa	messages	mailing_list	15	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-qa.duckdb	db_text	id	messages	body	db_text
+freebsd-standards	messages	mailing_list	15	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-standards.duckdb	db_text	id	messages	body	db_text
+freebsd-toolchain	messages	mailing_list	15	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-toolchain.duckdb	db_text	id	messages	body	db_text
+freebsd-users-jp	messages	mailing_list	15	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-users-jp.duckdb	db_text	id	messages	body	db_text
+freebsd-wireless	messages	mailing_list	15	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-wireless.duckdb	db_text	id	messages	body	db_text
+linux-man	messages	mailing_list	15	03-原始史料库/11-邮件列表史料/05-linux-kernel/db/linux-man.duckdb	db_text	id	messages	body	db_text
+netbsd-announce	messages	mailing_list	15	03-原始史料库/11-邮件列表史料/02-netbsd/db/netbsd-announce.duckdb	db_text	id	messages	body	db_text
+netbsd-docs	messages	mailing_list	15	03-原始史料库/11-邮件列表史料/02-netbsd/db/netbsd-docs.duckdb	db_text	id	messages	body	db_text
+netbsd-ports	messages	mailing_list	15	03-原始史料库/11-邮件列表史料/02-netbsd/db/netbsd-ports.duckdb	db_text	id	messages	body	db_text
+netbsd.duckdb	commits	code_commit	15	03-原始史料库/01-代码仓库史料/03-NetBSD/db/duckdb/netbsd.duckdb	catalog_only	commit_hash	commits		catalog_only
+netbsd.duckdb	commits	code_repo_commit	15	03-原始史料库/01-代码仓库史料/03-NetBSD/db/duckdb/netbsd.duckdb	catalog_only	commit_hash	commits		catalog_only
+netbsd.duckdb	contributors	code_repo_analysis	15	03-原始史料库/01-代码仓库史料/03-NetBSD/db/duckdb/netbsd.duckdb	catalog_only	id	contributors		catalog_only
+netdev	messages	mailing_list	15	03-原始史料库/11-邮件列表史料/05-linux-kernel/db/netdev.duckdb	db_text	id	messages	body	db_text
+other-bsd_mail	messages	mailing_list	15	03-原始史料库/11-邮件列表史料/06-other-bsd/duckdb/other-bsd_mail.duckdb	db_text	id	messages	body	db_text
+pkgsrc-wip-discuss	messages	mailing_list	15	03-原始史料库/11-邮件列表史料/02-netbsd/db/pkgsrc-wip-discuss.duckdb	db_text	id	messages	body	db_text
+port-amd64	messages	mailing_list	15	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-amd64.duckdb	db_text	id	messages	body	db_text
+port-cobalt	messages	mailing_list	15	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-cobalt.duckdb	db_text	id	messages	body	db_text
+port-i386	messages	mailing_list	15	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-i386.duckdb	db_text	id	messages	body	db_text
+port-m68k	messages	mailing_list	15	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-m68k.duckdb	db_text	id	messages	body	db_text
+port-mac68k	messages	mailing_list	15	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-mac68k.duckdb	db_text	id	messages	body	db_text
+port-macppc	messages	mailing_list	15	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-macppc.duckdb	db_text	id	messages	body	db_text
+port-sh3	messages	mailing_list	15	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-sh3.duckdb	db_text	id	messages	body	db_text
+port-sparc	messages	mailing_list	15	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-sparc.duckdb	db_text	id	messages	body	db_text
+port-sparc64	messages	mailing_list	15	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-sparc64.duckdb	db_text	id	messages	body	db_text
+tech-install	messages	mailing_list	15	03-原始史料库/11-邮件列表史料/02-netbsd/db/tech-install.duckdb	db_text	id	messages	body	db_text
+tech-x11	messages	mailing_list	15	03-原始史料库/11-邮件列表史料/02-netbsd/db/tech-x11.duckdb	db_text	id	messages	body	db_text
+<NULL>	<NULL>	mailing_list	14		external_pending	id			external_pending	missing_local_source
+freebsd-cluster	messages	mailing_list	14	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-cluster.duckdb	db_text	id	messages	body	db_text
+freebsd-database	messages	mailing_list	14	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-database.duckdb	db_text	id	messages	body	db_text
+freebsd-security-notifications	messages	mailing_list	14	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-security-notifications.duckdb	db_text	id	messages	body	db_text
+freebsd-small	messages	mailing_list	14	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-small.duckdb	db_text	id	messages	body	db_text
+linux-fsdevel	messages	mailing_list	14	03-原始史料库/11-邮件列表史料/05-linux-kernel/db/linux-fsdevel.duckdb	db_text	id	messages	body	db_text
+openbsd.duckdb	contributors	code_repo_analysis	14	03-原始史料库/01-代码仓库史料/04-OpenBSD/db/duckdb/openbsd.duckdb	catalog_only	id	contributors		catalog_only
+port-dreamcast	messages	mailing_list	14	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-dreamcast.duckdb	db_text	id	messages	body	db_text
+port-evbmips	messages	mailing_list	14	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-evbmips.duckdb	db_text	id	messages	body	db_text
+port-powerpc	messages	mailing_list	14	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-powerpc.duckdb	db_text	id	messages	body	db_text
+tech-board-discuss	messages	mailing_list	14	03-原始史料库/11-邮件列表史料/05-linux-kernel/db/tech-board-discuss.duckdb	db_text	id	messages	body	db_text
+freebsd-dtrace	messages	mailing_list	13	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-dtrace.duckdb	db_text	id	messages	body	db_text
+netbsd-syzbot	messages	mailing_list	13	03-原始史料库/11-邮件列表史料/02-netbsd/db/netbsd-syzbot.duckdb	db_text	id	messages	body	db_text
+freebsd-bugbusters	messages	mailing_list	12	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-bugbusters.duckdb	db_text	id	messages	body	db_text
+freebsd-config	messages	mailing_list	12	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-config.duckdb	db_text	id	messages	body	db_text
+freebsd-git	messages	mailing_list	12	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-git.duckdb	db_text	id	messages	body	db_text
+freebsd-jobs	messages	mailing_list	12	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-jobs.duckdb	db_text	id	messages	body	db_text
+freebsd-numerics	messages	mailing_list	12	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-numerics.duckdb	db_text	id	messages	body	db_text
+freebsd-proliant	messages	mailing_list	12	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-proliant.duckdb	db_text	id	messages	body	db_text
+freebsd-uboot	messages	mailing_list	12	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-uboot.duckdb	db_text	id	messages	body	db_text
+phoronix_news	phoronix_bsd_news	news	12	03-原始史料库/01-代码仓库史料/01-数据库本体/phoronix_news.duckdb	catalog_only	id	phoronix_bsd_news		catalog_only
+regional-pl	messages	mailing_list	12	03-原始史料库/11-邮件列表史料/02-netbsd/db/regional-pl.duckdb	db_text	id	messages	body	db_text
+freebsd-snapshots	messages	mailing_list	11	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-snapshots.duckdb	db_text	id	messages	body	db_text
+p4-projects	messages	mailing_list	11	03-原始史料库/11-邮件列表史料/01-freebsd/db/p4-projects.duckdb	db_text	id	messages	body	db_text
+03-原始史料库/01-代码仓库史料/01-数据库本体/资料数据库.db	materials	web_archive	10	03-原始史料库/01-代码仓库史料/01-数据库本体/资料数据库.duckdb	catalog_only	id	materials		catalog_only
+<NULL>	<NULL>	code_artifact	10		external_pending	id			external_pending	missing_local_source
+freebsd-fortran	messages	mailing_list	10	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-fortran.duckdb	db_text	id	messages	body	db_text
+freebsd-haskell	messages	mailing_list	10		external_pending	id	messages	body	external_pending	missing_local_source
+freebsd-mozilla	messages	mailing_list	10	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-mozilla.duckdb	db_text	id	messages	body	db_text
+openbsd.duckdb	commits	code_repo_commit	10	03-原始史料库/01-代码仓库史料/04-OpenBSD/db/duckdb/openbsd.duckdb	catalog_only	commit_hash	commits		catalog_only
+port-mips	messages	mailing_list	10	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-mips.duckdb	db_text	id	messages	body	db_text
+regional-nyc	messages	mailing_list	10	03-原始史料库/11-邮件列表史料/02-netbsd/db/regional-nyc.duckdb	db_text	id	messages	body	db_text
+linux-scsi	messages	mailing_list	9	03-原始史料库/11-邮件列表史料/05-linux-kernel/db/linux-scsi.duckdb	db_text	id	messages	body	db_text
+03-原始史料库/01-代码仓库史料/07-BSD衍生项目/db/bsd-derivatives.db	commits	code_artifact	8	03-原始史料库/01-代码仓库史料/07-BSD衍生项目/db/duckdb/bsd-derivatives.duckdb	db_text	commit_hash	commits	message_body	db_text
+cross_indexes	concept_history	academic_work	8	10-交叉索引/cross_indexes.duckdb	catalog_only	id			catalog_only	declared_catalog_only
+freebsd-erlang	messages	mailing_list	8		external_pending	id	messages	body	external_pending	missing_local_source
+linux-mm	messages	mailing_list	8	03-原始史料库/11-邮件列表史料/05-linux-kernel/db/linux-mm.duckdb	db_text	id	messages	body	db_text
+port-sun2	messages	mailing_list	8	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-sun2.duckdb	db_text	id	messages	body	db_text
+regional-jp	messages	mailing_list	8	03-原始史料库/11-邮件列表史料/02-netbsd/db/regional-jp.duckdb	db_text	id	messages	body	db_text
+regional-pt	messages	mailing_list	8	03-原始史料库/11-邮件列表史料/02-netbsd/db/regional-pt.duckdb	db_text	id	messages	body	db_text
+cross_indexes	concept_history	reference_book	7	10-交叉索引/cross_indexes.duckdb	catalog_only	id			catalog_only	declared_catalog_only
+freebsd-cloud	messages	mailing_list	7	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-cloud.duckdb	db_text	id	messages	body	db_text
+freebsd-tokenring	messages	mailing_list	7	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-tokenring.duckdb	db_text	id	messages	body	db_text
+port-acorn32	messages	mailing_list	7	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-acorn32.duckdb	db_text	id	messages	body	db_text
+regional-fr	messages	mailing_list	7	03-原始史料库/11-邮件列表史料/02-netbsd/db/regional-fr.duckdb	db_text	id	messages	body	db_text
+03-原始史料库/11-邮件列表史料/07-usenet/usenet_mail.db	messages	mailing_list	6	03-原始史料库/11-邮件列表史料/07-usenet/duckdb/usenet_mail.duckdb	db_text	id	messages	body	db_text
+doubts_standalone	doubts_to_resolve	official_doc	6	04-现代研究文献/06-存疑数据库/doubts_standalone.duckdb	catalog_only	id			catalog_only	declared_catalog_only
+freebsd-infiniband	messages	mailing_list	6	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-infiniband.duckdb	db_text	id	messages	body	db_text
+freebsd-tex	messages	mailing_list	6	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-tex.duckdb	db_text	id	messages	body	db_text
+freebsd-xfce	messages	mailing_list	6	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-xfce.duckdb	db_text	id	messages	body	db_text
+linux-arch	messages	mailing_list	6	03-原始史料库/11-邮件列表史料/05-linux-kernel/db/linux-arch.duckdb	db_text	id	messages	body	db_text
+port-amigappc	messages	mailing_list	6	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-amigappc.duckdb	db_text	id	messages	body	db_text
+regional-london	messages	mailing_list	6	03-原始史料库/11-邮件列表史料/02-netbsd/db/regional-london.duckdb	db_text	id	messages	body	db_text
+tech-smp	messages	mailing_list	6	03-原始史料库/11-邮件列表史料/02-netbsd/db/tech-smp.duckdb	db_text	id	messages	body	db_text
+<NULL>	<NULL>	media_article	5		external_pending	id			external_pending	missing_local_source
+cross_indexes	concept_history	official_doc	5	10-交叉索引/cross_indexes.duckdb	catalog_only	id			catalog_only	declared_catalog_only
+freebsd-user-groups	messages	mailing_list	5	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-user-groups.duckdb	db_text	id	messages	body	db_text
+netbsd-desktop	messages	mailing_list	5	03-原始史料库/11-邮件列表史料/02-netbsd/db/netbsd-desktop.duckdb	db_text	id	messages	body	db_text
+port-mvme68k	messages	mailing_list	5	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-mvme68k.duckdb	db_text	id	messages	body	db_text
+03-原始史料库/11-邮件列表史料/07-usenet/duckdb/usenet_mail.duckdb	messages	mailing_list	4	03-原始史料库/11-邮件列表史料/07-usenet/duckdb/usenet_mail.duckdb	db_text	id	messages	body	db_text
+04-现代研究文献/05-参考文献全文数据库/references_fulltext.db	references	web_archive	4	04-现代研究文献/05-参考文献全文数据库/references_fulltext.duckdb	db_fulltext	reference_id	fulltext	content	db_fulltext
+ctm-announce	messages	mailing_list	4	03-原始史料库/11-邮件列表史料/01-freebsd/db/ctm-announce.duckdb	db_text	id	messages	body	db_text
+doubts_standalone	doubts_to_resolve	mailing_list	4	04-现代研究文献/06-存疑数据库/doubts_standalone.duckdb	catalog_only	id			catalog_only	declared_catalog_only
+freebsd-hpc	messages	mailing_list	4	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-hpc.duckdb	db_text	id	messages	body	db_text
+freebsd-ia32	messages	mailing_list	4	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-ia32.duckdb	db_text	id	messages	body	db_text
+freebsd-lite	messages	mailing_list	4	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-lite.duckdb	db_text	id	messages	body	db_text
+freebsd-realtime	messages	mailing_list	4	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-realtime.duckdb	db_text	id	messages	body	db_text
+freebsd-riscv	messages	mailing_list	4	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-riscv.duckdb	db_text	id	messages	body	db_text
+freebsd-sysinstall	messages	mailing_list	4	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-sysinstall.duckdb	db_text	id	messages	body	db_text
+freebsd-test	messages	mailing_list	4	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-test.duckdb	db_text	id	messages	body	db_text
+netbsd-advocacy	messages	mailing_list	4	03-原始史料库/11-邮件列表史料/02-netbsd/db/netbsd-advocacy.duckdb	db_text	id	messages	body	db_text
+port-arc	messages	mailing_list	4	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-arc.duckdb	db_text	id	messages	body	db_text
+review_reports	cross_references	official_doc	4	08-核查报告与多轮复核/review_reports.duckdb	catalog_only	id			catalog_only	declared_catalog_only
+tech-multimedia	messages	mailing_list	4	03-原始史料库/11-邮件列表史料/02-netbsd/db/tech-multimedia.duckdb	db_text	id	messages	body	db_text
+03-原始史料库/01-代码仓库史料/02-FreeBSD/db/freebsd.db	commits	code_artifact	3	03-原始史料库/01-代码仓库史料/02-FreeBSD/db/duckdb/freebsd.duckdb	db_text	commit_hash	commits	message_body	db_text
+03-原始史料库/01-代码仓库史料/04-OpenBSD/db/openbsd.db	commits	code_artifact	3	03-原始史料库/01-代码仓库史料/04-OpenBSD/db/duckdb/openbsd.duckdb	db_text	commit_hash	commits	message_body	db_text
+03-原始史料库/01-代码仓库史料/05-DragonFlyBSD/db/dragonfly.db	commits	code_artifact	3	03-原始史料库/01-代码仓库史料/05-DragonFlyBSD/db/duckdb/dragonfly.duckdb	db_text	commit_hash	commits	message_body	db_text
+dev-reviews	messages	mailing_list	3	03-原始史料库/11-邮件列表史料/01-freebsd/db/dev-reviews.duckdb	db_text	id	messages	body	db_text
+freebsd-eol	messages	mailing_list	3	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-eol.duckdb	db_text	id	messages	body	db_text
+freebsd-fcp	messages	mailing_list	3	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-fcp.duckdb	db_text	id	messages	body	db_text
+freebsd-install	messages	mailing_list	3	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-install.duckdb	db_text	id	messages	body	db_text
+freebsd-policy	messages	mailing_list	3	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-policy.duckdb	db_text	id	messages	body	db_text
+freebsd-reproducibility	messages	mailing_list	3	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-reproducibility.duckdb	db_text	id	messages	body	db_text
+freebsd-translators	messages	mailing_list	3	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-translators.duckdb	db_text	id	messages	body	db_text
+freebsd-transport	messages	mailing_list	3	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-transport.duckdb	db_text	id	messages	body	db_text
+freebsd-vendors	messages	mailing_list	3	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-vendors.duckdb	db_text	id	messages	body	db_text
+original_sources	blocks	academic_work	3	03-原始史料库/original_sources.duckdb	catalog_only	id			catalog_only	declared_catalog_only
+port-hppa	messages	mailing_list	3	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-hppa.duckdb	db_text	id	messages	body	db_text
+port-pmax	messages	mailing_list	3	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-pmax.duckdb	db_text	id	messages	body	db_text
+port-sun3	messages	mailing_list	3	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-sun3.duckdb	db_text	id	messages	body	db_text
+references_fulltext	key_facts	reference_book	3	04-现代研究文献/05-参考文献全文数据库/references_fulltext.duckdb	catalog_only	id			catalog_only	declared_catalog_only
+research_notes	blocks	code_artifact	3	04-现代研究文献/research_notes.duckdb	catalog_only	id			catalog_only	declared_catalog_only
+research_notes	blocks	academic_work	3	04-现代研究文献/research_notes.duckdb	catalog_only	id			catalog_only	declared_catalog_only
+sparclinux	messages	mailing_list	3	03-原始史料库/11-邮件列表史料/05-linux-kernel/db/sparclinux.duckdb	db_text	id	messages	body	db_text
+tech-misc	messages	mailing_list	3	03-原始史料库/11-邮件列表史料/02-netbsd/db/tech-misc.duckdb	db_text	id	messages	body	db_text
+tech-perform	messages	mailing_list	3	03-原始史料库/11-邮件列表史料/02-netbsd/db/tech-perform.duckdb	db_text	id	messages	body	db_text
+03-原始史料库/01-代码仓库史料/03-NetBSD/db/netbsd.db	commits	code_artifact	2	03-原始史料库/01-代码仓库史料/03-NetBSD/db/duckdb/netbsd.duckdb	db_text	commit_hash	commits	message_body	db_text
+05-卷册大纲/目录/data/catalog.json	refs	<NULL>	2	05-卷册大纲/目录/data/catalog.json	catalog_only	id			catalog_only	declared_catalog_only
+<NULL>	<NULL>	contributor_stats	2		external_pending	id			external_pending	missing_local_source
+<NULL>	<NULL>	code_repository	2		external_pending	id			external_pending	missing_local_source
+<NULL>	<NULL>	commit_trend	2		external_pending	id			external_pending	missing_local_source
+archbsd-hackers	messages	mailing_list	2	03-原始史料库/11-邮件列表史料/01-freebsd/db/archbsd-hackers.duckdb	db_text	id	messages	body	db_text
+atf-devel	messages	mailing_list	2	03-原始史料库/11-邮件列表史料/02-netbsd/db/atf-devel.duckdb	db_text	id	messages	body	db_text
+doubts_standalone	doubts_to_resolve	academic_work	2	04-现代研究文献/06-存疑数据库/doubts_standalone.duckdb	catalog_only	id			catalog_only	declared_catalog_only
+freebsd-ada	messages	mailing_list	2	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-ada.duckdb	db_text	id	messages	body	db_text
+freebsd-binup	messages	mailing_list	2	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-binup.duckdb	db_text	id	messages	body	db_text
+freebsd-games	messages	mailing_list	2	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-games.duckdb	db_text	id	messages	body	db_text
+freebsd-new-bus	messages	mailing_list	2	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-new-bus.duckdb	db_text	id	messages	body	db_text
+freebsd-ops-announce	messages	mailing_list	2	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-ops-announce.duckdb	db_text	id	messages	body	db_text
+freebsd-stats	messages	mailing_list	2	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-stats.duckdb	db_text	id	messages	body	db_text
+freebsd-women	messages	mailing_list	2	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-women.duckdb	db_text	id	messages	body	db_text
+freebsd-xen	messages	mailing_list	2	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-xen.duckdb	db_text	id	messages	body	db_text
+linux-api	messages	mailing_list	2	03-原始史料库/11-邮件列表史料/05-linux-kernel/db/linux-api.duckdb	db_text	id	messages	body	db_text
+oi-users	messages	mailing_list	2	03-原始史料库/11-邮件列表史料/01-freebsd/db/oi-users.duckdb	db_text	id	messages	body	db_text
+original_sources	blocks	official_doc	2	03-原始史料库/original_sources.duckdb	catalog_only	id			catalog_only	declared_catalog_only
+phoronix_news	external_indicators	official_doc	2	03-原始史料库/01-代码仓库史料/01-数据库本体/phoronix_news.duckdb	catalog_only	id			catalog_only	declared_catalog_only
+port-bebox	messages	mailing_list	2	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-bebox.duckdb	db_text	id	messages	body	db_text
+port-cats	messages	mailing_list	2	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-cats.duckdb	db_text	id	messages	body	db_text
+port-hp300	messages	mailing_list	2	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-hp300.duckdb	db_text	id	messages	body	db_text
+port-hpcmips	messages	mailing_list	2	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-hpcmips.duckdb	db_text	id	messages	body	db_text
+port-hpcsh	messages	mailing_list	2	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-hpcsh.duckdb	db_text	id	messages	body	db_text
+port-m88k	messages	mailing_list	2	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-m88k.duckdb	db_text	id	messages	body	db_text
+port-mvmeppc	messages	mailing_list	2	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-mvmeppc.duckdb	db_text	id	messages	body	db_text
+port-news68k	messages	mailing_list	2	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-news68k.duckdb	db_text	id	messages	body	db_text
+port-next68k	messages	mailing_list	2	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-next68k.duckdb	db_text	id	messages	body	db_text
+port-pdp10	messages	mailing_list	2	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-pdp10.duckdb	db_text	id	messages	body	db_text
+port-s390	messages	mailing_list	2	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-s390.duckdb	db_text	id	messages	body	db_text
+port-xen	messages	mailing_list	2	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-xen.duckdb	db_text	id	messages	body	db_text
+port-zaurus	messages	mailing_list	2	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-zaurus.duckdb	db_text	id	messages	body	db_text
+regional-it	messages	mailing_list	2	03-原始史料库/11-邮件列表史料/02-netbsd/db/regional-it.duckdb	db_text	id	messages	body	db_text
+regional-sfba	messages	mailing_list	2	03-原始史料库/11-邮件列表史料/02-netbsd/db/regional-sfba.duckdb	db_text	id	messages	body	db_text
+tech-embed	messages	mailing_list	2	03-原始史料库/11-邮件列表史料/02-netbsd/db/tech-embed.duckdb	db_text	id	messages	body	db_text
+资料数据库	fact_check_records	official_doc	2	03-原始史料库/01-代码仓库史料/01-数据库本体/资料数据库.duckdb	catalog_only	id			catalog_only	declared_catalog_only
+03-原始史料库/01-代码仓库史料/06-OpenZFS/db/openzfs.db	commits	code_artifact	1	03-原始史料库/01-代码仓库史料/06-OpenZFS/db/duckdb/openzfs.duckdb	db_text	commit_hash	commits	message_body	db_text
+03-原始史料库/01-代码仓库史料/08-跨项目对比/db/illumos-gate.db	commits	code_artifact	1	03-原始史料库/01-代码仓库史料/08-跨项目对比/db/duckdb/illumos-gate.duckdb	db_text	commit_hash	commits	message_body	db_text
+03-原始史料库/01-代码仓库史料/08-跨项目对比/db/openssh-apple.db	commits	code_artifact	1	03-原始史料库/01-代码仓库史料/08-跨项目对比/db/duckdb/openssh-apple.duckdb	db_text	commit_hash	commits	message_body	db_text
+03-原始史料库/01-代码仓库史料/08-跨项目对比/db/openssh.db	commits	code_artifact	1	03-原始史料库/01-代码仓库史料/08-跨项目对比/db/duckdb/openssh.duckdb	db_text	commit_hash	commits	message_body	db_text
+03-原始史料库/01-代码仓库史料/10-LinuxKernel/db/linux-kernel.db	commits	code_artifact	1	03-原始史料库/01-代码仓库史料/10-LinuxKernel/db/duckdb/linux-kernel.duckdb	db_text	commit_hash	commits	message_body	db_text
+03-原始史料库/11-邮件列表史料/04-dragonfly/duckdb/dragonfly_mail.duckdb	messages	mailing_list	1	03-原始史料库/11-邮件列表史料/04-dragonfly/duckdb/dragonfly_mail.duckdb	db_text	id	messages	body	db_text
+04-现代研究文献/05-参考文献全文数据库/references_fulltext.db	references	news	1	04-现代研究文献/05-参考文献全文数据库/references_fulltext.duckdb	db_fulltext	reference_id	fulltext	content	db_fulltext
+<NULL>	<NULL>	academic_work	1		external_pending	id			external_pending	missing_local_source
+<NULL>	<NULL>	release_commits	1		external_pending	id			external_pending	missing_local_source
+<NULL>	<NULL>	timeline_events	1		external_pending	id			external_pending	missing_local_source
+<NULL>	<NULL>	references	1		external_pending	id			external_pending	missing_local_source
+<NULL>	<NULL>	tech_features	1		external_pending	id			external_pending	missing_local_source
+causal_graph	causal_arrow	official_doc	1	04-现代研究文献/causal_graph.duckdb	catalog_only	id			catalog_only	declared_catalog_only
+changelog	entries	official_doc	1	01-项目管理/00-变更记录/changelog.duckdb	catalog_only	id			catalog_only	declared_catalog_only
+doubts_standalone	doubts_to_resolve	code_artifact	1	04-现代研究文献/06-存疑数据库/doubts_standalone.duckdb	catalog_only	id			catalog_only	declared_catalog_only
+doubts_standalone	doubts_to_resolve	media_article	1	04-现代研究文献/06-存疑数据库/doubts_standalone.duckdb	catalog_only	id			catalog_only	declared_catalog_only
+fact_checks	cross_references	official_doc	1	07-事实核查记录/fact_checks.duckdb	catalog_only	id			catalog_only	declared_catalog_only
+freebsd-accessibility	messages	mailing_list	1	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-accessibility.duckdb	db_text	id	messages	body	db_text
+freebsd-enterprisewg	messages	mailing_list	1	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-enterprisewg.duckdb	db_text	id	messages	body	db_text
+freebsd-fcp-editors	messages	mailing_list	1	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-fcp-editors.duckdb	db_text	id	messages	body	db_text
+freebsd-ocaml	messages	mailing_list	1	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-ocaml.duckdb	db_text	id	messages	body	db_text
+freebsd-tcltk	messages	mailing_list	1	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-tcltk.duckdb	db_text	id	messages	body	db_text
+freebsd-threads	messages	mailing_list	1	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-threads.duckdb	db_text	id	messages	body	db_text
+ksummit	messages	mailing_list	1	03-原始史料库/11-邮件列表史料/05-linux-kernel/db/ksummit.duckdb	db_text	id	messages	body	db_text
+linux-kernel-announce	messages	mailing_list	1	03-原始史料库/11-邮件列表史料/05-linux-kernel/db/linux-kernel-announce.duckdb	db_text	id	messages	body	db_text
+netbsd-java	messages	mailing_list	1	03-原始史料库/11-邮件列表史料/02-netbsd/db/netbsd-java.duckdb	db_text	id	messages	body	db_text
+netbsd-jobs	messages	mailing_list	1	03-原始史料库/11-邮件列表史料/02-netbsd/db/netbsd-jobs.duckdb	db_text	id	messages	body	db_text
+netbsd-news	messages	mailing_list	1	03-原始史料库/11-邮件列表史料/02-netbsd/db/netbsd-news.duckdb	db_text	id	messages	body	db_text
+netbsd-users	messages	mailing_list	1	03-原始史料库/11-邮件列表史料/02-netbsd/db/netbsd-users.duckdb	db_text	id	messages	body	db_text
+openbsd	commits	code_artifact	1	03-原始史料库/01-代码仓库史料/04-OpenBSD/db/duckdb/openbsd.duckdb	db_text	commit_hash	commits	message_body	db_text
+openssh	commits	code_artifact	1	03-原始史料库/01-代码仓库史料/08-跨项目对比/db/duckdb/openssh.duckdb	db_text	commit_hash	commits	message_body	db_text
+original_sources	blocks	reference_book	1	03-原始史料库/original_sources.duckdb	catalog_only	id			catalog_only	declared_catalog_only
+p4-releng	messages	mailing_list	1	03-原始史料库/11-邮件列表史料/01-freebsd/db/p4-releng.duckdb	db_text	id	messages	body	db_text
+port-acorn26	messages	mailing_list	1	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-acorn26.duckdb	db_text	id	messages	body	db_text
+port-algor	messages	mailing_list	1	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-algor.duckdb	db_text	id	messages	body	db_text
+port-avr32	messages	mailing_list	1	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-avr32.duckdb	db_text	id	messages	body	db_text
+port-evbsh5	messages	mailing_list	1	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-evbsh5.duckdb	db_text	id	messages	body	db_text
+port-ews4800mips	messages	mailing_list	1	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-ews4800mips.duckdb	db_text	id	messages	body	db_text
+port-iyonix	messages	mailing_list	1	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-iyonix.duckdb	db_text	id	messages	body	db_text
+port-luna68k	messages	mailing_list	1	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-luna68k.duckdb	db_text	id	messages	body	db_text
+port-newsmips	messages	mailing_list	1	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-newsmips.duckdb	db_text	id	messages	body	db_text
+port-ofppc	messages	mailing_list	1	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-ofppc.duckdb	db_text	id	messages	body	db_text
+port-prep	messages	mailing_list	1	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-prep.duckdb	db_text	id	messages	body	db_text
+port-riscv	messages	mailing_list	1	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-riscv.duckdb	db_text	id	messages	body	db_text
+port-sandpoint	messages	mailing_list	1	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-sandpoint.duckdb	db_text	id	messages	body	db_text
+port-sbmips	messages	mailing_list	1	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-sbmips.duckdb	db_text	id	messages	body	db_text
+port-x68k	messages	mailing_list	1	03-原始史料库/11-邮件列表史料/02-netbsd/db/port-x68k.duckdb	db_text	id	messages	body	db_text
+references_fulltext	key_facts	media_article	1	04-现代研究文献/05-参考文献全文数据库/references_fulltext.duckdb	catalog_only	id			catalog_only	declared_catalog_only
+references_fulltext	key_facts	code_artifact	1	04-现代研究文献/05-参考文献全文数据库/references_fulltext.duckdb	catalog_only	id			catalog_only	declared_catalog_only
+regional-au	messages	mailing_list	1	03-原始史料库/11-邮件列表史料/02-netbsd/db/regional-au.duckdb	db_text	id	messages	body	db_text
+regional-helsinki	messages	mailing_list	1	03-原始史料库/11-邮件列表史料/02-netbsd/db/regional-helsinki.duckdb	db_text	id	messages	body	db_text
+sacred_sources	blocks	news	1	02-sacred源材料/sacred_sources.duckdb	catalog_only	id			catalog_only	declared_catalog_only
+security-announce	messages	mailing_list	1	03-原始史料库/11-邮件列表史料/02-netbsd/db/security-announce.duckdb	db_text	id	messages	body	db_text
+tech-ports	messages	mailing_list	1	03-原始史料库/11-邮件列表史料/02-netbsd/db/tech-ports.duckdb	db_text	id	messages	body	db_text

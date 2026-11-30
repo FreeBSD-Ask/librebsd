@@ -12,6 +12,7 @@ mod contract;
 mod duck;
 mod migrate;
 mod paths;
+mod raw;
 mod registry;
 
 use audit::What;
@@ -99,6 +100,11 @@ enum Cmd {
         #[arg(long)]
         apply: bool,
     },
+    /// 原始层可变与原文本地化（raw_source 定位器、双哈希、历史）
+    Raw {
+        #[command(subcommand)]
+        cmd: raw::Cmd,
+    },
 }
 
 fn baseline_version(root: &std::path::Path) -> Result<String> {
@@ -181,6 +187,10 @@ fn run(cli: Cli) -> Result<ExitCode> {
             migrate::run(&root, &db, &direction, apply)?;
             Ok(ExitCode::SUCCESS)
         }
+        Cmd::Raw { cmd } => {
+            raw::run(&root, cmd)?;
+            Ok(ExitCode::SUCCESS)
+        }
     }
 }
 
@@ -189,7 +199,7 @@ fn main() -> ExitCode {
     match run(cli) {
         Ok(code) => code,
         Err(e) => {
-            eprintln!("[FAIL] {e}");
+            eprintln!("[FAIL] {e:#}");
             ExitCode::from(2)
         }
     }

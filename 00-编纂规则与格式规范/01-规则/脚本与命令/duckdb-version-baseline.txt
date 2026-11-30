@@ -5,7 +5,7 @@
 版本锁定：duckdb==2.0.1
 CLI 版本：2.0.1（正式 SQL 执行面）
 Python 包版本：2.0.1（user site，普通模式；仅服务过渡期 Python 入口与非 DB 门禁）
-Rust crate：不使用（Rust `dbtool` 仅编排 DuckDB CLI 2.0.1；如改用 crate 须锁定并匹配 2.0.1）
+Rust crate：1.20001.0（bundled）已实测支持 2.0.1（engine v2.0.1，可读 storage v2.0.0+）；当前 `dbtool` 仍不使用，仅作可选嵌入；如改用须锁定该版本、处理 libc++.dll 并审计第三方 unsafe
 Python 版本：3.15.2
 记录日期：2026-11-30（ADR-0025；全局 site 过渡口径）
 解释器与安装：解释器＝`C:/Program Files/Python315/python.exe`（3.15.2）；Python duckdb 2.0.1 装于 user site（`C:/Users/ykla/AppData/Roaming/Python/Python315/site-packages`），普通模式生效；全局 site 仍为 2.0.0 且只读（当前会话无管理员权限），故 `-I` 隔离模式仍解析 2.0.0——属过渡遗留，不是正式执行面。DuckDB CLI **v2.0.1** 为正式 SQL 执行面（Rust `dbtool` 编排调用）。
