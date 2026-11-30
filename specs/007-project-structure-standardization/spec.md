@@ -3,12 +3,12 @@ spec_id: "007"
 title: 项目结构标准化（建议书 007 执行规格）
 recommendation: 01-项目管理/01-编纂规划与报告归档/007-项目结构标准化建议书-20261129.md
 task_book: 01-项目管理/01-编纂规划与报告归档/007-项目结构标准化建议书-20261129.md
-version: 1.2.0
-status: approved
+version: 1.3.0
+status: in-progress
 owner: ykla
 created: 2026-11-29
 updated: 2026-11-30
-revision: 2026-11-30 v1.2 原 008 公理化证明并入 007 附录 C 与 annex-008-axiomatic-proof 子规格；结构部分仍不实施
+revision: 2026-11-30 v1.3 完成 Phase 1 T020—T024 与 Phase 2 只读项 T030／T032／T034；原 008 并入 007 附录 C 与 annex-008-axiomatic-proof 子规格；Phase 2 处置与施工、Phase 3 未启动
 goals: [1, 2, 3, 4, 5, 6, 7]
 ---
 
@@ -337,5 +337,5 @@ goals: [1, 2, 3, 4, 5, 6, 7]
 
 ## 8. 子规格（原 008 并入）
 
-- `annex-008-axiomatic-proof/`：原 008 历史编纂公理化证明四件套，2026-11-30 并入 007；状态 draft，不占 007 的 FR 编号，不改变 007 结构部分的 approved 状态。
+- `annex-008-axiomatic-proof/`：原 008 历史编纂公理化证明四件套，2026-11-30 并入 007；状态 draft，不占 007 的 FR 编号，不改变 007 结构部分的 in-progress 状态。
 - 任务书对应 007 附录 C；原 008 顶级编号已释放，按 ykla 2026-11-30 令，新任务书从 008 起另立；新的 008 须重新立项，不复用原 008 内容。
