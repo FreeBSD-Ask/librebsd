@@ -1,0 +1,803 @@
+{
+  "db": "podcast",
+  "generated_at": 1796007273,
+  "path": "03-原始史料库/14-播客史料/podcast.duckdb",
+  "tables": [
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "show_id",
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "id",
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "episode_id",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "bibliography_entry",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "source_url",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "status",
+          "nullable": true,
+          "type": "VARCHAR"
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "citations"
+        },
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "citations"
+        },
+        {
+          "constraint_text": "PRIMARY KEY(show_id, id)",
+          "constraint_type": "PRIMARY KEY",
+          "table_name": "citations"
+        }
+      ],
+      "indexes": [],
+      "name": "citations"
+    },
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "show_id",
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "id",
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "episode_number",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "title",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "publish_date",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "guid",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "link",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "duration_seconds",
+          "nullable": true,
+          "type": "INTEGER"
+        },
+        {
+          "comment": null,
+          "name": "description",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "keywords",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "hosts",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "audio_url",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "audio_type",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "audio_length",
+          "nullable": true,
+          "type": "BIGINT"
+        },
+        {
+          "comment": null,
+          "name": "selection_status",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "scraped_at",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "source_id",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "audio_deleted_at",
+          "nullable": true,
+          "type": "VARCHAR"
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "episodes"
+        },
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "episodes"
+        },
+        {
+          "constraint_text": "PRIMARY KEY(show_id, id)",
+          "constraint_type": "PRIMARY KEY",
+          "table_name": "episodes"
+        }
+      ],
+      "indexes": [],
+      "name": "episodes"
+    },
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "show_id",
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "id",
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "episode_id",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "segment_id",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "chapter_id",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "volume",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "chapter_title",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "section_id",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "relevance_score",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "key_points",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "mapping_type",
+          "nullable": true,
+          "type": "VARCHAR"
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "outline_mappings"
+        },
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "outline_mappings"
+        },
+        {
+          "constraint_text": "PRIMARY KEY(show_id, id)",
+          "constraint_type": "PRIMARY KEY",
+          "table_name": "outline_mappings"
+        }
+      ],
+      "indexes": [],
+      "name": "outline_mappings"
+    },
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "show_id",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "key",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "value",
+          "nullable": true,
+          "type": "VARCHAR"
+        }
+      ],
+      "constraints": [],
+      "indexes": [],
+      "name": "schema_meta"
+    },
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "show_id",
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "id",
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "episode_id",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "transcript_id",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "segment_index",
+          "nullable": true,
+          "type": "INTEGER"
+        },
+        {
+          "comment": null,
+          "name": "start_time",
+          "nullable": true,
+          "type": "DECIMAL(12,3)"
+        },
+        {
+          "comment": null,
+          "name": "end_time",
+          "nullable": true,
+          "type": "DECIMAL(12,3)"
+        },
+        {
+          "comment": null,
+          "name": "speaker",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "text",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "orphan_source",
+          "nullable": true,
+          "type": "BOOLEAN"
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "segments"
+        },
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "segments"
+        },
+        {
+          "constraint_text": "PRIMARY KEY(show_id, id)",
+          "constraint_type": "PRIMARY KEY",
+          "table_name": "segments"
+        }
+      ],
+      "indexes": [],
+      "name": "segments"
+    },
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "show_id",
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "title",
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "source_db",
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "source_url",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "rss_url",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "host",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "bsd_relevance",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "ingest_status",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "episode_count",
+          "nullable": true,
+          "type": "INTEGER"
+        },
+        {
+          "comment": null,
+          "name": "description",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "source_type",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "archive_url",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "registered_at",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "review_after",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "value_rating",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "has_transcript",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "content_type",
+          "nullable": true,
+          "type": "VARCHAR"
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "shows"
+        },
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "shows"
+        },
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "shows"
+        },
+        {
+          "constraint_text": "PRIMARY KEY(show_id)",
+          "constraint_type": "PRIMARY KEY",
+          "table_name": "shows"
+        }
+      ],
+      "indexes": [],
+      "name": "shows"
+    },
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "show_id",
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "id",
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "episode_id",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "audio_url",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "sha256",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "file_size",
+          "nullable": true,
+          "type": "BIGINT"
+        },
+        {
+          "comment": null,
+          "name": "downloaded_at",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "media_format",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "duration_seconds",
+          "nullable": true,
+          "type": "DECIMAL(12,3)"
+        },
+        {
+          "comment": null,
+          "name": "source_url",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "audio_deleted_at",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "orphan_source",
+          "nullable": true,
+          "type": "BOOLEAN"
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "source_info"
+        },
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "source_info"
+        },
+        {
+          "constraint_text": "PRIMARY KEY(show_id, id)",
+          "constraint_type": "PRIMARY KEY",
+          "table_name": "source_info"
+        }
+      ],
+      "indexes": [],
+      "name": "source_info"
+    },
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "show_id",
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "id",
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "episode_id",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "full_text",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "model",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "language",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "transcribed_at",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "review_status",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "reviewed_at",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "quality_score",
+          "nullable": true,
+          "type": "FLOAT"
+        },
+        {
+          "comment": null,
+          "name": "quality_flags",
+          "nullable": true,
+          "type": "VARCHAR[]"
+        },
+        {
+          "comment": null,
+          "name": "quality_checked_at",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "orphan_source",
+          "nullable": true,
+          "type": "BOOLEAN"
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "transcripts"
+        },
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "transcripts"
+        },
+        {
+          "constraint_text": "PRIMARY KEY(show_id, id)",
+          "constraint_type": "PRIMARY KEY",
+          "table_name": "transcripts"
+        }
+      ],
+      "indexes": [],
+      "name": "transcripts"
+    },
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "show_id",
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "id",
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "file_id",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "operation",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "field_changed",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "old_value",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "new_value",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "timestamp",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "operated_by",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "notes",
+          "nullable": true,
+          "type": "VARCHAR"
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "update_log"
+        },
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "update_log"
+        },
+        {
+          "constraint_text": "PRIMARY KEY(show_id, id)",
+          "constraint_type": "PRIMARY KEY",
+          "table_name": "update_log"
+        }
+      ],
+      "indexes": [],
+      "name": "update_log"
+    }
+  ]
+}

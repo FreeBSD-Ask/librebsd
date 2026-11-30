@@ -1,5 +1,5 @@
 db_name	path	tables	rows	storage_version	bytes	note
-changelog	01-项目管理/00-变更记录/changelog.duckdb	3	3815	v2.0.0+	30683136	
+changelog	01-项目管理/00-变更记录/changelog.duckdb	3	3818	v2.0.0+	30683136	
 sacred_sources	02-sacred源材料/sacred_sources.duckdb	6	3985	v2.0.0+	4468736	
 phoronix_news	03-原始史料库/01-代码仓库史料/01-数据库本体/phoronix_news.duckdb	7	875	v2.0.0+	2109440	
 资料数据库	03-原始史料库/01-代码仓库史料/01-数据库本体/资料数据库.duckdb	10	44703	v2.0.0+	10235904	
@@ -316,6 +316,7 @@ floss-weekly	03-原始史料库/14-播客史料/floss-weekly.duckdb	9	550	v1.0.0
 freebsd-fridays	03-原始史料库/14-播客史料/freebsd-fridays.duckdb	9	9	v1.0.0+	2109440	
 freebsd-office-hours	03-原始史料库/14-播客史料/freebsd-office-hours.duckdb	9	9	v1.0.0+	1585152	
 nerding-out-with-victor	03-原始史料库/14-播客史料/nerding-out-with-victor.duckdb	9	579	v1.0.0+	4206592	
+podcast	03-原始史料库/14-播客史料/podcast.duckdb	9	3102804	v2.0.0+	397422592	
 software-engineering-daily	03-原始史料库/14-播客史料/software-engineering-daily.duckdb	9	72	v1.0.0+	4468736	
 the-changelog	03-原始史料库/14-播客史料/the-changelog.duckdb	9	518	v1.0.0+	4730880	
 youtube	03-原始史料库/14-播客史料/youtube.duckdb	9	2389420	v1.0.0+	288108544	

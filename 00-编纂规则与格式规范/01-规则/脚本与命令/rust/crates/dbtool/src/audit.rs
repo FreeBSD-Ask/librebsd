@@ -112,15 +112,25 @@ fn compute_orphans(db: &Path, cat: &catalog::Catalog) -> Vec<OrphanRow> {
             let Some(ref_table) = candidate else {
                 continue;
             };
+            let has_flag = cat
+                .cols
+                .iter()
+                .any(|c| c.table == t.name && c.name == "orphan_source");
+            let flag_clause = if has_flag {
+                " AND NOT coalesce(t.orphan_source, false)"
+            } else {
+                ""
+            };
             parts.push(format!(
                 "SELECT {} AS tbl, {} AS col, {} AS ref, count(*) AS n FROM {} t \
-                 WHERE t.{} IS NOT NULL AND NOT EXISTS \
+                 WHERE t.{} IS NOT NULL{} AND NOT EXISTS \
                  (SELECT 1 FROM {} r WHERE r.id = t.{})",
                 quote_literal(&t.name),
                 quote_literal(&c.name),
                 quote_literal(&ref_table),
                 quote_ident(&t.name),
                 quote_ident(&c.name),
+                flag_clause,
                 quote_ident(&ref_table),
                 quote_ident(&c.name)
             ));
