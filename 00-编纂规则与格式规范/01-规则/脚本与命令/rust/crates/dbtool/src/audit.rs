@@ -24,6 +24,7 @@ pub enum What {
     GuardWrite,
     GuardAll,
     GuardReset,
+    GuardPath,
     All,
 }
 
@@ -59,6 +60,7 @@ impl What {
             What::GuardWrite => Vec::new(),
             What::GuardAll => Vec::new(),
             What::GuardReset => Vec::new(),
+            What::GuardPath => Vec::new(),
             What::All => {
                 let mut out = db_gates::naming::audit_naming(db, tables, cols);
                 out.extend(db_gates::types::audit_types(db, cols));
@@ -557,6 +559,98 @@ fn run_guard(
     Ok(0)
 }
 
+fn run_guard_path(root: &Path, path_arg: &str, json: bool) -> Result<i32> {
+    let raw = std::path::PathBuf::from(path_arg);
+    let db = if raw.is_file() {
+        raw
+    } else {
+        root.join(path_arg)
+    };
+    if !db.is_file() {
+        anyhow::bail!("文件不存在：{path_arg}");
+    }
+    let sha = crate::backup::sha256_of(&db)?;
+    let state_dir = root.join("script/_claimdb_guard_path_state");
+    fs::create_dir_all(&state_dir)?;
+    let state_file = state_dir.join(format!("{sha}.json"));
+    let state: Value = fs::read_to_string(&state_file)
+        .ok()
+        .and_then(|s| serde_json::from_str(&s).ok())
+        .unwrap_or_else(|| serde_json::json!({"claims": {}, "dbs": {}, "v": 1}));
+    let label = db.file_name().and_then(|s| s.to_str()).unwrap_or(path_arg);
+    let (verdict, reasons, stats, is_claims) = if guard_has_claims(&db)? {
+        let s = guard_claims_stats(&db)?;
+        let (v, r) = guard_claims_verdict(&s, &state);
+        (v, r, s, true)
+    } else {
+        let s = guard_generic_stats(&db)?;
+        let (v, r) = guard_generic_verdict(label, &s, &state);
+        (v, r, s, false)
+    };
+    if json {
+        println!(
+            "{}",
+            serde_json::to_string_pretty(&serde_json::json!({
+                "db": label,
+                "sha256": sha,
+                "baseline": state_file.exists(),
+                "verdict": verdict,
+                "reasons": reasons,
+                "stats": stats,
+            }))?
+        );
+    } else {
+        println!("== dbtool audit guard-path · {label} ==");
+        println!(
+            "  文件 SHA-256={sha}  基线={}",
+            if state_file.exists() {
+                "已有"
+            } else {
+                "首次（仅绝对判据）"
+            }
+        );
+        for r in &reasons {
+            println!("  - {r}");
+        }
+        println!("  裁决: {verdict}");
+    }
+    if verdict == "FAIL" {
+        return Ok(1);
+    }
+    let mut next = state.clone();
+    if is_claims {
+        if let (Some(rows), Some(fd), Some(tf), Some(tu)) = (
+            stats.get("rows").and_then(Value::as_i64),
+            stats.get("fact_distinct").and_then(Value::as_i64),
+            stats.get("top_fact").and_then(Value::as_i64),
+            stats.get("top_upd").and_then(Value::as_i64),
+        ) {
+            next["claims"] = serde_json::json!({
+                "rows": rows,
+                "fact_distinct": fd,
+                "fact_max_pct": if rows > 0 { tf as f64 / rows as f64 } else { 0.0 },
+                "upd_max_pct": if rows > 0 { tu as f64 / rows as f64 } else { 0.0 },
+            });
+        }
+    } else {
+        if !next.get("dbs").map(Value::is_object).unwrap_or(false) {
+            next["dbs"] = serde_json::json!({});
+        }
+        next["dbs"][label] = serde_json::json!({
+            "total_rows": stats.get("total_rows").and_then(Value::as_i64).unwrap_or(0),
+            "tables": stats.get("tables").cloned().unwrap_or_else(|| serde_json::json!({})),
+            "at": chrono::Local::now().format("%Y-%m-%dT%H:%M:%S").to_string(),
+        });
+    }
+    next["updated_at"] =
+        serde_json::json!(chrono::Local::now().format("%Y-%m-%dT%H:%M:%S").to_string());
+    fs::write(&state_file, serde_json::to_string_pretty(&next)? + "\n")?;
+    if !json {
+        println!("  绑定快照已刷新 -> {}", state_file.display());
+    }
+    Ok(0)
+}
+
 fn run_guard_all(root: &Path, json: bool) -> Result<i32> {
     let state = guard_state(root);
     let jobs: Vec<(&str, &str)> = crate::backup::SCOPE
@@ -654,6 +748,12 @@ pub fn run(root: &Path, what: What, db_filter: Option<&str>, json: bool) -> Resu
     }
     if matches!(what, What::GuardAll) {
         return run_guard_all(root, json);
+    }
+    if matches!(what, What::GuardPath) {
+        let Some(path) = db_filter else {
+            anyhow::bail!("audit guard-path 需要 --db <库文件路径>")
+        };
+        return run_guard_path(root, path, json);
     }
     let mut findings = Vec::new();
     let counts = crate::contract::stem_counts(root);

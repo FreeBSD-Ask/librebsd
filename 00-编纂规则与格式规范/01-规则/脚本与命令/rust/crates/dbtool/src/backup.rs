@@ -168,7 +168,7 @@ pub(crate) fn tmp_dir(prefix: &str) -> PathBuf {
     std::env::temp_dir().join(format!("{}_{}_{}", prefix, std::process::id(), nanos))
 }
 
-fn sha256_of(path: &Path) -> Result<String> {
+pub(crate) fn sha256_of(path: &Path) -> Result<String> {
     use std::io::Read;
     let mut f = fs::File::open(path)?;
     let mut h = Sha256::new();
