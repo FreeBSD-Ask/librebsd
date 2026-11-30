@@ -21,6 +21,7 @@ pub enum What {
     SchemaContract,
     Vocab,
     Guard,
+    GuardWrite,
     All,
 }
 
@@ -53,6 +54,7 @@ impl What {
             }
             What::Vocab => db_gates::audit_vocab(db, tables, cols, vocab),
             What::Guard => Vec::new(),
+            What::GuardWrite => Vec::new(),
             What::All => {
                 let mut out = db_gates::naming::audit_naming(db, tables, cols);
                 out.extend(db_gates::types::audit_types(db, cols));
@@ -449,7 +451,7 @@ fn guard_generic_verdict(name: &str, stats: &Value, state: &Value) -> (String, V
     (["PASS", "WARN", "FAIL"][verdict].to_string(), reasons)
 }
 
-fn run_guard(root: &Path, db_filter: Option<&str>, json: bool) -> Result<i32> {
+fn run_guard(root: &Path, db_filter: Option<&str>, json: bool, write: bool) -> Result<i32> {
     let Some(name) = db_filter else {
         anyhow::bail!("audit guard 需要 --db <库名>")
     };
@@ -501,12 +503,50 @@ fn run_guard(root: &Path, db_filter: Option<&str>, json: bool) -> Result<i32> {
         }
         println!("  裁决: {verdict}");
     }
-    Ok(if verdict == "FAIL" { 1 } else { 0 })
+    if verdict == "FAIL" {
+        return Ok(1);
+    }
+    if write {
+        let generic = guard_generic_stats(&db)?;
+        let mut next = state.clone();
+        if !next.get("claims").map(Value::is_object).unwrap_or(false) {
+            next["claims"] = serde_json::json!({});
+        }
+        if !next.get("dbs").map(Value::is_object).unwrap_or(false) {
+            next["dbs"] = serde_json::json!({});
+        }
+        if let (Some(rows), Some(fd), Some(tf), Some(tu)) = (
+            stats.get("rows").and_then(Value::as_i64),
+            stats.get("fact_distinct").and_then(Value::as_i64),
+            stats.get("top_fact").and_then(Value::as_i64),
+            stats.get("top_upd").and_then(Value::as_i64),
+        ) {
+            next["claims"] = serde_json::json!({
+                "rows": rows,
+                "fact_distinct": fd,
+                "fact_max_pct": if rows > 0 { tf as f64 / rows as f64 } else { 0.0 },
+                "upd_max_pct": if rows > 0 { tu as f64 / rows as f64 } else { 0.0 },
+            });
+        }
+        next["dbs"][name] = serde_json::json!({
+            "total_rows": generic.get("total_rows").and_then(Value::as_i64).unwrap_or(0),
+            "tables": generic.get("tables").cloned().unwrap_or_else(|| serde_json::json!({})),
+            "at": chrono::Local::now().format("%Y-%m-%dT%H:%M:%S").to_string(),
+        });
+        next["updated_at"] =
+            serde_json::json!(chrono::Local::now().format("%Y-%m-%dT%H:%M:%S").to_string());
+        fs::write(
+            root.join("12-数据库备份/claimdb_guard_state.json"),
+            serde_json::to_string_pretty(&next)? + "\n",
+        )?;
+        println!("  快照已刷新 -> 12-数据库备份/claimdb_guard_state.json");
+    }
+    Ok(0)
 }
 
 pub fn run(root: &Path, what: What, db_filter: Option<&str>, json: bool) -> Result<i32> {
-    if matches!(what, What::Guard) {
-        return run_guard(root, db_filter, json);
+    if matches!(what, What::Guard | What::GuardWrite) {
+        return run_guard(root, db_filter, json, matches!(what, What::GuardWrite));
     }
     let mut findings = Vec::new();
     let counts = crate::contract::stem_counts(root);
