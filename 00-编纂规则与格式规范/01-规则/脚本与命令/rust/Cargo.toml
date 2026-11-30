@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/dbtool", "crates/db-gates"]
+members = ["crates/dbtool", "crates/db-gates", "crates/waterlock"]
 
 [workspace.package]
 edition = "2024"
