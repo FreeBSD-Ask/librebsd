@@ -10,6 +10,7 @@ mod backup_outline;
 mod catalog;
 mod contract;
 mod duck;
+mod lock;
 mod migrate;
 mod paths;
 mod raw;
@@ -100,6 +101,11 @@ enum Cmd {
         #[arg(long)]
         apply: bool,
     },
+    /// 跨会话水位锁（转发 dbtool-lock：probe/acquire/release/abort/show/selftest）
+    Lock {
+        #[arg(trailing_var_arg = true, allow_hyphen_values = true)]
+        args: Vec<String>,
+    },
     /// 原始层可变与原文本地化（raw_source 定位器、双哈希、历史）
     Raw {
         #[command(subcommand)]
@@ -186,6 +192,10 @@ fn run(cli: Cli) -> Result<ExitCode> {
         } => {
             migrate::run(&root, &db, &direction, apply)?;
             Ok(ExitCode::SUCCESS)
+        }
+        Cmd::Lock { args } => {
+            let code = lock::run(&args)?;
+            Ok(ExitCode::from(code as u8))
         }
         Cmd::Raw { cmd } => {
             raw::run(&root, cmd)?;
