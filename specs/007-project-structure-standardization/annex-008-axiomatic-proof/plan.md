@@ -3,7 +3,7 @@
 **规格**：`specs/007-project-structure-standardization/annex-008-axiomatic-proof/spec.md`
 **任务书**：`01-项目管理/01-编纂规划与报告归档/007-项目结构标准化建议书-20261129.md`
 **日期**：2026-11-30
-**状态**：in-progress（P0、P1 完成；P2 Alloy 层完成，其余 P2—P5 未启动；Lean 封存不采用）
+**状态**：in-progress（P0、P1 完成；P2 Alloy 层完成，其余 P2—P5 未启动；Lean 已解除封存，P2 Lean 层待安装与运行）
 **项目性质**：历史学科学技术史编纂项目；本计划证明历史编纂方法的结构可靠性，不证历史真值。
 
 ## 一、技术路线
@@ -15,7 +15,7 @@
 3. **结构层**：Volume、Chapter、Section、Period、Event、Actor、Institution、Narrative；claim 映射、分期、年代。
 4. **元层**：`shigang.md`／`lishidagang.md`、G1—G12、0 信任／三次复查、006／007、证书。
 5. **形式层**：`S = (Σ, A, D, R)`；A01—A30 历史公理；D1—D8；T1—T20。
-6. **机检层**：Alloy 找反例；TLC 检查审阅状态机；Python 做闭包与夹具。Lean 封存，不采用。
+6. **机检层**：Alloy 找反例；TLC 检查审阅状态机；Lean 证明核心引理；Python 做闭包与夹具。
 7. **证据层**：证书、追溯、负向夹具、限制、复现；证书绑定快照，变更即过期。
 
 ### 1.1 为什么以历史编纂为主对象
@@ -52,7 +52,7 @@
 | 类型 | 路径 | 动作 | 说明 |
 | ---- | ---- | ---- | ---- |
 | 主文 | `specs/007-project-structure-standardization/annex-008-axiomatic-proof/formal/公理化体系.md` | 新增 | 签名、A01—A30、D1—D8、T1—T20 |
-| Lean | `formal/Axioms.lean`／`Proofs.lean` | 封存，不采用 | 仅保留历史记录，不生成新证明 |
+| Lean | `formal/Axioms.lean`／`Proofs.lean` | 新增 | 核心引理 |
 | TLA+ | `formal/Axioms.tla` | 新增 | 审阅状态机 |
 | Alloy | `formal/axioms.als` | 新增 | 史料—证据—claim 关系 |
 | Python | `formal/verify_axioms_008.py` | 新增 | 闭包、provenance、claim、叙事、分期 |
@@ -65,7 +65,7 @@
 | ---- | ---- | ---- | ---- |
 | Alloy 运行 | `formal/alloy-run/` | 新增 | 输出与 receipt |
 | TLC 运行 | `formal/tlc-run/` | 新增 | 输出与指纹 |
-| Lean 构建 | `formal/lean-build/` | 封存，不采用 | 不运行 `lake build` |
+| Lean 构建 | `formal/lean-build/` | 新增 | `lake build` 输出 |
 | 006 元层回归 | `formal/006-regression.txt` | 新增 | 支撑证据，不占 A／T 编号 |
 | 夹具 | `formal/fixtures/` | 新增 | 无出处、无证据、矛盾未登记、叙事越证据、分期重叠、引文断裂 |
 
@@ -109,7 +109,7 @@
 | P1 | 008 验证器 | `formal/verify_axioms_008.py --selftest` → 默认 | 0 FAIL |
 | P2 | Alloy | `java -jar alloy.jar formal/axioms.als` | 无未解释反例 |
 | P2 | TLC | `tlc formal/Axioms.tla` | 0 violation |
-| P2 | Lean | 封存，不采用 | 不作通过判据 |
+| P2 | Lean | `lake build` | 0 error |
 | P2 | 夹具 | `formal/verify_axioms_008.py --fixtures` | 全命中 |
 | P3 | 史料 provenance | `formal/verify_axioms_008.py --provenance` | A01／T8 PASS |
 | P3 | 证据—claim | `formal/verify_axioms_008.py --claims` | A02—A04／T1／T10 PASS |
@@ -177,6 +177,6 @@
 
 ## 七、未决项
 
-- D-01 历史语料域范围；D-02 证明助手（Lean 封存，不采用，已关闭）；D-03 机检分层；D-04 Lean 深度（不适用，已关闭）；D-05 证书绑定；D-06 常态复跑；D-07 006／007 元层回归。
+- D-01 历史语料域范围；D-02 证明助手（Lean 已解除封存，重新纳入）；D-03 机检分层；D-04 Lean 深度；D-05 证书绑定；D-06 常态复跑；D-07 006／007 元层回归。
 - 以上均见任务书 §十二；未批前不执行 P1—P5。
 - 修订不改号：本次 P0 已按 008／A01—A30／T1—T20／G1—G10／FR-001—013 等原编号重述，不新增、不删除、不重排。

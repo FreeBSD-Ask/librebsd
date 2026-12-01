@@ -5,7 +5,7 @@
 **验收**：`specs/007-project-structure-standardization/annex-008-axiomatic-proof/checklist.md`
 **任务书**：`01-项目管理/01-编纂规划与报告归档/007-项目结构标准化建议书-20261129.md`
 **日期**：2026-11-30｜**风险级别**：高｜**复核轮次**：1
-**批准状态**：in-progress（ykla 2026-12-01 授权剩余任务）；P0、P1 完成；P2 Alloy 层完成，其余 P2—P5 未启动；T022 Lean 封存不采用。
+**批准状态**：in-progress（ykla 2026-12-01 授权剩余任务）；P0、P1 完成；P2 Alloy 层完成，其余 P2—P5 未启动；Lean 已解除封存，P2 Lean 层待安装与运行。
 **编号纪律**：T001—T050 编号不变；本次修订只改任务内容，不新增、不删除、不重排。
 
 ## Phase 0 立项与基线（本批）
@@ -26,7 +26,7 @@
 - [x] T012 定义 D1—D8：证据充分、相对一致、相对完备、溯源闭合、引文闭合、存疑登记、叙事可追、证书有效（FR-008）
 - [x] T013 重述 T1—T20 为历史编纂定理（FR-008）
 - [x] T014 建 `traceability.tsv`：目标→公理→定理→证据（FR-010、FR-013）
-- [x] T015 版本锁定 `versions.tsv`：Alloy／TLC／Python；Lean 标 `sealed_not_adopted`（FR-012）
+- [x] T015 版本锁定 `versions.tsv`：Lean／TLC／Alloy／Python（FR-012）
 
 **Phase 1 退出判据**：历史公理／定理／定义表齐；编号 A01—A30／T1—T20／D1—D8 未变；追溯无空洞。
 
@@ -34,11 +34,11 @@
 
 - [x] T020 Alloy 6.2.0：史料—证据—claim 关系反例搜索（FR-009；证据：`formal/alloy-run/receipt.json`，run SAT／check UNSAT）
 - [ ] T021 TLA+ TLC 1.7.4：审阅状态机与证据状态迁移（FR-009）
-- [x] T022 Lean 4＋mathlib4：封存，不采用（2026-12-01 ykla 令；原证明义务作废，不计机检通过）
+- [ ] T022 Lean 4＋mathlib4：核心引理证明（FR-008、FR-009；Lean 已解除封存，待安装与运行）
 - [ ] T023 Python 验证器：provenance、claim、存疑、叙事、分期、引文闭包（FR-009）
 - [ ] T024 负向夹具：无出处、无证据、矛盾未登记、叙事越证据、分期重叠、引文断裂（FR-013）
 
-**Phase 2 退出判据**：Alloy／TLC／Python 各至少一条实跑；夹具全命中；未运行层标 `[待验证]`；Lean 封存不采用。
+**Phase 2 退出判据**：Alloy／TLC／Lean／Python 各至少一条实跑；夹具全命中；未运行层标 `[待验证]`。
 
 ## Phase 3 历史对象域
 

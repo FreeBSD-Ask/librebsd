@@ -4,5 +4,5 @@ DuckDB CLI	2.0.1	duckdb --version	0	available	只读快照查询
 Java	25.0.5.1	java -version	0	available	Alloy／TLC 运行时
 Alloy	6.2.0.202501090817	java -jar D:/librebsd/_tmp/alloy/alloy.jar exec -f -o formal/alloy-run formal/axioms.als	0	ran	jar 在 script 临时区；run SAT／check UNSAT，见 formal/alloy-run/receipt.json
 TLA+ TLC	unknown	java -cp script/script/script/_tla_20261128/tla2tools.jar tlc2.TLC -version	1	class_load_failed	jar 存在但 TLC 主类加载失败
-Lean	sealed_not_adopted	n/a	n/a	sealed	ykla 2026-12-01 令：Lean 仅封存，不采用
-Lake	sealed_not_adopted	n/a	n/a	sealed	ykla 2026-12-01 令：Lean 工具链封存，不采用
+Lean	not_installed	lean --version	127	unavailable	Lean 已解除封存，P2 前需安装并锁定版本
+Lake	not_installed	lake --version	127	unavailable	Lean 工具链已解除封存，P2 前需安装并锁定版本

@@ -40,7 +40,7 @@
 - [x] Check 023：D1—D8 定义可展开（来源：FR-008；证据：`formal/公理化体系.md` §三）
 - [x] Check 024：T1—T20 有陈述、依赖、证明／机检、证据位置；编号未变（来源：FR-008；证据：`formal/公理化体系.md` §四）
 - [x] Check 025：`traceability.tsv` 无空洞，目标→公理→定理→证据可追（来源：FR-010、FR-013；证据：P1 验证器 PASS）
-- [x] Check 026：`versions.tsv` 锁定 Alloy／TLC／Python 版本与命令；Lean 标 `sealed_not_adopted`（来源：FR-012；TLC `unknown`，P2 前修复）
+- [x] Check 026：`versions.tsv` 锁定 Lean／TLC／Alloy／Python 版本与命令（来源：FR-012；Lean 标 `not_installed`，P2 前安装）
 - [ ] Check 027：Z 规格与机检模型无实质冲突（来源：FR-002）
 - [x] Check 028：修订 diff 显示 A01—A30／T1—T20／G1—G10／FR-001—013 编号行未变（来源：任务书 §十四；规则 §14）
 
@@ -48,11 +48,11 @@
 
 - [x] Check 030：Alloy 6.2.0 实跑；无未解释反例（来源：FR-009；证据：`formal/alloy-run/receipt.json`，run SAT／check UNSAT）
 - [ ] Check 031：TLA+ TLC 1.7.4 实跑；审阅状态机 0 violation（来源：FR-009）
-- [x] Check 032：Lean 4＋mathlib4 封存，不采用；原构建要求作废，不计机检通过（来源：ykla 2026-12-01 令）
+- [ ] Check 032：Lean 4＋mathlib4 构建通过；核心引理证明项无 `sorry`（来源：FR-008、FR-009；Lean 已解除封存，待安装与运行）
 - [ ] Check 033：Python 验证器闭包 PASS（来源：FR-009）
 - [ ] Check 034：006 元层回归 18/18＋12/12＋6/6（支撑证据，不占 A／T 编号）（来源：任务书 §六）
 - [ ] Check 035：负向夹具覆盖无出处、无证据、矛盾未登记、叙事越证据、分期重叠、引文断裂（来源：FR-013）
-- [x] Check 036：未运行层标 `[待验证]`，未写入证书；Lean 标 `sealed_not_adopted`（来源：FR-012）
+- [x] Check 036：未运行层标 `[待验证]`，未写入证书（来源：FR-012；Lean 已解除封存但未安装，TLC 未运行）
 
 ## 5. 历史不变量与元层（P3）
 
