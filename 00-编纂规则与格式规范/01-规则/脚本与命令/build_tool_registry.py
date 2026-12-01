@@ -6,7 +6,7 @@
   ① git ls-files（tracked 真值，一次性全量取）
   ② 规则 grep（01-规则/**/*.md 对工具文件名的引用）
   ③ audit_gate_registry.py 的 REGISTRY（门禁号与 selftest 声明，ast 解析不 import）
-  ④ folder_db_registry.csv 行数 + dbtool backup.rs SCOPE 条目数（仅入 dashboard 交叉核对）
+  ④ folder_db_registry.csv 行数 + backup_databases.py SCOPE 条目数（仅入 dashboard 交叉核对）
 
 生命周期判据（二值，详见 deliverables/S09/生命周期规则.md）：
   stable       固定工具目录 + tracked + 规则引用 + selftest 声明，四者缺一降 experimental
@@ -66,7 +66,8 @@ def repo_root() -> Path:
 
 def categorize(name: str) -> str:
     n = name.lower()
-    if n.startswith("audit_") or n in {"git_commit_gate.py", "rotate_guard_state.py",
+    if n.startswith("audit_") or n in {"git_commit_gate.py", "claimdb_guard.py",
+                                       "register_waterlock.py", "rotate_guard_state.py",
                                        "premerge_keyguard.py", "wo007_idempotency.py"}:
         return "gate"
     if n.startswith(("verify_", "scan_")) or n.endswith("_dup.py"):
@@ -394,18 +395,11 @@ def dashboard(root: Path, rows: list[dict], oneshot: list[dict]) -> str:
         with reg_csv.open(encoding="utf-8", newline="") as fh:
             n_reg = max(0, sum(1 for _ in fh) - 1)
     n_scope = 0
-    # SCOPE 唯一真值已迁 Rust：`dbtool backup` 的 SCOPE 常量（Python 入口 2026-12-01 退役）
-    scope_rs = root / FIXED_DIR / "rust" / "crates" / "dbtool" / "src" / "backup.rs"
-    if scope_rs.exists():
-        m = re.search(
-            r"const SCOPE: &\[\(&str, &str\)\] = &\[(.*?)\n\];",
-            scope_rs.read_text(encoding="utf-8"),
-            re.S,
-        )
+    scope_py = root / FIXED_DIR / "backup_databases.py"
+    if scope_py.exists():
+        m = re.search(r"SCOPE\s*=\s*\{(.*?)\n\}", scope_py.read_text(encoding="utf-8"), re.S)
         if m:
-            n_scope = len(
-                re.findall(r'\(\s*"[^"]+"\s*,\s*r"[^"]+"\s*,?\s*\)', m.group(1))
-            )
+            n_scope = len(re.findall(r'"[^"]+"\s*:\s*r"', m.group(1)))
     lines = [
         "# 工具总表（S09 派生视图；由 build_tool_registry.py 生成，勿手改）",
         "",
@@ -425,7 +419,7 @@ def dashboard(root: Path, rows: list[dict], oneshot: list[dict]) -> str:
         f"- ① git ls-files：tracked 判定真值（主表 true {trk.get('true', 0)} 件）",
         f"- ② 规则 grep：规则引用覆盖 {sum(1 for r in rows if r['rule_references'])} 件",
         f"- ③ audit_gate_registry.py：门禁号回填 {sum(1 for r in rows if r['gates'])} 件",
-        f"- ④ folder_db_registry.csv {n_reg} 行／dbtool backup.rs SCOPE {n_scope} 库（量级核对）",
+        f"- ④ folder_db_registry.csv {n_reg} 行／backup_databases.py SCOPE {n_scope} 库（量级核对）",
         "",
         "## stable 清单",
         "",

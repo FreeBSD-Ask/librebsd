@@ -1,3 +1,5 @@
+#!/usr/bin/env python
+# -*- coding: utf-8 -*-
 """oaa_remap_claims.py — 大纲 claims 清单只读回映检查器（F 线烟测修复件）
 
 背景：F1–F4 的认领清单 beacon/claims_F*.txt 记的是“宿主 .md 相对路径”；05-卷册大纲
@@ -30,64 +32,74 @@
   python oaa_remap_claims.py --group F1 --write --apply  # 落盘（零副本，Git 留痕）
   python oaa_remap_claims.py --claims <FILE> --root 05-卷册大纲 --report <FILE>
 """
-import pathlib
 import argparse
 import hashlib
 import os
 import re
 import sys
+
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
-BEACON = os.path.join(ROOT, 'script', '_db_row_mining', 'audit_outline', 'beacon')
-VOL_RE = re.compile('^第(\\d+)卷')
-CHAP_RE = re.compile('^第\\d+章-')
-NUM_PREFIX_RE = re.compile('^[\\d.]+-')
+BEACON = os.path.join(ROOT, "script", "_db_row_mining", "audit_outline", "beacon")
+
+VOL_RE = re.compile(r"^第(\d+)卷")
+CHAP_RE = re.compile(r"^第\d+章-")
+# 节题去数字前缀：形如 100.16- / 012.1- / 10.9- 的首部编号（数字与点，后接连字符）
+NUM_PREFIX_RE = re.compile(r"^[\d.]+-")
+
 
 def _utf8_stdout():
     """统一文本输出为 UTF-8 无 BOM、LF。"""
     for st in (sys.stdout, sys.stderr):
         try:
-            st.reconfigure(encoding='utf-8', newline='\n')
+            st.reconfigure(encoding="utf-8", newline="\n")
         except Exception:
             pass
+
 
 def _rel_for_display(path):
     """显示用相对路径；跨盘（relpath 抛 ValueError）回退绝对路径（2026-10-22 复核 2）。"""
     try:
-        return os.path.relpath(path, ROOT).replace(chr(92), '/')
+        return os.path.relpath(path, ROOT).replace(chr(92), "/")
     except ValueError:
-        return os.path.abspath(path).replace(chr(92), '/')
+        return os.path.abspath(path).replace(chr(92), "/")
+
 
 def vol_no(name):
     m = VOL_RE.match(name)
     return int(m.group(1)) if m else None
 
+
 def strip_chap(name):
-    return CHAP_RE.sub('', name, count=1)
+    return CHAP_RE.sub("", name, count=1)
+
 
 def strip_num(name):
-    return NUM_PREFIX_RE.sub('', name, count=1)
+    return NUM_PREFIX_RE.sub("", name, count=1)
+
 
 def stem(name):
-    return name[:-3] if name.endswith('.md') else name
+    return name[:-3] if name.endswith(".md") else name
+
 
 def parse_claim(rel):
     """宿主相对路径 → (卷号, 章题, 节题, 是否有章级)；无法解析返回 None。"""
-    parts = rel.replace('\\', '/').split('/')
+    parts = rel.replace("\\", "/").split("/")
     if len(parts) < 3:
         return None
     v = vol_no(parts[1])
     if v is None:
         return None
     mids = parts[2:-1]
-    chap = strip_chap(mids[0]) if mids else ''
+    chap = strip_chap(mids[0]) if mids else ""
     sect = strip_num(stem(parts[-1]))
-    return (v, chap, sect, bool(mids))
+    return v, chap, sect, bool(mids)
+
 
 def build_index(root_dir):
     """扫现行树 → (sec_index, vol_index)：
     sec_index[(卷号, 章题, 节题)] → [相对路径…]（章目录下直属的节级目录或 .md）
     vol_index[(卷号, 节题)]       → [相对路径…]（无章级清单的整卷回退用）"""
-    sec, volidx = ({}, {})
+    sec, volidx = {}, {}
     for vol in sorted(os.listdir(root_dir)):
         vp = os.path.join(root_dir, vol)
         if not os.path.isdir(vp):
@@ -104,251 +116,289 @@ def build_index(root_dir):
                 ep = os.path.join(cp, ent)
                 if os.path.isdir(ep):
                     st = strip_num(ent)
-                elif ent.endswith('.md'):
+                elif ent.endswith(".md"):
                     st = strip_num(ent[:-3])
                 else:
                     continue
                 relp = _rel_for_display(ep)
                 sec.setdefault((v, ct, st), []).append(relp)
                 volidx.setdefault((v, st), []).append(relp)
-    return (sec, volidx)
+    return sec, volidx
+
 
 def resolve_all(claims_file, root_name):
     """→ (results, stats)。results = [(原行, 回映后路径或 None)]，None＝该行未解析；
     stats = dict(total/exist/unique/amb/unmatch)。空行与 # 注行不参与统计，原样保留。"""
     root_dir = os.path.join(ROOT, root_name)
     if not os.path.isdir(root_dir):
-        print('错误：根目录不存在 {}', file=sys.stderr)
-        return (None, None)
-    with pathlib.Path(claims_file).open(encoding='utf-8') as fh:
+        print(f"错误：根目录不存在 {root_dir}", file=sys.stderr)
+        return None, None
+    with open(claims_file, encoding="utf-8") as fh:
         raw = fh.read().split(chr(10))
     sec, volidx = build_index(root_dir)
     results = []
     st = dict(total=0, exist=0, unique=0, amb=0, unmatch=0)
     for l in raw:
         s = l.strip()
-        if not s or s.startswith('#'):
+        if not s or s.startswith("#"):
             results.append((l, l))
             continue
-        st['total'] += 1
+        st["total"] += 1
         if os.path.exists(os.path.join(ROOT, s)):
-            st['exist'] += 1
+            st["exist"] += 1
             results.append((l, s))
             continue
         parsed = parse_claim(s)
         if parsed is None:
-            st['unmatch'] += 1
+            st["unmatch"] += 1
             results.append((l, None))
             continue
         v, chap, sect, has_chap = parsed
         cands = sec.get((v, chap, sect), []) if has_chap else volidx.get((v, sect), [])
         if len(cands) == 1:
-            st['unique'] += 1
+            st["unique"] += 1
             results.append((l, cands[0]))
         elif len(cands) > 1:
-            st['amb'] += 1
+            st["amb"] += 1
             results.append((l, None))
         else:
-            st['unmatch'] += 1
+            st["unmatch"] += 1
             results.append((l, None))
-    return (results, st)
+    return results, st
 
-def rewrite(claims_file, root_name, apply=False, stamp='20261022'):
+
+def rewrite(claims_file, root_name, apply=False, stamp="20261022"):
     """写模式：可唯一回映的行就地改写为现行路径（默认 dry-run；写前零副本＋写后断言）。"""
     results, st = resolve_all(claims_file, root_name)
     if results is None:
         return 2
-    if not stamp or any((c in stamp for c in ('/', chr(92), ':'))):
-        print('[check] 非法 --stamp：%r（禁路径分隔符与空值）' % stamp, file=sys.stderr)
+    if not stamp or any(c in stamp for c in ("/", chr(92), ":")):
+        print("[check] 非法 --stamp：%r（禁路径分隔符与空值）" % stamp, file=sys.stderr)
         return 2
-    if st['amb'] or st['unmatch']:
-        print('[check] 存在歧义 %d／未匹配 %d —— 拒绝写盘（零写入）' % (st['amb'], st['unmatch']))
+    if st["amb"] or st["unmatch"]:
+        print("[check] 存在歧义 %d／未匹配 %d —— 拒绝写盘（零写入）"
+              % (st["amb"], st["unmatch"]))
         return 2
     new_lines = [new if new is not None else old for old, new in results]
-    changed = sum((1 for old, new in results if new is not None and new.strip() != old.strip()))
-    total = st['total']
-    print('[plan] 总条数 %d | 已存在 %d | 回映 %d | 改写 %d | 歧义 0 | 未匹配 0' % (total, st['exist'], st['unique'], changed))
+    changed = sum(1 for old, new in results if new is not None and new.strip() != old.strip())
+    total = st["total"]
+    print("[plan] 总条数 %d | 已存在 %d | 回映 %d | 改写 %d | 歧义 0 | 未匹配 0"
+          % (total, st["exist"], st["unique"], changed))
     if total == 0:
-        print('[check] 清单为空（0 条路径）——拒绝写盘（零写入）', file=sys.stderr)
+        print("[check] 清单为空（0 条路径）——拒绝写盘（零写入）", file=sys.stderr)
         return 2
     if not apply:
-        print('[dry] 未写盘（加 --apply 执行）')
+        print("[dry] 未写盘（加 --apply 执行）")
         return 0
     body = chr(10).join(new_lines)
     if not body.endswith(chr(10)):
         body += chr(10)
-    if chr(65279) in body or chr(13) in body:
-        print('[check] 产物编码违规（BOM／CRLF）——零写入', file=sys.stderr)
+    if chr(0xFEFF) in body or chr(13) in body:
+        print("[check] 产物编码违规（BOM／CRLF）——零写入", file=sys.stderr)
         return 2
     old_lines = raw_lines_of(claims_file)
-    old_sha = hashlib.sha256(pathlib.Path(claims_file).open('rb').read()).hexdigest()
-    print('[sha-before] %s（零副本；留痕与回滚由 Git 承担，2026-10-23 旁路备份封禁令）' % old_sha)
-    with pathlib.Path(claims_file).open('w', encoding='utf-8', newline=chr(10)) as fh:
+    old_sha = hashlib.sha256(open(claims_file, "rb").read()).hexdigest()
+    print("[sha-before] %s（零副本；留痕与回滚由 Git 承担，2026-10-23 旁路备份封禁令）" % old_sha)
+    with open(claims_file, "w", encoding="utf-8", newline=chr(10)) as fh:
         fh.write(body)
-    with pathlib.Path(claims_file).open(encoding='utf-8') as fh:
+    # 写后断言：行数不变＋每条路径在盘存在（目录或 .md）
+    with open(claims_file, encoding="utf-8") as fh:
         again = fh.read().split(chr(10))
-    n_old = len([1 for l in old_lines if l.strip() and (not l.strip().startswith('#'))])
-    n_new = len([1 for l in again if l.strip() and (not l.strip().startswith('#'))])
+    n_old = len([1 for l in old_lines if l.strip() and not l.strip().startswith("#")])
+    n_new = len([1 for l in again if l.strip() and not l.strip().startswith("#")])
     missing = []
     for l in again:
         s = l.strip()
-        if not s or s.startswith('#'):
+        if not s or s.startswith("#"):
             continue
         full = os.path.join(ROOT, s)
-        if not (os.path.isdir(full) or (os.path.isfile(full) and s.endswith('.md'))):
+        if not (os.path.isdir(full) or (os.path.isfile(full) and s.endswith(".md"))):
             missing.append(s)
     if n_old != n_new or missing:
-        print('[check] 写后断言失败：行数 %d→%d、不在盘 %d 条 %s' % (n_old, n_new, len(missing), missing[:3]), file=sys.stderr)
+        print("[check] 写后断言失败：行数 %d→%d、不在盘 %d 条 %s" % (n_old, n_new, len(missing), missing[:3]),
+              file=sys.stderr)
         return 2
-    print('[assert] 回读：行数 %d 不变、全部路径在盘存在（%d/%d）' % (n_new, n_new, n_new))
+    print("[assert] 回读：行数 %d 不变、全部路径在盘存在（%d/%d）" % (n_new, n_new, n_new))
+    # 幂等复核（本次进程内）
     _, st2 = resolve_all(claims_file, root_name)
-    print('[idempotent] 二跑：已存在 %d | 回映 %d | 改动 %d（应 0）' % (st2['exist'], st2['unique'], st2['unique']))
-    return 0 if st2['unique'] == 0 else 1
+    print("[idempotent] 二跑：已存在 %d | 回映 %d | 改动 %d（应 0）"
+          % (st2["exist"], st2["unique"], st2["unique"]))
+    return 0 if st2["unique"] == 0 else 1
+
 
 def raw_lines_of(path):
-    with pathlib.Path(path).open(encoding='utf-8') as fh:
+    with open(path, encoding="utf-8") as fh:
         return fh.read().split(chr(10))
+
 
 def check(claims_file, root_name):
     """只读检查 → (退出码, 报告行列表)。"""
     root_dir = os.path.join(ROOT, root_name)
     if not os.path.isdir(root_dir):
-        print('错误：根目录不存在 {}', file=sys.stderr)
-        return (2, [])
-    with pathlib.Path(claims_file).open(encoding='utf-8') as fh:
-        rels = [l.strip() for l in fh if l.strip() and (not l.startswith('#'))]
+        print(f"错误：根目录不存在 {root_dir}", file=sys.stderr)
+        return 2, []
+    with open(claims_file, encoding="utf-8") as fh:
+        rels = [l.strip() for l in fh if l.strip() and not l.startswith("#")]
     sec, volidx = build_index(root_dir)
     lines = []
     n_exist = n_unique = n_amb = n_unmatch = 0
     for rel in rels:
         if os.path.exists(os.path.join(ROOT, rel)):
             n_exist += 1
-            lines.append('{} → EXISTS')
+            lines.append(f"{rel} → EXISTS")
             continue
         parsed = parse_claim(rel)
         if parsed is None:
             n_unmatch += 1
-            lines.append('{} → UNMATCHED（无法解析卷/章/节）')
+            lines.append(f"{rel} → UNMATCHED（无法解析卷/章/节）")
             continue
         v, chap, sect, has_chap = parsed
         cands = sec.get((v, chap, sect), []) if has_chap else volidx.get((v, sect), [])
         if len(cands) == 1:
             n_unique += 1
-            lines.append('{} → {}')
+            lines.append(f"{rel} → {cands[0]}")
         elif len(cands) > 1:
             n_amb += 1
-            lines.append('{} → AMBIGUOUS({}): ' + ' | '.join(cands))
+            lines.append(f"{rel} → AMBIGUOUS({len(cands)}): " + " | ".join(cands))
         else:
             n_unmatch += 1
-            lines.append('{} → UNMATCHED')
+            lines.append(f"{rel} → UNMATCHED")
     total = len(rels)
     resolved = n_exist + n_unique
-    exist_rate = n_exist / total if total else 0.0
-    uniq_rate = resolved / total if total else 0.0
+    exist_rate = (n_exist / total) if total else 0.0
+    uniq_rate = (resolved / total) if total else 0.0
     ok = bool(total) and (n_exist == total or resolved == total)
-    lines += ['', '清单：%s' % _rel_for_display(claims_file), '根目录：{}', '总条数：{}', '存在：{}（存在率 {}）', '可唯一回映：{}', '歧义：{}', '未匹配：{}', '唯一回映率（存在∪唯一 / 总数）：{}', '判定：{}']
-    return (0 if ok else 1, lines)
+    lines += [
+        "",
+        "清单：%s" % _rel_for_display(claims_file),
+        f"根目录：{root_name}",
+        f"总条数：{total}",
+        f"存在：{n_exist}（存在率 {exist_rate:.2%}）",
+        f"可唯一回映：{n_unique}",
+        f"歧义：{n_amb}",
+        f"未匹配：{n_unmatch}",
+        f"唯一回映率（存在∪唯一 / 总数）：{uniq_rate:.2%}",
+        f"判定：{'PASS' if ok else 'FAIL'}",
+    ]
+    return (0 if ok else 1), lines
+
 
 def selftest():
     """判据非空自检：临时树内造旧式清单 → 回映落盘 → 断言存在率/行数/幂等/歧义拒写。"""
     import shutil
     import tempfile
     ok = True
-    tmp = tempfile.mkdtemp(prefix='remap_st_')
-    old_root = globals().get('ROOT')
+    tmp = tempfile.mkdtemp(prefix="remap_st_")
+    old_root = globals().get("ROOT")
     try:
-        root = os.path.join(tmp, '05-卷册大纲', '第05卷-x', '第050章-y')
-        os.makedirs(os.path.join(root, '050.1-z'), exist_ok=True)
-        pathlib.Path(os.path.join(root, '050.1-z', '050.1.1-a.md')).open('w', encoding='utf-8', newline=chr(10)).write('正文。' + chr(10))
-        claims = os.path.join(tmp, 'claims.txt')
-        pathlib.Path(claims).open('w', encoding='utf-8', newline=chr(10)).write('05-卷册大纲/第05卷-x/第050章-y/050.1-z.md' + chr(10))
-        globals()['ROOT'] = tmp
-        rc = rewrite(claims, '05-卷册大纲', apply=True, stamp='selftest')
-        body = pathlib.Path(claims).open(encoding='utf-8').read().strip()
-        good = rc == 0 and os.path.isdir(os.path.join(tmp, body)) and (not os.path.exists(claims + '.prebak-selftest'))
-        print('[selftest] S1 旧式清单回映落盘＋零副本 %s（rc=%d, %s）' % ('PASS' if good else 'FAIL', rc, body))
+        root = os.path.join(tmp, "05-卷册大纲", "第05卷-x", "第050章-y")
+        os.makedirs(os.path.join(root, "050.1-z"), exist_ok=True)
+        open(os.path.join(root, "050.1-z", "050.1.1-a.md"), "w", encoding="utf-8",
+                newline=chr(10)).write("正文。" + chr(10))
+        claims = os.path.join(tmp, "claims.txt")
+        open(claims, "w", encoding="utf-8", newline=chr(10)).write(
+            "05-卷册大纲/第05卷-x/第050章-y/050.1-z.md" + chr(10))
+        globals()["ROOT"] = tmp
+        rc = rewrite(claims, "05-卷册大纲", apply=True, stamp="selftest")
+        body = open(claims, encoding="utf-8").read().strip()
+        good = (rc == 0 and os.path.isdir(os.path.join(tmp, body))
+                and not os.path.exists(claims + ".prebak-selftest"))
+        print("[selftest] S1 旧式清单回映落盘＋零副本 %s（rc=%d, %s）"
+              % ("PASS" if good else "FAIL", rc, body))
         ok &= good
-        bef = pathlib.Path(claims).open(encoding='utf-8').read()
-        rc2 = rewrite(claims, '05-卷册大纲', apply=True, stamp='selftest2')
-        idem = rc2 == 0 and pathlib.Path(claims).open(encoding='utf-8').read() == bef
-        print('[selftest] S2 二跑幂等（0 改动）%s' % ('PASS' if idem else 'FAIL'))
+        # 二跑幂等
+        bef = open(claims, encoding="utf-8").read()
+        rc2 = rewrite(claims, "05-卷册大纲", apply=True, stamp="selftest2")
+        idem = (rc2 == 0 and open(claims, encoding="utf-8").read() == bef)
+        print("[selftest] S2 二跑幂等（0 改动）%s" % ("PASS" if idem else "FAIL"))
         ok &= idem
-        pathlib.Path(os.path.join(root, '050.1-z-b')).open('w', encoding='utf-8').close()
-        claims2 = os.path.join(tmp, 'claims2.txt')
-        pathlib.Path(claims2).open('w', encoding='utf-8', newline=chr(10)).write('05-卷册大纲/第05卷-x/第050章-y/050.1-旧.md' + chr(10))
-        rc3 = rewrite(claims2, '05-卷册大纲', apply=True, stamp='selftest3')
-        amb = rc3 == 2 and pathlib.Path(claims2).open(encoding='utf-8').read() == '05-卷册大纲/第05卷-x/第050章-y/050.1-旧.md' + chr(10)
-        print('[selftest] S3 不可解析（未匹配／歧义）拒写（rc=%d，零写入）%s' % (rc3, 'PASS' if amb else 'FAIL'))
+        # 不可解析：节题对不上现行树（等价于歧义/未匹配）→ 拒写
+        open(os.path.join(root, "050.1-z-b"), "w", encoding="utf-8").close()
+        claims2 = os.path.join(tmp, "claims2.txt")
+        open(claims2, "w", encoding="utf-8", newline=chr(10)).write(
+            "05-卷册大纲/第05卷-x/第050章-y/050.1-旧.md" + chr(10))
+        rc3 = rewrite(claims2, "05-卷册大纲", apply=True, stamp="selftest3")
+        amb = (rc3 == 2 and open(claims2, encoding="utf-8").read()
+               == "05-卷册大纲/第05卷-x/第050章-y/050.1-旧.md" + chr(10))
+        print("[selftest] S3 不可解析（未匹配／歧义）拒写（rc=%d，零写入）%s" % (rc3, "PASS" if amb else "FAIL"))
         ok &= amb
-        before4 = pathlib.Path(claims).open(encoding='utf-8').read()
-        rc4 = rewrite(claims, '05-卷册大纲', apply=True, stamp='selftest2')
-        keep = rc4 == 0 and pathlib.Path(claims).open(encoding='utf-8').read() == before4 and (not os.path.exists(claims + '.prebak-selftest2'))
-        print('[selftest] S4 重复 apply 零副本（rc=%d）%s' % (rc4, 'PASS' if keep else 'FAIL'))
+        # S4：重复 apply 不产生任何旁路副本（2026-10-23 封禁令）
+        before4 = open(claims, encoding="utf-8").read()
+        rc4 = rewrite(claims, "05-卷册大纲", apply=True, stamp="selftest2")
+        keep = (rc4 == 0 and open(claims, encoding="utf-8").read() == before4
+                and not os.path.exists(claims + ".prebak-selftest2"))
+        print("[selftest] S4 重复 apply 零副本（rc=%d）%s" % (rc4, "PASS" if keep else "FAIL"))
         ok &= keep
+        # S5/S6/S7 fail-closed 三例：--apply 无 --write／非法 stamp／空清单
         old_argv = sys.argv[:]
         try:
-            sys.argv = ['oaa_remap_claims.py', '--claims', claims, '--apply']
+            sys.argv = ["oaa_remap_claims.py", "--claims", claims, "--apply"]
             rc5 = main()
-            sys.argv = ['oaa_remap_claims.py', '--claims', claims, '--write', '--apply', '--stamp', 'bad/stamp']
+            sys.argv = ["oaa_remap_claims.py", "--claims", claims, "--write", "--apply",
+                        "--stamp", "bad/stamp"]
             rc6 = main()
-            empty = os.path.join(tmp, 'empty.txt')
-            pathlib.Path(empty).open('w', encoding='utf-8', newline=chr(10)).write('')
-            sys.argv = ['oaa_remap_claims.py', '--claims', empty, '--write', '--apply']
+            empty = os.path.join(tmp, "empty.txt")
+            open(empty, "w", encoding="utf-8", newline=chr(10)).write("")
+            sys.argv = ["oaa_remap_claims.py", "--claims", empty, "--write", "--apply"]
             rc7 = main()
         finally:
             sys.argv = old_argv
-        trio = rc5 == 2 and rc6 == 2 and (rc7 == 2) and (pathlib.Path(empty).open(encoding='utf-8').read() == '')
-        print('[selftest] S5/S6/S7 fail-closed（apply无write=%d／非法stamp=%d／空清单=%d）%s' % (rc5, rc6, rc7, 'PASS' if trio else 'FAIL'))
+        trio = (rc5 == 2 and rc6 == 2 and rc7 == 2 and open(empty, encoding="utf-8").read() == "")
+        print("[selftest] S5/S6/S7 fail-closed（apply无write=%d／非法stamp=%d／空清单=%d）%s"
+              % (rc5, rc6, rc7, "PASS" if trio else "FAIL"))
         ok &= trio
-        print('[selftest] 合计 %s' % ('PASS' if ok else 'FAIL'))
+        print("[selftest] 合计 %s" % ("PASS" if ok else "FAIL"))
         return 0 if ok else 1
     finally:
         if old_root is not None:
-            globals()['ROOT'] = old_root
+            globals()["ROOT"] = old_root
         shutil.rmtree(tmp, ignore_errors=True)
+
 
 def main():
     _utf8_stdout()
-    ap = argparse.ArgumentParser(description='大纲 claims 清单只读回映检查器')
-    ap.add_argument('--claims', help='claims 清单文件（一行一个宿主相对路径）')
-    ap.add_argument('--group', choices=['F1', 'F2', 'F3', 'F4'], help='按组取 beacon/claims_F*.txt')
-    ap.add_argument('--root', default='05-卷册大纲', help='现行大纲根目录（默认 05-卷册大纲）')
-    ap.add_argument('--check', action='store_true', help='执行只读检查（默认动作）')
-    ap.add_argument('--write', action='store_true', help='写模式：可唯一回映的行就地改写（默认 dry-run）')
-    ap.add_argument('--apply', action='store_true', help='写模式落盘（须与 --write 同用）')
-    ap.add_argument('--stamp', default='20261022', help='批次戳（仅作日志标记，默认 20261022）')
-    ap.add_argument('--report', help='报告输出文件（UTF-8 无 BOM / LF）')
-    ap.add_argument('--selftest', action='store_true', help='判据非空自检（临时树）')
+    ap = argparse.ArgumentParser(description="大纲 claims 清单只读回映检查器")
+    ap.add_argument("--claims", help="claims 清单文件（一行一个宿主相对路径）")
+    ap.add_argument("--group", choices=["F1", "F2", "F3", "F4"], help="按组取 beacon/claims_F*.txt")
+    ap.add_argument("--root", default="05-卷册大纲", help="现行大纲根目录（默认 05-卷册大纲）")
+    ap.add_argument("--check", action="store_true", help="执行只读检查（默认动作）")
+    ap.add_argument("--write", action="store_true", help="写模式：可唯一回映的行就地改写（默认 dry-run）")
+    ap.add_argument("--apply", action="store_true", help="写模式落盘（须与 --write 同用）")
+    ap.add_argument("--stamp", default="20261022", help="批次戳（仅作日志标记，默认 20261022）")
+    ap.add_argument("--report", help="报告输出文件（UTF-8 无 BOM / LF）")
+    ap.add_argument("--selftest", action="store_true", help="判据非空自检（临时树）")
     args = ap.parse_args()
     if args.selftest:
         return selftest()
     claims = args.claims
     if not claims:
         if not args.group:
-            ap.error('需要 --claims FILE 或 --group F1..F4')
-        claims = os.path.join(BEACON, 'claims_{}.txt')
+            ap.error("需要 --claims FILE 或 --group F1..F4")
+        claims = os.path.join(BEACON, f"claims_{args.group}.txt")
     if not os.path.exists(claims):
-        print('错误：claims 文件不存在 {}', file=sys.stderr)
+        print(f"错误：claims 文件不存在 {claims}", file=sys.stderr)
         return 2
     if not os.path.isfile(claims):
-        print('错误：--claims 须为文件（当前为目录或非文件）：{}', file=sys.stderr)
+        print(f"错误：--claims 须为文件（当前为目录或非文件）：{claims}", file=sys.stderr)
         return 2
-    if args.apply and (not args.write):
-        print('[check] --apply 须与 --write 同用（禁止静默退化为 --check）', file=sys.stderr)
+    if args.apply and not args.write:
+        print("[check] --apply 须与 --write 同用（禁止静默退化为 --check）", file=sys.stderr)
         return 2
     if args.write:
         return rewrite(claims, args.root, apply=args.apply, stamp=args.stamp)
     rc, lines = check(claims, args.root)
     if rc == 2:
         return 2
-    text = '\n'.join(lines) + '\n'
+    text = "\n".join(lines) + "\n"
     sys.stdout.write(text)
     if args.report:
         parent = os.path.dirname(os.path.abspath(args.report))
         if parent:
             os.makedirs(parent, exist_ok=True)
-        with pathlib.Path(args.report).open('w', encoding='utf-8', newline='\n') as fh:
+        with open(args.report, "w", encoding="utf-8", newline="\n") as fh:
             fh.write(text)
     return rc
-if __name__ == '__main__':
+
+
+if __name__ == "__main__":
     sys.exit(main())

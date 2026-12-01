@@ -29,8 +29,6 @@ DIR05 = os.path.join(REPO, "05-卷册大纲", "目录")
 TESTS = os.path.join(DIR05, "tests")
 PY = r"C:\Program Files\Python315\python.exe"
 BUN = "bun"
-# 数据库工具链唯一入口（Rust release；2026-12-01 T14 起取代 claimdb_guard.py 等 Python 入口）
-DBTOOL = os.path.join(HERE, "rust", "target", "release", "dbtool.exe")
 
 STATUS_OK, STATUS_FAIL, STATUS_ENV, STATUS_TIMEOUT = 0, 1, 2, 124
 
@@ -98,7 +96,7 @@ GATES = [
     ("db_health", "G6", [PY, p("audit_databases.py")], REPO, 480),
     ("folder_db_integrity", "G6", [PY, p("audit_folder_db_integrity.py"), "--all", "--dry-run"], REPO, 900),
     ("provenance_dupes", "G6", [PY, p("audit_provenance_dupes.py")], REPO, 480),
-    ("claimdb_guard", "G6", [DBTOOL, "audit", "guard", "--db", "historical_claims"], REPO, 480),
+    ("claimdb_guard", "G6", [PY, p("claimdb_guard.py"), "--db", "historical_claims"], REPO, 480),
     ("person_bio_integrity", "G6", [PY, p("audit_person_bio_integrity.py")], REPO, 480),
     # ---- G7 复核套件与浏览器回归 ----
     ("scan_invisible", "G7", [PY, p("scan_md_invisible.py")], REPO, 1800),
