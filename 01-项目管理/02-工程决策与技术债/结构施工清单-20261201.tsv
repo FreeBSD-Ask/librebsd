@@ -1,0 +1,6 @@
+序号	原路径	目标路径	动作	字节	sha256	引用位置	回退步骤	状态	依据
+1	498116/	—	删除空目录	0	—	无；仅 01-项目管理/02-工程决策与技术债/根目录异常路径处置-20261130.md 记录	如需重建：mkdir -p 498116/12-数据库备份/waterlock	已执行（2026-12-01）	007 T031；ykla 2026-12-01 批准继续
+2	state/	—	删除空目录	0	—	01-项目管理/04-密钥与凭据/README.md 仅以 state/ 作 grep 路径示例，不依赖该目录	如需重建：mkdir state	已执行（2026-12-01）	007 T031；ykla 2026-12-01 批准继续
+3	498827/12-数据库备份/waterlock/register__historical_claims__GLOBAL.lock	—	git rm（已由 5931752e5 删除）	516	c8d44ffb65034be9f72f0136e6131a0dc4041f1f50f61f7a28d22b214879fe42	无；仅处置记录与历史提交	git checkout 30db50c10 -- 498827/12-数据库备份/waterlock/register__historical_claims__GLOBAL.lock	已删除（5931752e5）	007 T031；R14
+4	499285/12-数据库备份/waterlock/register__historical_claims__GLOBAL.lock	—	git rm（已由 5931752e5 删除）	529	c6355d6c36d29b865a4e0c3993aec8c2d5c21d18120de2b773bf9612f6099491	无；仅处置记录与历史提交	git checkout 30db50c10 -- 499285/12-数据库备份/waterlock/register__historical_claims__GLOBAL.lock	已删除（5931752e5）	007 T031；R14
+5	—	—	无新增搬迁／改名／删除项	0	—	—	—	结论（2026-12-01）	007 Phase 2b；05 冻结至 Task 8.2／8.3 收口；.trae/specs/ 清理另议；12-数据库备份/ 删除逐次明示

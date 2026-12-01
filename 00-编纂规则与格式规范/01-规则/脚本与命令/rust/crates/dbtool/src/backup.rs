@@ -231,6 +231,37 @@ pub(crate) fn export_db(db: &Path, out_dir: &Path) -> Result<()> {
         quote_literal(&win_path(out_dir))
     );
     run_sql_stdin(&sql, false)?;
+    make_load_relocatable(out_dir)?;
+    Ok(())
+}
+
+/// `EXPORT DATABASE` writes absolute parquet paths into `load.sql`. Rewrite them
+/// to basenames so an extracted archive can be restored in place.
+fn make_load_relocatable(out_dir: &Path) -> Result<()> {
+    let path = out_dir.join("load.sql");
+    let text =
+        fs::read_to_string(&path).with_context(|| format!("读取失败：{}", path.display()))?;
+    let mut out = String::with_capacity(text.len());
+    for line in text.lines() {
+        let rewritten = match line.find(" FROM '") {
+            Some(start) => match line[start + 7..].find('\'') {
+                Some(off) => {
+                    let end = start + 7 + off;
+                    let raw = &line[start + 7..end];
+                    let base = Path::new(raw)
+                        .file_name()
+                        .and_then(|s| s.to_str())
+                        .unwrap_or(raw);
+                    format!("{} FROM '{}'{}", &line[..start], base, &line[end + 1..])
+                }
+                None => line.to_string(),
+            },
+            None => line.to_string(),
+        };
+        out.push_str(&rewritten);
+        out.push('\n');
+    }
+    fs::write(&path, out).with_context(|| format!("写入失败：{}", path.display()))?;
     Ok(())
 }
 

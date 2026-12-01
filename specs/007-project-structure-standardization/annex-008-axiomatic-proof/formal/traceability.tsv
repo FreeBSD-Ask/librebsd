@@ -1,0 +1,11 @@
+goal	description	frs	axioms	theorems	evidence	status
+G1	历史对象域与形式系统	FR-001;FR-002;FR-008;FR-010	A01;A02;A03;A04;A05;A06;A07;A08;A09;A10;A11;A12;A13;A14;A15;A16;A17;A18;A19;A20;A21;A22;A23;A24;A25;A26;A27;A28;A29;A30	T1;T2;T3;T4;T5;T6;T7;T8;T9;T10;T11;T12;T13;T14;T15;T16;T17;T18;T19;T20	formal/公理化体系.md	P1
+G2	史料溯源	FR-003	A01;A13;A21;A22	T8;T15	formal/provenance.tsv	P2
+G3	证据—claim	FR-004	A02;A03;A04;A15;A25;A26	T1;T10;T11	formal/claims.tsv	P2
+G4	矛盾与存疑	FR-005	A05;A17;A24	T4;T17;T18	formal/doubts.tsv	P2
+G5	叙事可追	FR-006	A07;A08;A09;A10	T3;T6;T14	formal/narrative.tsv	P2
+G6	分期与年代	FR-006	A11;A12	T5;T12;T13	formal/periods.tsv	P2
+G7	多视角与复查	FR-007	A06;A14;A16;A20;A27	T7;T11	formal/interpretations.tsv;formal/reviews.tsv	P2
+G8	语料域完备	FR-011	A18;A19;A29	T2;T9;T19	formal/closure.tsv	P2
+G9	机检与证书	FR-009;FR-012	A30	T20	formal/certificate.json	P2
+G10	限制与自反	FR-013	A18;A29;A30	T9;T20	formal/limitations.md	P2
