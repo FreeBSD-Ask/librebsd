@@ -1,0 +1,5 @@
+# 构建缓存预算（dbtool cache check 的唯一机读源）
+# 单位 MB；2026-12-01 由 007 Phase 2c 收紧：target ≤400 MB、debug 恒为 0。
+total_mb=400
+debug_mb=0
+release_bin_mb=10

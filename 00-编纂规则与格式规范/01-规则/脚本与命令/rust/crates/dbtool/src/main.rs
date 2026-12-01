@@ -7,6 +7,7 @@ use std::process::ExitCode;
 mod audit;
 mod backup;
 mod backup_outline;
+mod cache;
 mod catalog;
 mod contract;
 mod duck;
@@ -111,6 +112,11 @@ enum Cmd {
         #[command(subcommand)]
         cmd: raw::Cmd,
     },
+    /// 构建缓存自检与清理（target 预算；Cargo 全局 registry 只报告）
+    Cache {
+        #[command(subcommand)]
+        cmd: cache::Cmd,
+    },
 }
 
 fn baseline_version(root: &std::path::Path) -> Result<String> {
@@ -146,6 +152,24 @@ fn run(cli: Cli) -> Result<ExitCode> {
             Ok(ExitCode::SUCCESS)
         }
         Cmd::Audit { what, db, json } => {
+            // 写库门禁沿用“启动即校验版本”规则：不一致退出码 2，拒绝出 PASS。
+            if matches!(
+                what,
+                What::Guard
+                    | What::GuardWrite
+                    | What::GuardReset
+                    | What::GuardAll
+                    | What::GuardPath
+            ) {
+                let expected = baseline_version(&root)?;
+                let actual = duck::cli_version()?;
+                if actual != expected {
+                    eprintln!(
+                        "[FAIL] DuckDB CLI {actual} ≠ 基线 {expected}；写库门禁拒绝运行（退出码 2）"
+                    );
+                    return Ok(ExitCode::from(2));
+                }
+            }
             let code = audit::run(&root, what, db.as_deref(), json)?;
             Ok(ExitCode::from(code as u8))
         }
@@ -200,6 +224,10 @@ fn run(cli: Cli) -> Result<ExitCode> {
         Cmd::Raw { cmd } => {
             raw::run(&root, cmd)?;
             Ok(ExitCode::SUCCESS)
+        }
+        Cmd::Cache { cmd } => {
+            let code = cache::run(&root, cmd)?;
+            Ok(ExitCode::from(code as u8))
         }
     }
 }

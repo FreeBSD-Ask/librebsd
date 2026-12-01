@@ -63,8 +63,8 @@ L2／L7 必然 FAIL。2026-10-24 已回退 53 条 `CONFIRMED` → `PENDING`（`r
 ## 四、真值声明
 
 - **映射真值**：`targets.tsv`（目标注册表）与 `mapping.tsv`（旧→新映射台账）是映射的**唯一真值**，均为纯文本 TSV。
-- **派生副本**：`mapping.duckdb` 为**只读派生**，可随时从 TSV 重建，不作真值；若写入生产路径须走写库门禁（`claimdb_guard.py`＋`rotate_guard_state.py`）并在 `folder_db_registry.csv` 与 `schema_meta` 两处登记。
-  **已建（2026-10-25 Task 4.4）**：`映射/mapping.duckdb`（37,484 行×16 列；表 `mapping`＋`schema_meta`＋视图 `v_status_dist`／`v_target_dist`／`v_coverage`／`v_dup_groups`）。建库链＝`rotate_guard_state.py pre`→构建（重建验证：同 TSV 二次入内存库行数/状态分布/覆盖率三项一致，二跑零增量）→`claimdb_guard.py --path` PASS（基线 `script/_claimdb_guard_path_state/path-c413ce6b8604a85bdff9e2fc.json`）→`post`→`folder_db_registry.csv` 登记。构建器 `script/_tmp_build_mapping_duckdb.py`（可复跑重建）；每次 mapping.tsv 波次并表后须重跑以刷新统计。
+- **派生副本**：`mapping.duckdb` 为**只读派生**，可随时从 TSV 重建，不作真值；若写入生产路径须走写库门禁（`dbtool audit guard`＋`rotate_guard_state.py`）并在 `folder_db_registry.csv` 与 `schema_meta` 两处登记。
+  **已建（2026-10-25 Task 4.4）**：`映射/mapping.duckdb`（37,484 行×16 列；表 `mapping`＋`schema_meta`＋视图 `v_status_dist`／`v_target_dist`／`v_coverage`／`v_dup_groups`）。建库链＝`rotate_guard_state.py pre`→构建（重建验证：同 TSV 二次入内存库行数/状态分布/覆盖率三项一致，二跑零增量）→`dbtool audit guard-path` PASS（基线 `script/_`dbtool audit guard`_path_state/path-c413ce6b8604a85bdff9e2fc.json`）→`post`→`folder_db_registry.csv` 登记。构建器 `script/_tmp_build_mapping_duckdb.py`（可复跑重建）；每次 mapping.tsv 波次并表后须重跑以刷新统计。
 - **结构真值**：卷/章/节结构以 `05-卷册大纲/目录/data/outline.txt` 为唯一真值，新树是派生结果。
 
 ## 五、后续入口

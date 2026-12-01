@@ -9,7 +9,7 @@ use std::process::Command;
 use std::time::{SystemTime, UNIX_EPOCH};
 use walkdir::WalkDir;
 
-use crate::duck::{quote_literal, run_sql_stdin};
+use crate::duck::{query_rows, quote_ident, quote_literal, run_sql_stdin};
 
 pub(crate) const SCOPE: &[(&str, &str)] = &[
     ("changelog", r"01-项目管理\00-变更记录\changelog.duckdb"),
@@ -230,8 +230,95 @@ pub(crate) fn export_db(db: &Path, out_dir: &Path) -> Result<()> {
         quote_literal(&win_path(db)),
         quote_literal(&win_path(out_dir))
     );
-    run_sql_stdin(&sql, false)?;
-    make_load_relocatable(out_dir)?;
+    match run_sql_stdin(&sql, false) {
+        Ok(_) => {
+            make_load_relocatable(out_dir)?;
+            Ok(())
+        }
+        Err(e) => {
+            let msg = format!("{e:#}");
+            if msg.contains("self-referencing foreign key") {
+                // DuckDB 不支持导出自引用外键：回退为逐表 parquet 逻辑导出（不含 FK/CHECK）
+                export_db_logical(db, out_dir)
+                    .with_context(|| format!("EXPORT DATABASE 失败（自引用 FK），逻辑回退亦失败：{msg}"))
+            } else {
+                Err(e)
+            }
+        }
+    }
+}
+
+/// 自引用外键库（如 historical_claims.claim.parent_claim_id）的逻辑回退导出：
+/// 逐表 `COPY … TO parquet` ＋ 由 `DESCRIBE` 生成 schema.sql／load.sql（保留列类型、NOT NULL、主键，不含 FK/CHECK）。
+fn export_db_logical(db: &Path, out_dir: &Path) -> Result<()> {
+    fs::create_dir_all(out_dir)?;
+    for entry in fs::read_dir(out_dir)? {
+        let p = entry?.path();
+        if p.is_file() {
+            fs::remove_file(&p)?;
+        }
+    }
+    let rows = query_rows(
+        db,
+        "SELECT table_name FROM duckdb_tables() WHERE schema_name = 'main' ORDER BY 1;",
+    )?;
+    let mut schema = String::from(
+        "-- logical export（自引用 FK 回退）：schema 保留列类型／NOT NULL／主键，不含 FK 与 CHECK；恢复后应重跑 migrations 重建。\n",
+    );
+    let mut load = String::new();
+    let mut copy_sql = format!(
+        "ATTACH {} AS src (READ_ONLY);\nUSE src;\n",
+        quote_literal(&win_path(db))
+    );
+    for row in &rows {
+        let table = row
+            .get("table_name")
+            .and_then(Value::as_str)
+            .context("duckdb_tables 缺 table_name")?;
+        let cols = query_rows(db, &format!("DESCRIBE {};", quote_ident(table)))?;
+        let mut defs: Vec<String> = Vec::new();
+        let mut pk: Vec<String> = Vec::new();
+        for c in &cols {
+            let name = c.get("column_name").and_then(Value::as_str).unwrap_or("");
+            let ty = c.get("column_type").and_then(Value::as_str).unwrap_or("");
+            let nullable = c.get("null").and_then(Value::as_str).unwrap_or("YES");
+            let key = c.get("key").and_then(Value::as_str).unwrap_or("");
+            let mut d = format!("{} {}", quote_ident(name), ty);
+            if nullable == "NO" {
+                d.push_str(" NOT NULL");
+            }
+            defs.push(d);
+            if key == "PRI" {
+                pk.push(quote_ident(name));
+            }
+        }
+        if !pk.is_empty() {
+            defs.push(format!("PRIMARY KEY ({})", pk.join(", ")));
+        }
+        schema.push_str(&format!(
+            "CREATE TABLE {} (\n  {}\n);\n",
+            quote_ident(table),
+            defs.join(",\n  ")
+        ));
+        load.push_str(&format!(
+            "COPY {} FROM '{}.parquet' (FORMAT PARQUET);\n",
+            quote_ident(table),
+            table
+        ));
+        let out = out_dir.join(format!("{table}.parquet"));
+        copy_sql.push_str(&format!(
+            "COPY (SELECT * FROM {}) TO {} (FORMAT PARQUET);\n",
+            quote_ident(table),
+            quote_literal(&win_path(&out))
+        ));
+    }
+    run_sql_stdin(&copy_sql, false).with_context(|| "逻辑导出 COPY 失败")?;
+    fs::write(out_dir.join("schema.sql"), schema)?;
+    fs::write(out_dir.join("load.sql"), load)?;
+    fs::write(
+        out_dir.join("NOTE-export-mode.txt"),
+        "logical-fallback: schema.sql 不含 FK/CHECK（DuckDB EXPORT DATABASE 不支持自引用外键）；恢复后应重跑 migrations 重建约束。\n",
+    )?;
     Ok(())
 }
 
@@ -409,6 +496,11 @@ fn backup_one(root: &Path, name: &str, rel: &str, log_path: &Path) -> Result<Opt
     let outcome = (|| -> Result<Value> {
         let tables = table_count(&src)?;
         export_db(&src, &tmp)?;
+        let export_mode = if tmp.join("NOTE-export-mode.txt").exists() {
+            "logical-fallback"
+        } else {
+            "native"
+        };
         let exported = parquet_files(&tmp).len() as i64;
         let mut integrity = if exported < tables {
             format!("export_incomplete: {exported}/{tables} tables")
@@ -438,6 +530,7 @@ fn backup_one(root: &Path, name: &str, rel: &str, log_path: &Path) -> Result<Opt
             "table_count": tables,
             "sha256": sha,
             "archive_format": "parquet-tar-gz",
+            "export_mode": export_mode,
             "integrity": integrity,
             "archive_verified": ok,
             "archive_detail": detail,
@@ -449,7 +542,7 @@ fn backup_one(root: &Path, name: &str, rel: &str, log_path: &Path) -> Result<Opt
         Err(e) => {
             let integrity = format!(
                 "export_failed: {}",
-                format!("{e:#}").chars().take(100).collect::<String>()
+                format!("{e:#}").chars().take(400).collect::<String>()
             );
             println!("[备份] {name} 失败：{integrity}");
             json!({

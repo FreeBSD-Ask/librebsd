@@ -36,7 +36,7 @@
 
 | 类别 | 件数 | 职能 | 留 `script/` 的理由 |
 | ---- | ---: | ---- | ------------------- |
-| `_register_*` | 1173 | 单批落库（claim 四表写入）的按批生成件 | 一批一件、批号与 claim 号段写死在文件名与常量内，无复用面；落库契约由 `_mail2d_run_batch.py register` 与 `claimdb_guard.py`／`register_waterlock.py` 承载 |
+| `_register_*` | 1173 | 单批落库（claim 四表写入）的按批生成件 | 一批一件、批号与 claim 号段写死在文件名与常量内，无复用面；落库契约由 `_mail2d_run_batch.py register` 与 `dbtool audit guard`／`dbtool lock` 承载 |
 | `_outline_*` | 631 | 单批大纲回写与宿主块改写 | 同上，`TARGET_REL` 与块头逐批不同；入纲契约由 `outline_writer.py`（ADR-0010）与 `_mail2d_run_batch.py outline` 承载 |
 | `_bookkeep_*` | 97 | 单批“三零”对账与遗留项清理 | 一次性对账，依赖当批宿主与库内行；常设对账口径在 `_mail2d_run_batch.py bookkeep` |
 | `_ledger_*` | 162 | 批内台账追加（仅追加件） | **待退役旧实现**：追加统一走 `mail2d_build_read_ledger.py --append`（本目录权威实现），现存件留档备查、不再新写；台账 key 结构不迁、不改契约（`ADR-0006` §1.3） |
@@ -50,7 +50,7 @@
 | `_outline_fhk_b084.py`（6988） | `ROOT`(L22)＋`TARGET_REL['885']`(L29—31，旧路径 `第88章-…/88.5-….md`)；另读 `MAILDB`(L23)、`HC`(L81) | 无 `--dry-run`／`--host`／`--root`，仅 `--write` | 直接 `io.open(fp,"w")`，无临时件；库外 prebak | 是：`outline_writer.py`（宿主解析＋块级幂等＋路径覆盖＋原子写）；`mail2d_run_batch.py outline` | 不重建、留原件备查；**已对现网结构性失效**——宿主已由单文件拆为 `097.5-…/` 目录（1287 件），`TARGET_REL` 指向的旧文件不存在，只读运行即“目标不存在”exit 1 |
 | `_bookkeep_wave_fhk_b084.py`（9417） | `ROOT`(L29)／`RL`(L30)／`PROG`(L31)／`CLDB`(L32)／`CLAIMS`(L33) 全常量 | 无，仅 `--write` | 追加 `progress.jsonl`＋`changelog.duckdb` INSERT，无临时件 | 是：`mail2d_run_batch.py bookkeep` | 不重建、留原件备查；三零判据已入常设子命令 |
 | `_merge_narr_fhk_b084.py`（5840） | `TAG`(L26)／`RL`(L25)／`CAND,OUT`(L29—30) 常量 | 无，仅 `--write` | 临时件＋`fsync`＋`os.replace`＋回读断言（本族唯一原子件） | 是：`mail2d_merge_narr.py`（通用合并）＋`mail2d_vn_narr.py`（硬门禁） | 不重建、留原件备查；其 G1—G7 判据已由 `mail2d_vn_narr.py` 与 `audit_mail2d_batch.py` B3 承接 |
-| `_register_fhk_b084.py`（7723） | `HC`(L28)／`MAILDB`(L29)／`CAND`(L27)／`ANCHOR`(L30) 常量 | 无 `--host`／路径覆盖；`--apply`／默认 `--dry-run` | duckdb 单事务 `BEGIN/COMMIT`，无落盘即验 | 是：`mail2d_run_batch.py register` | 不重建、留原件备查；写库前置仍走 `claimdb_guard.py`＋`register_waterlock.py` |
+| `_register_fhk_b084.py`（7723） | `HC`(L28)／`MAILDB`(L29)／`CAND`(L27)／`ANCHOR`(L30) 常量 | 无 `--host`／路径覆盖；`--apply`／默认 `--dry-run` | duckdb 单事务 `BEGIN/COMMIT`，无落盘即验 | 是：`mail2d_run_batch.py register` | 不重建、留原件备查；写库前置仍走 `dbtool audit guard`＋`dbtool lock` |
 | `_ledger_fhk_b084.py`（5890） | `P`(L22) 台账绝对路径＋`KEY`／`OLD`／`NEW`／`TAG_OLD`／`TAG_NEW` 常量 | 无，仅 `--write` | 直接 `io.open(P,"w")`，写前 `shutil.copyfile` 备份；字符串感知切 span 替换 | 是：`mail2d_build_read_ledger.py --append` | 不重建、留原件备查；追加契约见“写者清单” |
 
 **共性结论**：五件均①写入目标为脚本内常量；②无路径覆盖，演练与重放只能以只读探针替代；③三件非原子写（outline／bookkeep／ledger），中途失败可残留半制品。凡新批一律不再复制此类脚本，改走上述通用件；原件不修改、不删除（`ADR-0006` §1.2）。
@@ -66,7 +66,7 @@
 | `mail2d_read_ledger.json` 的批内追加 | 批内 `_ledger_append_*`／`_ledger_<tag>.py` | **待退役旧实现** | 现存 162 件留档备查，不再新写；其 `LO`／`HI`／`TAG` 常量即 `--append` JSONL 的字段来源 |
 | `_h1_state.json` | `_h1_resume.py` | `--mark`／`--advance` | 读-改-写只改指定字段，不整文件覆盖（脚本头注第 1 条） |
 | `review_logs/<tag>_claim_map.json` | `mail2d_run_batch.py register` | `--apply` 后合并 | `merge_claim_map()` 合并不是覆盖（覆盖会使 claim_map 缩水、`check` 断言崩）；批内 `_patch_claim_*` 只回改 claim 库文本，不写 claim_map |
-| `12-数据库备份/waterlock/register__<db>__<tag>.lock` | `register_waterlock.py` | `acquire`／`release` | `O_CREAT`＋`O_EXCL` 原子创建；`probe`／`show` 只读不改锁；接管应 `--force`＋理由 |
+| `12-数据库备份/waterlock/register__<db>__<tag>.lock` | `dbtool lock`（原 `register_waterlock.py`，2026-12-01 删） | `acquire`／`release` | `O_CREAT`＋`O_EXCL` 原子创建；`probe`／`show` 只读不改锁；接管应 `--force`＋理由 |
 | `05-卷册大纲/` 宿主 `.md` | `outline_writer.py` | `--write`（应配 `--anchor`） | 宿主权威解析＋块级锚点幂等＋路径覆盖＋原子写（`ADR-0010`）；`mail2d_run_batch.py outline` 为旧通用件 |
 | `05-卷册大纲/` 宿主的批内回写 | 批内 `_outline_<tag>.py` | **待退役旧实现** | 已对现网结构性失效（见上表 D1），不再新写、不重建 |
 

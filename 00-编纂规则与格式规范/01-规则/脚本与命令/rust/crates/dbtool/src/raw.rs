@@ -91,6 +91,58 @@ pub enum Cmd {
         #[arg(long)]
         db: Option<PathBuf>,
     },
+    /// 受控修订 raw_source 行并写 raw_source_history；缺省 dry-run
+    Mutate {
+        /// 目标行 source_id
+        #[arg(long)]
+        source_id: String,
+        /// field=value，可重复；字段限白名单
+        #[arg(long = "set", value_name = "FIELD=VALUE")]
+        sets: Vec<String>,
+        #[arg(long)]
+        reason: String,
+        #[arg(long)]
+        actor: String,
+        #[arg(long)]
+        batch: String,
+        #[arg(long)]
+        apply: bool,
+        #[arg(long)]
+        db: Option<PathBuf>,
+    },
+    /// 从本地源重抽取文本哈希并留历史；缺省 dry-run
+    Reingest {
+        #[arg(long)]
+        source_id: String,
+        #[arg(long, default_value = "reingest")]
+        reason: String,
+        #[arg(long, default_value = "dbtool")]
+        actor: String,
+        #[arg(long, default_value = "reingest")]
+        batch: String,
+        #[arg(long)]
+        apply: bool,
+        #[arg(long)]
+        db: Option<PathBuf>,
+    },
+    /// 按历史回滚 raw_source 修订；缺省 dry-run
+    Rollback {
+        #[arg(long)]
+        source_id: String,
+        /// 回滚到该 revision 的历史值（缺省=最近一条历史）
+        #[arg(long)]
+        to_revision: Option<i64>,
+        #[arg(long, default_value = "rollback")]
+        reason: String,
+        #[arg(long, default_value = "dbtool")]
+        actor: String,
+        #[arg(long, default_value = "rollback")]
+        batch: String,
+        #[arg(long)]
+        apply: bool,
+        #[arg(long)]
+        db: Option<PathBuf>,
+    },
 }
 
 fn claims_path(root: &Path, explicit: Option<&PathBuf>) -> PathBuf {
@@ -1021,8 +1073,7 @@ fn prepare_sql(cols: &[String], history: bool) -> String {
     sql
 }
 
-fn run_prepare(db: &Path, apply: bool) -> Result<()> {
-    let cols = column_names(db, "raw_source")?;
+fn run_prepare(db: &Path, apply: bool) -> Result<()> {    let cols = column_names(db, "raw_source")?;
     let history = table_exists(db, "raw_source_history")?;
     let body = prepare_sql(&cols, history);
     let sql = format!(
@@ -1038,6 +1089,293 @@ fn run_prepare(db: &Path, apply: bool) -> Result<()> {
     run_sql_stdin(&sql, false)
         .with_context(|| format!("raw prepare 执行失败：{}", db.display()))?;
     println!("[prepare] 已迁移：{}", db.display());
+    Ok(())
+}
+
+/// raw_source 可变字段白名单（原文修正／字段补全面；结构列与主键不可 mutate）
+const MUTABLE_FIELDS: &[&str] = &[
+    "title",
+    "author",
+    "provenance_url",
+    "provenance_commit",
+    "local_path",
+    "text_column",
+    "locator_kind",
+    "text_hash",
+    "content_hash",
+    "source_date",
+    "date_precision",
+];
+
+fn parse_sets(sets: &[String]) -> Result<Vec<(String, String)>> {
+    if sets.is_empty() {
+        bail!("mutate 需至少一个 --set field=value");
+    }
+    let mut out = Vec::new();
+    for item in sets {
+        let (k, v) = item
+            .split_once('=')
+            .with_context(|| format!("--set 需 field=value：{item}"))?;
+        if !MUTABLE_FIELDS.contains(&k) {
+            bail!(
+                "字段不在白名单：{k}（允许：{}）",
+                MUTABLE_FIELDS.join("、")
+            );
+        }
+        out.push((k.to_string(), v.to_string()));
+    }
+    Ok(out)
+}
+
+fn opt_lit(v: Option<&str>) -> String {
+    match v {
+        Some(s) => quote_literal(s),
+        None => "NULL".to_string(),
+    }
+}
+
+fn raw_row(db: &Path, source_id: &str) -> Result<Value> {
+    let sql = format!(
+        "SELECT source_id, source_db, source_table, local_pk, locator_kind, \
+         content_hash, text_hash, revision FROM raw_source WHERE source_id = {};",
+        quote_literal(source_id)
+    );
+    query_rows(db, &sql)?
+        .into_iter()
+        .next()
+        .with_context(|| format!("raw_source 无 source_id={source_id}"))
+}
+
+fn history_sql(
+    source_id: &str,
+    revision: i64,
+    old_content: Option<&str>,
+    new_content: Option<&str>,
+    old_text: Option<&str>,
+    new_text: Option<&str>,
+    changed: &str,
+    reason: &str,
+    actor: &str,
+    batch: &str,
+) -> String {
+    format!(
+        "INSERT INTO raw_source_history (history_id, source_id, revision, \
+         old_content_hash, new_content_hash, old_text_hash, new_text_hash, \
+         changed_fields, reason, actor, batch_id)\n\
+         VALUES (nextval('raw_source_history_seq'), {}, {}, {}, {}, {}, {}, {}, {}, {}, {});\n",
+        quote_literal(source_id),
+        revision,
+        opt_lit(old_content),
+        opt_lit(new_content),
+        opt_lit(old_text),
+        opt_lit(new_text),
+        quote_literal(changed),
+        quote_literal(reason),
+        quote_literal(actor),
+        quote_literal(batch)
+    )
+}
+
+fn str_field(row: &Value, key: &str) -> Option<String> {
+    row.get(key).and_then(Value::as_str).map(str::to_string)
+}
+
+fn run_mutate(
+    apply: bool,
+    source_id: &str,
+    sets: &[String],
+    reason: &str,
+    actor: &str,
+    batch: &str,
+    db: &Path,
+) -> Result<()> {
+    let fields = parse_sets(sets)?;
+    let row = raw_row(db, source_id)?;
+    let old_content = str_field(&row, "content_hash");
+    let old_text = str_field(&row, "text_hash");
+    let revision = int_of(&row, "revision") + 1;
+    let new_content = fields
+        .iter()
+        .find(|(k, _)| k == "content_hash")
+        .map(|(_, v)| v.clone())
+        .or_else(|| old_content.clone());
+    let new_text = fields
+        .iter()
+        .find(|(k, _)| k == "text_hash")
+        .map(|(_, v)| v.clone())
+        .or_else(|| old_text.clone());
+    let changed = fields
+        .iter()
+        .map(|(k, _)| k.as_str())
+        .collect::<Vec<_>>()
+        .join(",");
+    let assigns = fields
+        .iter()
+        .map(|(k, v)| format!("{} = {}", quote_ident(k), quote_literal(v)))
+        .collect::<Vec<_>>()
+        .join(", ");
+    let mut sql = format!(
+        "ATTACH {} AS target;\nUSE target;\nBEGIN;\n\
+         UPDATE raw_source SET {assigns}, revision = {revision}, \
+         updated_at = strftime(now(), '%Y-%m-%d %H:%M:%S') WHERE source_id = {sid};\n",
+        quote_literal(&win_path(db)),
+        sid = quote_literal(source_id)
+    );
+    sql.push_str(&history_sql(
+        source_id,
+        revision,
+        old_content.as_deref(),
+        new_content.as_deref(),
+        old_text.as_deref(),
+        new_text.as_deref(),
+        &changed,
+        reason,
+        actor,
+        batch,
+    ));
+    sql.push_str("COMMIT;\n");
+    if !apply {
+        println!("[mutate] dry-run：{source_id} → revision {revision}，字段 {changed}\n{sql}");
+        println!("[mutate] 加 --apply 才写库；执行前应有专项备份与 dbtool audit guard");
+        return Ok(());
+    }
+    run_sql_stdin(&sql, false).with_context(|| "raw mutate 执行失败")?;
+    println!("[mutate] 已修订 {source_id} → revision {revision}（字段 {changed}）");
+    Ok(())
+}
+
+fn run_reingest(
+    root: &Path,
+    apply: bool,
+    source_id: &str,
+    reason: &str,
+    actor: &str,
+    batch: &str,
+    db: &Path,
+) -> Result<()> {
+    let row = raw_row(db, source_id)?;
+    let kind = str_field(&row, "locator_kind").unwrap_or_default();
+    if !matches!(kind.as_str(), "db_text" | "db_fulltext") {
+        bail!("reingest 只适用于 db_text／db_fulltext，当前 {source_id} 为 {kind}");
+    }
+    let source_db = str_field(&row, "source_db").unwrap_or_default();
+    let source_table = str_field(&row, "source_table").unwrap_or_default();
+    let local_pk = str_field(&row, "local_pk").unwrap_or_default();
+    let old_text = str_field(&row, "text_hash");
+    let revision = int_of(&row, "revision") + 1;
+    let registry = read_registry(root)?;
+    let entry = registry
+        .iter()
+        .find(|f| f[0] == source_db && f[1] == source_table)
+        .with_context(|| format!("registry 无 {source_db} / {source_table}"))?;
+    let src = root.join(&entry[4]);
+    let key: String = local_pk.chars().filter(|c| !c.is_whitespace()).collect();
+    let hashes = source_hashes(&src, &entry[7], &entry[6], &entry[8], &[key.clone()])?;
+    let new_text = hashes
+        .get(&key)
+        .with_context(|| format!("本地源无该行文本：{} / {key}", src.display()))?
+        .clone();
+    if old_text.as_deref() == Some(new_text.as_str()) {
+        println!("[reingest] {source_id} 文本哈希未变（{new_text}），无需修订");
+        return Ok(());
+    }
+    let mut sql = format!(
+        "ATTACH {} AS target;\nUSE target;\nBEGIN;\n\
+         UPDATE raw_source SET text_hash = {}, revision = {revision}, \
+         updated_at = strftime(now(), '%Y-%m-%d %H:%M:%S') WHERE source_id = {};\n",
+        quote_literal(&win_path(db)),
+        quote_literal(&new_text),
+        quote_literal(source_id)
+    );
+    sql.push_str(&history_sql(
+        source_id,
+        revision,
+        None,
+        None,
+        old_text.as_deref(),
+        Some(&new_text),
+        "text_hash",
+        reason,
+        actor,
+        batch,
+    ));
+    sql.push_str("COMMIT;\n");
+    if !apply {
+        println!("[reingest] dry-run：{source_id} → revision {revision}，text_hash {old_text:?} → {new_text}\n{sql}");
+        return Ok(());
+    }
+    run_sql_stdin(&sql, false).with_context(|| "raw reingest 执行失败")?;
+    println!("[reingest] 已重抽取 {source_id} → revision {revision}（text_hash {new_text}）");
+    Ok(())
+}
+
+fn run_rollback(
+    apply: bool,
+    source_id: &str,
+    to_revision: Option<i64>,
+    reason: &str,
+    actor: &str,
+    batch: &str,
+    db: &Path,
+) -> Result<()> {
+    let row = raw_row(db, source_id)?;
+    let old_content = str_field(&row, "content_hash");
+    let old_text = str_field(&row, "text_hash");
+    let revision = int_of(&row, "revision") + 1;
+    let history_filter = match to_revision {
+        Some(r) => format!("AND revision = {r}"),
+        None => String::new(),
+    };
+    let hist_sql = format!(
+        "SELECT revision, old_content_hash, old_text_hash FROM raw_source_history \
+         WHERE source_id = {} {history_filter} ORDER BY history_id DESC LIMIT 1;",
+        quote_literal(source_id)
+    );
+    let hist = query_rows(db, &hist_sql)?
+        .into_iter()
+        .next()
+        .with_context(|| format!("无历史可回滚：{source_id}（to_revision={to_revision:?}）"))?;
+    let target_rev = int_of(&hist, "revision");
+    let restore_content = str_field(&hist, "old_content_hash");
+    let restore_text = str_field(&hist, "old_text_hash");
+    let mut sets = String::new();
+    if let Some(v) = &restore_content {
+        sets.push_str(&format!("content_hash = {}, ", quote_literal(v)));
+    }
+    if let Some(v) = &restore_text {
+        sets.push_str(&format!("text_hash = {}, ", quote_literal(v)));
+    }
+    if sets.is_empty() {
+        bail!("历史 revision {target_rev} 无旧哈希可回滚");
+    }
+    let mut sql = format!(
+        "ATTACH {} AS target;\nUSE target;\nBEGIN;\n\
+         UPDATE raw_source SET {sets}revision = {revision}, \
+         updated_at = strftime(now(), '%Y-%m-%d %H:%M:%S') WHERE source_id = {};\n",
+        quote_literal(&win_path(db)),
+        quote_literal(source_id)
+    );
+    sql.push_str(&history_sql(
+        source_id,
+        revision,
+        old_content.as_deref(),
+        restore_content.as_deref(),
+        old_text.as_deref(),
+        restore_text.as_deref(),
+        "rollback",
+        reason,
+        actor,
+        batch,
+    ));
+    sql.push_str("COMMIT;\n");
+    if !apply {
+        println!(
+            "[rollback] dry-run：{source_id} 回到 revision {target_rev} 的旧哈希 → 新 revision {revision}\n{sql}"
+        );
+        return Ok(());
+    }
+    run_sql_stdin(&sql, false).with_context(|| "raw rollback 执行失败")?;
+    println!("[rollback] 已回滚 {source_id}（源 revision {target_rev}）→ revision {revision}");
     Ok(())
 }
 
@@ -1083,6 +1421,49 @@ pub fn run(root: &Path, cmd: Cmd) -> Result<()> {
         Cmd::Prepare { apply, db } => {
             let db = claims_path(root, db.as_ref());
             run_prepare(&db, apply)
+        }
+        Cmd::Mutate {
+            source_id,
+            sets,
+            reason,
+            actor,
+            batch,
+            apply,
+            db,
+        } => {
+            let db = claims_path(root, db.as_ref());
+            run_mutate(apply, &source_id, &sets, &reason, &actor, &batch, &db)
+        }
+        Cmd::Reingest {
+            source_id,
+            reason,
+            actor,
+            batch,
+            apply,
+            db,
+        } => {
+            let db = claims_path(root, db.as_ref());
+            run_reingest(root, apply, &source_id, &reason, &actor, &batch, &db)
+        }
+        Cmd::Rollback {
+            source_id,
+            to_revision,
+            reason,
+            actor,
+            batch,
+            apply,
+            db,
+        } => {
+            let db = claims_path(root, db.as_ref());
+            run_rollback(
+                apply,
+                &source_id,
+                to_revision,
+                &reason,
+                &actor,
+                &batch,
+                &db,
+            )
         }
     }
 }

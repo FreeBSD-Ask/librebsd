@@ -14,7 +14,7 @@ path	category	size_kb	connects	write_hits	priority	status	superseded_by	doc
 00-编纂规则与格式规范/01-规则/脚本与命令/backup_databases.py	fixed_script	31.7	Y	Y	P0	superseded	dbtool backup	数据库常设备份与轮换脚本（固定脚本）——DuckDB 适配版（2026-08-25 修订）
 00-编纂规则与格式规范/01-规则/脚本与命令/backup_outline.py	fixed_script	8.7	N	N	P0	superseded	dbtool backup-outline	05-卷册大纲 目录压缩备份与轮换脚本（固定脚本）
 00-编纂规则与格式规范/01-规则/脚本与命令/bsdnow_igpu_transcribe.py	fixed_script	10.4	Y	Y	P2	pending		bsdnow_igpu_transcribe.py —— 播客音频转录并写入 DuckDB（固定脚本，2026-10-22 重建）。
-00-编纂规则与格式规范/01-规则/脚本与命令/claimdb_guard.py	fixed_script	27.9	Y	Y	P0	pending	dbtool guard（待实现）	claimdb_guard.py —— 写库门禁与全库健康哨兵（固定脚本；2026-10-14 立，ykla 令）
+00-编纂规则与格式规范/01-规则/脚本与命令/claimdb_guard.py	fixed_script	27.9	Y	Y	P0	superseded	dbtool audit guard（2026-12-01 删除）	claimdb_guard.py —— 写库门禁与全库健康哨兵（固定脚本；2026-10-14 立，ykla 令）
 00-编纂规则与格式规范/01-规则/脚本与命令/clean_wal.py	fixed_script	2.3	N	N	P2	pending	dbtool wal-clean（待实现）	清理所有WAL/SHM残留，恢复数据库写入能力
 00-编纂规则与格式规范/01-规则/脚本与命令/cleanup_duplicates_and_errors.py	fixed_script	26.3	Y	Y	P2	pending		重复与错误文档清理（DuckDB 主存储层版；TD-029 偿还件）。
 00-编纂规则与格式规范/01-规则/脚本与命令/dbtool.py	fixed_script	12.4	Y	Y	P0	superseded	rust dbtool	dbtool v0：数据库登记、契约、审计、备份与迁移的唯一入口。
@@ -27,9 +27,9 @@ path	category	size_kb	connects	write_hits	priority	status	superseded_by	doc
 00-编纂规则与格式规范/01-规则/脚本与命令/oaa_fetch.py	fixed_script	14.0	Y	N	P2	pending		oaa_fetch.py — 大纲邮件素材审计·块提取与数据库反查工具（只读）
 00-编纂规则与格式规范/01-规则/脚本与命令/oaa_verify.py	fixed_script	17.0	Y	Y	P1	pending		oaa_verify.py — 大纲邮件素材审计·后验门禁（每批收尾必跑，全绿 exit 0）
 00-编纂规则与格式规范/01-规则/脚本与命令/outline_writer.py	fixed_script	55.7	Y	N	P1	pending		outline_writer.py —— 入纲写入器（唯一实现；ADR-0010 执行件）
-00-编纂规则与格式规范/01-规则/脚本与命令/podcast_db_final_sync.py	fixed_script	9.8	Y	Y	P2	pending		播客两库 SQLite → DuckDB 收尾脚本（2026-08-26 登记，流程规则.md“播客库收尾流程”执行工具）
-00-编纂规则与格式规范/01-规则/脚本与命令/register_waterlock.py	fixed_script	31.5	Y	Y	P0	pending	dbtool lock（待实现）	register 跨会话水位锁（water-level lock）——2026-10-16 立，H3 线用。
-00-编纂规则与格式规范/01-规则/脚本与命令/sqlite12_to_duckdb_20260825.py	fixed_script	8.2	Y	Y	P2	pending		12 个 SQLite 数据库 → DuckDB 转换脚本（2026-08-25 用户决策）
+00-编纂规则与格式规范/01-规则/脚本与命令/podcast_db_final_sync.py	fixed_script	9.8	Y	Y	P2	retired	历史工具，2026-12-02 删除	播客两库 SQLite → DuckDB 收尾脚本（2026-08-26 登记，流程规则.md“播客库收尾流程”执行工具）
+00-编纂规则与格式规范/01-规则/脚本与命令/register_waterlock.py	fixed_script	31.5	Y	Y	P0	superseded	dbtool lock（2026-12-01 删除）	register 跨会话水位锁（water-level lock）——2026-10-16 立，H3 线用。
+00-编纂规则与格式规范/01-规则/脚本与命令/sqlite12_to_duckdb_20260825.py	fixed_script	8.2	Y	Y	P2	retired	历史一次性转换，2026-12-02 删除	12 个 SQLite 数据库 → DuckDB 转换脚本（2026-08-25 用户决策）
 00-编纂规则与格式规范/01-规则/脚本与命令/sqlite2duckdb.py	fixed_script	16.5	Y	Y	P2	pending		SQLite → DuckDB 转换、优化与主存储层管理脚本（固定脚本）
 00-编纂规则与格式规范/01-规则/脚本与命令/task82_s1_crosscheck.py	fixed_script	10.2	Y	N	P2	pending		Task 8.2 · G1-S1：V01–V10 四库交叉复核，产出逐卷「库内可用未用」清单。
 00-编纂规则与格式规范/01-规则/脚本与命令/tuhs_wiki_crawl.py	fixed_script	115.6	Y	Y	P2	pending		TUHS Wiki 全量抓取、Markdown 归一与入库（tuhs_wiki_crawl.py）。

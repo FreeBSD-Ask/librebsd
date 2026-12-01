@@ -92,6 +92,34 @@ fn json_array(text: &str) -> Vec<Value> {
     v.as_array().cloned().unwrap_or_default()
 }
 
+/// 追加式审计/变更日志表：其 `*_id` 列记录写入当时的引用，父行后续重编号或删除属历史
+/// 既成事实，不应作孤儿回连（整表跳过）。语义通用，不针对具体库。
+fn is_audit_log(table: &str) -> bool {
+    table == "update_log" || table.ends_with("_update_log")
+}
+
+/// 已知哨兵值的 _id 列豁免（精确到 表+列，只排除已知合法形态的行）。
+///
+/// dbtool 的孤儿门禁以 `<x>_id → <x>s.id` 启发式枚举逻辑外键；但少数表把 `_id` 列
+/// **超用**为哨兵值／批次标签，blanket 启发式会误报。豁免只排除哨兵行，真正的外键
+/// 损坏仍会捕获——一旦行脱离哨兵形态（如章节落地后 status 不再是 'outline'），重新纳入检查。
+///
+/// 依据（2026-12-02 全库实跑后逐组核证，均为误报）：
+/// - `terminology_index.file_id='0'`：跨文件通用 BSD 术语（pkgsrc/pledge/WireGuard…）
+///   有意不绑定单一源文件，'0' 即“非文件级”哨兵。
+/// - `chapter_metadata.file_id`（status='outline'）：大纲预登记占位行尚未落地到具体
+///   文件，file_id 被复用为批次标签（如 'outline-20261129'）；落地后 status 变更、
+///   file_id 必须回连真实文件，届时会重新纳入检查。
+/// - `episodes.source_id='youtube_channel'`：播客源类别 slug 哨兵，非 sources.id 引用。
+fn orphan_sentinel_exemption(table: &str, column: &str) -> Option<&'static str> {
+    match (table, column) {
+        ("terminology_index", "file_id") => Some(" AND t.file_id <> '0'"),
+        ("chapter_metadata", "file_id") => Some(" AND t.status <> 'outline'"),
+        ("episodes", "source_id") => Some(" AND t.source_id <> 'youtube_channel'"),
+        _ => None,
+    }
+}
+
 fn compute_orphans(db: &Path, cat: &catalog::Catalog) -> Vec<OrphanRow> {
     let tables: BTreeSet<&str> = cat.tables.iter().map(|t| t.name.as_str()).collect();
     let with_id: BTreeSet<&str> = cat
@@ -102,6 +130,10 @@ fn compute_orphans(db: &Path, cat: &catalog::Catalog) -> Vec<OrphanRow> {
         .collect();
     let mut parts = Vec::new();
     for t in &cat.tables {
+        // 追加式审计/变更日志整表跳过：其 *_id 记录写入当时引用，父行后续删除属历史既成事实
+        if is_audit_log(&t.name) {
+            continue;
+        }
         for c in cat.cols.iter().filter(|c| c.table == t.name) {
             let Some(base) = c.name.strip_suffix("_id") else {
                 continue;
@@ -114,6 +146,7 @@ fn compute_orphans(db: &Path, cat: &catalog::Catalog) -> Vec<OrphanRow> {
                 if tables.contains(cand.as_str())
                     && with_id.contains(cand.as_str())
                     && cand != "ref_code_value"
+                    && cand != t.name
                 {
                     candidate = Some(cand);
                     break;
@@ -131,16 +164,20 @@ fn compute_orphans(db: &Path, cat: &catalog::Catalog) -> Vec<OrphanRow> {
             } else {
                 ""
             };
+            let exempt_clause = orphan_sentinel_exemption(&t.name, &c.name).unwrap_or("");
+            // 空串是“未关联”的 NULL 语义等价物，非有效外键值，一律跳过（通用规则）
             parts.push(format!(
                 "SELECT {} AS tbl, {} AS col, {} AS ref, count(*) AS n FROM {} t \
-                 WHERE t.{} IS NOT NULL{} AND NOT EXISTS \
+                 WHERE t.{} IS NOT NULL AND t.{} <> ''{}{} AND NOT EXISTS \
                  (SELECT 1 FROM {} r WHERE r.id = t.{})",
                 quote_literal(&t.name),
                 quote_literal(&c.name),
                 quote_literal(&ref_table),
                 quote_ident(&t.name),
                 quote_ident(&c.name),
+                quote_ident(&c.name),
                 flag_clause,
+                exempt_clause,
                 quote_ident(&ref_table),
                 quote_ident(&c.name)
             ));
@@ -275,6 +312,30 @@ fn guard_state(root: &Path) -> Value {
         .unwrap_or_else(|| serde_json::json!({"claims": {}, "dbs": {}, "v": 1}))
 }
 
+/// 门禁头部披露：库存储版本（只认 `duckdb_databases().tags`，不读文件头偏移）与 CLI 引擎版本。
+fn guard_tags(db: &Path) -> Result<(String, String)> {
+    let sql = format!(
+        "ATTACH {} AS m (READ_ONLY);\nSELECT tags FROM duckdb_databases() \
+         WHERE database_name='m';\n",
+        quote_literal(&crate::backup::win_path(db))
+    );
+    let text = run_sql_stdin(&sql, true)?;
+    let v: Value = serde_json::from_str(text.trim()).unwrap_or(Value::Null);
+    let tags = v
+        .as_array()
+        .and_then(|a| a.first())
+        .and_then(|r| r.get("tags"))
+        .cloned()
+        .unwrap_or(Value::Null);
+    let sv = tags
+        .get("storage_version")
+        .and_then(Value::as_str)
+        .unwrap_or("?")
+        .to_string();
+    let eng = crate::duck::cli_version().unwrap_or_else(|_| "?".to_string());
+    Ok((sv, eng))
+}
+
 fn guard_resolve(root: &Path, name: &str) -> Result<std::path::PathBuf> {
     for db in scan_dbs(root) {
         if db_name(&db) == name {
@@ -314,28 +375,44 @@ fn guard_claims_stats(db: &Path) -> Result<Value> {
 
 fn guard_generic_stats(db: &Path) -> Result<Value> {
     let sql = format!(
-        "ATTACH {} AS m (READ_ONLY);\nUSE m;\nSELECT table_name FROM information_schema.tables \
-         WHERE table_schema='main' ORDER BY 1;\n",
+        "ATTACH {} AS m (READ_ONLY);\nUSE m;\nSELECT table_schema, table_name \
+         FROM information_schema.tables \
+         WHERE table_schema NOT IN ('information_schema','pg_catalog') \
+         ORDER BY 1,2;\n",
         quote_literal(&crate::backup::win_path(db))
     );
     let text = run_sql_stdin(&sql, true)?;
     let v: Value = serde_json::from_str(text.trim()).unwrap_or(Value::Null);
-    let names: Vec<String> = v
+    let tables: Vec<(String, String)> = v
         .as_array()
         .into_iter()
         .flatten()
-        .filter_map(|r| r.get("table_name")?.as_str().map(str::to_string))
+        .filter_map(|r| {
+            let schema = r.get("table_schema")?.as_str()?.to_string();
+            let name = r.get("table_name")?.as_str()?.to_string();
+            Some((schema, name))
+        })
         .collect();
-    if names.is_empty() {
+    if tables.is_empty() {
         return Ok(serde_json::json!({"total_rows": 0, "tables": {}}));
     }
-    let parts: Vec<String> = names
+    let parts: Vec<String> = tables
         .iter()
-        .map(|t| {
+        .map(|(schema, name)| {
+            let key = if schema == "main" {
+                name.clone()
+            } else {
+                format!("{schema}.{name}")
+            };
+            let qual = if schema == "main" {
+                quote_ident(name)
+            } else {
+                format!("{}.{}", quote_ident(schema), quote_ident(name))
+            };
             format!(
                 "SELECT {} AS t, count(*) AS n FROM {}",
-                quote_literal(t),
-                quote_ident(t)
+                quote_literal(&key),
+                qual
             )
         })
         .collect();
@@ -490,6 +567,9 @@ fn run_guard(
         );
     } else {
         println!("== dbtool audit guard · {name} ==");
+        if let Ok((sv, eng)) = guard_tags(&db) {
+            println!("  存储版本={sv}  引擎={eng}");
+        }
         if let (Some(rows), Some(fd), Some(tf), Some(tu)) = (
             stats.get("rows").and_then(Value::as_i64),
             stats.get("fact_distinct").and_then(Value::as_i64),
@@ -601,6 +681,9 @@ fn run_guard_path(root: &Path, path_arg: &str, json: bool) -> Result<i32> {
         );
     } else {
         println!("== dbtool audit guard-path · {label} ==");
+        if let Ok((sv, eng)) = guard_tags(&db) {
+            println!("  存储版本={sv}  引擎={eng}");
+        }
         println!(
             "  文件 SHA-256={sha}  基线={}",
             if state_file.exists() {
@@ -898,5 +981,35 @@ mod guard_tests {
         let state = json!({"dbs": {"x": {"total_rows": 100, "tables": {"a": 100}}}});
         let (v, _) = guard_generic_verdict("x", &stats, &state);
         assert_eq!(v, "FAIL");
+    }
+
+    #[test]
+    fn orphan_exemption_known_sentinels() {
+        assert_eq!(
+            orphan_sentinel_exemption("terminology_index", "file_id"),
+            Some(" AND t.file_id <> '0'")
+        );
+        assert_eq!(
+            orphan_sentinel_exemption("chapter_metadata", "file_id"),
+            Some(" AND t.status <> 'outline'")
+        );
+        assert_eq!(
+            orphan_sentinel_exemption("episodes", "source_id"),
+            Some(" AND t.source_id <> 'youtube_channel'")
+        );
+    }
+
+    #[test]
+    fn orphan_exemption_unknown_column_not_exempt() {
+        assert_eq!(orphan_sentinel_exemption("person_records", "file_id"), None);
+        assert_eq!(orphan_sentinel_exemption("terminology_index", "other_id"), None);
+    }
+
+    #[test]
+    fn audit_log_tables_skipped() {
+        assert!(is_audit_log("update_log"));
+        assert!(is_audit_log("reference_update_log"));
+        assert!(!is_audit_log("files"));
+        assert!(!is_audit_log("messages"));
     }
 }
