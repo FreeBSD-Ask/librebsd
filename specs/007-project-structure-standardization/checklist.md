@@ -80,6 +80,6 @@
 
 - [x] Check 050：本批每项通过有可复现命令或产物路径（来源：Check 001—037、050—054）
 - [x] Check 051：未取得证据项明确标注，未伪造（来源：本件全部检查项）
-- [x] Check 052：建议书与 spec 状态一致：建议书 `in-progress`（Phase 1 完成；Phase 2 T030—T038 完成；Phase 3 未启动），spec `in-progress`（同）（来源：FR-006）
-- [x] Check 053：批准记录已回写；Phase 1 T020—T024、Phase 2 T030—T038、Phase 2c T043—T046 已全部勾选（来源：AC-10）
+- [x] Check 052：建议书与 spec 状态一致：建议书 `in-progress`（Phase 1 完成；Phase 2 T030—T038 完成；Phase 3 T042 完成；007-A T041 完成、T040 接线完成待满），spec `in-progress`（同）（来源：FR-006）
+- [x] Check 053：批准记录已回写；Phase 1 T020—T024、Phase 2 T030—T038、Phase 2c T043—T046、007-A T041 首审已勾选；T040 接线完成、连续两季待满（来源：AC-10）
 - [x] Check 054：Phase 1 产物已落；`05-卷册大纲/` 零改动；R14 仅执行根目录四路径处置（来源：AC-11）
