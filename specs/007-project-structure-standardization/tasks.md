@@ -49,6 +49,15 @@
 
 **Phase 2 退出判据**：四路径有溯源与处置记录；B2 能拦新路径；引用映射可回查；AIP 声明与演练记录齐；搬迁／改名／删除清单、引用零悬空、门禁与回退演练通过。
 
+## Phase 2c 资源足迹与构建缓存（2026-12-01 立）
+
+- [x] T043 建立构建／缓存基线：`rust/target` 总／debug／release 体积、二进制体积、可再生缓存清单（FR-018）
+- [x] T044 统一 Rust 构建配置：release strip／LTO／codegen-units／debug／incremental；dev incremental／debug（FR-018）
+- [x] T045 清理可再生构建产物：`cargo clean --profile dev`、临时 target、空缓存；清理前后测量（FR-018）
+- [x] T046 落体积预算与常态：`rust/README.md`、每批收口检查、`target/` 不入库；record 例外（FR-018）
+
+**Phase 2c 退出判据**：release 二进制 ≤10 MB；本批结束 `target/` ≤500 MB；`target/debug` 为 0 或登记例外；`target/` 未入库。
+
 ## Phase 3 常态（已批，未实施）
 
 - [ ] T040 第四十九件纳入每批收口；连续两季无空转（FR-007）

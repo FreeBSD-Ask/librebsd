@@ -9,3 +9,16 @@ license = "MIT"
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
+
+# 构建体积统一（007 T044，2026-12-01）：release 以体积优先；dev 不留完整调试信息与增量缓存。
+[profile.release]
+opt-level = "s"
+strip = "symbols"
+lto = "thin"
+codegen-units = 1
+incremental = false
+debug = 0
+
+[profile.dev]
+debug = 0
+incremental = false

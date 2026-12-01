@@ -71,6 +71,10 @@
 - [ ] Check 057：每项有 ykla 明示；`12-数据库备份/` 删除逐次明示（来源：FR-016）
 - [ ] Check 058：执行后门禁通过；触及 05 时 05 内容／目录页门禁通过（来源：FR-017）
 - [ ] Check 059：回退演练通过；零未批准删除（来源：FR-016）
+- [x] Check 060：记录 `rust/target` 总／debug／release 与二进制基线（来源：FR-018）
+- [x] Check 061：Rust release／dev 构建配置统一，`target/` 未入库（来源：FR-018）
+- [x] Check 062：本批结束 `target/` ≤500 MB，release 二进制 ≤10 MB，`target/debug` 为 0 或登记例外（来源：FR-018）
+- [x] Check 063：`rust/README.md` 含构建／清理／预算与例外口径（来源：FR-018）
 
 ## 6. 证据
 
