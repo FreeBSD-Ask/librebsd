@@ -1,42 +1,42 @@
 {
   "db": "historical_claims",
-  "generated_at": 1796069906,
+  "generated_at": 1796086096,
   "path": "04-现代研究文献/historical_claims.duckdb",
   "tables": [
     {
       "columns": [
         {
-          "comment": "字段（BIGINT）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "vol",
           "nullable": true,
           "type": "BIGINT"
         },
         {
-          "comment": "字段（BIGINT）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "ch",
           "nullable": true,
           "type": "BIGINT"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "sec",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "题名或标题；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "title",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "记录状态；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "status",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "legacy_refs",
           "nullable": true,
           "type": "VARCHAR"
@@ -49,121 +49,166 @@
     {
       "columns": [
         {
-          "comment": "claim 唯一标识（主键）；值域：对应表主键值；出处：源记录/本表派生。",
+          "comment": null,
           "name": "claim_id",
           "nullable": false,
           "type": "VARCHAR"
         },
         {
-          "comment": "文本字段；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "claim_text",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "claim_type",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "日期/时间字段；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "comment": null,
           "name": "time_start",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "日期/时间字段；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "comment": null,
           "name": "time_end",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "日期/时间字段；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "comment": null,
           "name": "time_precision",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "evidence_level",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "wording_gate",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "记录状态；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "status",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "关联标识，值域为对应表主键；值域：对应表主键值；出处：源记录/本表派生。",
+          "comment": null,
           "name": "parent_claim_id",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "impact_subtype",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "关联标识，值域为对应表主键；值域：对应表主键值；出处：源记录/本表派生。",
+          "comment": null,
           "name": "linked_arrow_id",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "关联标识，值域为对应表主键；值域：对应表主键值；出处：源记录/本表派生。",
+          "comment": null,
           "name": "controversy_id",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "created_by",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "reviewed_by",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "创建时间（ISO 8601）；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "comment": null,
           "name": "created_at",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "更新时间（ISO 8601）；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "comment": null,
           "name": "updated_at",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "地址或路径字段；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "evidence_link_status",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "quality_note",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "date_start",
+          "nullable": true,
+          "type": "DATE"
+        },
+        {
+          "comment": null,
+          "name": "date_end",
+          "nullable": true,
+          "type": "DATE"
+        },
+        {
+          "comment": null,
+          "name": "date_certainty",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "date_display",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "inference_method",
           "nullable": true,
           "type": "VARCHAR"
         }
       ],
       "constraints": [
+        {
+          "constraint_text": "CHECK((claim_type IN ('FACT', 'INTERPRETATION', 'COMPARISON', 'CAUSAL_CLAIM', 'ORIGIN_CLAIM', 'CONTROVERSY', 'FIRST_APPEARANCE', 'MOTIVATION')))",
+          "constraint_type": "CHECK",
+          "table_name": "claim"
+        },
+        {
+          "constraint_text": "CHECK((status IN ('supported', 'rejected')))",
+          "constraint_type": "CHECK",
+          "table_name": "claim"
+        },
+        {
+          "constraint_text": "FOREIGN KEY (parent_claim_id) REFERENCES claim(claim_id)",
+          "constraint_type": "FOREIGN KEY",
+          "table_name": "claim"
+        },
         {
           "constraint_text": "NOT NULL",
           "constraint_type": "NOT NULL",
@@ -181,25 +226,25 @@
     {
       "columns": [
         {
-          "comment": "表内唯一标识；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "id",
           "nullable": true,
           "type": "BIGINT"
         },
         {
-          "comment": "claim 标识，关联 claim.claim_id；值域：对应表主键值；出处：源记录/本表派生。",
+          "comment": null,
           "name": "claim_id",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "关联标识，值域为对应表主键；值域：对应表主键值；出处：源记录/本表派生。",
+          "comment": null,
           "name": "entity_id",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "claim→evidence 链接角色；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "role",
           "nullable": true,
           "type": "VARCHAR"
@@ -232,7 +277,7 @@
         {
           "comment": null,
           "name": "role",
-          "nullable": true,
+          "nullable": false,
           "type": "VARCHAR"
         },
         {
@@ -262,6 +307,11 @@
       ],
       "constraints": [
         {
+          "constraint_text": "CHECK((\"role\" IN ('supporting', 'unspecified', 'primary', 'secondary')))",
+          "constraint_type": "CHECK",
+          "table_name": "claim_evidence"
+        },
+        {
           "constraint_text": "FOREIGN KEY (claim_id) REFERENCES claim(claim_id)",
           "constraint_type": "FOREIGN KEY",
           "table_name": "claim_evidence"
@@ -282,7 +332,12 @@
           "table_name": "claim_evidence"
         },
         {
-          "constraint_text": "PRIMARY KEY(claim_id, evidence_id)",
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "claim_evidence"
+        },
+        {
+          "constraint_text": "PRIMARY KEY(claim_id, evidence_id, \"role\")",
           "constraint_type": "PRIMARY KEY",
           "table_name": "claim_evidence"
         }
@@ -293,13 +348,13 @@
     {
       "columns": [
         {
-          "comment": "claim 标识，关联 claim.claim_id；值域：对应表主键值；出处：源记录/本表派生。",
+          "comment": null,
           "name": "claim_id",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "关联标识，值域为对应表主键；值域：对应表主键值；出处：源记录/本表派生。",
+          "comment": null,
           "name": "period_id",
           "nullable": true,
           "type": "VARCHAR"
@@ -312,31 +367,31 @@
     {
       "columns": [
         {
-          "comment": "表内唯一标识；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "id",
           "nullable": true,
           "type": "BIGINT"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "from_claim",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "to_claim",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "relation",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "note",
           "nullable": true,
           "type": "VARCHAR"
@@ -349,67 +404,67 @@
     {
       "columns": [
         {
-          "comment": "表内唯一标识；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "id",
           "nullable": false,
           "type": "BIGINT"
         },
         {
-          "comment": "关联标识，值域为对应表主键；值域：对应表主键值；出处：源记录/本表派生。",
+          "comment": null,
           "name": "run_id",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "关联标识，值域为对应表主键；值域：对应表主键值；出处：源记录/本表派生。",
+          "comment": null,
           "name": "rule_id",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "target_type",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "关联标识，值域为对应表主键；值域：对应表主键值；出处：源记录/本表派生。",
+          "comment": null,
           "name": "target_id",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "severity",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "detail",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "resolution",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "resolved_by",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "日期/时间字段；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "comment": null,
           "name": "resolved_at",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "创建时间（ISO 8601）；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "comment": null,
           "name": "created_at",
           "nullable": true,
           "type": "VARCHAR"
@@ -433,43 +488,43 @@
     {
       "columns": [
         {
-          "comment": "关联标识，值域为对应表主键；值域：对应表主键值；出处：源记录/本表派生。",
+          "comment": null,
           "name": "rule_id",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "rule_class",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "文本字段；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "name",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "文本字段；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "description",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "severity",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "sql_impl",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "创建时间（ISO 8601）；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "comment": null,
           "name": "created_at",
           "nullable": true,
           "type": "VARCHAR"
@@ -482,25 +537,25 @@
     {
       "columns": [
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "vocab_type",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "code",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "label",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "definition",
           "nullable": true,
           "type": "VARCHAR"
@@ -513,49 +568,49 @@
     {
       "columns": [
         {
-          "comment": "关联标识，值域为对应表主键；值域：对应表主键值；出处：源记录/本表派生。",
+          "comment": null,
           "name": "controversy_id",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "题名或标题；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "title",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "摘要；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "summary",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "记录状态；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "status",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "adjudication",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "legacy_refs",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "创建时间（ISO 8601）；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "comment": null,
           "name": "created_at",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "更新时间（ISO 8601）；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "comment": null,
           "name": "updated_at",
           "nullable": true,
           "type": "VARCHAR"
@@ -568,37 +623,37 @@
     {
       "columns": [
         {
-          "comment": "表内唯一标识；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "id",
           "nullable": true,
           "type": "BIGINT"
         },
         {
-          "comment": "关联标识，值域为对应表主键；值域：对应表主键值；出处：源记录/本表派生。",
+          "comment": null,
           "name": "controversy_id",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "position_label",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "文本字段；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "position_text",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "sources_per_position",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "claim 标识，关联 claim.claim_id；值域：对应表主键值；出处：源记录/本表派生。",
+          "comment": null,
           "name": "claim_id",
           "nullable": true,
           "type": "VARCHAR"
@@ -611,55 +666,55 @@
     {
       "columns": [
         {
-          "comment": "关联标识，值域为对应表主键；值域：对应表主键值；出处：源记录/本表派生。",
+          "comment": null,
           "name": "ref_id",
           "nullable": true,
           "type": "BIGINT"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "from_type",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "关联标识，值域为对应表主键；值域：对应表主键值；出处：源记录/本表派生。",
+          "comment": null,
           "name": "from_id",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "to_db",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "to_type",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "关联标识，值域为对应表主键；值域：对应表主键值；出处：源记录/本表派生。",
+          "comment": null,
           "name": "to_id",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "validation_status",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "日期/时间字段；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "comment": null,
           "name": "validated_at",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "创建时间（ISO 8601）；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "comment": null,
           "name": "created_at",
           "nullable": true,
           "type": "VARCHAR"
@@ -672,67 +727,67 @@
     {
       "columns": [
         {
-          "comment": "关联标识，值域为对应表主键；值域：对应表主键值；出处：源记录/本表派生。",
+          "comment": null,
           "name": "entity_id",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "entity_type",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "文本字段；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "canonical_name",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "aliases",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "attrs",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "legacy_refs",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "merged_into",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "创建时间（ISO 8601）；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "comment": null,
           "name": "created_at",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "更新时间（ISO 8601）；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "comment": null,
           "name": "updated_at",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "日期/时间字段；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "comment": null,
           "name": "time_start",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "日期/时间字段；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "comment": null,
           "name": "time_end",
           "nullable": true,
           "type": "VARCHAR"
@@ -745,55 +800,55 @@
     {
       "columns": [
         {
-          "comment": "表内唯一标识；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "id",
           "nullable": false,
           "type": "BIGINT"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "from_entity",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "to_entity",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "relation_type",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "日期/时间字段；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "comment": null,
           "name": "time_start",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "日期/时间字段；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "comment": null,
           "name": "time_end",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "证据标识，关联 evidence.evidence_id；值域：对应表主键值；出处：源记录/本表派生。",
+          "comment": null,
           "name": "evidence_id",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "note",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "创建时间（ISO 8601）；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "comment": null,
           "name": "created_at",
           "nullable": true,
           "type": "VARCHAR"
@@ -817,31 +872,31 @@
     {
       "columns": [
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "relation_code",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "label",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "definition",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（BIGINT）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "requires_temporal_order",
           "nullable": true,
           "type": "BIGINT"
         },
         {
-          "comment": "字段（BIGINT）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "requires_evidence",
           "nullable": true,
           "type": "BIGINT"
@@ -854,25 +909,25 @@
     {
       "columns": [
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "entity_subtype",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "base_class",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "label",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "note",
           "nullable": true,
           "type": "VARCHAR"
@@ -983,6 +1038,11 @@
       ],
       "constraints": [
         {
+          "constraint_text": "CHECK(((confidence IS NULL) OR ((confidence >= 0) AND (confidence <= 1))))",
+          "constraint_type": "CHECK",
+          "table_name": "evidence"
+        },
+        {
           "constraint_text": "FOREIGN KEY (source_id) REFERENCES raw_source(source_id)",
           "constraint_type": "FOREIGN KEY",
           "table_name": "evidence"
@@ -1004,25 +1064,25 @@
     {
       "columns": [
         {
-          "comment": "表内唯一标识；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "id",
           "nullable": false,
           "type": "BIGINT"
         },
         {
-          "comment": "证据标识，关联 evidence.evidence_id；值域：对应表主键值；出处：源记录/本表派生。",
+          "comment": null,
           "name": "evidence_id",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "关联标识，值域为对应表主键；值域：对应表主键值；出处：源记录/本表派生。",
+          "comment": null,
           "name": "entity_id",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "claim→evidence 链接角色；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "role",
           "nullable": true,
           "type": "VARCHAR"
@@ -1046,43 +1106,43 @@
     {
       "columns": [
         {
-          "comment": "关联标识，值域为对应表主键；值域：对应表主键值；出处：源记录/本表派生。",
+          "comment": null,
           "name": "period_id",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "文本字段；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "name",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（BIGINT）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "year_start",
           "nullable": true,
           "type": "BIGINT"
         },
         {
-          "comment": "字段（BIGINT）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "year_end",
           "nullable": true,
           "type": "BIGINT"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "volumes",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "cycle_phase",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "note",
           "nullable": true,
           "type": "VARCHAR"
@@ -1095,19 +1155,19 @@
     {
       "columns": [
         {
-          "comment": "关联标识，值域为对应表主键；值域：对应表主键值；出处：源记录/本表派生。",
+          "comment": null,
           "name": "interp_id",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "claim 标识，关联 claim.claim_id；值域：对应表主键值；出处：源记录/本表派生。",
+          "comment": null,
           "name": "claim_id",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "claim→evidence 链接角色；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "role",
           "nullable": true,
           "type": "VARCHAR"
@@ -1120,13 +1180,13 @@
     {
       "columns": [
         {
-          "comment": "关联标识，值域为对应表主键；值域：对应表主键值；出处：源记录/本表派生。",
+          "comment": null,
           "name": "interp_id",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "证据标识，关联 evidence.evidence_id；值域：对应表主键值；出处：源记录/本表派生。",
+          "comment": null,
           "name": "evidence_id",
           "nullable": true,
           "type": "VARCHAR"
@@ -1139,49 +1199,49 @@
     {
       "columns": [
         {
-          "comment": "关联标识，值域为对应表主键；值域：对应表主键值；出处：源记录/本表派生。",
+          "comment": null,
           "name": "interp_id",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "文本字段；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "interp_text",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "paradigm",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "interpreter",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "coexists_with",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "记录状态；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "status",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "创建时间（ISO 8601）；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "comment": null,
           "name": "created_at",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "更新时间（ISO 8601）；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "comment": null,
           "name": "updated_at",
           "nullable": true,
           "type": "VARCHAR"
@@ -1194,31 +1254,31 @@
     {
       "columns": [
         {
-          "comment": "表内唯一标识；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "id",
           "nullable": true,
           "type": "BIGINT"
         },
         {
-          "comment": "关联标识，值域为对应表主键；值域：对应表主键值；出处：源记录/本表派生。",
+          "comment": null,
           "name": "unit_id",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "target_type",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "关联标识，值域为对应表主键；值域：对应表主键值；出处：源记录/本表派生。",
+          "comment": null,
           "name": "target_id",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "citation_form",
           "nullable": true,
           "type": "VARCHAR"
@@ -1231,55 +1291,55 @@
     {
       "columns": [
         {
-          "comment": "关联标识，值域为对应表主键；值域：对应表主键值；出处：源记录/本表派生。",
+          "comment": null,
           "name": "unit_id",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（BIGINT）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "vol",
           "nullable": true,
           "type": "BIGINT"
         },
         {
-          "comment": "字段（BIGINT）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "ch",
           "nullable": true,
           "type": "BIGINT"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "sec",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "unit_kind",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "文本字段；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "draft_text",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "记录状态；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "status",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "创建时间（ISO 8601）；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "comment": null,
           "name": "created_at",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "更新时间（ISO 8601）；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "comment": null,
           "name": "updated_at",
           "nullable": true,
           "type": "VARCHAR"
@@ -1292,37 +1352,37 @@
     {
       "columns": [
         {
-          "comment": "表内唯一标识；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "id",
           "nullable": true,
           "type": "BIGINT"
         },
         {
-          "comment": "源标识，关联 raw_source.source_id；值域：对应表主键值；出处：源记录/本表派生。",
+          "comment": null,
           "name": "source_id",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（BIGINT）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "seq",
           "nullable": true,
           "type": "BIGINT"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "event_type",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "detail",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "at",
           "nullable": true,
           "type": "VARCHAR"
@@ -1335,49 +1395,49 @@
     {
       "columns": [
         {
-          "comment": "表内唯一标识；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "id",
           "nullable": true,
           "type": "BIGINT"
         },
         {
-          "comment": "claim 标识，关联 claim.claim_id；值域：对应表主键值；出处：源记录/本表派生。",
+          "comment": null,
           "name": "claim_id",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "证据标识，关联 evidence.evidence_id；值域：对应表主键值；出处：源记录/本表派生。",
+          "comment": null,
           "name": "evidence_id",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "claim→evidence 链接角色；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "role",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "证据支持强度；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "strength",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "链接处置（accept／reject 等）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "disposition",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "回链检索日志引用；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "search_log_ref",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "创建时间（ISO 8601）；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "comment": null,
           "name": "created_at",
           "nullable": true,
           "type": "VARCHAR"
@@ -1493,193 +1553,193 @@
     {
       "columns": [
         {
-          "comment": "源标识，关联 raw_source.source_id；值域：对应表主键值；出处：源记录/本表派生。",
+          "comment": null,
           "name": "source_id",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "文本字段；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "namespace",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "source_db",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "source_table",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "local_pk",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "内容哈希；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "content_hash",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "题名或标题；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "title",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "源类型（official_doc／mailing_list 等）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "source_type",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "carrier",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "源层级（L1—L5）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "source_layer",
           "nullable": true,
           "type": "BIGINT"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "tier_basis",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "源日期（原始串）；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "comment": null,
           "name": "source_date",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "日期/时间字段；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "comment": null,
           "name": "date_precision",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "author",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "author_entity",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "organization",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "org_entity",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "是否一手史料（布尔）；值域：TRUE／FALSE；出处：源记录/本表派生。",
+          "comment": null,
           "name": "first_hand",
           "nullable": true,
           "type": "BIGINT"
         },
         {
-          "comment": "是否同时代（布尔）；值域：TRUE／FALSE；出处：源记录/本表派生。",
+          "comment": null,
           "name": "contemporary",
           "nullable": true,
           "type": "BIGINT"
         },
         {
-          "comment": "是否回溯材料（布尔）；值域：TRUE／FALSE；出处：源记录/本表派生。",
+          "comment": null,
           "name": "retrospective",
           "nullable": true,
           "type": "BIGINT"
         },
         {
-          "comment": "地址或路径字段；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "provenance_url",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "provenance_commit",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "provenance_archive",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "日期/时间字段；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "comment": null,
           "name": "acquired_at",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "acquisition_method",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "可靠性等级；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "reliability_grade",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "可靠性评级理由；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "reliability_rationale",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（BIGINT）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "banned_source",
           "nullable": true,
           "type": "BIGINT"
         },
         {
-          "comment": "字段（BIGINT）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "doubt_flag",
           "nullable": true,
           "type": "BIGINT"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "legacy_status",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "创建时间（ISO 8601）；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "comment": null,
           "name": "created_at",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "更新时间（ISO 8601）；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "comment": null,
           "name": "updated_at",
           "nullable": true,
           "type": "VARCHAR"
@@ -1735,193 +1795,193 @@
     {
       "columns": [
         {
-          "comment": "源唯一标识（主键）；值域：对应表主键值；出处：源记录/本表派生。",
+          "comment": null,
           "name": "source_id",
           "nullable": false,
           "type": "VARCHAR"
         },
         {
-          "comment": "文本字段；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "namespace",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "source_db",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "source_table",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "local_pk",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "内容哈希；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "content_hash",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "题名或标题；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "title",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "源类型（official_doc／mailing_list 等）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "source_type",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "carrier",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "源层级（L1—L5）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "source_layer",
           "nullable": true,
           "type": "BIGINT"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "tier_basis",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "源日期（原始串）；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "comment": null,
           "name": "source_date",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "日期/时间字段；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "comment": null,
           "name": "date_precision",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "author",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "author_entity",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "organization",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "org_entity",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "是否一手史料（布尔）；值域：TRUE／FALSE；出处：源记录/本表派生。",
+          "comment": null,
           "name": "first_hand",
           "nullable": true,
-          "type": "BIGINT"
+          "type": "BOOLEAN"
         },
         {
-          "comment": "是否同时代（布尔）；值域：TRUE／FALSE；出处：源记录/本表派生。",
+          "comment": null,
           "name": "contemporary",
           "nullable": true,
-          "type": "BIGINT"
+          "type": "BOOLEAN"
         },
         {
-          "comment": "是否回溯材料（布尔）；值域：TRUE／FALSE；出处：源记录/本表派生。",
+          "comment": null,
           "name": "retrospective",
           "nullable": true,
-          "type": "BIGINT"
+          "type": "BOOLEAN"
         },
         {
-          "comment": "地址或路径字段；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "provenance_url",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "provenance_commit",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "provenance_archive",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "日期/时间字段；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "comment": null,
           "name": "acquired_at",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "acquisition_method",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "可靠性等级；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "reliability_grade",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "可靠性评级理由；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "reliability_rationale",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（BIGINT）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "banned_source",
           "nullable": true,
-          "type": "BIGINT"
+          "type": "BOOLEAN"
         },
         {
-          "comment": "字段（BIGINT）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "doubt_flag",
           "nullable": true,
-          "type": "BIGINT"
+          "type": "BOOLEAN"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "legacy_status",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "创建时间（ISO 8601）；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "comment": null,
           "name": "created_at",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "更新时间（ISO 8601）；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "comment": null,
           "name": "updated_at",
           "nullable": true,
           "type": "VARCHAR"
@@ -1955,6 +2015,30 @@
           "name": "revision",
           "nullable": true,
           "type": "BIGINT"
+        },
+        {
+          "comment": null,
+          "name": "date_start",
+          "nullable": true,
+          "type": "DATE"
+        },
+        {
+          "comment": null,
+          "name": "date_end",
+          "nullable": true,
+          "type": "DATE"
+        },
+        {
+          "comment": null,
+          "name": "date_certainty",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "date_display",
+          "nullable": true,
+          "type": "VARCHAR"
         }
       ],
       "constraints": [
@@ -2090,61 +2174,61 @@
     {
       "columns": [
         {
-          "comment": "源标识，关联 raw_source.source_id；值域：对应表主键值；出处：源记录/本表派生。",
+          "comment": null,
           "name": "source_id",
           "nullable": false,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（INTEGER）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "old_vol",
           "nullable": false,
           "type": "INTEGER"
         },
         {
-          "comment": "字段（INTEGER）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "old_ch",
           "nullable": false,
           "type": "INTEGER"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "old_sec",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "decision",
           "nullable": false,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "target_coords",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "reason",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "batch",
           "nullable": false,
           "type": "VARCHAR"
         },
         {
-          "comment": "创建时间（ISO 8601）；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "comment": null,
           "name": "created_at",
           "nullable": true,
           "type": "TIMESTAMP"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "operator",
           "nullable": true,
           "type": "VARCHAR"
@@ -2183,61 +2267,61 @@
     {
       "columns": [
         {
-          "comment": "文本字段；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "schema_name",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "schema_version",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "日期/时间字段；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "comment": null,
           "name": "built_at",
           "nullable": true,
           "type": "TIMESTAMP WITH TIME ZONE"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "source_snapshot",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "generator",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "git_commit",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "计数值/数值字段；值域：数值型；非负或 0—1（评分）；出处：源记录/本表派生。",
+          "comment": null,
           "name": "row_count",
           "nullable": true,
           "type": "BIGINT"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "checksum",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "地址或路径字段；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "quality_profile",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "备注；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "notes",
           "nullable": true,
           "type": "VARCHAR"
@@ -2250,13 +2334,13 @@
     {
       "columns": [
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "key",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "value",
           "nullable": true,
           "type": "VARCHAR"
@@ -2358,73 +2442,73 @@
     {
       "columns": [
         {
-          "comment": "源标识，关联 raw_source.source_id；值域：对应表主键值；出处：源记录/本表派生。",
+          "comment": null,
           "name": "source_id",
           "nullable": false,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（INTEGER）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "vol",
           "nullable": false,
           "type": "INTEGER"
         },
         {
-          "comment": "字段（INTEGER）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "ch",
           "nullable": false,
           "type": "INTEGER"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "sec",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "地址或路径字段；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "link_type",
           "nullable": false,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "mapping_kind",
           "nullable": false,
           "type": "VARCHAR"
         },
         {
-          "comment": "置信度或证据强度；值域：数值型；非负或 0—1（评分）；出处：源记录/本表派生。",
+          "comment": null,
           "name": "confidence",
           "nullable": false,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "basis",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "legacy_coords",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "batch",
           "nullable": false,
           "type": "VARCHAR"
         },
         {
-          "comment": "创建时间（ISO 8601）；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "comment": null,
           "name": "created_at",
           "nullable": true,
           "type": "TIMESTAMP"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "operator",
           "nullable": true,
           "type": "VARCHAR"
@@ -2473,43 +2557,43 @@
     {
       "columns": [
         {
-          "comment": "表内唯一标识；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "id",
           "nullable": false,
           "type": "BIGINT"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "source_a",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "source_b",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "relation",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "note",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "assessed_by",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "日期/时间字段；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "comment": null,
           "name": "assessed_at",
           "nullable": true,
           "type": "VARCHAR"
@@ -2533,13 +2617,13 @@
     {
       "columns": [
         {
-          "comment": "源标识，关联 raw_source.source_id；值域：对应表主键值；出处：源记录/本表派生。",
+          "comment": null,
           "name": "source_id",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "关联标识，值域为对应表主键；值域：对应表主键值；出处：源记录/本表派生。",
+          "comment": null,
           "name": "period_id",
           "nullable": true,
           "type": "VARCHAR"
@@ -2552,31 +2636,31 @@
     {
       "columns": [
         {
-          "comment": "表内唯一标识；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "id",
           "nullable": true,
           "type": "BIGINT"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "op",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "detail",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "operator",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "创建时间（ISO 8601）；值域：ISO 8601 或源记录日期串；出处：源记录/本表派生。",
+          "comment": null,
           "name": "created_at",
           "nullable": true,
           "type": "VARCHAR"
@@ -2589,25 +2673,25 @@
     {
       "columns": [
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "evidence_level",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "evidence_nature",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "allowed_wording",
           "nullable": true,
           "type": "VARCHAR"
         },
         {
-          "comment": "字段（VARCHAR）；值域：见列类型与契约；出处：源记录/本表派生。",
+          "comment": null,
           "name": "forbidden_wording",
           "nullable": true,
           "type": "VARCHAR"
