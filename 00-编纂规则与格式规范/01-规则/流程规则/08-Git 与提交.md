@@ -89,6 +89,16 @@ exec python "00-编纂规则与格式规范/01-规则/脚本与命令/git_commit
 
 用 `--no-verify` 绕过应 ykla 显式指示并留痕 changelog。
 
+### 提交期 Mimosa 安全门与放行（2026-12-01 ykla 批准补登）
+
+**背景**：`git push` 经 ZCode Bash 工具时，Mimosa 的 `git-gate` hook（PreToolUse）会**全工作区扫描**后按高危条数硬拦（命中常在未跟踪的 `script/`／`dvd6/` 等 scratch 树，与本次提交是否含命中项无关）；`.git/hooks/` 无 pre-push，`--no-verify` 不触发该 hook。命中报告同时声明“本次覆盖不完整”，不据此宣称项目安全。
+
+**放行开关**：`MIMOSA_NO_GIT_GATE=1`（关闭 L3 深扫）／`MIMOSA_GIT_GATE_MODE=warn|ask`（`warn` 降级为告警）。**该开关只在 ZCode 进程启动时的环境生效**：命令内联 `MIMOSA_NO_GIT_GATE=1 git push`、`--no-verify`、`~/.zcode/cli/config.json` 的 `hooks` 段（无 `env` 字段）均无效。
+
+**可靠放行口径**：①用户在自己终端直接 `git push`（ZCode 外无此 hook）；或②设 `MIMOSA_NO_GIT_GATE=1` 后重启 ZCode。**不应以 `node_repl` 等旁路工具绕护栏**（绕护栏非放行）。放行前应先确认本次提交 `git diff --cached --name-only` 不含命中文件、并披露命中归属（多为他线／未跟踪 scratch，非本批）。
+
+**与 commit 期门禁的关系**：本款为 `git_commit_gate.py`（commit 期）之外的 ZCode 侧 push 期安全门；两者独立、冲突时以更严者为准；放行留痕走本款，不替代 `APPROVED-*` 标记。
+
 **与既有规则的关系**：`script/` 不入库、`*.duckdb` 不入库、备份归档不入库等专项规定各自有效；本节为一般化条款，冲突时以更严者为准。
 
 ### 提交隔离与并发写者（2026-10-22 合入）

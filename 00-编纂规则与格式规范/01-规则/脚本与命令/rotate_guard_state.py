@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""claimdb_guard 快照多槽轮换与污染识别（2026-10-17 立）。
+"""dbtool audit guard 快照多槽轮换与污染识别（2026-10-17 立；原配套 claimdb_guard.py 已于 2026-12-01 退役）。
 
-配套 ``claimdb_guard.py``，不修改它、不与它同文件施工。
+配套 ``dbtool audit guard``（Rust，同快照文件），不修改其写入逻辑。
 
 设立缘由
 --------
-``claimdb_guard.py`` 的快照是**单槽**：``12-数据库备份/claimdb_guard_state.json``
+``claimdb_guard_state.json`` 是**单槽**：``12-数据库备份/claimdb_guard_state.json``
 被每次非 FAIL 运行就地覆盖。两个后果：
 
 1. **基线不可回溯**——比对基准永远是「上一次运行」，一旦上一次运行发生在污染态
@@ -16,7 +16,7 @@
 2. **污染无法事后识别**——单槽被覆写后，健康基线无从找起，只能靠人工翻别的备份。
 
 本工具把快照改成多槽轮换，并**只用快照自带指标**（不碰库）判定每个槽是健康还是
-污染，从而能一键把比对基线换回最近的干净槽：下一次 ``claimdb_guard.py`` 运行即
+污染，从而能一键把比对基线换回最近的干净槽：下一次 ``dbtool audit guard`` 运行即
 对健康基线比对，S2／S4 重新有效。
 
 污染指纹（全部取自快照 JSON 自身，不打开任何库）
@@ -31,7 +31,7 @@
 用法
 ----
     python rotate_guard_state.py pre         # 门禁运行**前**存档当前快照
-    python claimdb_guard.py --db historical_claims      # 门禁运行（刷新单槽）
+    dbtool audit guard --db historical_claims           # 门禁运行（刷新单槽）
     python rotate_guard_state.py post        # 门禁运行**后**存档新快照
     python rotate_guard_state.py list        # 全部槽＋健康判定
     python rotate_guard_state.py health      # 只报判定；无健康槽 exit 1
@@ -62,7 +62,7 @@ SLOT_GLOB = "claimdb_guard_state.slot-*.json"
 DEFAULT_KEEP = 12
 SCHEMA = "claimdb_guard_state_slot/1"
 
-# 与 claimdb_guard.py 阈值对齐（S1 FAIL 0.25 / S1 WARN 0.05 / S3 FAIL 0.50）
+# 与 dbtool audit guard 阈值对齐（S1 FAIL 0.25 / S1 WARN 0.05 / S3 FAIL 0.50）
 S1_FAIL, S1_WARN, S3_FAIL, DISTINCT_FLOOR = 0.25, 0.05, 0.50, 0.90
 
 BASE_CANDIDATES = (r"D:\librebsd", r"\\DESKTOP-M5P610N\d\librebsd")
@@ -220,7 +220,7 @@ def cmd_adopt(args, label):
         die2("仓库根不可解析：{} 均不可达；请用 --base 显式指定".format("、".join(BASE_CANDIDATES)))
     sp = state_path(base)
     if not os.path.isfile(sp):
-        die2("无快照可存档：{} 不存在（先跑一次 claimdb_guard 生成基线）".format(sp))
+        die2("无快照可存档：{} 不存在（先跑一次 dbtool audit guard 生成基线）".format(sp))
     cur = row_for(sp, "live")
     dup = [r for r in all_slots(base) if r.get("md5") == cur.get("md5")]
     dst = next_slot_path(base, cur["md5"])
@@ -318,7 +318,7 @@ def cmd_restore(args):
                       "fact_max_pct": t["fact_max_pct"],
                       "into": sp,
                       "previous_backup": os.path.basename(pre) if pre else None,
-                      "next": "重跑 claimdb_guard.py 即对该基线比对（S2/S4 重新有效）"},
+                      "next": "重跑 dbtool audit guard 即对该基线比对（S2/S4 重新有效）"},
                      ensure_ascii=False, indent=1))
     return 0
 
@@ -497,7 +497,7 @@ def selftest():
 
 def main(argv=None):
     ap = argparse.ArgumentParser(
-        description="claimdb_guard 快照多槽轮换与污染识别（不修改 claimdb_guard.py）")
+        description="dbtool audit guard 快照多槽轮换与污染识别（不修改快照写入逻辑）")
     sub = ap.add_subparsers(dest="cmd", required=True)
     for n in ("pre", "post"):
         p = sub.add_parser(n, help="{}门禁运行后存档当前快照".format("运行前" if n == "pre" else "运行"))

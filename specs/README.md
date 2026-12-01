@@ -23,9 +23,10 @@
 | 004 | refactor2026-backlog-merge | —（历史豁免） | 齐 | 历史 | 含 `contracts/` 与扩展件 |
 | 005 | outline-landing-execution | —（历史豁免） | 齐 | 历史 | 含 `dryrun-20261024.md` 与扩展件 |
 | 006 | toolchain-db-standardization | —（历史豁免） | 齐 | 已收口 | 含 `BINDING.tsv`、`axiomatic/`、`subspecs/`、`deliverables/` |
-| 007 | project-structure-standardization | [007-项目结构标准化建议书-20261129.md](../01-项目管理/01-编纂规划与报告归档/007-项目结构标准化建议书-20261129.md) | 齐 | in-progress（v2.5；Phase 1 完成；Phase 2 T030—T038 完成；Phase 2c 完成；Phase 3 T042 完成；annex P1 完成、P2 Alloy 层完成；Lean 已解除封存） | Phase 1 T020—T024 完成；Phase 2 T030—T038 完成；Phase 2c T043—T046 完成（target 1 221.4→392.1 MB）；旁路备份存量已处置；annex P1 形式系统完成、P2 Alloy 层 run SAT／check UNSAT；Lean 已解除封存，P2 Lean 待安装；原 008 并入 007 附录 C，原 008 顶级编号释放，新任务书自 008 起；子规格 `annex-008-axiomatic-proof/` |
+| 007 | project-structure-standardization | [007-项目结构标准化建议书-20261129.md](../01-项目管理/01-编纂规划与报告归档/007-项目结构标准化建议书-20261129.md) | 齐 | in-progress（v2.7；Phase 1 完成；Phase 2 T030—T038 完成；Phase 2c 完成；Phase 3 T042 完成；007-A T041 完成、T040 待满；007-C T6 完成；annex P1 完成、P2 Alloy 层完成；Lean 已解除封存） | Phase 1 T020—T024 完成；Phase 2 T030—T038 完成；Phase 2c T043—T046 完成（target 1 221.4→392.1 MB）；旁路备份存量已处置；007-C 完成 `bsd-derivatives` 补齐 1 448 787 条提交、T6 11/11 同模板、孤儿 0；annex P1 形式系统完成、P2 Alloy 层 run SAT／check UNSAT；Lean 已解除封存，P2 Lean 待安装；原 008 并入 007 附录 C，原 008 顶级编号释放，新任务书自 008 起；子规格 `annex-008-axiomatic-proof/` |
+| 008 | claim-doubt-evidence-base | [008-claim库与释疑库证据基座重建建议书-20261202.md](../01-项目管理/01-编纂规划与报告归档/008-claim库与释疑库证据基座重建建议书-20261202.md) | 齐 | approved（v1.1；目的层＝证据基座重构；处置＝分层；7 组并行；逐条人工＋质量评价体系；执行待明示） | 可填充性为唯一验收闸门＋六维质量评分；49.8 万 claim 全量逐条双人评分、2 995 条 doubt 含 2 415 条既有结论重评；与本地原始库哈希对账；长期工具 `claimaudit`（Rust，unsafe forbid）；claim 仅 1.15% 结构落位、`source_chapter` 停在旧 24 卷 |
 
-**008 号说明**：原 008 公理化证明任务书与 spec 已于 2026-11-30 并入 007（任务书附录 C＋`specs/007-project-structure-standardization/annex-008-axiomatic-proof/`）；原 008 顶级编号已释放。按 ykla 2026-11-30 令，新任务书从 008 起另立；新的 008 须重新立项，不复用原 008 内容。索引暂不保留旧 008 行。
+**008 号说明**：原 008 公理化证明任务书与 spec 已于 2026-11-30 并入 007（任务书附录 C＋`specs/007-project-structure-standardization/annex-008-axiomatic-proof/`）；原 008 顶级编号已释放。按 ykla 2026-11-30 令，新任务书从 008 起另立。现 008 号位由新任务（claim 库与释疑库证据基座重建）重新立项，不复用原 008 内容。
 
 ## 维护口径
 

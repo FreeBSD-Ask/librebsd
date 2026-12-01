@@ -1,5 +1,3 @@
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """audit_md_quote_glyphs.py —— 第二十四件门禁：全库 Markdown 直角引号清零。
 
 设立缘由（2026-10-17）
@@ -40,31 +38,16 @@ T2 **弯引号配对披露（INFO，不计 FAIL）**：逐文件统计 “／”
 依赖：仅标准库。
 """
 from __future__ import annotations
-
+import pathlib
 import argparse
 import json
 import os
 import sys
 import tempfile
-
-sys.stdout.reconfigure(encoding="utf-8")
-
-CORNER = {"\u300c", "\u300d", "\u300e", "\u300f", "\uff62", "\uff63"}
-# 不入库工作区一律不在本件判据面：它们按 .gitignore 排除、不入库，
-# 对其判直角引号只会让全库门禁恒 FAIL 而被忽略，等于防线空转。
-# 与根 .gitignore 及 markdownlint 的排除清单同口径。
-SKIP_DIRS = {
-    ".git", "node_modules", ".venv", "__pycache__",
-    ".workbuddy", ".trae", ".zcode", ".qoder", ".github", ".gitbook",
-    "_tmp", "specs",
-    # dvd6/：根 .gitignore:184 整目录排除的外部期刊快照（2026-11-08 起含 DDJ 库与工具链），
-    # 与 _tmp／specs 同口径——不入库即不在文档面判据面。
-    "dvd6",
-}
-# 顶层 script/ 整树不入库（AGENTS.md 明确“一律不入库”），只在根层跳过；
-# 但 00-编纂规则与格式规范/01-规则/script/ 下有入库 .md，须继续扫。
-SKIP_TOPLEVEL_ONLY = {"script"}
-
+sys.stdout.reconfigure(encoding='utf-8')
+CORNER = {'「', '」', '『', '』', '｢', '｣'}
+SKIP_DIRS = {'.git', 'node_modules', '.venv', '__pycache__', '.workbuddy', '.trae', '.zcode', '.qoder', '.github', '.gitbook', '_tmp', 'specs', 'dvd6'}
+SKIP_TOPLEVEL_ONLY = {'script'}
 
 def iter_md(root: str):
     root_abs = os.path.abspath(root)
@@ -73,9 +56,8 @@ def iter_md(root: str):
         skip = SKIP_DIRS if not top else SKIP_DIRS | SKIP_TOPLEVEL_ONLY
         dirnames[:] = [d for d in dirnames if d not in skip]
         for fn in filenames:
-            if fn.lower().endswith(".md"):
+            if fn.lower().endswith('.md'):
                 yield os.path.join(dirpath, fn)
-
 
 def scan(root: str):
     bad = []
@@ -85,102 +67,77 @@ def scan(root: str):
     total = 0
     for p in iter_md(root):
         total += 1
-        # os.walk 与 open 之间的窗口内文件可能被并发清理删除
-        # （script/ 下曾出现文件名含制表符的异常命名件），此时须计数披露而非裸抛——
-        # 裸抛会让整件门禁退出码不确定、等于全库直角引号防线空转。
         try:
-            with open(p, "rb") as fh:
+            with pathlib.Path(p).open('rb') as fh:
                 raw = fh.read()
         except OSError as exc:
             unreadable.append((os.path.relpath(p, root), type(exc).__name__))
             continue
         try:
-            text = raw.decode("utf-8-sig")
+            text = raw.decode('utf-8-sig')
         except UnicodeDecodeError:
             undecodable += 1
             continue
-        n = sum(text.count(c) for c in CORNER)
+        n = sum((text.count(c) for c in CORNER))
         if n:
             bad.append((os.path.relpath(p, root), n))
-        dq = text.count("\u201c") - text.count("\u201d")
-        sq = text.count("\u2018") - text.count("\u2019")
+        dq = text.count('“') - text.count('”')
+        sq = text.count('‘') - text.count('’')
         if dq or sq:
             dq_bad.append((os.path.relpath(p, root), dq, sq))
-    return total, bad, undecodable, unreadable, dq_bad
-
+    return (total, bad, undecodable, unreadable, dq_bad)
 
 def selftest() -> int:
     import builtins
     with tempfile.TemporaryDirectory() as td:
-        good = os.path.join(td, "good.md")
-        badf = os.path.join(td, "bad.md")
-        with open(good, "w", encoding="utf-8", newline="\n") as fh:
-            fh.write("中文引号“成对”与‘单引’。\n")
-        with open(badf, "w", encoding="utf-8", newline="\n") as fh:
-            fh.write("夹具\u300c直角\u300d与\u300e白双\u300f。\n")
+        good = os.path.join(td, 'good.md')
+        badf = os.path.join(td, 'bad.md')
+        with pathlib.Path(good).open('w', encoding='utf-8', newline='\n') as fh:
+            fh.write('中文引号“成对”与‘单引’。\n')
+        with pathlib.Path(badf).open('w', encoding='utf-8', newline='\n') as fh:
+            fh.write('夹具「直角」与『白双』。\n')
         total, bad, und, unread, _ = scan(td)
         assert total == 2, total
         assert len(bad) == 1 and bad[0][1] == 4, bad
-        assert und == 0 and not unread
-        # 豁免面负向自证：删去坏夹具后须 PASS
+        assert und == 0 and (not unread)
         os.remove(badf)
         total, bad, und, unread, _ = scan(td)
-        assert total == 1 and not bad and not und and not unread
-        # OSError 分支非空自证：open 抛 FileNotFoundError 须计数披露而非崩溃
+        assert total == 1 and (not bad) and (not und) and (not unread)
         real_open = builtins.open
-        builtins.open = lambda *a, **k: (_ for _ in ()).throw(
-            FileNotFoundError(2, "No such file or directory"))
+        builtins.open = lambda *a, **k: (_ for _ in ()).throw(FileNotFoundError(2, 'No such file or directory'))
         try:
             total, bad, und, unread, dq = scan(td)
         finally:
             builtins.open = real_open
-        assert total == 1 and not bad and und == 0, (total, bad, und)
-        assert len(unread) == 1 and unread[0][1] == "FileNotFoundError", unread
-        assert not dq, "不可读文件不得进入弯引号统计"
-    print("selftest PASS（夹具 4 枚直角引号命中、删除后归零、OSError 计数披露不崩溃）")
+        assert total == 1 and (not bad) and (und == 0), (total, bad, und)
+        assert len(unread) == 1 and unread[0][1] == 'FileNotFoundError', unread
+        assert not dq, '不可读文件不得进入弯引号统计'
+    print('selftest PASS（夹具 4 枚直角引号命中、删除后归零、OSError 计数披露不崩溃）')
     return 0
-
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--root", default=None, help="限定扫描子树（默认仓库根）")
-    ap.add_argument("--selftest", action="store_true")
-    ap.add_argument("--json", action="store_true", help="输出 JSON 摘要")
+    ap.add_argument('--root', default=None, help='限定扫描子树（默认仓库根）')
+    ap.add_argument('--selftest', action='store_true')
+    ap.add_argument('--json', action='store_true', help='输出 JSON 摘要')
     args = ap.parse_args()
     if args.selftest:
         return selftest()
     root = args.root or os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
     total, bad, und, unreadable, dq_bad = scan(root)
     ok = not bad
-    summary = {
-        "gate": "第二十四件 audit_md_quote_glyphs",
-        "root": root,
-        "md_files": total,
-        "undecodable": und,
-        "unreadable": len(unreadable),
-        "unreadable_note": "INFO only：walk 与 open 之间被并发清理者计数披露，"
-                           "不阻断判据（否则会裸抛异常、全库防线空转）",
-        "unreadable_sample": unreadable[:20],
-        "T1_corner_files": len(bad),
-        "T1_corner_chars": sum(n for _, n in bad),
-        "T1_sample": bad[:30],
-        "T2_pair_imbalance_files": len(dq_bad),
-        "T2_pair_imbalance_open_delta": sum(x[1] for x in dq_bad),
-        "T2_note": "INFO only：批前既有失衡（OCR 档案为主）不属本件判据，另案处置",
-    }
+    summary = {'gate': '第二十四件 audit_md_quote_glyphs', 'root': root, 'md_files': total, 'undecodable': und, 'unreadable': len(unreadable), 'unreadable_note': 'INFO only：walk 与 open 之间被并发清理者计数披露，不阻断判据（否则会裸抛异常、全库防线空转）', 'unreadable_sample': unreadable[:20], 'T1_corner_files': len(bad), 'T1_corner_chars': sum((n for _, n in bad)), 'T1_sample': bad[:30], 'T2_pair_imbalance_files': len(dq_bad), 'T2_pair_imbalance_open_delta': sum((x[1] for x in dq_bad)), 'T2_note': 'INFO only：批前既有失衡（OCR 档案为主）不属本件判据，另案处置'}
     if args.json:
         print(json.dumps(summary, ensure_ascii=False, indent=1))
     else:
-        print(f"扫描 .md {total} 个（不可解码 {und}、不可读 {len(unreadable)}）")
+        print('扫描 .md {} 个（不可解码 {}、不可读 {}）')
         if unreadable:
             for rel, kind in unreadable[:10]:
-                print(f"   INFO 不可读 {rel}（{kind}，披露不阻断）")
-        print(f"T1 直角引号：{summary['T1_corner_chars']} 处 / {summary['T1_corner_files']} 文件 -> {'PASS' if ok else 'FAIL'}")
+                print('   INFO 不可读 {}（{}，披露不阻断）')
+        print('T1 直角引号：{} 处 / {} 文件 -> {}')
         for rel, n in bad[:20]:
-            print(f"   FAIL {rel} ×{n}")
-        print(f"T2 弯引号净差披露（INFO）：{summary['T2_pair_imbalance_files']} 文件，开引号净差 {summary['T2_pair_imbalance_open_delta']}")
+            print('   FAIL {} ×{}')
+        print('T2 弯引号净差披露（INFO）：{} 文件，开引号净差 {}')
     return 0 if ok else 1
-
-
-if __name__ == "__main__":
+if __name__ == '__main__':
     sys.exit(main())

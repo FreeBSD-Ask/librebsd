@@ -132,7 +132,7 @@
 2. `evidence`：`source_id` 指向上行、`evidence_id` 用 `EV-SUP-<六位>` 号段（与 `EV-KF-` 分开，免混入既有 KF 统计）、`anchor` 记 `url:<去 scheme 的 URL>#<BLOCK_INDEX 或片段锚>`、`quote` **逐字**取自原文、`fact_text` 为可独立成立的事实陈述、`evidence_kind`（`quote`／`article_text`／`fact`）、`quote_lang`、`event_date`、`event_date_precision`（`day`／`month`／`year`）、`confidence`。
 3. `claim`：`claim_id` 续 `CL-RM-` 号段（不新立前缀，以复用既有水位锁与全部下游正则）、`claim_text`、`evidence_level` 按 §4.2 定级、`status='supported'`、`created_by='supplement:<卷>-<批号>'`。
 
-写前门禁：`claimdb_guard.py --db historical_claims` 应 PASS；`register_waterlock.py probe → acquire → register → release` 全程留槽。写后对账：`raw_source`／`evidence`／`claim` 三表新增行数与台账行数相等，`banned_source` 全为 0。**复核分层（2026-11-12 裁定）**：常规题出三份清单（初稿→独立复核→修复后复验）；涉日期、人名、版次、合同号、案号等硬事实者，另加严格复查一轮并出第四份清单，递归至无问题；各轮清单入批记。
+写前门禁：`dbtool audit guard --db historical_claims` 应 PASS；`dbtool lock probe → acquire → register → release` 全程留槽。写后对账：`raw_source`／`evidence`／`claim` 三表新增行数与台账行数相等，`banned_source` 全为 0。**复核分层（2026-11-12 裁定）**：常规题出三份清单（初稿→独立复核→修复后复验）；涉日期、人名、版次、合同号、案号等硬事实者，另加严格复查一轮并出第四份清单，递归至无问题；各轮清单入批记。
 
 ### S4 入纲
 
