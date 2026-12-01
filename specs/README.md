@@ -23,7 +23,7 @@
 | 004 | refactor2026-backlog-merge | —（历史豁免） | 齐 | 历史 | 含 `contracts/` 与扩展件 |
 | 005 | outline-landing-execution | —（历史豁免） | 齐 | 历史 | 含 `dryrun-20261024.md` 与扩展件 |
 | 006 | toolchain-db-standardization | —（历史豁免） | 齐 | 已收口 | 含 `BINDING.tsv`、`axiomatic/`、`subspecs/`、`deliverables/` |
-| 007 | project-structure-standardization | [007-项目结构标准化建议书-20261129.md](../01-项目管理/01-编纂规划与报告归档/007-项目结构标准化建议书-20261129.md) | 齐 | in-progress（v1.3；Phase 1 完成；Phase 2 只读项完成；原 008 annex 为 draft） | Phase 1 T020—T024 完成；Phase 2 T030／T032／T034 完成，处置与施工未启动；R14 授权；原 008 于 2026-11-30 并入 007 附录 C，原 008 顶级编号释放，新任务书自 008 起；子规格 `annex-008-axiomatic-proof/` |
+| 007 | project-structure-standardization | [007-项目结构标准化建议书-20261129.md](../01-项目管理/01-编纂规划与报告归档/007-项目结构标准化建议书-20261129.md) | 齐 | in-progress（v1.4；Phase 1 完成；Phase 2 只读项与 2c 资源足迹完成；原 008 annex 为 draft） | Phase 1 T020—T024 完成；Phase 2 T030／T032／T034 完成；Phase 2c T043—T046 完成（target 1 221.4→392.1 MB）；处置与施工未启动；原 008 并入 007 附录 C，原 008 顶级编号释放，新任务书自 008 起；子规格 `annex-008-axiomatic-proof/` |
 
 **008 号说明**：原 008 公理化证明任务书与 spec 已于 2026-11-30 并入 007（任务书附录 C＋`specs/007-project-structure-standardization/annex-008-axiomatic-proof/`）；原 008 顶级编号已释放。按 ykla 2026-11-30 令，新任务书从 008 起另立；新的 008 须重新立项，不复用原 008 内容。索引暂不保留旧 008 行。
 

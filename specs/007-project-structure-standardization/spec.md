@@ -3,12 +3,12 @@ spec_id: "007"
 title: 项目结构标准化（建议书 007 执行规格）
 recommendation: 01-项目管理/01-编纂规划与报告归档/007-项目结构标准化建议书-20261129.md
 task_book: 01-项目管理/01-编纂规划与报告归档/007-项目结构标准化建议书-20261129.md
-version: 1.3.0
+version: 1.4.0
 status: in-progress
 owner: ykla
 created: 2026-11-29
-updated: 2026-11-30
-revision: 2026-11-30 v1.3 完成 Phase 1 T020—T024 与 Phase 2 只读项 T030／T032／T034；原 008 并入 007 附录 C 与 annex-008-axiomatic-proof 子规格；Phase 2 处置与施工、Phase 3 未启动
+updated: 2026-12-01
+revision: 2026-12-01 v1.4 新增 FR-018／NFR-007 资源足迹与构建缓存；完成 Phase 2c T043—T046（target 1 221.4→392.1 MB，二进制 4.78→2.39 MB）；Phase 2 处置与施工、Phase 3 未启动
 goals: [1, 2, 3, 4, 5, 6, 7]
 ---
 
