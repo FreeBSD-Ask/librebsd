@@ -29,7 +29,7 @@ cargo clean -p dbtool
 ## 三、预算
 
 | 项 | 预算 |
-| ---- | ---- |
+| -- | ---- |
 | 本批结束 `target/` | ≤500 MB |
 | release 二进制 | ≤10 MB |
 | `target/debug` | 0 或登记例外 |
