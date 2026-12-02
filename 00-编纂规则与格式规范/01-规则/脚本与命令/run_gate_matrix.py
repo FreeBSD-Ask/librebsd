@@ -77,7 +77,7 @@ GATES = [
     ("js_blockscope", "G4", [PY, p("audit_js_blockscope.py")], REPO, 480),
     ("server_contract", "G4", [PY, p("audit_server_contract.py")], REPO, 480),
     ("page_version_bump", "G4", [PY, p("audit_page_version_bump.py")], REPO, 480),
-    ("fixture_freshness", "G4", [PY, p("audit_fixture_freshness.py")], REPO, 480),
+    ("fixture_freshness", "G4", [DBTOOL, "fixture-check"], REPO, 480),
     ("tri_negtest", "G4", [PY, os.path.join(TESTS, "tri_structure_negtest.py")], DIR05, 1800),
     ("outline_selfcheck", "G4", [PY, os.path.join(TESTS, "outline_selfcheck.py")], DIR05, 480),
     # ---- G5 大纲与映射 ----

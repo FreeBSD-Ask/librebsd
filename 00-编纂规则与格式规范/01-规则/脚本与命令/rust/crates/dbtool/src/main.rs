@@ -15,6 +15,7 @@ mod db_report;
 mod duck;
 mod evidence_labels;
 mod export_catalog;
+mod fixture_check;
 mod lock;
 mod migrate;
 mod paths;
@@ -171,6 +172,18 @@ enum Cmd {
         #[arg(long)]
         check: bool,
     },
+    /// 第十三件门禁：测试夹具新鲜度（替代 audit_fixture_freshness.py 默认面）
+    FixtureCheck {
+        /// 夹具目录；缺省 05-卷册大纲/目录/tests
+        #[arg(long)]
+        tests_dir: Option<String>,
+        /// 内容源；缺省 05-卷册大纲/目录/data/outline.txt
+        #[arg(long)]
+        outline: Option<String>,
+        /// 判据非空自检（临时夹具，新鲜件 PASS／陈旧件 FAIL）
+        #[arg(long)]
+        selftest: bool,
+    },
 }
 
 pub(crate) fn baseline_version(root: &std::path::Path) -> Result<String> {
@@ -317,6 +330,25 @@ fn run(cli: Cli) -> Result<ExitCode> {
             wal_clean::run(&a)
         }
         Cmd::ExportCatalog { check } => export_catalog::run(&root, check),
+        Cmd::FixtureCheck {
+            tests_dir,
+            outline,
+            selftest,
+        } => {
+            let mut a: Vec<String> = Vec::new();
+            if let Some(t) = tests_dir {
+                a.push("--tests-dir".to_string());
+                a.push(t);
+            }
+            if let Some(o) = outline {
+                a.push("--outline".to_string());
+                a.push(o);
+            }
+            if selftest {
+                a.push("--selftest".to_string());
+            }
+            fixture_check::run(&root, &a)
+        }
     }
 }
 
