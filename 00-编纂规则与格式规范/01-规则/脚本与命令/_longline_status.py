@@ -790,6 +790,40 @@ def probe_ddj():
             "sources": [st_p, man_p, os.path.join(base, "README.md")]}
 
 
+def probe_claim008():
+    """008 claim／疑库证据基座：只读 spec 勾选与两库计数（执行待启动）。"""
+    spec_dir = _p("specs", "008-claim-doubt-evidence-base")
+    tasks_p = os.path.join(spec_dir, "tasks.md")
+    chk_p = os.path.join(spec_dir, "checklist.md")
+    if not (os.path.isfile(tasks_p) and os.path.isfile(chk_p)):
+        return None
+    t = _read(tasks_p)
+    c = _read(chk_p)
+    t_done = len(re.findall(r"^- \[x\] T\d+", t, re.M))
+    t_all = len(re.findall(r"^- \[[ x]\] T\d+", t, re.M))
+    c_done = len(re.findall(r"^- \[x\] Check \d{3}", c, re.M))
+    c_all = len(re.findall(r"^- \[[ x]\] Check \d{3}", c, re.M))
+    claims = doubts = None
+    hc = _p("04-现代研究文献", "historical_claims.duckdb")
+    db = _p("04-现代研究文献", "06-存疑数据库", "doubts_standalone.duckdb")
+    try:
+        if os.path.exists(hc):
+            claims = _duck(hc, "SELECT COUNT(*) FROM claim")[0][0]
+        if os.path.exists(db):
+            doubts = _duck(db, "SELECT COUNT(*) FROM doubts_to_resolve")[0][0]
+    except Exception:
+        pass
+    return {"status": "DORMANT",
+            "progress": "未开工（执行待明示）｜tasks %d/%d｜checklist %d/%d｜claim %s｜doubts %s"
+                        % (t_done, t_all, c_done, c_all,
+                           "{:,}".format(claims) if claims is not None else "?",
+                           "{:,}".format(doubts) if doubts is not None else "?"),
+            "values": {"tasks_done": t_done, "tasks_total": t_all,
+                       "checks_done": c_done, "checks_total": c_all,
+                       "claims": claims, "doubts": doubts},
+            "sources": [tasks_p, chk_p, hc, db]}
+
+
 # ---------------------------------------------------------------- 线定义
 LINES = [
     dict(id="usenet7", name="usenet 行级挖掘（7 组）", probe=probe_usenet7,
@@ -829,6 +863,10 @@ LINES = [
          resume="读 `.trae/specs/migrate-refactor2026-into-outline-20261023/tasks.md`＋"
                 "`01-项目管理/01-编纂规划与报告归档/05-大纲落地Task1-2-4-5任务书-20261023.md`",
          health="`00-编纂规则与格式规范/01-规则/脚本与命令/audit_outline_landing.py --check`（L1–L17）",
+         deep=None),
+    dict(id="claim008", name="008 claim 库与释疑库证据基座重建", probe=probe_claim008,
+         resume="读 `specs/008-claim-doubt-evidence-base/spec.md`／`tasks.md`；执行待 ykla 明示",
+         health="第四十九件 `audit_spec_pairing.py --check`；公理化 `axiomatic/certificate.json`（v3.0-traceable）",
          deep=None),
     dict(id="title3a", name="小节标题设计（Task 3A）", probe=probe_title_design,
          resume="读 `.trae/specs/rebuild-outline-subsection-layer-20261029/tasks.md` Task 3A＋"
