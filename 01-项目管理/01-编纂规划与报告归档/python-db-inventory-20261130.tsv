@@ -19,7 +19,7 @@ path	category	size_kb	connects	write_hits	priority	status	superseded_by	doc
 00-编纂规则与格式规范/01-规则/脚本与命令/cleanup_duplicates_and_errors.py	fixed_script	26.3	Y	Y	P2	pending		重复与错误文档清理（DuckDB 主存储层版；TD-029 偿还件）。
 00-编纂规则与格式规范/01-规则/脚本与命令/dbtool.py	fixed_script	12.4	Y	Y	P0	superseded	rust dbtool	dbtool v0：数据库登记、契约、审计、备份与迁移的唯一入口。
 00-编纂规则与格式规范/01-规则/脚本与命令/dual_marker_registry.py	fixed_script	4.6	Y	Y	P2	retired	历史一次性（T008 登记已完成）；2026-12-02 删除	
-00-编纂规则与格式规范/01-规则/脚本与命令/export_catalog_data.py	fixed_script	9.2	Y	N	P1	pending		export_catalog_data.py — 目录页数据层派生器（catalog-recon 线，2026-11-21 立；v2 同日）。
+00-编纂规则与格式规范/01-规则/脚本与命令/export_catalog_data.py	fixed_script	9.2	Y	N	P1	retired	dbtool export-catalog（2026-12-02 实现）	export_catalog_data.py — 目录页数据层派生器（catalog-recon 线，2026-11-21 立；v2 同日）。
 00-编纂规则与格式规范/01-规则/脚本与命令/git_update_duckdb_20260818.py	fixed_script	12.6	Y	Y	P2	exempt	exempt:git增量更新线专属驱动，删除断线	git 增量更新直接写入 DuckDB 主库（15 登记库，规则：不经过 SQLite 中转）
 00-编纂规则与格式规范/01-规则/脚本与命令/mail2d_batch_dump.py	fixed_script	5.3	Y	N	P2	exempt	exempt:邮件线通用批dump工具，非每批门禁	邮件线通用批 dump（沿用本线 _gen_*_b*_survey.py 的 MAILDB/BATCH_OFF 口径）。
 00-编纂规则与格式规范/01-规则/脚本与命令/mail2d_merge_cand.py	fixed_script	6.1	Y	N	P2	exempt	exempt:邮件线候选分件合并器，非每批门禁	通用候选分件合并器（参数化 fpa_b127 版）。

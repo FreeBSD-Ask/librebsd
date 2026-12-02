@@ -14,6 +14,7 @@ mod contract;
 mod db_report;
 mod duck;
 mod evidence_labels;
+mod export_catalog;
 mod lock;
 mod migrate;
 mod paths;
@@ -164,6 +165,12 @@ enum Cmd {
         #[arg(long)]
         apply: bool,
     },
+    /// 目录页数据层派生器（替代 export_catalog_data.py；persons／refs 段唯一写者）
+    ExportCatalog {
+        /// 只比对 persons／refs 段，不写盘
+        #[arg(long)]
+        check: bool,
+    },
 }
 
 pub(crate) fn baseline_version(root: &std::path::Path) -> Result<String> {
@@ -309,6 +316,7 @@ fn run(cli: Cli) -> Result<ExitCode> {
             }
             wal_clean::run(&a)
         }
+        Cmd::ExportCatalog { check } => export_catalog::run(&root, check),
     }
 }
 

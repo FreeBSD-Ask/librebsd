@@ -53,5 +53,5 @@
 ```text
 脚本：沿 annotate_tree_notes.py 惯例新立一次性器（或直接 SQL update）
 范围：person_bio_research.vol_ch 160 行 → NULL；原值＋"旧树挂靠位留痕 2026-11-23" → reliability_rationale 追加
-门禁：guard cross_indexes＋专项备份＋waterlock pre/post；第十五件复跑；export_catalog_data 重派生＋装配＋DATA 门禁＋回归
+门禁：guard cross_indexes＋专项备份＋waterlock pre/post；第十五件复跑；dbtool export-catalog 重派生＋装配＋DATA 门禁＋回归
 ```

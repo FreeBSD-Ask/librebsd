@@ -101,27 +101,26 @@ if data is not None:
     total_names = sum(len(x[1]) for x in candidates)
     print(f"DATA 摘要：persons={len(persons)}，n 数组总元素={total_names}，形态={'枚举化' if enum_mode else '扁平同构'}，refs={len(data.get('refs') or {})}，revisions={len(data.get('revs') or [])}")
 
-    # 5) persons 段派生一致性（catalog-recon 线 2026-11-21 立）：与真值库
-    #    person_bio_research 全表派生结果逐字节比对。库／duckdb 不可达（CI
+    # 5) persons／refs 段派生一致性（catalog-recon 线 2026-11-21 立；2026-12-02 起由
+    #    dbtool export-catalog --check 承担，不再 importlib 加载 Python 派生器）：与
+    #    真值库 person_bio_research 全表派生结果逐字节比对。库／dbtool 不可达（CI
     #    检出无 *.duckdb）时降级为 INFO 跳过——本地强制、CI 豁免。
     _db = pathlib.Path(__file__).resolve().parents[3] / "10-交叉索引" / "cross_indexes.duckdb"
     if _db.is_file():
-        try:
-            import importlib.util as _ilu
-            _spec = _ilu.spec_from_file_location(
-                "export_catalog_data",
-                pathlib.Path(__file__).resolve().parent / "export_catalog_data.py")
-            _mod = _ilu.module_from_spec(_spec)
-            _spec.loader.exec_module(_mod)
-            _derived = _mod.derive_persons()
-            if persons != _derived:
+        _dbtool = pathlib.Path(__file__).resolve().parent / "rust" / "target" / "release" / "dbtool.exe"
+        if not _dbtool.is_file():
+            print("派生一致性：dbtool 未构建，降级跳过（本地先 cargo build --release -p dbtool）")
+        else:
+            import subprocess
+            _root = pathlib.Path(__file__).resolve().parents[3]
+            _r = subprocess.run([str(_dbtool), "export-catalog", "--check"],
+                                cwd=str(_root), capture_output=True, text=True, encoding="utf-8")
+            if _r.returncode != 0:
                 issues.append(
-                    f"persons 段与真值库派生不一致：产物 {len(persons)} 行 vs 库派生 {len(_derived)} 行"
-                    "（跑 export_catalog_data.py 重派生后重装）")
+                    "persons／refs 段与真值库派生不一致（跑 dbtool export-catalog 重派生后重装）："
+                    + (_r.stdout.strip() or _r.stderr.strip()))
             else:
-                print(f"派生一致性：persons {len(persons)} 行与 person_bio_research 全表派生一致")
-        except Exception as e:
-            issues.append(f"派生一致性校验执行失败：{e}")
+                print(_r.stdout.strip() or "派生一致性：persons／refs 段与库派生一致")
     else:
         print("派生一致性：真值库不存在（CI 检出），降级跳过（本地强制）")
 
