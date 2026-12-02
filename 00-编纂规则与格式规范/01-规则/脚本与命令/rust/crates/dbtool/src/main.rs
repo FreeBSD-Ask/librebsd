@@ -18,6 +18,7 @@ mod lock;
 mod migrate;
 mod paths;
 mod person_bio;
+mod provenance;
 mod raw;
 mod registry;
 
@@ -84,6 +85,18 @@ enum Cmd {
         /// 跳过 DuckDB 版本探测
         #[arg(long)]
         skip_version_check: bool,
+    },
+    /// provenance_history 审计表完整性门禁（D1—D5；只读）
+    Provenance {
+        /// 被体检的库；缺省 04-现代研究文献/historical_claims.duckdb
+        #[arg(long)]
+        db: Option<String>,
+        /// 统一约定的裁定日（默认 2026-10-17）
+        #[arg(long)]
+        cutoff: Option<String>,
+        /// 判据非空自检（临时库夹具，不触碰活库）
+        #[arg(long)]
+        selftest: bool,
     },
     /// 生成逐库 schema 契约
     Contract {
@@ -216,6 +229,14 @@ fn run(cli: Cli) -> Result<ExitCode> {
             skip_version_check,
         } => {
             let code = db_report::run(&root, skip_version_check)?;
+            Ok(ExitCode::from(code as u8))
+        }
+        Cmd::Provenance {
+            db,
+            cutoff,
+            selftest,
+        } => {
+            let code = provenance::run(&root, db.as_deref(), cutoff.as_deref(), selftest)?;
             Ok(ExitCode::from(code as u8))
         }
         Cmd::Contract { db, all, write } => {

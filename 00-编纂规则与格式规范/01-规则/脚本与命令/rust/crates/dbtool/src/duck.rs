@@ -34,6 +34,30 @@ pub fn run_sql_stdin(sql: &str, json: bool) -> Result<String> {
     Ok(String::from_utf8_lossy(&out.stdout).to_string())
 }
 
+
+/// 以指定库为当前库执行 SQL（stdin 传 SQL，不拼命令行参数）。
+pub fn run_sql_db(db: &Path, sql: &str) -> Result<()> {
+    let mut child = Command::new(cli_exe())
+        .arg(db)
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn()
+        .with_context(|| format!("无法执行 {} {}", cli_exe(), db.display()))?;
+    if let Some(mut stdin) = child.stdin.take() {
+        stdin.write_all(sql.as_bytes())?;
+    }
+    let out = child.wait_with_output()?;
+    if !out.status.success() {
+        bail!(
+            "duckdb 执行失败（{}）：{}",
+            db.display(),
+            String::from_utf8_lossy(&out.stderr).trim()
+        );
+    }
+    Ok(())
+}
+
 pub fn cli_version() -> Result<String> {
     let out = Command::new(cli_exe())
         .arg("--version")

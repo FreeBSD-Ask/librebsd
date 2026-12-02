@@ -96,7 +96,7 @@ GATES = [
     # ---- G6 数据库 ----
     ("db_health", "G6", [DBTOOL, "db-report"], REPO, 480),
     ("folder_db_integrity", "G6", [PY, p("audit_folder_db_integrity.py"), "--all", "--dry-run"], REPO, 900),
-    ("provenance_dupes", "G6", [PY, p("audit_provenance_dupes.py")], REPO, 480),
+    ("provenance_dupes", "G6", [DBTOOL, "provenance"], REPO, 480),
     ("claimdb_guard", "G6", [PY, p("claimdb_guard.py"), "--db", "historical_claims"], REPO, 480),
     ("person_bio_integrity", "G6", [DBTOOL, "person-bio"], REPO, 480),
     # ---- G7 复核套件与浏览器回归 ----
