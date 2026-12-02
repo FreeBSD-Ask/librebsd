@@ -1,7 +1,9 @@
 {
   "spec": "008",
   "kind": "axiomatic-computation",
-  "generated_at": "2026-12-02T14:30:00+08:00",
+  "version": "v2.0-merge",
+  "domain": "claim+疑库+05大纲骨架填充+子节改题+卷域划分（合并 Task 8.2/8.3）",
+  "generated_at": "2026-12-02T08:41:24.479138+08:00",
   "tool": {
     "alloy": "6.2.0",
     "solver": "sat4j",
@@ -9,19 +11,6 @@
     "lean": "4.37.0-rc1",
     "lean_commit": "0b77e12952ad39077d80d8bd6b66d601f225c321",
     "lake": "5.0.0-src+0b77e12"
-  },
-  "lean_layer": {
-    "dir": "lean",
-    "toolchain": "leanprover/lean4:v4.37.0-rc1",
-    "mathlib": "none (core Lean only)",
-    "jobs": 7,
-    "result": "success",
-    "files": {
-      "Axioms.lean": "507120ec56504db17afde7c353736b072a635e19ba3bc3c5749978d83ae41f06",
-      "Proofs.lean": "42f11337537d9919cc820e2906be4d622ff6e551bb0c3200154564a3ad9d3a9c",
-      "lakefile.lean": "baef87365a0fbef6b8895e113220241c8cf8fe52621109ee89a9e73d88dd0d44",
-      "lean-toolchain": "81ef523ccab14c4f36c8ab9b48760217cd8e1b39ed80a82ff886b6ece7d8bc14"
-    }
   },
   "models": {
     "axioms008.als": {
@@ -54,6 +43,19 @@
       "unreachable": 1
     }
   },
+  "lean_layer": {
+    "dir": "lean",
+    "toolchain": "leanprover/lean4:v4.37.0-rc1",
+    "mathlib": "none (core Lean only)",
+    "jobs": 7,
+    "result": "prior-v1.2-baseline-7-jobs-success; not-rebuilt-this-batch (elan absent)",
+    "files": {
+      "Axioms.lean": "507120ec56504db17afde7c353736b072a635e19ba3bc3c5749978d83ae41f06",
+      "Proofs.lean": "42f11337537d9919cc820e2906be4d622ff6e551bb0c3200154564a3ad9d3a9c",
+      "lakefile.lean": "baef87365a0fbef6b8895e113220241c8cf8fe52621109ee89a9e73d88dd0d44",
+      "lean-toolchain": "81ef523ccab14c4f36c8ab9b48760217cd8e1b39ed80a82ff886b6ece7d8bc14"
+    }
+  },
   "quality_rubric": {
     "sha256": "3aa0fd315eb69fe527b6ba1e0b80a38cde0f921ef6bae419192b17eccbd1f38d"
   },
@@ -75,19 +77,17 @@
     "unreachable": 1,
     "mismatch": 0
   },
+  "merged_domain": {
+    "reused_models": "四模型重跑；合并域的形式不变量（五态穷尽/互斥/可靠、一一对应、uid 键、反幽灵、去重、题名非键）由 axioms008.als 与 correspondence.als 覆盖",
+    "operational_additions": "卷域划分的全域互斥/覆盖与骨架清零为运行期门禁（T115 卷域表冻结、T310 清零验证、T802 总闸门），非形式模型重证对象，边界如实披露",
+    "skeleton_and_rename": "骨架填充=fill_link 双向部分双射（correspondence.als）；改题保留 uid 与链接（retitleKeepsLink）；题名不可作键（title_key_unsat 不可满足）"
+  },
   "findings": {
     "G1_old_four_states_not_exhaustive": "SAT counterexample found",
     "G2_conjuncts_do_not_imply_Q": "SAT counterexample found; Q20=67 witness",
     "G3_title_not_key": "same-title targets satisfiable; title-key model UNSAT",
     "G4_path_not_key": "renumber requires alias table; links keyed on uid"
   },
-  "repair": {
-    "fifth_state": "NEEDS_COMPLETION added; precedence hardFail > qualified > needsEv > undecided > needsComp",
-    "identity": "Link keyed on immutable target uid; title/path mutable with version and alias"
-  },
   "verdict": "PASS",
-  "layers": {
-    "alloy": "bounded universal checks + counterexample search (PASS)",
-    "lean": "machine-checked witnesses, constructive counterexample, identity invariance, dedup detection (build success, 7 jobs)"
-  }
+  "boundary": "Alloy 为有界检验（scope 3—5），非全称证明；Lean 层本批未重建（elan 缺失），沿用 v1.2 基线；合并域运行期不变量由门禁承担。"
 }

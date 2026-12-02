@@ -3,7 +3,7 @@
 **规格**：`specs/008-claim-doubt-evidence-base/spec.md`
 **建议书**：`01-项目管理/01-编纂规划与报告归档/008-claim库与释疑库证据基座重建建议书-20261202.md`
 **日期**：2026-12-02｜**风险级别**：高｜**复核轮次**：规划 1
-**批准状态**：ykla 2026-12-02 批准目的层、处置语义与 7 组分组；执行另行明示启动。
+**批准状态**：ykla 2026-12-02 批准目的层、处置语义与分组；同日令合并 Task 8.2／8.3 与吸收 162 剩余任务，重排 A 卷域综合组 8 组；执行另行明示启动。
 
 ## 一、技术路线
 
@@ -13,6 +13,7 @@
 4. **对账独立**：008-5 不阻塞 008-2；二者以 `claim_id` 异步连接，008-2 的"合格落位"在 008-5 回填 E 判据后方可转为最终合格。
 5. **分层删除**：归档→软标→复核→硬删，四步分离；硬删前必备份槽与台账。
 6. **大纲纠正后置**：008-7 在前置组结论稳定后执行，走装配与九件门禁链。
+7. **合并后：卷域综合、端到端**（v1.3）：合并 Task 8.2／8.3 后，008-2—008-7 改为六个卷域综合组，每组对其卷域（约 12—13 卷，卷为不可分单元）端到端执行“claim 精判→疑库→对账→骨架填充（P1—P5）→子节改题（8.3）”；008-1 承担全局基座与全局初判归卷（卷域分区的前提）；008-8 收尾。组内全量自我复核四判据。
 
 ## 一之二 工具链与实现语言（ykla 2026-12-02 令）
 
@@ -35,7 +36,10 @@
 | 原始库对账 | `source_reconciliation` | 008-5 |
 | 归档 | `quarantine_claim_008` | 008-2／3 |
 | 口径归一 | 两库 `schema_meta`＋ADR | 008-6 |
-| 大纲纠正 | `05-卷册大纲/`／`旧大纲-20261023/` | 008-7 |
+| 大纲纠正 | `05-卷册大纲/`／`旧大纲-20261023/` | 008-7（并入卷域组） |
+| 骨架填充 | 树内 `.md` frontmatter（`filled`／`closed`）＋`exceptions`／`surplus`／`supplement` 台账 | 008-2—008-7 |
+| 子节改题 | `映射/title-design/V{NN}.tsv`＋`alias`＋装配产物 | 008-2—008-7 |
+| 卷域划分 | LPT 均衡结果表（6 卷域组，卷为不可分单元） | 008-1 |
 | 台账 | `changelog.duckdb`＋批次台账 | 各组 |
 | 质量评分 | `quality_score`（六维＋Q＋评审批号） | 008-2／3 |
 | 身份层 | `target_identity`（uid／path／title 版本／alias） | 008-1 |
@@ -43,19 +47,15 @@
 | 长期工具 | `rust/crates/claimaudit`（Rust，unsafe forbid） | 008-1 起 |
 | 形式层 | `axiomatic/`（Alloy 模型、收据、证书） | 008-1 |
 
-## 三、七组契约与依赖
+## 三、八组契约与依赖（A 卷域综合组，v1.3 合并版）
 
 | 组 | 输入 | 输出（契约） | 依赖 | 波次 |
 | -- | ---- | ------------ | ---- | ---- |
-| 008-1 基座与判据 | `outline.txt`、磁盘树、两库 schema | `target_set`、`criteria_dict` v0、六表 schema | 无 | Wave 0 |
-| 008-2 claim 判定 | `target_set`、`criteria_dict` v0 | `slot_assignment`、`quarantine_claim_008` | 008-1 | Wave 1 |
-| 008-3 释疑复核 | `target_set`、`criteria_dict` v0 | `doubt_review_008` | 008-1 | Wave 1 |
-| 008-4 交叉关联 | `target_set`、`mapping.duckdb`、reference 映射表 | `doubt_claim_link`、`source_chapter` 归一表 | 008-1 | Wave 1 |
-| 008-5 原始库对账 | 六表 schema、`raw_source`、本地原件 | `source_reconciliation` | 008-1 | Wave 1 |
-| 008-6 口径归一 | 两库 schema_meta | schema 差异清单＋归一 ADR | 无 | Wave 1 |
-| 008-7 大纲纠正 | 2／3／5 结论 | 大纲改动＋九件门禁证据 | 008-2／3／5 | Wave 2 |
+| 008-1 基座与判据 | `outline.txt`、磁盘树、两库 schema、162 S0 台账 | `target_set`、`target_identity`、`criteria_dict` v0、六表 schema、`claimaudit`、公理化、**全局 `slot_assignment` v0（claim 归卷）** | 无 | Wave 0／0.5 |
+| 008-2—008-7 卷域综合组（各约 12—13 卷） | `target_set`、判据 v0、`slot_assignment` v0（本卷域）、162 台账 | 本卷域：`slot_assignment` 精判、`doubt_review_008`、`source_reconciliation`、骨架填充（`filled`／`closed`）、`title_version`／`alias`、`fill_link` | 008-1 | Wave 1 |
+| 008-8 收尾 | 2—7 全量自我复核结论 | 总验收闸门判决、硬删台账、证书、checklist | 2—7 | Wave 2 |
 
-**契约铁律**：组间只经六表与台账通信，不直接读写他组中间文件；`target_id` 与 `criteria` 版本号写入每一行，保证可复现。
+**契约铁律**：组间只经六表、`target_set`、判据版本与卷域划分表通信，不直接读写他组中间文件；`target_id`／`target_uid` 与判据版本号写入每一行，保证可复现；卷为不可分单元，同卷章不跨组，卷域按 LPT 均衡冻结。
 
 ## 三之二 质量评价体系与逐条人工工作流
 
@@ -66,13 +66,14 @@
 - **既有复核**：`resolved`／`supported`／`rejected`／归档结论一律重评（FR-018）；差异单列裁定清单，不静默沿用旧结论。
 - **报表**：每批六维均分、Q 分布、四态计数、一致率、误判抽检；全库质量趋势。
 
-## 四、并行波次
+## 四、并行波次（A 卷域综合组）
 
-- **Wave 0（短串行，1 组）**：008-1 发布 `target_set` v0 与 `criteria_dict` v0，冻结身份层 `target_identity`（uid 不可变、path／title 可变、alias 表）与 `fill_link`，六表 schema 冻结（含索引与主键），并完成写库门禁基线。
-- **Wave 1（5 组并行）**：008-2／3／4／5／6 同时开跑；008-2 与 008-5 以 `claim_id` 异步连接，互不等待。
-- **Wave 2（收口）**：008-7 依前置结论执行大纲纠正与一一对应校验；008-1 判据升 v1 并按新判据增量复跑差异集。
+- **Wave 0（短串行，008-1）**：发布 `target_set` v0、`criteria_dict` v0，冻结身份层 `target_identity`（uid 不可变、path／title 可变、alias 表）与 `fill_link`，六表 schema 冻结（含索引与主键），完成写库门禁基线；导入 162 的 S0 状态机与 P0 前置。
+- **Wave 0.5（008-1，全局批）**：`claimaudit` 批量语义匹配，产 `slot_assignment` v0（claim→卷／节归卷；49.8 万分批），为卷域分区提供前提。
+- **Wave 1（六卷域组并行，008-2—008-7）**：各卷域组对本卷域端到端执行（claim 精判→疑库→对账→骨架填充 P1—P5→子节改题）；claim 与对账以 `claim_id` 异步连接，互不等待；每组建内全量自我复核后交付。
+- **Wave 2（收口，008-8）**：007 交叉复验 1-7、总验收闸门、硬删批次、证书重签、checklist 收口；008-1 判据升 v1 并对差异集增量复跑。
 
-**一一对应闸门（FR-021）**：收口前跑 `audit_target_identity` 与 `claimaudit verify-links`，判据为：无双向多映射、无幽灵／漏登、无重复哈希链接、拒斥与出让待定零入纲。该设计已由 `axiomatic/` 公理化计算（`correspondence.als`）验证通过。
+**一一对应闸门（FR-021）**：收口前跑 `audit_target_identity` 与 `claimaudit verify-links`，判据为：无双向多映射、无幽灵／漏登、无重复哈希链接、拒斥与出让待定零入纲；骨架清零与改题一致。该设计由 `axiomatic/` 公理化计算（`correspondence.als`，v2.0 合并域重算）验证。
 
 ## 五、门禁计划
 

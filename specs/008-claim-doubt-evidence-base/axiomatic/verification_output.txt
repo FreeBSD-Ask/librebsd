@@ -1,47 +1,12 @@
-# 008 公理化计算输出（Alloy 6.2.0 / SAT4J / Java 25.0.5.1）
+008 v2.0 合并域公理化重算输出 (Alloy 6.2.0 / SAT4J / Java 25)
+generated_at: 2026-12-02T08:41:24.479138+08:00
+domain: claim+疑库+05大纲骨架填充+子节改题+卷域划分（合并 Task 8.2/8.3）
 
-生成：2026-12-02。模型：`axioms008.als`、`correspondence.als`、`correspondence_buggy.als`、`title_key_unsat.als`。
-判读口径：check 的 UNSAT＝断言成立（hold）；check 的 SAT＝找到反例（violation，探测用）；run 的 SAT＝可达（reachable）；run 的 UNSAT＝不可满足（unreachable）。
+axioms008.als  sha256=a5677e99451649ac…  cmds=12 hold=4 viol=2 reachable=6 unreachable=0
+correspondence.als  sha256=80cc0c7ee36c1c85…  cmds=9 hold=6 viol=0 reachable=3 unreachable=0
+correspondence_buggy.als  sha256=a081399ba2f4ca6e…  cmds=4 hold=0 viol=4 reachable=0 unreachable=0
+title_key_unsat.als  sha256=d66df9a2900602de…  cmds=1 hold=0 viol=0 reachable=0 unreachable=1
 
-## 一、逐条结果
+TOTAL cmds=26 hold=10 expected_violations=6 reachable=9 unreachable=1 MISMATCH=0
 
-| 模型 | 命令 | 类型 | 结果 | 预期 | 判读 |
-| ---- | ---- | ---- | ---- | ---- | ---- |
-| axioms008 | Exhaustive | check | hold | hold | 五态穷尽成立 |
-| axioms008 | Disjoint | check | hold | hold | 五态互斥成立 |
-| axioms008 | QualifiedSound | check | hold | hold | 合格必满足四条件与 Q20≥80 |
-| axioms008 | RejectedSound | check | hold | hold | 拒斥必为硬失败 |
-| axioms008 | ConjunctsImplyQ | check | violation | violation | 四条件不足推 Q≥80（缺口 G2） |
-| axioms008 | OldFourExhaustive | check | violation | violation | 旧四态不穷尽（缺口 G1） |
-| axioms008 | gapWitness | run | reachable | reachable | 精确见证：T4/E4/A1/F4/P1/L5 → Q20=67 |
-| axioms008 | run$7—run$11 | run | reachable | — | 五态各自可达 |
-| correspondence | UidUnique | check | hold | hold | uid 唯一 |
-| correspondence | Bijective | check | hold | hold | 一一映射 |
-| correspondence | NoGhost | check | hold | hold | 无幽灵填充 |
-| correspondence | NoUnlogged | check | hold | hold | 无漏登填充 |
-| correspondence | NoRejectedUsed | check | hold | hold | 拒斥不入纲 |
-| correspondence | NoDupLink | check | hold | hold | 同内容哈希不重复链接 |
-| correspondence | titleCollision | run | reachable | reachable | 两目标可同名而 uid 不同（题名非键） |
-| correspondence | retitleKeepsLink | run | reachable | reachable | 改题后链接仍成立 |
-| correspondence | someLink | run | reachable | reachable | 一一对应非空 |
-| correspondence_buggy | OneClaimPerTarget | check | violation | violation | 多对多可被探测 |
-| correspondence_buggy | OneTargetPerClaim | check | violation | violation | 反向多对多可被探测 |
-| correspondence_buggy | NoGhost | check | violation | violation | 幽灵填充可被探测 |
-| correspondence_buggy | NoDupHash | check | violation | violation | 重复链接可被探测 |
-| title_key_unsat | run | run | unreachable | unreachable | 题名为键无法表示同名子节（设计被否证） |
-
-合计 26 条命令：成立 10、预期反例 6、可达 9、不可满足 1；MISMATCH＝0。
-
-## 二、关键反例
-
-- **G1 旧四态不穷尽**：存在条目不属于 合格／待补证据／出让待定／拒斥 任何一态。
-- **G2 四条件不足推 Q**：T=4、E=4、F=4、L=5 时 Q20 仍可低于 80（低 A、P 拖累），故 Q 必须作为独立合取项。
-- **G5 精确见证**：T=4、E=4、A=1、F=4、P=1、L=5 → Q20＝5×4+5×4+3×1+3×4+2×1+2×5＝67＜80；该条目旧四态无归属，新五态归 NEEDS_COMPLETION。
-- **题名为键被否证**：当两个不同子节同名时，题名唯一键模型不可满足；故链接必须键于不可变 uid。
-
-## 三、结论
-
-- 判定系统：新增第五态 `NEEDS_COMPLETION` 后，穷尽与互斥均成立；合格与拒斥的可靠性成立。
-- 对应关系：在 uid 键、lone 双约束、幽灵与漏登双向约束、哈希去重下，一一对应成立。
-- 反例模型证明：多对多、幽灵填充、重复链接、题名为键均可被探测或否证。
-- 判定：PASS（全部预期命中，无未解释失败）。
+VERDICT: PASS
