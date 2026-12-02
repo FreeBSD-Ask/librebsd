@@ -185,7 +185,7 @@
 | 装配产物结构（增删卷章、改口径、改述评挂靠、重编号） | `audit_index_structure.py` | `流程规则/06-门禁体系.md`“目录页与文档门禁判据索引” | 第七件 |
 | 内容源 `outline.txt` 章结构或改号 | `audit_renumber_guard.py`、`audit_silent_loss_guard.py` | `流程规则/05-目录页与重构2026.md`“改号同源守卫”“重构静默丢失守卫” | 第十七／二十件 |
 | 注文、分工注、`catalog.json` 的 refs | `audit_note_xref.py`、`xref_audit.py` | `流程规则/06-门禁体系.md`“目录页与文档门禁判据索引” | 第十四／五件 |
-| 向 `05-卷册大纲/` 写回证据等级标注块 | `audit_evidence_level_labels.py` | `流程规则/06-门禁体系.md`“目录页与文档门禁判据索引” | 第六件 |
+| 向 `05-卷册大纲/` 写回证据等级标注块 | `dbtool evidence-labels`（原 `audit_evidence_level_labels.py` 已退役） | `流程规则/06-门禁体系.md`“目录页与文档门禁判据索引” | 第六件 |
 | 改动 `05-卷册大纲/` 的 BEGIN/END 标记（常备） | `audit_anchor_pair_order.py` | `TD-022-成对锚处置判据书.md` §四 D4、§十 | 第三十四件 |
 | 改动 `05-卷册大纲/` 内容或入纲写入后（常备） | `audit_outline_dup.py` | `流程规则/06-门禁体系.md`“大纲重复锚与重复块门禁” | 第三十五件 |
 | 写／改 `DOC_MINE` 补证块、补证台账或例外台账状态后 | `audit_supplement_chain.py`（`--selftest` → `--check`） | `DOC_MINE补证块格式规则.md` §八（D1—D6） | 第四十三件 |

@@ -12,6 +12,7 @@ mod cache;
 mod catalog;
 mod contract;
 mod duck;
+mod evidence_labels;
 mod lock;
 mod migrate;
 mod paths;
@@ -67,6 +68,12 @@ enum Cmd {
         /// 目标库；缺省 04-现代研究文献/historical_claims.duckdb
         #[arg(long)]
         db: Option<String>,
+    },
+    /// 第六件门禁：大纲注入块「证据等级」标注审计（只读）
+    EvidenceLabels {
+        /// 附错标明细（前 40 条）
+        #[arg(long)]
+        verbose: bool,
     },
     /// 生成逐库 schema 契约
     Contract {
@@ -185,6 +192,10 @@ fn run(cli: Cli) -> Result<ExitCode> {
         }
         Cmd::Anchors { outline, db } => {
             let code = anchors::run(&root, outline.as_deref(), db.as_deref())?;
+            Ok(ExitCode::from(code as u8))
+        }
+        Cmd::EvidenceLabels { verbose } => {
+            let code = evidence_labels::run(&root, verbose)?;
             Ok(ExitCode::from(code as u8))
         }
         Cmd::Contract { db, all, write } => {

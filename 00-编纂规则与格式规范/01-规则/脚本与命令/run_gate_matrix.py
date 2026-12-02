@@ -88,7 +88,7 @@ GATES = [
     ("outline_dup", "G5", [PY, p("audit_outline_dup.py")], REPO, 900),
     ("outline_landing", "G5", [PY, p("audit_outline_landing.py")], REPO, 900),
     ("anchor_resolution", "G5", [DBTOOL, "anchors"], REPO, 480),
-    ("evidence_labels", "G5", [PY, p("audit_evidence_level_labels.py")], REPO, 900),
+    ("evidence_labels", "G5", [DBTOOL, "evidence-labels"], REPO, 900),
     ("subsection_design", "G5", [PY, p("audit_subsection_design.py")], REPO, 480),
     ("title_consistency", "G5", [PY, p("audit_title_consistency.py"), "--check"], REPO, 480),
     ("title_term_forms", "G5", [PY, p("audit_title_term_forms.py")], REPO, 480),
