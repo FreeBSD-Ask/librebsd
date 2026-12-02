@@ -30,7 +30,7 @@ path	category	size_kb	connects	write_hits	priority	status	superseded_by	doc
 00-编纂规则与格式规范/01-规则/脚本与命令/podcast_db_final_sync.py	fixed_script	9.8	Y	Y	P2	retired	历史工具，2026-12-02 删除	播客两库 SQLite → DuckDB 收尾脚本（2026-08-26 登记，流程规则.md“播客库收尾流程”执行工具）
 00-编纂规则与格式规范/01-规则/脚本与命令/register_waterlock.py	fixed_script	31.5	Y	Y	P0	superseded	dbtool lock（2026-12-01 删除）	register 跨会话水位锁（water-level lock）——2026-10-16 立，H3 线用。
 00-编纂规则与格式规范/01-规则/脚本与命令/sqlite12_to_duckdb_20260825.py	fixed_script	8.2	Y	Y	P2	retired	历史一次性转换，2026-12-02 删除	12 个 SQLite 数据库 → DuckDB 转换脚本（2026-08-25 用户决策）
-00-编纂规则与格式规范/01-规则/脚本与命令/sqlite2duckdb.py	fixed_script	16.5	Y	Y	P2	pending		SQLite → DuckDB 转换、优化与主存储层管理脚本（固定脚本）
+00-编纂规则与格式规范/01-规则/脚本与命令/sqlite2duckdb.py	fixed_script	16.5	Y	Y	P2	retired	dbtool verify-db／optimize（2026-12-03 实现）	SQLite → DuckDB 转换、优化与主存储层管理脚本（固定脚本）
 00-编纂规则与格式规范/01-规则/脚本与命令/task82_s1_crosscheck.py	fixed_script	10.2	Y	N	P2	exempt	exempt:Task8.2 G1-S1交叉复核，线专属	Task 8.2 · G1-S1：V01–V10 四库交叉复核，产出逐卷「库内可用未用」清单。
 00-编纂规则与格式规范/01-规则/脚本与命令/tuhs_wiki_crawl.py	fixed_script	115.6	Y	Y	P2	exempt	exempt:TUHS Wiki抓取线专属，115KB复杂管线	TUHS Wiki 全量抓取、Markdown 归一与入库（tuhs_wiki_crawl.py）。
 00-编纂规则与格式规范/01-规则/脚本与命令/verify_tuhs_wiki.py	fixed_script	85.6	Y	Y	P1	exempt	exempt:TUHS Wiki验证线专属，85KB复杂管线	TUHS Wiki 史料库 V1–V12 完整性与保真验证（verify_tuhs_wiki.py）。

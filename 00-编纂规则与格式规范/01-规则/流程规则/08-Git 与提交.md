@@ -30,7 +30,7 @@
 
 7. **去重写入 DuckDB**：`rows = [r for r in rows if r[0] not in existing]`（用步骤 5 的已有哈希集合过滤），`BEGIN TRANSACTION` → `INSERT INTO commits (...) VALUES (...)` → `COMMIT`。**2.0.0 能力前提（2026-10-24 实测）**：`ALTER TABLE … ADD UNIQUE` 已支持，`INSERT OR IGNORE` 仅在目标表具备 UNIQUE／PRIMARY KEY 约束时可用；`commits` 表现状无唯一约束，故去重仍走应用层反连接。“1.5.5 不支持”的旧表述已废止。要改成约束式写入，应先测存量重复、补约束并走 ADR，不应直接改代码。最后 `UPDATE repos SET commit_count=?, latest_commit_date=? WHERE repo_name=?`。
 
-8. **优化**：该库全部仓库更新完成后，执行 `sqlite2duckdb.py --optimize --db <name>`（刷新 ART 索引 + CHECKPOINT + ANALYZE + manifest），确保后续查询走索引加速。
+8. **优化**：该库全部仓库更新完成后，执行 `dbtool optimize --db <name>`（刷新 ART 索引 + CHECKPOINT + ANALYZE + manifest），确保后续查询走索引加速。
 
 **状态与断点续跑**：`script/_git_update_duckdb_state.jsonl` 记录每条 (db, repo) 的执行状态（ok/uptodate/error/skip），脚本重启时自动跳过已完成项，仅重试 error 项。
 

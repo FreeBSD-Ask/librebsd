@@ -12,6 +12,7 @@ mod cache;
 mod catalog;
 mod contract;
 mod db_report;
+mod db_tools;
 mod duck;
 mod evidence_labels;
 mod export_catalog;
@@ -159,6 +160,21 @@ enum Cmd {
     Cache {
         #[command(subcommand)]
         cmd: cache::Cmd,
+    },
+    /// 主存储层逐表行数校验（替代 sqlite2duckdb.py --verify；归档态比 manifest）
+    VerifyDb {
+        /// 只查一个库
+        #[arg(long)]
+        db: Option<String>,
+        /// 状态清单（替代 --list）
+        #[arg(long)]
+        list: bool,
+    },
+    /// 主存储层优化：CHECKPOINT＋ART 索引＋ANALYZE＋manifest（替代 --optimize）
+    Optimize {
+        /// 只优化一个库
+        #[arg(long)]
+        db: Option<String>,
     },
     /// 清理孤立的 WAL/SHM 残留文件（替代 clean_wal.py；默认 dry-run）
     WalClean {
@@ -321,6 +337,25 @@ fn run(cli: Cli) -> Result<ExitCode> {
         Cmd::Cache { cmd } => {
             let code = cache::run(&root, cmd)?;
             Ok(ExitCode::from(code as u8))
+        }
+        Cmd::VerifyDb { db, list } => {
+            let mut a: Vec<String> = Vec::new();
+            if let Some(d) = db {
+                a.push("--db".to_string());
+                a.push(d);
+            }
+            if list {
+                a.push("--list".to_string());
+            }
+            db_tools::verify(&root, &a)
+        }
+        Cmd::Optimize { db } => {
+            let mut a: Vec<String> = Vec::new();
+            if let Some(d) = db {
+                a.push("--db".to_string());
+                a.push(d);
+            }
+            db_tools::optimize(&root, &a)
         }
         Cmd::WalClean { apply } => {
             let mut a = vec!["--root".to_string(), root.display().to_string()];

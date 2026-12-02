@@ -19,7 +19,7 @@ BASE = r"d:\librebsd"
 CODE = os.path.join(BASE, "03-原始史料库", "01-代码仓库史料")
 STATE = os.path.join(BASE, "script", "_git_update_duckdb_state.jsonl")
 LOG = os.path.join(BASE, "script", "_duckdb_sync_log.jsonl")
-FIXED = os.path.join(BASE, "00-编纂规则与格式规范", "01-规则", "脚本与命令", "sqlite2duckdb.py")
+FIXED = os.path.join(BASE, "00-编纂规则与格式规范", "01-规则", "脚本与命令", "rust", "target", "release", "dbtool.exe")
 BACKUP_ROOT = os.path.join(BASE, "12-数据库备份")
 GH = "https://github.com"
 AP = "apple-oss-distributions"
@@ -222,7 +222,7 @@ def update_repo(db, repo, url, dk):
 
 def optimize_db(db):
     """调用固定脚本优化（索引 + ANALYZE + manifest）"""
-    r = subprocess.run([sys.executable, FIXED, "--optimize", "--db", db],
+    r = subprocess.run([FIXED, "optimize", "--db", db],
                        capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=BASE)
     for line in (r.stdout + r.stderr).strip().splitlines()[-3:]:
         log("  | " + line)
