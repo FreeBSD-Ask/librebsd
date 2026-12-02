@@ -58,9 +58,9 @@
     "built_at": "2026-12-02T11:10:11.049559+08:00"
   },
   "quality_rubric": {
-    "sha256": "5eb74f10d7006affed73b367101ce3887274d03d38a913d34ad6280441ca887b",
-    "version": "v2",
-    "bound_at": "2026-12-02T11:19:03.040549+08:00"
+    "sha256": "501fb0e8b0bcd38731ee9ec85a7d28541c5a18e2567e7965694bc55650b5baca",
+    "version": "v2.1",
+    "bound_at": "2026-12-02T11:51:49.140780+08:00"
   },
   "corpus": {
     "historical_claims.duckdb": {

@@ -1,4 +1,4 @@
-# 验收检查点：claim 库与释疑库证据基座重建＋大纲填充（008，v3.0 可追溯双射版）
+# 验收检查点：claim 库与释疑库证据基座重建＋大纲填充（008，v3.1 十二组版）
 
 **规格**：`specs/008-claim-doubt-evidence-base/spec.md`
 **任务**：`specs/008-claim-doubt-evidence-base/tasks.md`
@@ -37,16 +37,16 @@
 - [ ] Check 108：`target_uid` 唯一且不可变；`title`／`path` 变更不改 uid；同版本 `target_set` 与 `target_identity` 行集一一对应（来源：FR-022）
 - [ ] Check 109：`fill_link` 为 claim_id 唯一、target_uid 可多（≤12 块），含 filled 与审计戳（来源：FR-021）
 - [ ] Check 110：导入 162 S0 状态机与 P0 前置，`closed`／`surplus` 台账对齐（来源：FR-025、FR-027）
-- [ ] Check 111：卷域划分表冻结，6 组卷域覆盖 75 卷、互斥、卷不跨组、LPT 均衡（来源：FR-014、FR-024）
+- [ ] Check 111：卷域划分表冻结，10 组卷域覆盖 75 卷、互斥、卷不跨组、LPT 均衡（来源：FR-014、FR-024）
 - [ ] Check 112：全局初判归卷 100% 覆盖 49.8 万 claim（赋卷或入出范围候选），无静默跳过（来源：FR-024、NFR-001）
 - [ ] Check 113：合并域公理化 PASS，`certificate.json` 与模型哈希一致，mismatch 0（来源：FR-028）
 - [x] Check 114：Lean v3.0 已移植并 `lake build` 7 jobs success，工具链与文件哈希入证书（来源：FR-023、FR-028）
 - [ ] Check 115：`doubt_claim_link` schema 与 `outline_path` 归一规则冻结（来源：FR-006）
 - [ ] Check 116：两库 `schema_meta`／字段口径／证据等级／命名／`claim_type` 统一并登记，改 schema 有 ADR（来源：FR-009）
 - [ ] Check 117：元数据路由与语义精化两段产出 v0a／v0b，49.8 万 100% 赋卷或入出范围候选（来源：FR-003、FR-024）
-- [ ] Check 118：卷域划分按 claim 数等量，六组负载极差 ≤1.15，卷不跨组（来源：FR-014、FR-024）
+- [ ] Check 118：卷域划分按 claim 数等量，十组负载极差 ≤1.15，卷不跨组（来源：FR-014、FR-024）
 
-## 3. 卷域综合组标准包（008-2—008-7）
+## 3. 卷域综合组标准包（008-2—008-11）
 
 - [ ] Check 301：本卷域 claim 有且仅有 `slot_assignment`，五态计数＝总数（来源：FR-003、FR-024）
 - [ ] Check 302：本卷域每 rows 含 `criteria` 版本与 `target_set` 版本（来源：NFR-002）
@@ -75,9 +75,9 @@
 - [ ] Check 325：入纲块正文（素材叙述与引文，不含题注与文献）≥1 200 字，且 ≥2 段完整长引文（来源：FR-031）
 - [ ] Check 326：全量评审、按 claim 数等量拆分、无抽样替代；每批有分维 Kappa（来源：FR-017、NFR-011）
 
-## 4. 008-8 收尾
+## 4. 008-12 收尾
 
-- [ ] Check 401：交叉复验 1-7 全量自我复核，FAIL 已退回补正（来源：FR-024）
+- [ ] Check 401：交叉复验 1—11 全量自我复核，FAIL 已退回补正（来源：FR-024）
 - [ ] Check 402：总闸门——五态 100% 覆盖、可填充集 100% 可追溯、可追溯双向闭合（来源：FR-021）
 - [ ] Check 403：硬删批次有备份槽与逐条台账（来源：FR-004、FR-015）
 - [ ] Check 404：全库 `skeleton`＝0、改题与 alias 一致性终检通过（来源：FR-025、FR-026）
