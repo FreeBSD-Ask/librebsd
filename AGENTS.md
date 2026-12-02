@@ -206,7 +206,7 @@
 | 改 `src/js` 行为源或 `doc.js`（常备） | `audit_js_blockscope.py` | `流程规则/06-门禁体系.md`“目录页与文档门禁判据索引” | 第二十三件 |
 | 新增／改动任何 `.md`（常备） | `audit_md_quote_glyphs.py` | `流程规则/06-门禁体系.md`“直角引号清零门禁” | 第二十四件 |
 | 新增／改动 `05-卷册大纲/` 树内 `.md`（常备） | `audit_md_bold_spacing.py` | `流程规则/06-门禁体系.md`“Markdown 加粗空格门禁” | 第二十八件 |
-| 人物库任何写入 | `audit_person_bio_integrity.py` | `流程规则/05-目录页与重构2026.md`“人物库语义完整性门禁” | 第十五件 |
+| 人物库任何写入 | `dbtool person-bio`（原 `audit_person_bio_integrity.py` 已退役） | `流程规则/05-目录页与重构2026.md`“人物库语义完整性门禁” | 第十五件 |
 | `provenance_history` 任何写入 | `audit_provenance_dupes.py` | `流程规则/06-门禁体系.md`“审计表完整性门禁” | 数据库类 |
 | 任何批量写库（受控修库／register／批量导入） | `dbtool audit guard --db <库名>`＋`rotate_guard_state.py pre/post` | `流程规则/07-数据库与数据层.md`“写库门禁与全库健康哨兵” | 写库门禁 |
 | register 写库 | `dbtool lock probe → acquire → register → release`（Rust；Python 锁脚本为历史兼容） | `流程规则/07-数据库与数据层.md`“写库门禁与全库健康哨兵” | 写库门禁 |

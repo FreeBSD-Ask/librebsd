@@ -16,6 +16,7 @@ mod evidence_labels;
 mod lock;
 mod migrate;
 mod paths;
+mod person_bio;
 mod raw;
 mod registry;
 
@@ -75,6 +76,8 @@ enum Cmd {
         #[arg(long)]
         verbose: bool,
     },
+    /// 第十五件门禁：人物库语义完整性（person_bio_research 四判据；只读）
+    PersonBio,
     /// 生成逐库 schema 契约
     Contract {
         #[arg(long)]
@@ -196,6 +199,10 @@ fn run(cli: Cli) -> Result<ExitCode> {
         }
         Cmd::EvidenceLabels { verbose } => {
             let code = evidence_labels::run(&root, verbose)?;
+            Ok(ExitCode::from(code as u8))
+        }
+        Cmd::PersonBio => {
+            let code = person_bio::run(&root)?;
             Ok(ExitCode::from(code as u8))
         }
         Cmd::Contract { db, all, write } => {

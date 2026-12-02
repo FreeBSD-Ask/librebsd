@@ -1,4 +1,5 @@
 path	ext	bytes	as_of	date_asof	date_source	age_days	ttl	tracked	purpose
 script/_008_alloy_summary.py	.py	2634	2026-12-02	2026-12-02	mtime-suspect	-1	unknown	false	一次性汇总 Alloy 收据（008 公理化计算）。临时工具：script/ 不入库。
+script/_ddj_build_cuj0017_20261202.py	.py	12261	2026-12-02	2026-12-02	filename	0	fresh	false	batch_cuj_0017 判读结果纯数据（主会话自判，6 篇）。python 本文件 > results/batch_cuj_0017.jsonl
 script/regenerate_cert_008.py	.py	6189	2026-12-02	2026-12-02	mtime-suspect	-1	unknown	false	临时：008 合并域（v2.0）重跑公理化后，重算模型/语料哈希并再生 certificate.json 与 verification_output.txt。
 script/verify_alloy_008.py	.py	2488	2026-12-02	2026-12-02	mtime-suspect	-1	unknown	false	临时：解析 Alloy exec 的 receipt.json，按命令类型判定 hold/violation/reachable/unreachable。

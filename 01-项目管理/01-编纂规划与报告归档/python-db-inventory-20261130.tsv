@@ -8,7 +8,7 @@ path	category	size_kb	connects	write_hits	priority	status	superseded_by	doc
 00-编纂规则与格式规范/01-规则/脚本与命令/audit_evidence_level_labels.py	fixed_script	4.3	Y	N	P1	retired	dbtool evidence-labels (rust/crates/dbtool/src/evidence_labels.rs)	大纲注入块「证据等级」门禁（2026-09-14 立，第六件改后必跑门禁）
 00-编纂规则与格式规范/01-规则/脚本与命令/audit_fixture_freshness.py	fixed_script	44.3	Y	Y	P1	pending		audit_fixture_freshness.py —— 第十三件门禁：测试夹具新鲜度。
 00-编纂规则与格式规范/01-规则/脚本与命令/audit_mail2d_batch.py	fixed_script	44.4	Y	Y	P1	pending		audit_mail2d_batch.py —— 第三十一件门禁：mail2d 批次收口对账。
-00-编纂规则与格式规范/01-规则/脚本与命令/audit_person_bio_integrity.py	fixed_script	5.3	Y	Y	P1	pending		第十五件·人物库语义完整性门禁（2026-10-06 立，120 批 ★4）。
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_person_bio_integrity.py	fixed_script	5.3	Y	Y	P1	retired	dbtool person-bio (rust/crates/dbtool/src/person_bio.rs)	第十五件·人物库语义完整性门禁（2026-10-06 立，120 批 ★4）。
 00-编纂规则与格式规范/01-规则/脚本与命令/audit_provenance_dupes.py	fixed_script	18.3	Y	Y	P1	pending		provenance_history 审计表完整性门禁（数据库层，独立计数）。
 00-编纂规则与格式规范/01-规则/脚本与命令/audit_supplement_chain.py	fixed_script	31.6	Y	Y	P1	pending		audit_supplement_chain.py — DOC_MINE 补证链门禁（第四十三件，2026-11-10 立）
 00-编纂规则与格式规范/01-规则/脚本与命令/backup_databases.py	fixed_script	31.7	Y	Y	P0	superseded	dbtool backup	数据库常设备份与轮换脚本（固定脚本）——DuckDB 适配版（2026-08-25 修订）
@@ -18,7 +18,7 @@ path	category	size_kb	connects	write_hits	priority	status	superseded_by	doc
 00-编纂规则与格式规范/01-规则/脚本与命令/clean_wal.py	fixed_script	2.3	N	N	P2	pending	dbtool wal-clean（待实现）	清理所有WAL/SHM残留，恢复数据库写入能力
 00-编纂规则与格式规范/01-规则/脚本与命令/cleanup_duplicates_and_errors.py	fixed_script	26.3	Y	Y	P2	pending		重复与错误文档清理（DuckDB 主存储层版；TD-029 偿还件）。
 00-编纂规则与格式规范/01-规则/脚本与命令/dbtool.py	fixed_script	12.4	Y	Y	P0	superseded	rust dbtool	dbtool v0：数据库登记、契约、审计、备份与迁移的唯一入口。
-00-编纂规则与格式规范/01-规则/脚本与命令/dual_marker_registry.py	fixed_script	4.6	Y	Y	P2	pending		
+00-编纂规则与格式规范/01-规则/脚本与命令/dual_marker_registry.py	fixed_script	4.6	Y	Y	P2	retired	历史一次性（T008 登记已完成）；2026-12-02 删除	
 00-编纂规则与格式规范/01-规则/脚本与命令/export_catalog_data.py	fixed_script	9.2	Y	N	P1	pending		export_catalog_data.py — 目录页数据层派生器（catalog-recon 线，2026-11-21 立；v2 同日）。
 00-编纂规则与格式规范/01-规则/脚本与命令/git_update_duckdb_20260818.py	fixed_script	12.6	Y	Y	P2	pending		git 增量更新直接写入 DuckDB 主库（15 登记库，规则：不经过 SQLite 中转）
 00-编纂规则与格式规范/01-规则/脚本与命令/mail2d_batch_dump.py	fixed_script	5.3	Y	N	P2	pending		邮件线通用批 dump（沿用本线 _gen_*_b*_survey.py 的 MAILDB/BATCH_OFF 口径）。
