@@ -83,7 +83,7 @@ NotImplementedException: Only version 1 of the Variant encoding scheme is suppor
 
 | 能力 | 落点 | 处置 |
 | ---- | ---- | ---- |
-| `MERGE INTO` | `_full_ingest_all.py` 的判重写入 | 采用 |
+| `MERGE INTO` | `dbtool ingest-all`（2026-12-03 Rust 化，替代 `_full_ingest_all.py`）的判重写入 | 采用 |
 | 数据修改 CTE | `cleanup_duplicates_and_errors.py::execute_deletion` | 采用 |
 | `RETURNING` | 上述两处 | 采用 |
 | `VARIANT`／`variant_*` | 无落点 | 不采用 |
@@ -91,7 +91,7 @@ NotImplementedException: Only version 1 of the Variant encoding scheme is suppor
 
 ### 4.1 采用项：MERGE INTO
 
-`_full_ingest_all.py` 现行判重是应用层 `WHERE NOT EXISTS` 子查询（其表无 PRIMARY KEY／UNIQUE，`INSERT OR IGNORE` 在无约束表上会抛 Binder Error）。改造为 `MERGE INTO … WHEN NOT MATCHED THEN INSERT` 后，判重与写入合并为一条语句，`--dry-run` 与实写的判据口径可共用同一段 SQL，二跑幂等由 2.1 的实测结果兜底。改造**不涉及表结构变更**，不加唯一约束。
+（**2026-12-03 更新**：该脚本已 Rust 化为 `dbtool ingest-all`，下述 MERGE 改造语义原样继承。）`_full_ingest_all.py` 现行判重是应用层 `WHERE NOT EXISTS` 子查询（其表无 PRIMARY KEY／UNIQUE，`INSERT OR IGNORE` 在无约束表上会抛 Binder Error）。改造为 `MERGE INTO … WHEN NOT MATCHED THEN INSERT` 后，判重与写入合并为一条语句，`--dry-run` 与实写的判据口径可共用同一段 SQL，二跑幂等由 2.1 的实测结果兜底。改造**不涉及表结构变更**，不加唯一约束。
 
 ### 4.2 采用项：数据修改 CTE
 

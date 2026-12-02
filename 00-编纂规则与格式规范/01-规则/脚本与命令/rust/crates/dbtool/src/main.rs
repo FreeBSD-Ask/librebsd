@@ -19,6 +19,7 @@ mod evidence_labels;
 mod export_catalog;
 mod fixture_check;
 mod fill_fulltext;
+mod ingest_all;
 mod lock;
 mod migrate;
 mod paths;
@@ -222,6 +223,24 @@ enum Cmd {
         /// 只比对 persons／refs 段，不写盘
         #[arg(long)]
         check: bool,
+    },
+    /// 全量入库：03-文献下载 下未入库文件（替代 _full_ingest_all.py）
+    IngestAll {
+        /// 只扫描判重，不写库
+        #[arg(long)]
+        dry_run: bool,
+        /// 本批最多入库件数，0＝不限
+        #[arg(long, default_value_t = 0)]
+        limit: usize,
+        /// 目标 DuckDB 路径；缺省主库（验收请指向临时副本）
+        #[arg(long)]
+        db: Option<String>,
+        /// 下载根目录；缺省 04-现代研究文献/03-文献下载（沙箱用）
+        #[arg(long)]
+        base_dir: Option<String>,
+        /// 库内相对路径解析根；缺省仓库根（沙箱场景）
+        #[arg(long)]
+        resolve_root: Option<String>,
     },
     /// 第十三件门禁：测试夹具新鲜度（替代 audit_fixture_freshness.py 默认面）
     FixtureCheck {
@@ -447,6 +466,33 @@ fn run(cli: Cli) -> Result<ExitCode> {
             wal_clean::run(&a)
         }
         Cmd::ExportCatalog { check } => export_catalog::run(&root, check),
+        Cmd::IngestAll {
+            dry_run,
+            limit,
+            db,
+            base_dir,
+            resolve_root,
+        } => {
+            let mut a: Vec<String> = Vec::new();
+            if dry_run {
+                a.push("--dry-run".to_string());
+            }
+            a.push("--limit".to_string());
+            a.push(limit.to_string());
+            if let Some(d) = db {
+                a.push("--db".to_string());
+                a.push(d);
+            }
+            if let Some(b) = base_dir {
+                a.push("--base-dir".to_string());
+                a.push(b);
+            }
+            if let Some(r) = resolve_root {
+                a.push("--resolve-root".to_string());
+                a.push(r);
+            }
+            ingest_all::run(&root, &a)
+        }
         Cmd::FixtureCheck {
             tests_dir,
             outline,
