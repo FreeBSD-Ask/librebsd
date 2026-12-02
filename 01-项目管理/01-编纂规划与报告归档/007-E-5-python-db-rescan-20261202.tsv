@@ -1,0 +1,26 @@
+# E-5 库存重扫证据（2026-12-02）
+# 重扫命令：grep -rlE "^[[:space:]]*(import duckdb|from duckdb)" 00-编纂规则与格式规范/01-规则/脚本与命令/ | grep -v __pycache__ | grep -v .mimosa
+# 命中 22 件；分类：A=Rust化（5）、B=Rust化（4）、C=豁免或CLI化（12）、ADR豁免（1）
+path	class	action	superseded_by_or_exempt_reason
+00-编纂规则与格式规范/01-规则/脚本与命令/_longline_status.py	A	Rust化	dbtool longline-status
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_fixture_freshness.py	A	Rust化	dbtool fixture-check（第十三件）
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_mail2d_batch.py	A	Rust化	dbtool mail2d-batch（第三十一件）
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_supplement_chain.py	A	Rust化	dbtool supplement-chain（第四十三件）
+00-编纂规则与格式规范/01-规则/脚本与命令/export_catalog_data.py	A	Rust化	dbtool export-catalog
+00-编纂规则与格式规范/01-规则/脚本与命令/_fill_fulltext_final.py	B	Rust化	dbtool fill-fulltext
+00-编纂规则与格式规范/01-规则/脚本与命令/_full_ingest_all.py	B	Rust化	dbtool ingest-all
+00-编纂规则与格式规范/01-规则/脚本与命令/cleanup_duplicates_and_errors.py	B	Rust化	dbtool cleanup
+00-编纂规则与格式规范/01-规则/脚本与命令/sqlite2duckdb.py	B	Rust化	dbtool verify-db／optimize
+00-编纂规则与格式规范/01-规则/脚本与命令/bsdnow_igpu_transcribe.py	C	豁免	播客音频转录线专属驱动，删除断线；DB访问经CLI或登记豁免
+00-编纂规则与格式规范/01-规则/脚本与命令/git_update_duckdb_20260818.py	C	豁免	git增量更新线专属驱动，删除断线
+00-编纂规则与格式规范/01-规则/脚本与命令/mail2d_batch_dump.py	C	豁免	邮件线通用批dump工具，非每批门禁
+00-编纂规则与格式规范/01-规则/脚本与命令/mail2d_merge_cand.py	C	豁免	邮件线候选分件合并器，非每批门禁
+00-编纂规则与格式规范/01-规则/脚本与命令/mail2d_run_batch.py	C	豁免	邮件线单批运行器，线内参数化工具
+00-编纂规则与格式规范/01-规则/脚本与命令/oaa_fetch.py	C	豁免	OAA线素材审计·块提取工具（只读）
+00-编纂规则与格式规范/01-规则/脚本与命令/oaa_verify.py	C	豁免	OAA线后验门禁，线内每批收尾
+00-编纂规则与格式规范/01-规则/脚本与命令/outline_writer.py	C	豁免	入纲写入器唯一实现（ADR-0010），线专属，删除断线
+00-编纂规则与格式规范/01-规则/脚本与命令/task82_s1_crosscheck.py	C	豁免	Task8.2 G1-S1交叉复核，线专属
+00-编纂规则与格式规范/01-规则/脚本与命令/tuhs_wiki_crawl.py	C	豁免	TUHS Wiki抓取线专属，115KB复杂管线
+00-编纂规则与格式规范/01-规则/脚本与命令/verify_tuhs_wiki.py	C	豁免	TUHS Wiki验证线专属，85KB复杂管线
+00-编纂规则与格式规范/01-规则/脚本与命令/verify_tuhs_wiki_sql.py	C	豁免	TUHS Wiki独立SQL复核线专属，60KB
+00-编纂规则与格式规范/01-规则/脚本与命令/mail_core_build.py	ADR	豁免	ADR-0026指定的邮件派生链唯一写者（E-1升固定脚本）
