@@ -11,6 +11,7 @@ mod backup_outline;
 mod cache;
 mod catalog;
 mod contract;
+mod db_report;
 mod duck;
 mod evidence_labels;
 mod lock;
@@ -78,6 +79,12 @@ enum Cmd {
     },
     /// 第十五件门禁：人物库语义完整性（person_bio_research 四判据；只读）
     PersonBio,
+    /// 全库审计报告（17 功能＋11 代码库＋4 邮件合并；只读）
+    DbReport {
+        /// 跳过 DuckDB 版本探测
+        #[arg(long)]
+        skip_version_check: bool,
+    },
     /// 生成逐库 schema 契约
     Contract {
         #[arg(long)]
@@ -139,7 +146,7 @@ enum Cmd {
     },
 }
 
-fn baseline_version(root: &std::path::Path) -> Result<String> {
+pub(crate) fn baseline_version(root: &std::path::Path) -> Result<String> {
     let text = fs::read_to_string(paths::baseline_path(root))?;
     text.lines()
         .find_map(|l| l.trim().strip_prefix("版本锁定：duckdb=="))
@@ -203,6 +210,12 @@ fn run(cli: Cli) -> Result<ExitCode> {
         }
         Cmd::PersonBio => {
             let code = person_bio::run(&root)?;
+            Ok(ExitCode::from(code as u8))
+        }
+        Cmd::DbReport {
+            skip_version_check,
+        } => {
+            let code = db_report::run(&root, skip_version_check)?;
             Ok(ExitCode::from(code as u8))
         }
         Cmd::Contract { db, all, write } => {

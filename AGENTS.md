@@ -73,7 +73,7 @@
 
 ### 数据库五条通则
 
-1. **DuckDB 为唯一工作副本**（可写）；SQLite 原库以 `ARCHIVE_FINAL_*.db.gz` 永久归档于 `12-数据库备份/` 各库子目录（prune 豁免）。细则见 `流程规则/07-数据库与数据层.md`“DuckDB 分析层与主存储层规则”。**运行时版本锁定 `duckdb==2.0.1`**（2026-11-30 由 2.0.0 升级，`ADR-0025`；唯一声明源 `01-规则/脚本与命令/duckdb-version-baseline.txt`，变更应先走 ADR；三脚本启动校验不一致即退出码 2）；Python 2.0.1 装于 user site（普通模式生效），DuckDB CLI 2.0.1 为正式 SQL 执行面，全局 site 仍 2.0.0 的 `-I` 为过渡遗留（详见 ADR-0025）；**33 个库已为 v2.0.0 存储格式（编号 69），`changelog.duckdb` 已于 T11 迁至 `v2.0.0+`；303 个 v1 库登记豁免**——1.5.5 已读不了已迁库，库回退只能靠 `12-数据库备份/` 既有归档重灌（`ADR-0017`，台账 `duckdb-2.0-migration-ledger.md`）。**存储版本只能用 `SELECT tags FROM duckdb_databases()` 读**（`storage_version` 键），禁读文件头偏移 12（2.0.0 起该字段固定为弃用哨兵 999）；巡检入口＝`audit_databases.py` 的 `StorVer` 列与“存储版本分布”、`dbtool audit guard` 头部的 `存储版本=`。
+1. **DuckDB 为唯一工作副本**（可写）；SQLite 原库以 `ARCHIVE_FINAL_*.db.gz` 永久归档于 `12-数据库备份/` 各库子目录（prune 豁免）。细则见 `流程规则/07-数据库与数据层.md`“DuckDB 分析层与主存储层规则”。**运行时版本锁定 `duckdb==2.0.1`**（2026-11-30 由 2.0.0 升级，`ADR-0025`；唯一声明源 `01-规则/脚本与命令/duckdb-version-baseline.txt`，变更应先走 ADR；三脚本启动校验不一致即退出码 2）；Python 2.0.1 装于 user site（普通模式生效），DuckDB CLI 2.0.1 为正式 SQL 执行面，全局 site 仍 2.0.0 的 `-I` 为过渡遗留（详见 ADR-0025）；**33 个库已为 v2.0.0 存储格式（编号 69），`changelog.duckdb` 已于 T11 迁至 `v2.0.0+`；303 个 v1 库登记豁免**——1.5.5 已读不了已迁库，库回退只能靠 `12-数据库备份/` 既有归档重灌（`ADR-0017`，台账 `duckdb-2.0-migration-ledger.md`）。**存储版本只能用 `SELECT tags FROM duckdb_databases()` 读**（`storage_version` 键），禁读文件头偏移 12（2.0.0 起该字段固定为弃用哨兵 999）；巡检入口＝`dbtool db-report` 的 `StorVer` 列与“存储版本分布”、`dbtool audit guard` 头部的 `存储版本=`。
 2. **claim 库唯一真值**：`04-现代研究文献/historical_claims.duckdb`（34 表；行数随批次增长，以库为准）。大纲 ROW_MINE 块头与目录溯源注中的 `historical_claims.duckdb` 均为**逻辑名**，物理路径唯一；同名空壳已清除，防再生见 `流程规则/07-数据库与数据层.md`“功能数据库唯一真值路径与空壳防治”。
 3. **数据库备份保留规则（系统化，2026-10-14 起）**：三计划任务（`librebsd-dball-backup-30min`／`librebsd-hc-backup-30min`／`librebsd-outline-backup-30min`，均以 pythonw 无窗口后台运行；频次每 5 小时，2026-10-15 ykla 令），常规备份**不再是人工义务**；重大施工前应向 `12-数据库备份/<db>/` 追加一份**专项正式备份**（`<YYYYMMDD_HHMMSS>.db.gz` 或 `before_<批次>_<日期>.db.gz`，同目录落 `.json` 清单），**不应**在工作区或备份目录使用 `prebak*` 等旁路副本（2026-10-23 用户令）；功能/史料库用**24 小时密槽（30 分钟粒度）＋1/2/3/4/7/15 日槽**，代码仓库 12 库用**轻槽**（无密槽，≤7 份）；播客 10 库／邮件列表库／新闻组库明确不备份，`references_fulltext` 保留；日志 `12-数据库备份/backup_log.jsonl` 与桌面《数据库备份.txt》（滚动 15 日）。**归档体是 `EXPORT DATABASE (FORMAT PARQUET)` → tar → gzip 的逻辑导出**（34 parquet ＋ `schema.sql` ＋ `load.sql`）——**恢复应跑档内 `load.sql`，不是单文件拷贝**；完整性由 `verify_archive()` 三段校验，判据不应使用“档内前 6 字节 == DUCK 魔数”。
 4. **写库门禁**：任何批量写库（受控修库／register／批量导入）前必跑 `dbtool audit guard --db <库名>`（PASS 才写、FAIL 即停；基线刷新用 `dbtool audit guard-write`，全库用 `guard-all`，SCOPE 外文件用 `guard-path`）；register 另应 `dbtool lock acquire` 水位锁，写后 `dbtool lock release`，写前写后各落 `rotate_guard_state.py` 一槽。详见 `流程规则/07-数据库与数据层.md`“写库门禁与全库健康哨兵”。
@@ -254,7 +254,7 @@
 ## 路径与标识说明
 
 - **`bsd_commits.db` 引用**：`05-卷册大纲/` 中大量引用该名，属**概念性标识**（指代 BSD 仓库提交数据集）。该库已拆为 10 个项目级 DuckDB（`freebsd.duckdb`、`netbsd.duckdb` 等），实际查询应指向具体项目库。
-- **`historical_claims.duckdb` 真值路径说明**：唯一物理真值＝`04-现代研究文献/historical_claims.duckdb`，与 `folder_db_registry.csv`、`dbtool backup` 的 SCOPE、`audit_databases.py`、`analyze_all_databases.py`、`dbtool anchors` 五处一致；判据与防再生见 `流程规则/07-数据库与数据层.md`“功能数据库唯一真值路径与空壳防治”。
+- **`historical_claims.duckdb` 真值路径说明**：唯一物理真值＝`04-现代研究文献/historical_claims.duckdb`，与 `folder_db_registry.csv`、`dbtool backup` 的 SCOPE、`dbtool db-report`、`analyze_all_databases.py`、`dbtool anchors` 五处一致；判据与防再生见 `流程规则/07-数据库与数据层.md`“功能数据库唯一真值路径与空壳防治”。
 
 ## Lint 配置
 

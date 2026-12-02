@@ -94,7 +94,7 @@ GATES = [
     ("title_term_forms", "G5", [PY, p("audit_title_term_forms.py")], REPO, 480),
     ("disk_terminology", "G5", [PY, p("audit_disk_terminology.py")], REPO, 900),
     # ---- G6 数据库 ----
-    ("db_health", "G6", [PY, p("audit_databases.py")], REPO, 480),
+    ("db_health", "G6", [DBTOOL, "db-report"], REPO, 480),
     ("folder_db_integrity", "G6", [PY, p("audit_folder_db_integrity.py"), "--all", "--dry-run"], REPO, 900),
     ("provenance_dupes", "G6", [PY, p("audit_provenance_dupes.py")], REPO, 480),
     ("claimdb_guard", "G6", [PY, p("claimdb_guard.py"), "--db", "historical_claims"], REPO, 480),
