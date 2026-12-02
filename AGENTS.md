@@ -254,7 +254,7 @@
 ## 路径与标识说明
 
 - **`bsd_commits.db` 引用**：`05-卷册大纲/` 中大量引用该名，属**概念性标识**（指代 BSD 仓库提交数据集）。该库已拆为 10 个项目级 DuckDB（`freebsd.duckdb`、`netbsd.duckdb` 等），实际查询应指向具体项目库。
-- **`historical_claims.duckdb` 真值路径说明**：唯一物理真值＝`04-现代研究文献/historical_claims.duckdb`，与 `folder_db_registry.csv`、`dbtool backup` 的 SCOPE、`dbtool db-report`、`analyze_all_databases.py`、`dbtool anchors` 五处一致；判据与防再生见 `流程规则/07-数据库与数据层.md`“功能数据库唯一真值路径与空壳防治”。
+- **`historical_claims.duckdb` 真值路径说明**：唯一物理真值＝`04-现代研究文献/historical_claims.duckdb`，与 `folder_db_registry.csv`、`dbtool backup` 的 SCOPE、`dbtool db-report`、`dbtool anchors` 四处一致；判据与防再生见 `流程规则/07-数据库与数据层.md`“功能数据库唯一真值路径与空壳防治”。
 
 ## Lint 配置
 

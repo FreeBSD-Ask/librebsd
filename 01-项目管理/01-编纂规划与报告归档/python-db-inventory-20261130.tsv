@@ -2,7 +2,7 @@ path	category	size_kb	connects	write_hits	priority	status	superseded_by	doc
 00-编纂规则与格式规范/01-规则/脚本与命令/_fill_fulltext_final.py	fixed_script	9.6	Y	Y	P3	pending		final 补齐 fulltext v2：子进程隔离 + 30 秒超时，处理剩余无 fulltext 记录
 00-编纂规则与格式规范/01-规则/脚本与命令/_full_ingest_all.py	fixed_script	15.9	Y	Y	P3	pending		全量入库：04-现代研究文献/03-文献下载/ 下所有未入库文件
 00-编纂规则与格式规范/01-规则/脚本与命令/_longline_status.py	fixed_script	63.0	Y	N	P2	pending		全项目长线任务状态聚合器（**只读**）。
-00-编纂规则与格式规范/01-规则/脚本与命令/analyze_all_databases.py	fixed_script	15.2	Y	N	P0	pending	dbtool registry + audit（部分）	全项目数据库清单与 Schema 分析脚本。
+00-编纂规则与格式规范/01-规则/脚本与命令/analyze_all_databases.py	fixed_script	15.2	Y	N	P0	retired	能力由 dbtool db-report/contract/registry 覆盖，无 Rust 等价物	全项目数据库清单与 Schema 分析脚本。
 00-编纂规则与格式规范/01-规则/脚本与命令/audit_anchor_resolution.py	fixed_script	4.1	Y	N	P1	retired	dbtool anchors (rust/crates/dbtool/src/anchors.rs)	第十九件门禁：锚解析审计（audit_anchor_resolution.py）
 00-编纂规则与格式规范/01-规则/脚本与命令/audit_databases.py	fixed_script	11.7	Y	N	P0	retired	dbtool db-report (rust/crates/dbtool/src/db_report.rs)	Comprehensive database audit for 05-卷册大纲/目录 plan enhancement.
 00-编纂规则与格式规范/01-规则/脚本与命令/audit_evidence_level_labels.py	fixed_script	4.3	Y	N	P1	retired	dbtool evidence-labels (rust/crates/dbtool/src/evidence_labels.rs)	大纲注入块「证据等级」门禁（2026-09-14 立，第六件改后必跑门禁）

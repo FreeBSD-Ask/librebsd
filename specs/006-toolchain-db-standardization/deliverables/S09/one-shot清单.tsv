@@ -1,5 +1,9 @@
 path	ext	bytes	as_of	date_asof	date_source	age_days	ttl	tracked	purpose
 script/_008_alloy_summary.py	.py	2634	2026-12-02	2026-12-02	mtime-suspect	-1	unknown	false	一次性汇总 Alloy 收据（008 公理化计算）。临时工具：script/ 不入库。
+script/freebsd_build_mail_core.py	.py	7479	2026-12-02	2026-12-02	mtime-suspect	-1	unknown	false	FreeBSD 邮件分片 → Parquet 只读归档 + mail_core 合并库（方案 C，007 §4.3）。
+script/freebsd_inner_dup_check.py	.py	1030	2026-12-02	2026-12-02	mtime-suspect	-1	unknown	false	检查每个 FreeBSD 分片内部 message_id 重复（重映射后 UNIQUE 的前置）。
+script/freebsd_key_check.py	.py	2195	2026-12-02	2026-12-02	mtime-suspect	-1	unknown	false	FreeBSD 邮件分片合并可行性只读核验。
 script/freebsd_shard_stats.py	.py	2066	2026-12-02	2026-12-02	mtime-suspect	-1	unknown	false	FreeBSD 邮件分片只读统计：行数、lists 行数、messages 列集一致性。
+script/freebsd_verify_mail_core.py	.py	3610	2026-12-02	2026-12-02	mtime-suspect	-1	unknown	false	FreeBSD mail_core 验收（只读）。
 script/regenerate_cert_008.py	.py	6189	2026-12-02	2026-12-02	mtime-suspect	-1	unknown	false	临时：008 合并域（v2.0）重跑公理化后，重算模型/语料哈希并再生 certificate.json 与 verification_output.txt。
 script/verify_alloy_008.py	.py	2488	2026-12-02	2026-12-02	mtime-suspect	-1	unknown	false	临时：解析 Alloy exec 的 receipt.json，按命令类型判定 hold/violation/reachable/unreachable。
