@@ -16,7 +16,7 @@ import time
 
 import duckdb
 
-ROOT = pathlib.Path(__file__).resolve().parents[1]
+ROOT = pathlib.Path(__file__).resolve().parents[3]
 MAIL = ROOT / "03-原始史料库" / "11-邮件列表史料"
 
 # family: (kind, source, family_home, core_name)
@@ -74,7 +74,7 @@ def plan(family: str, con: duckdb.DuckDBPyConnection) -> dict:
     mapping = {name: i + 1 for i, name in enumerate(ordered)}
     no_lists = [r for r in rows if not r["has_lists"]]
     for r in no_lists:
-        mapping[f"(no_lists):{pathlib.Path(r['file']).stem}"] = len(mapping) + 1
+        mapping[pathlib.Path(r["file"]).stem] = len(mapping) + 1
     return {"family": family, "files": rows, "lists": mapping,
             "total_rows": sum(r["msg_rows"] for r in rows), "no_lists": len(no_lists)}
 
@@ -110,17 +110,34 @@ def parity(con: duckdb.DuckDBPyConnection, p: dict, core: pathlib.Path) -> int:
 
 
 def select_expr(family: str, file_path: pathlib.Path, has_lists: bool, list_id: int | None) -> str:
-    cols = [f'm."{c}"' for c in MESSAGE_COLS]
+    if family == "linux":
+        missing = {"body_html", "raw_headers", "source_file", "source_offset", "archive_url"}
+        cols = []
+        for c in MESSAGE_COLS:
+            if c == "message_id":
+                cols.append("COALESCE(NULLIF(m.message_id, ''), 'sha256:' || m.msg_hash) AS message_id")
+            elif c in missing:
+                cols.append(f"NULL AS {c}")
+            else:
+                cols.append(f'm."{c}"')
+    else:
+        cols = [f'm."{c}"' for c in MESSAGE_COLS]
     if family == "linux":
         src_repo = f"'{family}'"
     else:
         src_repo = "m.source_repo"
-    lid = "l.list_id" if has_lists else str(list_id)
-    join = " JOIN t.lists l ON m.list_id = l.list_id" if has_lists else ""
+    if has_lists:
+        return (
+            f"SELECT mp.list_id AS list_id, CAST(m.id AS VARCHAR) AS shard_row_id, "
+            + ", ".join(cols)
+            + f", {src_repo} AS source_repo FROM t.messages m"
+            " JOIN t.lists l ON m.list_id = l.list_id"
+            " JOIN c.lists mp ON l.list_name = mp.list_name"
+        )
     return (
-        f"SELECT {lid} AS list_id, CAST(m.id AS VARCHAR) AS shard_row_id, "
+        f"SELECT {list_id} AS list_id, CAST(m.id AS VARCHAR) AS shard_row_id, "
         + ", ".join(cols)
-        + f", {src_repo} AS source_repo FROM t.messages m{join}"
+        + f", {src_repo} AS source_repo FROM t.messages m"
     )
 
 
@@ -131,25 +148,14 @@ def apply_family(family: str, con: duckdb.DuckDBPyConnection, p: dict) -> None:
     core = home / core_name  # type: ignore[operator]
     parquet = home / "parquet"
     stage = home / "parquet_stage"
-    for path in (core, parquet, stage):
-        if path.exists():
-            raise SystemExit(f"[{family}] 目标已存在，拒绝覆盖：{path}")
-    stage.mkdir(parents=True)
+    if core.exists():
+        raise SystemExit(f"[{family}] 目标已存在，拒绝覆盖：{core}")
+    reuse_stage = stage.is_dir() and len(list(stage.glob("*.parquet"))) == len(p["files"])
+    reuse_pq = parquet.is_dir() and len(list(parquet.iterdir())) == len(p["files"])
+    if not reuse_stage:
+        stage.mkdir(parents=True)
     t0 = time.time()
-    for r in p["files"]:
-        f = pathlib.Path(r["file"])
-        con.execute("ATTACH ? AS t (READ_ONLY)", [str(f)])
-        lid = p["lists"].get(f"(no_lists):{f.stem}") if not r["has_lists"] else None
-        sel = select_expr(family, f, r["has_lists"], lid)
-        out = stage / (f.stem + ".parquet")
-        con.execute(f"COPY ({sel}) TO ? (FORMAT PARQUET, COMPRESSION ZSTD)", [str(out)])
-        con.execute("DETACH t")
-    stage_glob = (stage / "*.parquet").as_posix()
-    con.execute(
-        'COPY (SELECT * FROM read_parquet(?)) TO ? (FORMAT PARQUET, COMPRESSION ZSTD,'
-        ' PARTITION_BY (list_id, "year"), OVERWRITE_OR_IGNORE)',
-        [stage_glob, str(parquet)],
-    )
+    # 先建 core 的 lists 表（定义全局 list_id 映射），供 Parquet 导出按 list_name 取全局 id
     con.execute("ATTACH ? AS c", [str(core)])
     con.execute(
         "CREATE TABLE c.lists(list_id BIGINT PRIMARY KEY, list_name VARCHAR NOT NULL,"
@@ -157,11 +163,13 @@ def apply_family(family: str, con: duckdb.DuckDBPyConnection, p: dict) -> None:
         " first_year VARCHAR, last_year VARCHAR, message_count BIGINT, source_type VARCHAR,"
         " archive_url VARCHAR, status VARCHAR, note VARCHAR, shard_file VARCHAR)"
     )
+    typed = "date TIMESTAMP, \"year\" INTEGER, \"month\" INTEGER" if family == "linux" else \
+        "date VARCHAR, \"year\" VARCHAR, \"month\" VARCHAR"
     con.execute(
         "CREATE TABLE c.messages(id BIGINT PRIMARY KEY, list_id BIGINT NOT NULL,"
         " shard_row_id VARCHAR NOT NULL, message_id VARCHAR, in_reply_to VARCHAR,"
         " thread_refs VARCHAR, subject VARCHAR, from_name VARCHAR, from_email VARCHAR,"
-        " to_text VARCHAR, cc_text VARCHAR, date VARCHAR, \"year\" VARCHAR, \"month\" VARCHAR,"
+        " to_text VARCHAR, cc_text VARCHAR, " + typed + ","
         " body VARCHAR, body_html VARCHAR, raw_headers VARCHAR, source_file VARCHAR,"
         " source_offset VARCHAR, archive_url VARCHAR, msg_hash VARCHAR, date_local VARCHAR,"
         " quality_flag VARCHAR, source_repo VARCHAR, UNIQUE(message_id, list_id),"
@@ -171,11 +179,57 @@ def apply_family(family: str, con: duckdb.DuckDBPyConnection, p: dict) -> None:
         "INSERT INTO c.lists(list_id, list_name, shard_file) VALUES (?, ?, '')",
         [(lid, name) for name, lid in p["lists"].items()],
     )
-    con.execute(
-        "INSERT INTO c.messages"
-        " SELECT row_number() OVER (ORDER BY list_id, shard_row_id) AS id, * FROM read_parquet(?)",
-        [str(parquet / "**" / "*.parquet")],
-    )
+    if reuse_stage:
+        print(f"  [{family}] 复用 stage（{len(p['files'])} 个 parquet）")
+    else:
+        for r in p["files"]:
+            f = pathlib.Path(r["file"])
+            con.execute("ATTACH ? AS t (READ_ONLY)", [str(f)])
+            lid = p["lists"].get(f.stem) if not r["has_lists"] else None
+            sel = select_expr(family, f, r["has_lists"], lid)
+            out = stage / (f.stem + ".parquet")
+            con.execute(f"COPY ({sel}) TO ? (FORMAT PARQUET, COMPRESSION ZSTD)", [str(out)])
+            con.execute("DETACH t")
+        print(f"  [{family}] stage 导出完成（{len(p['files'])} 库）")
+    # 逐库写分区 Parquet（每库独立父目录，避免全量物化与目录覆盖）
+    if reuse_pq:
+        print(f"  [{family}] 复用 Parquet 分区层（{len(p['files'])} 库）")
+    else:
+        parquet.mkdir(parents=True, exist_ok=True)
+        year_fill = "0" if family == "linux" else "''"
+        for f in sorted(stage.glob("*.parquet")):
+            con.execute(
+                "COPY (SELECT * REPLACE (COALESCE(\"year\", " + year_fill + ") AS \"year\")"
+                " FROM read_parquet(?)) TO ?"
+                ' (FORMAT PARQUET, COMPRESSION ZSTD, PARTITION_BY (list_id, "year"), OVERWRITE_OR_IGNORE)',
+                [str(f), str(parquet / f.stem)],
+            )
+            print(f"  [{family}] 分区写入 {f.stem}")
+    # core 装载：逐库 INSERT（避免 9.2M 行全局排序爆内存），id 用 offset 累加
+    con.execute("SET preserve_insertion_order=false")
+    offset = 0
+    for d in sorted(parquet.iterdir()):
+        if not d.is_dir():
+            continue
+        glob = str(d / "**" / "*.parquet")
+        nrows = con.execute(
+            "SELECT COUNT(*) FROM read_parquet(?, hive_partitioning=true)", [glob]
+        ).fetchone()[0]
+        con.execute(
+            "INSERT INTO c.messages"
+            " SELECT ? + row_number() OVER () AS id,"
+            "   list_id, shard_row_id, message_id, in_reply_to, thread_refs, subject,"
+            "   from_name, from_email, to_text, cc_text, date, \"year\", \"month\", body,"
+            "   body_html, raw_headers, source_file, source_offset, archive_url, msg_hash,"
+            "   date_local, quality_flag, source_repo"
+            " FROM (SELECT TRY_CAST(list_id AS BIGINT) AS list_id,"
+            "   CASE WHEN CAST(\"year\" AS VARCHAR) = '__HIVE_DEFAULT_PARTITION__' THEN NULL ELSE TRY_CAST(\"year\" AS INTEGER) END AS \"year\","
+            "   * EXCLUDE (list_id, \"year\")"
+            "   FROM read_parquet(?, hive_partitioning=true))",
+            [offset, glob],
+        )
+        offset += nrows
+        print(f"  [{family}] 装载 {d.name}: {nrows} 行（累计 {offset}）")
     con.execute("DETACH c")
     for f in stage.glob("*.parquet"):
         f.unlink()
