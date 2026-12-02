@@ -1,0 +1,116 @@
+path	size_kb	connects	write_hits	evidence
+00-编纂规则与格式规范/01-规则/脚本与命令/_fill_fulltext_final.py	9.6	Y	Y	duckdb.connect; duckdb.connect
+00-编纂规则与格式规范/01-规则/脚本与命令/_full_ingest_all.py	15.9	Y	Y	duckdb.connect; duckdb.connect
+00-编纂规则与格式规范/01-规则/脚本与命令/_longline_status.py	65.0	Y	Y	duckdb.connect
+00-编纂规则与格式规范/01-规则/脚本与命令/_outline_common.py	5.6	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/annotate_tree_notes.py	7.7	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/apply_fixes.py	24.3	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/assemble_index.py	33.2	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_a11y.py	13.6	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_anchor_pair_order.py	11.2	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_anchor_pairs.py	10.1	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_data_integrity.py	6.6	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_disk_terminology.py	10.2	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_engineering_practice.py	47.4	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_fixture_freshness.py	44.3	Y	Y	duckdb.connect; duckdb.connect
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_folder_db_integrity.py	16.8	N	Y	
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_gate_registry.py	53.2	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_index_structure.py	64.0	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_js_blockscope.py	14.9	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_keyword_index.py	12.5	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_mail2d_batch.py	44.4	Y	Y	duckdb.connect; duckdb.connect; duckdb.connect; duckdb.connect; duckdb.connect
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_markdown_lint.py	19.2	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_md_bold_spacing.py	12.4	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_md_quote_glyphs.py	8.6	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_mirror_ingest.py	7.8	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_note_xref.py	15.3	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_oaa_batch.py	58.3	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_outline_dup.py	9.8	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_outline_landing.py	52.6	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_page_assets.py	28.1	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_page_version_bump.py	4.1	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_proofread_forms.py	8.4	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_renumber_guard.py	5.8	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_rule_dup.py	13.4	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_rule_modality.py	6.7	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_rust_unsafe.py	13.5	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_sequence_continuity.py	2.7	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_server_contract.py	16.3	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_sidecar_backup.py	15.4	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_silent_loss_guard.py	13.6	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_spec_pairing.py	14.6	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_subsection_design.py	14.2	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_supplement_chain.py	31.6	Y	Y	duckdb.connect; duckdb.connect; duckdb.connect; duckdb.connect; duckdb.connect; duckdb.connect
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_tag_ledger.py	10.1	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_task_lifecycle.py	33.1	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_task_spec_binding.py	7.8	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_temp_residue.py	6.4	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_title_consistency.py	73.2	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_title_term_forms.py	17.5	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_tool_registry.py	12.8	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/auto_ingest_new_pdfs.py	28.8	N	Y	
+00-编纂规则与格式规范/01-规则/脚本与命令/bsdnow_igpu_transcribe.py	10.4	Y	Y	duckdb.connect; duckdb.connect
+00-编纂规则与格式规范/01-规则/脚本与命令/build_folder_databases.py	78.5	N	Y	
+00-编纂规则与格式规范/01-规则/脚本与命令/build_theme_index.py	37.5	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/build_title_taskgroups.py	9.3	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/build_tool_registry.py	21.8	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/check_date_anomalies.py	4.4	N	Y	
+00-编纂规则与格式规范/01-规则/脚本与命令/clean_wal.py	2.3	N	Y	
+00-编纂规则与格式规范/01-规则/脚本与命令/cleanup_duplicate_sources.py	22.2	N	Y	
+00-编纂规则与格式规范/01-规则/脚本与命令/cleanup_duplicates_and_errors.py	26.3	Y	Y	duckdb.connect; duckdb.connect; duckdb.connect; duckdb.connect; duckdb.connect
+00-编纂规则与格式规范/01-规则/脚本与命令/cleanup_temp.py	17.3	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/dedup_databases_global.py	36.4	N	Y	
+00-编纂规则与格式规范/01-规则/脚本与命令/dedup_folder_databases.py	30.9	N	Y	
+00-编纂规则与格式规范/01-规则/脚本与命令/dual_marker_probe.py	5.2	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/embed.py	12.8	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/export_catalog_data.py	9.2	Y	Y	duckdb.connect; duckdb.connect
+00-编纂规则与格式规范/01-规则/脚本与命令/fix_md060_delimiters.py	5.8	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/fix_md_invisible.py	5.2	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/fix_remaining_volume_refs_20260726.py	3.4	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/font_subset_rebuild.py	12.7	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/git_commit_gate.py	36.2	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/git_update_duckdb_20260818.py	12.6	Y	Y	duckdb.connect
+00-编纂规则与格式规范/01-规则/脚本与命令/guard_source_chars.py	4.2	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/mail2d_batch_dump.py	5.3	Y	Y	duckdb.connect
+00-编纂规则与格式规范/01-规则/脚本与命令/mail2d_build_read_ledger.py	24.6	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/mail2d_merge_cand.py	6.1	Y	Y	duckdb.connect
+00-编纂规则与格式规范/01-规则/脚本与命令/mail2d_merge_narr.py	3.4	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/mail2d_prep_batches.py	4.7	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/mail2d_run_batch.py	32.8	Y	Y	duckdb.connect
+00-编纂规则与格式规范/01-规则/脚本与命令/mail2d_vn_narr.py	6.6	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/mail_dedup_verify.py	3.7	N	Y	
+00-编纂规则与格式规范/01-规则/脚本与命令/merge_subsections.py	16.2	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/oaa_beacon.py	21.0	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/oaa_fetch.py	14.0	Y	Y	duckdb.connect; duckdb.connect
+00-编纂规则与格式规范/01-规则/脚本与命令/oaa_register.py	13.5	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/oaa_remap_claims.py	18.3	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/oaa_scan.py	9.1	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/oaa_verify.py	17.0	Y	Y	duckdb.connect; duckdb.connect
+00-编纂规则与格式规范/01-规则/脚本与命令/optimize_folder_databases.py	43.7	N	Y	
+00-编纂规则与格式规范/01-规则/脚本与命令/outline_registry.py	20.2	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/outline_writer.py	55.7	Y	Y	duckdb.connect
+00-编纂规则与格式规范/01-规则/脚本与命令/premerge_keyguard.py	3.7	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/rename_volume_dirs_20260726.py	5.9	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/resolve_cross_references.py	31.9	N	Y	
+00-编纂规则与格式规范/01-规则/脚本与命令/review_v2_full.py	196.0	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/review_v2_job_r41.py	9.2	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/rotate_guard_state.py	22.2	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/run_gate_matrix.py	10.9	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/scan_all_gaps_v4.py	7.5	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/scan_md_invisible.py	6.7	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/serve_refactor2026.py	14.0	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/shard_fetch.py	1.0	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/sqlite2duckdb.py	16.5	Y	Y	duckdb.connect; duckdb.connect; duckdb.connect; duckdb.connect
+00-编纂规则与格式规范/01-规则/脚本与命令/sync_chapter_keywords.py	11.2	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/sync_cross_references_after_cleanup.py	31.6	N	Y	
+00-编纂规则与格式规范/01-规则/脚本与命令/sync_gitbook_summary.py	9.8	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/sync_outline_mirror.py	43.7	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/sync_refactor2026_baseline.py	23.8	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/sync_review_v2_anchors.py	9.3	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/task82_baseline.py	5.8	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/task82_s1_crosscheck.py	10.2	Y	Y	duckdb.connect; duckdb.connect; duckdb.connect; duckdb.connect
+00-编纂规则与格式规范/01-规则/脚本与命令/tuhs_wiki_crawl.py	115.6	Y	Y	duckdb.connect
+00-编纂规则与格式规范/01-规则/脚本与命令/verify_tuhs_wiki.py	85.6	Y	Y	duckdb.connect; duckdb.connect; duckdb.connect; duckdb.connect; duckdb.connect; duckdb.connect
+00-编纂规则与格式规范/01-规则/脚本与命令/verify_tuhs_wiki_sql.py	60.8	Y	Y	duckdb.connect; duckdb.connect; duckdb.connect; duckdb.connect; duckdb.connect
+00-编纂规则与格式规范/01-规则/脚本与命令/wo007_idempotency.py	9.3	N	N	
+00-编纂规则与格式规范/01-规则/脚本与命令/xref_audit.py	13.2	N	N	
