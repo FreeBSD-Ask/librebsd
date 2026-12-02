@@ -16,7 +16,7 @@ path	category	size_kb	connects	write_hits	priority	status	superseded_by	doc
 00-编纂规则与格式规范/01-规则/脚本与命令/bsdnow_igpu_transcribe.py	fixed_script	10.4	Y	Y	P2	exempt	exempt:播客音频转录线专属驱动，删除断线；DB访问经CLI或登记豁免	bsdnow_igpu_transcribe.py —— 播客音频转录并写入 DuckDB（固定脚本，2026-10-22 重建）。
 00-编纂规则与格式规范/01-规则/脚本与命令/claimdb_guard.py	fixed_script	27.9	Y	Y	P0	superseded	dbtool audit guard（2026-12-01 删除）	claimdb_guard.py —— 写库门禁与全库健康哨兵（固定脚本；2026-10-14 立，ykla 令）
 00-编纂规则与格式规范/01-规则/脚本与命令/clean_wal.py	fixed_script	2.3	N	N	P2	retired	dbtool wal-clean（2026-12-02 实现）	清理所有WAL/SHM残留，恢复数据库写入能力
-00-编纂规则与格式规范/01-规则/脚本与命令/cleanup_duplicates_and_errors.py	fixed_script	26.3	Y	Y	P2	pending		重复与错误文档清理（DuckDB 主存储层版；TD-029 偿还件）。
+00-编纂规则与格式规范/01-规则/脚本与命令/cleanup_duplicates_and_errors.py	fixed_script	26.3	Y	Y	P2	retired	dbtool cleanup（2026-12-03 实现）	重复与错误文档清理（DuckDB 主存储层版；TD-029 偿还件）。
 00-编纂规则与格式规范/01-规则/脚本与命令/dbtool.py	fixed_script	12.4	Y	Y	P0	superseded	rust dbtool	dbtool v0：数据库登记、契约、审计、备份与迁移的唯一入口。
 00-编纂规则与格式规范/01-规则/脚本与命令/dual_marker_registry.py	fixed_script	4.6	Y	Y	P2	retired	历史一次性（T008 登记已完成）；2026-12-02 删除	
 00-编纂规则与格式规范/01-规则/脚本与命令/export_catalog_data.py	fixed_script	9.2	Y	N	P1	retired	dbtool export-catalog（2026-12-02 实现）	export_catalog_data.py — 目录页数据层派生器（catalog-recon 线，2026-11-21 立；v2 同日）。

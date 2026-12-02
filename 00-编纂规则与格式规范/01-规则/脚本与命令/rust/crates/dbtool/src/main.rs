@@ -12,6 +12,7 @@ mod cache;
 mod catalog;
 mod contract;
 mod db_report;
+mod cleanup;
 mod db_tools;
 mod duck;
 mod evidence_labels;
@@ -174,6 +175,21 @@ enum Cmd {
     /// 主存储层优化：CHECKPOINT＋ART 索引＋ANALYZE＋manifest（替代 --optimize）
     Optimize {
         /// 只优化一个库
+        #[arg(long)]
+        db: Option<String>,
+    },
+    /// 重复与错误文档清理（替代 cleanup_duplicates_and_errors.py）
+    Cleanup {
+        /// 执行删除（不可逆）；缺省仅识别生成清单
+        #[arg(long)]
+        execute: bool,
+        /// 仅打印抽样复核条目
+        #[arg(long)]
+        sample_only: bool,
+        /// 判据非空自检（临时库夹具，9 项）
+        #[arg(long)]
+        selftest: bool,
+        /// 目标库；缺省 04-现代研究文献/05-参考文献全文数据库/references_fulltext.duckdb
         #[arg(long)]
         db: Option<String>,
     },
@@ -375,6 +391,28 @@ fn run(cli: Cli) -> Result<ExitCode> {
                 a.push(d);
             }
             db_tools::optimize(&root, &a)
+        }
+        Cmd::Cleanup {
+            execute,
+            sample_only,
+            selftest,
+            db,
+        } => {
+            let mut a: Vec<String> = Vec::new();
+            if execute {
+                a.push("--execute".to_string());
+            }
+            if sample_only {
+                a.push("--sample-only".to_string());
+            }
+            if selftest {
+                a.push("--selftest".to_string());
+            }
+            if let Some(d) = db {
+                a.push("--db".to_string());
+                a.push(d);
+            }
+            cleanup::run(&root, &a)
         }
         Cmd::FillFulltext {
             dry_run,
