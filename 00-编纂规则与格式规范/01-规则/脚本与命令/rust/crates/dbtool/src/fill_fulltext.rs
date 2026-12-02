@@ -349,10 +349,15 @@ mod tests {
     use super::*;
 
     #[test]
-    fn para_split_merges_short_paragraphs() {
+    fn para_split_matches_python_behavior() {
+        // Python 版 buf 合并分支因初始 buf 为空而不可达；实际行为＝逐段追加＋空白归一。
         let p = para_split("a\n\nb\n\nthis is a long paragraph that exceeds forty characters in total");
-        assert_eq!(p[0], "a b");
-        assert!(p.len() >= 2);
+        assert_eq!(p[0], "a");
+        assert_eq!(p[1], "b");
+        assert_eq!(p.len(), 3);
+        let q = para_split("  hello   world  \n\n second   para ");
+        assert_eq!(q[0], "hello world");
+        assert_eq!(q[1], "second para");
     }
 
     #[test]
