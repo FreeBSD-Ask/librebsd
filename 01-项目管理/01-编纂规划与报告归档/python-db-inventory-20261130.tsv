@@ -1,5 +1,5 @@
 path	category	size_kb	connects	write_hits	priority	status	superseded_by	doc
-00-编纂规则与格式规范/01-规则/脚本与命令/_fill_fulltext_final.py	fixed_script	9.6	Y	Y	P3	pending		final 补齐 fulltext v2：子进程隔离 + 30 秒超时，处理剩余无 fulltext 记录
+00-编纂规则与格式规范/01-规则/脚本与命令/_fill_fulltext_final.py	fixed_script	9.6	Y	Y	P3	retired	dbtool fill-fulltext（2026-12-03 实现）	final 补齐 fulltext v2：子进程隔离 + 30 秒超时，处理剩余无 fulltext 记录
 00-编纂规则与格式规范/01-规则/脚本与命令/_full_ingest_all.py	fixed_script	15.9	Y	Y	P3	pending		全量入库：04-现代研究文献/03-文献下载/ 下所有未入库文件
 00-编纂规则与格式规范/01-规则/脚本与命令/_longline_status.py	fixed_script	63.0	Y	N	P2	pending		全项目长线任务状态聚合器（**只读**）。
 00-编纂规则与格式规范/01-规则/脚本与命令/analyze_all_databases.py	fixed_script	15.2	Y	N	P0	retired	能力由 dbtool db-report/contract/registry 覆盖，无 Rust 等价物	全项目数据库清单与 Schema 分析脚本。

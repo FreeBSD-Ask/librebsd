@@ -17,6 +17,7 @@ mod duck;
 mod evidence_labels;
 mod export_catalog;
 mod fixture_check;
+mod fill_fulltext;
 mod lock;
 mod migrate;
 mod paths;
@@ -175,6 +176,24 @@ enum Cmd {
         /// 只优化一个库
         #[arg(long)]
         db: Option<String>,
+    },
+    /// 补齐 references_fulltext 的 fulltext（替代 _fill_fulltext_final.py）
+    FillFulltext {
+        /// 只判定，不写库
+        #[arg(long)]
+        dry_run: bool,
+        /// 本批最多处理件数，0＝不限
+        #[arg(long, default_value_t = 0)]
+        limit: usize,
+        /// 目标 DuckDB 路径；缺省主库（验收请指向临时副本）
+        #[arg(long)]
+        db: Option<String>,
+        /// 单件 PDF 提取超时秒数
+        #[arg(long, default_value_t = 30)]
+        timeout: u64,
+        /// 库内相对 file_path 的解析根；缺省仓库根
+        #[arg(long)]
+        resolve_root: Option<String>,
     },
     /// 清理孤立的 WAL/SHM 残留文件（替代 clean_wal.py；默认 dry-run）
     WalClean {
@@ -356,6 +375,31 @@ fn run(cli: Cli) -> Result<ExitCode> {
                 a.push(d);
             }
             db_tools::optimize(&root, &a)
+        }
+        Cmd::FillFulltext {
+            dry_run,
+            limit,
+            db,
+            timeout,
+            resolve_root,
+        } => {
+            let mut a: Vec<String> = Vec::new();
+            if dry_run {
+                a.push("--dry-run".to_string());
+            }
+            a.push("--limit".to_string());
+            a.push(limit.to_string());
+            a.push("--timeout".to_string());
+            a.push(timeout.to_string());
+            if let Some(d) = db {
+                a.push("--db".to_string());
+                a.push(d);
+            }
+            if let Some(r) = resolve_root {
+                a.push("--resolve-root".to_string());
+                a.push(r);
+            }
+            fill_fulltext::run(&root, &a)
         }
         Cmd::WalClean { apply } => {
             let mut a = vec!["--root".to_string(), root.display().to_string()];
