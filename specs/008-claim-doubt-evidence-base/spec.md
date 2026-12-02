@@ -3,12 +3,12 @@ spec_id: "008"
 title: claim 库与释疑库证据基座重建（建议书 008 执行规格）
 recommendation: 01-项目管理/01-编纂规划与报告归档/008-claim库与释疑库证据基座重建建议书-20261202.md
 task_book: 01-项目管理/01-编纂规划与报告归档/008-claim库与释疑库证据基座重建建议书-20261202.md
-version: 1.3.0
+version: 1.4.0
 status: approved
 owner: ykla
 created: 2026-12-02
 updated: 2026-12-02
-revision: 2026-12-02 v1.2 公理化计算 PASS（Alloy 6.2.0，26 命令 0 mismatch）：新增第五态 NEEDS_COMPLETION；新增 FR-021 一一对应双向复核与去重、FR-022 目标身份稳定层（uid 键，题名／路径可变）；修补旧四态不穷尽与四条件不足推 Q 两处缺口。v1.3（v2.0 合并版）2026-12-02 ykla 令：008 合并 Task 8.2／8.3（05 大纲骨架填充＋子节改题）、吸收 162 号文剩余任务；分组重排为 A 卷域综合组（1 基座＋6 卷域综合组＋008-8 收尾，共 8 组）；新增 FR-024—FR-028 并重跑公理化
+revision: 2026-12-02 v1.2 公理化计算 PASS（Alloy 6.2.0，26 命令 0 mismatch）：新增第五态 NEEDS_COMPLETION；新增 FR-021 一一对应双向复核与去重、FR-022 目标身份稳定层（uid 键，题名／路径可变）；修补旧四态不穷尽与四条件不足推 Q 两处缺口。v1.3（v2.0 合并版）2026-12-02 ykla 令：008 合并 Task 8.2／8.3（05 大纲骨架填充＋子节改题）、吸收 162 号文剩余任务；分组重排为 A 卷域综合组（1 基座＋6 卷域综合组＋008-8 收尾，共 8 组）；新增 FR-024—FR-028 并重跑公理化。v1.4（v2.1）：新增 FR-029 每子节 5 候选择优、FR-030 改题进度置空、FR-031 严格填充完整度、FR-032 逐项目质量评价矩阵（+GB/T 148+IEEE）、FR-033 充分调用疑库＋全文库、FR-034 全局防垃圾入库与 CI 修订；要求合并入文档、本轮不执行
 goals: [1, 2, 3, 4, 5, 6, 7]
 ---
 
@@ -78,6 +78,12 @@ goals: [1, 2, 3, 4, 5, 6, 7]
 - **FR-026 子节标题重拟（并入 Task 8.3）**：卷域内子节标题按 8.3 判据源重拟；键于不可变 `target_uid`，`title_version` 留史、改号旧路径入 `alias`；走 `title-design` 改账、装配、九件门禁与三套浏览器回归。
 - **FR-027 162 号文剩余任务吸收与进度裁量**：Task 8.2／8.3 剩余任务并入本规格；8.2 现有分组与 G 线进度不作 008 排期依据（ykla 令）；162 号文转历史参照并加指针注记，正文不改不删。
 - **FR-028 合并域公理化重算**：以合并域（判定＋疑库＋骨架填充＋改题＋卷域划分）重跑 Alloy 四模型，证书 `certificate.json` 重绑新快照与模型哈希；`verification_output.txt` 再生；Lean 层待 elan 工具链重装后补建。
+- **FR-029 每子节 5 候选择优（改题机制）**：每个子节标题须**先拟 5 个候选**（排除旧题、互不雷同、符合题名形态规范），再按评分细则择优 1 个；五维细则：T 主题相符／C 简洁准确／S 风格合规（去 AI 味、符 GB/T 15835 与 IEEE）／D 同级差异化／R 术语通行可检索。五候选与选中理由、评审批号留痕；链接键 `target_uid`。**首章样本（V75 第 1 章）先行供审，再全量**（ykla 2026-12-02 口径）。
+- **FR-030 改题进度置空**：Task 8.3 改题进度以 `映射/title-design/V*.tsv` 的 `status` 列为准；启动重拟前将该列**仅置空**（保留 `title`／`thesis` 旧稿参照，`approvals.tsv` 与 `approved/*.ok` 保留作对照），置空后再按 FR-029 重拟；执行留待明示启动。
+- **FR-031 严格填充完整度**：填充须**完整展示材料**并符专著规范——① 有图必嵌源文档图（带题注与来源）；② 每小节入纲块含 **≥2 段完整长引文**且正文 **≥1200 字**；③ 参考文献按 GB/T 7714-2015 全著录；④ 图表题注／来源齐备；⑤ 符合 GB/T 7713.2（学术专著）体例。不足者不得置 `filled`（ykla 2026-12-02“严格”口径）。
+- **FR-032 逐项目质量评价体系**：为 008 每个项目（`target_set`、`slot_assignment`、`doubt_review_008`、`source_reconciliation`、骨架填充、子节改题、`fill_link`、`certificate`）按 GB/T 7713.2／15835／7714／148＋CY/T 154＋ISO 690／999／15489／25012／16363＋FAIR＋IEEE 建评价矩阵（细则 `quality-eval-matrix.md`），每项含指标、阈值、外部锚与判据。
+- **FR-033 充分调用疑库与全文库**：P1 库内复核须**系统调用** `doubts_standalone`（疑点→查证闭环）与 `references_fulltext`（`key_facts`／`summaries`／`fulltext_blocks` 抽取），不得仅作声明；命中与未命中逐题留痕，命中须与全文库交叉复核。
+- **FR-034 全局防垃圾入库与 CI 修订**：新增全局规范任务——禁止 rust 二进制（`target/`、`*.exe`／`*.dll`／`*.rlib`／`*.pdb`／`*.obj` 等）与构建垃圾入库；补 `.gitignore` 忽略规则与 CI 门禁（tracked-binary／artifact 扫描），修订 CI workflow；沿用禁旁路副本纪律。
 
 ## 3. 非功能需求
 
@@ -102,6 +108,7 @@ goals: [1, 2, 3, 4, 5, 6, 7]
 - FR-021／FR-022 覆盖一一对应与身份稳定，依据公理化计算 PASS（26 命令 0 mismatch）。
 - FR-023 覆盖双层形式验证（Alloy＋核心 Lean），Lean 构建 7 jobs success。
 - FR-024—FR-028 覆盖合并后卷域综合组端到端、骨架填充（8.2）、子节改题（8.3）、162 剩余任务吸收与合并域公理化重算；每组卷域自足、组间仅经契约。
+- FR-029—FR-034 覆盖改题 5 候选择优、改题进度置空、严格填充完整度、逐项目质量评价矩阵、疑库＋全文库调用、全局防垃圾入库与 CI 修订。
 - 每条 FR 均有 `checklist.md` 对应二值判据。
 
 ## 5. 关键实体
@@ -120,6 +127,9 @@ goals: [1, 2, 3, 4, 5, 6, 7]
 | skeleton_state | 骨架状态（并入 8.2） | subsection_id、status（filled／skeleton／closed）、exceptions_status、closed_at、closed_ref |
 | title_version | 题名版本（并入 8.3） | target_uid、title、version、changed_at、approval |
 | surplus_block | 旧树挂账块 | source_file、host_subsection、disposition、judged_at、batch |
+| title_candidate | 改题五候选（FR-029） | target_uid、candidate_no（1—5）、title、T/C/S/D/R 五维分、selected（布尔）、reason、batch |
+| quality_eval | 逐项目评价（FR-032） | item_type、item_id、metrics、score、threshold、standard_anchor、verdict |
+| global_guard | 全局防垃圾（FR-034） | guard_type（binary／artifact／junk）、pattern、ci_job、verdict |
 
 ## 6. 假设
 

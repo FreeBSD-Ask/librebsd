@@ -47,6 +47,9 @@
 - [ ] T118 Lean 层：待 elan 工具链重装后补建核心见证／不变式（FR-023、FR-028）
 - [ ] T119 发布判据 v0＋目标集 v0＋卷域划分表，通知 Wave 1 六组开跑（FR-014）
 - [ ] T120 判据升 v1：Wave 2 对差异集增量复跑（FR-002、FR-014）
+- [ ] T121 改题台账置空准备：`title-design/V*.tsv` 的 `status` 列**仅置空**（保留 `title`／`thesis`；`approvals.tsv` 与 `approved/*.ok` 保留对照），为 FR-029 重拟起点（FR-030；执行待启动明示）
+- [ ] T122 建质量评价矩阵 `quality-eval-matrix.md`：逐项目 × GB/T 7713.2／15835／7714／148＋CY/T 154＋ISO 690／999／15489／25012／16363＋FAIR＋IEEE（FR-032）
+- [ ] T123 全局防垃圾规格：`.gitignore` 防二进制／构建垃圾规则集＋CI tracked-binary 扫描方案（FR-034；规格层）
 
 ## 卷域综合组标准包（008-2—008-7 各执行一遍，端到端）
 
@@ -68,6 +71,9 @@
 - [ ] T314 组内全量自我复核：覆盖／一致／可复算／留痕四判据，未闭合不交付（FR-024）
 - [ ] T315 批台账：`changelog` → 92 §十一 → 98 §十一（FR-013）
 - [ ] T316 卷级回归 6/6＋门禁矩阵（§八）＋第四十三件 D1—D6（FR-025、NFR-004）
+- [ ] T317 每子节 5 候选→择优：先 V75 第 1 章样本供审，再卷内全量；五维 T/C/S/D/R 评分＋选中理由，写 `title_candidate`（FR-029）
+- [ ] T318 严格填充：有图必嵌源图（题注＋来源）＋≥2 段完整长引文＋正文 ≥1200 字＋GB/T 7714 全著录＋符 GB/T 7713.2 体例；不足不得 `filled`（FR-031）
+- [ ] T319 疑库＋全文库系统调用：`doubts_standalone` 疑点→查证、`references_fulltext` key_facts／summaries／fulltext_blocks 抽取并交叉复核，命中与未命中逐题留痕（FR-033）
 
 ## 008-8 收尾（Wave 2）
 
@@ -81,6 +87,12 @@
 - [ ] T808 第五十件 `audit_rust_unsafe --selftest → --check` PASS（NFR-009）
 - [ ] T809 `claimaudit` 工具登记：`build_tool_registry.py`／`audit_tool_registry.py`／`脚本与命令/README.md`（FR-020、NFR-009）
 - [ ] T810 总台账与 `changelog.duckdb` 收口（FR-013）
+- [ ] T811 整体再计算：合并域＋新需求（5候选择优、严格填充、质量矩阵、防垃圾）后总重跑 Alloy 并重签证书（FR-028、FR-034）
+
+## 全局规范任务（FR-034，跨组常备）
+
+- [ ] T901 落地 `.gitignore` 防二进制／构建垃圾：`target/`、`*.exe`/`*.dll`/`*.rlib`/`*.pdb`/`*.obj`/`*.o`/`*.a`/`*.so`/`*.dylib`、`_tmp/`、`script/`、`*.bak*`（执行待启动明示）
+- [ ] T902 修订 CI：新增 tracked-binary／artifact 扫描作业，命中即 fail；docs 门禁与既有 CI 兼容（执行待启动明示）
 
 ## 依赖与并行
 

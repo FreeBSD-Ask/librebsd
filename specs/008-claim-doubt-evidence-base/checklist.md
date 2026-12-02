@@ -90,3 +90,16 @@
 
 - [ ] Check 601：首批完成一次回退演练（来源：FR-015）
 - [ ] Check 602：每条删除与改写可追溯到批号／判据版本／批准人（来源：NFR-007）
+
+## 7. 改题／严格填充／质量体系／全局（v1.4）
+
+- [ ] Check 701：改题前 `title-design/V*.tsv` 的 `status` 仅置空，`title`／`thesis` 与 `approvals.tsv`／`approved/*.ok` 保留对照（来源：FR-030）
+- [ ] Check 702：每子节有 5 个 `title_candidate`，五维 T/C/S/D/R 分与选中理由留痕（来源：FR-029）
+- [ ] Check 703：选中标题 T≥4 且 S≥4，同分取 R 高者并入裁决（来源：FR-029）
+- [ ] Check 704：V75 第 1 章样本先行供审记录在案，方转全量（来源：FR-029）
+- [ ] Check 705：填充有图必嵌源图并带题注与来源（来源：FR-031）
+- [ ] Check 706：每小节入纲块 ≥2 段完整长引文且正文 ≥1200 字（来源：FR-031）
+- [ ] Check 707：参考文献按 GB/T 7714 全著录；体例符 GB/T 7713.2（来源：FR-031、FR-032）
+- [ ] Check 708：`quality-eval-matrix.md` 覆盖 8 项目 × 标准矩阵（GB/T 7713.2／15835／7714／148＋CY/T 154＋ISO 690／999／15489／25012／16363＋FAIR＋IEEE）（来源：FR-032）
+- [ ] Check 709：P1 调用 `doubts_standalone`＋`references_fulltext` 逐题留痕并交叉复核（来源：FR-033）
+- [ ] Check 710：`.gitignore` 无 tracked 二进制／垃圾，CI tracked-binary 扫描作业生效（来源：FR-034）
