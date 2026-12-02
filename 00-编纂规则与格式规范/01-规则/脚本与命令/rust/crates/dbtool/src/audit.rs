@@ -111,11 +111,15 @@ fn is_audit_log(table: &str) -> bool {
 ///   文件，file_id 被复用为批次标签（如 'outline-20261129'）；落地后 status 变更、
 ///   file_id 必须回连真实文件，届时会重新纳入检查。
 /// - `episodes.source_id='youtube_channel'`：播客源类别 slug 哨兵，非 sources.id 引用。
+/// - `source_info.episode_id`：**双键列**——当存在对应期数时回连 `episodes.id`（数字串），
+///   否则存 YouTube 视频 ID（11 字符）作为下载日志键。仅数字串列入 `episodes.id` 检查，
+///   非数字串（视频 ID）不属该外键域；数字串的真实断链仍会捕获。
 fn orphan_sentinel_exemption(table: &str, column: &str) -> Option<&'static str> {
     match (table, column) {
         ("terminology_index", "file_id") => Some(" AND t.file_id <> '0'"),
         ("chapter_metadata", "file_id") => Some(" AND t.status <> 'outline'"),
         ("episodes", "source_id") => Some(" AND t.source_id <> 'youtube_channel'"),
+        ("source_info", "episode_id") => Some(" AND regexp_matches(t.episode_id, '^[0-9]+$')"),
         _ => None,
     }
 }
@@ -996,6 +1000,10 @@ mod guard_tests {
         assert_eq!(
             orphan_sentinel_exemption("episodes", "source_id"),
             Some(" AND t.source_id <> 'youtube_channel'")
+        );
+        assert_eq!(
+            orphan_sentinel_exemption("source_info", "episode_id"),
+            Some(" AND regexp_matches(t.episode_id, '^[0-9]+$')")
         );
     }
 

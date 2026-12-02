@@ -1,3 +1,4 @@
 path	ext	bytes	as_of	date_asof	date_source	age_days	ttl	tracked	purpose
-script/_mimosa_detail.py	.py	1161	2026-12-02	2026-12-01	mtime-suspect	-1	unknown	false	按目录列出 HIGH 文件的扩展名分布与前 N 文件。临时脚本，不入库。
-script/_mimosa_parse.py	.py	1898	2026-12-02	2026-12-01	mtime-suspect	-1	unknown	false	解析 Mimosa findings.json：严重度、顶层目录、HIGH 跟踪状态、规则类型。临时脚本，不入库。
+script/_008_alloy_summary.py	.py	2634	2026-12-02	2026-12-02	mtime-suspect	-1	unknown	false	一次性汇总 Alloy 收据（008 公理化计算）。临时工具：script/ 不入库。
+script/regenerate_cert_008.py	.py	6189	2026-12-02	2026-12-02	mtime-suspect	-1	unknown	false	临时：008 合并域（v2.0）重跑公理化后，重算模型/语料哈希并再生 certificate.json 与 verification_output.txt。
+script/verify_alloy_008.py	.py	2488	2026-12-02	2026-12-02	mtime-suspect	-1	unknown	false	临时：解析 Alloy exec 的 receipt.json，按命令类型判定 hold/violation/reachable/unreachable。
