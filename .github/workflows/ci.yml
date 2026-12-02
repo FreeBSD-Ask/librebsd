@@ -144,13 +144,13 @@ jobs:
       - name: Python 语法编译检查（CI 专用，非项目门禁）
         run: python -m compileall -q "$GATES" "$TESTS"
 
-      # 两项安全加固的自检：JSON-LD／UI 文案 `</` 转义（assemble_index）与
-      # 归档解包 data 过滤＋verify_archive 完整性判据（backup_databases）。
-      # 非 continue-on-error：自检不过即整轮失败。
-      - name: 安全加固自检（JSON-LD 转义／归档过滤）
+      # 安全加固自检：JSON-LD／UI 文案 `</` 转义（assemble_index）。
+      # 归档解包 data 过滤＋verify_archive 完整性判据原由 backup_databases.py 自检，
+      # 该 Python 入口已于 2026-12-02 随 9b9036adc 退役（备份转 Rust `dbtool backup`）；
+      # Rust 侧功能测试待 dbtool 测试接入本工作流后补回。非 continue-on-error：自检不过即整轮失败。
+      - name: 安全加固自检（JSON-LD 转义）
         run: |
           python "$GATES/assemble_index.py" --selftest
-          python "$GATES/backup_databases.py" --selftest
 
       - name: Node 语法冒烟（CI 专用，非项目门禁；浏览器套件仅本机可运行）
         run: |
