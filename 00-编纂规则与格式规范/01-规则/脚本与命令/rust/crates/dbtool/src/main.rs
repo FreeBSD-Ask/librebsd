@@ -5,6 +5,7 @@ use std::path::PathBuf;
 use std::process::ExitCode;
 
 mod audit;
+mod anchors;
 mod backup;
 mod backup_outline;
 mod cache;
@@ -57,6 +58,15 @@ enum Cmd {
         /// JSON 输出
         #[arg(long)]
         json: bool,
+    },
+    /// 第十九件门禁：目录注锚点（mat／CL-RM／CL-N）解析审计（只读）
+    Anchors {
+        /// 内容源；缺省 05-卷册大纲/目录/data/outline.txt
+        #[arg(long)]
+        outline: Option<String>,
+        /// 目标库；缺省 04-现代研究文献/historical_claims.duckdb
+        #[arg(long)]
+        db: Option<String>,
     },
     /// 生成逐库 schema 契约
     Contract {
@@ -171,6 +181,10 @@ fn run(cli: Cli) -> Result<ExitCode> {
                 }
             }
             let code = audit::run(&root, what, db.as_deref(), json)?;
+            Ok(ExitCode::from(code as u8))
+        }
+        Cmd::Anchors { outline, db } => {
+            let code = anchors::run(&root, outline.as_deref(), db.as_deref())?;
             Ok(ExitCode::from(code as u8))
         }
         Cmd::Contract { db, all, write } => {

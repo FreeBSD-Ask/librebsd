@@ -1,0 +1,13 @@
+{
+  "name": "05_period_overlap_undeclared",
+  "expect": "A11",
+  "mutations": [
+    {
+      "table": "periods",
+      "index": 2,
+      "changes": {
+        "declared_overlap": "0"
+      }
+    }
+  ]
+}

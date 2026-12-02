@@ -1,0 +1,39 @@
+{
+  "tool": "TLA+ TLC",
+  "version": "2.19 (tla2tools v1.7.4)",
+  "jar_url": "https://github.com/tlaplus/tlaplus/releases/download/v1.7.4/tla2tools.jar",
+  "jar_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+  "spec_sha256": "a791f5f8585737b4ec5220d2201944d3a9851dfdff3cb916262b05ffca10b4fb",
+  "config_sha256": "dbcfed8a33cb44a45dd9284a8f2eeb8d71b4ee080b5c58e115cef9cb50d1a380",
+  "command": "java -XX:+UseParallelGC -cp <tla2tools-1.7.4.jar> tlc2.TLC -config tlc-run/Axioms.cfg -workers 1 -metadir tlc-run/states Axioms.tla",
+  "exit_code": 0,
+  "result": "no error",
+  "states_generated": 89761,
+  "distinct_states": 18496,
+  "invariants": [
+    "A03",
+    "A05",
+    "NoSkipLevel",
+    "ReviewStatesControlled"
+  ],
+  "invariants_note": "A05 在主模型恒真（doubt 初值 TRUE 且无置假转移）；其可违反性由 negative_control_a05 变异体补证，主模型 0 violation 不对 A05 单独构成证明力。",
+  "model": "Claims={c1,c2}; review ladder draft->checked->reviewed->published; doubt 初值 TRUE 由 A03 的 open→doubt 条款决定",
+  "output": "tlc-run/tlc-output.txt",
+  "negative_control": {
+    "spec": "AxiomsBuggy.tla (draft->published skip)",
+    "command": "java -XX:+UseParallelGC -cp <jar> tlc2.TLC -config tlc-run/negative-skip/AxiomsBuggy.cfg AxiomsBuggy.tla",
+    "exit_code": 12,
+    "result": "Invariant NoSkipLevel is violated",
+    "output": "tlc-run/negative-skip/tlc-output.txt"
+  },
+  "negative_control_a05": {
+    "spec": "AxiomsBuggyA05.tla (允许无条件撤销存疑)",
+    "command": "java -XX:+UseParallelGC -cp <jar> tlc2.TLC -config tlc-run/negative-a05/AxiomsBuggyA05.cfg AxiomsBuggyA05.tla",
+    "exit_code": 12,
+    "result": "Invariant A05 is violated",
+    "states_generated": 28,
+    "distinct_states": 21,
+    "output": "tlc-run/negative-a05/tlc-output.txt"
+  },
+  "localtime": "2026-12-01"
+}

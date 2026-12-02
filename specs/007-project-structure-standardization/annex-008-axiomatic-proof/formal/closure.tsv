@@ -1,0 +1,14 @@
+domain	table	expected	extracted	gap	note
+claim	historical_claims.claim	240	240	0	谓词 created_at=2026-11-20
+evidence	historical_claims.claim_evidence	242	242	0	claim 闭包内链接
+source	historical_claims.raw_source	79	79	0	C2 引用到的源，无盘外
+citation	historical_claims.evidence	242	242	0	anchor＋quote＋sha256
+narrative	historical_claims.source_chapter	9	9	0	章级叙事单元
+period	historical_claims.historical_period	6	6	0	交叠显式声明
+doubt	doubts_standalone.doubts_to_resolve	2995	2995	40	resolved 无依据 40 条已登记
+doubt_archive	doubts_standalone.doubts_archive_20260924	64	64	0	保留证据，不删
+review	doubts_standalone.doubt_review_log	4290	4290	41	缺 id 41 行已登记
+interpretation	historical_claims.claim	1	1	0	claim_type<>FACT
+controversy	historical_claims.controversy	11	11	0	全表
+claim_unmapped	historical_claims.claim	240	22	218	无章节映射，记 unassigned
+claim_unreviewed	historical_claims.claim	240	198	42	无 reviewed_by，A16 gap

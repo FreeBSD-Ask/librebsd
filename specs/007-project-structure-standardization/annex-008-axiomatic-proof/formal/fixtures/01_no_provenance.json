@@ -1,0 +1,16 @@
+{
+  "name": "01_no_provenance",
+  "expect": "A01",
+  "mutations": [
+    {
+      "table": "provenance",
+      "index": 0,
+      "changes": {
+        "local_path": "",
+        "provenance_url": "",
+        "provenance_commit": "",
+        "provenance_archive": ""
+      }
+    }
+  ]
+}

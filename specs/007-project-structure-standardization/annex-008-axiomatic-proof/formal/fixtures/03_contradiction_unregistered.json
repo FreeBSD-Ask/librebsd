@@ -1,0 +1,14 @@
+{
+  "name": "03_contradiction_unregistered",
+  "expect": "A05",
+  "mutations": [
+    {
+      "table": "claims",
+      "index": 0,
+      "changes": {
+        "contradicting": "1",
+        "doubt_ref": ""
+      }
+    }
+  ]
+}

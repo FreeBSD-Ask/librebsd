@@ -1,0 +1,23 @@
+{
+  "tool": "Lean 4.37.0-rc1 + mathlib4",
+  "lean_version": "4.37.0-rc1 (commit 0b77e12952ad39077d80d8bd6b66d601f225c321)",
+  "lake_version": "5.0.0-src+0b77e12",
+  "mathlib_commit": "b45695272517b829e78c16232d72630858fcf690",
+  "toolchain_zip_url": "https://github.com/leanprover/lean4/releases/download/v4.37.0-rc1/lean-4.37.0-rc1-windows.zip",
+  "toolchain_zip_sha256": "632c448ffa1017b6387449834be6fab9870104c53ce76bb7703865ca8e0b697b",
+  "command": "lake update && lake build",
+  "exit_code": 0,
+  "result": "Build completed successfully (1025 jobs)",
+  "build_log": "lean-build/build.txt",
+  "axioms_check": "lean-build/axioms-check.txt",
+  "no_sorry": true,
+  "axioms": {
+    "no_evidence_no_claim": [],
+    "supported_has_evidence": ["propext"],
+    "provenance_closure": ["propext", "Classical.choice", "Quot.sound"],
+    "no_dangling": ["propext", "Classical.choice", "Quot.sound"],
+    "next_unique": []
+  },
+  "note": "仅标准 Lean 公理，无 sorryAx；证明深度受 D-04 限定（5 条核心引理），不等同全体系形式化。",
+  "localtime": "2026-12-02"
+}

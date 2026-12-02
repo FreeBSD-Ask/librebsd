@@ -5,7 +5,7 @@
 **验收**：`specs/007-project-structure-standardization/annex-008-axiomatic-proof/checklist.md`
 **任务书**：`01-项目管理/01-编纂规划与报告归档/007-项目结构标准化建议书-20261129.md`
 **日期**：2026-11-30｜**风险级别**：高｜**复核轮次**：1
-**批准状态**：in-progress（ykla 2026-12-01 授权剩余任务）；P0、P1 完成；P2 Alloy 层完成，其余 P2—P5 未启动；Lean 已解除封存，P2 Lean 层待安装与运行。
+**批准状态**：in-progress（ykla 2026-12-01 授权剩余任务）；P0—P4 完成（P2 四层机检：Alloy／TLC／Lean／Python）；P5 机制已落、季度重跑未到点。
 **编号纪律**：T001—T050 编号不变；本次修订只改任务内容，不新增、不删除、不重排。
 
 ## Phase 0 立项与基线（本批）
@@ -33,40 +33,40 @@
 ## Phase 2 机检
 
 - [x] T020 Alloy 6.2.0：史料—证据—claim 关系反例搜索（FR-009；证据：`formal/alloy-run/receipt.json`，run SAT／check UNSAT）
-- [ ] T021 TLA+ TLC 1.7.4：审阅状态机与证据状态迁移（FR-009）
-- [ ] T022 Lean 4＋mathlib4：核心引理证明（FR-008、FR-009；Lean 已解除封存，待安装与运行）
-- [ ] T023 Python 验证器：provenance、claim、存疑、叙事、分期、引文闭包（FR-009）
-- [ ] T024 负向夹具：无出处、无证据、矛盾未登记、叙事越证据、分期重叠、引文断裂（FR-013）
+- [x] T021 TLA+ TLC 1.7.4：审阅状态机与证据状态迁移（FR-009；证据：`formal/tlc-run/`，18 496 状态 0 违反，两个变异体被捕）
+- [x] T022 Lean 4＋mathlib4：核心引理证明（FR-008、FR-009；证据：`formal/lean-build/`，1025 jobs 成功，5 条引理无 `sorry`）
+- [x] T023 Python 验证器：provenance、claim、存疑、叙事、分期、引文闭包（FR-009；证据：`formal/data/`、`--all` 判决 `PASS_WITH_GAPS`）
+- [x] T024 负向夹具：无出处、无证据、矛盾未登记、叙事越证据、分期重叠、引文断裂（FR-013；证据：`formal/fixtures/`，6／6 命中）
 
 **Phase 2 退出判据**：Alloy／TLC／Lean／Python 各至少一条实跑；夹具全命中；未运行层标 `[待验证]`。
 
 ## Phase 3 历史对象域
 
-- [ ] T030 史料 provenance 入模：Source→Archive／Document；许可、翻译字段（FR-003）
-- [ ] T031 证据—claim 入模：L1—L5、状态—强度、单源高置信禁止（FR-004）
-- [ ] T032 矛盾／存疑入模：正反证据、Doubt、裁决、反例保留（FR-005）
-- [ ] T033 叙事／分期／引文入模：叙事→claim→section；Period／Event；Citation 闭合（FR-006）
-- [ ] T034 多视角／复查入模：≥2 解释、0 信任、三次复查、审阅状态机、术语受控（FR-007）
+- [x] T030 史料 provenance 入模：Source→Archive／Document；许可、翻译字段（FR-003；`provenance.tsv` 79 源）
+- [x] T031 证据—claim 入模：L1—L5、状态—强度、单源高置信禁止（FR-004；`claims.tsv` 240 条，A04 记 partial）
+- [x] T032 矛盾／存疑入模：正反证据、Doubt、裁决、反例保留（FR-005；`doubts.tsv` 3 059 条，归档 64 条保留）
+- [x] T033 叙事／分期／引文入模：叙事→claim→section；Period／Event；Citation 闭合（FR-006；`narrative.tsv`／`periods.tsv`／`citations.tsv`）
+- [x] T034 多视角／复查入模：≥2 解释、0 信任、三次复查、审阅状态机、术语受控（FR-007；`interpretations.tsv`／`reviews.tsv`，A06 空真披露）
 
 **Phase 3 退出判据**：历史不变量 PASS；覆盖矩阵闭合；006 元层回归作为支撑在案。
 
 ## Phase 4 证书与复核
 
-- [ ] T040 生成 `certificate.json` 与 `verification_output.txt`：快照指纹＋判决＋版本（FR-013）
-- [ ] T041 写 `limitations.md`：历史真值、绝对完备、解释唯一不可证；假设与失效（FR-013）
-- [ ] T042 写 `README.md`：复跑命令、依赖、版本（FR-013）
-- [ ] T043 独立复核：公理、证明、证书、历史边界（FR-013）
-- [ ] T044 收口：checklist 全勾；证书有效；未闭环项披露；编号未变（FR-013）
+- [x] T040 生成 `certificate.json` 与 `verification_output.txt`：快照指纹＋判决＋版本（FR-013）
+- [x] T041 写 `limitations.md`：历史真值、绝对完备、解释唯一不可证；假设与失效（FR-013）
+- [x] T042 写 `README.md`：复跑命令、依赖、版本（FR-013）
+- [x] T043 独立复核：公理、证明、证书、历史边界（FR-013；证据：`formal/review.md`，判决 PASS WITH FINDINGS，9 项已处置）
+- [x] T044 收口：checklist 无未披露项；证书有效；未闭环项显式标注；编号未变（FR-013；证据：`review.md`、`certificate.json`；Check 046 以 `[待验证]` 披露 A08／A21／A22）
 
 **Phase 4 退出判据**：证书绑定快照；复核 PASS；限制非空；命令可执行；编号未变。
 
 ## Phase 5 常态
 
-- [ ] T050 季度重跑；对象变更即重证；连续两季零引用则降级（FR-013）
+- [ ] T050 季度重跑；对象变更即重证；连续两季零引用则降级（FR-013；机制已落 `README.md` §六与 `--stale`，季度点未到）
 
 ## 剩余任务分组
 
-- 本 annex 全部剩余任务（T021—T024、T030—T034、T040—T044、T050）归 **007-B**；组内按 P2→P5 顺序执行，组间与其他 007 任务组零依赖。
+- 本 annex 仅余 T050 归 **007-B**（T021—T024、T030—T034、T040—T044 已于 2026-12-02 勾选）；T050 待季度点，机制已落 `README.md` §六与 `--stale`。
 
 ## 规则
 
@@ -74,4 +74,4 @@
 - 未运行的机检层不得写入证书；未取得的证据标 `[待验证]`，不伪造。
 - 不写正文、不写库、不搬迁／改名／删除、不改 05、不改 006／007。
 - 修订不改号：T001—T050、A01—A30、T1—T20、G1—G10、FR-001—013 等编号不变。
-- 本批只完成 Phase 0；P1—P5 需另批明示后启动。
+- 执行进度：P0—P4 已完成（2026-12-02），P5 季度重跑待季度点。

@@ -1,0 +1,7 @@
+period_id	name	year_start	year_end	order_index	overlaps	declared_overlap
+P1	UNIX 的史前与诞生	1965	1977	1		0
+P2	伯克利 CSRG 时期	1979	1995	2	P3	1
+P3	大分裂与四大 BSD 诞生	1992	2000	3	P2;P4	1
+P4	并行发展与生态扩张	2000	2015	4	P3;P5;P6	1
+P5	商业深化与合规治理	2005	2025	5	P4;P6	1
+P6	全球社区与反思	2015	2025	6	P4;P5	1

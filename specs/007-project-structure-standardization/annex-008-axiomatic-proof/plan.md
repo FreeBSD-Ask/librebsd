@@ -3,7 +3,7 @@
 **规格**：`specs/007-project-structure-standardization/annex-008-axiomatic-proof/spec.md`
 **任务书**：`01-项目管理/01-编纂规划与报告归档/007-项目结构标准化建议书-20261129.md`
 **日期**：2026-11-30
-**状态**：in-progress（P0、P1 完成；P2 Alloy 层完成，其余 P2—P5 未启动；Lean 已解除封存，P2 Lean 层待安装与运行）
+**状态**：in-progress（P0—P4 完成，P2 四层机检 Alloy／TLC／Lean／Python 均实跑；P5 机制已落、季度点未到）
 **项目性质**：历史学科学技术史编纂项目；本计划证明历史编纂方法的结构可靠性，不证历史真值。
 
 ## 一、技术路线

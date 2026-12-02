@@ -1,0 +1,5 @@
+'no_evidence_no_claim' does not depend on any axioms
+'supported_has_evidence' depends on axioms: [propext]
+'provenance_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'no_dangling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'next_unique' does not depend on any axioms

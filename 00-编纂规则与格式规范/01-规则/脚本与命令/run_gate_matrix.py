@@ -29,6 +29,7 @@ DIR05 = os.path.join(REPO, "05-卷册大纲", "目录")
 TESTS = os.path.join(DIR05, "tests")
 PY = r"C:\Program Files\Python315\python.exe"
 BUN = "bun"
+DBTOOL = os.path.join(HERE, "rust", "target", "release", "dbtool.exe")
 
 STATUS_OK, STATUS_FAIL, STATUS_ENV, STATUS_TIMEOUT = 0, 1, 2, 124
 
@@ -86,7 +87,7 @@ GATES = [
     ("anchor_pairs_check", "G5", [PY, p("audit_anchor_pairs.py"), "--check"], REPO, 900),
     ("outline_dup", "G5", [PY, p("audit_outline_dup.py")], REPO, 900),
     ("outline_landing", "G5", [PY, p("audit_outline_landing.py")], REPO, 900),
-    ("anchor_resolution", "G5", [PY, p("audit_anchor_resolution.py")], REPO, 480),
+    ("anchor_resolution", "G5", [DBTOOL, "anchors"], REPO, 480),
     ("evidence_labels", "G5", [PY, p("audit_evidence_level_labels.py")], REPO, 900),
     ("subsection_design", "G5", [PY, p("audit_subsection_design.py")], REPO, 480),
     ("title_consistency", "G5", [PY, p("audit_title_consistency.py"), "--check"], REPO, 480),

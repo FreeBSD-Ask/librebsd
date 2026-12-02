@@ -3,6 +3,6 @@ Python	3.15.2	python --version	0	available	验证器运行时
 DuckDB CLI	2.0.1	duckdb --version	0	available	只读快照查询
 Java	25.0.5.1	java -version	0	available	Alloy／TLC 运行时
 Alloy	6.2.0.202501090817	java -jar D:/librebsd/_tmp/alloy/alloy.jar exec -f -o formal/alloy-run formal/axioms.als	0	ran	jar 在 script 临时区；run SAT／check UNSAT，见 formal/alloy-run/receipt.json
-TLA+ TLC	unknown	java -cp script/script/script/_tla_20261128/tla2tools.jar tlc2.TLC -version	1	class_load_failed	jar 存在但 TLC 主类加载失败
-Lean	not_installed	lean --version	127	unavailable	Lean 已解除封存，P2 前需安装并锁定版本
-Lake	not_installed	lake --version	127	unavailable	Lean 工具链已解除封存，P2 前需安装并锁定版本
+TLA+ TLC	2.19（tla2tools v1.7.4）	java -cp _tmp/tla/tla2tools-1.7.4.jar tlc2.TLC -config tlc-run/Axioms.cfg Axioms.tla	0	ran	18496 distinct states／0 violation；跳级变异体 exit 12；receipt 见 tlc-run/receipt.json
+Lean	4.37.0-rc1（commit 0b77e12952ad39077d80d8bd6b66d601f225c321）	lean --version	0	ran	路径 %USERPROFILE%\lean-work\lean4\lean-4.37.0-rc1-windows\bin；mathlib4 commit b45695272517b829e78c16232d72630858fcf690
+Lake	5.0.0-src+0b77e12	lake --version	0	ran	与 Lean 4.37.0-rc1 同包

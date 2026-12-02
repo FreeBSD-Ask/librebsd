@@ -1,0 +1,77 @@
+{
+  "corpus_date": "2026-11-20",
+  "claims_db": "04-现代研究文献/historical_claims.duckdb",
+  "claims_db_sha256": "ee00b926f3cd447cbf737c699fcf9d7e32eabc1ad00e811beb5c87aea5a08bb3",
+  "doubts_db": "04-现代研究文献/06-存疑数据库/doubts_standalone.duckdb",
+  "doubts_db_sha256": "d2f5376a0faef7cbf780e4fbd977a6ea97874d7bec2813c73d093c93b6bfafd3",
+  "files": [
+    {
+      "file": "provenance.tsv",
+      "rows": 79,
+      "sha256": "cfa34f5f7c1e52406085381f8e8f36142fe9c203eb58d3a71338b4b10d41db8b"
+    },
+    {
+      "file": "claims.tsv",
+      "rows": 240,
+      "sha256": "0daf179cb6e6f4d7e0aae8c4e7b1008e8ef2df4127bd77f3a146d978bcd899e2"
+    },
+    {
+      "file": "citations.tsv",
+      "rows": 242,
+      "sha256": "fffed2f69168ca3aaa795bf34ef929ecf731f00194ff3798e7ea82a03101991b"
+    },
+    {
+      "file": "narrative.tsv",
+      "rows": 9,
+      "sha256": "2170796056a4c068f7643ba5c3663bd495ce3f9169125bc3ffba3458d69f7b8e"
+    },
+    {
+      "file": "periods.tsv",
+      "rows": 6,
+      "sha256": "d002f2c7a07f0c0b86b6e33e0e363dffec4fcbf2a2ddcdd1a00b1484eb4e94c5"
+    },
+    {
+      "file": "doubts.tsv",
+      "rows": 3059,
+      "sha256": "7027f92fc7a875f181ab7ee3a5aeea71e9b6611c6b87f6f93d53e9486e23c4a2"
+    },
+    {
+      "file": "reviews.tsv",
+      "rows": 4290,
+      "sha256": "95b03ed1366a9a4b690c92c667a11df9b1d551030f0b564643d5822e8fff8f34"
+    },
+    {
+      "file": "interpretations.tsv",
+      "rows": 12,
+      "sha256": "7fa96f723e0ef47135a8892e11c67efb7261f52a13654981df8602be9b222659"
+    }
+  ],
+  "summary": {
+    "claims_total": 240,
+    "claims_mapped": 22,
+    "archive_rows": 64,
+    "gaps": [
+      [
+        "claim_without_section",
+        218
+      ],
+      [
+        "claim_without_reviewed_by",
+        42
+      ],
+      [
+        "doubt_resolved_without_basis",
+        40
+      ],
+      [
+        "evidence_without_event_date",
+        225
+      ],
+      [
+        "review_without_id",
+        41
+      ]
+    ]
+  },
+  "fingerprint": "4f9226e104f46bc196d1fc3c61a37df2207fa7ad397742fd991318f231a923da"
+}

@@ -1,0 +1,14 @@
+{
+  "name": "04_narrative_over_evidence",
+  "expect": "A25",
+  "mutations": [
+    {
+      "table": "narrative",
+      "index": 0,
+      "changes": {
+        "strength": "3",
+        "evidence_strength": "1"
+      }
+    }
+  ]
+}

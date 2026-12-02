@@ -1,0 +1,36 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 79 and seed -7508195953324950129 with 1 worker on 16 cores with 3589MB heap and 64MB offheap memory [pid: 23132] (Windows 11 10.0 amd64, Azul Systems, Inc. 25.0.5.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file D:\librebsd\specs\007-project-structure-standardization\annex-008-axiomatic-proof\formal\AxiomsBuggy.tla
+Parsing file C:\Users\ykla\AppData\Local\Temp\Naturals.tla
+Parsing file C:\Users\ykla\AppData\Local\Temp\Sequences.tla
+Parsing file C:\Users\ykla\AppData\Local\Temp\TLC.tla
+Parsing file C:\Users\ykla\AppData\Local\Temp\FiniteSets.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module AxiomsBuggy
+Starting... (2026-12-01 17:53:31)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-01 17:53:31.
+Error: Invariant NoSkipLevel is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ doubt = (c1 :> TRUE)
+/\ contradicts = (c1 :> 0)
+/\ history = (c1 :> <<"draft">>)
+/\ review = (c1 :> "draft")
+/\ claimState = (c1 :> "open")
+/\ supports = (c1 :> 0)
+
+State 2: <ReviewNext line 52, col 3 to line 55, col 59 of module AxiomsBuggy>
+/\ doubt = (c1 :> TRUE)
+/\ contradicts = (c1 :> 0)
+/\ history = (c1 :> <<"draft", "published">>)
+/\ review = (c1 :> "published")
+/\ claimState = (c1 :> "open")
+/\ supports = (c1 :> 0)
+
+4 states generated, 4 distinct states found, 2 states left on queue.
+The depth of the complete state graph search is 2.
+Finished in 00s at (2026-12-01 17:53:31)

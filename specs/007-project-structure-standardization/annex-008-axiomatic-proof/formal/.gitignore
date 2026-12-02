@@ -1,0 +1,6 @@
+.lake/
+lean-build/ir/
+lean-build/lib/
+# TLC 运行态目录：二进制 Java 序列化状态（.st/.fp），可由 .tla＋.cfg 重跑再生，不入库
+tlc-run/states/
+tlc-run/*/states/

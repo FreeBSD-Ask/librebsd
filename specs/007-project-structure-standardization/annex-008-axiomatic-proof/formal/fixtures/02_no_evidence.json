@@ -1,0 +1,14 @@
+{
+  "name": "02_no_evidence",
+  "expect": "A03",
+  "mutations": [
+    {
+      "table": "claims",
+      "index": 0,
+      "changes": {
+        "status": "supported",
+        "supports": "0"
+      }
+    }
+  ]
+}

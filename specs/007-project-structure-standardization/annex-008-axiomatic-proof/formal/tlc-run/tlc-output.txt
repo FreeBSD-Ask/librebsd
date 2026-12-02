@@ -1,0 +1,23 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 122 and seed 110489885463994036 with 1 worker on 16 cores with 3589MB heap and 64MB offheap memory [pid: 2800] (Windows 11 10.0 amd64, Azul Systems, Inc. 25.0.5.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file D:\librebsd\specs\007-project-structure-standardization\annex-008-axiomatic-proof\formal\Axioms.tla
+Parsing file C:\Users\ykla\AppData\Local\Temp\Naturals.tla
+Parsing file C:\Users\ykla\AppData\Local\Temp\Sequences.tla
+Parsing file C:\Users\ykla\AppData\Local\Temp\TLC.tla
+Parsing file C:\Users\ykla\AppData\Local\Temp\FiniteSets.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Axioms
+Starting... (2026-12-01 17:53:30)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-01 17:53:30.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 7.1E-11
+89761 states generated, 18496 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 21.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 6 and the 95th percentile is 3).
+Finished in 00s at (2026-12-01 17:53:30)

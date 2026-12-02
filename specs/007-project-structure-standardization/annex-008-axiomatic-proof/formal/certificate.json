@@ -1,0 +1,772 @@
+{
+  "spec": "007-annex-008",
+  "title": "历史编纂的公理化证明",
+  "generated_at": "2026-12-02",
+  "corpus": {
+    "corpus_date": "2026-11-20",
+    "fingerprint": "4f9226e104f46bc196d1fc3c61a37df2207fa7ad397742fd991318f231a923da",
+    "claims_db": "04-现代研究文献/historical_claims.duckdb",
+    "claims_db_sha256": "ee00b926f3cd447cbf737c699fcf9d7e32eabc1ad00e811beb5c87aea5a08bb3",
+    "doubts_db": "04-现代研究文献/06-存疑数据库/doubts_standalone.duckdb",
+    "doubts_db_sha256": "d2f5376a0faef7cbf780e4fbd977a6ea97874d7bec2813c73d093c93b6bfafd3",
+    "files": [
+      {
+        "file": "provenance.tsv",
+        "rows": 79,
+        "sha256": "cfa34f5f7c1e52406085381f8e8f36142fe9c203eb58d3a71338b4b10d41db8b"
+      },
+      {
+        "file": "claims.tsv",
+        "rows": 240,
+        "sha256": "0daf179cb6e6f4d7e0aae8c4e7b1008e8ef2df4127bd77f3a146d978bcd899e2"
+      },
+      {
+        "file": "citations.tsv",
+        "rows": 242,
+        "sha256": "fffed2f69168ca3aaa795bf34ef929ecf731f00194ff3798e7ea82a03101991b"
+      },
+      {
+        "file": "narrative.tsv",
+        "rows": 9,
+        "sha256": "2170796056a4c068f7643ba5c3663bd495ce3f9169125bc3ffba3458d69f7b8e"
+      },
+      {
+        "file": "periods.tsv",
+        "rows": 6,
+        "sha256": "d002f2c7a07f0c0b86b6e33e0e363dffec4fcbf2a2ddcdd1a00b1484eb4e94c5"
+      },
+      {
+        "file": "doubts.tsv",
+        "rows": 3059,
+        "sha256": "7027f92fc7a875f181ab7ee3a5aeea71e9b6611c6b87f6f93d53e9486e23c4a2"
+      },
+      {
+        "file": "reviews.tsv",
+        "rows": 4290,
+        "sha256": "95b03ed1366a9a4b690c92c667a11df9b1d551030f0b564643d5822e8fff8f34"
+      },
+      {
+        "file": "interpretations.tsv",
+        "rows": 12,
+        "sha256": "7fa96f723e0ef47135a8892e11c67efb7261f52a13654981df8602be9b222659"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "tool": "Python",
+      "version": "3.15.2",
+      "command": "python --version",
+      "exit_code": "0",
+      "status": "available",
+      "note": "验证器运行时"
+    },
+    {
+      "tool": "DuckDB CLI",
+      "version": "2.0.1",
+      "command": "duckdb --version",
+      "exit_code": "0",
+      "status": "available",
+      "note": "只读快照查询"
+    },
+    {
+      "tool": "Java",
+      "version": "25.0.5.1",
+      "command": "java -version",
+      "exit_code": "0",
+      "status": "available",
+      "note": "Alloy／TLC 运行时"
+    },
+    {
+      "tool": "Alloy",
+      "version": "6.2.0.202501090817",
+      "command": "java -jar D:/librebsd/_tmp/alloy/alloy.jar exec -f -o formal/alloy-run formal/axioms.als",
+      "exit_code": "0",
+      "status": "ran",
+      "note": "jar 在 script 临时区；run SAT／check UNSAT，见 formal/alloy-run/receipt.json"
+    },
+    {
+      "tool": "TLA+ TLC",
+      "version": "2.19（tla2tools v1.7.4）",
+      "command": "java -cp _tmp/tla/tla2tools-1.7.4.jar tlc2.TLC -config tlc-run/Axioms.cfg Axioms.tla",
+      "exit_code": "0",
+      "status": "ran",
+      "note": "18496 distinct states／0 violation；跳级变异体 exit 12；receipt 见 tlc-run/receipt.json"
+    },
+    {
+      "tool": "Lean",
+      "version": "4.37.0-rc1（commit 0b77e12952ad39077d80d8bd6b66d601f225c321）",
+      "command": "lean --version",
+      "exit_code": "0",
+      "status": "ran",
+      "note": "路径 %USERPROFILE%\\lean-work\\lean4\\lean-4.37.0-rc1-windows\\bin；mathlib4 commit b45695272517b829e78c16232d72630858fcf690"
+    },
+    {
+      "tool": "Lake",
+      "version": "5.0.0-src+0b77e12",
+      "command": "lake --version",
+      "exit_code": "0",
+      "status": "ran",
+      "note": "与 Lean 4.37.0-rc1 同包"
+    }
+  ],
+  "runs": {
+    "alloy-run": {
+      "commands": {
+        "show": {
+          "bitwidth": 4,
+          "expects": -1,
+          "maxprefix": -1,
+          "maxseq": -1,
+          "minprefix": -1,
+          "name": "show",
+          "overall": 3,
+          "solution": [
+            {
+              "duration": 75,
+              "incremental": true,
+              "instances": [
+                {
+                  "values": {
+                    "0": {},
+                    "1": {},
+                    "2": {},
+                    "Archive$2": {},
+                    "Claim$0": {
+                      "contradicts": [],
+                      "supports": [
+                        [
+                          "Evidence$0"
+                        ]
+                      ],
+                      "state": [
+                        [
+                          "Unresolved$0"
+                        ]
+                      ]
+                    },
+                    "Claim$1": {
+                      "contradicts": [],
+                      "supports": [
+                        [
+                          "Evidence$0"
+                        ]
+                      ],
+                      "state": [
+                        [
+                          "Refuted$0"
+                        ]
+                      ]
+                    },
+                    "Claim$2": {
+                      "contradicts": [],
+                      "supports": [
+                        [
+                          "Evidence$0"
+                        ]
+                      ],
+                      "state": [
+                        [
+                          "Disputed$0"
+                        ]
+                      ]
+                    },
+                    "Disputed$0": {},
+                    "Doubt$2": {
+                      "target": []
+                    },
+                    "Evidence$2": {
+                      "level": []
+                    },
+                    "L1$0": {},
+                    "L2$0": {},
+                    "L3$0": {},
+                    "L4$0": {},
+                    "L5$0": {},
+                    "Open$0": {},
+                    "Provenance$0": {
+                      "archive": [
+                        [
+                          "Archive$0"
+                        ]
+                      ],
+                      "source": [
+                        [
+                          "Source$0"
+                        ]
+                      ]
+                    },
+                    "Provenance$1": {
+                      "archive": [
+                        [
+                          "Archive$0"
+                        ]
+                      ],
+                      "source": [
+                        [
+                          "Source$0"
+                        ]
+                      ]
+                    },
+                    "Provenance$2": {
+                      "archive": [
+                        [
+                          "Archive$0"
+                        ]
+                      ],
+                      "source": [
+                        [
+                          "Source$0"
+                        ]
+                      ]
+                    },
+                    "Refuted$0": {},
+                    "Review$2": {
+                      "target": []
+                    },
+                    "Source$2": {},
+                    "Supported$0": {},
+                    "Unresolved$0": {}
+                  }
+                }
+              ],
+              "localtime": "2026-12-01T21:49:26.022813",
+              "timezone": "Asia/Shanghai",
+              "utctime": 1796132966022
+            }
+          ],
+          "source": "run show for 3",
+          "type": "run"
+        },
+        "everyClaimGrounded": {
+          "bitwidth": 4,
+          "expects": -1,
+          "maxprefix": -1,
+          "maxseq": -1,
+          "minprefix": -1,
+          "name": "everyClaimGrounded",
+          "overall": 3,
+          "source": "check everyClaimGrounded for 3",
+          "type": "check"
+        }
+      },
+      "coreMinimization": 2,
+      "inferPartialInstance": true,
+      "repeat": 1,
+      "sigs": {
+        "univ": {
+          "builtin": true,
+          "cardinality": "set",
+          "name": "univ",
+          "type": "{univ}"
+        },
+        "Int": {
+          "builtin": true,
+          "cardinality": "set",
+          "name": "Int",
+          "type": "{Int}"
+        },
+        "seq/Int": {
+          "builtin": true,
+          "cardinality": "set",
+          "name": "seq/Int",
+          "type": "{seq/Int}"
+        },
+        "String": {
+          "builtin": true,
+          "cardinality": "set",
+          "name": "String",
+          "type": "{String}"
+        },
+        "none": {
+          "builtin": true,
+          "cardinality": "set",
+          "name": "none",
+          "type": "{none}"
+        },
+        "Archive": {
+          "cardinality": "set",
+          "name": "Archive",
+          "type": "{Archive}"
+        },
+        "Source": {
+          "cardinality": "set",
+          "name": "Source",
+          "type": "{Source}"
+        },
+        "Provenance": {
+          "cardinality": "set",
+          "fields": {
+            "source": {
+              "arity": 2,
+              "name": "source",
+              "type": "{Provenance->Source}"
+            },
+            "archive": {
+              "arity": 2,
+              "name": "archive",
+              "type": "{Provenance->Archive}"
+            }
+          },
+          "name": "Provenance",
+          "type": "{Provenance}"
+        },
+        "Evidence": {
+          "cardinality": "set",
+          "fields": {
+            "level": {
+              "arity": 2,
+              "name": "level",
+              "type": "{Evidence->Level}"
+            }
+          },
+          "name": "Evidence",
+          "type": "{Evidence}"
+        },
+        "Doubt": {
+          "cardinality": "set",
+          "fields": {
+            "target": {
+              "arity": 2,
+              "name": "target",
+              "type": "{Doubt->Claim}"
+            }
+          },
+          "name": "Doubt",
+          "type": "{Doubt}"
+        },
+        "Review": {
+          "cardinality": "set",
+          "fields": {
+            "target": {
+              "arity": 2,
+              "name": "target",
+              "type": "{Review->Claim}"
+            }
+          },
+          "name": "Review",
+          "type": "{Review}"
+        },
+        "Claim": {
+          "cardinality": "set",
+          "fields": {
+            "state": {
+              "arity": 2,
+              "name": "state",
+              "type": "{Claim->State}"
+            },
+            "supports": {
+              "arity": 2,
+              "name": "supports",
+              "type": "{Claim->Evidence}"
+            },
+            "contradicts": {
+              "arity": 2,
+              "name": "contradicts",
+              "type": "{Claim->Evidence}"
+            }
+          },
+          "name": "Claim",
+          "type": "{Claim}"
+        },
+        "Level": {
+          "cardinality": "none",
+          "name": "Level",
+          "type": "{Level}"
+        },
+        "L1": {
+          "cardinality": "one",
+          "name": "L1",
+          "type": "{L1}"
+        },
+        "L2": {
+          "cardinality": "one",
+          "name": "L2",
+          "type": "{L2}"
+        },
+        "L3": {
+          "cardinality": "one",
+          "name": "L3",
+          "type": "{L3}"
+        },
+        "L4": {
+          "cardinality": "one",
+          "name": "L4",
+          "type": "{L4}"
+        },
+        "L5": {
+          "cardinality": "one",
+          "name": "L5",
+          "type": "{L5}"
+        },
+        "State": {
+          "cardinality": "none",
+          "name": "State",
+          "type": "{State}"
+        },
+        "Open": {
+          "cardinality": "one",
+          "name": "Open",
+          "type": "{Open}"
+        },
+        "Supported": {
+          "cardinality": "one",
+          "name": "Supported",
+          "type": "{Supported}"
+        },
+        "Disputed": {
+          "cardinality": "one",
+          "name": "Disputed",
+          "type": "{Disputed}"
+        },
+        "Refuted": {
+          "cardinality": "one",
+          "name": "Refuted",
+          "type": "{Refuted}"
+        },
+        "Unresolved": {
+          "cardinality": "one",
+          "name": "Unresolved",
+          "type": "{Unresolved}"
+        }
+      },
+      "solver": "sat4j",
+      "symmetry": 20,
+      "timestamp": 1796132965897,
+      "unrolls": -1
+    },
+    "tlc-run": {
+      "tool": "TLA+ TLC",
+      "version": "2.19 (tla2tools v1.7.4)",
+      "jar_url": "https://github.com/tlaplus/tlaplus/releases/download/v1.7.4/tla2tools.jar",
+      "jar_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+      "spec_sha256": "a791f5f8585737b4ec5220d2201944d3a9851dfdff3cb916262b05ffca10b4fb",
+      "config_sha256": "dbcfed8a33cb44a45dd9284a8f2eeb8d71b4ee080b5c58e115cef9cb50d1a380",
+      "command": "java -XX:+UseParallelGC -cp <tla2tools-1.7.4.jar> tlc2.TLC -config tlc-run/Axioms.cfg -workers 1 -metadir tlc-run/states Axioms.tla",
+      "exit_code": 0,
+      "result": "no error",
+      "states_generated": 89761,
+      "distinct_states": 18496,
+      "invariants": [
+        "A03",
+        "A05",
+        "NoSkipLevel",
+        "ReviewStatesControlled"
+      ],
+      "invariants_note": "A05 在主模型恒真（doubt 初值 TRUE 且无置假转移）；其可违反性由 negative_control_a05 变异体补证，主模型 0 violation 不对 A05 单独构成证明力。",
+      "model": "Claims={c1,c2}; review ladder draft->checked->reviewed->published; doubt 初值 TRUE 由 A03 的 open→doubt 条款决定",
+      "output": "tlc-run/tlc-output.txt",
+      "negative_control": {
+        "spec": "AxiomsBuggy.tla (draft->published skip)",
+        "command": "java -XX:+UseParallelGC -cp <jar> tlc2.TLC -config tlc-run/negative-skip/AxiomsBuggy.cfg AxiomsBuggy.tla",
+        "exit_code": 12,
+        "result": "Invariant NoSkipLevel is violated",
+        "output": "tlc-run/negative-skip/tlc-output.txt"
+      },
+      "negative_control_a05": {
+        "spec": "AxiomsBuggyA05.tla (允许无条件撤销存疑)",
+        "command": "java -XX:+UseParallelGC -cp <jar> tlc2.TLC -config tlc-run/negative-a05/AxiomsBuggyA05.cfg AxiomsBuggyA05.tla",
+        "exit_code": 12,
+        "result": "Invariant A05 is violated",
+        "states_generated": 28,
+        "distinct_states": 21,
+        "output": "tlc-run/negative-a05/tlc-output.txt"
+      },
+      "localtime": "2026-12-01"
+    },
+    "lean-build": {
+      "tool": "Lean 4.37.0-rc1 + mathlib4",
+      "lean_version": "4.37.0-rc1 (commit 0b77e12952ad39077d80d8bd6b66d601f225c321)",
+      "lake_version": "5.0.0-src+0b77e12",
+      "mathlib_commit": "b45695272517b829e78c16232d72630858fcf690",
+      "toolchain_zip_url": "https://github.com/leanprover/lean4/releases/download/v4.37.0-rc1/lean-4.37.0-rc1-windows.zip",
+      "toolchain_zip_sha256": "632c448ffa1017b6387449834be6fab9870104c53ce76bb7703865ca8e0b697b",
+      "command": "lake update && lake build",
+      "exit_code": 0,
+      "result": "Build completed successfully (1025 jobs)",
+      "build_log": "lean-build/build.txt",
+      "axioms_check": "lean-build/axioms-check.txt",
+      "no_sorry": true,
+      "axioms": {
+        "no_evidence_no_claim": [],
+        "supported_has_evidence": [
+          "propext"
+        ],
+        "provenance_closure": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "no_dangling": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "next_unique": []
+      },
+      "note": "仅标准 Lean 公理，无 sorryAx；证明深度受 D-04 限定（5 条核心引理），不等同全体系形式化。",
+      "localtime": "2026-12-02"
+    }
+  },
+  "checks": [
+    {
+      "rule": "A01",
+      "title": "史料 provenance 闭合（T8／D4）",
+      "status": "pass",
+      "count": 79,
+      "detail": []
+    },
+    {
+      "rule": "A03",
+      "title": "非开放 claim 必有支持证据（T1）",
+      "status": "pass",
+      "count": 240,
+      "detail": []
+    },
+    {
+      "rule": "A04",
+      "title": "状态与证据强度相称（阶梯部分可判）",
+      "status": "partial",
+      "count": 240,
+      "detail": [
+        "库内无 confirmed／probable 字段，confirmed 阶梯未判"
+      ]
+    },
+    {
+      "rule": "A05",
+      "title": "正反证据并存必登记存疑（T4）",
+      "status": "vacuous",
+      "count": 240,
+      "detail": []
+    },
+    {
+      "rule": "A15",
+      "title": "高置信 claim 须独立多源（A26）",
+      "status": "vacuous",
+      "count": 0,
+      "detail": []
+    },
+    {
+      "rule": "A19",
+      "title": "声明语料域内无孤儿 claim（T2）",
+      "status": "pass",
+      "count": 240,
+      "detail": []
+    },
+    {
+      "rule": "A23",
+      "title": "派生关系无环（T16）",
+      "status": "vacuous",
+      "count": 240,
+      "detail": []
+    },
+    {
+      "rule": "A06",
+      "title": "争鸣 claim 至少两种解释（T11）",
+      "status": "vacuous",
+      "count": 0,
+      "detail": []
+    },
+    {
+      "rule": "A16",
+      "title": "claim 状态迁移有审阅记录（缺口登记）",
+      "status": "gap",
+      "count": 42,
+      "detail": [
+        "CL-RM-497346",
+        "CL-RM-497347",
+        "CL-RM-497348",
+        "CL-RM-497349",
+        "CL-RM-497350",
+        "CL-RM-497351",
+        "CL-RM-497352",
+        "CL-RM-497353",
+        "CL-RM-497354",
+        "CL-RM-497355",
+        "CL-RM-497356",
+        "CL-RM-497360",
+        "CL-RM-497361",
+        "CL-RM-497362",
+        "CL-RM-497363",
+        "CL-RM-497367",
+        "CL-RM-497368",
+        "CL-RM-497369",
+        "CL-RM-497385",
+        "CL-RM-497455"
+      ]
+    },
+    {
+      "rule": "A07",
+      "title": "引文可解析到 Source／Claim（T3／D5）",
+      "status": "pass",
+      "count": 242,
+      "detail": []
+    },
+    {
+      "rule": "A08",
+      "title": "直接引文逐字保真（需回读原文）",
+      "status": "unverified",
+      "count": 242,
+      "detail": [
+        "本批只验证坐标与摘要，未回读 references_fulltext 原文"
+      ]
+    },
+    {
+      "rule": "A09",
+      "title": "叙事单元至少映射一个 claim（T6）",
+      "status": "pass",
+      "count": 9,
+      "detail": []
+    },
+    {
+      "rule": "A10",
+      "title": "claim 有章节映射或显式未分配（D7）",
+      "status": "gap",
+      "count": 218,
+      "detail": [
+        "未映射 claim 218 条；叙事单元 9 个"
+      ]
+    },
+    {
+      "rule": "A25",
+      "title": "叙事强度不超过证据强度",
+      "status": "pass",
+      "count": 9,
+      "detail": []
+    },
+    {
+      "rule": "A11",
+      "title": "分期有序且交叠显式声明（T5）",
+      "status": "pass",
+      "count": 6,
+      "detail": []
+    },
+    {
+      "rule": "A12",
+      "title": "事件时间规范（T12，部分）",
+      "status": "pass",
+      "count": 242,
+      "detail": []
+    },
+    {
+      "rule": "A17",
+      "title": "存疑解决留结论（依据缺口登记）",
+      "status": "pass",
+      "count": 3059,
+      "detail": []
+    },
+    {
+      "rule": "A17-basis",
+      "title": "resolved 存疑的依据缺口",
+      "status": "gap",
+      "count": 40,
+      "detail": [
+        "1358",
+        "1359",
+        "1366",
+        "1371",
+        "1373",
+        "1387",
+        "1388",
+        "1396",
+        "1397",
+        "1399",
+        "1400",
+        "1401",
+        "1402",
+        "186",
+        "193",
+        "2386",
+        "2390",
+        "2392",
+        "2395",
+        "2396"
+      ]
+    },
+    {
+      "rule": "A24",
+      "title": "存疑与反证保留不删（归档）",
+      "status": "pass",
+      "count": 64,
+      "detail": [
+        "归档 64 条（快照 64）"
+      ]
+    },
+    {
+      "rule": "A27-records",
+      "title": "审阅记录完整（状态机由 TLC 证）",
+      "status": "pass",
+      "count": 4290,
+      "detail": []
+    },
+    {
+      "rule": "A27-id",
+      "title": "审阅记录缺主键缺口",
+      "status": "gap",
+      "count": 41,
+      "detail": [
+        "缺 id 41 条"
+      ]
+    },
+    {
+      "rule": "A06-evidence",
+      "title": "解释／争鸣记录可解析",
+      "status": "pass",
+      "count": 12,
+      "detail": []
+    },
+    {
+      "rule": "T7",
+      "title": "审阅状态机不跳级（TLC 机检）",
+      "status": "pass",
+      "count": 18496,
+      "detail": [
+        "2.19 (tla2tools v1.7.4)",
+        "states=18496",
+        "跳级变异体 exit=12"
+      ]
+    },
+    {
+      "rule": "A18",
+      "title": "缺口登记与快照一致（A29／T19）",
+      "status": "pass",
+      "count": 566,
+      "detail": [
+        "claim_without_section=218",
+        "claim_without_reviewed_by=42",
+        "doubt_resolved_without_basis=40",
+        "evidence_without_event_date=225",
+        "review_without_id=41"
+      ]
+    },
+    {
+      "rule": "A30",
+      "title": "证书绑定快照指纹（T20／D8）",
+      "status": "pass",
+      "count": 8,
+      "detail": []
+    }
+  ],
+  "gaps": {
+    "claim_without_section": 218,
+    "claim_without_reviewed_by": 42,
+    "doubt_resolved_without_basis": 40,
+    "evidence_without_event_date": 225,
+    "review_without_id": 41
+  },
+  "verdict": "PASS_WITH_GAPS",
+  "boundary": {
+    "proves": "历史编纂方法在声明语料域内的相对一致、相对充分、相对完备",
+    "does_not_prove": [
+      "历史真值",
+      "绝对完备",
+      "解释唯一"
+    ],
+    "unverified": [
+      "A08 逐字保真（未回读原文）",
+      "A04 强度阶梯（库内无 confirmed／probable）",
+      "A21／A22 许可与翻译（库内无字段）",
+      "全体系形式化（D-04 限定 5 条核心引理）"
+    ]
+  }
+}

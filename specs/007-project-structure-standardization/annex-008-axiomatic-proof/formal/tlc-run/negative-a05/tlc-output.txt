@@ -1,0 +1,53 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 42 and seed -3649832872626797978 with 1 worker on 16 cores with 3589MB heap and 64MB offheap memory [pid: 24408] (Windows 11 10.0 amd64, Azul Systems, Inc. 25.0.5.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file D:\librebsd\specs\007-project-structure-standardization\annex-008-axiomatic-proof\formal\AxiomsBuggyA05.tla
+Parsing file C:\Users\ykla\AppData\Local\Temp\Naturals.tla
+Parsing file C:\Users\ykla\AppData\Local\Temp\Sequences.tla
+Parsing file C:\Users\ykla\AppData\Local\Temp\TLC.tla
+Parsing file C:\Users\ykla\AppData\Local\Temp\FiniteSets.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module AxiomsBuggyA05
+Starting... (2026-12-01 22:45:16)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-01 22:45:16.
+Error: Invariant A05 is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ doubt = (c1 :> TRUE)
+/\ contradicts = (c1 :> 0)
+/\ history = (c1 :> <<"draft">>)
+/\ review = (c1 :> "draft")
+/\ claimState = (c1 :> "open")
+/\ supports = (c1 :> 0)
+
+State 2: <AddSupport line 29, col 3 to line 32, col 54 of module AxiomsBuggyA05>
+/\ doubt = (c1 :> TRUE)
+/\ contradicts = (c1 :> 0)
+/\ history = (c1 :> <<"draft">>)
+/\ review = (c1 :> "draft")
+/\ claimState = (c1 :> "supported")
+/\ supports = (c1 :> 1)
+
+State 3: <AddContradiction line 35, col 3 to line 38, col 51 of module AxiomsBuggyA05>
+/\ doubt = (c1 :> TRUE)
+/\ contradicts = (c1 :> 1)
+/\ history = (c1 :> <<"draft">>)
+/\ review = (c1 :> "draft")
+/\ claimState = (c1 :> "disputed")
+/\ supports = (c1 :> 1)
+
+State 4: <DropDoubt line 47, col 3 to line 49, col 69 of module AxiomsBuggyA05>
+/\ doubt = (c1 :> FALSE)
+/\ contradicts = (c1 :> 1)
+/\ history = (c1 :> <<"draft">>)
+/\ review = (c1 :> "draft")
+/\ claimState = (c1 :> "disputed")
+/\ supports = (c1 :> 1)
+
+28 states generated, 21 distinct states found, 13 states left on queue.
+The depth of the complete state graph search is 4.
+The average outdegree of the complete state graph is 3 (minimum is 1, the maximum 4 and the 95th percentile is 4).
+Finished in 00s at (2026-12-01 22:45:16)

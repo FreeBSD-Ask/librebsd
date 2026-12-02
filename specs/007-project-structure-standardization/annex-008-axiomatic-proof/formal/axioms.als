@@ -44,8 +44,10 @@ pred show {}
 
 run show for 3
 
-assert noOrphanClaim {
-  all c: Claim | c.state = Open implies some d: Doubt | d.target = c
+// 派生性质：由 A03_open 与 A03_nonopen 联合蕴含“每个 claim 或有存疑或有证据”。
+// check 的 UNSAT 说明两 fact 联合蕴含该性质，属蕴含检查；它不是独立的反例搜索。
+assert everyClaimGrounded {
+  all c: Claim | (some d: Doubt | d.target = c) or (some e: Evidence | e in c.supports)
 }
 
-check noOrphanClaim for 3
+check everyClaimGrounded for 3

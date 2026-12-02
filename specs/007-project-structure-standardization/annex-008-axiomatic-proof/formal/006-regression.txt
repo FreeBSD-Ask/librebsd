@@ -1,0 +1,31 @@
+[PASS] A01  manifest 13 行＝M+S01—S12；subspecs 目录＝S01—S12（实测 12）
+[PASS] A02  spec_id 唯一 13/13；binding_id 唯一 13/13
+[PASS] A03  目标并集＝[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]；缺 []
+[PASS] A04  孤儿 []；越界 []
+[PASS] A05  13×3 件齐备；缺 []
+[PASS] A06  行 13↔spec 13；行指向缺失 []
+[PASS] A07  13 锚点精确命中任务书小节各 1 次；异常 []
+[PASS] A08  39 个哈希逐件复算相等；异常 []
+[PASS] A09  13×(spec+tasks+checklist) 状态一致；异常 []
+[PASS] A10  附录 C manifest 哈希＝BINDING.tsv sha256（aff096a83c8b…）；行 13
+[PASS] A11  12 子 spec 均 ≥5FR/≥3场景/≥5check；M ≥10FR/≥5SC/≥30check；异常 []
+[PASS] A12  对象域文件集 48 件闭合；盘外 []；幽灵 []
+[PASS] A13  13 条 spec_path 两两不同
+[PASS] A14  12 子 spec 追溯目标/任务/验收全闭合；M §7 覆盖 1—12；异常 []
+[PASS] A15  §3 矩阵 12 目标与清单覆盖逐格相等；G12 为绑定契约；异常 []
+[PASS] A16  13 spec 状态∈枚举、版本 SemVer、日期 ISO；异常 []
+[PASS] A17  附录 C 13 行逐列与清单相等；异常 []
+[PASS] A18  必需节 4/4；用户原话在；43859 字符
+[PASS] T1 相对充分性（目标覆盖）  依赖 A03＋A11
+[PASS] T2 无孤儿 spec  依赖 A04
+[PASS] T3 绑定双射  依赖 A02＋A06
+[PASS] T4 哈希完整性  依赖 A08
+[PASS] T5 锚点可靠性  依赖 A07
+[PASS] T6 状态一致性  依赖 A09
+[PASS] T7 清单—任务书整合  依赖 A10＋A17
+[PASS] T8 结构充分性  依赖 A11
+[PASS] T9 闭包（相对完备性）  依赖 A01＋A12＋A13
+[PASS] T10 追溯闭合  依赖 A14
+[PASS] T11 矩阵一致性  依赖 A15
+[PASS] T12 论域良构  依赖 A16＋A18
+结论：公理集可满足（一致）；相对充分；相对完备

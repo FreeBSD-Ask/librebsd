@@ -1,0 +1,13 @@
+{
+  "name": "07_a06_single_perspective",
+  "expect": "A06",
+  "mutations": [
+    {
+      "table": "claims",
+      "index": 0,
+      "changes": {
+        "status": "disputed"
+      }
+    }
+  ]
+}

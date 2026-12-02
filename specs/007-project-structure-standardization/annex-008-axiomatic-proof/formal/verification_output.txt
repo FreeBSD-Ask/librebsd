@@ -1,0 +1,41 @@
+007 annex 008 验证输出
+生成日期：2026-12-02
+判决：PASS_WITH_GAPS
+语料域：2026-11-20（claim 240／evidence 242／source 79）
+快照指纹：4f9226e104f46bc196d1fc3c61a37df2207fa7ad397742fd991318f231a923da
+
+检查项：
+  pass       A01        史料 provenance 闭合（T8／D4） n=79
+  pass       A03        非开放 claim 必有支持证据（T1） n=240
+  partial    A04        状态与证据强度相称（阶梯部分可判） n=240
+  vacuous    A05        正反证据并存必登记存疑（T4） n=240
+  vacuous    A15        高置信 claim 须独立多源（A26） n=0
+  pass       A19        声明语料域内无孤儿 claim（T2） n=240
+  vacuous    A23        派生关系无环（T16） n=240
+  vacuous    A06        争鸣 claim 至少两种解释（T11） n=0
+  gap        A16        claim 状态迁移有审阅记录（缺口登记） n=42
+  pass       A07        引文可解析到 Source／Claim（T3／D5） n=242
+  unverified A08        直接引文逐字保真（需回读原文） n=242
+  pass       A09        叙事单元至少映射一个 claim（T6） n=9
+  gap        A10        claim 有章节映射或显式未分配（D7） n=218
+  pass       A25        叙事强度不超过证据强度 n=9
+  pass       A11        分期有序且交叠显式声明（T5） n=6
+  pass       A12        事件时间规范（T12，部分） n=242
+  pass       A17        存疑解决留结论（依据缺口登记） n=3059
+  gap        A17-basis  resolved 存疑的依据缺口 n=40
+  pass       A24        存疑与反证保留不删（归档） n=64
+  pass       A27-records 审阅记录完整（状态机由 TLC 证） n=4290
+  gap        A27-id     审阅记录缺主键缺口 n=41
+  pass       A06-evidence 解释／争鸣记录可解析 n=12
+  pass       T7         审阅状态机不跳级（TLC 机检） n=18496
+  pass       A18        缺口登记与快照一致（A29／T19） n=566
+  pass       A30        证书绑定快照指纹（T20／D8） n=8
+
+已披露缺口：
+  claim_without_section = 218
+  claim_without_reviewed_by = 42
+  doubt_resolved_without_basis = 40
+  evidence_without_event_date = 225
+  review_without_id = 41
+
+边界：只证声明语料域内的相对性质；不证历史真值、绝对完备、解释唯一。

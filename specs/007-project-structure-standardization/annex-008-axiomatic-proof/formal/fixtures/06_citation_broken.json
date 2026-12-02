@@ -1,0 +1,13 @@
+{
+  "name": "06_citation_broken",
+  "expect": "A07",
+  "mutations": [
+    {
+      "table": "citations",
+      "index": 0,
+      "changes": {
+        "source_id": ""
+      }
+    }
+  ]
+}

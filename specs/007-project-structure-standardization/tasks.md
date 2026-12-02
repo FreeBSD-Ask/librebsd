@@ -70,10 +70,28 @@
 
 - **007-A 规范与常态**：T040、T041。
 - **007-B annex 全链路**：T021—T024、T030—T034、T040—T044、T050。
-- **007-C 代码库例外收口**：T6（附录 D）。
+- **007-C 代码库例外收口**：T6（附录 D）。**已完成（2026-12-01）**：补齐 1 448 787 条提交，11/11 库同模板、孤儿 0。
 - **007-D 工具链与原始层**：T10、T14 完整版、T17（附录 D）。
 
 组间零依赖；详见 007 建议书 §十五。
+
+### 007-D 意图确证（档 A，2026-12-01）
+
+- **① 用户原话（逐字）**：“你现在全权执行 007-D，有问题问我先”。四问裁定（逐字）：“T10 按哪个口径执行”→“按工具链收口（推荐）”；“上一会话遗留的 T14 半成品批次如何处置”→“接手续完并提交（推荐）”；“T14 本轮推进到哪一深度”→“全量清零（尽力推进）”；“T17 的 mutate/reingest/rollback 如何验证”→“生产库受控修订一次”。2026-12-01 追加令（逐字）：“允许改写05-大纲涉及的工具链。淘汰的工具脚本直接复核后删除”。
+- **② 目标（可判定终态）**：T10＝工具链收口（六道 DB 门禁核验＋27 写库件接 `dbtool`，以原任务书 §13.4 为准，订正 007 附录 D 的 T10 描述笔误）；T14＝Python 数据库工具链入口清零（inventory 34 个 pending 逐个退役／归档／Rust 化，`import duckdb`／`duckdb.connect` 在工具链目录命中 0）；T17＝`dbtool raw mutate|reingest|rollback` 三子命令可用，每笔修订写 `raw_source_history`（`source_id`／`revision`／old-new hash／`changed_fields`／`reason`／`actor`／`batch_id`），并在生产库完成一次受控修订（专项备份＋guard＋水位锁）。
+- **③ 非目标**：不做 T10 的“邮件分片转 Parquet 与合并库”（仍冻结到 Task 8.2/8.3 收口）；不碰 007-C 的 `03-原始史料库/01-代码仓库史料/07-BSD衍生项目/`；不碰 007-B 的 `annex-008-axiomatic-proof/formal/`（含未跟踪 `Axioms.tla`／`tlc-run/`）；不改 `12-数据库备份/` 正式归档体；不写非必要库、不作无理由数据修改。**05 面（2026-12-01 追加令解除原限制）**：允许改写 `05-卷册大纲/` 内涉及已退役工具链的引用（`claimdb_guard.py`／`register_waterlock.py`／`backup_databases.py`／`backup_outline.py` → `dbtool audit guard`／`dbtool lock`／`dbtool backup`／`dbtool backup-outline`），不改大纲卷章结构、不改内容层块。**淘汰脚本处置**：经复核确认 Rust 等价物覆盖且无程序化 import 者，直接删除（不留 Python 薄包装）。
+- **④ 验收判据**：T10——六道门禁（naming／types／metadata／schema_contract／vocab／orphans）对全库 0 FAIL 或既有豁免在案，写库脚本版本校验覆盖；T14——工具链目录与计划任务配置 `import duckdb`／`duckdb.connect`／`python.*duckdb` 命中 0，`dbtool` 为唯一入口、CLI 为辅；T17——三子命令 `--help` 可用、selftest 通过、生产库一次受控修订后 `raw_source_history` 行数 >0 且 `revision`／`content_hash`／`updated_at` 同步，`dbtool raw verify` 仍 PASS。收口跑常备五件（口径同步／长线／元门禁／旁路备份／语料去重）＋第四十二／四十四／四十五／四十八／四十九件。
+- **⑤ 手段自由度**：Rust（`crates/dbtool`、workspace `unsafe_code = "forbid"`）＋DuckDB CLI 2.0.1 为正式执行面；只读勘察用 `duckdb -readonly`；写库走 `dbtool audit guard`＋`dbtool lock`＋专项正式备份；不引入 Python DB 入口、不新增定时任务、不以旁路副本留痕（Git＋`12-数据库备份/` 正式槽）。
+- **⑥ 未知／[待验证]**：① 34 个 pending 脚本全量清零是否可在本轮完成——按“能推多少算多少，未完成项登记断点”处理；② 生产库受控修订的具体对象与理由——须先只读选定一行（`db_text` 类、非 claim-bearing 或可复算者），经专项备份与 guard 后再写；③ 部分活跃 audit 门禁（第十九／四十三件等）Rust 化后与既有规则引用的一致性，由第四十八件工具表与第四十二件规则去重门禁复核。
+
+### 007-C 执行记录（2026-12-01）
+
+- **① 用户原话（逐字）**：“你现在全权执行 007-C，有问题问我先”；路径裁定（逐字）：“有的本地有，没必要重复。不足的按1执行”。
+- **② 执行**：`bsd-derivatives` 三仓缺失提交补齐——hardenedbsd-src 603 362（本地对象库 572 871＋远端按 SHA 补取 30 491）、pfsense-src 583 712（本地 467 850＋祖先补全 100 630＋远端补取 15 012）、trueos-src 261 713（新建 `--filter=tree:0` 克隆，81 MB）；共 **1 448 787** 条，抽取口径经 200 条在库提交逐字段回归 0 差异。
+- **③ 迁移**：T6 core／files／tags 三件 SQL；commits PK `(repo_name, commit_hash)`、commit_files PK `id`＋UNIQUE＋FK、日期 TIMESTAMP、`commit_parent` 2 482 936、contributors 视图；自然键重复 1 277 行入 `quarantine_commit_files_dup`，孤儿 0。
+- **④ 验收**：commits 2 412 344；commit_files 19 574 558；`dbtool audit guard` PASS；naming 0；orphans 0；schema-contract 0（`dbtool contract --write` 已刷新契约）；types 仅 `schema_meta.checksum` 误报。
+- **⑤ 回退**：替换前专项备份 `20261201_182121.duckdb.gz`（integrity ok）；影子库在系统临时目录完成，逐项验证后替换。
+- **⑥ 证据**：数据库重构任务书 §13.19b；007 建议书 §十五 007-C 与附录 D.5；changelog.duckdb 本批条目。
 
 ## 规则
 
