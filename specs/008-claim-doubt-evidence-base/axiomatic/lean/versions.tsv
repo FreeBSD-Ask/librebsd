@@ -1,0 +1,6 @@
+tool	version	command	exit_code	status	note
+Lean	4.37.0-rc1（commit 0b77e12952ad39077d80d8bd6b66d601f225c321）	lean --version	0	available	%USERPROFILE%\lean-work\lean4\lean-4.37.0-rc1-windows\bin
+Lake	5.0.0-src+0b77e12	lake --version	0	available	与 Lean 4.37.0-rc1 同包
+Alloy	6.2.0	java -jar D:/librebsd/_tmp/alloy/alloy.jar exec	0	ran	26 命令 0 mismatch；见 alloy-run/summary.tsv
+Java	25.0.5.1	java -version	0	available	Alloy 运行时
+Lean 构建	lake build	7 jobs	0	success	核心 Lean 无 mathlib 依赖；见 lean/build.txt

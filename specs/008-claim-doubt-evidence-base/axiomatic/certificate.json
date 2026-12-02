@@ -1,0 +1,93 @@
+{
+  "spec": "008",
+  "kind": "axiomatic-computation",
+  "generated_at": "2026-12-02T14:30:00+08:00",
+  "tool": {
+    "alloy": "6.2.0",
+    "solver": "sat4j",
+    "java": "25.0.5.1",
+    "lean": "4.37.0-rc1",
+    "lean_commit": "0b77e12952ad39077d80d8bd6b66d601f225c321",
+    "lake": "5.0.0-src+0b77e12"
+  },
+  "lean_layer": {
+    "dir": "lean",
+    "toolchain": "leanprover/lean4:v4.37.0-rc1",
+    "mathlib": "none (core Lean only)",
+    "jobs": 7,
+    "result": "success",
+    "files": {
+      "Axioms.lean": "507120ec56504db17afde7c353736b072a635e19ba3bc3c5749978d83ae41f06",
+      "Proofs.lean": "42f11337537d9919cc820e2906be4d622ff6e551bb0c3200154564a3ad9d3a9c",
+      "lakefile.lean": "baef87365a0fbef6b8895e113220241c8cf8fe52621109ee89a9e73d88dd0d44",
+      "lean-toolchain": "81ef523ccab14c4f36c8ab9b48760217cd8e1b39ed80a82ff886b6ece7d8bc14"
+    }
+  },
+  "models": {
+    "axioms008.als": {
+      "sha256": "a5677e99451649ac1acb4455701ec75b005460917b7b340f746e75a0c793bd35",
+      "commands": 12,
+      "hold": 4,
+      "expected_violations": 2,
+      "reachable": 6
+    },
+    "correspondence.als": {
+      "sha256": "80cc0c7ee36c1c8592414cca13f74e4c5e9f9a147a26d48151932c1df420945c",
+      "commands": 9,
+      "hold": 6,
+      "expected_violations": 0,
+      "reachable": 3
+    },
+    "correspondence_buggy.als": {
+      "sha256": "a081399ba2f4ca6e28310640e5f5234ff10e8df72a5f831dbf2a142d3c80618c",
+      "commands": 4,
+      "hold": 0,
+      "expected_violations": 4,
+      "reachable": 0
+    },
+    "title_key_unsat.als": {
+      "sha256": "d66df9a2900602dee46a78e8c94de28ad9e741dbc4d0cea6730f4a28c27f78cd",
+      "commands": 1,
+      "hold": 0,
+      "expected_violations": 0,
+      "reachable": 0,
+      "unreachable": 1
+    }
+  },
+  "quality_rubric": {
+    "sha256": "3aa0fd315eb69fe527b6ba1e0b80a38cde0f921ef6bae419192b17eccbd1f38d"
+  },
+  "corpus": {
+    "historical_claims.duckdb": {
+      "sha256": "f45891467a22ee1c003df1aae6e8828811d2ba31996a0365256b098b1b2fd39b",
+      "bytes": 1210331136
+    },
+    "doubts_standalone.duckdb": {
+      "sha256": "d2f5376a0faef7cbf780e4fbd977a6ea97874d7bec2813c73d093c93b6bfafd3",
+      "bytes": 32518144
+    }
+  },
+  "summary": {
+    "commands_total": 26,
+    "hold": 10,
+    "expected_violations_found": 6,
+    "reachable": 9,
+    "unreachable": 1,
+    "mismatch": 0
+  },
+  "findings": {
+    "G1_old_four_states_not_exhaustive": "SAT counterexample found",
+    "G2_conjuncts_do_not_imply_Q": "SAT counterexample found; Q20=67 witness",
+    "G3_title_not_key": "same-title targets satisfiable; title-key model UNSAT",
+    "G4_path_not_key": "renumber requires alias table; links keyed on uid"
+  },
+  "repair": {
+    "fifth_state": "NEEDS_COMPLETION added; precedence hardFail > qualified > needsEv > undecided > needsComp",
+    "identity": "Link keyed on immutable target uid; title/path mutable with version and alias"
+  },
+  "verdict": "PASS",
+  "layers": {
+    "alloy": "bounded universal checks + counterexample search (PASS)",
+    "lean": "machine-checked witnesses, constructive counterexample, identity invariance, dedup detection (build success, 7 jobs)"
+  }
+}
