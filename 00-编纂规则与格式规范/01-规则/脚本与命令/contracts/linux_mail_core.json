@@ -1,0 +1,296 @@
+{
+  "db": "linux_mail_core",
+  "generated_at": 1796218675,
+  "path": "03-原始史料库/11-邮件列表史料/05-linux-kernel/linux_mail_core.duckdb",
+  "tables": [
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "list_id",
+          "nullable": false,
+          "type": "BIGINT"
+        },
+        {
+          "comment": null,
+          "name": "list_name",
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "project",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "list_address",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "category",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "active",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "first_year",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "last_year",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "message_count",
+          "nullable": true,
+          "type": "BIGINT"
+        },
+        {
+          "comment": null,
+          "name": "source_type",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "archive_url",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "status",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "note",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "shard_file",
+          "nullable": true,
+          "type": "VARCHAR"
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "lists"
+        },
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "lists"
+        },
+        {
+          "constraint_text": "PRIMARY KEY(list_id)",
+          "constraint_type": "PRIMARY KEY",
+          "table_name": "lists"
+        }
+      ],
+      "indexes": [],
+      "name": "lists"
+    },
+    {
+      "columns": [
+        {
+          "comment": null,
+          "name": "id",
+          "nullable": false,
+          "type": "BIGINT"
+        },
+        {
+          "comment": null,
+          "name": "list_id",
+          "nullable": false,
+          "type": "BIGINT"
+        },
+        {
+          "comment": null,
+          "name": "shard_row_id",
+          "nullable": false,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "message_id",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "in_reply_to",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "thread_refs",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "subject",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "from_name",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "from_email",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "to_text",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "cc_text",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "date",
+          "nullable": true,
+          "type": "TIMESTAMP"
+        },
+        {
+          "comment": null,
+          "name": "year",
+          "nullable": true,
+          "type": "INTEGER"
+        },
+        {
+          "comment": null,
+          "name": "month",
+          "nullable": true,
+          "type": "INTEGER"
+        },
+        {
+          "comment": null,
+          "name": "body",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "body_html",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "raw_headers",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "source_file",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "source_offset",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "archive_url",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "msg_hash",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "date_local",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "quality_flag",
+          "nullable": true,
+          "type": "VARCHAR"
+        },
+        {
+          "comment": null,
+          "name": "source_repo",
+          "nullable": true,
+          "type": "VARCHAR"
+        }
+      ],
+      "constraints": [
+        {
+          "constraint_text": "FOREIGN KEY (list_id) REFERENCES lists(list_id)",
+          "constraint_type": "FOREIGN KEY",
+          "table_name": "messages"
+        },
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "messages"
+        },
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "messages"
+        },
+        {
+          "constraint_text": "NOT NULL",
+          "constraint_type": "NOT NULL",
+          "table_name": "messages"
+        },
+        {
+          "constraint_text": "PRIMARY KEY(id)",
+          "constraint_type": "PRIMARY KEY",
+          "table_name": "messages"
+        },
+        {
+          "constraint_text": "UNIQUE(message_id, list_id)",
+          "constraint_type": "UNIQUE",
+          "table_name": "messages"
+        }
+      ],
+      "indexes": [],
+      "name": "messages"
+    }
+  ]
+}

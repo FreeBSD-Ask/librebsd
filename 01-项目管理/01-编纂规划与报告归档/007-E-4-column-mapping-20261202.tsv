@@ -1,0 +1,24 @@
+source_column	target_column	target_type	transform
+id	shard_row_id	VARCHAR	CAST(id AS VARCHAR)，保留源行号
+list_id	list_id	BIGINT	按 list_name 全局重分配（16 库 1..16；systemd-devel 常量 17）
+message_id	message_id	VARCHAR	直通；空串以 'sha256:'||msg_hash 合成（74 行）
+in_reply_to	in_reply_to	VARCHAR	直通
+thread_refs	thread_refs	VARCHAR	直通
+subject	subject	VARCHAR	直通
+from_name	from_name	VARCHAR	直通
+from_email	from_email	VARCHAR	直通
+to_text	to_text	VARCHAR	直通
+cc_text	cc_text	VARCHAR	直通
+date	date	TIMESTAMP	直通；NULL 保留（240 行），允许 NULL
+date_local	date_local	VARCHAR	直通
+year	year	INTEGER	直通
+month	month	INTEGER	直通
+body	body	VARCHAR	直通
+msg_hash	msg_hash	VARCHAR	直通
+source_repo	source_repo	VARCHAR	直通
+quality_flag	quality_flag	VARCHAR	直通
+(缺)	body_html	VARCHAR	Linux 源无此列，写 NULL
+(缺)	raw_headers	VARCHAR	Linux 源无此列，写 NULL
+(缺)	source_file	VARCHAR	Linux 源无此列，写 NULL
+(缺)	source_offset	VARCHAR	Linux 源无此列，写 NULL
+(缺)	archive_url	VARCHAR	Linux 源无此列，写 NULL
