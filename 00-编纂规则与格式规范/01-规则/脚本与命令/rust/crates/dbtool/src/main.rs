@@ -21,6 +21,7 @@ mod person_bio;
 mod provenance;
 mod raw;
 mod registry;
+mod wal_clean;
 
 use audit::What;
 
@@ -156,6 +157,12 @@ enum Cmd {
     Cache {
         #[command(subcommand)]
         cmd: cache::Cmd,
+    },
+    /// 清理孤立的 WAL/SHM 残留文件（替代 clean_wal.py；默认 dry-run）
+    WalClean {
+        /// 落盘删除；缺省只报告
+        #[arg(long)]
+        apply: bool,
     },
 }
 
@@ -294,6 +301,13 @@ fn run(cli: Cli) -> Result<ExitCode> {
         Cmd::Cache { cmd } => {
             let code = cache::run(&root, cmd)?;
             Ok(ExitCode::from(code as u8))
+        }
+        Cmd::WalClean { apply } => {
+            let mut a = vec!["--root".to_string(), root.display().to_string()];
+            if apply {
+                a.push("--apply".to_string());
+            }
+            wal_clean::run(&a)
         }
     }
 }
