@@ -1,6 +1,7 @@
-// 008 判定系统公理模型（Alloy 6）
+// 008 判定系统公理模型（Alloy 6；v3.0，2026-12-02 ykla 裁定）
 // 对象：六维评分 -> 五态判定。检查穷尽性、互斥性、可靠性、存在性，并探测旧四态的缺口。
-// 分数取整数 0..5；阈值按整数化：E>=3.5 记 E>=4；Q 以 20 倍加权整数 Q20=5T+5E+3A+3F+2P+2L，阈值 Q20>=80。
+// 分数取整数 0..5；Q 以 20 倍加权整数 Q20=5T+5E+3A+3F+2P+2L，阈值 Q20>=80。
+// v3.0 变更：硬失败增 A<2；合格增 A>=4 与 P>=4；待补证据增 P<4 分支。
 
 module axioms008
 
@@ -36,22 +37,22 @@ fun q20[c: Claim]: Int {
   ]
 }
 
-// D1 硬失败：主题出范围、不可填充、或格式硬伤且不可修
+// D1 硬失败：主题出范围、不可填充、准确度硬错、或格式硬伤且不可修
 pred hardFail[c: Claim] {
-  c.t.v < 3 or c.l.v < 3 or (c.f.v < 3 and c.repair = NotRepairable)
+  c.t.v < 3 or c.l.v < 3 or c.a.v < 2 or (c.f.v < 3 and c.repair = NotRepairable)
 }
 
 // D2 合格落位
 pred qualified[c: Claim] {
-  q20[c] >= 80 and c.t.v >= 4 and c.e.v >= 4 and c.f.v >= 4 and c.l.v = 5
+  q20[c] >= 80 and c.t.v >= 4 and c.e.v >= 4 and c.a.v >= 4 and c.f.v >= 4 and c.p.v >= 4 and c.l.v = 5
 }
 
-// D3 待补证据（守序链第 2 层）
+// D3 待补证据（守序链第 3 层）：证据或溯源未闭合
 pred needsEv[c: Claim] {
-  not qualified[c] and not hardFail[c] and c.t.v >= 4 and c.l.v >= 4 and c.e.v < 4
+  not qualified[c] and not hardFail[c] and c.t.v >= 4 and c.l.v >= 4 and (c.e.v < 4 or c.p.v < 4)
 }
 
-// D4 出让待定（多候选，L=3；守序链第 3 层）
+// D4 出让待定（多候选，L=3；守序链第 4 层）
 pred undecided[c: Claim] {
   not qualified[c] and not hardFail[c] and not needsEv[c] and c.l.v = 3
 }
@@ -77,7 +78,7 @@ fact VerdictDef {
   }
 }
 
-// T1 穷尽性：每条恰落一态（断言取反不可满足即成立）
+// T1 穷尽性：每条恰落一态（由 D5 残量定义保证，属定义性定理）
 assert Exhaustive {
   all c: Claim | qualified[c] or needsEv[c] or undecided[c] or needsComp[c] or hardFail[c]
 }
@@ -102,16 +103,34 @@ check Disjoint for 4 but 6 Int
 // T3 合格可靠性：合格必满足四条件与权重阈值
 assert QualifiedSound {
   all c: Claim | qualified[c] =>
-    (q20[c] >= 80 and c.t.v >= 4 and c.e.v >= 4 and c.f.v >= 4 and c.l.v = 5)
+    (q20[c] >= 80 and c.t.v >= 4 and c.e.v >= 4 and c.a.v >= 4 and c.f.v >= 4 and c.p.v >= 4 and c.l.v = 5)
 }
 check QualifiedSound for 4 but 6 Int
 
 // T4 拒斥可靠性：拒斥必为硬失败
 assert RejectedSound {
   all c: Claim | hardFail[c] =>
-    (c.t.v < 3 or c.l.v < 3 or (c.f.v < 3 and c.repair = NotRepairable))
+    (c.t.v < 3 or c.l.v < 3 or c.a.v < 2 or (c.f.v < 3 and c.repair = NotRepairable))
 }
 check RejectedSound for 4 but 6 Int
+
+// T5 合格必准确（定义性回归）
+assert QualifiedImpliesAccurate {
+  all c: Claim | qualified[c] => c.a.v >= 4
+}
+check QualifiedImpliesAccurate for 4 but 6 Int
+
+// T6 合格必可溯源（定义性回归）
+assert QualifiedImpliesProvable {
+  all c: Claim | qualified[c] => c.p.v >= 4
+}
+check QualifiedImpliesProvable for 4 but 6 Int
+
+// T7 准确度硬错不与合格同真（定义性回归）
+assert NoQualifiedHardError {
+  all c: Claim | not (qualified[c] and c.a.v < 2)
+}
+check NoQualifiedHardError for 4 but 6 Int
 
 // G2 反例搜索：四条件（T/E/F/L）足以推 Q>=80 吗？预期 SAT：不足以。
 assert ConjunctsImplyQ {
@@ -134,9 +153,9 @@ run { some c: Claim | needsComp[c] } for 3 but 6 Int
 run { some c: Claim | undecided[c] } for 3 but 6 Int
 run { some c: Claim | hardFail[c] } for 3 but 6 Int
 
-// G5 精确见证（预期 SAT）：四条件全过而 Q20=67<80，旧四态无状态
+// G5 精确见证（预期 SAT）：四条件全过而 Q20=76<80，且不触发硬失败
 pred gapWitness {
   some c: Claim |
-    c.t.v = 4 and c.e.v = 4 and c.a.v = 1 and c.f.v = 4 and c.p.v = 1 and c.l.v = 5
+    c.t.v = 4 and c.e.v = 4 and c.a.v = 2 and c.f.v = 4 and c.p.v = 4 and c.l.v = 5
 }
 run gapWitness for 3 but 6 Int

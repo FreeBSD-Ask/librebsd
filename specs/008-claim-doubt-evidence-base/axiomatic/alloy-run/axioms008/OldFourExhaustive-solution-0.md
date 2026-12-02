@@ -38,6 +38,6 @@ Loop back                                true
 ┌────────────────────┬─────────┐
 │skolem              │value    │
 ├────────────────────┼─────────┤
-│$OldFourExhaustive_c│{Claim$0}│
+│$OldFourExhaustive_c│{Claim$4}│
 └────────────────────┴─────────┘
 

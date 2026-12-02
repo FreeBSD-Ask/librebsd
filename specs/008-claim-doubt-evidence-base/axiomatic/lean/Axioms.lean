@@ -1,7 +1,8 @@
 /-!
-# 008 公理化层：定义
+# 008 公理化层：定义（v3.0 可追溯双射版）
 
-六维评分（0—5）与判定函数；一一对应与身份稳定结构。核心 Lean，不依赖 mathlib。
+六维评分（0—5）与判定函数；可追溯链接与身份稳定结构。核心 Lean，不依赖 mathlib。
+v3.0：硬失败增 A<2；合格增 A≥4、P≥4；待补证据增 P<4 分支；链接改为 claim 侧唯一。
 -/
 
 namespace A008
@@ -26,17 +27,17 @@ def bGe (x y : Nat) : Bool := decide (x ≥ y)
 def bLt (x y : Nat) : Bool := decide (x < y)
 def bEq (x y : Nat) : Bool := decide (x = y)
 
-/-- 硬失败：主题出范围、不可填充、或格式硬伤且不可修。 -/
+/-- 硬失败：主题出范围、不可填充、准确度硬错、或格式硬伤且不可修。 -/
 def bHardFail (c : Claim) : Bool :=
-  bLt c.t 3 || bLt c.l 3 || (bLt c.f 3 && c.repairable == false)
+  bLt c.t 3 || bLt c.l 3 || bLt c.a 2 || (bLt c.f 3 && c.repairable == false)
 
 /-- 合格落位。 -/
 def bQualified (c : Claim) : Bool :=
-  bGe (q20 c) 80 && bGe c.t 4 && bGe c.e 4 && bGe c.f 4 && bEq c.l 5
+  bGe (q20 c) 80 && bGe c.t 4 && bGe c.e 4 && bGe c.a 4 && bGe c.f 4 && bGe c.p 4 && bEq c.l 5
 
-/-- 待补证据（守序链第 3 层）。 -/
+/-- 待补证据（守序链第 3 层）：证据或溯源未闭合。 -/
 def bNeedsEv (c : Claim) : Bool :=
-  !bQualified c && !bHardFail c && bGe c.t 4 && bGe c.l 4 && bLt c.e 4
+  !bQualified c && !bHardFail c && bGe c.t 4 && bGe c.l 4 && (bLt c.e 4 || bLt c.p 4)
 
 /-- 出让待定（守序链第 4 层）。 -/
 def bUndecided (c : Claim) : Bool :=
@@ -63,7 +64,7 @@ def classify (c : Claim) : Verdict :=
   else if bUndecided c then .undecided
   else .needsCompletion
 
-/-! ## 一一对应与身份稳定结构 -/
+/-! ## 可追溯链接与身份稳定结构 -/
 
 /-- 目标身份：uid 不可变；path 与 title 可变。 -/
 structure Target where
@@ -78,7 +79,7 @@ def rename (t : Target) (s : String) : Target := { t with title := s }
 /-- 改号（路径变更）。 -/
 def repath (t : Target) (s : String) : Target := { t with path := s }
 
-/-- 一一对应链接：键于不可变 uid，不含题名与路径。 -/
+/-- 可追溯链接：键于不可变 uid；claim 侧唯一，target 侧可多。 -/
 structure Link where
   claimId : Nat
   targetUid : Nat

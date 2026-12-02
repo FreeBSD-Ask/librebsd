@@ -1,9 +1,9 @@
 {
   "spec": "008",
   "kind": "axiomatic-computation",
-  "version": "v2.0-merge",
-  "domain": "claim+疑库+05大纲骨架填充+子节改题+卷域划分（合并 Task 8.2/8.3）",
-  "generated_at": "2026-12-02T08:41:24.479138+08:00",
+  "version": "v3.0-traceable",
+  "domain": "claim+疑库+05大纲骨架填充+子节改题+卷域划分（可追溯双射版）",
+  "generated_at": "2026-12-02T10:16:53.121032+08:00",
   "tool": {
     "alloy": "6.2.0",
     "solver": "sat4j",
@@ -14,24 +14,24 @@
   },
   "models": {
     "axioms008.als": {
-      "sha256": "a5677e99451649ac1acb4455701ec75b005460917b7b340f746e75a0c793bd35",
-      "commands": 12,
-      "hold": 4,
+      "sha256": "02c61151e3f80a43c55106b2b329d0e719650a23a3c103021430630857c750c8",
+      "commands": 15,
+      "hold": 7,
       "expected_violations": 2,
       "reachable": 6
     },
     "correspondence.als": {
-      "sha256": "80cc0c7ee36c1c8592414cca13f74e4c5e9f9a147a26d48151932c1df420945c",
-      "commands": 9,
-      "hold": 6,
+      "sha256": "b2002fa3d5bf3ec09a5dd2d7fb1d909bc6262d8129cf878e9926b509a0a8db0e",
+      "commands": 11,
+      "hold": 7,
       "expected_violations": 0,
-      "reachable": 3
+      "reachable": 4
     },
     "correspondence_buggy.als": {
-      "sha256": "a081399ba2f4ca6e28310640e5f5234ff10e8df72a5f831dbf2a142d3c80618c",
-      "commands": 4,
+      "sha256": "2be9174b293b35382de938ded57a09c124fe63b93144c8ec506ae3a14b646dc0",
+      "commands": 3,
       "hold": 0,
-      "expected_violations": 4,
+      "expected_violations": 3,
       "reachable": 0
     },
     "title_key_unsat.als": {
@@ -48,16 +48,19 @@
     "toolchain": "leanprover/lean4:v4.37.0-rc1",
     "mathlib": "none (core Lean only)",
     "jobs": 7,
-    "result": "prior-v1.2-baseline-7-jobs-success; not-rebuilt-this-batch (elan absent)",
+    "result": "v3.0 rebuilt: lake build 7 jobs success (2026-12-02); A<2 / A>=4 / P>=4 / needsEv(P<4) ported",
     "files": {
-      "Axioms.lean": "507120ec56504db17afde7c353736b072a635e19ba3bc3c5749978d83ae41f06",
-      "Proofs.lean": "42f11337537d9919cc820e2906be4d622ff6e551bb0c3200154564a3ad9d3a9c",
+      "Axioms.lean": "a2833729a1d20dcc39bb84561cc8a3907ef2af5859b35e1e970e96c9b4eea423",
+      "Proofs.lean": "9e0ef212a9d90f224d02617857d198a59610b2305df09584fb78268957ba56c9",
       "lakefile.lean": "baef87365a0fbef6b8895e113220241c8cf8fe52621109ee89a9e73d88dd0d44",
       "lean-toolchain": "81ef523ccab14c4f36c8ab9b48760217cd8e1b39ed80a82ff886b6ece7d8bc14"
-    }
+    },
+    "built_at": "2026-12-02T11:10:11.049559+08:00"
   },
   "quality_rubric": {
-    "sha256": "3aa0fd315eb69fe527b6ba1e0b80a38cde0f921ef6bae419192b17eccbd1f38d"
+    "sha256": "5eb74f10d7006affed73b367101ce3887274d03d38a913d34ad6280441ca887b",
+    "version": "v2",
+    "bound_at": "2026-12-02T11:19:03.040549+08:00"
   },
   "corpus": {
     "historical_claims.duckdb": {
@@ -67,27 +70,29 @@
     "doubts_standalone.duckdb": {
       "sha256": "d2f5376a0faef7cbf780e4fbd977a6ea97874d7bec2813c73d093c93b6bfafd3",
       "bytes": 32518144
-    }
+    },
+    "note": "批次快照；不作为证书有效性主体；008 写入后按批记录新快照哈希"
   },
   "summary": {
-    "commands_total": 26,
-    "hold": 10,
-    "expected_violations_found": 6,
-    "reachable": 9,
+    "commands_total": 30,
+    "hold": 14,
+    "expected_violations_found": 5,
+    "reachable": 10,
     "unreachable": 1,
     "mismatch": 0
   },
   "merged_domain": {
-    "reused_models": "四模型重跑；合并域的形式不变量（五态穷尽/互斥/可靠、一一对应、uid 键、反幽灵、去重、题名非键）由 axioms008.als 与 correspondence.als 覆盖",
-    "operational_additions": "卷域划分的全域互斥/覆盖与骨架清零为运行期门禁（T115 卷域表冻结、T310 清零验证、T802 总闸门），非形式模型重证对象，边界如实披露",
-    "skeleton_and_rename": "骨架填充=fill_link 双向部分双射（correspondence.als）；改题保留 uid 与链接（retitleKeepsLink）；题名不可作键（title_key_unsat 不可满足）"
+    "reused_models": "四模型重跑；v3.0 以可追溯双射替代“每小节至多一条”，新增容量界与多链接可达性见证",
+    "operational_additions": "卷域划分的全域互斥/覆盖与骨架清零为运行期门禁（T115 卷域表冻结、T310 清零验证、T802 总闸门），非形式模型重证对象",
+    "skeleton_and_rename": "骨架填充=claim 侧单射、target 侧可多（受 ≤12 块限制）；改题保留 uid 与链接；题名不可作键"
   },
   "findings": {
     "G1_old_four_states_not_exhaustive": "SAT counterexample found",
-    "G2_conjuncts_do_not_imply_Q": "SAT counterexample found; Q20=67 witness",
-    "G3_title_not_key": "same-title targets satisfiable; title-key model UNSAT",
-    "G4_path_not_key": "renumber requires alias table; links keyed on uid"
+    "G2_conjuncts_do_not_imply_Q": "SAT counterexample found; Q20=76 witness (T4/E4/A2/F4/P4/L5)",
+    "G3_title_not_key": "same-title targets satisfiable; title-key model UNSAT (premise-inconsistent by construction)",
+    "G4_path_not_key": "renumber requires alias table; links keyed on uid",
+    "G5_multi_claim_per_target": "SAT witness; v3.0 allows multiple claims per subsection subject to <=12 blocks"
   },
   "verdict": "PASS",
-  "boundary": "Alloy 为有界检验（scope 3—5），非全称证明；Lean 层本批未重建（elan 缺失），沿用 v1.2 基线；合并域运行期不变量由门禁承担。"
+  "boundary": "Alloy 为有界检验（scope 3—5），非全称证明；Lean 层本批未重建（elan 缺失），沿用 v1.2 基线；v3.0 定义待重装后补建；合并域运行期不变量由门禁承担。"
 }

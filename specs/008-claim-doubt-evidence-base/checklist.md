@@ -1,4 +1,4 @@
-# 验收检查点：claim 库与释疑库证据基座重建＋大纲填充（008，v1.3 合并版）
+# 验收检查点：claim 库与释疑库证据基座重建＋大纲填充（008，v3.0 可追溯双射版）
 
 **规格**：`specs/008-claim-doubt-evidence-base/spec.md`
 **任务**：`specs/008-claim-doubt-evidence-base/tasks.md`
@@ -15,32 +15,36 @@
 - [x] Check 004：建议书含更高目的五要素（含端到端填充）（证据：建议书 §四）
 - [x] Check 005：建议书含分层处置三步（证据：建议书 §五）
 - [x] Check 006：建议书含 A 卷域综合组 8 组分解与并行波次（证据：建议书 §七）
-- [x] Check 007：`spec.md` 存在，FR-001—FR-028 有编号与验收（来源：FR-001—FR-028）
+- [x] Check 007：`spec.md` 存在，FR-001—FR-034 有编号与验收（来源：FR-001—FR-034）
 - [x] Check 008：`plan.md` 存在，含技术路线、文件地图、A 组契约、门禁、回退（来源：FR-014）
 - [x] Check 009：`tasks.md` 存在，8 组任务有 FR 引用与依赖（来源：FR-014）
 - [x] Check 010：`checklist.md` 存在，本件即证据（来源：FR-003）
 - [x] Check 011：`specs/README.md` 有 008 行且与磁盘一致（来源：FR-001）
 - [x] Check 012：第四十九件 `--selftest` 与 `--check` PASS（来源：NFR-004）
-- [x] Check 013：四件套升版 v1.3，标注合并 Task 8.2／8.3 与吸收 162 剩余任务（来源：FR-027）
+- [x] Check 013：四件套升版 v1.5（口径 v3.0），标注四项裁定、合并 Task 8.2／8.3 与吸收 162 剩余任务（来源：FR-027）
 - [x] Check 014：162 号文加“剩余任务已并入 008”指针注，正文未改未删（来源：FR-027）
-- [x] Check 015：v2.1（FR-029—034）全部口径经 ykla 2026-12-02 全量批准，执行待启动明示（来源：FR-029—FR-034）
+- [x] Check 015：v2.1（FR-029—034）与 v3.0 四项裁定均经 ykla 2026-12-02 批准，执行待启动明示（来源：FR-029—FR-034）
 
 ## 2. 008-1 基座与判据
 
 - [ ] Check 101：`target_set` 覆盖全部 active 小节，`target_id` 唯一（来源：FR-001）
-- [ ] Check 102：`target_set` 行数与 05 大纲 doc-metrics 小节数一致，差异有解释（来源：FR-001）
+- [ ] Check 102：`target_set` 行数与 `doc-metrics`／`title-design`／`outline.txt` 三方一致（19 363），差异有解释（来源：FR-001）
 - [ ] Check 103：每个目标有主题标签，覆盖 BSD 血统／Linux 锚定／比较三类（来源：FR-002）
 - [ ] Check 104：`criteria_dict` v0 含 T／E／F 阈值与版本号（来源：FR-002）
-- [ ] Check 105：六表 schema 冻结，主键／外键／索引齐备（来源：FR-011）
-- [ ] Check 106：六表落点已登记 registry 与 schema_meta（来源：FR-009）
+- [ ] Check 105：九表 schema 冻结，主键／外键／索引齐备（来源：FR-011）
+- [ ] Check 106：九表落点已登记 registry 与 schema_meta（来源：FR-009）
 - [ ] Check 107：写库门禁基线 PASS 有证据（来源：FR-012）
-- [ ] Check 108：`target_uid` 唯一且不可变；`title`／`path` 变更不改 uid（来源：FR-022）
-- [ ] Check 109：`fill_link` 结构为 target_uid↔claim_id 一一对应，含 filled 与审计戳（来源：FR-021）
+- [ ] Check 108：`target_uid` 唯一且不可变；`title`／`path` 变更不改 uid；同版本 `target_set` 与 `target_identity` 行集一一对应（来源：FR-022）
+- [ ] Check 109：`fill_link` 为 claim_id 唯一、target_uid 可多（≤12 块），含 filled 与审计戳（来源：FR-021）
 - [ ] Check 110：导入 162 S0 状态机与 P0 前置，`closed`／`surplus` 台账对齐（来源：FR-025、FR-027）
 - [ ] Check 111：卷域划分表冻结，6 组卷域覆盖 75 卷、互斥、卷不跨组、LPT 均衡（来源：FR-014、FR-024）
 - [ ] Check 112：全局初判归卷 100% 覆盖 49.8 万 claim（赋卷或入出范围候选），无静默跳过（来源：FR-024、NFR-001）
 - [ ] Check 113：合并域公理化 PASS，`certificate.json` 与模型哈希一致，mismatch 0（来源：FR-028）
-- [ ] Check 114：Lean 层状态披露（重装后 build 成功或标 `[待验证]`）＋工具链哈希（来源：FR-023、FR-028）
+- [x] Check 114：Lean v3.0 已移植并 `lake build` 7 jobs success，工具链与文件哈希入证书（来源：FR-023、FR-028）
+- [ ] Check 115：`doubt_claim_link` schema 与 `outline_path` 归一规则冻结（来源：FR-006）
+- [ ] Check 116：两库 `schema_meta`／字段口径／证据等级／命名／`claim_type` 统一并登记，改 schema 有 ADR（来源：FR-009）
+- [ ] Check 117：元数据路由与语义精化两段产出 v0a／v0b，49.8 万 100% 赋卷或入出范围候选（来源：FR-003、FR-024）
+- [ ] Check 118：卷域划分按 claim 数等量，六组负载极差 ≤1.15，卷不跨组（来源：FR-014、FR-024）
 
 ## 3. 卷域综合组标准包（008-2—008-7）
 
@@ -59,14 +63,22 @@
 - [ ] Check 313：本卷域 `status: skeleton` 计数＝0（来源：FR-025）
 - [ ] Check 314：子节改题键于 `target_uid`，`title_version` 留史、旧路径入 `alias` 无悬空（来源：FR-026）
 - [ ] Check 315：装配＋九件＋三套浏览器回归 PASS（来源：FR-026）
-- [ ] Check 316：`fill_link` 双向唯一，REJECTED／UNDECIDED 零入纲，同哈希至多一条（来源：FR-021）
+- [ ] Check 316：`fill_link` claim 侧唯一、target 侧可多且 ≤12 块／小节，REJECTED／UNDECIDED 零入纲，同哈希至多一条（来源：FR-021）
 - [ ] Check 317：组内全量自我复核四判据闭合并留痕（来源：FR-024）
-- [ ] Check 318：批台账 changelog→92 §十一→98 §十一 三处同步（来源：FR-013）
+- [ ] Check 318：批台账 changelog→长线任务总登记表；仅大纲面变更同步 92 §十一（来源：FR-013）
+- [ ] Check 319：`doubt_claim_link` 双向可查、`outline_path` 非卷路径全部归一或单列（来源：FR-006）
+- [ ] Check 320：本卷域与新判据冲突的挂靠／删并／改题同批纠正，走装配与九件门禁（来源：FR-010）
+- [ ] Check 321：本卷域既有 `resolved`／`supported`／`rejected`／归档结论逐条重评，差异有裁定清单（来源：FR-018）
+- [ ] Check 322：`non_doubt_markers`（1 302）与 `doubts_archive_20260924`（64）逐条核验并与四态交叉（来源：FR-005）
+- [ ] Check 323：每 3 章完成即提交 ykla 验收请求，未验收不开下一批，记录在案（来源：162 §15.3.3）
+- [ ] Check 324：本组输出库对账 0 差异（行数守恒、主键唯一、无孤儿、无重复哈希）（来源：FR-011、FR-014）
+- [ ] Check 325：入纲块正文（素材叙述与引文，不含题注与文献）≥1 200 字，且 ≥2 段完整长引文（来源：FR-031）
+- [ ] Check 326：全量评审、按 claim 数等量拆分、无抽样替代；每批有分维 Kappa（来源：FR-017、NFR-011）
 
 ## 4. 008-8 收尾
 
 - [ ] Check 401：交叉复验 1-7 全量自我复核，FAIL 已退回补正（来源：FR-024）
-- [ ] Check 402：总闸门——五态 100% 覆盖、可填充集 100% 可追溯、一一对应双向闭合（来源：FR-021）
+- [ ] Check 402：总闸门——五态 100% 覆盖、可填充集 100% 可追溯、可追溯双向闭合（来源：FR-021）
 - [ ] Check 403：硬删批次有备份槽与逐条台账（来源：FR-004、FR-015）
 - [ ] Check 404：全库 `skeleton`＝0、改题与 alias 一致性终检通过（来源：FR-025、FR-026）
 - [ ] Check 405：证书重签绑定合并域新快照与模型哈希（来源：FR-028）
@@ -85,12 +97,17 @@
 - [ ] Check 508：质量报表含六维均分、Q 分布、五态计数、出范围率（来源：FR-016）
 - [ ] Check 509：公理化计算结果与模型哈希一致，`verification_output.txt` 再生（来源：FR-028）
 - [ ] Check 510：`target_uid` 不可变、`alias` 承接改号旧路径无悬空（来源：FR-022）
-- [ ] Check 511：`fill_link` 无幽灵、无漏登、无重复哈希链接（来源：FR-021）
+- [ ] Check 511：`fill_link` claim 侧唯一、target 侧 ≤12 块，无幽灵、无漏登、无重复哈希链接（来源：FR-021）
+- [ ] Check 512：SQL 全部参数绑定，无拼接／format／f-string 组装（来源：NFR-005）
+- [ ] Check 513：49.8 万分批可中断续跑演练通过，断点续跑结果与整跑一致（来源：NFR-006）
+- [ ] Check 514：产物全部落既有目录，未新建根目录（来源：NFR-008）
+- [ ] Check 515：给定判据版本、锚点与评审记录可复算 Q 与五态，第三方复算一致（来源：NFR-010）
 
 ## 6. 回退与留痕
 
 - [ ] Check 601：首批完成一次回退演练（来源：FR-015）
 - [ ] Check 602：每条删除与改写可追溯到批号／判据版本／批准人（来源：NFR-007）
+- [ ] Check 603：完成一次合并失败回退演练（组库整库回退＋主库备份还原）（来源：FR-015、Q4）
 
 ## 7. 改题／严格填充／质量体系／全局（v1.4）
 
@@ -101,6 +118,6 @@
 - [ ] Check 705：填充有图必嵌源图并带题注与来源（来源：FR-031）
 - [ ] Check 706：每小节入纲块 ≥2 段完整长引文且正文 ≥1200 字（来源：FR-031）
 - [ ] Check 707：参考文献按 GB/T 7714 全著录；体例符 GB/T 7713.2（来源：FR-031、FR-032）
-- [ ] Check 708：`quality-eval-matrix.md` 覆盖 8 项目 × 标准矩阵（GB/T 7713.2／15835／7714／148＋CY/T 154＋ISO 690／999／15489／25012／16363＋FAIR＋IEEE）（来源：FR-032）
+- [ ] Check 708：`quality-eval-matrix.md` 覆盖 16 实体 × 标准矩阵（GB/T 7713.2／15834／15835／7714／148＋CY/T 154＋ISO 690／999／15489／25012／16363＋FAIR＋IEEE＋史学规范）（来源：FR-032）
 - [ ] Check 709：P1 调用 `doubts_standalone`＋`references_fulltext` 逐题留痕并交叉复核（来源：FR-033）
 - [ ] Check 710：`.gitignore` 无 tracked 二进制／垃圾，CI tracked-binary 扫描作业生效（来源：FR-034）

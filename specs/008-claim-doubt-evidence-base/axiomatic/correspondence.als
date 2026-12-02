@@ -1,5 +1,6 @@
-// 008 一一对应公理模型（Alloy 6）
-// 核心：05 大纲填充条目与 claim 库双向一一对应；反向复核"不存在"的填充；去重。
+// 008 可追溯双射模型（Alloy 6；v3.0，2026-12-02 ykla 裁定）
+// 核心：每条入纲条目唯一对应一条 claim；每条 claim 至多入纲一次；
+//       同一小节可容纳多条 claim（受 P3 ≤12 块限制），不再要求“每小节至多一条”。
 // 身份稳定：子节任意层级标题频繁变动，故 Link 一律以不可变 uid 为键；title/path 为可变属性。
 
 module correspondence
@@ -42,10 +43,9 @@ sig Claim { verdict: one Verdict, contentHash: one Hash }
 // A05 链接只指 Target（uid 层），不指题名或路径
 sig Link { claim: one Claim, target: one Target }
 
-// A06 一一对应：每 claim 至多一条、每 target 至多一条
-fact Bijection {
+// A06 可追溯：每 claim 至多一条链接；同一 target 可多条（v3.0 变更）
+fact LinkFunction {
   all c: Claim | lone l: Link | l.claim = c
-  all t: Target | lone l: Link | l.target = t
 }
 
 // A07 只允许合格条目被填充（拒斥与出让待定不得入纲）
@@ -65,25 +65,27 @@ fact LinkImpliesFilled { all l: Link | some f: Filled | f.target = l.target }
 assert UidUnique { all disj t1, t2: Target | t1.uid != t2.uid }
 check UidUnique for 4
 
-// T2 一一映射（由 A06 蕴含；取反不可满足即成立）
-assert Bijective {
-  all disj l1, l2: Link | l1.claim != l2.claim and l1.target != l2.target
-}
-check Bijective for 4
+// T2 可追溯：不同链接必对应不同 claim（claim 侧唯一）
+assert Traceable { all disj l1, l2: Link | l1.claim != l2.claim }
+check Traceable for 5
 
-// T3 无幽灵填充
+// T3 容量：链接数不超过 claim 数（结构事实，非质量结论）
+assert CapacityBound { #Link <= #Claim }
+check CapacityBound for 5
+
+// T4 无幽灵填充
 assert NoGhost { all f: Filled | some l: Link | l.target = f.target }
 check NoGhost for 4
 
-// T4 无漏登填充
+// T5 无漏登填充
 assert NoUnlogged { all l: Link | some f: Filled | f.target = l.target }
 check NoUnlogged for 4
 
-// T5 拒斥不入纲
+// T6 拒斥不入纲
 assert NoRejectedUsed { all l: Link | l.claim.verdict != REJECTED }
 check NoRejectedUsed for 4
 
-// T6 去重
+// T7 去重
 assert NoDupLink { all h: Hash | lone l: Link | l.claim.contentHash = h }
 check NoDupLink for 4
 
@@ -99,6 +101,12 @@ pred retitleKeepsLink {
 }
 run retitleKeepsLink for 4
 
-// 存在性：一一对应非空
+// G5 存在性（预期 SAT）：同一小节多条 claim——v3.0 允许
+pred multiPerTarget {
+  some t: Target | some disj l1, l2: Link | l1.target = t and l2.target = t
+}
+run multiPerTarget for 5
+
+// 存在性：链接非空
 pred someLink { some Link }
 run someLink for 4

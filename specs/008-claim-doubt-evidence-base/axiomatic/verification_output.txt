@@ -1,12 +1,16 @@
-008 v2.0 合并域公理化重算输出 (Alloy 6.2.0 / SAT4J / Java 25)
-generated_at: 2026-12-02T08:41:24.479138+08:00
-domain: claim+疑库+05大纲骨架填充+子节改题+卷域划分（合并 Task 8.2/8.3）
+008 v3.0 可追溯双射版公理化重算输出 (Alloy 6.2.0 / SAT4J / Java 25)
+generated_at: 2026-12-02（v3.0-traceable）
+domain: claim+疑库+05大纲骨架填充+子节改题+卷域划分（可追溯双射版）
 
-axioms008.als  sha256=a5677e99451649ac…  cmds=12 hold=4 viol=2 reachable=6 unreachable=0
-correspondence.als  sha256=80cc0c7ee36c1c85…  cmds=9 hold=6 viol=0 reachable=3 unreachable=0
-correspondence_buggy.als  sha256=a081399ba2f4ca6e…  cmds=4 hold=0 viol=4 reachable=0 unreachable=0
+axioms008.als  sha256=02c61151e3f80a43…  cmds=15 hold=7 viol=2 reachable=6 unreachable=0
+correspondence.als  sha256=b2002fa3d5bf3ec0…  cmds=11 hold=7 viol=0 reachable=4 unreachable=0
+correspondence_buggy.als  sha256=2be9174b293b3538…  cmds=3 hold=0 viol=3 reachable=0 unreachable=0
 title_key_unsat.als  sha256=d66df9a2900602de…  cmds=1 hold=0 viol=0 reachable=0 unreachable=1
 
-TOTAL cmds=26 hold=10 expected_violations=6 reachable=9 unreachable=1 MISMATCH=0
+TOTAL cmds=30 hold=14 expected_violations=5 reachable=10 unreachable=1 MISMATCH=0
+
+判定：v3.0 硬失败增 A<2；合格增 A>=4 与 P>=4；待补证据增 P<4 分支。
+对应：v3.0 取消“每小节至多一条”，改为 claim 侧单射、target 侧可多；新增容量界与多链接可达性见证。
+Lean：v1.2 基线 7 jobs success；v3.0 定义未移植（elan 缺失），待重装后补建。
 
 VERDICT: PASS

@@ -10,11 +10,7 @@ Loop back                                true
 ├─────────────────────┼─────────────────────┤  │
 │$OneTargetPerClaim_l6│$OneTargetPerClaim_l6│  │
 │                     ├─────────────────────┤  │
-│                     │Link$4               │  │
-├─────────────────────┼─────────────────────┤  │
-│                     │                     │  │
-├─────────────────────┼─────────────────────┤  │
-│                     │                     │  │
+│                     │Link$2               │  │
 ├─────────────────────┼─────────────────────┤  │
 │                     │                     │  │
 ├─────────────────────┼─────────────────────┤  │
@@ -48,20 +44,16 @@ Loop back                                true
 ┌─────────────────────┬──────────┐
 │skolem               │value     │
 ├─────────────────────┼──────────┤
-│$OneTargetPerClaim_l1│{Link$2}  │
+│$OneTargetPerClaim_l3│{Link$2}  │
 ├─────────────────────┼──────────┤
-│$OneTargetPerClaim_l2│{Link$1}  │
-├─────────────────────┼──────────┤
-│$OneTargetPerClaim_l3│{Link$1}  │
-├─────────────────────┼──────────┤
-│$OneTargetPerClaim_l4│{Link$0}  │
+│$OneTargetPerClaim_l4│{Link$1}  │
 ├─────────────────────┼──────────┤
 │$OneTargetPerClaim_f │{Filled$4}│
 ├─────────────────────┼──────────┤
 │$OneTargetPerClaim_l5│{Link$1}  │
 ├─────────────────────┼──────────┤
-│$OneTargetPerClaim_l6│{Link$2}  │
+│$OneTargetPerClaim_l6│{Link$0}  │
 ├─────────────────────┼──────────┤
-│$OneTargetPerClaim_c │{Claim$1} │
+│$OneTargetPerClaim_c │{Claim$4} │
 └─────────────────────┴──────────┘
 

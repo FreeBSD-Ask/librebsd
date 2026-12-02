@@ -52,7 +52,7 @@ Loop back                                true
 ├───────────────────┼────────────────┤
 │$retitleKeepsLink_t│{Target$0}      │
 ├───────────────────┼────────────────┤
-│$retitleKeepsLink_x│{TitleVersion$2}│
+│$retitleKeepsLink_x│{TitleVersion$1}│
 ├───────────────────┼────────────────┤
 │$retitleKeepsLink_l│{Link$0}        │
 └───────────────────┴────────────────┘
