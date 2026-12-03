@@ -42,6 +42,7 @@ mod renumber_guard;
 mod scan_invisible;
 mod sequence_continuity;
 mod sidecar_backup;
+mod silent_loss_guard;
 mod wal_clean;
 
 use audit::What;
@@ -382,6 +383,15 @@ enum Cmd {
         /// 判据非空自检
         #[arg(long)]
         selftest: bool,
+    },
+    /// 第二十件门禁：重构静默丢失守卫（替代 audit_silent_loss_guard.py；只读）
+    AuditSilentLossGuard {
+        /// T1 早期载体；缺省仓内快照 outline-t1-20261011.txt；支持 GIT:<commit>:<path>
+        #[arg(long)]
+        early: Option<String>,
+        /// T3 现行内容源；缺省 05-卷册大纲/目录/data/outline.txt
+        #[arg(long)]
+        outline: Option<String>,
     },
     /// 第三件门禁：目录页节号／章号连续性＋述评恒末（替代 audit_sequence_continuity.py；只读）
     AuditSequenceContinuity {
@@ -867,6 +877,18 @@ fn run(cli: Cli) -> Result<ExitCode> {
                 a.push("--selftest".to_string());
             }
             note_xref::run(&root, &a)
+        }
+        Cmd::AuditSilentLossGuard { early, outline } => {
+            let mut a: Vec<String> = Vec::new();
+            if let Some(e) = early {
+                a.push("--early".to_string());
+                a.push(e);
+            }
+            if let Some(o) = outline {
+                a.push("--outline".to_string());
+                a.push(o);
+            }
+            silent_loss_guard::run(&root, &a)
         }
         Cmd::AuditSequenceContinuity { file } => {
             let mut a: Vec<String> = Vec::new();

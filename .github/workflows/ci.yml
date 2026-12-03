@@ -126,7 +126,7 @@ jobs:
           "$DBTOOL" audit-renumber-guard
           # 第二十件 T1 已固化为仓内快照（08-核查报告与多轮复核/重构2026/data/outline-t1-20261011.txt），
           # 不依赖历史对象，浅克隆即可判。
-          python "$GATES/audit_silent_loss_guard.py"
+          "$DBTOOL" audit-silent-loss-guard
           python "$GATES/audit_outline_dup.py"
           # 第三十三／三十四件（成对锚配平、BEGIN/END 章内配对）暂不收编，两条缘由：
           # ① 二者只在带 --check 时才 exit 1，缺省恒 exit 0——原样收编即假绿（2026-10-29 实测）；

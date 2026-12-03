@@ -82,7 +82,7 @@ GATES = [
     ("outline_selfcheck", "G4", [PY, os.path.join(TESTS, "outline_selfcheck.py")], DIR05, 480),
     # ---- G5 大纲与映射 ----
     ("renumber_guard", "G5", [DBTOOL, "audit-renumber-guard"], REPO, 480),
-    ("silent_loss", "G5", [PY, p("audit_silent_loss_guard.py")], REPO, 480),
+    ("silent_loss", "G5", [DBTOOL, "audit-silent-loss-guard"], REPO, 480),
     ("anchor_pair_order", "G5", [PY, p("audit_anchor_pair_order.py")], REPO, 900),
     ("anchor_pairs_check", "G5", [PY, p("audit_anchor_pairs.py"), "--check"], REPO, 900),
     ("outline_dup", "G5", [PY, p("audit_outline_dup.py")], REPO, 900),
