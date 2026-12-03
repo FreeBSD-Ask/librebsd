@@ -28,6 +28,7 @@ mod provenance;
 mod raw;
 mod registry;
 mod audit_supplement_chain;
+mod audit_mail2d_batch;
 mod wal_clean;
 
 use audit::What;
@@ -80,7 +81,7 @@ enum Cmd {
         #[arg(long)]
         db: Option<String>,
     },
-    /// 第六件门禁：大纲注入块「证据等级」标注审计（只读）
+    /// 第六件门禁：大纲注入块“证据等级”标注审计（只读）
     EvidenceLabels {
         /// 附错标明细（前 40 条）
         #[arg(long)]
@@ -269,6 +270,51 @@ enum Cmd {
         /// JSON 输出
         #[arg(long)]
         json: bool,
+    },
+    /// 第三十一件门禁：mail2d 批次收口对账（替代 audit_mail2d_batch.py）
+    AuditMail2dBatch {
+        /// 批次标签
+        #[arg(long)]
+        tag: Option<String>,
+        /// spec JSON
+        #[arg(long)]
+        spec: Option<String>,
+        /// 候选表
+        #[arg(long)]
+        candidates: Option<String>,
+        /// mount_narr.tsv
+        #[arg(long)]
+        narr: Option<String>,
+        /// claim_map JSON
+        #[arg(long = "claim-map")]
+        claim_map: Option<String>,
+        /// historical_claims.duckdb
+        #[arg(long)]
+        db: Option<String>,
+        /// 源消息库
+        #[arg(long)]
+        srcdb: Option<String>,
+        /// 抽样口径
+        #[arg(long)]
+        sampled: bool,
+        /// 叙述长度下限
+        #[arg(long = "narr-min")]
+        narr_min: Option<usize>,
+        /// 叙述长度上限
+        #[arg(long = "narr-max")]
+        narr_max: Option<usize>,
+        /// 关闭叙述语义判据
+        #[arg(long = "no-narr-semantics")]
+        no_narr_semantics: bool,
+        /// 拒绝 pilot 合成件
+        #[arg(long = "reject-synthetic")]
+        reject_synthetic: bool,
+        /// 宿主 .md（可重复）
+        #[arg(long = "outline-host", action = clap::ArgAction::Append)]
+        outline_hosts: Vec<String>,
+        /// 判据非空自检
+        #[arg(long)]
+        selftest: bool,
     },
 }
 
@@ -549,6 +595,62 @@ fn run(cli: Cli) -> Result<ExitCode> {
                 a.push("--json".to_string());
             }
             audit_supplement_chain::run(&root, &a)
+        }
+        Cmd::AuditMail2dBatch {
+            tag,
+            spec,
+            candidates,
+            narr,
+            claim_map,
+            db,
+            srcdb,
+            sampled,
+            narr_min,
+            narr_max,
+            no_narr_semantics,
+            reject_synthetic,
+            outline_hosts,
+            selftest,
+        } => {
+            let mut a: Vec<String> = Vec::new();
+            let mut push_opt = |a: &mut Vec<String>, flag: &str, v: &Option<String>| {
+                if let Some(v) = v {
+                    a.push(flag.to_string());
+                    a.push(v.clone());
+                }
+            };
+            push_opt(&mut a, "--tag", &tag);
+            push_opt(&mut a, "--spec", &spec);
+            push_opt(&mut a, "--candidates", &candidates);
+            push_opt(&mut a, "--narr", &narr);
+            push_opt(&mut a, "--claim-map", &claim_map);
+            push_opt(&mut a, "--db", &db);
+            push_opt(&mut a, "--srcdb", &srcdb);
+            if sampled {
+                a.push("--sampled".to_string());
+            }
+            if let Some(n) = narr_min {
+                a.push("--narr-min".to_string());
+                a.push(n.to_string());
+            }
+            if let Some(n) = narr_max {
+                a.push("--narr-max".to_string());
+                a.push(n.to_string());
+            }
+            if no_narr_semantics {
+                a.push("--no-narr-semantics".to_string());
+            }
+            if reject_synthetic {
+                a.push("--reject-synthetic".to_string());
+            }
+            for h in &outline_hosts {
+                a.push("--outline-host".to_string());
+                a.push(h.clone());
+            }
+            if selftest {
+                a.push("--selftest".to_string());
+            }
+            audit_mail2d_batch::run(&root, &a)
         }
     }
 }

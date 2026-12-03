@@ -49,7 +49,7 @@
 | ------------ | ---------------------- | -------- | -------- | ------------------ | ---- |
 | `_outline_fhk_b084.py`（6988） | `ROOT`(L22)＋`TARGET_REL['885']`(L29—31，旧路径 `第88章-…/88.5-….md`)；另读 `MAILDB`(L23)、`HC`(L81) | 无 `--dry-run`／`--host`／`--root`，仅 `--write` | 直接 `io.open(fp,"w")`，无临时件；库外 prebak | 是：`outline_writer.py`（宿主解析＋块级幂等＋路径覆盖＋原子写）；`mail2d_run_batch.py outline` | 不重建、留原件备查；**已对现网结构性失效**——宿主已由单文件拆为 `097.5-…/` 目录（1287 件），`TARGET_REL` 指向的旧文件不存在，只读运行即“目标不存在”exit 1 |
 | `_bookkeep_wave_fhk_b084.py`（9417） | `ROOT`(L29)／`RL`(L30)／`PROG`(L31)／`CLDB`(L32)／`CLAIMS`(L33) 全常量 | 无，仅 `--write` | 追加 `progress.jsonl`＋`changelog.duckdb` INSERT，无临时件 | 是：`mail2d_run_batch.py bookkeep` | 不重建、留原件备查；三零判据已入常设子命令 |
-| `_merge_narr_fhk_b084.py`（5840） | `TAG`(L26)／`RL`(L25)／`CAND,OUT`(L29—30) 常量 | 无，仅 `--write` | 临时件＋`fsync`＋`os.replace`＋回读断言（本族唯一原子件） | 是：`mail2d_merge_narr.py`（通用合并）＋`mail2d_vn_narr.py`（硬门禁） | 不重建、留原件备查；其 G1—G7 判据已由 `mail2d_vn_narr.py` 与 `audit_mail2d_batch.py` B3 承接 |
+| `_merge_narr_fhk_b084.py`（5840） | `TAG`(L26)／`RL`(L25)／`CAND,OUT`(L29—30) 常量 | 无，仅 `--write` | 临时件＋`fsync`＋`os.replace`＋回读断言（本族唯一原子件） | 是：`mail2d_merge_narr.py`（通用合并）＋`mail2d_vn_narr.py`（硬门禁） | 不重建、留原件备查；其 G1—G7 判据已由 `mail2d_vn_narr.py` 与 `dbtool audit-mail2d-batch` B3 承接 |
 | `_register_fhk_b084.py`（7723） | `HC`(L28)／`MAILDB`(L29)／`CAND`(L27)／`ANCHOR`(L30) 常量 | 无 `--host`／路径覆盖；`--apply`／默认 `--dry-run` | duckdb 单事务 `BEGIN/COMMIT`，无落盘即验 | 是：`mail2d_run_batch.py register` | 不重建、留原件备查；写库前置仍走 `dbtool audit guard`＋`dbtool lock` |
 | `_ledger_fhk_b084.py`（5890） | `P`(L22) 台账绝对路径＋`KEY`／`OLD`／`NEW`／`TAG_OLD`／`TAG_NEW` 常量 | 无，仅 `--write` | 直接 `io.open(P,"w")`，写前 `shutil.copyfile` 备份；字符串感知切 span 替换 | 是：`mail2d_build_read_ledger.py --append` | 不重建、留原件备查；追加契约见“写者清单” |
 

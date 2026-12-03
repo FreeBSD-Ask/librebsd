@@ -108,7 +108,7 @@ GATES = [
     ("tag_ledger", "G8", [PY, p("audit_tag_ledger.py"), "--check"], REPO, 480),
     ("keyword_index", "G8", [PY, p("audit_keyword_index.py")], REPO, 900),
     ("guard_source_chars", "G8", [PY, p("guard_source_chars.py")], REPO, 480),
-    ("mail2d_batch_selftest", "G8", [PY, p("audit_mail2d_batch.py"), "--selftest"], REPO, 480),
+    ("mail2d_batch_selftest", "G8", [DBTOOL, "audit-mail2d-batch", "--selftest"], REPO, 480),
     ("mirror_ingest_audit", "G8", [PY, p("audit_mirror_ingest.py")], REPO, 480),
     ("oaa_batch_selftest", "G8", [PY, p("audit_oaa_batch.py"), "--selftest"], REPO, 480),
     ("tuhs_verify_sql", "G8", [PY, p("verify_tuhs_wiki_sql.py"), "--offline"], REPO, 900),
