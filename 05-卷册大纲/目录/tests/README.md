@@ -54,7 +54,7 @@ bun visual_regression.mjs --headless # 无头模式（静默回归，失败退�
 1. `bun tests/visual_regression.mjs --headless`（本套件）；
 2. `python 00-编纂规则与格式规范/01-规则/脚本与命令/audit_data_integrity.py`（DATA 净化门禁，0 问题）；
 3. `python 00-编纂规则与格式规范/01-规则/脚本与命令/sync_refactor2026_baseline.py --check`（口径漂移检测）；
-4. `python 00-编纂规则与格式规范/01-规则/脚本与命令/audit_sequence_continuity.py`（节号／章号连续性＋述评恒末）；
+4. `00-编纂规则与格式规范/01-规则/脚本与命令/rust/target/release/dbtool.exe audit-sequence-continuity`（节号／章号连续性＋述评恒末）；
 5. `python 00-编纂规则与格式规范/01-规则/脚本与命令/xref_audit.py`（分工注交叉引用悬空）；
 6. `python 00-编纂规则与格式规范/01-规则/脚本与命令/audit_index_structure.py`（**第七件：目录页结构静态自检 A／A2／B-N／O**（**O 组＝标题计数概括式与集合名词**，2026-09-27 立：卷／章题命中判 FAIL、节题与注文只 WARN；另含 K／L／M 三组），2026-09-18 新增，其中 **A2 空格形制**于同日补入；**K 三级结构／L 不设附录／M OS 比较节位次**三组于 2026-09-27 补入，见下节；不依赖浏览器，可对备份件用 `--path` 交叉验证）；
 7. `python 00-编纂规则与格式规范/01-规则/脚本与命令/embed.py --check`（catalog 与内嵌数据块一致性）；

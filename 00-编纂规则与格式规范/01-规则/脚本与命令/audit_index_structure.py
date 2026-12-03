@@ -14,7 +14,7 @@ xref 交叉引用、视觉回归套件；第六件为大纲注入块证据等级
   B 卷：卷锚点 1..N 连续唯一；卷题中文序数与锚点一致
   C 章：每卷章号 1..K 连续唯一；章题「第 M 章」与锚点一致；章题**卷内唯一**（剥「第 N 章」前缀后按卷比对，与页面自检 `dupTitles` 同口径；2026-10-10 由「全局唯一」改卷内）
   D 节：每章节号 M.1..M.k 连续；节题非空（src 注不计入题文）
-  E 述评恒末：**若有**「本章书目述评」节须居章末（与 audit_sequence_continuity.py 同规）；
+  E 述评恒末：**若有**「本章书目述评」节须居章末（与 dbtool audit-sequence-continuity 同规）；
     27 号文「有则设、无则不设」→ 不以「每章必有述评」为判据，无述评的正章仅列参考
   F 口径：doc-metrics ／ og:description ／ meta description ／ footer ／ JSON-LD ／ 实测 六处一致
   G 标签平衡：section／ul／li／span／h3／h2／div／p 开闭标签数相等

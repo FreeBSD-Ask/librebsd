@@ -104,7 +104,7 @@ jobs:
         continue-on-error: true
         run: |
           python "$GATES/audit_index_structure.py"
-          python "$GATES/audit_sequence_continuity.py"
+          "$DBTOOL" audit-sequence-continuity
           python "$GATES/audit_data_integrity.py"
           python "$GATES/embed.py" --check
           python "$GATES/sync_refactor2026_baseline.py" --check

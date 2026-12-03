@@ -40,6 +40,7 @@ mod raw;
 mod registry;
 mod renumber_guard;
 mod scan_invisible;
+mod sequence_continuity;
 mod sidecar_backup;
 mod wal_clean;
 
@@ -381,6 +382,12 @@ enum Cmd {
         /// 判据非空自检
         #[arg(long)]
         selftest: bool,
+    },
+    /// 第三件门禁：目录页节号／章号连续性＋述评恒末（替代 audit_sequence_continuity.py；只读）
+    AuditSequenceContinuity {
+        /// index.html 路径；缺省 05-卷册大纲/目录/index.html
+        #[arg(long)]
+        file: Option<String>,
     },
     /// 第十八件门禁：页面版本号递增兜底（替代 audit_page_version_bump.py；只读）
     AuditPageVersionBump {
@@ -860,6 +867,14 @@ fn run(cli: Cli) -> Result<ExitCode> {
                 a.push("--selftest".to_string());
             }
             note_xref::run(&root, &a)
+        }
+        Cmd::AuditSequenceContinuity { file } => {
+            let mut a: Vec<String> = Vec::new();
+            if let Some(f) = file {
+                a.push("--file".to_string());
+                a.push(f);
+            }
+            sequence_continuity::run(&root, &a)
         }
         Cmd::AuditPageVersionBump { selftest } => {
             let mut a: Vec<String> = Vec::new();
