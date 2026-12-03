@@ -29,6 +29,7 @@ mod longline_status;
 mod md_bold_spacing;
 mod md_quote_glyphs;
 mod migrate;
+mod mirror_ingest;
 mod note_xref;
 mod paths;
 mod person_bio;
@@ -376,6 +377,18 @@ enum Cmd {
         #[arg(long)]
         list: bool,
         /// 判据非空自检
+        #[arg(long)]
+        selftest: bool,
+    },
+    /// 第二十五件门禁：大纲根级派生件入库白名单（替代 audit_mirror_ingest.py；只读）
+    AuditMirrorIngest {
+        /// 打印根级三件的四项状态
+        #[arg(long)]
+        list: bool,
+        /// 默认模式：四项判据校验
+        #[arg(long)]
+        check: bool,
+        /// 判据非空自检（script/ 下夹具）
         #[arg(long)]
         selftest: bool,
     },
@@ -827,6 +840,23 @@ fn run(cli: Cli) -> Result<ExitCode> {
                 a.push("--selftest".to_string());
             }
             note_xref::run(&root, &a)
+        }
+        Cmd::AuditMirrorIngest {
+            list,
+            check,
+            selftest,
+        } => {
+            let mut a: Vec<String> = Vec::new();
+            if list {
+                a.push("--list".to_string());
+            }
+            if check {
+                a.push("--check".to_string());
+            }
+            if selftest {
+                a.push("--selftest".to_string());
+            }
+            mirror_ingest::run(&root, &a)
         }
         Cmd::AuditJsBlockscope { selftest } => {
             let mut a: Vec<String> = Vec::new();

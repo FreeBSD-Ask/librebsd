@@ -93,7 +93,7 @@ jobs:
           "$DBTOOL" md-bold-spacing
           "$DBTOOL" scan-invisible
           "$DBTOOL" audit-js-blockscope
-          python "$GATES/audit_mirror_ingest.py"
+          "$DBTOOL" audit-mirror-ingest
           python "$GATES/audit_disk_terminology.py"
           "$DBTOOL" fixture-check
           "$DBTOOL" audit-sidecar-backup
