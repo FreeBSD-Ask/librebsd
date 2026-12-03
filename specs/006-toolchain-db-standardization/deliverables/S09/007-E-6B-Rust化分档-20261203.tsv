@@ -33,7 +33,7 @@ path	type	lifecycle	db_class	duckdb_import	dbtool_equiv	action	batch	note
 00-编纂规则与格式规范/01-规则/脚本与命令/audit_rust_unsafe.py	py	stable	N	N		port	B1	stable 门禁（第五十件）
 00-编纂规则与格式规范/01-规则/脚本与命令/audit_sequence_continuity.py	py	experimental	N	N		port	B1	experimental（判据缺：selftest）
 00-编纂规则与格式规范/01-规则/脚本与命令/audit_server_contract.py	py	stable	N	N		port	B1	stable 门禁（第十一件）
-00-编纂规则与格式规范/01-规则/脚本与命令/audit_sidecar_backup.py	py	stable	N	N		port	B1	stable 门禁（第三十六件）
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_sidecar_backup.py	py	retired	N	N	audit-sidecar-backup	retire	B1	2026-12-03 已由 dbtool audit-sidecar-backup 替代并删除 Python（第三十六件；parity：selftest 10/10、全库 JSON 与夹具 16 件逐项一致、--dump TSV 逐字节相同）
 00-编纂规则与格式规范/01-规则/脚本与命令/audit_silent_loss_guard.py	py	experimental	N	N		port	B1	experimental（判据缺：selftest）
 00-编纂规则与格式规范/01-规则/脚本与命令/audit_spec_pairing.py	py	stable	N	N		port	B1	stable 门禁（第四十九件）
 00-编纂规则与格式规范/01-规则/脚本与命令/audit_subsection_design.py	py	stable	N	N		port	B1	stable 门禁（第三十八件）

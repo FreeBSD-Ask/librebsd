@@ -96,7 +96,7 @@ jobs:
           python "$GATES/audit_mirror_ingest.py"
           python "$GATES/audit_disk_terminology.py"
           "$DBTOOL" fixture-check
-          python "$GATES/audit_sidecar_backup.py"
+          "$DBTOOL" audit-sidecar-backup
           python "$GATES/audit_keyword_index.py"
 
       - name: 大纲与目录页结构层门禁

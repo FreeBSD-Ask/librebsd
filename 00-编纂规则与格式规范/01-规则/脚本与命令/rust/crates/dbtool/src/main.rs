@@ -36,6 +36,7 @@ mod raw;
 mod registry;
 mod renumber_guard;
 mod scan_invisible;
+mod sidecar_backup;
 mod wal_clean;
 
 use audit::What;
@@ -376,6 +377,27 @@ enum Cmd {
         /// 判据非空自检
         #[arg(long)]
         selftest: bool,
+    },
+    /// 第三十六件门禁：旁路备份副本残留扫描（替代 audit_sidecar_backup.py；只读，--dump 除外）
+    AuditSidecarBackup {
+        /// 限定扫描根；缺省仓库根
+        #[arg(long = "scan-root")]
+        scan_root: Option<String>,
+        /// 判据非空自检（临时夹具）
+        #[arg(long)]
+        selftest: bool,
+        /// 机器可读输出
+        #[arg(long)]
+        json: bool,
+        /// 只打印计数
+        #[arg(long)]
+        quiet: bool,
+        /// 违规清单最多打印条数
+        #[arg(long, default_value_t = 30)]
+        limit: usize,
+        /// 把逐件台账（含 sha256）写入指定 TSV 路径
+        #[arg(long)]
+        dump: Option<String>,
     },
     /// 长线任务总表：派生／校验／刷新登记表机读块（替代 _longline_status.py）
     LonglineStatus {
@@ -798,6 +820,36 @@ fn run(cli: Cli) -> Result<ExitCode> {
                 a.push("--selftest".to_string());
             }
             note_xref::run(&root, &a)
+        }
+        Cmd::AuditSidecarBackup {
+            scan_root,
+            selftest,
+            json,
+            quiet,
+            limit,
+            dump,
+        } => {
+            let mut a: Vec<String> = Vec::new();
+            if let Some(r) = scan_root {
+                a.push("--root".to_string());
+                a.push(r);
+            }
+            if selftest {
+                a.push("--selftest".to_string());
+            }
+            if json {
+                a.push("--json".to_string());
+            }
+            if quiet {
+                a.push("--quiet".to_string());
+            }
+            a.push("--limit".to_string());
+            a.push(limit.to_string());
+            if let Some(d) = dump {
+                a.push("--dump".to_string());
+                a.push(d);
+            }
+            sidecar_backup::run(&root, &a)
         }
         Cmd::LonglineStatus {
             deep,
