@@ -28,6 +28,7 @@ mod longline_status;
 mod md_bold_spacing;
 mod md_quote_glyphs;
 mod migrate;
+mod note_xref;
 mod paths;
 mod person_bio;
 mod provenance;
@@ -364,6 +365,15 @@ enum Cmd {
         #[arg(long = "renamed", action = clap::ArgAction::Append)]
         renamed: Vec<String>,
         /// 判据非空自检（八类夹具）
+        #[arg(long)]
+        selftest: bool,
+    },
+    /// 第十四件门禁：目录注文引用四判据（引号节名／章号节号／自指卷号／ref 著录；只读）
+    AuditNoteXref {
+        /// 只打印 P3／P5 人工复核清单（恒 exit 0）
+        #[arg(long)]
+        list: bool,
+        /// 判据非空自检
         #[arg(long)]
         selftest: bool,
     },
@@ -778,6 +788,16 @@ fn run(cli: Cli) -> Result<ExitCode> {
                 a.push("--selftest".to_string());
             }
             renumber_guard::run(&root, &a)
+        }
+        Cmd::AuditNoteXref { list, selftest } => {
+            let mut a: Vec<String> = Vec::new();
+            if list {
+                a.push("--list".to_string());
+            }
+            if selftest {
+                a.push("--selftest".to_string());
+            }
+            note_xref::run(&root, &a)
         }
         Cmd::LonglineStatus {
             deep,
