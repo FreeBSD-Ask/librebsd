@@ -31,7 +31,7 @@
 - [ ] 门禁输出含命令、环境、日期、判据结果与未通过项；未取得证据的项标“阻塞／未取得”。
 - [ ] `audit_engineering_practice.py` 已跑；ADR／技术债／模板／规则登记／复审日期均通过或已登记例外。
 - [ ] `audit_gate_registry.py` R1—R8 全 PASS；新门禁已有阶段归属。
-- [ ] `sync_refactor2026_baseline.py --check`、`_longline_status.py --check` 通过。
+- [ ] `sync_refactor2026_baseline.py --check`、`dbtool longline-status --check` 通过。
 - [ ] markdownlint、直角引号、加粗空格、不可见字符、CRLF／BOM 门禁通过。
 
 ## 5. 记录与提交
