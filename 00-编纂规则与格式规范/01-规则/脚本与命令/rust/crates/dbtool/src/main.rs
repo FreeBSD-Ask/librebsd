@@ -33,6 +33,7 @@ mod person_bio;
 mod provenance;
 mod raw;
 mod registry;
+mod renumber_guard;
 mod scan_invisible;
 mod wal_clean;
 
@@ -354,6 +355,15 @@ enum Cmd {
     /// 不可见字符扫描：Zs／Cf／填充符／U+FFFD（替代 scan_md_invisible.py；只读）
     ScanInvisible {
         /// 判据非空自检（临时夹具）
+        #[arg(long)]
+        selftest: bool,
+    },
+    /// 第十七件门禁：内容源改号同源守卫（A 静态＋B 引用残留；替代 audit_renumber_guard.py；只读）
+    AuditRenumberGuard {
+        /// 改号映射“第N卷第M章→第N卷第K章”（可重复）
+        #[arg(long = "renamed", action = clap::ArgAction::Append)]
+        renamed: Vec<String>,
+        /// 判据非空自检（八类夹具）
         #[arg(long)]
         selftest: bool,
     },
@@ -757,6 +767,17 @@ fn run(cli: Cli) -> Result<ExitCode> {
                 a.push("--selftest".to_string());
             }
             scan_invisible::run(&root, &a)
+        }
+        Cmd::AuditRenumberGuard { renamed, selftest } => {
+            let mut a: Vec<String> = Vec::new();
+            for spec in &renamed {
+                a.push("--renamed".to_string());
+                a.push(spec.clone());
+            }
+            if selftest {
+                a.push("--selftest".to_string());
+            }
+            renumber_guard::run(&root, &a)
         }
         Cmd::LonglineStatus {
             deep,
