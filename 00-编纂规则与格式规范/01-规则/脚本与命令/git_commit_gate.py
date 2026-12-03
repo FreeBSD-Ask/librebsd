@@ -43,7 +43,7 @@
       直接 ENAMETOOLONG，门禁根本跑不到——落地门禁 L18 只能事后报，提交口才是唯一能拦的位置。
   H3  暂存 `.md` 含直角引号六码位（U+300C/300D/300E/300F/FF62/FF63）→ 拒；
       `APPROVED-BY-OWNER:` 放行。对象面＝**全部暂存 .md**（含内容层/逐字保真档案与
-      代码上下文），与第二十四件 `audit_md_quote_glyphs.py` 的全库 T1 判据同一口径；
+      代码上下文），与第二十四件 `dbtool md-quote-glyphs` 的全库 T1 判据同一口径；
       F1 不自动改正代码上下文与内容层（逐字保真），此两类面的残留由本判据兜底阻断——
       pre-commit 自动改正 + commit-msg 阻断由此闭环。
   H1  提交说明质量（2026-10-17 ykla 批准批，无放行标记）：首行非空、≥8 字符、
@@ -71,7 +71,7 @@ TAG_OWNER = "APPROVED-BY-OWNER:"
 
 ANGLE_MAP = {"\u300c": "\u201c", "\u300d": "\u201d", "\u300e": "\u2018", "\u300f": "\u2019",
              "\uff62": "\u201c", "\uff63": "\u201d"}
-CORNER_ALL = "\u300c\u300d\u300e\u300f\uff62\uff63"  # 与第二十四件 audit_md_quote_glyphs 同一六码位
+CORNER_ALL = "\u300c\u300d\u300e\u300f\uff62\uff63"  # 与第二十四件 dbtool md-quote-glyphs 同一六码位
 ZERO_WIDTH = "\u200b\u200c\u200d\u2060\ufeff"
 IDEOGRAPHIC_SPACE = "\u3000"
 
