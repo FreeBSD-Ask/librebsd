@@ -25,6 +25,7 @@ mod gc;
 mod ingest_all;
 mod lock;
 mod longline_status;
+mod md_quote_glyphs;
 mod migrate;
 mod paths;
 mod person_bio;
@@ -323,6 +324,15 @@ enum Cmd {
         /// 判据非空自检
         #[arg(long)]
         selftest: bool,
+    },
+    /// 第二十四件门禁：全库 Markdown 直角引号清零（替代 audit_md_quote_glyphs.py）
+    MdQuoteGlyphs {
+        /// 判据非空自检（临时夹具）
+        #[arg(long)]
+        selftest: bool,
+        /// JSON 摘要输出
+        #[arg(long)]
+        json: bool,
     },
     /// 长线任务总表：派生／校验／刷新登记表机读块（替代 _longline_status.py）
     LonglineStatus {
@@ -685,6 +695,16 @@ fn run(cli: Cli) -> Result<ExitCode> {
                 a.push("--selftest".to_string());
             }
             audit_mail2d_batch::run(&root, &a)
+        }
+        Cmd::MdQuoteGlyphs { selftest, json } => {
+            let mut a: Vec<String> = Vec::new();
+            if selftest {
+                a.push("--selftest".to_string());
+            }
+            if json {
+                a.push("--json".to_string());
+            }
+            md_quote_glyphs::run(&root, &a)
         }
         Cmd::LonglineStatus {
             deep,
