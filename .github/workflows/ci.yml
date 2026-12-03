@@ -134,7 +134,7 @@ jobs:
           #    逐件清单与处置口径见 01-项目管理/02-工程决策与技术债/锚配平缺损清单与处置施工单-20261029.md。
           # 清零后恢复调用并显式带 --check。
           python "$GATES/xref_audit.py"
-          python "$GATES/audit_note_xref.py"
+          "$DBTOOL" audit-note-xref
 
       - name: 落地与治理层门禁
         id: g4
