@@ -18,7 +18,7 @@ path	type	lifecycle	db_class	duckdb_import	dbtool_equiv	action	batch	note
 00-编纂规则与格式规范/01-规则/脚本与命令/audit_keyword_index.py	py	stable	N	N		port	B1	stable 门禁（第二十七件）
 00-编纂规则与格式规范/01-规则/脚本与命令/audit_markdown_lint.py	py	stable	N	N		port	B1	stable 门禁（第十件）
 00-编纂规则与格式规范/01-规则/脚本与命令/audit_md_bold_spacing.py	py	stable	N	N		port	B1	stable 门禁（第二十八件）
-00-编纂规则与格式规范/01-规则/脚本与命令/audit_md_quote_glyphs.py	py	stable	N	N		port	B1	stable 门禁（第二十四件）
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_md_quote_glyphs.py	py	retired	N	N	md-quote-glyphs	retire	B1	2026-12-03 已由 dbtool md-quote-glyphs 替代并删除 Python（第二十四件）
 00-编纂规则与格式规范/01-规则/脚本与命令/audit_mirror_ingest.py	py	stable	N	N		port	B1	stable 门禁（第二十五件）
 00-编纂规则与格式规范/01-规则/脚本与命令/audit_note_xref.py	py	stable	N	N		port	B1	stable 门禁（第十四件）
 00-编纂规则与格式规范/01-规则/脚本与命令/audit_oaa_batch.py	py	stable	N	N		port	B1	stable 门禁（第三十件）
@@ -106,7 +106,7 @@ path	type	lifecycle	db_class	duckdb_import	dbtool_equiv	action	batch	note
 00-编纂规则与格式规范/01-规则/脚本与命令/rotate_guard_state.py	py	stable	N	N		port	B1	stable 门禁（—）
 00-编纂规则与格式规范/01-规则/脚本与命令/run_gate_matrix.py	py	stable	N	N		port	B2	stable 固定脚本
 00-编纂规则与格式规范/01-规则/脚本与命令/scan_all_gaps_v4.py	py	experimental	N	N		port	B3	experimental（判据缺：selftest）
-00-编纂规则与格式规范/01-规则/脚本与命令/scan_md_invisible.py	py	experimental	N	N		port	B3	experimental（判据缺：selftest）
+00-编纂规则与格式规范/01-规则/脚本与命令/scan_md_invisible.py	py	experimental	N	N	scan-invisible	port	B3	WIP：dbtool scan-invisible 已实现，Python 未退役，待 parity 验收
 00-编纂规则与格式规范/01-规则/脚本与命令/serve_refactor2026.py	py	experimental	N	N		port	B3	experimental（判据缺：selftest）
 00-编纂规则与格式规范/01-规则/脚本与命令/shard_fetch.py	py	experimental	N	N		port	B3	experimental（判据缺：selftest）
 00-编纂规则与格式规范/01-规则/脚本与命令/sync_chapter_keywords.py	py	stable	N	N		port	B2	stable 固定脚本
@@ -156,3 +156,6 @@ script/verify_alloy_008.py	py	one-shot	N	N		retire	B4	一次性（script/，TTL 
 00-编纂规则与格式规范/01-规则/脚本与命令/audit_supplement_chain.py	py	retired	A	Y	audit-supplement-chain	retire	B4	第四十三件；--selftest 12/12 parity（007-D §2.5f）
 00-编纂规则与格式规范/01-规则/脚本与命令/audit_mail2d_batch.py	py	retired	A	Y	audit-mail2d-batch	retire	B4	第三十一件；B1—B7 parity（007-D §2.5g）
 00-编纂规则与格式规范/01-规则/脚本与命令/audit_provenance_dupes.py	py	retired	A	Y	provenance	retire	B4	E-5 前置批 2026-12-02（007-D §2.5d）
+00-编纂规则与格式规范/01-规则/脚本与命令/claimdb_guard.py	py	retired	N	N	audit guard	retire	B2	补行（原分档缺）：2026-12-01 已由 dbtool audit guard 替代并删除 Python（007-D 台账 §2.1／§2.4；inventory superseded）
+00-编纂规则与格式规范/01-规则/脚本与命令/register_waterlock.py	py	retired	N	Y	lock	retire	B2	补行（原分档缺）：2026-12-01 已由 dbtool lock 替代并删除 Python（007-D 台账 §2.1／§2.4；inventory superseded）
+00-编纂规则与格式规范/01-规则/脚本与命令/cleanup_duplicates_and_errors.py	py	retired	B	Y	cleanup	retire	B4	补行（原分档缺）：2026-12-03 已由 dbtool cleanup 替代并删除 Python（inventory retired；B 类）
