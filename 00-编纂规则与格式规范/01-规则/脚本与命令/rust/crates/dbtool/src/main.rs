@@ -32,6 +32,7 @@ mod person_bio;
 mod provenance;
 mod raw;
 mod registry;
+mod scan_invisible;
 mod wal_clean;
 
 use audit::What;
@@ -333,6 +334,12 @@ enum Cmd {
         /// JSON 摘要输出
         #[arg(long)]
         json: bool,
+    },
+    /// 不可见字符扫描：Zs／Cf／填充符／U+FFFD（替代 scan_md_invisible.py；只读）
+    ScanInvisible {
+        /// 判据非空自检（临时夹具）
+        #[arg(long)]
+        selftest: bool,
     },
     /// 长线任务总表：派生／校验／刷新登记表机读块（替代 _longline_status.py）
     LonglineStatus {
@@ -705,6 +712,13 @@ fn run(cli: Cli) -> Result<ExitCode> {
                 a.push("--json".to_string());
             }
             md_quote_glyphs::run(&root, &a)
+        }
+        Cmd::ScanInvisible { selftest } => {
+            let mut a: Vec<String> = Vec::new();
+            if selftest {
+                a.push("--selftest".to_string());
+            }
+            scan_invisible::run(&root, &a)
         }
         Cmd::LonglineStatus {
             deep,
