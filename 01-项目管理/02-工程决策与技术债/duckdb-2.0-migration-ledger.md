@@ -136,7 +136,7 @@
 - **依据**：任务书 §14（ykla 2026-11-30 令）、ADR-0025。
 - **版本**：DuckDB CLI **v2.0.1**（正式 SQL 执行面）；Python duckdb **2.0.1** 装于 user site（普通模式）；基线 `duckdb==2.0.1`。
 - **过渡遗留**：全局 site 仍 2.0.0 且只读，`-I` 隔离模式解析 2.0.0；不作为正式执行面，T14 Rust/CLI 接管后 Python DB 入口退出（ADR-0025 §1、§8）。
-- **全库**：`dbtool registry` 以 2.0.1 重扫 **336 库、0 ERR**；303 `v1.0.0+`／33 `v2.0.0+`；存储 69／64 均可读。
+- **全库**：**2026-12-03 实测（T11 收尾）** `db_registry.tsv` **337 库**（303 `v1.0.0+`／34 `v2.0.0+`，v1 数与 `duckdb-2.0-v1-exemptions-20261129.tsv` 303 行一致）；对磁盘全部 `.duckdb`（含 `script/` 2 个临时库；E-6 基线 345 未计此 2 件）逐库只读 `SELECT tags FROM duckdb_databases()` 实测 **347 个文件／346 可读 → 303 v1＋43 v2**，1 库未复核（`05-linux-kernel/linux_mail_core.duckdb` 被外部写进程占用）。43 v2 ＝ registry 34 ＋ 未登记 9（`freebsd_mail_core`／`netbsd_mail_core` 实测 `v2.0.0+`，`linux_mail_core` 未复核；5 个 `dvd6/ddj/*.duckdb` 仓外快照；2 个 `script/` 临时库）。三 core 尚未入 registry（`dbtool registry` dry-run 报 340 库）；四合并库（`openbsd_mail`／`dragonfly_mail`／`other-bsd_mail`／`usenet_mail`）实测均 `v2.0.0+`。存储 69／64 均可读。（T13 当日 2026-11-30 记录“336 库／303 `v1.0.0+`／33 `v2.0.0+`”已被本次实测取代。）
 - **抽样**：`claimdb_guard --db historical_claims` PASS（引擎 2.0.1，524 221 行不变）；`dbtool audit metadata` 0 项；`fact_checks` 备份 `20261130_062924`（2.0.1）。
 - **行为面**：无 `CREATE SECRET`；唯一 `MERGE` 为单源 ON 三元组；无扩展仓库配置；登记“不适用”。
 - **待核**：三备份计划任务 06:51／07:05／07:26 的连续两次日志；`-I` 遗留待管理员提权或 T14 收口消除。

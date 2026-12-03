@@ -1,258 +1,258 @@
 db_path	storage_version	reason	review_date
-03-原始史料库/11-邮件列表史料/01-freebsd/db/aic7xxx.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/archbsd-hackers.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/ctm-announce.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/ctm-users.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/cu.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/dev-reviews.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-accessibility.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-acpi.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-ada.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-advocacy.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-afs.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-alpha.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-amd64.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-announce.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-apache.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-arch.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-arm.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-atm.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-audit.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-binup.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-bluetooth.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-bugbusters.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-bugs.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-chat.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-chromium.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-cloud.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-cluster.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-config.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-current.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-database.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-desktop.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-doc.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-drivers.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-dtrace.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-eclipse.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-elastic.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-embedded.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-emulation.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-enlightenment.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-enterprisewg.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-eol.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-errata-notifications.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-fcp-editors.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-fcp.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-firewire.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-fortran.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-fs.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-games.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-gecko.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-geom.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-git.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-gnome.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-go.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-hackers.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-hardware.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-hpc.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-hubs.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-i18n.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-i386.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-ia32.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-ia64.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-infiniband.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-install.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-ipfw.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-isdn.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-isp.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-jail.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-java.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-jobs.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-lfs.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-libh.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-lite.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-mips.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-mobile.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-mono.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-mozilla.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-multimedia.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-net.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-new-bus.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-newbies.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-numerics.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-ocaml.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-office.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-openoffice.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-ops-announce.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-performance.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-perl.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-pf.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-pkg.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-pkgbase.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-platforms.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-policy.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-ports-announce.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-ports.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-ppc.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-proliant.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-python.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-qa.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-questions.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-rc.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-realtime.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-reproducibility.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-riscv.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-scsi.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-security-notifications.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-security.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-small.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-smp.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-snapshots.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-sparc64.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-stable.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-standards.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-stats.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-sysinstall.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-tcltk.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-teaching.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-test.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-testing.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-tex.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-threads.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-tinderbox.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-tokenring.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-toolchain.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-translators.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-transport.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-uboot.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-usb.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-user-groups.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-users-jp.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-vendors.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-virtualization.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-wireless.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-women.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-www.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-x11.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-xen.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-xfce.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/oi-users.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/p4-projects.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/01-freebsd/db/p4-releng.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/atf-devel.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/current-users.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/ietf-ssh.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/netbsd-advocacy.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/netbsd-announce.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/netbsd-bugs.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/netbsd-desktop.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/netbsd-docs.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/netbsd-java.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/netbsd-jobs.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/netbsd-news.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/netbsd-ports.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/netbsd-syzbot.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/netbsd-users.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/pkgsrc-bugs.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/pkgsrc-users.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/pkgsrc-wip-discuss.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/pkgsrc-wip-review.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/port-acorn26.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/port-acorn32.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/port-algor.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/port-alpha.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/port-amd64.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/port-amiga.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/port-amigappc.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/port-arc.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/port-arm.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/port-atari.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/port-avr32.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/port-bebox.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/port-cats.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/port-cobalt.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/port-dreamcast.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/port-evbmips.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/port-evbsh5.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/port-ews4800mips.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/port-hp300.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/port-hp700.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/port-hpcarm.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/port-hpcmips.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/port-hpcsh.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/port-hppa.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/port-i386.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/port-ia64.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/port-ibmnws.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/port-iyonix.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/port-luna68k.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/port-m68k.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/port-m88k.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/port-mac68k.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/port-macppc.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/port-mips.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/port-mipsco.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/port-mvme68k.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/port-mvmeppc.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/port-news68k.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/port-newsmips.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/port-next68k.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/port-ofppc.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/port-pc532.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/port-pdp10.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/port-playstation2.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/port-pmax.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/port-powerpc.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/port-prep.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/port-riscv.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/port-s390.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/port-sandpoint.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/port-sbmips.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/port-sgimips.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/port-sh3.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/port-sh5.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/port-sparc.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/port-sparc64.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/port-sun2.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/port-sun3.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/port-vax.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/port-x68k.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/port-xen.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/port-zaurus.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/regional-au.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/regional-boston.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/regional-ca.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/regional-ch.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/regional-cs.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/regional-de.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/regional-fr.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/regional-helsinki.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/regional-it.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/regional-jp.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/regional-london.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/regional-nordic.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/regional-nyc.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/regional-pl.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/regional-pt.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/regional-sfba.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/security-announce.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/tech-cluster.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/tech-crypto.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/tech-embed.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/tech-install.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/tech-kern.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/tech-misc.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/tech-multimedia.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/tech-net.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/tech-perform.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/tech-pkg.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/tech-ports.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/tech-repository.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/tech-security.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/tech-smp.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/tech-toolchain.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/tech-userlevel.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
-03-原始史料库/11-邮件列表史料/02-netbsd/db/tech-x11.duckdb	v1.0.0+	BSD 邮件分片；T3 未转 Parquet，待分片 Parquet 批	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/aic7xxx.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/archbsd-hackers.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/ctm-announce.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/ctm-users.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/cu.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/dev-reviews.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-accessibility.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-acpi.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-ada.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-advocacy.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-afs.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-alpha.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-amd64.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-announce.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-apache.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-arch.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-arm.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-atm.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-audit.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-binup.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-bluetooth.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-bugbusters.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-bugs.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-chat.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-chromium.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-cloud.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-cluster.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-config.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-current.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-database.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-desktop.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-doc.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-drivers.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-dtrace.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-eclipse.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-elastic.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-embedded.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-emulation.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-enlightenment.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-enterprisewg.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-eol.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-errata-notifications.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-fcp-editors.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-fcp.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-firewire.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-fortran.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-fs.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-games.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-gecko.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-geom.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-git.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-gnome.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-go.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-hackers.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-hardware.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-hpc.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-hubs.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-i18n.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-i386.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-ia32.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-ia64.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-infiniband.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-install.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-ipfw.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-isdn.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-isp.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-jail.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-java.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-jobs.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-lfs.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-libh.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-lite.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-mips.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-mobile.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-mono.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-mozilla.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-multimedia.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-net.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-new-bus.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-newbies.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-numerics.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-ocaml.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-office.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-openoffice.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-ops-announce.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-performance.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-perl.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-pf.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-pkg.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-pkgbase.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-platforms.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-policy.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-ports-announce.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-ports.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-ppc.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-proliant.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-python.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-qa.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-questions.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-rc.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-realtime.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-reproducibility.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-riscv.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-scsi.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-security-notifications.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-security.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-small.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-smp.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-snapshots.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-sparc64.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-stable.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-standards.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-stats.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-sysinstall.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-tcltk.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-teaching.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-test.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-testing.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-tex.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-threads.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-tinderbox.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-tokenring.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-toolchain.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-translators.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-transport.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-uboot.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-usb.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-user-groups.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-users-jp.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-vendors.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-virtualization.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-wireless.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-women.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-www.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-x11.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-xen.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-xfce.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/oi-users.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/p4-projects.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/01-freebsd/db/p4-releng.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（freebsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/atf-devel.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/current-users.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/ietf-ssh.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/netbsd-advocacy.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/netbsd-announce.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/netbsd-bugs.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/netbsd-desktop.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/netbsd-docs.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/netbsd-java.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/netbsd-jobs.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/netbsd-news.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/netbsd-ports.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/netbsd-syzbot.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/netbsd-users.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/pkgsrc-bugs.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/pkgsrc-users.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/pkgsrc-wip-discuss.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/pkgsrc-wip-review.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/port-acorn26.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/port-acorn32.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/port-algor.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/port-alpha.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/port-amd64.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/port-amiga.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/port-amigappc.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/port-arc.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/port-arm.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/port-atari.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/port-avr32.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/port-bebox.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/port-cats.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/port-cobalt.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/port-dreamcast.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/port-evbmips.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/port-evbsh5.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/port-ews4800mips.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/port-hp300.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/port-hp700.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/port-hpcarm.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/port-hpcmips.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/port-hpcsh.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/port-hppa.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/port-i386.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/port-ia64.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/port-ibmnws.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/port-iyonix.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/port-luna68k.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/port-m68k.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/port-m88k.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/port-mac68k.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/port-macppc.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/port-mips.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/port-mipsco.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/port-mvme68k.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/port-mvmeppc.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/port-news68k.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/port-newsmips.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/port-next68k.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/port-ofppc.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/port-pc532.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/port-pdp10.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/port-playstation2.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/port-pmax.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/port-powerpc.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/port-prep.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/port-riscv.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/port-s390.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/port-sandpoint.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/port-sbmips.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/port-sgimips.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/port-sh3.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/port-sh5.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/port-sparc.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/port-sparc64.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/port-sun2.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/port-sun3.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/port-vax.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/port-x68k.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/port-xen.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/port-zaurus.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/regional-au.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/regional-boston.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/regional-ca.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/regional-ch.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/regional-cs.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/regional-de.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/regional-fr.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/regional-helsinki.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/regional-it.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/regional-jp.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/regional-london.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/regional-nordic.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/regional-nyc.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/regional-pl.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/regional-pt.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/regional-sfba.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/security-announce.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/tech-cluster.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/tech-crypto.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/tech-embed.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/tech-install.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/tech-kern.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/tech-misc.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/tech-multimedia.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/tech-net.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/tech-perform.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/tech-pkg.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/tech-ports.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/tech-repository.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/tech-security.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/tech-smp.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/tech-toolchain.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/tech-userlevel.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
+03-原始史料库/11-邮件列表史料/02-netbsd/db/tech-x11.duckdb	v1.0.0+	BSD 邮件分片；已转 Parquet（netbsd core 派生），源库保留至 2027-01-01（归档日+30 日）；v1 原库不迁，复核 2027-06-30	2027-06-30
 03-原始史料库/11-邮件列表史料/05-linux-kernel/db/ksummit-discuss.duckdb	v1.0.0+	Linux 邮件库/挖掘辅助库；待专项迁移	2027-06-30
 03-原始史料库/11-邮件列表史料/05-linux-kernel/db/ksummit.duckdb	v1.0.0+	Linux 邮件库/挖掘辅助库；待专项迁移	2027-06-30
 03-原始史料库/11-邮件列表史料/05-linux-kernel/db/linux-api.duckdb	v1.0.0+	Linux 邮件库/挖掘辅助库；待专项迁移	2027-06-30
