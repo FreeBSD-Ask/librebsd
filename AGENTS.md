@@ -212,7 +212,7 @@
 | register 写库 | `dbtool lock probe → acquire → register → release`（Rust；Python 锁脚本为历史兼容） | `流程规则/07-数据库与数据层.md`“写库门禁与全库健康哨兵” | 写库门禁 |
 | F 线开批前（认领清单新鲜度） | `oaa_remap_claims.py --group Fn --check`（存在率／唯一回映率 100% 方可开批；回映用 `--write --apply`） | `F1-F4-全链路规格.md` FR-F13；`ADR-0008` §1.1 | —（回映器，非门禁） |
 | 向 `05-卷册大纲/` 写 ROW_MINE 块（mail2d／OAA 入纲） | `outline_writer.py --selftest` → `--check-only` → `--write`（应配 `--anchor`；dry-run 默认） | `流程规则/07-数据库与数据层.md`“入纲写入器规则”；`ADR-0010` | —（写入器，非门禁） |
-| 改动 `05-卷册大纲/` 磁盘层 | `audit_disk_terminology.py` | `流程规则/06-门禁体系.md`“目录页与文档门禁判据索引” | P2-11 |
+| 改动 `05-卷册大纲/` 磁盘层 | `dbtool audit-disk-terminology` | `流程规则/06-门禁体系.md`“目录页与文档门禁判据索引” | P2-11 |
 | 目录注新增 mat／CL 锚 | `dbtool anchors`（原 `audit_anchor_resolution.py` 已退役） | `流程规则/05-目录页与重构2026.md`“锚解析审计门禁” | 第十九件 |
 | 新增／删除门禁脚本 | `audit_gate_registry.py` | `流程规则/05-目录页与重构2026.md`“门禁体系元门禁” | 第十六件 |
 | 小节设计台账（`映射/design/`）任何写入后 | `audit_subsection_design.py`（D1 outline↔台账／D2 台账↔树 .md／L land.ok；零态合法） | `ADR-0020`；《小节建制与题名规则.md》§九 | 第三十八件 |

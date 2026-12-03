@@ -94,7 +94,7 @@ jobs:
           "$DBTOOL" scan-invisible
           "$DBTOOL" audit-js-blockscope
           "$DBTOOL" audit-mirror-ingest
-          python "$GATES/audit_disk_terminology.py"
+          "$DBTOOL" audit-disk-terminology
           "$DBTOOL" fixture-check
           "$DBTOOL" audit-sidecar-backup
           python "$GATES/audit_keyword_index.py"

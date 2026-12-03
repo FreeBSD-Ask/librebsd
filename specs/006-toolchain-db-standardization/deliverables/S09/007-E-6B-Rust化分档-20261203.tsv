@@ -9,7 +9,7 @@ path	type	lifecycle	db_class	duckdb_import	dbtool_equiv	action	batch	note
 00-编纂规则与格式规范/01-规则/脚本与命令/audit_anchor_pair_order.py	py	stable	N	N		port	B1	stable 门禁（第三十四件）
 00-编纂规则与格式规范/01-规则/脚本与命令/audit_anchor_pairs.py	py	stable	N	N		port	B1	stable 门禁（第三十三件）
 00-编纂规则与格式规范/01-规则/脚本与命令/audit_data_integrity.py	py	experimental	N	N		port	B1	experimental（判据缺：selftest）
-00-编纂规则与格式规范/01-规则/脚本与命令/audit_disk_terminology.py	py	stable	N	N		port	B1	stable 门禁（磁盘层·术语件）
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_disk_terminology.py	py	retired	N	N	audit-disk-terminology	retire	B1	2026-12-03 已由 dbtool audit-disk-terminology 替代并删除 Python（P2-11；check／list／selftest 三模式 stdout＋stderr 逐字节相同）
 00-编纂规则与格式规范/01-规则/脚本与命令/audit_engineering_practice.py	py	stable	N	N		port	B1	stable 门禁（第二十九件）
 00-编纂规则与格式规范/01-规则/脚本与命令/audit_folder_db_integrity.py	py	experimental	N	N		port	B1	experimental（判据缺：selftest）
 00-编纂规则与格式规范/01-规则/脚本与命令/audit_gate_registry.py	py	stable	N	N		port	B1	stable 门禁（第十六件）

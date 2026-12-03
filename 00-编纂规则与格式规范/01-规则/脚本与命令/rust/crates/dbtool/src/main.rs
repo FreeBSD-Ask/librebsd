@@ -16,6 +16,7 @@ mod cleanup;
 mod contract;
 mod db_report;
 mod db_tools;
+mod disk_terminology;
 mod duck;
 mod evidence_labels;
 mod export_catalog;
@@ -379,6 +380,18 @@ enum Cmd {
         /// 判据非空自检
         #[arg(long)]
         selftest: bool,
+    },
+    /// 磁盘层门禁·术语件＋换行件（替代 audit_disk_terminology.py；只读）
+    AuditDiskTerminology {
+        /// 打印口径与豁免
+        #[arg(long)]
+        list: bool,
+        /// 判据非空自检（临时夹具）
+        #[arg(long)]
+        selftest: bool,
+        /// 对象目录；缺省 05-卷册大纲
+        #[arg(long = "scan-root")]
+        scan_root: Option<String>,
     },
     /// 第二十五件门禁：大纲根级派生件入库白名单（替代 audit_mirror_ingest.py；只读）
     AuditMirrorIngest {
@@ -840,6 +853,24 @@ fn run(cli: Cli) -> Result<ExitCode> {
                 a.push("--selftest".to_string());
             }
             note_xref::run(&root, &a)
+        }
+        Cmd::AuditDiskTerminology {
+            list,
+            selftest,
+            scan_root,
+        } => {
+            let mut a: Vec<String> = Vec::new();
+            if list {
+                a.push("--list".to_string());
+            }
+            if selftest {
+                a.push("--selftest".to_string());
+            }
+            if let Some(r) = scan_root {
+                a.push("--root".to_string());
+                a.push(r);
+            }
+            disk_terminology::run_cli(&root, &a)
         }
         Cmd::AuditMirrorIngest {
             list,

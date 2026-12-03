@@ -92,7 +92,7 @@ GATES = [
     ("subsection_design", "G5", [PY, p("audit_subsection_design.py")], REPO, 480),
     ("title_consistency", "G5", [PY, p("audit_title_consistency.py"), "--check"], REPO, 480),
     ("title_term_forms", "G5", [PY, p("audit_title_term_forms.py")], REPO, 480),
-    ("disk_terminology", "G5", [PY, p("audit_disk_terminology.py")], REPO, 900),
+    ("disk_terminology", "G5", [DBTOOL, "audit-disk-terminology"], REPO, 900),
     # ---- G6 数据库 ----
     ("db_health", "G6", [DBTOOL, "db-report"], REPO, 480),
     ("folder_db_integrity", "G6", [PY, p("audit_folder_db_integrity.py"), "--all", "--dry-run"], REPO, 900),

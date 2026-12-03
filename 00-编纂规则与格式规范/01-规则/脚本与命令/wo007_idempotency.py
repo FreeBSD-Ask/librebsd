@@ -10,7 +10,7 @@ COL_SCAN / DEEP_ANALYSIS / PODCAST_REVIEW / ROW_MINE 等）的脚本，写入前
 而 `core.autocrlf=true` ＋ `.gitattributes` `text=auto` 会让这类 CRLF 在 `git status`／`git diff`
 中**完全隐形**（提交时被规范化、工作树仍留 CR）。故：向 `05-卷册大纲/` 写 `.md` 一律走
 write_guard()；不需库名／术语归一化的场合用 write_text_lf()。兜底判据见
-`audit_disk_terminology.py` T2（按字节判在效面 CRLF = 0）。
+`dbtool audit-disk-terminology` T2（按字节判在效面 CRLF = 0）。
 
 用法（生成器脚本内）：
     import sys; sys.path.insert(0, r'd:\\librebsd\\00-编纂规则与格式规范\\01-规则\\脚本与命令')
