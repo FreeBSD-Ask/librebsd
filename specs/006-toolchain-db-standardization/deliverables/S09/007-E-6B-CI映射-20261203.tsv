@@ -1,0 +1,38 @@
+workflow	line	python_cmd	gate_id	dbtool_equiv	status	batch	note
+ci.yml:gates	48	python -m pip install --disable-pip-version-check --only-binary=:all: fonttools==4.62.1 brotli==1.2.0	—（依赖安装）	—	keep	—	第九件前置依赖；fontTools／brotli 无 Rust 等价，保留 Python 安装
+ci.yml:gates	55	python -m pip install --disable-pip-version-check --only-binary=:all: duckdb==2.0.0	—（依赖安装）	—	keep	—	备份自检前置依赖；DuckDB 运行时基线，保留
+ci.yml:gates	91	python "$GATES/audit_markdown_lint.py"	第十件	audit-markdown-lint	needed	B1	CI 序 1；实质 lint 由外部 markdownlint-cli2（Node／bun）承担，Rust 侧仅需闸面清单＋摘要解析，迁移收益中低
+ci.yml:gates	93	python "$GATES/audit_md_bold_spacing.py"	第二十八件	md-bold-spacing	needed	B1	CI 序 1；与 md-quote-glyphs 同族，纯文本判据，低风险
+ci.yml:gates	94	python "$GATES/scan_md_invisible.py"	红线5（AI 不可见字符复扫）	md-invisible	needed	B3	CI 序 1；007-E-6B 列 experimental；现 main 返回 None 恒 exit 0（report-only），移植须先定义判负阈值
+ci.yml:gates	95	python "$GATES/audit_js_blockscope.py"	第二十三件	audit-js-blockscope	needed	B1	CI 序 1；mini-lexer 纯文本分析，可直译
+ci.yml:gates	96	python "$GATES/audit_mirror_ingest.py"	第二十五件	audit-mirror-ingest	needed	B1	CI 序 1；镜像入库判据，纯文件系统
+ci.yml:gates	97	python "$GATES/audit_disk_terminology.py"	P2-11（磁盘层·术语件）	audit-disk-terminology	needed	B1	CI 序 1；磁盘层术语扫描
+ci.yml:gates	99	python "$GATES/audit_sidecar_backup.py"	第三十六件	audit-sidecar-backup	needed	B1	CI 序 1；旁路备份残留扫描，纯文件系统
+ci.yml:gates	100	python "$GATES/audit_keyword_index.py"	第二十七件	audit-keyword-index	needed	B1	CI 序 1；关键词索引一致性
+ci.yml:gates	106	python "$GATES/audit_index_structure.py"	第七件	audit-index-structure	needed	B1	CI 序 2；007-E-6B 列 experimental（判据缺 selftest），移植前先补 selftest
+ci.yml:gates	107	python "$GATES/audit_sequence_continuity.py"	第三件	audit-sequence-continuity	needed	B1	CI 序 2；007-E-6B 列 experimental
+ci.yml:gates	108	python "$GATES/audit_data_integrity.py"	DATA 门禁	audit-data-integrity	needed	B1	CI 序 2；007-E-6B 列 experimental
+ci.yml:gates	109	python "$GATES/embed.py" --check	DATA 门禁	embed --check	needed	B2	CI 序 3；catalog 与内嵌数据块一致性
+ci.yml:gates	110	python "$GATES/sync_refactor2026_baseline.py" --check	第二件（口径同步）	sync-baseline --check	needed	B2	CI 序 3；只重写 BEGIN/END 机读块，--check 为只读漂移检测
+ci.yml:gates	111	python "$GATES/audit_page_assets.py"	第九件	—	keep	B1	CI 序 3；fontTools／brotli 经受控 Python 子进程（任务书 §6.7.6），keep-port
+ci.yml:gates	112	python "$GATES/audit_server_contract.py"	第十一件	audit-server-contract	needed	B1	CI 序 2；自起临时 HTTP 服务，Rust std 可复现
+ci.yml:gates	113	python "$GATES/audit_page_version_bump.py"	第十八件	audit-page-version-bump	needed	B1	CI 序 2；页面版本号递增兜底
+ci.yml:gates	114	python "$GATES/audit_title_consistency.py"	第三十九件	audit-title-consistency	needed	B1	CI 序 2；小节标题台账一致性
+ci.yml:gates	115	python "$GATES/audit_title_term_forms.py"	第四十一件	audit-title-term-forms	needed	B1	CI 序 2；题名术语形态
+ci.yml:gates	118	python "$GATES/assemble_index.py" --check	第八件	assemble-index --check	needed	B2	CI 序 3；zlib 字节敏感（README 第 9 条），移植须钉定压缩实现并做逐字节 parity
+ci.yml:gates	119	python "$GATES/audit_subsection_design.py"	第三十八件	audit-subsection-design	needed	B1	CI 序 2；零态合法 PASS
+ci.yml:gates	120	python "$GATES/merge_subsections.py" --check	第八件配套（四级行合并器）	merge-subsections --check	needed	B2	CI 序 3；零态无 fragment exit 0
+ci.yml:gates	126	python "$GATES/audit_renumber_guard.py"	第十七件	audit-renumber-guard	needed	B1	CI 序 4；改号同源守卫
+ci.yml:gates	129	python "$GATES/audit_silent_loss_guard.py"	第二十件	audit-silent-loss-guard	needed	B1	CI 序 4；007-E-6B 列 experimental；T1 真值已固化为仓内快照
+ci.yml:gates	130	python "$GATES/audit_outline_dup.py"	第三十五件	audit-outline-dup	needed	B1	CI 序 4；重复锚与重复块
+ci.yml:gates	136	python "$GATES/xref_audit.py"	第五件	xref-audit	needed	B2	CI 序 4；只验引用章是否存在（悬空）
+ci.yml:gates	137	python "$GATES/audit_note_xref.py"	第十四件	audit-note-xref	needed	B1	CI 序 4；四判据，与第五件互补
+ci.yml:gates	145	python "$GATES/audit_outline_landing.py" --root 05-卷册大纲	第三十七件	audit-outline-landing --root	needed	B1	CI 序 4；L13 绝对路径判据 CI 侧用相对根口径
+ci.yml:gates	146	python "$GATES/audit_gate_registry.py"	第十六件	audit-gate-registry	needed	B1	CI 序 4；门禁体系元门禁
+ci.yml:gates	147	python "$GATES/audit_engineering_practice.py"	第二十九件	audit-engineering-practice	needed	B1	CI 序 4；E1—E10 工程实践基线
+ci.yml:gates	150	python "$TESTS/outline_selfcheck.py"	目录自检（常备第 14 项 A—J）	outline-selfcheck	needed	B3	CI 序 5；现无判负退出码（README：收口全输出目检），移植须先定义 exit 语义；tests/ 未入 007-E-6B
+ci.yml:gates	151	python "$TESTS/tri_structure_negtest.py"	第十二件	tri-structure-negtest	needed	B3	CI 序 5；夹具路径硬编码 D:\librebsd\script\_vol_adjust_20260927\negfix（第 40 行），CI Ubuntu 侧不可用，移植须改仓库相对推导
+ci.yml:gates	154	python -m compileall -q "$GATES" "$TESTS"	—（CI 专用，非项目门禁）	—	keep	—	Python 语法编译检查；Python 门禁退场后本行同批删除
+ci.yml:gates	162	python "$GATES/assemble_index.py" --selftest	第八件自检	assemble-index --selftest	needed	B2	CI 序 3；非 continue-on-error，自检不过即整轮失败
+ci.yml:rust-quality	290	python "$GATES/audit_rust_unsafe.py" --selftest	第五十件自检	audit-rust-unsafe --selftest	needed	B1	CI 序 5；rust-quality 作业内
+ci.yml:rust-quality	293	python "$GATES/audit_rust_unsafe.py" --check	第五十件	audit-rust-unsafe --check	needed	B1	CI 序 5；rust-quality 作业内，防绕过兜底
