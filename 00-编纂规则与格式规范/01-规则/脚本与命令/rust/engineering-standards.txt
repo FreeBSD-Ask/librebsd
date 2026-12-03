@@ -54,7 +54,10 @@ standard.openssf-scorecard=5.0
 standard.openssf-scorecard.normative=false
 standard.spdx=3.0.1
 standard.spdx.note=2024-12 正式版；2.x 维护版 2.3.1 仅作兼容；工具须支持 3.0.1
-standard.spdx.tool=未选定（候选 tools-java／Protobom／Microsoft SBOM Tool；选定后此处改为定值并同步 CI）
+standard.spdx.tool=sbom-convert (protobom) 0.0.8（官方支持 SPDX 3.0.1 JSON-LD 输出；prebuilt 二进制，无需额外运行时；版本与来源见 tool.sbom-convert.*）
+tool.sbom-convert.version=0.0.8
+tool.sbom-convert.install_status=not-installed（未安装；CI 取 GitHub Releases prebuilt 二进制，不引入 Go／JVM 运行时）
+tool.sbom-convert.source=https://github.com/protobom/sbom-convert/releases/tag/v0.0.8 ；Windows x64: sbom-convert_windows_amd64.zip sha256=05eb2d55d1be9412619ebd57674833f84f31703d05fcb10726a0ef0a0898f016 ；Linux x64: sbom-convert_linux_amd64.tar.gz sha256=90d3bbb13ed29eadb214ae2adbcdc5a26699000bf0898c0eebd3307b33c457ed
 standard.reuse=3.x
 standard.reuse.check=REUSE.toml＋LICENSES/（当前仓库未立，见重审文档四态表）
 standard.semver=2.0.0

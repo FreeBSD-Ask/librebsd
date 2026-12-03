@@ -1,124 +1,124 @@
-name	lines	io_class	eco_conflict	concurrency	score_cpu_1to5	decision	benchmark_required	notes	benchmark_median_s	benchmark_verdict
-_fill_fulltext_final.py	238	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-_full_ingest_all.py	338	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-_longline_status.py	1241	I/O（DuckDB 交互）	no	no	2	观察	no			
-_outline_common.py	129	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-analyze_all_databases.py	307	I/O（DuckDB 交互）	no	no	2	观察	no			
-annotate_tree_notes.py	188	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-apply_fixes.py	497	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-assemble_index.py	635	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-audit_a11y.py	301	混合/待判	no	no	3	观察	no			
-audit_anchor_pair_order.py	288	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-audit_anchor_pairs.py	258	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-audit_anchor_resolution.py	111	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-audit_data_integrity.py	132	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-audit_databases.py	253	I/O（DuckDB 交互）	no	no	2	观察	no			
-audit_disk_terminology.py	248	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-audit_engineering_practice.py	916	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-audit_evidence_level_labels.py	111	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-audit_fixture_freshness.py	937	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-audit_folder_db_integrity.py	514	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-audit_gate_registry.py	589	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-audit_index_structure.py	988	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-audit_js_blockscope.py	335	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-audit_keyword_index.py	280	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-audit_mail2d_batch.py	1006	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-audit_markdown_lint.py	407	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-audit_md_bold_spacing.py	297	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-audit_md_quote_glyphs.py	187	CPU（文本/哈希密集）	no	no	4	保留（基准完成：保留）	yes		0.104	保留（启动主导；unicodedata C 扩展 8.9M chars/s 已够）
-audit_mirror_ingest.py	210	混合/待判	no	no	3	观察	no			
-audit_note_xref.py	326	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-audit_oaa_batch.py	1235	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-audit_outline_dup.py	213	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-audit_outline_landing.py	1130	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-audit_page_assets.py	595	混合/待判	no	no	3	观察	no			
-audit_page_version_bump.py	102	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-audit_person_bio_integrity.py	109	I/O（DuckDB 交互）	no	no	2	观察	no			
-audit_proofread_forms.py	222	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-audit_provenance_dupes.py	404	I/O（DuckDB 交互）	no	no	2	观察	no			
-audit_renumber_guard.py	146	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-audit_rule_dup.py	326	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-audit_rule_modality.py	181	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-audit_sequence_continuity.py	61	混合/待判	no	no	3	观察	no			
-audit_server_contract.py	404	混合/待判	no	yes	3	观察	no			
-audit_sidecar_backup.py	314	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-audit_silent_loss_guard.py	199	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-audit_subsection_design.py	357	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-audit_supplement_chain.py	721	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-audit_tag_ledger.py	249	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-audit_task_lifecycle.py	742	混合/待判	no	no	3	观察	no			
-audit_temp_residue.py	154	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-audit_title_consistency.py	1414	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-audit_title_term_forms.py	305	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-auto_ingest_new_pdfs.py	763	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-backup_databases.py	526	I/O（DuckDB 交互）	no	no	2	观察	no			
-backup_outline.py	230	混合/待判	no	no	3	观察	no			
-bsdnow_igpu_transcribe.py	279	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-build_folder_databases.py	2231	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-build_theme_index.py	916	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-build_title_taskgroups.py	211	混合/待判	no	no	3	观察	no			
-check_date_anomalies.py	106	混合/待判	no	no	3	观察	no			
-claimdb_guard.py	640	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-clean_wal.py	66	混合/待判	no	no	3	观察	no			
-cleanup_duplicate_sources.py	576	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-cleanup_duplicates_and_errors.py	637	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-cleanup_temp.py	310	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-dedup_databases_global.py	893	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-dedup_folder_databases.py	796	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-dual_marker_probe.py	126	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-dual_marker_registry.py	116	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-embed.py	262	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-export_catalog_data.py	215	I/O（DuckDB 交互）	no	no	2	观察	no			
-fix_md060_delimiters.py	158	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-fix_md_invisible.py	148	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-fix_remaining_volume_refs_20260726.py	101	混合/待判	no	no	3	观察	no			
-font_subset_rebuild.py	290	混合/待判	no	no	3	观察	no			
-git_commit_gate.py	753	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-git_update_duckdb_20260818.py	286	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-guard_source_chars.py	95	混合/待判	no	no	3	观察	no			
-mail2d_batch_dump.py	124	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-mail2d_build_read_ledger.py	542	I/O（DuckDB 交互）	no	no	2	观察	no			
-mail2d_merge_cand.py	146	I/O（DuckDB 交互）	no	no	2	观察	no			
-mail2d_merge_narr.py	105	混合/待判	no	no	3	观察	no			
-mail2d_prep_batches.py	115	混合/待判	no	no	3	观察	no			
-mail2d_run_batch.py	695	I/O（网络/批量）	no	no	2	观察	no			
-mail2d_vn_narr.py	172	混合/待判	no	no	3	观察	no			
-mail_dedup_verify.py	69	CPU（文本/哈希密集）	no	no	4	保留（基准完成：保留）	yes		0.089	保留（69 行微型脚本；启动主导）
-merge_subsections.py	411	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-oaa_beacon.py	474	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-oaa_fetch.py	325	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-oaa_register.py	333	混合/待判	no	no	3	观察	no			
-oaa_remap_claims.py	405	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-oaa_scan.py	228	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-oaa_verify.py	365	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-optimize_folder_databases.py	1208	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-outline_registry.py	483	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-outline_writer.py	1113	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-podcast_db_final_sync.py	229	I/O（DuckDB 交互）	no	no	2	观察	no			
-premerge_keyguard.py	110	混合/待判	no	no	3	观察	no			
-register_waterlock.py	782	I/O（DuckDB 交互）	no	no	2	观察	no			
-rename_volume_dirs_20260726.py	160	混合/待判	no	no	3	观察	no			
-resolve_cross_references.py	886	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-review_v2_full.py	1180	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-review_v2_job_r41.py	136	混合/待判	no	no	3	观察	no			
-rotate_guard_state.py	537	混合/待判	no	no	3	观察	no			
-run_gate_matrix.py	211	混合/待判	no	no	3	观察	no			
-scan_all_gaps_v4.py	194	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-scan_md_invisible.py	196	CPU（文本/哈希密集）	no	no	4	保留（基准完成：保留）	yes		41.475	保留（全库 .md 树扫描；unicodedata 吞吐 8.9M chars/s，Rust 收益限于并行化而非单线程）
-serve_refactor2026.py	336	混合/待判	no	no	3	观察	no			
-shard_fetch.py	34	CPU（文本/哈希密集）	no	no	4	保留（基准完成：保留）	yes		0.096	保留（34 行 JSONL 切分；I/O 主导）
-sqlite12_to_duckdb_20260825.py	200	I/O（DuckDB 交互）	no	no	2	观察	no			
-sqlite2duckdb.py	349	I/O（DuckDB 交互）	no	no	2	观察	no			
-sync_chapter_keywords.py	285	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-sync_cross_references_after_cleanup.py	832	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-sync_gitbook_summary.py	225	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-sync_outline_mirror.py	1035	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-sync_refactor2026_baseline.py	447	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-sync_review_v2_anchors.py	211	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-task82_baseline.py	146	混合/待判	no	no	3	观察	no			
-task82_s1_crosscheck.py	263	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-tuhs_wiki_crawl.py	2921	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-verify_tuhs_wiki.py	1772	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-verify_tuhs_wiki_sql.py	1130	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-wo007_idempotency.py	210	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
-xref_audit.py	247	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）		
+name	lines	io_class	eco_conflict	concurrency	score_cpu_1to5	decision	benchmark_required	notes	benchmark_median_s	benchmark_verdict	build_mgmt	cache_impact	cleanup	supply_chain
+_fill_fulltext_final.py	238	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			NA（不在盘）	NA（不在盘）	NA（不在盘）	NA（不在盘）
+_full_ingest_all.py	338	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			NA（不在盘）	NA（不在盘）	NA（不在盘）	NA（不在盘）
+_longline_status.py	1241	I/O（DuckDB 交互）	no	no	2	观察	no				NA（不在盘）	NA（不在盘）	NA（不在盘）	NA（不在盘）
+_outline_common.py	129	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+analyze_all_databases.py	307	I/O（DuckDB 交互）	no	no	2	观察	no				NA（不在盘）	NA（不在盘）	NA（不在盘）	NA（不在盘）
+annotate_tree_notes.py	188	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+apply_fixes.py	497	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+assemble_index.py	635	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+audit_a11y.py	301	混合/待判	no	no	3	观察	no				Y（bun＋axe-core 工具链）	N（无落盘缓存）	N（仅写权威产物）	Y（bun＋axe-core）
+audit_anchor_pair_order.py	288	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+audit_anchor_pairs.py	258	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+audit_anchor_resolution.py	111	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			NA（不在盘）	NA（不在盘）	NA（不在盘）	NA（不在盘）
+audit_data_integrity.py	132	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			Y（消费 rust/target/release/dbtool.exe）	N（无落盘缓存）	N（仅写权威产物）	Y（Rust dbtool 二进制）
+audit_databases.py	253	I/O（DuckDB 交互）	no	no	2	观察	no				NA（不在盘）	NA（不在盘）	NA（不在盘）	NA（不在盘）
+audit_disk_terminology.py	248	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+audit_engineering_practice.py	916	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+audit_evidence_level_labels.py	111	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			NA（不在盘）	NA（不在盘）	NA（不在盘）	NA（不在盘）
+audit_fixture_freshness.py	937	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			NA（不在盘）	NA（不在盘）	NA（不在盘）	NA（不在盘）
+audit_folder_db_integrity.py	514	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	Y（script/_folder_db_logs 报告）	N（仅标准库/本地模块）
+audit_gate_registry.py	589	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+audit_index_structure.py	988	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+audit_js_blockscope.py	335	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+audit_keyword_index.py	280	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+audit_mail2d_batch.py	1006	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			NA（不在盘）	NA（不在盘）	NA（不在盘）	NA（不在盘）
+audit_markdown_lint.py	407	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			Y（调 markdownlint-cli2/Node）	N（无落盘缓存）	N（仅写权威产物）	Y（Node＋markdownlint-cli2）
+audit_md_bold_spacing.py	297	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+audit_md_quote_glyphs.py	187	CPU（文本/哈希密集）	no	no	4	保留（基准完成：保留）	yes		0.104	保留（启动主导；unicodedata C 扩展 8.9M chars/s 已够）	NA（不在盘）	NA（不在盘）	NA（不在盘）	NA（不在盘）
+audit_mirror_ingest.py	210	混合/待判	no	no	3	观察	no				N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+audit_note_xref.py	326	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+audit_oaa_batch.py	1235	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+audit_outline_dup.py	213	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+audit_outline_landing.py	1130	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+audit_page_assets.py	595	混合/待判	no	no	3	观察	no				N（fontTools 校验，无构建产物）	N（无落盘缓存）	N（仅写权威产物）	Y（fonttools）
+audit_page_version_bump.py	102	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+audit_person_bio_integrity.py	109	I/O（DuckDB 交互）	no	no	2	观察	no				NA（不在盘）	NA（不在盘）	NA（不在盘）	NA（不在盘）
+audit_proofread_forms.py	222	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+audit_provenance_dupes.py	404	I/O（DuckDB 交互）	no	no	2	观察	no				NA（不在盘）	NA（不在盘）	NA（不在盘）	NA（不在盘）
+audit_renumber_guard.py	146	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+audit_rule_dup.py	326	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+audit_rule_modality.py	181	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+audit_sequence_continuity.py	61	混合/待判	no	no	3	观察	no				N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+audit_server_contract.py	404	混合/待判	no	yes	3	观察	no				N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+audit_sidecar_backup.py	314	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+audit_silent_loss_guard.py	199	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+audit_subsection_design.py	357	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+audit_supplement_chain.py	721	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			NA（不在盘）	NA（不在盘）	NA（不在盘）	NA（不在盘）
+audit_tag_ledger.py	249	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+audit_task_lifecycle.py	742	混合/待判	no	no	3	观察	no				N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+audit_temp_residue.py	154	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+audit_title_consistency.py	1414	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+audit_title_term_forms.py	305	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+auto_ingest_new_pdfs.py	763	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（仅写 OCR/摘要产物）	N（仅写文献与摘要产物）	Y（PyMuPDF）
+backup_databases.py	526	I/O（DuckDB 交互）	no	no	2	观察	no				NA（不在盘）	NA（不在盘）	NA（不在盘）	NA（不在盘）
+backup_outline.py	230	混合/待判	no	no	3	观察	no				NA（不在盘）	NA（不在盘）	NA（不在盘）	NA（不在盘）
+bsdnow_igpu_transcribe.py	279	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	Y（Whisper 模型权重缓存）	Y（音频分片临时件）	Y（faster-whisper/CTranslate2）
+build_folder_databases.py	2231	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+build_theme_index.py	916	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+build_title_taskgroups.py	211	混合/待判	no	no	3	观察	no				N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+check_date_anomalies.py	106	混合/待判	no	no	3	观察	no				N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+claimdb_guard.py	640	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			NA（不在盘）	NA（不在盘）	NA（不在盘）	NA（不在盘）
+clean_wal.py	66	混合/待判	no	no	3	观察	no				NA（不在盘）	NA（不在盘）	NA（不在盘）	NA（不在盘）
+cleanup_duplicate_sources.py	576	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	Y（删除重复副记录源文件）	N（仅标准库/本地模块）
+cleanup_duplicates_and_errors.py	637	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			NA（不在盘）	NA（不在盘）	NA（不在盘）	NA（不在盘）
+cleanup_temp.py	310	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	Y（清理器本体：隔离区/manifest）	N（仅标准库/本地模块）
+dedup_databases_global.py	893	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	Y（duckdb）
+dedup_folder_databases.py	796	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+dual_marker_probe.py	126	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+dual_marker_registry.py	116	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			NA（不在盘）	NA（不在盘）	NA（不在盘）	NA（不在盘）
+embed.py	262	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+export_catalog_data.py	215	I/O（DuckDB 交互）	no	no	2	观察	no				NA（不在盘）	NA（不在盘）	NA（不在盘）	NA（不在盘）
+fix_md060_delimiters.py	158	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+fix_md_invisible.py	148	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+fix_remaining_volume_refs_20260726.py	101	混合/待判	no	no	3	观察	no				N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+font_subset_rebuild.py	290	混合/待判	no	no	3	观察	no				Y（fontTools 重建字体子集）	N（无落盘缓存）	N（仅写权威产物）	Y（fonttools）
+git_commit_gate.py	753	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+git_update_duckdb_20260818.py	286	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	N（bare 克隆落入史料库，非临时件）	Y（duckdb）
+guard_source_chars.py	95	混合/待判	no	no	3	观察	no				N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+mail2d_batch_dump.py	124	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	Y（批次 dump 文件）	Y（duckdb）
+mail2d_build_read_ledger.py	542	I/O（DuckDB 交互）	no	no	2	观察	no				N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+mail2d_merge_cand.py	146	I/O（DuckDB 交互）	no	no	2	观察	no				N（Python 直跑）	N（无落盘缓存）	Y（合并件中间产物）	Y（duckdb）
+mail2d_merge_narr.py	105	混合/待判	no	no	3	观察	no				N（Python 直跑）	N（无落盘缓存）	Y（合并叙述中间产物）	N（仅标准库/本地模块）
+mail2d_prep_batches.py	115	混合/待判	no	no	3	观察	no				N（Python 直跑）	Y（批次 spec/digest 中间件）	Y（预建 digest 分件）	N（仅标准库/本地模块）
+mail2d_run_batch.py	695	I/O（网络/批量）	no	no	2	观察	no				N（Python 直跑）	Y（批次 spec/digest 中间件）	Y（批次中间件）	Y（duckdb）
+mail2d_vn_narr.py	172	混合/待判	no	no	3	观察	no				N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+mail_dedup_verify.py	69	CPU（文本/哈希密集）	no	no	4	保留（基准完成：保留）	yes		0.089	保留（69 行微型脚本；启动主导）	N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+merge_subsections.py	411	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+oaa_beacon.py	474	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+oaa_fetch.py	325	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	Y（--workdir 提取件）	Y（duckdb）
+oaa_register.py	333	混合/待判	no	no	3	观察	no				N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+oaa_remap_claims.py	405	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+oaa_scan.py	228	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+oaa_verify.py	365	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	Y（duckdb）
+optimize_folder_databases.py	1208	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+outline_registry.py	483	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+outline_writer.py	1113	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	Y（duckdb）
+podcast_db_final_sync.py	229	I/O（DuckDB 交互）	no	no	2	观察	no				NA（不在盘）	NA（不在盘）	NA（不在盘）	NA（不在盘）
+premerge_keyguard.py	110	混合/待判	no	no	3	观察	no				N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+register_waterlock.py	782	I/O（DuckDB 交互）	no	no	2	观察	no				NA（不在盘）	NA（不在盘）	NA（不在盘）	NA（不在盘）
+rename_volume_dirs_20260726.py	160	混合/待判	no	no	3	观察	no				N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+resolve_cross_references.py	886	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+review_v2_full.py	1180	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+review_v2_job_r41.py	136	混合/待判	no	no	3	观察	no				N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+rotate_guard_state.py	537	混合/待判	no	no	3	观察	no				N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+run_gate_matrix.py	211	混合/待判	no	no	3	观察	no				N（Python 直跑）	N（results.jsonl 为续跑台账）	Y（results.jsonl）	N（仅标准库/本地模块）
+scan_all_gaps_v4.py	194	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+scan_md_invisible.py	196	CPU（文本/哈希密集）	no	no	4	保留（基准完成：保留）	yes		41.475	保留（全库 .md 树扫描；unicodedata 吞吐 8.9M chars/s，Rust 收益限于并行化而非单线程）	N（Python 直跑）	N（无落盘缓存）	Y（script/_inv_md 报告）	N（仅标准库/本地模块）
+serve_refactor2026.py	336	混合/待判	no	no	3	观察	no				N（Python 直跑）	N（无落盘缓存）	Y（err.log 运行日志）	N（仅标准库/本地模块）
+shard_fetch.py	34	CPU（文本/哈希密集）	no	no	4	保留（基准完成：保留）	yes		0.096	保留（34 行 JSONL 切分；I/O 主导）	N（Python 直跑）	N（无落盘缓存）	Y（分片 jsonl）	N（仅标准库/本地模块）
+sqlite12_to_duckdb_20260825.py	200	I/O（DuckDB 交互）	no	no	2	观察	no				NA（不在盘）	NA（不在盘）	NA（不在盘）	NA（不在盘）
+sqlite2duckdb.py	349	I/O（DuckDB 交互）	no	no	2	观察	no				NA（不在盘）	NA（不在盘）	NA（不在盘）	NA（不在盘）
+sync_chapter_keywords.py	285	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+sync_cross_references_after_cleanup.py	832	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+sync_gitbook_summary.py	225	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+sync_outline_mirror.py	1035	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+sync_refactor2026_baseline.py	447	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+sync_review_v2_anchors.py	211	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+task82_baseline.py	146	混合/待判	no	no	3	观察	no				N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+task82_s1_crosscheck.py	263	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	Y（duckdb）
+tuhs_wiki_crawl.py	2921	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	Y（抓取页面/PDF/OCR 中间件）	Y（抓取/OCR 临时件）	Y（duckdb/numpy/PyMuPDF/rapidocr/requests）
+verify_tuhs_wiki.py	1772	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	Y（duckdb）
+verify_tuhs_wiki_sql.py	1130	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	Y（duckdb）
+wo007_idempotency.py	210	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
+xref_audit.py	247	I/O+生态绑定	yes	no	2	保留	no	Python 生态绑定（PDF/OCR/网络）			N（Python 直跑）	N（无落盘缓存）	N（仅写权威产物）	N（仅标准库/本地模块）
