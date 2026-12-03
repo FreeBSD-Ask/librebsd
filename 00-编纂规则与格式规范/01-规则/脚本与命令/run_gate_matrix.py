@@ -49,7 +49,7 @@ GATES = [
     # ---- G2 规则与文档 ----
     ("rule_modality_selftest", "G2", [DBTOOL, "audit-rule-modality", "--selftest"], REPO, 480),
     ("rule_modality_diff", "G2", [DBTOOL, "audit-rule-modality", "--diff"], REPO, 480),
-    ("proofread_forms_selftest", "G2", [PY, p("audit_proofread_forms.py"), "--selftest"], REPO, 480),
+    ("proofread_forms_selftest", "G2", [DBTOOL, "audit-proofread-forms", "--selftest"], REPO, 480),
     ("proofread_forms_check", "G2", [PY, p("audit_proofread_forms.py")], REPO, 480),
     ("md_quote_glyphs", "G2", [DBTOOL, "md-quote-glyphs"], REPO, 1200),
     ("markdown_lint", "G2", [PY, p("audit_markdown_lint.py")], REPO, 480),

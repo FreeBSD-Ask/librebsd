@@ -189,7 +189,7 @@
 | 改动 `05-卷册大纲/` 的 BEGIN/END 标记（常备） | `audit_anchor_pair_order.py` | `TD-022-成对锚处置判据书.md` §四 D4、§十 | 第三十四件 |
 | 改动 `05-卷册大纲/` 内容或入纲写入后（常备） | `dbtool audit-outline-dup` | `流程规则/06-门禁体系.md`“大纲重复锚与重复块门禁” | 第三十五件 |
 | 写／改 `DOC_MINE` 补证块、补证台账或例外台账状态后 | `dbtool audit-supplement-chain`（`--selftest` → `--check`） | `DOC_MINE补证块格式规则.md` §八（D1—D6） | 第四十三件 |
-| 改规则、模板、号文或新增读者可见文档后 | `audit_proofread_forms.py`（`--selftest` → 默认） | `流程规则/06-门禁体系.md`“目录页与文档门禁判据索引”；`流程规则/01-复核与验证.md`“校对规程” | 第四十四件 |
+| 改规则、模板、号文或新增读者可见文档后 | `dbtool audit-proofread-forms`（`--selftest` → 默认） | `流程规则/06-门禁体系.md`“目录页与文档门禁判据索引”；`流程规则/01-复核与验证.md`“校对规程” | 第四十四件 |
 | 改规则语料（`AGENTS.md`／`01-规则/**`／`02-操作手册/**`）后 | `dbtool audit-rule-modality --selftest` → `--diff`（默认 HEAD） | `流程规则/11-治理与体例裁定.md` §二、§四 | 第四十五件 |
 | 打／移动／删除任一 tag，或改标签台账后 | `audit_tag_ledger.py`（`--selftest` → `--dump` → `--check`） | `工程实践规则.md` §11；`13-软件工程/09-reflection-generalization.md` §2.10 | 第四十六件 |
 | `specs/006-toolchain-db-standardization/` 包或标准化任务书改动后 | `audit_task_spec_binding.py`（`--selftest` → 默认 `--check`） | `specs/006-toolchain-db-standardization/binding.md` §5；任务书 §16 | 第四十七件 |

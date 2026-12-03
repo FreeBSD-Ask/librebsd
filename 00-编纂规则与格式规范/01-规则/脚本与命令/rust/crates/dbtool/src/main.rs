@@ -36,6 +36,7 @@ mod outline_dup;
 mod page_version_bump;
 mod paths;
 mod person_bio;
+mod proofread_forms;
 mod provenance;
 mod raw;
 mod registry;
@@ -382,6 +383,21 @@ enum Cmd {
         /// 只打印 P3／P5 人工复核清单（恒 exit 0）
         #[arg(long)]
         list: bool,
+        /// 判据非空自检
+        #[arg(long)]
+        selftest: bool,
+    },
+    /// 第四十四件门禁：文档校对形式（替代 audit_proofread_forms.py；只读）
+    AuditProofreadForms {
+        /// 另指根；缺省仓库根
+        #[arg(long = "scan-root")]
+        scan_root: Option<String>,
+        /// 附 P6 明细
+        #[arg(long)]
+        all: bool,
+        /// JSON 输出
+        #[arg(long)]
+        json: bool,
         /// 判据非空自检
         #[arg(long)]
         selftest: bool,
@@ -903,6 +919,28 @@ fn run(cli: Cli) -> Result<ExitCode> {
                 a.push("--selftest".to_string());
             }
             note_xref::run(&root, &a)
+        }
+        Cmd::AuditProofreadForms {
+            scan_root,
+            all,
+            json,
+            selftest,
+        } => {
+            let mut a: Vec<String> = Vec::new();
+            if let Some(r) = scan_root {
+                a.push("--root".to_string());
+                a.push(r);
+            }
+            if all {
+                a.push("--all".to_string());
+            }
+            if json {
+                a.push("--json".to_string());
+            }
+            if selftest {
+                a.push("--selftest".to_string());
+            }
+            proofread_forms::run(&root, &a)
         }
         Cmd::AuditRuleModality {
             all,

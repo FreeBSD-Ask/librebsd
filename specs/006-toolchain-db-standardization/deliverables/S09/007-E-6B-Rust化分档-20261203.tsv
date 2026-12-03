@@ -26,7 +26,7 @@ path	type	lifecycle	db_class	duckdb_import	dbtool_equiv	action	batch	note
 00-编纂规则与格式规范/01-规则/脚本与命令/audit_outline_landing.py	py	stable	N	N		port	B1	stable 门禁（第三十七件）
 00-编纂规则与格式规范/01-规则/脚本与命令/audit_page_assets.py	py	stable	N	N		keep-port	B1	fontTools／brotli 经受控 Python 子进程（任务书 §6.7.6）
 00-编纂规则与格式规范/01-规则/脚本与命令/audit_page_version_bump.py	py	retired	N	N	audit-page-version-bump	retire	B1	2026-12-03 已由 dbtool audit-page-version-bump 替代并删除 Python（第十八件；check／selftest 输出逐字节相同）
-00-编纂规则与格式规范/01-规则/脚本与命令/audit_proofread_forms.py	py	stable	N	N		port	B1	stable 门禁（第四十四件）
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_proofread_forms.py	py	retired	N	N	audit-proofread-forms	retire	B1	2026-12-04 已由 dbtool audit-proofread-forms 替代并删除 Python（第四十四件；默认／all／json／selftest 四模式逐字节相同）
 00-编纂规则与格式规范/01-规则/脚本与命令/audit_renumber_guard.py	py	retired	N	N	audit-renumber-guard	retire	B1	2026-12-03 已由 dbtool audit-renumber-guard 替代并删除 Python（第十七件；退役接线 dbafeb65a）
 00-编纂规则与格式规范/01-规则/脚本与命令/audit_rule_dup.py	py	stable	N	N		port	B1	stable 门禁（第四十二件）
 00-编纂规则与格式规范/01-规则/脚本与命令/audit_rule_modality.py	py	retired	N	N	audit-rule-modality	retire	B1	2026-12-04 已由 dbtool audit-rule-modality 替代并删除 Python（第四十五件；selftest／diff／all 三模式逐字节相同）

@@ -317,7 +317,7 @@ REGISTRY = [
          object="里程碑 tag ↔ 台账（T1 双向覆盖／T2 sha 可解析／T3 未被移动／T4 新增须 annotated／T5 命名形态；台账＝01-项目管理/02-工程决策与技术债/里程碑标签台账.tsv）",
          trigger="打 tag、移动或删除 tag、改台账后（2026-11-17 立，G-01 偿还）",
          selftest="--selftest", in_tests_readme=False),
-    dict(no="第四十四件", script="00-编纂规则与格式规范/01-规则/脚本与命令/audit_proofread_forms.py",
+    dict(no="第四十四件", script="00-编纂规则与格式规范/01-规则/脚本与命令/rust/crates/dbtool/src/proofread_forms.rs",
          kind="门禁", object="文档校对形式（单位空格／千分空／连接号／、以及／省略号＋等／同形括号）",
          trigger="改规则、模板、号文或新增读者可见文档后（2026-11-14 立）",
          selftest="--selftest", in_tests_readme=False),
@@ -384,7 +384,7 @@ SELFTEST_DEBT = {name: "TD-030" for name in (
 ALL_STAGES = {"G0", "G1", "G2", "G3", "G4", "G5"}
 STAGE_MAP = {
     "audit_data_integrity.py": "G4",
-    "audit_proofread_forms.py": "G3,G4",
+    "proofread_forms.rs": "G3,G4",
     "rule_modality.rs": "G4",
     "audit_tag_ledger.py": "G5",
     "sync_refactor2026_baseline.py": "G5",
