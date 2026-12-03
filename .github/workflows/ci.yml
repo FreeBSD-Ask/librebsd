@@ -191,11 +191,12 @@ jobs:
   #   等浮动第三方 action。键＝OS＋rustc -V（去符号）＋Cargo.lock 的 hashFiles 摘要，
   #   toolchain 换版或依赖变动即换键，避免脏命中。
   # 工具链：用 runner 自带 rustup 装 stable，不引 dtolnay/rust-toolchain；工具版本取
-  #   rust/engineering-standards.txt（cargo-deny 0.22.2／cargo-audit 0.23.0／cargo-vet 0.10.3）。
+  #   rust/engineering-standards.txt（cargo-deny 0.22.2／cargo-audit 0.23.0／cargo-vet 0.10.3／
+  #   cargo-sbom 0.10.0）。
   rust-quality:
     name: Rust 质量作业
     runs-on: ubuntu-latest
-    # 预算：fmt／clippy／test／release 构建＋三个 cargo 工具的源码安装；冷缓存首次运行若超预算，
+    # 预算：fmt／clippy／test／release 构建＋四个 cargo 工具的源码安装；冷缓存首次运行若超预算，
     # 按日志实测值调整本行（不静默放宽）。
     timeout-minutes: 90
     env:
@@ -257,6 +258,45 @@ jobs:
       - name: release 构建（dbtool）
         working-directory: 00-编纂规则与格式规范/01-规则/脚本与命令/rust
         run: cargo build --release --locked -p dbtool
+
+      # ADR-0027 §1.5：SBOM 采用 SPDX 3.0.1；产物只进 CI artifact、不入库（根 .gitignore 已排除 /sbom/）。
+      # 生成链两段：cargo-sbom 0.10.0 只出 SPDX 2.3 JSON（上游生成器），再由 sbom-convert 0.0.8
+      # 转 3.0.1。两者版本与 Linux 包 sha256 均取 rust/engineering-standards.txt。
+      - name: 安装 cargo-sbom 0.10.0
+        run: cargo install --locked cargo-sbom@0.10.0
+
+      # cargo-sbom 0.10.0 的 CLI（--help）只有 --cargo-package／--output-format／--project-directory，
+      # 没有 -o/--output，故用 stdout 重定向落盘；输出格式取 SPDX 2.3 JSON。
+      - name: 生成 SPDX 2.3 SBOM（cargo-sbom，dbtool 包）
+        working-directory: 00-编纂规则与格式规范/01-规则/脚本与命令/rust
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/sbom"
+          cargo sbom --cargo-package dbtool --output-format spdx_json_2_3 > "$GITHUB_WORKSPACE/sbom/dbtool.spdx.json"
+
+      # sbom-convert 取 GitHub Releases prebuilt 二进制（不引 Go／JVM 运行时），先校验再解包。
+      - name: 下载并校验 sbom-convert 0.0.8（Linux x64）
+        run: |
+          mkdir -p "$RUNNER_TEMP/sbom-convert"
+          curl -fsSL -o "$RUNNER_TEMP/sbom-convert.tar.gz" \
+            https://github.com/protobom/sbom-convert/releases/download/v0.0.8/sbom-convert_linux_amd64.tar.gz
+          echo "90d3bbb13ed29eadb214ae2adbcdc5a26699000bf0898c0eebd3307b33c457ed  $RUNNER_TEMP/sbom-convert.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/sbom-convert.tar.gz" -C "$RUNNER_TEMP/sbom-convert"
+          test -x "$RUNNER_TEMP/sbom-convert/sbom-convert"
+
+      - name: 转换为 SPDX 3.0.1 JSON（sbom-convert）
+        run: |
+          "$RUNNER_TEMP/sbom-convert/sbom-convert" sbom/dbtool.spdx.json -f spdx-3.0.1 -e json -o sbom/dbtool.spdx3.json
+          test -s sbom/dbtool.spdx3.json
+          grep -q '3\.0\.1' sbom/dbtool.spdx3.json
+
+      # 上传最终 SPDX 3.0.1 文件；retention 30 天，过期由 Actions 侧清理，不写入版本史。
+      - name: 上传 SPDX 3.0.1 SBOM（CI artifact，不入库）
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: sbom-spdx-3.0.1
+          path: sbom/dbtool.spdx3.json
+          retention-days: 30
+          if-no-files-found: error
 
       # 依赖政策硬门禁（deny.toml 入库，ADR-0027）。版本取 engineering-standards.txt tool.cargo-deny。
       # 注：本机 cargo-deny 安装曾因 zstd-sys 缺 clang 失败，故不在本机复现，只在此 ubuntu runner 编译。
