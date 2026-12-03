@@ -47,6 +47,7 @@ mod scan_invisible;
 mod sequence_continuity;
 mod sidecar_backup;
 mod silent_loss_guard;
+mod spec_pairing;
 mod tool_registry;
 mod wal_clean;
 
@@ -386,6 +387,21 @@ enum Cmd {
         #[arg(long)]
         list: bool,
         /// 判据非空自检
+        #[arg(long)]
+        selftest: bool,
+    },
+    /// 第四十九件门禁：建议书—specs 四件套配对与三位编号（替代 audit_spec_pairing.py；只读）
+    AuditSpecPairing {
+        /// 默认校验动作（兼容项）
+        #[arg(long)]
+        check: bool,
+        /// 列出编号与四件套状态
+        #[arg(long)]
+        list: bool,
+        /// 另指仓库根；缺省仓库根
+        #[arg(long = "scan-root")]
+        scan_root: Option<String>,
+        /// 正负夹具自检
         #[arg(long)]
         selftest: bool,
     },
@@ -945,6 +961,28 @@ fn run(cli: Cli) -> Result<ExitCode> {
                 a.push("--selftest".to_string());
             }
             note_xref::run(&root, &a)
+        }
+        Cmd::AuditSpecPairing {
+            check,
+            list,
+            scan_root,
+            selftest,
+        } => {
+            let mut a: Vec<String> = Vec::new();
+            if check {
+                a.push("--check".to_string());
+            }
+            if list {
+                a.push("--list".to_string());
+            }
+            if let Some(r) = scan_root {
+                a.push("--root".to_string());
+                a.push(r);
+            }
+            if selftest {
+                a.push("--selftest".to_string());
+            }
+            spec_pairing::run(&root, &a)
         }
         Cmd::AuditToolRegistry {
             check,

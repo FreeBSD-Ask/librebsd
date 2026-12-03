@@ -333,7 +333,7 @@ REGISTRY = [
                 "B8 孤儿未入表／B9 one-shot 清单禁 tracked＋TTL 统计／B10 dashboard 计数一致／B11 两 TSV 直角引号 0",
          trigger="工具总表重生成后、新增或删除固定脚本后、每批收口（2026-11-28 立）",
          selftest="--selftest", in_tests_readme=False),
-    dict(no="第四十九件", script="00-编纂规则与格式规范/01-规则/脚本与命令/audit_spec_pairing.py",
+    dict(no="第四十九件", script="00-编纂规则与格式规范/01-规则/脚本与命令/rust/crates/dbtool/src/spec_pairing.rs",
          kind="门禁（建议书—spec 配对，独立计数）",
          object="specs/ 三位编号连续（N1）、四件套齐备（N2）、建议书同号配对（N3）、"
                 "frontmatter 必填（N4）、specs/README.md 索引双向覆盖（N5）、无游离目录（N6）、"
@@ -449,7 +449,7 @@ STAGE_MAP = {
     "verify_tuhs_wiki.py": "G4",
     "verify_tuhs_wiki_sql.py": "G4",
     "tool_registry.rs": "G5",
-    "audit_spec_pairing.py": "G1,G5",
+    "spec_pairing.rs": "G1,G5",
     "audit_rust_unsafe.py": "G3,G4",
     "schema_contract.rs": "G3,G4",
 }
