@@ -10,7 +10,7 @@
 
 - **代码与脚本**：`00-编纂规则与格式规范/01-规则/脚本与命令/` 的固定脚本、`05-卷册大纲/目录/` 的装配器与门禁链、`.github/workflows/ci.yml` 及其引用的第三方 action。
 - **数据与史料**：入库的史料文本（邮件列表存档、TUHS Wiki 语料等，含真实历史人物的姓名与通信）、人物库、第三方受版权文献，以及数据库派生与登记面文本（`*.duckdb` 本体不入库）。
-- **依赖与供应链**：`duckdb==2.0.0` 运行时锁定、markdownlint-cli2 本地钉定版本、CI 第三方 action 一律 40 位提交 SHA 钉定。
+- **依赖与供应链**：`duckdb==2.0.1` 运行时锁定（ADR-0025）、Rust 工作区依赖经 `rust/deny.toml`／`cargo-audit`／`cargo-vet` 审计（ADR-0027）、markdownlint-cli2 本地钉定版本、CI 第三方 action 一律 40 位提交 SHA 钉定。
 
 ## 如何报告安全问题
 
