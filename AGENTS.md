@@ -183,7 +183,7 @@
 | ------ | ---------- | -------- | ---- |
 | 改任一装配源／模板／行为层 | `assemble_index.py --check` → 九件 → 三套浏览器回归 | `流程规则/05-目录页与重构2026.md`“重构大纲目录四层解耦与装配规则”“目录页与文档门禁判据索引” | 第八件 |
 | 装配产物结构（增删卷章、改口径、改述评挂靠、重编号） | `audit_index_structure.py` | `流程规则/06-门禁体系.md`“目录页与文档门禁判据索引” | 第七件 |
-| 内容源 `outline.txt` 章结构或改号 | `audit_renumber_guard.py`、`audit_silent_loss_guard.py` | `流程规则/05-目录页与重构2026.md`“改号同源守卫”“重构静默丢失守卫” | 第十七／二十件 |
+| 内容源 `outline.txt` 章结构或改号 | `dbtool audit-renumber-guard`（原 `audit_renumber_guard.py` 已退役）、`audit_silent_loss_guard.py` | `流程规则/05-目录页与重构2026.md`“改号同源守卫”“重构静默丢失守卫” | 第十七／二十件 |
 | 注文、分工注、`catalog.json` 的 refs | `audit_note_xref.py`、`xref_audit.py` | `流程规则/06-门禁体系.md`“目录页与文档门禁判据索引” | 第十四／五件 |
 | 向 `05-卷册大纲/` 写回证据等级标注块 | `dbtool evidence-labels`（原 `audit_evidence_level_labels.py` 已退役） | `流程规则/06-门禁体系.md`“目录页与文档门禁判据索引” | 第六件 |
 | 改动 `05-卷册大纲/` 的 BEGIN/END 标记（常备） | `audit_anchor_pair_order.py` | `TD-022-成对锚处置判据书.md` §四 D4、§十 | 第三十四件 |
