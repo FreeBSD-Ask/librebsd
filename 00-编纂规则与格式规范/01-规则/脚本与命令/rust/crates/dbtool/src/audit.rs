@@ -738,6 +738,8 @@ fn run_guard_path(root: &Path, path_arg: &str, json: bool) -> Result<i32> {
     Ok(0)
 }
 
+type GuardRow = (String, String, Vec<String>, Value);
+
 fn run_guard_all(root: &Path, json: bool) -> Result<i32> {
     let state = guard_state(root);
     let jobs: Vec<(&str, &str)> = crate::backup::SCOPE
@@ -747,7 +749,7 @@ fn run_guard_all(root: &Path, json: bool) -> Result<i32> {
     let results = crate::duck::parallel_map(
         jobs,
         crate::duck::worker_count().min(4),
-        |(name, rel)| -> Result<Option<(String, String, Vec<String>, Value)>> {
+        |(name, rel)| -> Result<Option<GuardRow>> {
             let db = root.join(rel.replace('\\', "/"));
             if !db.is_file() {
                 return Ok(None);

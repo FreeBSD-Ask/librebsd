@@ -109,8 +109,10 @@ struct Metrics {
 }
 
 fn metrics(db: &Path, cutoff: &str) -> Result<Metrics> {
-    let mut m = Metrics::default();
-    m.total = q1(db, &format!("SELECT COUNT(*) FROM {TABLE}"))?;
+    let mut m = Metrics {
+        total: q1(db, &format!("SELECT COUNT(*) FROM {TABLE}"))?,
+        ..Default::default()
+    };
 
     // D1 一条查询取组数／行数／最大组
     let d1 = q_rows(

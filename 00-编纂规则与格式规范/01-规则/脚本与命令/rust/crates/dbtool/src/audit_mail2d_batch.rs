@@ -1310,7 +1310,7 @@ fn narr_text(pk: &str) -> String {
     );
     let mut s: String = head
         .chars()
-        .chain(std::iter::repeat('述').take(90))
+        .chain(std::iter::repeat_n('述', 90))
         .take(80)
         .collect();
     if s.chars().count() < 80 {
@@ -1595,7 +1595,7 @@ fn selftest() -> u8 {
         let parts: Vec<&str> = lines[0].split('\t').collect();
         let mut probe: String = "尾标点探针"
             .chars()
-            .chain(std::iter::repeat('述').take(90))
+            .chain(std::iter::repeat_n('述', 90))
             .take(80)
             .collect();
         probe.push('。');

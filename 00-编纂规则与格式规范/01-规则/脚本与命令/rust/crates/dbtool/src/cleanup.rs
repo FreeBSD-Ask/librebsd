@@ -14,8 +14,7 @@
 //! `--execute` 执行。`--selftest` 用临时库夹具断言 9 项判据。`references` 为 DuckDB
 //! 保留字，SQL 一律双引号。
 
-use anyhow::{Context, Result, bail};
-use regex::Regex;
+use anyhow::{Result, bail};
 use serde_json::json;
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -400,7 +399,6 @@ fn pre_deletion_checks(db: &Path, item: &serde_json::Value) -> (bool, String) {
             return (false, format!("主副本 id={primary} 不存在于数据库"));
         }
     }
-    let re = Regex::new(r"(?i)LIKE '%([0-9A-Za-z_]+)%'").expect("like re");
     let like_pat = format!("%{}%", ref_id);
     let cr_rows = query_rows(
         db,
@@ -425,7 +423,7 @@ fn pre_deletion_checks(db: &Path, item: &serde_json::Value) -> (bool, String) {
     (true, "通过".to_string())
 }
 
-fn execute_deletion(db: &Path, root: &Path, item: &serde_json::Value) -> Result<(bool, String)> {
+fn execute_deletion(db: &Path, _root: &Path, item: &serde_json::Value) -> Result<(bool, String)> {
     let ref_id = item["reference_id"].as_str().unwrap_or("").to_string();
     let fp = item["file_path"].as_str().unwrap_or("").to_string();
     let reason = item["reason"].as_str().unwrap_or("").to_string();
@@ -830,6 +828,7 @@ fn selftest_case(tmp: &Path, with_dups: bool) -> Result<CaseResult> {
     })
 }
 
+#[allow(clippy::too_many_arguments)]
 fn v1(
     rid: &str,
     fp: &str,

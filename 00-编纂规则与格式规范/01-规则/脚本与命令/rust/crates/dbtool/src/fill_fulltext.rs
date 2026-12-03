@@ -4,12 +4,13 @@
 //!   - html/htm：去 script/style/等块标签与其余标签后压平空白（native_text）；
 //!   - txt：原文（native_text）；
 //!   - pdf：PyMuPDF 子进程提取文本层（pymupdf_textlayer，30s 超时）。
+//!
 //! 写入 fulltext ＋ fulltext_blocks（block_index 真实序号，char_offset 刻意留空）。
 //!
 //! DB 写入全走 DuckDB CLI；PDF 文本层经 `PYTHON_EXE`（缺省 `python`）子进程，
 //! 不 import duckdb。`--dry-run` 只判定不写库。
 
-use anyhow::{Context, Result, bail};
+use anyhow::{Result, bail};
 use regex::Regex;
 use serde_json::Value;
 use std::fs;
@@ -251,12 +252,9 @@ fn resolve(fp: &str, root: &Path) -> Option<PathBuf> {
         return None;
     }
     let p = fp.replace('\\', "/");
-    for cand in [root.join(&p), root.join(BASE_REL).join(&p)] {
-        if cand.exists() {
-            return Some(cand);
-        }
-    }
-    None
+    [root.join(&p), root.join(BASE_REL).join(&p)]
+        .into_iter()
+        .find(|cand| cand.exists())
 }
 
 fn strip_html(html: &str) -> String {

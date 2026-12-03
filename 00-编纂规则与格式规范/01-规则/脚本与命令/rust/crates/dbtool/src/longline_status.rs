@@ -2002,11 +2002,10 @@ fn print_table(lines: &[Line]) {
     println!("全项目长线任务总表  {}", now_stamp("%Y-%m-%d %H:%M:%S"));
     println!("{}", "=".repeat(132));
     println!(
-        "{} {} {} {}",
+        "{} {} {} 进度（权威源实测）",
         pad("id", 10),
         pad("线", 34),
-        pad("状态", 10),
-        "进度（权威源实测）"
+        pad("状态", 10)
     );
     println!("{}", "-".repeat(132));
     for l in lines {

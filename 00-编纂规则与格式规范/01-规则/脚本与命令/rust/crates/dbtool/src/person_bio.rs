@@ -13,7 +13,6 @@
 
 use anyhow::Result;
 use serde_json::Value;
-use std::collections::BTreeSet;
 use std::path::Path;
 
 use crate::duck::query_rows;

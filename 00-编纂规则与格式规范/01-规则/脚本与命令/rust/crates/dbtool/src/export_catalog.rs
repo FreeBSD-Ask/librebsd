@@ -430,7 +430,7 @@ fn write_str_array(out: &mut String, arr: &[String], indent: &str) {
     out.push_str("[\n");
     for (i, s) in arr.iter().enumerate() {
         out.push_str(indent);
-        out.push_str(" ");
+        out.push(' ');
         out.push_str(&json_str(s));
         if i + 1 < arr.len() {
             out.push(',');

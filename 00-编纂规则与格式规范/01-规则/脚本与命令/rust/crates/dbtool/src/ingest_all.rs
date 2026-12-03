@@ -7,6 +7,7 @@
 //!   - md/txt/srt/vtt：原文（native_text）；
 //!   - pdf：PyMuPDF 文本层，经 `PYTHON_EXE`（缺省 `python`）子进程（pymupdf_textlayer）；
 //!   - epub：ebooklib，经 `PYTHON_EXE` 子进程（native_text）。
+//!
 //! 幂等：filename／file_path／sha256 三重去重，同键二跑不重复插入。`--dry-run` 只判重不写库。
 //!
 //! DB 写入走 DuckDB CLI；PDF／EPUB 文本层经 `PYTHON_EXE` 子进程，不 import duckdb。
@@ -14,7 +15,6 @@
 
 use anyhow::{Context, Result, bail};
 use regex::Regex;
-use serde_json::Value;
 use sha2::{Digest, Sha256};
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -73,7 +73,6 @@ const ACCEPT_EXT: &[&str] = &[
 struct Args {
     db: PathBuf,
     base_dir: PathBuf,
-    resolve_root: Option<PathBuf>,
     dry_run: bool,
     limit: usize,
 }
@@ -92,7 +91,7 @@ pub fn run(root: &Path, argv: &[String]) -> Result<ExitCode> {
 
     let base_norm = normalize(&args.base_dir);
     // rel 一律相对仓库根计算（与既有行同形）；沙箱目录不在仓库内时回退 CWD。
-    let base_ref = if base_norm.starts_with(&normalize(root)) {
+    let base_ref = if base_norm.starts_with(normalize(root)) {
         root.to_path_buf()
     } else {
         std::env::current_dir().unwrap_or_else(|_| root.to_path_buf())
@@ -315,7 +314,6 @@ fn parse(root: &Path, argv: &[String]) -> Result<Args> {
     Ok(Args {
         db,
         base_dir,
-        resolve_root: None,
         dry_run,
         limit,
     })
@@ -572,7 +570,6 @@ fn para_split(text: &str) -> Vec<String> {
     let mut paras = Vec::new();
     let mut buf = String::new();
     for p in raw {
-        let p = p;
         if p.chars().count() < 40 && !buf.is_empty() {
             buf.push(' ');
             buf.push_str(&p);
@@ -599,7 +596,7 @@ fn title_of(fn_: &str) -> String {
         Some(idx) => &fn_[..idx],
         None => fn_,
     };
-    stem.replace('_', " ").replace('-', " ")
+    stem.replace(['_', '-'], " ")
 }
 
 // ── PDF／EPUB 文本层（PYTHON_EXE 子进程） ──────────────────────────────────────

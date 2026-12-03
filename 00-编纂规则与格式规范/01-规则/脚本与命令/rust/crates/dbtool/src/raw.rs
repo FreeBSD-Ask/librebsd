@@ -578,7 +578,7 @@ fn run_map(root: &Path, write: bool, db: &Path) -> Result<()> {
         );
     }
     let mut summary: Vec<_> = kinds.into_iter().collect();
-    summary.sort_by(|a, b| b.1.cmp(&a.1));
+    summary.sort_by_key(|a| std::cmp::Reverse(a.1));
     for (kind, n) in summary {
         println!("  {kind}: {n}");
     }
@@ -1144,6 +1144,7 @@ fn raw_row(db: &Path, source_id: &str) -> Result<Value> {
         .with_context(|| format!("raw_source 无 source_id={source_id}"))
 }
 
+#[allow(clippy::too_many_arguments)]
 fn history_sql(
     source_id: &str,
     revision: i64,
@@ -1268,7 +1269,13 @@ fn run_reingest(
         .with_context(|| format!("registry 无 {source_db} / {source_table}"))?;
     let src = root.join(&entry[4]);
     let key: String = local_pk.chars().filter(|c| !c.is_whitespace()).collect();
-    let hashes = source_hashes(&src, &entry[7], &entry[6], &entry[8], &[key.clone()])?;
+    let hashes = source_hashes(
+        &src,
+        &entry[7],
+        &entry[6],
+        &entry[8],
+        std::slice::from_ref(&key),
+    )?;
     let new_text = hashes
         .get(&key)
         .with_context(|| format!("本地源无该行文本：{} / {key}", src.display()))?

@@ -8,9 +8,8 @@
 //! manifest 与 Python 版同格式（键序 db_name／generated_at／duckdb_file／table_rows／
 //! duckdb_size_mb，2 空格缩进，非 ASCII 原样）。
 
-use anyhow::{Context, Result, bail};
+use anyhow::{Result, bail};
 use serde_json::Value;
-use std::collections::BTreeMap;
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
@@ -334,8 +333,8 @@ fn verify_one(root: &Path, name: &str) -> Result<bool> {
 
 fn cmd_list(root: &Path) -> Result<ExitCode> {
     println!(
-        "{:<18} {:>10} {:>10} {:>12} {}",
-        "db_name", "SQLiteMB", "主库MB", "主库修改时间", "状态"
+        "{:<18} {:>10} {:>10} {:>12} 状态",
+        "db_name", "SQLiteMB", "主库MB", "主库修改时间"
     );
     let mut names: Vec<&str> = SCOPE.iter().map(|(n, _)| *n).collect();
     names.sort();
@@ -512,10 +511,8 @@ mod tests {
         assert_eq!(fmt1(123.0), "123");
     }
 
-    // 保证 BTreeMap 仅用于 manifest 之外的用途不产生告警（若未来移除可删）。
     #[test]
     fn json_str_escapes_quotes() {
         assert_eq!(json_str("a\"b"), "\"a\\\"b\"");
-        let _: BTreeMap<String, i64> = BTreeMap::new();
     }
 }

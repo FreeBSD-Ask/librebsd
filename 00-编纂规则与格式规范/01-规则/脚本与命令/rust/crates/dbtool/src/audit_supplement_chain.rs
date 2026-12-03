@@ -642,6 +642,7 @@ fn scan_tree_state(root: &Path, outline: &Path, vol: Option<&str>) -> HashMap<St
     let vol_re = Regex::new(r"^第(\d+)卷").unwrap();
     let anchor_re =
         Regex::new(r"<!--\s*(ROW_MINE|MAIL_INSIGHT|DOC_MINE):\s*([^>]+?)\s*-->").unwrap();
+    let fm_re = Regex::new(r"^(\w+):\s*(.*?)\s*$").unwrap();
     let mut dirs: Vec<PathBuf> = match fs::read_dir(outline) {
         Ok(rd) => rd
             .flatten()
@@ -677,7 +678,6 @@ fn scan_tree_state(root: &Path, outline: &Path, vol: Option<&str>) -> HashMap<St
                 None => continue,
             };
             let mut fm: HashMap<String, String> = HashMap::new();
-            let fm_re = Regex::new(r"^(\w+):\s*(.*?)\s*$").unwrap();
             for line in text[3..end].lines() {
                 if let Some(mm) = fm_re.captures(line) {
                     fm.insert(mm[1].to_string(), mm[2].to_string());
@@ -716,8 +716,8 @@ fn scan_tree_state(root: &Path, outline: &Path, vol: Option<&str>) -> HashMap<St
 /// 构造小节 ID：Vxx.<chapter>.<section 末段>.<subsection 末段>。
 fn format_sid(v: &str, chapter: &str, section: &str, subsection: &str) -> Option<String> {
     let ch: u32 = chapter.parse().ok()?;
-    let sec_last = section.split('.').last().unwrap_or("");
-    let sub_last = subsection.split('.').last().unwrap_or("");
+    let sec_last = section.rsplit('.').next().unwrap_or("");
+    let sub_last = subsection.rsplit('.').next().unwrap_or("");
     Some(format!("{}.{}.{}.{}", v, ch, sec_last, sub_last))
 }
 
@@ -851,15 +851,13 @@ fn check(outline: &Path, claim_db: &Path, ref_db: &Path, vol: Option<&str>) -> V
                             }
                         }
                     }
-                } else if rk == "row_mine" || rk == "structure" {
-                    if rr.is_empty() {
-                        add(
-                            "D1",
-                            "FAIL",
-                            format!("{}:{} {} 但 resolution_ref 为空", pname, sid, rk),
-                            &mut f,
-                        );
-                    }
+                } else if (rk == "row_mine" || rk == "structure") && rr.is_empty() {
+                    add(
+                        "D1",
+                        "FAIL",
+                        format!("{}:{} {} 但 resolution_ref 为空", pname, sid, rk),
+                        &mut f,
+                    );
                 }
             } else if st == "unresolvable" {
                 if rk.is_empty() {
@@ -878,15 +876,13 @@ fn check(outline: &Path, claim_db: &Path, ref_db: &Path, vol: Option<&str>) -> V
                         &mut f,
                     );
                 }
-            } else if st == "open" || st == "claimed" {
-                if !rk.is_empty() && rk != "none" {
-                    add(
-                        "D1",
-                        "FAIL",
-                        format!("{}:{} {} 但 resolution_kind={}", pname, sid, st, rq(&rk)),
-                        &mut f,
-                    );
-                }
+            } else if (st == "open" || st == "claimed") && !rk.is_empty() && rk != "none" {
+                add(
+                    "D1",
+                    "FAIL",
+                    format!("{}:{} {} 但 resolution_kind={}", pname, sid, st, rq(&rk)),
+                    &mut f,
+                );
             }
         }
     }
@@ -1019,7 +1015,7 @@ fn check(outline: &Path, claim_db: &Path, ref_db: &Path, vol: Option<&str>) -> V
                         &mut f,
                     ),
                     Some(dm) => {
-                        if dm[1].to_string() != lv {
+                        if dm[1] != lv {
                             add(
                                 "D2",
                                 "FAIL",
@@ -1231,7 +1227,7 @@ fn check_d4(
         if !u.is_empty() {
             by_url.entry(u).or_default().push(rid.clone());
         }
-        if t.trim_matches('|').trim().len() > 0 {
+        if !t.trim_matches('|').trim().is_empty() {
             by_tri.entry(t).or_default().push(rid.clone());
         }
     }
