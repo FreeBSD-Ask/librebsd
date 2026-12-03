@@ -4,6 +4,7 @@ script/_e6_inspect.py	.py	1523	2026-12-03	2026-12-03	mtime-suspect	-1	unknown	fa
 script/_e6_inspect2.py	.py	1229	2026-12-03	2026-12-03	mtime-suspect	-1	unknown	false	E6 只读检查 2：fields 内容、当前 3 列样例命中、约束。
 script/_e6_inspect3.py	.py	1157	2026-12-03	2026-12-03	mtime-suspect	-1	unknown	false	诊断 FTS 字段限定语义（当前 3 列）。
 script/_e6_rebuild_fts.py	.py	4559	2026-12-03	2026-12-03	mtime-suspect	-1	unknown	false	E6 重建 linux_mail_core FTS 为四列（补 body）。
+script/_e6_wait.py	.py	641	2026-12-03	2026-12-03	mtime-suspect	-1	unknown	false	等待重建进程结束；打印墙钟耗时与 DB 大小。
 script/backup_cleanup_20261202.py	.py	3480	2026-12-03	2026-12-02	filename	1	fresh	false	12-数据库备份 标准档清理（2026-12-02，ykla 明示）。
 script/changelog_3752.sql	.sql	1686	2026-12-03	2026-12-02	content	1	fresh	false	
 script/changelog_3753.sql	.sql	1405	2026-12-03	2026-12-02	content	1	fresh	false	

@@ -100,7 +100,7 @@ GATES = [
     ("claimdb_guard", "G6", [DBTOOL, "audit", "guard", "--db", "historical_claims"], REPO, 480),
     ("person_bio_integrity", "G6", [DBTOOL, "person-bio"], REPO, 480),
     # ---- G7 复核套件与浏览器回归 ----
-    ("scan_invisible", "G7", [PY, p("scan_md_invisible.py")], REPO, 1800),
+    ("scan_invisible", "G7", [DBTOOL, "scan-invisible"], REPO, 1800),
     ("browser_visual", "G7", [BUN, os.path.join(TESTS, "visual_regression.mjs"), "--headless"], DIR05, 1800),
     ("browser_matrix", "G7", [BUN, os.path.join(TESTS, "full_matrix_regression.mjs"), "--headless"], DIR05, 1800),
     ("browser_fullsize", "G7", [BUN, os.path.join(TESTS, "fullsize_regression.mjs"), "--headless"], DIR05, 1800),
