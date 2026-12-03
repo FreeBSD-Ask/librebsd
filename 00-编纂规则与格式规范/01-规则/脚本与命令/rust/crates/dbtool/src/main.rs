@@ -32,6 +32,7 @@ mod md_quote_glyphs;
 mod migrate;
 mod mirror_ingest;
 mod note_xref;
+mod page_version_bump;
 mod paths;
 mod person_bio;
 mod provenance;
@@ -377,6 +378,12 @@ enum Cmd {
         /// 只打印 P3／P5 人工复核清单（恒 exit 0）
         #[arg(long)]
         list: bool,
+        /// 判据非空自检
+        #[arg(long)]
+        selftest: bool,
+    },
+    /// 第十八件门禁：页面版本号递增兜底（替代 audit_page_version_bump.py；只读）
+    AuditPageVersionBump {
         /// 判据非空自检
         #[arg(long)]
         selftest: bool,
@@ -853,6 +860,13 @@ fn run(cli: Cli) -> Result<ExitCode> {
                 a.push("--selftest".to_string());
             }
             note_xref::run(&root, &a)
+        }
+        Cmd::AuditPageVersionBump { selftest } => {
+            let mut a: Vec<String> = Vec::new();
+            if selftest {
+                a.push("--selftest".to_string());
+            }
+            page_version_bump::run(&root, &a)
         }
         Cmd::AuditDiskTerminology {
             list,

@@ -199,7 +199,7 @@
 | 改动 `05-卷册大纲/` 内容落地、映射台账、`targets.tsv`／`layout.tsv` 再生（常备） | `audit_outline_landing.py` | `流程规则/06-门禁体系.md`“大纲落地一致性门禁（L1–L17）” | 第三十七件 |
 | 目录页 DATA 段（persons／refs／revs） | `audit_data_integrity.py`、`embed.py --check` | `流程规则/05-目录页与重构2026.md`“DATA 数据完整性门禁” | DATA 门禁 |
 | 页面资产（字体子集／品牌件／自包含性） | `audit_page_assets.py` | `流程规则/05-目录页与重构2026.md`“重构大纲目录页面资产层完整性门禁” | 第九件 |
-| 涉页面变更的每批收口 | `audit_page_version_bump.py` | `流程规则/05-目录页与重构2026.md`“页面版本号递增兜底门禁” | 第十八件 |
+| 涉页面变更的每批收口 | `dbtool audit-page-version-bump` | `流程规则/05-目录页与重构2026.md`“页面版本号递增兜底门禁” | 第十八件 |
 | 改内容源或测试夹具 | `dbtool fixture-check` | `流程规则/05-目录页与重构2026.md`“夹具新鲜度门禁” | 第十三件 |
 | 改 `serve_refactor2026.py` 及服务行为 | `audit_server_contract.py` | `流程规则/05-目录页与重构2026.md`“05-卷册大纲/目录服务器” | 第十一件 |
 | 改装配源或模板后（常备） | `audit_a11y.py` | `流程规则/06-门禁体系.md`“目录页与文档门禁判据索引” | 第二十二件 |

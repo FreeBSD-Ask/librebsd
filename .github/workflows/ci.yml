@@ -110,7 +110,7 @@ jobs:
           python "$GATES/sync_refactor2026_baseline.py" --check
           python "$GATES/audit_page_assets.py"
           python "$GATES/audit_server_contract.py"
-          python "$GATES/audit_page_version_bump.py"
+          "$DBTOOL" audit-page-version-bump
           python "$GATES/audit_title_consistency.py"
           python "$GATES/audit_title_term_forms.py"
           # 2026-11-06（ADR-0020）四级新增：装配漂移自证／小节设计台账一致性（第三十八件，

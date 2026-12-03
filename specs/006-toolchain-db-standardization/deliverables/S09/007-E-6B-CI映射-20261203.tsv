@@ -18,7 +18,7 @@ ci.yml:gates	109	python "$GATES/embed.py" --check	DATA 门禁	embed --check	need
 ci.yml:gates	110	python "$GATES/sync_refactor2026_baseline.py" --check	第二件（口径同步）	sync-baseline --check	needed	B2	CI 序 3；只重写 BEGIN/END 机读块，--check 为只读漂移检测
 ci.yml:gates	111	python "$GATES/audit_page_assets.py"	第九件	—	keep	B1	CI 序 3；fontTools／brotli 经受控 Python 子进程（任务书 §6.7.6），keep-port
 ci.yml:gates	112	python "$GATES/audit_server_contract.py"	第十一件	audit-server-contract	needed	B1	CI 序 2；自起临时 HTTP 服务，Rust std 可复现
-ci.yml:gates	113	python "$GATES/audit_page_version_bump.py"	第十八件	audit-page-version-bump	needed	B1	CI 序 2；页面版本号递增兜底
+ci.yml:gates	113	python "$GATES/audit_page_version_bump.py"	第十八件	audit-page-version-bump	done	B1	已迁移至 dbtool（2026-12-03，ci.yml 第 113 行）；CI 序 2；页面版本号递增兜底；原 Python 脚本已于 2026-12-03 退役
 ci.yml:gates	114	python "$GATES/audit_title_consistency.py"	第三十九件	audit-title-consistency	needed	B1	CI 序 2；小节标题台账一致性
 ci.yml:gates	115	python "$GATES/audit_title_term_forms.py"	第四十一件	audit-title-term-forms	needed	B1	CI 序 2；题名术语形态
 ci.yml:gates	118	python "$GATES/assemble_index.py" --check	第八件	assemble-index --check	needed	B2	CI 序 3；zlib 字节敏感（README 第 9 条），移植须钉定压缩实现并做逐字节 parity
