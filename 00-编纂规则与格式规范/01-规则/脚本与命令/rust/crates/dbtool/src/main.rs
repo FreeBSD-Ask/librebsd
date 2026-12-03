@@ -41,6 +41,7 @@ mod provenance;
 mod raw;
 mod registry;
 mod renumber_guard;
+mod rule_dup;
 mod rule_modality;
 mod scan_invisible;
 mod sequence_continuity;
@@ -384,6 +385,18 @@ enum Cmd {
         #[arg(long)]
         list: bool,
         /// 判据非空自检
+        #[arg(long)]
+        selftest: bool,
+    },
+    /// 第四十二件门禁：规则语料单一落点与去重（替代 audit_rule_dup.py；只读）
+    AuditRuleDup {
+        /// 打印检查对象
+        #[arg(long)]
+        list: bool,
+        /// 另指仓库根；缺省仓库根
+        #[arg(long = "scan-root")]
+        scan_root: Option<String>,
+        /// 判据非空自检（正样本＋四类负向＋白名单正例）
         #[arg(long)]
         selftest: bool,
     },
@@ -919,6 +932,24 @@ fn run(cli: Cli) -> Result<ExitCode> {
                 a.push("--selftest".to_string());
             }
             note_xref::run(&root, &a)
+        }
+        Cmd::AuditRuleDup {
+            list,
+            scan_root,
+            selftest,
+        } => {
+            let mut a: Vec<String> = Vec::new();
+            if list {
+                a.push("--list".to_string());
+            }
+            if let Some(r) = scan_root {
+                a.push("--root".to_string());
+                a.push(r);
+            }
+            if selftest {
+                a.push("--selftest".to_string());
+            }
+            rule_dup::run(&root, &a)
         }
         Cmd::AuditProofreadForms {
             scan_root,

@@ -45,7 +45,7 @@ GATES = [
     ("standing_longline", "G1", [DBTOOL, "longline-status", "--check"], REPO, 480),
     ("standing_gate_registry", "G1", [PY, p("audit_gate_registry.py")], REPO, 480),
     ("standing_sidecar", "G1", [DBTOOL, "audit-sidecar-backup"], REPO, 1800),
-    ("standing_rule_dup", "G1", [PY, p("audit_rule_dup.py")], REPO, 480),
+    ("standing_rule_dup", "G1", [DBTOOL, "audit-rule-dup"], REPO, 480),
     # ---- G2 规则与文档 ----
     ("rule_modality_selftest", "G2", [DBTOOL, "audit-rule-modality", "--selftest"], REPO, 480),
     ("rule_modality_diff", "G2", [DBTOOL, "audit-rule-modality", "--diff"], REPO, 480),
