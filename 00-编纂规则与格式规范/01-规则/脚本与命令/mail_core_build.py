@@ -1,10 +1,12 @@
 """E-1 W3：邮件族 Parquet→core 合并库派生链（唯一写者，可重跑）。
 
 用法：
-  python mail_core_build.py --family freebsd [--parity-core <core>]
+  python mail_core_build.py --family freebsd [--parity-core <core>] [--no-date-fix]
   python mail_core_build.py --family netbsd|linux [--apply]
 纪律：默认 dry-run；--apply 前目标必须不存在（拒绝覆盖）；失败即停，不删源；
 写新库前由调用方跑 `dbtool audit guard` 与专项备份。
+FreeBSD 族装载后默认执行 year=100 确定性修正（`--no-date-fix` 可关，便于对照与排障）；
+NetBSD／Linux 分支不经过该步骤。
 merged 族（OpenBSD／DragonFly／other-bsd／usenet）的升级不走本链（E-3 另办）。
 """
 from __future__ import annotations
@@ -38,6 +40,177 @@ MESSAGE_COLS = [
     "source_file", "source_offset", "archive_url", "msg_hash", "date_local", "quality_flag",
 ]
 PARQUET_COLS = ["list_id", "shard_row_id"] + MESSAGE_COLS + ["source_repo"]
+
+# FreeBSD 族 year=100 确定性修正表（99 行）。id → (message_id, 修正年份；None 表示四列置 NULL)。
+# 数据来源：007-E-并行会话台账.md 的 E6-F1 行与 changelog id 3768（2026-12-03 处置终态），
+# 非本次臆造：99 行源邮件 Date 头为 SMI-8.6 千年虫写法（如 “Date: Sat, 1 Jan 100 ...”），
+# 以 Received／Message-Id／归档路径三源互证；93 行改年份（2000×87／2001×5／1998×1），
+# 6 行时钟冲突不可确证，date／date_local／year／month 置 NULL。
+# id 为 E6-F1 落库后的终态 core id（供核对）；重建时 core.id 由 row_number 重新分配，
+# 故执行时以 message_id（跨重建稳定）匹配，id 仅作登记与核对。
+FREEBSD_YEAR_FIX: dict[int, tuple[str, int | None]] = {
+    37143: ("200001050016.LAA13384@peppermint.national.com.au", 2000),
+    327870: ("200004151929.VAA23075@mail.tellique.de", 2000),
+    328079: ("200004271832.UAA26106@rzbcosv0.rz.tu-bs.de", 2000),
+    341043: ("MDAEMON-F200109141233.AA332495md50000038462@coveryourbases.com", 2001),
+    389726: ("MDAEMON-F200109141243.AA435507md50000038591@coveryourbases.com", 2001),
+    512382: ("200012162258.XAA06983@mordillo", None),
+    535050: ("199803150815.JAA00316@yacht.domestic.de", 1998),
+    562782: ("200001011616.RAA23768@frizzantino.TechFak.Uni-Bielefeld.DE", 2000),
+    562790: ("200001011819.TAA24115@frizzantino.TechFak.Uni-Bielefeld.DE", 2000),
+    563032: ("200001050034.TAA21483@qnx.com", 2000),
+    563160: ("200001060927.UAA03779@avalon.reed.wattle.id.au", 2000),
+    563213: ("200001062041.HAA04552@avalon.reed.wattle.id.au", 2000),
+    563215: ("200001062100.IAA04692@avalon.reed.wattle.id.au", 2000),
+    563321: ("200001071244.XAA05570@avalon.reed.wattle.id.au", 2000),
+    563322: ("200001071246.XAA05593@avalon.reed.wattle.id.au", 2000),
+    563325: ("200001071252.XAA05648@avalon.reed.wattle.id.au", 2000),
+    563607: ("200001110908.LAA06044@oskar.dev.nanoteq.co.za", 2000),
+    563957: ("200001162250.XAA24355@sister.ludd.luth.se", 2000),
+    574162: ("CMM.0.90.0.968938842.bygg@nic.cafax.se", 2000),
+    575272: ("200010211506.KAA80644@ppp-207-193-1-189.kscymo.swbell.net", 2000),
+    575343: ("200010230622.BAA85436@ppp-208-188-201-53.dialup.kscymo.swbell.net", 2000),
+    575628: ("200010262229.RAA97309@ppp-207-193-1-81.kscymo.swbell.net", 2000),
+    575938: ("200011040809.CAA13687@A010-0935.KSCY.splitrock.net", 2000),
+    576026: ("200011071339.HAA08324@ppp-207-193-0-166.kscymo.swbell.net", 2000),
+    677306: ("200001070110.TAA22445@earth.execpc.com", 2000),
+    679051: ("200006081927.VAA08359@guppy.evolunet.com", 2000),
+    685720: ("MDAEMON-F200109141243.AA434365md50000038589@coveryourbases.com", 2001),
+    685721: ("MDAEMON-F200109141253.AA531894md50000038627@coveryourbases.com", 2001),
+    971995: ("200012162234.XAA06649@mordillo", None),
+    972007: ("200012162311.AAA07085@mordillo", None),
+    1039203: ("200001042106.QAA06130@skynet.ctr.columbia.edu", 2000),
+    1039530: ("200001170558.HAA19865@oskar.dev.nanoteq.co.za", 2000),
+    1039533: ("200001170605.IAA20072@oskar.dev.nanoteq.co.za", 2000),
+    1039535: ("200001170640.IAA21126@oskar.dev.nanoteq.co.za", 2000),
+    1040417: ("200002221616.RAA25701@cygnus-x1.we.lc.ehu.es", 2000),
+    1045830: ("200008231520.RAA06321@sol.we.lc.ehu.es", 2000),
+    1046267: ("CMM.0.90.0.968938842.bygg@nic.cafax.se", 2000),
+    1046490: ("200009210653.IAA03944@sol.we.lc.ehu.es", 2000),
+    1047160: ("200010260126.UAA94395@ppp-207-193-3-44.kscymo.swbell.net", 2000),
+    1090384: ("200003171952.LAA16188@carbon.laserlab.com", 2000),
+    1091722: ("200010290739.AAA20496@carbon.laserlab.com", 2000),
+    1143146: ("200012162301.AAA07003@mordillo", None),
+    1158923: ("200001050016.LAA13384@peppermint.national.com.au", 2000),
+    1160873: ("200007051106312.SM01220@durango.picus.com", 2000),
+    1195091: ("200010062316.SAA03983@mars.galstar.com", 2000),
+    1225545: ("20000519192449.14236.qmail@cancer.ecst.csuchico.edu", 2000),
+    1225802: ("200006171845.LAA02449@mina.soco.agilent.com", 2000),
+    1226435: ("20000816173555.BCBC337C2E8@hub.freebsd.org", 2000),
+    1226448: ("20000817061825.C3C9437B753@hub.freebsd.org", 2000),
+    1341170: ("200005222215.AAA26890@guppy.evolunet.com", 2000),
+    1341179: ("200005231642.SAA03454@guppy.evolunet.com", 2000),
+    1341182: ("200005231835.UAA04400@guppy.evolunet.com", 2000),
+    1341690: ("200007182222.AAA14545@guppy.evolunet.com", 2000),
+    1341694: ("200007182356.BAA14966@guppy.evolunet.com", 2000),
+    1360746: ("200004111854.SM00152@pop.mlg.globalinfo.net", 2000),
+    1360761: ("200004130831.SM00108@pop.mlg.globalinfo.net", 2000),
+    1360772: ("200004142038.SM00060@pop.mlg.globalinfo.net", 2000),
+    1572036: ("200004151147.HAA07106@shell.clark.net", 2000),
+    1577339: ("200008161722.KAA27133@heceta.tfm.com", 2000),
+    1579225: ("200010292147.PAA01771@ppp-207-193-0-236.kscymo.swbell.net", 2000),
+    1619239: ("200004290138.e3T1coZ06269@atom.krasnoyarsk.su", 2000),
+    1985699: ("200012162302.AAA07019@mordillo", None),
+    1985778: ("200012162304.AAA07037@mordillo", None),
+    2088970: ("200001011725.JAA21247@netcom.com", 2000),
+    2089043: ("200001021757.JAA16707@netcom.com", 2000),
+    2089178: ("200001032124.NAA12544@r2d2.netouch.net", 2000),
+    2091050: ("200001230923.BAA03752@tera.com", 2000),
+    2091850: ("200003012335.AAA27891@rzpool01.rz.tu-bs.de", 2000),
+    2093642: ("200004021417660.SM00209@strictlyhosting.com", 2000),
+    2093657: ("200004022049.NAA16345@tera.com", 2000),
+    2094102: ("200005071946.OAA67949@tim.281.com", 2000),
+    2094839: ("200005112349.QAA15599@tera.com", 2000),
+    2095266: ("200005211854.LAA21992@tera.com", 2000),
+    2095724: ("200006122018.NAA01682@tera.com", 2000),
+    2095805: ("200006130333.UAA02171@tera.com", 2000),
+    2097387: ("200008011829.LAA25962@tera.com", 2000),
+    2097861: ("200008041718.KAA28140@tera.com", 2000),
+    2097874: ("200008041746.KAA28187@tera.com", 2000),
+    2100601: ("200009250028.TAA21748@sneety.insync.net", 2000),
+    2102734: ("200011200725.PAA02743@ns.wbi.ph", 2000),
+    2165801: ("200001311221.HAA20316@easeway.com", 2000),
+    2166224: ("200004021417660.SM00209@strictlyhosting.com", 2000),
+    2166530: ("200005121632.MAA04341@easeway.com", 2000),
+    2166800: ("200006070622.PAA25984@tellurus.tellurian.com.au", 2000),
+    2167076: ("200006271504.LAA23677@easeway.com", 2000),
+    2169767: ("200011301732.MAA08853@easeway.com", 2000),
+    2169802: ("200012010409.XAA10308@easeway.com", 2000),
+    2192996: ("200009100915.UAA03343@avalon.reed.wattle.id.au", 2000),
+    2212287: ("20000228032049.3C6D199E06@waltz.rahul.net", 2000),
+    2237848: ("200001310247.VAA16477@laker.net", 2000),
+    2238134: ("20000228140450.4471C99DE4@waltz.rahul.net", 2000),
+    2241786: ("200005212155.WAA26472@aaaaaaaa.demon.co.uk", 2000),
+    2242200: ("200006021230.OAA20098@www.menzor.dk", 2000),
+    2242221: ("200006031550.QAA21240@aaaaaaaa.demon.co.uk", 2000),
+    2250559: ("E13r5vK-0004m2-00@relay.connectionsusa.com", 2000),
+    2308280: ("200001091231.OAA13976@hifi.cris.net", 2000),
+    2308295: ("200001131321.PAA09168@hifi.cris.net", 2000),
+    2308444: ("200005031314.PAA02534@father.ludd.luth.se", 2000),
+    2309226: ("MDAEMON-F200109141233.AA333065md50000038463@coveryourbases.com", 2001),
+}
+
+
+def print_date_fix_plan() -> None:
+    years: dict[int, int] = {}
+    nulls: list[int] = []
+    for rid, (_mid, year) in FREEBSD_YEAR_FIX.items():
+        if year is None:
+            nulls.append(rid)
+        else:
+            years[year] = years.get(year, 0) + 1
+    detail = "／".join(f"→{y} {years[y]} 行" for y in sorted(years))
+    ids = sorted(FREEBSD_YEAR_FIX)
+    id_head = "、".join(str(i) for i in ids[:10])
+    null_ids = "、".join(str(i) for i in sorted(nulls))
+    print(f"  [freebsd] year=100 修正（默认开启，--no-date-fix 关闭）：{len(FREEBSD_YEAR_FIX)} 行"
+          f" = 改年份 {sum(years.values())} 行（{detail}）＋置 NULL {len(nulls)} 行")
+    print(f"    id 摘要：{id_head} … 共 {len(ids)} 个；置 NULL id：{null_ids}")
+
+
+def freebsd_date_fix(con: duckdb.DuckDBPyConnection) -> dict[str, int]:
+    """FreeBSD 族 core 装载后的确定性修正：year=100 的 99 行（E6-F1／changelog 3768）。
+
+    只改年份：date／date_local 的年份前缀原位替换（保留月日时分秒与时区偏移），
+    year 写修正年份，month 不动；6 行不可确证者 date／date_local／year／month 置 NULL。
+    幂等：第二次调用时已无 year=100 待修行，直接返回零。非 99 行命中即停（失败即停）。
+    """
+    mid_year: dict[str, int | None] = {}
+    for mid, year in FREEBSD_YEAR_FIX.values():
+        if mid_year.setdefault(mid, year) != year:
+            raise SystemExit(f"[freebsd] 修正表 message_id 冲突：{mid}")
+    con.execute("CREATE OR REPLACE TEMP TABLE _yfix(message_id VARCHAR, new_year VARCHAR)")
+    con.executemany(
+        "INSERT INTO _yfix VALUES (?, ?)",
+        [(mid, "" if year is None else str(year)) for mid, year in mid_year.items()],
+    )
+    broken = con.execute(
+        "SELECT COUNT(*) FROM c.messages m JOIN _yfix v ON m.message_id = v.message_id"
+        " WHERE TRY_CAST(m.year AS INTEGER) = 100"
+    ).fetchone()[0]
+    if broken == 0:
+        print("  [freebsd] year=100 修正：无待修行（已修正或本次重建未出现）")
+        return {"planned": len(FREEBSD_YEAR_FIX), "broken": 0, "fixed": 0, "nulled": 0}
+    fixed = con.execute(
+        "UPDATE c.messages AS m SET year = v.new_year,"
+        " date = CASE WHEN m.date IS NULL THEN NULL"
+        " ELSE regexp_replace(m.date, '^[0-9]{4}', v.new_year) END,"
+        " date_local = CASE WHEN m.date_local IS NULL THEN NULL"
+        " ELSE regexp_replace(m.date_local, '^[0-9]{4}', v.new_year) END"
+        " FROM _yfix v WHERE m.message_id = v.message_id AND v.new_year <> ''"
+        " AND TRY_CAST(m.year AS INTEGER) = 100"
+    ).fetchone()[0]
+    nulled = con.execute(
+        "UPDATE c.messages AS m SET date = NULL, date_local = NULL, year = NULL, month = NULL"
+        " FROM _yfix v WHERE m.message_id = v.message_id AND v.new_year = ''"
+        " AND TRY_CAST(m.year AS INTEGER) = 100"
+    ).fetchone()[0]
+    print(f"  [freebsd] year=100 修正：命中 {broken} 行 → 改年份 {fixed} 行、置 NULL {nulled} 行")
+    if (broken, fixed, nulled) != (99, 93, 6):
+        raise SystemExit(
+            f"[freebsd] year=100 修正行数不符（期望 99/93/6，实得 {broken}/{fixed}/{nulled}），拒绝继续"
+        )
+    return {"planned": len(FREEBSD_YEAR_FIX), "broken": broken, "fixed": fixed, "nulled": nulled}
 
 
 def discover(family: str) -> list[pathlib.Path]:
@@ -141,7 +314,7 @@ def select_expr(family: str, file_path: pathlib.Path, has_lists: bool, list_id: 
     )
 
 
-def apply_family(family: str, con: duckdb.DuckDBPyConnection, p: dict) -> None:
+def apply_family(family: str, con: duckdb.DuckDBPyConnection, p: dict, fix_dates: bool = True) -> None:
     kind, _src, home, core_name = FAMILIES[family]
     if kind == "merged":
         raise SystemExit(f"[{family}] merged 库升级不走派生链（E-3 另办）")
@@ -230,6 +403,8 @@ def apply_family(family: str, con: duckdb.DuckDBPyConnection, p: dict) -> None:
         )
         offset += nrows
         print(f"  [{family}] 装载 {d.name}: {nrows} 行（累计 {offset}）")
+    if family == "freebsd" and fix_dates:
+        freebsd_date_fix(con)
     con.execute("DETACH c")
     for f in stage.glob("*.parquet"):
         f.unlink()
@@ -242,10 +417,14 @@ def main() -> None:
     ap.add_argument("--family", required=True, choices=sorted(FAMILIES))
     ap.add_argument("--apply", action="store_true", help="写盘（默认 dry-run）")
     ap.add_argument("--parity-core", help="dry-run 时与已建 core 做 parity 对比")
+    ap.add_argument("--no-date-fix", action="store_true",
+                    help="关闭 FreeBSD 族 year=100 确定性修正（默认开启，仅供对照与排障）")
     args = ap.parse_args()
     con = duckdb.connect(":memory:")
     p = plan(args.family, con)
     print_plan(p)
+    if args.family == "freebsd" and not args.no_date_fix:
+        print_date_fix_plan()
     _kind, _src, home, core_name = FAMILIES[args.family]
     core = (home / core_name) if core_name else None  # type: ignore[operator]
     parquet = (home / "parquet") if FAMILIES[args.family][0] != "merged" else None  # type: ignore[operator]
@@ -258,7 +437,7 @@ def main() -> None:
         con.close()
         sys.exit(rc)
     if args.apply:
-        apply_family(args.family, con, p)
+        apply_family(args.family, con, p, fix_dates=not args.no_date_fix)
     con.close()
 
 
