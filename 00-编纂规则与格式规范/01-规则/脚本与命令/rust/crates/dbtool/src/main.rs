@@ -32,6 +32,7 @@ mod md_quote_glyphs;
 mod migrate;
 mod mirror_ingest;
 mod note_xref;
+mod outline_dup;
 mod page_version_bump;
 mod paths;
 mod person_bio;
@@ -381,6 +382,18 @@ enum Cmd {
         #[arg(long)]
         list: bool,
         /// 判据非空自检
+        #[arg(long)]
+        selftest: bool,
+    },
+    /// 第三十五件门禁：大纲重复锚与重复块（替代 audit_outline_dup.py；只读，--csv 除外）
+    AuditOutlineDup {
+        /// 扫描根；缺省 05-卷册大纲
+        #[arg(long = "scan-root")]
+        scan_root: Option<String>,
+        /// 明细 CSV 输出路径
+        #[arg(long)]
+        csv: Option<String>,
+        /// 判据非空自检（七例）
         #[arg(long)]
         selftest: bool,
     },
@@ -877,6 +890,25 @@ fn run(cli: Cli) -> Result<ExitCode> {
                 a.push("--selftest".to_string());
             }
             note_xref::run(&root, &a)
+        }
+        Cmd::AuditOutlineDup {
+            scan_root,
+            csv,
+            selftest,
+        } => {
+            let mut a: Vec<String> = Vec::new();
+            if let Some(r) = scan_root {
+                a.push("--root".to_string());
+                a.push(r);
+            }
+            if let Some(c) = csv {
+                a.push("--csv".to_string());
+                a.push(c);
+            }
+            if selftest {
+                a.push("--selftest".to_string());
+            }
+            outline_dup::run(&root, &a)
         }
         Cmd::AuditSilentLossGuard { early, outline } => {
             let mut a: Vec<String> = Vec::new();

@@ -85,7 +85,7 @@ GATES = [
     ("silent_loss", "G5", [DBTOOL, "audit-silent-loss-guard"], REPO, 480),
     ("anchor_pair_order", "G5", [PY, p("audit_anchor_pair_order.py")], REPO, 900),
     ("anchor_pairs_check", "G5", [PY, p("audit_anchor_pairs.py"), "--check"], REPO, 900),
-    ("outline_dup", "G5", [PY, p("audit_outline_dup.py")], REPO, 900),
+    ("outline_dup", "G5", [DBTOOL, "audit-outline-dup"], REPO, 900),
     ("outline_landing", "G5", [PY, p("audit_outline_landing.py")], REPO, 900),
     ("anchor_resolution", "G5", [DBTOOL, "anchors"], REPO, 480),
     ("evidence_labels", "G5", [DBTOOL, "evidence-labels"], REPO, 900),

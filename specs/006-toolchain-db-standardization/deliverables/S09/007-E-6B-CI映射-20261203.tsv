@@ -26,7 +26,7 @@ ci.yml:gates	119	python "$GATES/audit_subsection_design.py"	第三十八件	audi
 ci.yml:gates	120	python "$GATES/merge_subsections.py" --check	第八件配套（四级行合并器）	merge-subsections --check	needed	B2	CI 序 3；零态无 fragment exit 0
 ci.yml:gates	126	python "$GATES/audit_renumber_guard.py"	第十七件	audit-renumber-guard	done	B1	已迁移至 dbtool（2026-12-03，ci.yml 第 126 行）；CI 序 4；改号同源守卫
 ci.yml:gates	129	python "$GATES/audit_silent_loss_guard.py"	第二十件	audit-silent-loss-guard	done	B1	已迁移至 dbtool（2026-12-03，ci.yml 第 129 行）；CI 序 4；T1 真值固化为仓内快照；原 Python 脚本已于 2026-12-03 退役
-ci.yml:gates	130	python "$GATES/audit_outline_dup.py"	第三十五件	audit-outline-dup	needed	B1	CI 序 4；重复锚与重复块
+ci.yml:gates	130	python "$GATES/audit_outline_dup.py"	第三十五件	audit-outline-dup	done	B1	已迁移至 dbtool（2026-12-03，ci.yml 第 130 行）；CI 序 4；重复锚与重复块；原 Python 脚本已于 2026-12-03 退役
 ci.yml:gates	136	python "$GATES/xref_audit.py"	第五件	xref-audit	needed	B2	CI 序 4；只验引用章是否存在（悬空）
 ci.yml:gates	137	python "$GATES/audit_note_xref.py"	第十四件	audit-note-xref	done	B1	已迁移至 dbtool（2026-12-03，ci.yml 第 137 行；批 15）；CI 序 4；四判据，与第五件互补；原 Python 脚本已于 2026-12-03 退役
 ci.yml:gates	145	python "$GATES/audit_outline_landing.py" --root 05-卷册大纲	第三十七件	audit-outline-landing --root	needed	B1	CI 序 4；L13 绝对路径判据 CI 侧用相对根口径
