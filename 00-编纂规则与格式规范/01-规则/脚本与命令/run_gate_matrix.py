@@ -53,7 +53,7 @@ GATES = [
     ("proofread_forms_check", "G2", [PY, p("audit_proofread_forms.py")], REPO, 480),
     ("md_quote_glyphs", "G2", [DBTOOL, "md-quote-glyphs"], REPO, 1200),
     ("markdown_lint", "G2", [PY, p("audit_markdown_lint.py")], REPO, 480),
-    ("md_bold_spacing", "G2", [PY, p("audit_md_bold_spacing.py")], REPO, 480),
+    ("md_bold_spacing", "G2", [DBTOOL, "md-bold-spacing"], REPO, 480),
     ("engineering_practice", "G2", [PY, p("audit_engineering_practice.py")], REPO, 480),
     # ---- G3 工程与流程 ----
     ("task_lifecycle", "G3", [PY, p("audit_task_lifecycle.py")], REPO, 480),

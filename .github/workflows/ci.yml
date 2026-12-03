@@ -90,7 +90,7 @@ jobs:
         run: |
           python "$GATES/audit_markdown_lint.py"
           "$DBTOOL" md-quote-glyphs
-          python "$GATES/audit_md_bold_spacing.py"
+          "$DBTOOL" md-bold-spacing
           "$DBTOOL" scan-invisible
           python "$GATES/audit_js_blockscope.py"
           python "$GATES/audit_mirror_ingest.py"
