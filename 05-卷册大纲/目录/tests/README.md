@@ -66,7 +66,7 @@ bun visual_regression.mjs --headless # 无头模式（静默回归，失败退�
 13. `python 00-编纂规则与格式规范/01-规则/脚本与命令/audit_gate_registry.py`（**第十六件：门禁体系元门禁**，2026-09-28 新增；断言“登记表 ↔ 磁盘实况 ↔ 规则文档”三方一致。**设立缘由**：本项目反复出现“工具已文档化 ≠ 工具已生效”——`markdownlint-cli2` 长期未接入门禁、`_scan_blockfn_scope.py` 未升格即随临时目录消失、`serve_refactor2026.py` 标称固定脚本却无登记无引用。首跑即抓出三处真实不一致）。
 14. `C:/Python314/python.exe tests/outline_selfcheck.py`（**目录自检——目录批次收口复核（A-J 判据组）**，2026-10-11 入常备面，承 129 号文 §四-2 批准；独立复核通道——其立件缘由即九件门禁与三套回归**均未捕获**的一轮两处缺口；只读、秒级、无参数。C／J 组锚点与真值源登记见下节；锚点失效**逐项自报**、不再整件中断（2026-10-11 三修 R7 后加固）；**硬判负面＝C 组全 ✅＋G 组 0 处**，其余为软示面）
 15. `C:/Python314/python.exe ../../00-编纂规则与格式规范/01-规则/脚本与命令/audit_a11y.py`（**第二十二件：无障碍自动化审计（axe-core）**，2026-10-12 新增，138 批 wave3；四组合 axe 扫描 critical/serious=0（moderate 记 INFO）＋`#exportMenu` 键盘契约＋三媒体分支非空转；axe 经 `addInitScript` 特权注入绕过页面 CSP；`--selftest` 缺陷副本自证——页面含两处 `</body>` 字面，夹具须 `rpartition` 锚定 DOM 层闭合。依赖同目录 `axe.min.js`（4.14.0，MPL-2.0）。首跑即抓出 `.page-version` 对比度 serious 与 `.opt-tools` 非 landmark，均于 138 批修复）
-16. `C:/Python314/python.exe ../../00-编纂规则与格式规范/01-规则/脚本与命令/audit_js_blockscope.py`（**第二十三件：行为源块作用域逃逸审计**，2026-10-12 新增，143 批 wave5 H2 升格；function 具名声明于普通块内且块外引用即 FAIL——严格模式 ReferenceError 风险的历史教训固化；mini-lexer 净文本＋括号栈分类；豁免＝同名多声明遮蔽／形参绑定（现库实测校准）；`--selftest` 五用例自证。清单驱动扫描 src/js/*＋theme-preset.js）
+16. `00-编纂规则与格式规范/01-规则/脚本与命令/rust/target/release/dbtool.exe audit-js-blockscope`（**第二十三件：行为源块作用域逃逸审计**，2026-10-12 新增，143 批 wave5 H2 升格；function 具名声明于普通块内且块外引用即 FAIL——严格模式 ReferenceError 风险的历史教训固化；mini-lexer 净文本＋括号栈分类；豁免＝同名多声明遮蔽／形参绑定（现库实测校准）；`--selftest` 五用例自证。清单驱动扫描 src/js/*＋theme-preset.js）
 
 > 上列 14 件中，第 1 件为浏览器侧，第 9 件需带 fontTools＋brotli 的解释器；第 11 件自起临时服务；第 14 件为目录自检（只读、秒级）；其余以托管 `python` 无参或 `--check` 运行即可；第 15 件为无障碍 axe 扫描（约 1.5 分钟，四组合＋键盘＋媒体）。
 

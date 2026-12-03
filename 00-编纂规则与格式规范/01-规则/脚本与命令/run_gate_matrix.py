@@ -74,7 +74,7 @@ GATES = [
     ("embed_check", "G4", [PY, p("embed.py"), "--check"], DIR05, 480),
     ("page_assets", "G4", [PY, p("audit_page_assets.py")], REPO, 480),
     ("a11y", "G4", [PY, p("audit_a11y.py")], REPO, 1800),
-    ("js_blockscope", "G4", [PY, p("audit_js_blockscope.py")], REPO, 480),
+    ("js_blockscope", "G4", [DBTOOL, "audit-js-blockscope"], REPO, 480),
     ("server_contract", "G4", [PY, p("audit_server_contract.py")], REPO, 480),
     ("page_version_bump", "G4", [PY, p("audit_page_version_bump.py")], REPO, 480),
     ("fixture_freshness", "G4", [DBTOOL, "fixture-check"], REPO, 480),

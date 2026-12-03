@@ -23,6 +23,7 @@ mod fill_fulltext;
 mod fixture_check;
 mod gc;
 mod ingest_all;
+mod js_blockscope;
 mod lock;
 mod longline_status;
 mod md_bold_spacing;
@@ -375,6 +376,12 @@ enum Cmd {
         #[arg(long)]
         list: bool,
         /// 判据非空自检
+        #[arg(long)]
+        selftest: bool,
+    },
+    /// 第二十三件门禁：行为源块作用域逃逸（替代 audit_js_blockscope.py；只读）
+    AuditJsBlockscope {
+        /// 判据非空自检（正反夹具）
         #[arg(long)]
         selftest: bool,
     },
@@ -820,6 +827,13 @@ fn run(cli: Cli) -> Result<ExitCode> {
                 a.push("--selftest".to_string());
             }
             note_xref::run(&root, &a)
+        }
+        Cmd::AuditJsBlockscope { selftest } => {
+            let mut a: Vec<String> = Vec::new();
+            if selftest {
+                a.push("--selftest".to_string());
+            }
+            js_blockscope::run(&root, &a)
         }
         Cmd::AuditSidecarBackup {
             scan_root,

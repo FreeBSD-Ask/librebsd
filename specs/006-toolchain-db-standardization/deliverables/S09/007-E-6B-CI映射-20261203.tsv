@@ -5,7 +5,7 @@ ci.yml:gates	91	python "$GATES/audit_markdown_lint.py"	第十件	audit-markdown-
 ci.yml:gates	92	python "$GATES/audit_md_quote_glyphs.py"	第二十四件	md-quote-glyphs	done	B1	已迁移至 dbtool（2026-12-03，ci.yml 第 92 行）；CI 序 1；原 Python 脚本已于 2026-12-03 退役
 ci.yml:gates	93	python "$GATES/audit_md_bold_spacing.py"	第二十八件	md-bold-spacing	done	B1	已迁移至 dbtool（2026-12-03，ci.yml 第 93 行）；CI 序 1；与 md-quote-glyphs 同族，纯文本判据，低风险
 ci.yml:gates	94	python "$GATES/scan_md_invisible.py"	红线5（AI 不可见字符复扫）	md-invisible	done	B3	已迁移至 dbtool（2026-12-03，ci.yml 第 94 行）；CI 序 1；007-E-6B 列 experimental；现 main 返回 None 恒 exit 0（report-only），移植须先定义判负阈值
-ci.yml:gates	95	python "$GATES/audit_js_blockscope.py"	第二十三件	audit-js-blockscope	needed	B1	CI 序 1；mini-lexer 纯文本分析，可直译
+ci.yml:gates	95	python "$GATES/audit_js_blockscope.py"	第二十三件	audit-js-blockscope	done	B1	已迁移至 dbtool（2026-12-03，ci.yml 第 95 行）；CI 序 1；mini-lexer 纯文本分析；原 Python 脚本已于 2026-12-03 退役
 ci.yml:gates	96	python "$GATES/audit_mirror_ingest.py"	第二十五件	audit-mirror-ingest	needed	B1	CI 序 1；镜像入库判据，纯文件系统
 ci.yml:gates	97	python "$GATES/audit_disk_terminology.py"	P2-11（磁盘层·术语件）	audit-disk-terminology	needed	B1	CI 序 1；磁盘层术语扫描
 ci.yml:gates	98	python "$GATES/audit_fixture_freshness.py"	第十三件	fixture-check	done	B4	已迁移至 dbtool（2026-12-03，ci.yml 第 98 行）；CI 序 1；原 Python 脚本已于 2026-12-03 退役
