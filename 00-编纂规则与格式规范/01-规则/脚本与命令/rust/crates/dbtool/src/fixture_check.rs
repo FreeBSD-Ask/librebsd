@@ -10,7 +10,7 @@
 //! H 线（`--h-line`，Task 8.2 mail2d 三判据）随 Task 8.2 归档（2026-12-02 由 008 取代，
 //! `script/_db_row_mining/` 已不存在），不再移植；如需复启按归档件重建。
 
-use anyhow::{bail, Result};
+use anyhow::{Result, bail};
 use regex::Regex;
 use std::collections::BTreeSet;
 use std::fs;
@@ -53,11 +53,17 @@ fn parse(root: &Path, argv: &[String]) -> Result<Args> {
         match argv[i].as_str() {
             "--tests-dir" => {
                 i += 1;
-                tests = PathBuf::from(argv.get(i).ok_or_else(|| anyhow::anyhow!("--tests-dir 缺参数"))?);
+                tests = PathBuf::from(
+                    argv.get(i)
+                        .ok_or_else(|| anyhow::anyhow!("--tests-dir 缺参数"))?,
+                );
             }
             "--outline" => {
                 i += 1;
-                outline = PathBuf::from(argv.get(i).ok_or_else(|| anyhow::anyhow!("--outline 缺参数"))?);
+                outline = PathBuf::from(
+                    argv.get(i)
+                        .ok_or_else(|| anyhow::anyhow!("--outline 缺参数"))?,
+                );
             }
             "--selftest" => selftest = true,
             other => bail!("未知参数：{other}"),

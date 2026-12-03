@@ -14,7 +14,7 @@
 //! `--execute` 执行。`--selftest` 用临时库夹具断言 9 项判据。`references` 为 DuckDB
 //! 保留字，SQL 一律双引号。
 
-use anyhow::{bail, Context, Result};
+use anyhow::{Context, Result, bail};
 use regex::Regex;
 use serde_json::json;
 use std::fs;
@@ -22,7 +22,7 @@ use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 use std::time::{SystemTime, UNIX_EPOCH};
 
-use crate::duck::{quote_ident, query_rows, run_sql_db};
+use crate::duck::{query_rows, quote_ident, run_sql_db};
 
 const DB_REL: &str = "04-现代研究文献/05-参考文献全文数据库/references_fulltext.duckdb";
 const ROOT_REF_TABLES: &str = "references_fulltext.duckdb";
@@ -67,17 +67,26 @@ pub fn run(root: &Path, argv: &[String]) -> Result<ExitCode> {
     // 只读识别阶段；execute 阶段在删除单条前以独立连接写。
     let (dups, errs) = identify(&a.db)?;
     let (auto, review) = classify(&dups, &errs);
-    println!("重复文件数: {}（exact={}, fuzzy={}）", dups.len(),
-        dups.iter().filter(|d| d["reason"] == "exact_duplicate").count(),
-        dups.iter().filter(|d| d["reason"] == "fuzzy_duplicate").count());
+    println!(
+        "重复文件数: {}（exact={}, fuzzy={}）",
+        dups.len(),
+        dups.iter()
+            .filter(|d| d["reason"] == "exact_duplicate")
+            .count(),
+        dups.iter()
+            .filter(|d| d["reason"] == "fuzzy_duplicate")
+            .count()
+    );
     println!("错误文件数: {}", errs.len());
     let pending = root.join("script/_cleanup_logs/pending_deletion.jsonl");
     write_pending(&pending, &auto, &review)?;
     println!("自动删除条目数: {}", auto.len());
     println!("人工复核条目数: {}", review.len());
     if a.sample_only {
-        let all: Vec<&serde_json::Value> =
-            dups.iter().chain(errs.iter().filter(|e| e["reason"] != "too_small_review")).collect();
+        let all: Vec<&serde_json::Value> = dups
+            .iter()
+            .chain(errs.iter().filter(|e| e["reason"] != "too_small_review"))
+            .collect();
         for (i, item) in all.iter().step_by(10).enumerate() {
             println!(
                 "  [{}] id={} reason={} primary={}",
@@ -109,10 +118,20 @@ pub fn run(root: &Path, argv: &[String]) -> Result<ExitCode> {
         let (ok, msg) = execute_deletion(&a.db, root, item)?;
         if ok {
             deleted += 1;
-            println!("  [OK] id={} reason={} - {}", item["reference_id"].as_str().unwrap_or(""), reason, msg);
+            println!(
+                "  [OK] id={} reason={} - {}",
+                item["reference_id"].as_str().unwrap_or(""),
+                reason,
+                msg
+            );
         } else {
             failed += 1;
-            println!("  [FAIL] id={} reason={} - {}", item["reference_id"].as_str().unwrap_or(""), reason, msg);
+            println!(
+                "  [FAIL] id={} reason={} - {}",
+                item["reference_id"].as_str().unwrap_or(""),
+                reason,
+                msg
+            );
         }
     }
     println!("删除完成: 成功 {}, 失败 {}", deleted, failed);
@@ -143,7 +162,11 @@ fn identify(db: &Path) -> Result<(Vec<serde_json::Value>, Vec<serde_json::Value>
         let sha = g["s"].as_str().unwrap_or("");
         let raw_ids: Vec<String> = g["ids"]
             .as_array()
-            .map(|a| a.iter().filter_map(|v| v.as_str().map(String::from)).collect())
+            .map(|a| {
+                a.iter()
+                    .filter_map(|v| v.as_str().map(String::from))
+                    .collect()
+            })
             .unwrap_or_default();
         let mut ids = raw_ids.clone();
         ids.sort_by_key(|k| id_key(k));
@@ -184,7 +207,11 @@ fn identify(db: &Path) -> Result<(Vec<serde_json::Value>, Vec<serde_json::Value>
     for g in &fgroups {
         let raw_ids: Vec<String> = g["ids"]
             .as_array()
-            .map(|a| a.iter().filter_map(|v| v.as_str().map(String::from)).collect())
+            .map(|a| {
+                a.iter()
+                    .filter_map(|v| v.as_str().map(String::from))
+                    .collect()
+            })
             .unwrap_or_default();
         let mut ids = raw_ids;
         ids.sort_by_key(|k| id_key(k));
@@ -250,8 +277,14 @@ fn identify(db: &Path) -> Result<(Vec<serde_json::Value>, Vec<serde_json::Value>
             errs.push(mk("missing_file", json!({})));
             continue;
         }
-        let ext = Path::new(&fp).extension().and_then(|e| e.to_str()).unwrap_or("").to_lowercase();
-        let header = fs::read(&full).map(|b| b[..b.len().min(8)].to_vec()).unwrap_or_default();
+        let ext = Path::new(&fp)
+            .extension()
+            .and_then(|e| e.to_str())
+            .unwrap_or("")
+            .to_lowercase();
+        let header = fs::read(&full)
+            .map(|b| b[..b.len().min(8)].to_vec())
+            .unwrap_or_default();
         let is_corrupted = (ext == "pdf" && !header.starts_with(b"%PDF-"))
             || (ext == "epub" && !header.starts_with(b"PK"));
         if is_corrupted {
@@ -382,18 +415,17 @@ fn pre_deletion_checks(db: &Path, item: &serde_json::Value) -> (bool, String) {
     .ok();
     if let Some(rows) = cr_rows {
         if !rows.is_empty() {
-            let ids: Vec<String> = rows.iter().filter_map(|r| r["cid"].as_str().map(String::from)).collect();
+            let ids: Vec<String> = rows
+                .iter()
+                .filter_map(|r| r["cid"].as_str().map(String::from))
+                .collect();
             return (false, format!("被 chapter_reviews 引用: {:?}", ids));
         }
     }
     (true, "通过".to_string())
 }
 
-fn execute_deletion(
-    db: &Path,
-    root: &Path,
-    item: &serde_json::Value,
-) -> Result<(bool, String)> {
+fn execute_deletion(db: &Path, root: &Path, item: &serde_json::Value) -> Result<(bool, String)> {
     let ref_id = item["reference_id"].as_str().unwrap_or("").to_string();
     let fp = item["file_path"].as_str().unwrap_or("").to_string();
     let reason = item["reason"].as_str().unwrap_or("").to_string();
@@ -455,12 +487,18 @@ fn execute_deletion(
 }
 
 fn today_str() -> String {
-    let secs = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0);
+    let secs = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map(|d| d.as_secs())
+        .unwrap_or(0);
     epoch_to_date(secs)
 }
 
 fn now_str() -> String {
-    let secs = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0);
+    let secs = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map(|d| d.as_secs())
+        .unwrap_or(0);
     let (y, m, d, hh, mm, ss) = epoch_to_ymdhms(secs);
     format!("{y:04}-{m:02}-{d:02} {hh:02}:{mm:02}:{ss:02}")
 }
@@ -468,7 +506,11 @@ fn now_str() -> String {
 fn epoch_to_ymdhms(secs: u64) -> (i64, i64, i64, i64, i64, i64) {
     let days = secs / 86400;
     let rem = secs % 86400;
-    let (hh, mm, ss) = ((rem / 3600) as i64, ((rem % 3600) / 60) as i64, (rem % 60) as i64);
+    let (hh, mm, ss) = (
+        (rem / 3600) as i64,
+        ((rem % 3600) / 60) as i64,
+        (rem % 60) as i64,
+    );
     let (y, m, d) = epoch_to_date_full(days);
     (y, m, d, hh, mm, ss)
 }
@@ -492,7 +534,13 @@ fn epoch_to_date_full(days: u64) -> (i64, i64, i64) {
     (if m <= 2 { y + 1 } else { y }, m, d)
 }
 
-fn update_dashboard(root: &Path, pending_delete: usize, pending_review: usize, deleted: usize, failed: usize) -> Result<()> {
+fn update_dashboard(
+    root: &Path,
+    pending_delete: usize,
+    pending_review: usize,
+    deleted: usize,
+    failed: usize,
+) -> Result<()> {
     let dir = root.join("script/_cleanup_logs");
     fs::create_dir_all(&dir)?;
     let ts = now_str();
@@ -526,12 +574,25 @@ fn selftest_case(tmp: &Path, with_dups: bool) -> Result<CaseResult> {
     let _ = fs::remove_file(&dbp);
     let data = tmp.join("files");
     fs::create_dir_all(&data)?;
-    let big_a: Vec<u8> = b"%PDF-1.4\n".to_vec().iter().chain(b"A".iter().cycle().take(20000)).cloned().collect();
+    let big_a: Vec<u8> = b"%PDF-1.4\n"
+        .to_vec()
+        .iter()
+        .chain(b"A".iter().cycle().take(20000))
+        .cloned()
+        .collect();
     let _ = fs::write(data.join("a.pdf"), &big_a);
     let _ = fs::write(data.join("b.pdf"), &big_a);
-    let big_c: Vec<u8> = b"%PDF-1.4\n".iter().chain(b"C".iter().cycle().take(20000)).cloned().collect();
+    let big_c: Vec<u8> = b"%PDF-1.4\n"
+        .iter()
+        .chain(b"C".iter().cycle().take(20000))
+        .cloned()
+        .collect();
     let _ = fs::write(data.join("c.pdf"), &big_c);
-    let same: Vec<u8> = b"%PDF-1.4\n".iter().chain(b"D".iter().cycle().take(20000)).cloned().collect();
+    let same: Vec<u8> = b"%PDF-1.4\n"
+        .iter()
+        .chain(b"D".iter().cycle().take(20000))
+        .cloned()
+        .collect();
     let _ = fs::write(data.join("d.pdf"), &same);
     let _ = fs::write(data.join("e.pdf"), &same);
     let _ = fs::write(data.join("bad.pdf"), b"NOTPDF!!");
@@ -547,41 +608,221 @@ fn selftest_case(tmp: &Path, with_dups: bool) -> Result<CaseResult> {
     }
     let rows: Vec<Vec<String>> = if with_dups {
         vec![
-            v1("1", &abs(&data, "a.pdf"), "a.pdf", "pdf", "Book", "Author", "2000", "active", "20009", &sha_a),
-            v1("2", &abs(&data, "bad.pdf"), "bad.pdf", "pdf", "Bad", "Author", "2001", "active", "8", ""),
-            v1("3", &abs(&data, "small.pdf"), "small.pdf", "pdf", "Tiny", "Author", "2002", "active", "11", ""),
-            v1("4", &abs(&data, "ghost.pdf"), "ghost.pdf", "pdf", "Ghost", "A", "2003", "active", "0", ""),
-            v1("5", &abs(&data, "note.md"), "note.md", "pdf", "Note", "A", "2004", "active", "20000", ""),
-            v1("10", &abs(&data, "b.pdf"), "b.pdf", "pdf", "Book", "Author", "2000", "active", "20009", &sha_b),
-            v1("9", &abs(&data, "c.pdf"), "c.pdf", "pdf", "book", "author", "2000", "active", "20009", &sha_c),
-            v1("7", &abs(&data, "d.pdf"), "d.pdf", "pdf", "Delta", "D", "1999", "active", "20009", &sha_d),
-            v1("11", &abs(&data, "e.pdf"), "e.pdf", "pdf", "Echo", "E", "1998", "active", "20009", &sha_e),
+            v1(
+                "1",
+                &abs(&data, "a.pdf"),
+                "a.pdf",
+                "pdf",
+                "Book",
+                "Author",
+                "2000",
+                "active",
+                "20009",
+                &sha_a,
+            ),
+            v1(
+                "2",
+                &abs(&data, "bad.pdf"),
+                "bad.pdf",
+                "pdf",
+                "Bad",
+                "Author",
+                "2001",
+                "active",
+                "8",
+                "",
+            ),
+            v1(
+                "3",
+                &abs(&data, "small.pdf"),
+                "small.pdf",
+                "pdf",
+                "Tiny",
+                "Author",
+                "2002",
+                "active",
+                "11",
+                "",
+            ),
+            v1(
+                "4",
+                &abs(&data, "ghost.pdf"),
+                "ghost.pdf",
+                "pdf",
+                "Ghost",
+                "A",
+                "2003",
+                "active",
+                "0",
+                "",
+            ),
+            v1(
+                "5",
+                &abs(&data, "note.md"),
+                "note.md",
+                "pdf",
+                "Note",
+                "A",
+                "2004",
+                "active",
+                "20000",
+                "",
+            ),
+            v1(
+                "10",
+                &abs(&data, "b.pdf"),
+                "b.pdf",
+                "pdf",
+                "Book",
+                "Author",
+                "2000",
+                "active",
+                "20009",
+                &sha_b,
+            ),
+            v1(
+                "9",
+                &abs(&data, "c.pdf"),
+                "c.pdf",
+                "pdf",
+                "book",
+                "author",
+                "2000",
+                "active",
+                "20009",
+                &sha_c,
+            ),
+            v1(
+                "7",
+                &abs(&data, "d.pdf"),
+                "d.pdf",
+                "pdf",
+                "Delta",
+                "D",
+                "1999",
+                "active",
+                "20009",
+                &sha_d,
+            ),
+            v1(
+                "11",
+                &abs(&data, "e.pdf"),
+                "e.pdf",
+                "pdf",
+                "Echo",
+                "E",
+                "1998",
+                "active",
+                "20009",
+                &sha_e,
+            ),
         ]
     } else {
         vec![
-            v1("1", &abs(&data, "a.pdf"), "a.pdf", "pdf", "Book", "Author", "2000", "active", "20009", &sha_a),
-            v1("2", &abs(&data, "bad.pdf"), "bad.pdf", "pdf", "Bad", "Author", "2001", "active", "8", ""),
-            v1("3", &abs(&data, "small.pdf"), "small.pdf", "pdf", "Tiny", "Author", "2002", "active", "11", ""),
-            v1("4", &abs(&data, "ghost.pdf"), "ghost.pdf", "pdf", "Ghost", "A", "2003", "active", "0", ""),
-            v1("5", &abs(&data, "note.md"), "note.md", "pdf", "Note", "A", "2004", "active", "20000", ""),
+            v1(
+                "1",
+                &abs(&data, "a.pdf"),
+                "a.pdf",
+                "pdf",
+                "Book",
+                "Author",
+                "2000",
+                "active",
+                "20009",
+                &sha_a,
+            ),
+            v1(
+                "2",
+                &abs(&data, "bad.pdf"),
+                "bad.pdf",
+                "pdf",
+                "Bad",
+                "Author",
+                "2001",
+                "active",
+                "8",
+                "",
+            ),
+            v1(
+                "3",
+                &abs(&data, "small.pdf"),
+                "small.pdf",
+                "pdf",
+                "Tiny",
+                "Author",
+                "2002",
+                "active",
+                "11",
+                "",
+            ),
+            v1(
+                "4",
+                &abs(&data, "ghost.pdf"),
+                "ghost.pdf",
+                "pdf",
+                "Ghost",
+                "A",
+                "2003",
+                "active",
+                "0",
+                "",
+            ),
+            v1(
+                "5",
+                &abs(&data, "note.md"),
+                "note.md",
+                "pdf",
+                "Note",
+                "A",
+                "2004",
+                "active",
+                "20000",
+                "",
+            ),
         ]
     };
     for r in &rows {
-        let vals = r.iter().map(|x| crate::duck::quote_literal(x)).collect::<Vec<_>>().join(",");
-        run_sql_db(&dbp, &format!("INSERT INTO {} VALUES ({vals})", quote_ident("references")))?;
+        let vals = r
+            .iter()
+            .map(|x| crate::duck::quote_literal(x))
+            .collect::<Vec<_>>()
+            .join(",");
+        run_sql_db(
+            &dbp,
+            &format!("INSERT INTO {} VALUES ({vals})", quote_ident("references")),
+        )?;
     }
     let (dups, errs) = identify(&dbp)?;
     Ok(CaseResult {
-        exact: dups.iter().filter(|d| d["reason"] == "exact_duplicate").count(),
-        fuzzy: dups.iter().filter(|d| d["reason"] == "fuzzy_duplicate").count(),
-        missing: errs.iter().filter(|e| e["reason"] == "missing_file").count(),
-        corrupted: errs.iter().filter(|e| e["reason"] == "corrupted").count(),
-        small: errs.iter().filter(|e| e["reason"] == "too_small_review").count(),
-        md_corrupted: errs.iter()
-            .filter(|e| e["reason"] == "corrupted" && e["file_path"].as_str().unwrap_or("").ends_with(".md"))
+        exact: dups
+            .iter()
+            .filter(|d| d["reason"] == "exact_duplicate")
             .count(),
-        primary: dups.iter()
-            .filter(|d| d["reason"].as_str() == Some("exact_duplicate") || d["reason"].as_str() == Some("fuzzy_duplicate"))
+        fuzzy: dups
+            .iter()
+            .filter(|d| d["reason"] == "fuzzy_duplicate")
+            .count(),
+        missing: errs
+            .iter()
+            .filter(|e| e["reason"] == "missing_file")
+            .count(),
+        corrupted: errs.iter().filter(|e| e["reason"] == "corrupted").count(),
+        small: errs
+            .iter()
+            .filter(|e| e["reason"] == "too_small_review")
+            .count(),
+        md_corrupted: errs
+            .iter()
+            .filter(|e| {
+                e["reason"] == "corrupted" && e["file_path"].as_str().unwrap_or("").ends_with(".md")
+            })
+            .count(),
+        primary: dups
+            .iter()
+            .filter(|d| {
+                d["reason"].as_str() == Some("exact_duplicate")
+                    || d["reason"].as_str() == Some("fuzzy_duplicate")
+            })
             .filter_map(|d| d["primary_reference_id"].as_str().map(String::from))
             .collect::<std::collections::BTreeSet<_>>()
             .into_iter()
@@ -589,8 +830,30 @@ fn selftest_case(tmp: &Path, with_dups: bool) -> Result<CaseResult> {
     })
 }
 
-fn v1(rid: &str, fp: &str, fn_: &str, fmt: &str, ti: &str, au: &str, yi: &str, st: &str, fsz: &str, sha: &str) -> Vec<String> {
-    vec![rid.into(), fp.into(), fn_.into(), fmt.into(), ti.into(), au.into(), yi.into(), st.into(), fsz.into(), sha.into()]
+fn v1(
+    rid: &str,
+    fp: &str,
+    fn_: &str,
+    fmt: &str,
+    ti: &str,
+    au: &str,
+    yi: &str,
+    st: &str,
+    fsz: &str,
+    sha: &str,
+) -> Vec<String> {
+    vec![
+        rid.into(),
+        fp.into(),
+        fn_.into(),
+        fmt.into(),
+        ti.into(),
+        au.into(),
+        yi.into(),
+        st.into(),
+        fsz.into(),
+        sha.into(),
+    ]
 }
 
 fn abs(data: &Path, name: &str) -> String {
@@ -610,25 +873,75 @@ fn s9(tmp: &Path) -> Result<(String, bool, i64, bool, i64, bool)> {
     let _ = fs::remove_file(&dbp);
     let data = tmp.join("s9files");
     fs::create_dir_all(&data)?;
-    let body: Vec<u8> = b"%PDF-1.4\n".to_vec().iter().chain(b"S".iter().cycle().take(20000)).cloned().collect();
+    let body: Vec<u8> = b"%PDF-1.4\n"
+        .to_vec()
+        .iter()
+        .chain(b"S".iter().cycle().take(20000))
+        .cloned()
+        .collect();
     let _ = fs::write(data.join("p.pdf"), &body);
     let _ = fs::write(data.join("q.pdf"), &body);
     let sha = sha256_file(&data.join("q.pdf"))?;
     for ddl in FIXTURE_DDL {
         run_sql_db(&dbp, ddl)?;
     }
-    for r in [v1("1", &abs(&data, "p.pdf"), "p.pdf", "pdf", "Book", "Author", "2000", "active", "20009", &sha),
-               v1("10", &abs(&data, "q.pdf"), "q.pdf", "pdf", "Book", "Author", "2000", "active", "20009", &sha)] {
-        let vals = r.iter().map(|x| crate::duck::quote_literal(x)).collect::<Vec<_>>().join(",");
-        run_sql_db(&dbp, &format!("INSERT INTO {} VALUES ({vals})", quote_ident("references")))?;
+    for r in [
+        v1(
+            "1",
+            &abs(&data, "p.pdf"),
+            "p.pdf",
+            "pdf",
+            "Book",
+            "Author",
+            "2000",
+            "active",
+            "20009",
+            &sha,
+        ),
+        v1(
+            "10",
+            &abs(&data, "q.pdf"),
+            "q.pdf",
+            "pdf",
+            "Book",
+            "Author",
+            "2000",
+            "active",
+            "20009",
+            &sha,
+        ),
+    ] {
+        let vals = r
+            .iter()
+            .map(|x| crate::duck::quote_literal(x))
+            .collect::<Vec<_>>()
+            .join(",");
+        run_sql_db(
+            &dbp,
+            &format!("INSERT INTO {} VALUES ({vals})", quote_ident("references")),
+        )?;
     }
     let (dups, _errs) = identify(&dbp)?;
-    let item = dups.iter().find(|d| d["reason"] == "exact_duplicate").expect("dup");
+    let item = dups
+        .iter()
+        .find(|d| d["reason"] == "exact_duplicate")
+        .expect("dup");
     let (ok1, msg1) = execute_deletion(&dbp, tmp, item)?;
-    let row = query_rows(&dbp, &format!("SELECT status AS st, file_path AS fp FROM {} WHERE id='10'", quote_ident("references")))?.remove(0);
-    let n1 = query_rows(&dbp, "SELECT count(*) AS n FROM reference_duplicates")?.remove(0)["n"].as_i64().unwrap_or(0);
+    let row = query_rows(
+        &dbp,
+        &format!(
+            "SELECT status AS st, file_path AS fp FROM {} WHERE id='10'",
+            quote_ident("references")
+        ),
+    )?
+    .remove(0);
+    let n1 = query_rows(&dbp, "SELECT count(*) AS n FROM reference_duplicates")?.remove(0)["n"]
+        .as_i64()
+        .unwrap_or(0);
     let (ok2, msg2) = execute_deletion(&dbp, tmp, item)?;
-    let n2 = query_rows(&dbp, "SELECT count(*) AS n FROM reference_duplicates")?.remove(0)["n"].as_i64().unwrap_or(0);
+    let n2 = query_rows(&dbp, "SELECT count(*) AS n FROM reference_duplicates")?.remove(0)["n"]
+        .as_i64()
+        .unwrap_or(0);
     let _ = ROOT_REF_TABLES;
     Ok((
         row["st"].as_str().unwrap_or("").to_string(),
@@ -647,27 +960,58 @@ fn selftest() -> Result<ExitCode> {
     let dup = selftest_case(&tmp, true)?;
     let s9 = s9(&tmp)?;
     let checks: Vec<(&str, String, String)> = vec![
-        ("S1 无重复时零误报", format!("{},{}", clean.exact, clean.fuzzy), "0,0".into()),
+        (
+            "S1 无重复时零误报",
+            format!("{},{}", clean.exact, clean.fuzzy),
+            "0,0".into(),
+        ),
         ("S2 精确重复命中 2 组", dup.exact.to_string(), "2".into()),
         ("S3 模糊重复命中 1 条", dup.fuzzy.to_string(), "1".into()),
-        ("S4 主副本取数值最小 id", format!("{:?}", dup.primary), format!("{:?}", vec!["1", "7"])),
+        (
+            "S4 主副本取数值最小 id",
+            format!("{:?}", dup.primary),
+            format!("{:?}", vec!["1", "7"]),
+        ),
         ("S5 缺文件命中 1", clean.missing.to_string(), "1".into()),
         ("S6 损坏文件命中 1", clean.corrupted.to_string(), "1".into()),
         ("S7 过小仅标记复核 1", clean.small.to_string(), "1".into()),
-        ("S8 .md 摘要不被判坏", clean.md_corrupted.to_string(), "0".into()),
-        ("S9 单语句 CTE 幂等重跑", format!("{:?}", s9), format!("{:?}", ("deleted", true, 1, true, 1, false))),
+        (
+            "S8 .md 摘要不被判坏",
+            clean.md_corrupted.to_string(),
+            "0".into(),
+        ),
+        (
+            "S9 单语句 CTE 幂等重跑",
+            format!("{:?}", s9),
+            format!("{:?}", ("deleted", true, 1, true, 1, false)),
+        ),
     ];
     let mut bad = 0;
     for (name, got, want) in &checks {
         let ok = got == want;
-        println!("  [{}] {}（got={got} want={want}）", if ok { "PASS" } else { "FAIL" }, name);
+        println!(
+            "  [{}] {}（got={got} want={want}）",
+            if ok { "PASS" } else { "FAIL" },
+            name
+        );
         if !ok {
             bad += 1;
         }
     }
     let _ = fs::remove_dir_all(&tmp);
-    println!("cleanup selftest：{}", if bad == 0 { "全部 PASS".to_string() } else { format!("{bad} 项 FAIL") });
-    Ok(if bad == 0 { ExitCode::SUCCESS } else { ExitCode::from(1) })
+    println!(
+        "cleanup selftest：{}",
+        if bad == 0 {
+            "全部 PASS".to_string()
+        } else {
+            format!("{bad} 项 FAIL")
+        }
+    );
+    Ok(if bad == 0 {
+        ExitCode::SUCCESS
+    } else {
+        ExitCode::from(1)
+    })
 }
 
 #[cfg(test)]

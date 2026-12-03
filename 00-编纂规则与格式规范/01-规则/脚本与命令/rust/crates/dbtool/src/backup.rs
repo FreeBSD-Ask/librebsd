@@ -239,8 +239,9 @@ pub(crate) fn export_db(db: &Path, out_dir: &Path) -> Result<()> {
             let msg = format!("{e:#}");
             if msg.contains("self-referencing foreign key") {
                 // DuckDB 不支持导出自引用外键：回退为逐表 parquet 逻辑导出（不含 FK/CHECK）
-                export_db_logical(db, out_dir)
-                    .with_context(|| format!("EXPORT DATABASE 失败（自引用 FK），逻辑回退亦失败：{msg}"))
+                export_db_logical(db, out_dir).with_context(|| {
+                    format!("EXPORT DATABASE 失败（自引用 FK），逻辑回退亦失败：{msg}")
+                })
             } else {
                 Err(e)
             }

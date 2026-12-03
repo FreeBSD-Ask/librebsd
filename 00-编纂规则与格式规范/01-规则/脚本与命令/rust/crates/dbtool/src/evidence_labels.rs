@@ -56,8 +56,7 @@ pub fn run(root: &Path, verbose: bool) -> Result<u8> {
             Err(_) => continue,
         };
         for c in hdr.captures_iter(&txt) {
-            *fam
-                .entry(c[2].to_string())
+            *fam.entry(c[2].to_string())
                 .or_default()
                 .entry(c[1].to_string())
                 .or_insert(0) += 1;
@@ -97,16 +96,17 @@ pub fn run(root: &Path, verbose: bool) -> Result<u8> {
     for (path, cid, tag) in &refs {
         match levels.get(cid) {
             None => {
-                bad.push((path.clone(), cid.clone(), tag.clone(), "库中无此 claim 号".into()));
-                *per_file
-                    .entry(basename(path))
-                    .or_insert(0) += 1;
+                bad.push((
+                    path.clone(),
+                    cid.clone(),
+                    tag.clone(),
+                    "库中无此 claim 号".into(),
+                ));
+                *per_file.entry(basename(path)).or_insert(0) += 1;
             }
             Some(real) if real != tag => {
                 bad.push((path.clone(), cid.clone(), tag.clone(), real.clone()));
-                *per_file
-                    .entry(basename(path))
-                    .or_insert(0) += 1;
+                *per_file.entry(basename(path)).or_insert(0) += 1;
             }
             Some(_) => n_ok += 1,
         }
@@ -198,10 +198,9 @@ mod tests {
 
     #[test]
     fn header_regex_captures_claim_ref() {
-        let re = Regex::new(
-            r"（证据等级：(L[0-9])，来源：`historical_claims\.duckdb\.claim\.([^`]+)`",
-        )
-        .unwrap();
+        let re =
+            Regex::new(r"（证据等级：(L[0-9])，来源：`historical_claims\.duckdb\.claim\.([^`]+)`")
+                .unwrap();
         let c = re
             .captures("xx（证据等级：L4，来源：`historical_claims.duckdb.claim.CL-1-001`）")
             .unwrap();
@@ -211,9 +210,8 @@ mod tests {
 
     #[test]
     fn family_regex_captures_db_and_level() {
-        let re =
-            Regex::new(r"（证据等级：(L[0-9])，来源：`([a-zA-Z0-9\-_]+)\.duckdb\.([^`]+)`")
-                .unwrap();
+        let re = Regex::new(r"（证据等级：(L[0-9])，来源：`([a-zA-Z0-9\-_]+)\.duckdb\.([^`]+)`")
+            .unwrap();
         let c = re
             .captures("（证据等级：L2，来源：`cross_indexes.duckdb.person.id`）")
             .unwrap();

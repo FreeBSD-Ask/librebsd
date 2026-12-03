@@ -21,12 +21,20 @@ struct Row {
 }
 
 fn row(code: &'static str, status: &'static str, detail: String) -> Row {
-    Row { code, status, detail }
+    Row {
+        code,
+        status,
+        detail,
+    }
 }
 
 fn norm_pk(v: &Value) -> String {
     if let Some(b) = v.as_bool() {
-        return if b { "True".to_string() } else { "False".to_string() };
+        return if b {
+            "True".to_string()
+        } else {
+            "False".to_string()
+        };
     }
     if let Some(i) = v.as_i64() {
         return i.to_string();
@@ -111,8 +119,12 @@ fn parse_range(spec: &BTreeMap<String, Value>) -> Result<(i64, i64), String> {
         if arr.len() != 2 {
             return Err(format!("pk_range 须为二元数组，实为 {} 项", arr.len()));
         }
-        let a = arr[0].as_i64().or_else(|| arr[0].as_u64().map(|x| x as i64));
-        let b = arr[1].as_i64().or_else(|| arr[1].as_u64().map(|x| x as i64));
+        let a = arr[0]
+            .as_i64()
+            .or_else(|| arr[0].as_u64().map(|x| x as i64));
+        let b = arr[1]
+            .as_i64()
+            .or_else(|| arr[1].as_u64().map(|x| x as i64));
         match (a, b) {
             (Some(a), Some(b)) => (a, b),
             _ => return Err(format!("pk_range 含非整数：{}", raw)),
@@ -166,7 +178,12 @@ fn parse_candidates(path: &Path) -> Result<Vec<String>, String> {
                         match item {
                             Value::Object(m) => match cand_key(m) {
                                 Some(key) => out.push(norm_pk(key)),
-                                None => return Err(format!("候选 JSON 第 {} 项缺 pk／message_id／id", i + 1)),
+                                None => {
+                                    return Err(format!(
+                                        "候选 JSON 第 {} 项缺 pk／message_id／id",
+                                        i + 1
+                                    ));
+                                }
                             },
                             Value::String(_) | Value::Number(_) => out.push(norm_pk(item)),
                             _ => return Err(format!("候选 JSON 第 {} 项类型非法", i + 1)),
@@ -203,7 +220,9 @@ fn parse_candidates(path: &Path) -> Result<Vec<String>, String> {
             match &item {
                 Value::Object(m) => match cand_key(m) {
                     Some(key) => out.push(norm_pk(key)),
-                    None => return Err(format!("候选 JSONL 第 {} 行缺 pk／message_id／id", no + 1)),
+                    None => {
+                        return Err(format!("候选 JSONL 第 {} 行缺 pk／message_id／id", no + 1));
+                    }
                 },
                 _ => return Err(format!("候选 JSONL 第 {} 行须为对象", no + 1)),
             }
@@ -233,7 +252,11 @@ fn parse_narr(path: &Path) -> Result<Vec<(String, String)>, String> {
         }
         let parts: Vec<&str> = line.split('\t').collect();
         let pk = norm_pk_str(parts[0]);
-        let txt = if parts.len() >= 3 { parts[2].to_string() } else { String::new() };
+        let txt = if parts.len() >= 3 {
+            parts[2].to_string()
+        } else {
+            String::new()
+        };
         out.push((pk, txt));
     }
     Ok(out)
@@ -309,18 +332,37 @@ fn check_b1(tag: &str, spec_path: &Path, cand_path: Option<&Path>, sampled: bool
     if sampled {
         let missing = match missing {
             Some(m) => m,
-            None => return row("B1", "FAIL", format!("sampled 模式要求 spec 提供 pk_missing_count（跨度 {}）", span)),
+            None => {
+                return row(
+                    "B1",
+                    "FAIL",
+                    format!(
+                        "sampled 模式要求 spec 提供 pk_missing_count（跨度 {}）",
+                        span
+                    ),
+                );
+            }
         };
         if missing < 0 {
             return row("B1", "FAIL", format!("pk_missing_count 为负：{}", missing));
         }
         let valid = span - missing;
         if valid < 0 {
-            return row("B1", "FAIL", format!("跨度({}) − 缺号({}) 为负，spec 不可用", span, missing));
+            return row(
+                "B1",
+                "FAIL",
+                format!("跨度({}) − 缺号({}) 为负，spec 不可用", span, missing),
+            );
         }
         let cand_path = match cand_path {
             Some(p) => p,
-            None => return row("B1", "FAIL", "sampled 模式需提供 --candidates 以计未取行数".to_string()),
+            None => {
+                return row(
+                    "B1",
+                    "FAIL",
+                    "sampled 模式需提供 --candidates 以计未取行数".to_string(),
+                );
+            }
         };
         let cands = match parse_candidates(cand_path) {
             Ok(c) => c,
@@ -331,36 +373,65 @@ fn check_b1(tag: &str, spec_path: &Path, cand_path: Option<&Path>, sampled: bool
             return row(
                 "B1",
                 "FAIL",
-                format!("实取 {} 行 > 有效窗口行数 {}（跨度 {} − 缺号 {}）", taken, valid, span, missing),
+                format!(
+                    "实取 {} 行 > 有效窗口行数 {}（跨度 {} − 缺号 {}）",
+                    taken, valid, span, missing
+                ),
             );
         }
         let mut detail = format!(
             "sampled 模式；pk_range {}–{}（跨度 {}）；缺号 {}；有效窗口行数 = 跨度 − 缺号 = {}；实取 {}；未取行数 = {}",
-            lo, hi, span, missing, valid, taken, valid - taken
+            lo,
+            hi,
+            span,
+            missing,
+            valid,
+            taken,
+            valid - taken
         );
         if let Some(t) = spec.get("tag").and_then(|v| v.as_str()) {
             if t != tag {
-                detail.push_str(&format!("；⚠ spec tag={} 与 --tag={} 不同（仅提示）", t, tag));
+                detail.push_str(&format!(
+                    "；⚠ spec tag={} 与 --tag={} 不同（仅提示）",
+                    t, tag
+                ));
             }
         }
         return row("B1", "PASS", detail);
     }
 
     if n > span {
-        return row("B1", "FAIL", format!("n={} 大于区间跨度 {}（pk_range {}–{}）", n, span, lo, hi));
+        return row(
+            "B1",
+            "FAIL",
+            format!("n={} 大于区间跨度 {}（pk_range {}–{}）", n, span, lo, hi),
+        );
     }
     if let Some(m) = missing {
         if n + m != span {
-            return row("B1", "FAIL", format!("n({}) + pk_missing_count({}) != 跨度({})（pk_range {}–{}）", n, m, span, lo, hi));
+            return row(
+                "B1",
+                "FAIL",
+                format!(
+                    "n({}) + pk_missing_count({}) != 跨度({})（pk_range {}–{}）",
+                    n, m, span, lo, hi
+                ),
+            );
         }
     }
-    let mut detail = format!("spec 存在；pk_range {}–{}（跨度 {}）；n={}", lo, hi, span, n);
+    let mut detail = format!(
+        "spec 存在；pk_range {}–{}（跨度 {}）；n={}",
+        lo, hi, span, n
+    );
     if missing.is_none() && span != n {
         detail.push_str(&format!("；未声明缺号，区间含 {} 个空位", span - n));
     }
     if let Some(t) = spec.get("tag").and_then(|v| v.as_str()) {
         if t != tag {
-            detail.push_str(&format!("；⚠ spec tag={} 与 --tag={} 不同（仅提示）", t, tag));
+            detail.push_str(&format!(
+                "；⚠ spec tag={} 与 --tag={} 不同（仅提示）",
+                t, tag
+            ));
         }
     }
     row("B1", "PASS", detail)
@@ -373,11 +444,21 @@ fn check_b2(spec_path: &Path, cand_path: &Path, srcdb_path: Option<&Path>) -> (V
     };
     let spec = match parse_spec(spec_path) {
         Ok(s) => s,
-        Err(e) => return (vec![row("B2", "FAIL", format!("无法取得 pk_range：{}", e))], false),
+        Err(e) => {
+            return (
+                vec![row("B2", "FAIL", format!("无法取得 pk_range：{}", e))],
+                false,
+            );
+        }
     };
     let (lo, hi) = match parse_range(&spec) {
         Ok(x) => x,
-        Err(e) => return (vec![row("B2", "FAIL", format!("无法取得 pk_range：{}", e))], false),
+        Err(e) => {
+            return (
+                vec![row("B2", "FAIL", format!("无法取得 pk_range：{}", e))],
+                false,
+            );
+        }
     };
     let n = spec_int(&spec, "n");
 
@@ -385,7 +466,11 @@ fn check_b2(spec_path: &Path, cand_path: &Path, srcdb_path: Option<&Path>) -> (V
     for pk in &cands {
         *seen.entry(pk.clone()).or_insert(0) += 1;
     }
-    let dups: BTreeSet<String> = seen.iter().filter(|(_, v)| **v > 1).map(|(k, _)| k.clone()).collect();
+    let dups: BTreeSet<String> = seen
+        .iter()
+        .filter(|(_, v)| **v > 1)
+        .map(|(k, _)| k.clone())
+        .collect();
     let out_of: BTreeSet<String> = seen
         .keys()
         .filter(|pk| {
@@ -403,7 +488,12 @@ fn check_b2(spec_path: &Path, cand_path: &Path, srcdb_path: Option<&Path>) -> (V
         bad.push(format!("重复 pk：{}", fmt_set(&dups, 8)));
     }
     if !out_of.is_empty() {
-        bad.push(format!("越界 pk：{}（区间 {}–{}）", fmt_set(&out_of, 8), lo, hi));
+        bad.push(format!(
+            "越界 pk：{}（区间 {}–{}）",
+            fmt_set(&out_of, 8),
+            lo,
+            hi
+        ));
     }
     if let Some(n) = n {
         if n > 0 && (cands.len() as i64) > n {
@@ -414,7 +504,12 @@ fn check_b2(spec_path: &Path, cand_path: &Path, srcdb_path: Option<&Path>) -> (V
         return (vec![row("B2", "FAIL", bad.join("；"))], false);
     }
 
-    let mut static_ = format!("候选 {} 行；pk 唯一、全在 {}–{} 内、候选数 ≤ n", cands.len(), lo, hi);
+    let mut static_ = format!(
+        "候选 {} 行；pk 唯一、全在 {}–{} 内、候选数 ≤ n",
+        cands.len(),
+        lo,
+        hi
+    );
     if let Some(n) = n {
         if (cands.len() as i64) < n {
             static_.push_str(&format!("（判读后子集：{} < {}）", cands.len(), n));
@@ -423,15 +518,41 @@ fn check_b2(spec_path: &Path, cand_path: &Path, srcdb_path: Option<&Path>) -> (V
 
     let srcdb_path = match srcdb_path {
         Some(p) => p,
-        None => return (vec![row("B2", "SKIP", format!("{}；未提供 --srcdb，源库存在性未核（SKIP，不得视为 PASS）", static_))], false),
+        None => {
+            return (
+                vec![row(
+                    "B2",
+                    "SKIP",
+                    format!(
+                        "{}；未提供 --srcdb，源库存在性未核（SKIP，不得视为 PASS）",
+                        static_
+                    ),
+                )],
+                false,
+            );
+        }
     };
     if !srcdb_path.exists() {
-        return (vec![row("B2", "SKIP", format!("依赖缺失：源库文件不存在 {}", srcdb_path.display()))], true);
+        return (
+            vec![row(
+                "B2",
+                "SKIP",
+                format!("依赖缺失：源库文件不存在 {}", srcdb_path.display()),
+            )],
+            true,
+        );
     }
     // 探测正文字段名
     let cols = match query_rows(srcdb_path, "PRAGMA table_info('messages')") {
         Ok(r) => {
-            let names: Vec<String> = r.iter().filter_map(|x| x.get("name").and_then(|v| v.as_str()).map(|s| s.to_string())).collect();
+            let names: Vec<String> = r
+                .iter()
+                .filter_map(|x| {
+                    x.get("name")
+                        .and_then(|v| v.as_str())
+                        .map(|s| s.to_string())
+                })
+                .collect();
             if names.is_empty() {
                 // 表可能不存在：再用一次 select 探测以区分
                 match query_rows(srcdb_path, "SELECT * FROM messages LIMIT 0") {
@@ -444,10 +565,25 @@ fn check_b2(spec_path: &Path, cand_path: &Path, srcdb_path: Option<&Path>) -> (V
         }
         Err(e) => return classify_err("B2", &e.to_string()),
     };
-    let body_col = ["body", "text", "content"].iter().find(|c| cols.iter().any(|x| x == *c)).map(|c| c.to_string());
+    let body_col = ["body", "text", "content"]
+        .iter()
+        .find(|c| cols.iter().any(|x| x == *c))
+        .map(|c| c.to_string());
     let body_col = match body_col {
         Some(c) => c,
-        None => return (vec![row("B2", "FAIL", format!("源库 messages 表探测不到正文字段（候选列 body／text／content，实有：{}）", fmt_vec(&cols, 12)))], false),
+        None => {
+            return (
+                vec![row(
+                    "B2",
+                    "FAIL",
+                    format!(
+                        "源库 messages 表探测不到正文字段（候选列 body／text／content，实有：{}）",
+                        fmt_vec(&cols, 12)
+                    ),
+                )],
+                false,
+            );
+        }
     };
 
     let mut ghost: Vec<String> = Vec::new();
@@ -455,7 +591,11 @@ fn check_b2(spec_path: &Path, cand_path: &Path, srcdb_path: Option<&Path>) -> (V
     let mut trunc: Vec<String> = Vec::new();
     let uniq: BTreeSet<String> = cands.iter().cloned().collect();
     for pk in &uniq {
-        let sql = format!("SELECT length({}) AS n FROM messages WHERE id={} LIMIT 1", quote_ident(&body_col), pk);
+        let sql = format!(
+            "SELECT length({}) AS n FROM messages WHERE id={} LIMIT 1",
+            quote_ident(&body_col),
+            pk
+        );
         match query_rows(srcdb_path, &sql) {
             Ok(rows) => {
                 if rows.is_empty() {
@@ -477,17 +617,48 @@ fn check_b2(spec_path: &Path, cand_path: &Path, srcdb_path: Option<&Path>) -> (V
 
     let mut rows = Vec::new();
     if !ghost.is_empty() {
-        rows.push(row("B2", "FAIL", format!("幽灵 pk（源库 messages 表无该行）：{}", fmt_vec(&ghost, 20))));
+        rows.push(row(
+            "B2",
+            "FAIL",
+            format!("幽灵 pk（源库 messages 表无该行）：{}", fmt_vec(&ghost, 20)),
+        ));
     }
     if !empty.is_empty() {
-        rows.push(row("B2", "FAIL", format!("空正文 pk（行存在但字段 {} 为空，共 {} 个）：{}", body_col, empty.len(), fmt_vec(&empty, 20))));
+        rows.push(row(
+            "B2",
+            "FAIL",
+            format!(
+                "空正文 pk（行存在但字段 {} 为空，共 {} 个）：{}",
+                body_col,
+                empty.len(),
+                fmt_vec(&empty, 20)
+            ),
+        ));
     }
     if !rows.is_empty() {
         return (rows, false);
     }
-    rows.push(row("B2", "PASS", format!("{}；源库 messages 逐 pk 命中 {} 个且字段 {} 正文非空", static_, uniq.len(), body_col)));
+    rows.push(row(
+        "B2",
+        "PASS",
+        format!(
+            "{}；源库 messages 逐 pk 命中 {} 个且字段 {} 正文非空",
+            static_,
+            uniq.len(),
+            body_col
+        ),
+    ));
     if !trunc.is_empty() {
-        rows.push(row("B2", "WARN", format!("抽样行中 {} 行 length({})==65535：疑源库字段截断（仅告警，不判 FAIL）：{}", trunc.len(), body_col, fmt_vec(&trunc, 20))));
+        rows.push(row(
+            "B2",
+            "WARN",
+            format!(
+                "抽样行中 {} 行 length({})==65535：疑源库字段截断（仅告警，不判 FAIL）：{}",
+                trunc.len(),
+                body_col,
+                fmt_vec(&trunc, 20)
+            ),
+        ));
     }
     (rows, false)
 }
@@ -495,9 +666,23 @@ fn check_b2(spec_path: &Path, cand_path: &Path, srcdb_path: Option<&Path>) -> (V
 fn classify_err(code: &'static str, text: &str) -> (Vec<Row>, bool) {
     let catalog = text.contains("Catalog") || text.contains("Binder") || text.contains("messages");
     if catalog {
-        (vec![row(code, "FAIL", format!("源库 messages 表缺失或不可查询：{}", text))], false)
+        (
+            vec![row(
+                code,
+                "FAIL",
+                format!("源库 messages 表缺失或不可查询：{}", text),
+            )],
+            false,
+        )
     } else {
-        (vec![row(code, "SKIP", format!("依赖缺失：源库查询失败（{}）", text))], true)
+        (
+            vec![row(
+                code,
+                "SKIP",
+                format!("依赖缺失：源库查询失败（{}）", text),
+            )],
+            true,
+        )
     }
 }
 
@@ -505,7 +690,13 @@ fn nar_tail(c: char) -> bool {
     matches!(c, '，' | '；' | '：' | '。' | '！' | '？' | ' ')
 }
 
-fn check_b3(cand_path: &Path, narr_path: &Path, narr_min: usize, narr_max: usize, semantics: bool) -> Row {
+fn check_b3(
+    cand_path: &Path,
+    narr_path: &Path,
+    narr_min: usize,
+    narr_max: usize,
+    semantics: bool,
+) -> Row {
     let cands = match parse_candidates(cand_path) {
         Ok(c) => c,
         Err(e) => return row("B3", "FAIL", format!("无法取得候选集：{}", e)),
@@ -524,7 +715,11 @@ fn check_b3(cand_path: &Path, narr_path: &Path, narr_min: usize, narr_max: usize
     if narr_set != cand_set {
         let only_c: BTreeSet<String> = cand_set.difference(&narr_set).cloned().collect();
         let only_n: BTreeSet<String> = narr_set.difference(&cand_set).cloned().collect();
-        bad.push(format!("pk 集合不符：候选独有 {}；narr 独有 {}", fmt_set(&only_c, 8), fmt_set(&only_n, 8)));
+        bad.push(format!(
+            "pk 集合不符：候选独有 {}；narr 独有 {}",
+            fmt_set(&only_c, 8),
+            fmt_set(&only_n, 8)
+        ));
     }
     if semantics {
         let mut short = Vec::new();
@@ -550,7 +745,10 @@ fn check_b3(cand_path: &Path, narr_path: &Path, narr_min: usize, narr_max: usize
             bad.push(format!("叙述过长 > {}：{}", narr_max, fmt_vec(&over, 8)));
         }
         if !tail.is_empty() {
-            bad.push(format!("叙述句末带标点（H 线口径：句末不加标点）：{}", fmt_vec(&tail, 8)));
+            bad.push(format!(
+                "叙述句末带标点（H 线口径：句末不加标点）：{}",
+                fmt_vec(&tail, 8)
+            ));
         }
     }
     if !bad.is_empty() {
@@ -558,7 +756,10 @@ fn check_b3(cand_path: &Path, narr_path: &Path, narr_min: usize, narr_max: usize
     }
     let mut detail = format!("narr {} 行；pk 集合与候选一致", narr.len());
     if semantics {
-        detail.push_str(&format!("；长度 {}–{} 合规、句末无标点", narr_min, narr_max));
+        detail.push_str(&format!(
+            "；长度 {}–{} 合规、句末无标点",
+            narr_min, narr_max
+        ));
     }
     row("B3", "PASS", detail)
 }
@@ -577,9 +778,21 @@ fn check_b4(cand_path: &Path, map_path: &Path) -> Row {
     if key_set != cand_set {
         let only_m: BTreeSet<String> = key_set.difference(&cand_set).cloned().collect();
         let only_c: BTreeSet<String> = cand_set.difference(&key_set).cloned().collect();
-        return row("B4", "FAIL", format!("键集合不符：claim_map 独有 {}；候选独有 {}", fmt_set(&only_m, 8), fmt_set(&only_c, 8)));
+        return row(
+            "B4",
+            "FAIL",
+            format!(
+                "键集合不符：claim_map 独有 {}；候选独有 {}",
+                fmt_set(&only_m, 8),
+                fmt_set(&only_c, 8)
+            ),
+        );
     }
-    row("B4", "PASS", format!("claim_map {} 键；与候选 pk 集合一致", cmap.len()))
+    row(
+        "B4",
+        "PASS",
+        format!("claim_map {} 键；与候选 pk 集合一致", cmap.len()),
+    )
 }
 
 fn check_b5(cand_path: &Path, map_path: &Path, db_path: &Path) -> (Row, bool) {
@@ -593,12 +806,33 @@ fn check_b5(cand_path: &Path, map_path: &Path, db_path: &Path) -> (Row, bool) {
     };
     let ids: Vec<String> = cmap.values().cloned().collect();
     let pk_re = Regex::new(r"^CL-RM-(\d{6})$").unwrap();
-    let malformed: Vec<String> = ids.iter().filter(|cid| !pk_re.is_match(cid)).cloned().collect();
+    let malformed: Vec<String> = ids
+        .iter()
+        .filter(|cid| !pk_re.is_match(cid))
+        .cloned()
+        .collect();
     if !malformed.is_empty() {
-        return (row("B5", "FAIL", format!("claim_id 格式不符（应为 CL-RM-NNNNNN）：{}", fmt_vec(&malformed, 8))), false);
+        return (
+            row(
+                "B5",
+                "FAIL",
+                format!(
+                    "claim_id 格式不符（应为 CL-RM-NNNNNN）：{}",
+                    fmt_vec(&malformed, 8)
+                ),
+            ),
+            false,
+        );
     }
     if !db_path.exists() {
-        return (row("B5", "SKIP", format!("依赖缺失：库文件不存在 {}", db_path.display())), true);
+        return (
+            row(
+                "B5",
+                "SKIP",
+                format!("依赖缺失：库文件不存在 {}", db_path.display()),
+            ),
+            true,
+        );
     }
     let uniq: Vec<String> = {
         let s: BTreeSet<String> = ids.iter().cloned().collect();
@@ -606,7 +840,11 @@ fn check_b5(cand_path: &Path, map_path: &Path, db_path: &Path) -> (Row, bool) {
     };
     let mut found: BTreeSet<String> = BTreeSet::new();
     for chunk in uniq.chunks(400) {
-        let in_list = chunk.iter().map(|c| quote_literal(c)).collect::<Vec<_>>().join(",");
+        let in_list = chunk
+            .iter()
+            .map(|c| quote_literal(c))
+            .collect::<Vec<_>>()
+            .join(",");
         let sql = format!("SELECT claim_id FROM claim WHERE claim_id IN ({})", in_list);
         match query_rows(db_path, &sql) {
             Ok(rows) => {
@@ -618,18 +856,34 @@ fn check_b5(cand_path: &Path, map_path: &Path, db_path: &Path) -> (Row, bool) {
             }
             Err(e) => {
                 if e.to_string().contains("Catalog") {
-                    return (row("B5", "FAIL", format!("claim 表缺失或不可查询：{}", e)), false);
+                    return (
+                        row("B5", "FAIL", format!("claim 表缺失或不可查询：{}", e)),
+                        false,
+                    );
                 }
-                return (row("B5", "SKIP", format!("依赖缺失：查询失败（{}）", e)), true);
+                return (
+                    row("B5", "SKIP", format!("依赖缺失：查询失败（{}）", e)),
+                    true,
+                );
             }
         }
     }
     let uniq_set: BTreeSet<String> = uniq.iter().cloned().collect();
     let missing: BTreeSet<String> = uniq_set.difference(&found).cloned().collect();
     if !missing.is_empty() {
-        return (row("B5", "FAIL", format!("claim_id 库内不存在：{}", fmt_set(&missing, 8))), false);
+        return (
+            row(
+                "B5",
+                "FAIL",
+                format!("claim_id 库内不存在：{}", fmt_set(&missing, 8)),
+            ),
+            false,
+        );
     }
-    let mut nums: Vec<i64> = ids.iter().map(|c| pk_re.captures(c).unwrap()[1].parse().unwrap_or(0)).collect();
+    let mut nums: Vec<i64> = ids
+        .iter()
+        .map(|c| pk_re.captures(c).unwrap()[1].parse().unwrap_or(0))
+        .collect();
     nums.sort();
     let mut dedup = nums.clone();
     dedup.dedup();
@@ -641,7 +895,14 @@ fn check_b5(cand_path: &Path, map_path: &Path, db_path: &Path) -> (Row, bool) {
             }
         }
         let dup_s: Vec<String> = dup.iter().map(|x| x.to_string()).collect();
-        return (row("B5", "FAIL", format!("claim_id 在本批重复：{}", fmt_vec(&dup_s, 8))), false);
+        return (
+            row(
+                "B5",
+                "FAIL",
+                format!("claim_id 在本批重复：{}", fmt_vec(&dup_s, 8)),
+            ),
+            false,
+        );
     }
     let mut holes: Vec<String> = Vec::new();
     for x in nums[0]..=nums[nums.len() - 1] {
@@ -650,9 +911,35 @@ fn check_b5(cand_path: &Path, map_path: &Path, db_path: &Path) -> (Row, bool) {
         }
     }
     if !holes.is_empty() {
-        return (row("B5", "FAIL", format!("本批号段 {}–{} 有洞：{}", nums[0], nums[nums.len() - 1], fmt_vec(&holes, 8))), false);
+        return (
+            row(
+                "B5",
+                "FAIL",
+                format!(
+                    "本批号段 {}–{} 有洞：{}",
+                    nums[0],
+                    nums[nums.len() - 1],
+                    fmt_vec(&holes, 8)
+                ),
+            ),
+            false,
+        );
     }
-    (row("B5", "PASS", format!("claim_id 库内命中 {}/{}；号段 {}–{} 连续（{} 号）", ids.len(), ids.len(), nums[0], nums[nums.len() - 1], nums.len())), false)
+    (
+        row(
+            "B5",
+            "PASS",
+            format!(
+                "claim_id 库内命中 {}/{}；号段 {}–{} 连续（{} 号）",
+                ids.len(),
+                ids.len(),
+                nums[0],
+                nums[nums.len() - 1],
+                nums.len()
+            ),
+        ),
+        false,
+    )
 }
 
 fn check_b6(spec_path: &Path, cand_path: &Path, host_paths: &[PathBuf]) -> Row {
@@ -662,7 +949,10 @@ fn check_b6(spec_path: &Path, cand_path: &Path, host_paths: &[PathBuf]) -> Row {
     };
     let cand_set: BTreeSet<String> = cands.iter().cloned().collect();
     let want_lib = match parse_spec(spec_path) {
-        Ok(spec) => spec.get("lib").and_then(|v| v.as_str()).map(|s| s.to_string()),
+        Ok(spec) => spec
+            .get("lib")
+            .and_then(|v| v.as_str())
+            .map(|s| s.to_string()),
         Err(_) => None,
     };
     let mark_re = Regex::new(r"ROW_MINE:\s*([^\s]+?)\.messages\.(\d+)").unwrap();
@@ -692,17 +982,52 @@ fn check_b6(spec_path: &Path, cand_path: &Path, host_paths: &[PathBuf]) -> Row {
     }
     let total: usize = matched.values().sum();
     if total != cands.len() {
-        let extra: BTreeSet<String> = matched.iter().filter(|(_, v)| **v > 1).map(|(k, _)| k.clone()).collect();
-        let extra_s = if extra.is_empty() { "无".to_string() } else { fmt_set(&extra, 8) };
-        return row("B6", "FAIL", format!("宿主内本批 ROW_MINE 块 {} ≠ 候选 {} 行（宿主标记共 {}；重复块 {}）", total, cands.len(), total_marks, extra_s));
+        let extra: BTreeSet<String> = matched
+            .iter()
+            .filter(|(_, v)| **v > 1)
+            .map(|(k, _)| k.clone())
+            .collect();
+        let extra_s = if extra.is_empty() {
+            "无".to_string()
+        } else {
+            fmt_set(&extra, 8)
+        };
+        return row(
+            "B6",
+            "FAIL",
+            format!(
+                "宿主内本批 ROW_MINE 块 {} ≠ 候选 {} 行（宿主标记共 {}；重复块 {}）",
+                total,
+                cands.len(),
+                total_marks,
+                extra_s
+            ),
+        );
     }
-    row("B6", "PASS", format!("宿主内本批 ROW_MINE 块 {} = 候选 {} 行（宿主标记共 {}）", total, cands.len(), total_marks))
+    row(
+        "B6",
+        "PASS",
+        format!(
+            "宿主内本批 ROW_MINE 块 {} = 候选 {} 行（宿主标记共 {}）",
+            total,
+            cands.len(),
+            total_marks
+        ),
+    )
 }
 
-fn check_b7_synthetic(cand_path: Option<&Path>, narr_path: Option<&Path>, map_path: Option<&Path>) -> Row {
+fn check_b7_synthetic(
+    cand_path: Option<&Path>,
+    narr_path: Option<&Path>,
+    map_path: Option<&Path>,
+) -> Row {
     let synth = "pilot-synthetic";
     let mut bad = Vec::new();
-    for (label, path) in [("候选表", cand_path), ("叙述表", narr_path), ("claim_map", map_path)] {
+    for (label, path) in [
+        ("候选表", cand_path),
+        ("叙述表", narr_path),
+        ("claim_map", map_path),
+    ] {
         let p = match path {
             Some(p) => p,
             None => continue,
@@ -722,7 +1047,11 @@ fn check_b7_synthetic(cand_path: Option<&Path>, narr_path: Option<&Path>, map_pa
     if !bad.is_empty() {
         return row("B7", "FAIL", bad.join("；"));
     }
-    row("B7", "PASS", "候选／叙述／claim_map 无 pilot 文件名或 pilot-synthetic 标记".to_string())
+    row(
+        "B7",
+        "PASS",
+        "候选／叙述／claim_map 无 pilot 文件名或 pilot-synthetic 标记".to_string(),
+    )
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -763,7 +1092,11 @@ fn run_checks(
             rows.push(r);
             dep = dep || d;
         }
-        (Some(_), None) => rows.push(row("B5", "FAIL", "提供 --db 但未提供 --claim-map".to_string())),
+        (Some(_), None) => rows.push(row(
+            "B5",
+            "FAIL",
+            "提供 --db 但未提供 --claim-map".to_string(),
+        )),
         _ => rows.push(row("B5", "SKIP", "未提供 --db".to_string())),
     }
     if !host_paths.is_empty() {
@@ -774,7 +1107,11 @@ fn run_checks(
     if reject_synthetic {
         rows.push(check_b7_synthetic(Some(cand_path), narr_path, map_path));
     } else {
-        rows.push(row("B7", "PASS", "未启用 --reject-synthetic，跳过（默认关闭）".to_string()));
+        rows.push(row(
+            "B7",
+            "PASS",
+            "未启用 --reject-synthetic，跳过（默认关闭）".to_string(),
+        ));
     }
     (rows, dep)
 }
@@ -794,7 +1131,13 @@ fn report(rows: &[Row], tag: &str) -> usize {
     let warns = rows.iter().filter(|r| r.status == "WARN").count();
     let pass = rows.iter().filter(|r| r.status == "PASS").count();
     let skip = rows.iter().filter(|r| r.status == "SKIP").count();
-    let mut line = format!("  合计 {} 项：PASS {}／FAIL {}／SKIP {}", rows.len(), pass, fails, skip);
+    let mut line = format!(
+        "  合计 {} 项：PASS {}／FAIL {}／SKIP {}",
+        rows.len(),
+        pass,
+        fails,
+        skip
+    );
     if warns > 0 {
         line.push_str(&format!("／WARN {}", warns));
     }
@@ -842,23 +1185,67 @@ fn parse_args(argv: &[String]) -> Result<Args, String> {
     while i < argv.len() {
         let cur = argv[i].as_str();
         let next = |i: usize| -> Result<String, String> {
-            argv.get(i + 1).cloned().ok_or_else(|| format!("{} 缺参数", argv[i]))
+            argv.get(i + 1)
+                .cloned()
+                .ok_or_else(|| format!("{} 缺参数", argv[i]))
         };
         match cur {
-            "--tag" => { a.tag = Some(next(i)?); i += 2; }
-            "--spec" => { a.spec = Some(PathBuf::from(next(i)?)); i += 2; }
-            "--candidates" => { a.candidates = Some(PathBuf::from(next(i)?)); i += 2; }
-            "--narr" => { a.narr = Some(PathBuf::from(next(i)?)); i += 2; }
-            "--claim-map" => { a.claim_map = Some(PathBuf::from(next(i)?)); i += 2; }
-            "--db" => { a.db = Some(PathBuf::from(next(i)?)); i += 2; }
-            "--srcdb" => { a.srcdb = Some(PathBuf::from(next(i)?)); i += 2; }
-            "--outline-host" => { a.outline_hosts.push(PathBuf::from(next(i)?)); i += 2; }
-            "--narr-min" => { a.narr_min = next(i)?.parse().unwrap_or(60); i += 2; }
-            "--narr-max" => { a.narr_max = next(i)?.parse().unwrap_or(140); i += 2; }
-            "--sampled" => { a.sampled = true; i += 1; }
-            "--no-narr-semantics" => { a.no_narr_semantics = true; i += 1; }
-            "--reject-synthetic" => { a.reject_synthetic = true; i += 1; }
-            "--selftest" => { a.selftest = true; i += 1; }
+            "--tag" => {
+                a.tag = Some(next(i)?);
+                i += 2;
+            }
+            "--spec" => {
+                a.spec = Some(PathBuf::from(next(i)?));
+                i += 2;
+            }
+            "--candidates" => {
+                a.candidates = Some(PathBuf::from(next(i)?));
+                i += 2;
+            }
+            "--narr" => {
+                a.narr = Some(PathBuf::from(next(i)?));
+                i += 2;
+            }
+            "--claim-map" => {
+                a.claim_map = Some(PathBuf::from(next(i)?));
+                i += 2;
+            }
+            "--db" => {
+                a.db = Some(PathBuf::from(next(i)?));
+                i += 2;
+            }
+            "--srcdb" => {
+                a.srcdb = Some(PathBuf::from(next(i)?));
+                i += 2;
+            }
+            "--outline-host" => {
+                a.outline_hosts.push(PathBuf::from(next(i)?));
+                i += 2;
+            }
+            "--narr-min" => {
+                a.narr_min = next(i)?.parse().unwrap_or(60);
+                i += 2;
+            }
+            "--narr-max" => {
+                a.narr_max = next(i)?.parse().unwrap_or(140);
+                i += 2;
+            }
+            "--sampled" => {
+                a.sampled = true;
+                i += 1;
+            }
+            "--no-narr-semantics" => {
+                a.no_narr_semantics = true;
+                i += 1;
+            }
+            "--reject-synthetic" => {
+                a.reject_synthetic = true;
+                i += 1;
+            }
+            "--selftest" => {
+                a.selftest = true;
+                i += 1;
+            }
             _ => return Err(format!("未知参数：{}", cur)),
         }
     }
@@ -909,11 +1296,23 @@ pub fn run(_root: &Path, argv: &[String]) -> Result<ExitCode> {
 // ── 自检 ──────────────────────────────────────────────────────────────────────
 
 const POS_PKS: [&str; 4] = ["100", "101", "102", "103"];
-const POS_IDS: [&str; 4] = ["CL-RM-000101", "CL-RM-000102", "CL-RM-000103", "CL-RM-000104"];
+const POS_IDS: [&str; 4] = [
+    "CL-RM-000101",
+    "CL-RM-000102",
+    "CL-RM-000103",
+    "CL-RM-000104",
+];
 
 fn narr_text(pk: &str) -> String {
-    let head = format!("合成叙述占位（{}）：用于校验批次收口门禁的 pk 对账与叙述长度尾标点判据", pk);
-    let mut s: String = head.chars().chain(std::iter::repeat('述').take(90)).take(80).collect();
+    let head = format!(
+        "合成叙述占位（{}）：用于校验批次收口门禁的 pk 对账与叙述长度尾标点判据",
+        pk
+    );
+    let mut s: String = head
+        .chars()
+        .chain(std::iter::repeat('述').take(90))
+        .take(80)
+        .collect();
     if s.chars().count() < 80 {
         while s.chars().count() < 80 {
             s.push('述');
@@ -950,14 +1349,22 @@ fn write_fixture(root: &Path, with_db: bool) -> std::io::Result<Fixture> {
     fs::write(&narr_path, narr)?;
     let mut map = String::from("{\n");
     for (i, (pk, cid)) in POS_PKS.iter().zip(POS_IDS.iter()).enumerate() {
-        map.push_str(&format!(" \"{}\": \"{}\"{}", pk, cid, if i + 1 < POS_PKS.len() { ",\n" } else { "\n" }));
+        map.push_str(&format!(
+            " \"{}\": \"{}\"{}",
+            pk,
+            cid,
+            if i + 1 < POS_PKS.len() { ",\n" } else { "\n" }
+        ));
     }
     map.push('}');
     let map_path = root.join("map.json");
     fs::write(&map_path, map)?;
     let mut host = String::from("# 宿主\n\n");
     for pk in POS_PKS {
-        host.push_str(&format!("<!-- ROW_MINE: testlib.messages.{} -->\n**当事人自述**（证据等级：L4）\n\n正文{}\n\n", pk, pk));
+        host.push_str(&format!(
+            "<!-- ROW_MINE: testlib.messages.{} -->\n**当事人自述**（证据等级：L4）\n\n正文{}\n\n",
+            pk, pk
+        ));
     }
     let host_path = root.join("host.md");
     fs::write(&host_path, host)?;
@@ -969,15 +1376,32 @@ fn write_fixture(root: &Path, with_db: bool) -> std::io::Result<Fixture> {
             None
         } else {
             for (pk, cid) in POS_PKS.iter().zip(POS_IDS.iter()) {
-                let _ = crate::duck::run_sql_db(&dbp, &format!("INSERT INTO claim VALUES ({});", quote_literal(cid)));
-                let _ = crate::duck::run_sql_db(&dbp, &format!("INSERT INTO messages VALUES ({}, {});", pk, quote_literal(&format!("正文占位{}", pk))));
+                let _ = crate::duck::run_sql_db(
+                    &dbp,
+                    &format!("INSERT INTO claim VALUES ({});", quote_literal(cid)),
+                );
+                let _ = crate::duck::run_sql_db(
+                    &dbp,
+                    &format!(
+                        "INSERT INTO messages VALUES ({}, {});",
+                        pk,
+                        quote_literal(&format!("正文占位{}", pk))
+                    ),
+                );
             }
             Some(dbp)
         }
     } else {
         None
     };
-    Ok(Fixture { spec: spec_path, cand: cand_path, narr: narr_path, map: map_path, db, hosts: vec![host_path] })
+    Ok(Fixture {
+        spec: spec_path,
+        cand: cand_path,
+        narr: narr_path,
+        map: map_path,
+        db,
+        hosts: vec![host_path],
+    })
 }
 
 fn status_map(rows: &[Row]) -> HashMap<&'static str, &'static str> {
@@ -1007,7 +1431,21 @@ fn selftest() -> u8 {
     };
 
     // 正样本
-    let (rows, dep) = run_checks("tst_b001", &fx.spec, &fx.cand, Some(&fx.narr), Some(&fx.map), fx.db.as_deref(), &fx.hosts, fx.db.as_deref(), 60, 140, true, false, false);
+    let (rows, dep) = run_checks(
+        "tst_b001",
+        &fx.spec,
+        &fx.cand,
+        Some(&fx.narr),
+        Some(&fx.map),
+        fx.db.as_deref(),
+        &fx.hosts,
+        fx.db.as_deref(),
+        60,
+        140,
+        true,
+        false,
+        false,
+    );
     let st = status_map(&rows);
     for (c, s) in &st {
         if *s == "FAIL" {
@@ -1019,7 +1457,10 @@ fn selftest() -> u8 {
     }
     if has_db {
         if st.get("B2") != Some(&"PASS") {
-            failures.push(format!("有 srcdb 时正样本 B2 应 PASS，实际 {:?}", st.get("B2")));
+            failures.push(format!(
+                "有 srcdb 时正样本 B2 应 PASS，实际 {:?}",
+                st.get("B2")
+            ));
         }
         if st.get("B5") != Some(&"PASS") {
             failures.push(format!("正样本 B5 应 PASS，实际 {:?}", st.get("B5")));
@@ -1033,46 +1474,106 @@ fn selftest() -> u8 {
     }
 
     // 无 --srcdb：B2 须 SKIP
-    let (rows_no, _d) = run_checks("tst_b001", &fx.spec, &fx.cand, Some(&fx.narr), Some(&fx.map), fx.db.as_deref(), &fx.hosts, None, 60, 140, true, false, false);
+    let (rows_no, _d) = run_checks(
+        "tst_b001",
+        &fx.spec,
+        &fx.cand,
+        Some(&fx.narr),
+        Some(&fx.map),
+        fx.db.as_deref(),
+        &fx.hosts,
+        None,
+        60,
+        140,
+        true,
+        false,
+        false,
+    );
     if status_map(&rows_no).get("B2") != Some(&"SKIP") {
-        failures.push(format!("无 --srcdb 时 B2 应 SKIP，实际 {:?}", status_map(&rows_no).get("B2")));
+        failures.push(format!(
+            "无 --srcdb 时 B2 应 SKIP，实际 {:?}",
+            status_map(&rows_no).get("B2")
+        ));
     }
 
     // 负向夹具：复制 base 并变异
-    let mut run_neg = |name: &str, code: &'static str, need_src: bool, rej: bool, mutate: &dyn Fn(&Path)| {
-        let d = tmp.join(name);
-        let _ = fs::remove_dir_all(&d);
-        copy_dir(&base, &d);
-        mutate(&d);
-        let nfx = Fixture {
-            spec: d.join("spec.json"),
-            cand: d.join("cand.tsv"),
-            narr: d.join("narr.tsv"),
-            map: d.join("map.json"),
-            db: if has_db { Some(d.join("t.duckdb")) } else { None },
-            hosts: vec![d.join("host.md")],
+    let mut run_neg =
+        |name: &str, code: &'static str, need_src: bool, rej: bool, mutate: &dyn Fn(&Path)| {
+            let d = tmp.join(name);
+            let _ = fs::remove_dir_all(&d);
+            copy_dir(&base, &d);
+            mutate(&d);
+            let nfx = Fixture {
+                spec: d.join("spec.json"),
+                cand: d.join("cand.tsv"),
+                narr: d.join("narr.tsv"),
+                map: d.join("map.json"),
+                db: if has_db {
+                    Some(d.join("t.duckdb"))
+                } else {
+                    None
+                },
+                hosts: vec![d.join("host.md")],
+            };
+            let src = if need_src && has_db {
+                nfx.db.as_deref()
+            } else {
+                None
+            };
+            let (nrows, ndep) = run_checks(
+                "tst_b001",
+                &nfx.spec,
+                &nfx.cand,
+                Some(&nfx.narr),
+                Some(&nfx.map),
+                nfx.db.as_deref(),
+                &nfx.hosts,
+                src,
+                60,
+                140,
+                true,
+                rej,
+                false,
+            );
+            let ns = status_map(&nrows);
+            if ns.get(code) != Some(&"FAIL") {
+                failures.push(format!(
+                    "{} 负向夹具未命中（实际 {:?}）",
+                    code,
+                    ns.get(code)
+                ));
+            }
+            let fails = nrows.iter().filter(|r| r.status == "FAIL").count();
+            let rc = if ndep {
+                2
+            } else if fails > 0 {
+                1
+            } else {
+                0
+            };
+            if rc != 1 {
+                failures.push(format!("{} 负向夹具退出码应为 1，实际 {}", code, rc));
+            }
+            if code != "B1" && ns.get("B1") != Some(&"PASS") {
+                failures.push(format!(
+                    "{} 负向夹具不应连带 B1（实际 {:?}）",
+                    code,
+                    ns.get("B1")
+                ));
+            }
         };
-        let src = if need_src && has_db { nfx.db.as_deref() } else { None };
-        let (nrows, ndep) = run_checks("tst_b001", &nfx.spec, &nfx.cand, Some(&nfx.narr), Some(&nfx.map), nfx.db.as_deref(), &nfx.hosts, src, 60, 140, true, rej, false);
-        let ns = status_map(&nrows);
-        if ns.get(code) != Some(&"FAIL") {
-            failures.push(format!("{} 负向夹具未命中（实际 {:?}）", code, ns.get(code)));
-        }
-        let fails = nrows.iter().filter(|r| r.status == "FAIL").count();
-        let rc = if ndep { 2 } else if fails > 0 { 1 } else { 0 };
-        if rc != 1 {
-            failures.push(format!("{} 负向夹具退出码应为 1，实际 {}", code, rc));
-        }
-        if code != "B1" && ns.get("B1") != Some(&"PASS") {
-            failures.push(format!("{} 负向夹具不应连带 B1（实际 {:?}）", code, ns.get("B1")));
-        }
-    };
 
     run_neg("neg_b1", "B1", false, false, &|d: &Path| {
-        fs::write(d.join("spec.json"), r#"{"tag":"tst_b001","lib":"testlib","n":4,"pk_range":[]}"#).unwrap();
+        fs::write(
+            d.join("spec.json"),
+            r#"{"tag":"tst_b001","lib":"testlib","n":4,"pk_range":[]}"#,
+        )
+        .unwrap();
     });
     run_neg("neg_b2", "B2", true, false, &|d: &Path| {
-        let t = fs::read_to_string(d.join("cand.tsv")).unwrap().replace("103\t", "104\t");
+        let t = fs::read_to_string(d.join("cand.tsv"))
+            .unwrap()
+            .replace("103\t", "104\t");
         fs::write(d.join("cand.tsv"), t).unwrap();
     });
     run_neg("neg_b3", "B3", false, false, &|d: &Path| {
@@ -1092,7 +1593,11 @@ fn selftest() -> u8 {
         let t = fs::read_to_string(d.join("narr.tsv")).unwrap();
         let mut lines: Vec<String> = t.lines().map(|s| s.to_string()).collect();
         let parts: Vec<&str> = lines[0].split('\t').collect();
-        let mut probe: String = "尾标点探针".chars().chain(std::iter::repeat('述').take(90)).take(80).collect();
+        let mut probe: String = "尾标点探针"
+            .chars()
+            .chain(std::iter::repeat('述').take(90))
+            .take(80)
+            .collect();
         probe.push('。');
         lines[0] = format!("{}\t{}\t{}", parts[0], parts[1], probe);
         fs::write(d.join("narr.tsv"), lines.join("\n") + "\n").unwrap();
@@ -1106,15 +1611,21 @@ fn selftest() -> u8 {
         fs::write(d.join("host.md"), format!("{}\n", &t[..idx])).unwrap();
     });
     run_neg("neg_b7", "B7", false, true, &|d: &Path| {
-        let t = fs::read_to_string(d.join("cand.tsv")).unwrap().replace("摘要100", "pilot-synthetic 摘要");
+        let t = fs::read_to_string(d.join("cand.tsv"))
+            .unwrap()
+            .replace("摘要100", "pilot-synthetic 摘要");
         fs::write(d.join("cand.tsv"), t).unwrap();
     });
     if has_db {
         run_neg("neg_b2_ghost", "B2", true, false, &|d: &Path| {
-            let _ = crate::duck::run_sql_db(&d.join("t.duckdb"), "DELETE FROM messages WHERE id=103");
+            let _ =
+                crate::duck::run_sql_db(&d.join("t.duckdb"), "DELETE FROM messages WHERE id=103");
         });
         run_neg("neg_b2_empty", "B2", true, false, &|d: &Path| {
-            let _ = crate::duck::run_sql_db(&d.join("t.duckdb"), "UPDATE messages SET body='' WHERE id=103");
+            let _ = crate::duck::run_sql_db(
+                &d.join("t.duckdb"),
+                "UPDATE messages SET body='' WHERE id=103",
+            );
         });
     } else {
         println!("· 跳过幽灵 pk 夹具（无 duckdb CLI）");
@@ -1125,17 +1636,58 @@ fn selftest() -> u8 {
     let wide = tmp.join("sampled_wide");
     let _ = fs::remove_dir_all(&wide);
     copy_dir(&base, &wide);
-    fs::write(wide.join("spec.json"), r#"{"tag":"tst_b001","lib":"testlib","n":4,"pk_range":[100,10099],"pk_missing_count":2}"#).unwrap();
-    let wrows = run_checks("tst_b001", &wide.join("spec.json"), &wide.join("cand.tsv"), Some(&wide.join("narr.tsv")), Some(&wide.join("map.json")), None, &[wide.join("host.md")], None, 60, 140, true, false, true);
+    fs::write(
+        wide.join("spec.json"),
+        r#"{"tag":"tst_b001","lib":"testlib","n":4,"pk_range":[100,10099],"pk_missing_count":2}"#,
+    )
+    .unwrap();
+    let wrows = run_checks(
+        "tst_b001",
+        &wide.join("spec.json"),
+        &wide.join("cand.tsv"),
+        Some(&wide.join("narr.tsv")),
+        Some(&wide.join("map.json")),
+        None,
+        &[wide.join("host.md")],
+        None,
+        60,
+        140,
+        true,
+        false,
+        true,
+    );
     let ws = status_map(&wrows.0);
-    let wdetail = wrows.0.iter().find(|r| r.code == "B1").map(|r| r.detail.clone()).unwrap_or_default();
+    let wdetail = wrows
+        .0
+        .iter()
+        .find(|r| r.code == "B1")
+        .map(|r| r.detail.clone())
+        .unwrap_or_default();
     if ws.get("B1") != Some(&"PASS") {
-        failures.push(format!("--sampled 宽窗口 B1 应 PASS，实际 {:?}：{}", ws.get("B1"), wdetail));
+        failures.push(format!(
+            "--sampled 宽窗口 B1 应 PASS，实际 {:?}：{}",
+            ws.get("B1"),
+            wdetail
+        ));
     }
     if !wdetail.contains("未取行数 = 9994") || !wdetail.contains("有效窗口行数") {
         failures.push(format!("--sampled 未按有效窗口口径报数：{}", wdetail));
     }
-    let prow = run_checks("tst_b001", &wide.join("spec.json"), &wide.join("cand.tsv"), Some(&wide.join("narr.tsv")), Some(&wide.join("map.json")), None, &[wide.join("host.md")], None, 60, 140, true, false, false);
+    let prow = run_checks(
+        "tst_b001",
+        &wide.join("spec.json"),
+        &wide.join("cand.tsv"),
+        Some(&wide.join("narr.tsv")),
+        Some(&wide.join("map.json")),
+        None,
+        &[wide.join("host.md")],
+        None,
+        60,
+        140,
+        true,
+        false,
+        false,
+    );
     if status_map(&prow.0).get("B1") != Some(&"FAIL") {
         failures.push("关 --sampled 时宽窗口应按旧口径判 FAIL".to_string());
     }
@@ -1143,19 +1695,57 @@ fn selftest() -> u8 {
     let wide2 = tmp.join("sampled_nomissing");
     let _ = fs::remove_dir_all(&wide2);
     copy_dir(&base, &wide2);
-    fs::write(wide2.join("spec.json"), r#"{"tag":"tst_b001","lib":"testlib","n":4,"pk_range":[100,10099]}"#).unwrap();
-    let r2 = run_checks("tst_b001", &wide2.join("spec.json"), &wide2.join("cand.tsv"), Some(&wide2.join("narr.tsv")), Some(&wide2.join("map.json")), None, &[wide2.join("host.md")], None, 60, 140, true, false, true);
+    fs::write(
+        wide2.join("spec.json"),
+        r#"{"tag":"tst_b001","lib":"testlib","n":4,"pk_range":[100,10099]}"#,
+    )
+    .unwrap();
+    let r2 = run_checks(
+        "tst_b001",
+        &wide2.join("spec.json"),
+        &wide2.join("cand.tsv"),
+        Some(&wide2.join("narr.tsv")),
+        Some(&wide2.join("map.json")),
+        None,
+        &[wide2.join("host.md")],
+        None,
+        60,
+        140,
+        true,
+        false,
+        true,
+    );
     if status_map(&r2.0).get("B1") != Some(&"FAIL") {
-        failures.push(format!("--sampled 缺 pk_missing_count 时应 FAIL，实际 {:?}", status_map(&r2.0).get("B1")));
+        failures.push(format!(
+            "--sampled 缺 pk_missing_count 时应 FAIL，实际 {:?}",
+            status_map(&r2.0).get("B1")
+        ));
     }
 
     let wide3 = tmp.join("sampled_over");
     let _ = fs::remove_dir_all(&wide3);
     copy_dir(&base, &wide3);
     fs::write(wide3.join("spec.json"), r#"{"tag":"tst_b001","lib":"testlib","n":4,"pk_range":[100,10099],"pk_missing_count":9997}"#).unwrap();
-    let r3 = run_checks("tst_b001", &wide3.join("spec.json"), &wide3.join("cand.tsv"), Some(&wide3.join("narr.tsv")), Some(&wide3.join("map.json")), None, &[wide3.join("host.md")], None, 60, 140, true, false, true);
+    let r3 = run_checks(
+        "tst_b001",
+        &wide3.join("spec.json"),
+        &wide3.join("cand.tsv"),
+        Some(&wide3.join("narr.tsv")),
+        Some(&wide3.join("map.json")),
+        None,
+        &[wide3.join("host.md")],
+        None,
+        60,
+        140,
+        true,
+        false,
+        true,
+    );
     if status_map(&r3.0).get("B1") != Some(&"FAIL") {
-        failures.push(format!("--sampled 实取 > 有效窗口时应 FAIL，实际 {:?}", status_map(&r3.0).get("B1")));
+        failures.push(format!(
+            "--sampled 实取 > 有效窗口时应 FAIL，实际 {:?}",
+            status_map(&r3.0).get("B1")
+        ));
     }
 
     let _ = fs::remove_dir_all(&tmp);
@@ -1166,7 +1756,14 @@ fn selftest() -> u8 {
         }
         return 1;
     }
-    println!("  ✅ 判据非空自检通过：正样本全 PASS；B1／B2／B3／B3过短／B3尾标点／B4／B6／B7{} 负向夹具与 --sampled 宽窗口口径均命中且退出码 1", if has_db { "／B2幽灵 pk／B2空正文 pk" } else { "" });
+    println!(
+        "  ✅ 判据非空自检通过：正样本全 PASS；B1／B2／B3／B3过短／B3尾标点／B4／B6／B7{} 负向夹具与 --sampled 宽窗口口径均命中且退出码 1",
+        if has_db {
+            "／B2幽灵 pk／B2空正文 pk"
+        } else {
+            ""
+        }
+    );
     0
 }
 

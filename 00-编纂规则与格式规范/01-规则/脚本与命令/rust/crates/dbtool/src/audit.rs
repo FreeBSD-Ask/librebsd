@@ -1010,7 +1010,10 @@ mod guard_tests {
     #[test]
     fn orphan_exemption_unknown_column_not_exempt() {
         assert_eq!(orphan_sentinel_exemption("person_records", "file_id"), None);
-        assert_eq!(orphan_sentinel_exemption("terminology_index", "other_id"), None);
+        assert_eq!(
+            orphan_sentinel_exemption("terminology_index", "other_id"),
+            None
+        );
     }
 
     #[test]

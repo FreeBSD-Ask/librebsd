@@ -9,7 +9,7 @@
 //! DB 写入全走 DuckDB CLI；PDF 文本层经 `PYTHON_EXE`（缺省 `python`）子进程，
 //! 不 import duckdb。`--dry-run` 只判定不写库。
 
-use anyhow::{bail, Context, Result};
+use anyhow::{Context, Result, bail};
 use regex::Regex;
 use serde_json::Value;
 use std::fs;
@@ -128,35 +128,33 @@ pub fn run(root: &Path, argv: &[String]) -> Result<ExitCode> {
             continue;
         };
         let low = fn_.to_lowercase();
-        let outcome: Outcome = if low.ends_with(".html")
-            || low.ends_with(".htm")
-            || low.ends_with(".txt")
-        {
-            match fs::read(&real) {
-                Ok(bytes) => {
-                    let raw = String::from_utf8_lossy(&bytes).to_string();
-                    let text = if low.ends_with(".html") || low.ends_with(".htm") {
-                        strip_html(&raw)
-                    } else {
-                        raw
-                    };
-                    if text.trim().chars().count() < MIN_TEXT {
-                        Outcome::NoText
-                    } else {
-                        Outcome::Text(text, "native_text")
+        let outcome: Outcome =
+            if low.ends_with(".html") || low.ends_with(".htm") || low.ends_with(".txt") {
+                match fs::read(&real) {
+                    Ok(bytes) => {
+                        let raw = String::from_utf8_lossy(&bytes).to_string();
+                        let text = if low.ends_with(".html") || low.ends_with(".htm") {
+                            strip_html(&raw)
+                        } else {
+                            raw
+                        };
+                        if text.trim().chars().count() < MIN_TEXT {
+                            Outcome::NoText
+                        } else {
+                            Outcome::Text(text, "native_text")
+                        }
                     }
+                    Err(_) => Outcome::Fail,
                 }
-                Err(_) => Outcome::Fail,
-            }
-        } else {
-            match pdf_extract(&real, a.timeout) {
-                Some(t) if t.trim().chars().count() >= MIN_TEXT => {
-                    Outcome::Text(t, "pymupdf_textlayer")
+            } else {
+                match pdf_extract(&real, a.timeout) {
+                    Some(t) if t.trim().chars().count() >= MIN_TEXT => {
+                        Outcome::Text(t, "pymupdf_textlayer")
+                    }
+                    Some(_) => Outcome::NoText,
+                    None => Outcome::Fail,
                 }
-                Some(_) => Outcome::NoText,
-                None => Outcome::Fail,
-            }
-        };
+            };
         let (text, method) = match outcome {
             Outcome::Text(t, m) => (t, m),
             Outcome::NoText => {
@@ -351,7 +349,8 @@ mod tests {
     #[test]
     fn para_split_matches_python_behavior() {
         // Python 版 buf 合并分支因初始 buf 为空而不可达；实际行为＝逐段追加＋空白归一。
-        let p = para_split("a\n\nb\n\nthis is a long paragraph that exceeds forty characters in total");
+        let p =
+            para_split("a\n\nb\n\nthis is a long paragraph that exceeds forty characters in total");
         assert_eq!(p[0], "a");
         assert_eq!(p[1], "b");
         assert_eq!(p.len(), 3);
@@ -362,7 +361,9 @@ mod tests {
 
     #[test]
     fn strip_html_removes_script_and_tags() {
-        let t = strip_html("<html><script>var x=1;</script><style>a{}</style><p>hello  world</p></html>");
+        let t = strip_html(
+            "<html><script>var x=1;</script><style>a{}</style><p>hello  world</p></html>",
+        );
         assert_eq!(t, "hello world");
     }
 

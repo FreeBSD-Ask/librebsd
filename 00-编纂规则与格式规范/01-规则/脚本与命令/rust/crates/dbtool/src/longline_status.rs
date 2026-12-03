@@ -10,7 +10,7 @@
 //! `--deep` 的只读子进程白名单与 `_duck` 查询等价（改用 DuckDB CLI `-readonly`）。
 //! 零 unsafe。
 
-use anyhow::{bail, Context, Result};
+use anyhow::{Context, Result, bail};
 use chrono::{Local, NaiveDateTime, TimeZone};
 use regex::Regex;
 use serde_json::{Map, Value};
@@ -406,11 +406,7 @@ fn comma(n: i64) -> String {
         }
         out.push(ch);
     }
-    if neg {
-        format!("-{out}")
-    } else {
-        out
-    }
+    if neg { format!("-{out}") } else { out }
 }
 
 fn to_int(v: Option<&Value>) -> i64 {
@@ -561,7 +557,11 @@ fn probe_usenet7(c: &Ctx) -> Result<Option<Probe>> {
         open_ids.join(",")
     };
     Ok(probe(
-        if open_ids.is_empty() { "CLOSED" } else { "ACTIVE" },
+        if open_ids.is_empty() {
+            "CLOSED"
+        } else {
+            "ACTIVE"
+        },
         format!(
             "七组已读 {}/{}（{:.2}%）｜剩余段 {}｜开放组 {}",
             comma(read),
@@ -687,11 +687,21 @@ fn probe_h1(c: &Ctx) -> Result<Option<Probe>> {
             }
         }
     }
-    let state = |b: &Value| b.get("state").and_then(|x| x.as_str()).unwrap_or("").to_string();
+    let state = |b: &Value| {
+        b.get("state")
+            .and_then(|x| x.as_str())
+            .unwrap_or("")
+            .to_string()
+    };
     let done = batches.iter().filter(|b| state(b) == "committed").count() as i64;
     let inprog = batches
         .iter()
-        .filter(|b| matches!(state(b).as_str(), "dumped" | "split" | "cand" | "registered"))
+        .filter(|b| {
+            matches!(
+                state(b).as_str(),
+                "dumped" | "split" | "cand" | "registered"
+            )
+        })
         .count() as i64;
     let read_rows: i64 = batches
         .iter()
@@ -810,9 +820,19 @@ fn probe_h2(c: &Ctx) -> Result<Option<Probe>> {
     } else {
         0.0
     };
-    let mut prog = format!("{} 库｜已读 {}/{}（{:.2}%，台账口径）", n, comma(eff), comma(tot), pct);
+    let mut prog = format!(
+        "{} 库｜已读 {}/{}（{:.2}%，台账口径）",
+        n,
+        comma(eff),
+        comma(tot),
+        pct
+    );
     if !closed.is_empty() {
-        prog.push_str(&format!("｜已 completed {}（{}）", closed.len(), closed.join("、")));
+        prog.push_str(&format!(
+            "｜已 completed {}（{}）",
+            closed.len(),
+            closed.join("、")
+        ));
     }
     if ports_rem != 0 {
         prog.push_str(&format!("｜ports 余 {}", comma(ports_rem)));
@@ -851,7 +871,15 @@ fn probe_h2(c: &Ctx) -> Result<Option<Probe>> {
             ("read_effective", J::Int(eff)),
             ("read_judged", J::Int(jud)),
             ("ports_remaining", J::Int(ports_rem)),
-            ("last_batch", J::Obj(last_batch.into_iter().map(|(k, v)| (k, J::Str(v))).collect())),
+            (
+                "last_batch",
+                J::Obj(
+                    last_batch
+                        .into_iter()
+                        .map(|(k, v)| (k, J::Str(v)))
+                        .collect(),
+                ),
+            ),
         ]),
         vec![p],
     ))
@@ -894,7 +922,11 @@ fn probe_h3(c: &Ctx) -> Result<Option<Probe>> {
     };
     let mut prog = format!("{} 库｜{}/{}（{:.2}%）", n, comma(eff), comma(tot), pct);
     if !closed.is_empty() {
-        prog.push_str(&format!("｜已 completed {}（{}）", closed.len(), closed.join("、")));
+        prog.push_str(&format!(
+            "｜已 completed {}（{}）",
+            closed.len(),
+            closed.join("、")
+        ));
     } else {
         prog.push_str("｜0 库 completed（四库均 in_progress）");
     }
@@ -931,7 +963,10 @@ fn probe_h3(c: &Ctx) -> Result<Option<Probe>> {
             ("messages", J::Int(tot)),
             ("read_effective", J::Int(eff)),
             ("read_judged", J::Int(jud)),
-            ("last_batch", J::Obj(last_tag.into_iter().map(|(k, v)| (k, J::Str(v))).collect())),
+            (
+                "last_batch",
+                J::Obj(last_tag.into_iter().map(|(k, v)| (k, J::Str(v))).collect()),
+            ),
         ]),
         vec![p],
     ))
@@ -986,7 +1021,11 @@ fn probe_h4(c: &Ctx) -> Result<Option<Probe>> {
         pct
     );
     if !closed.is_empty() {
-        prog.push_str(&format!("｜已 completed {}（{}）", closed.len(), closed.join("、")));
+        prog.push_str(&format!(
+            "｜已 completed {}（{}）",
+            closed.len(),
+            closed.join("、")
+        ));
     }
     if !last_tag.is_empty() {
         let mut sorted = last_tag.clone();
@@ -1022,7 +1061,10 @@ fn probe_h4(c: &Ctx) -> Result<Option<Probe>> {
             ("messages", J::Int(tot)),
             ("read", J::Int(eff)),
             ("read_judged", J::Int(jud)),
-            ("last_batch", J::Obj(last_tag.into_iter().map(|(k, v)| (k, J::Str(v))).collect())),
+            (
+                "last_batch",
+                J::Obj(last_tag.into_iter().map(|(k, v)| (k, J::Str(v))).collect()),
+            ),
         ]),
         vec![p],
     ))
@@ -1062,7 +1104,10 @@ fn probe_h5(c: &Ctx) -> Result<Option<Probe>> {
     if lp.exists() {
         let ld = load_json(&lp)?;
         let empty = Map::new();
-        let items = ld.get("items").and_then(|x| x.as_object()).unwrap_or(&empty);
+        let items = ld
+            .get("items")
+            .and_then(|x| x.as_object())
+            .unwrap_or(&empty);
         for e in &libs {
             let name = e.get("name").and_then(|x| x.as_str()).unwrap_or("");
             let Some(it) = items.get(name) else { continue };
@@ -1291,7 +1336,11 @@ fn probe_bline(c: &Ctx) -> Result<Option<Probe>> {
     let n = qu.len() as i64;
     let d = inn;
     let hist = done.iter().filter(|x| !qu.contains(x)).count() as i64;
-    let pct = if n > 0 { d as f64 / n as f64 * 100.0 } else { 0.0 };
+    let pct = if n > 0 {
+        d as f64 / n as f64 * 100.0
+    } else {
+        0.0
+    };
     Ok(probe(
         if d < n { "DORMANT" } else { "CLOSED" },
         format!(
@@ -1315,7 +1364,11 @@ fn probe_shenyue(c: &Ctx) -> Result<Option<Probe>> {
         return Ok(None);
     }
     let led = load_json(&ledger)?;
-    let bc = led.get("by_class").and_then(|x| x.as_object()).cloned().unwrap_or_default();
+    let bc = led
+        .get("by_class")
+        .and_then(|x| x.as_object())
+        .cloned()
+        .unwrap_or_default();
     let rows = if rows_p.exists() {
         read_required(&rows_p)?
             .split('\n')
@@ -1351,7 +1404,11 @@ fn probe_shenyue(c: &Ctx) -> Result<Option<Probe>> {
     let mut if_batch: Option<i64> = None;
     if bn_set {
         for cls in &keys {
-            let p = review.join(format!(".partial-{}-BATCH-{:04}.md", cls, to_int(Some(&bn))));
+            let p = review.join(format!(
+                ".partial-{}-BATCH-{:04}.md",
+                cls,
+                to_int(Some(&bn))
+            ));
             if p.exists() {
                 let re = Regex::new(r"(?m)^### R-\d{4} \| 原条目 O-\d{4}\s*$")?;
                 let n = re.find_iter(&read_required(&p)?).count() as i64;
@@ -1525,7 +1582,9 @@ fn probe_title_design(c: &Ctx) -> Result<Option<Probe>> {
 fn probe_ddj(c: &Ctx) -> Result<Option<Probe>> {
     let base = c.p(&["dvd6", "ddj"]);
     if !base.is_dir() {
-        return Ok(manual("dvd6/ddj 落点不可达（D: 与 UNC 均打不开）".to_string()));
+        return Ok(manual(
+            "dvd6/ddj 落点不可达（D: 与 UNC 均打不开）".to_string(),
+        ));
     }
     let work = base.join("ddj_fill_work");
     let man_p = work.join("manifest.json");
@@ -1604,14 +1663,20 @@ fn probe_claim008(c: &Ctx) -> Result<Option<Probe>> {
     let t = read_required(&tasks_p)?;
     let ck = read_required(&chk_p)?;
     let count = |pat: &str, text: &str| -> i64 {
-        Regex::new(pat).map(|re| re.find_iter(text).count() as i64).unwrap_or(0)
+        Regex::new(pat)
+            .map(|re| re.find_iter(text).count() as i64)
+            .unwrap_or(0)
     };
     let t_done = count(r"(?m)^- \[x\] T\d+", &t);
     let t_all = count(r"(?m)^- \[[ x]\] T\d+", &t);
     let c_done = count(r"(?m)^- \[x\] Check \d{3}", &ck);
     let c_all = count(r"(?m)^- \[[ x]\] Check \d{3}", &ck);
     let hc = c.p(&["04-现代研究文献", "historical_claims.duckdb"]);
-    let db = c.p(&["04-现代研究文献", "06-存疑数据库", "doubts_standalone.duckdb"]);
+    let db = c.p(&[
+        "04-现代研究文献",
+        "06-存疑数据库",
+        "doubts_standalone.duckdb",
+    ]);
     let mut claims: Option<i64> = None;
     let mut doubts: Option<i64> = None;
     if hc.exists() {
@@ -1698,9 +1763,7 @@ fn probe_podcast_line(c: &Ctx) -> Result<Option<Probe>> {
 }
 
 fn probe_linux3_line(_c: &Ctx) -> Result<Option<Probe>> {
-    Ok(manual(
-        "无机器可读源；已由 ykla 移出长线范围".to_string(),
-    ))
+    Ok(manual("无机器可读源；已由 ykla 移出长线范围".to_string()))
 }
 
 fn probe_shenyue_line(c: &Ctx) -> Result<Option<Probe>> {
@@ -1793,8 +1856,18 @@ const LINES: &[(&str, &str, ProbeFn, DeepKind)] = &[
     ),
     ("tri", "三方一致性核查", probe_tri_line, DeepKind::None),
     ("mig", "迁移准备层 T1–T10", probe_mig_line, DeepKind::None),
-    ("podcast", "播客语义复核", probe_podcast_line, DeepKind::None),
-    ("linux3", "Linux 战线 Phase 3", probe_linux3_line, DeepKind::None),
+    (
+        "podcast",
+        "播客语义复核",
+        probe_podcast_line,
+        DeepKind::None,
+    ),
+    (
+        "linux3",
+        "Linux 战线 Phase 3",
+        probe_linux3_line,
+        DeepKind::None,
+    ),
     (
         "shenyue",
         "shenyue 目录复核（3412 条）",
@@ -1864,22 +1937,20 @@ fn collect(c: &Ctx) -> Vec<Line> {
 
 // ---------------------------------------------------------------- 输出
 fn json_lines(lines: &[Line]) -> J {
-    obj(
-        lines
-            .iter()
-            .map(|l| {
-                (
-                    l.id,
-                    obj(vec![
-                        ("name", s(l.name)),
-                        ("status", s(l.status.clone())),
-                        ("progress", s(l.progress.clone())),
-                        ("values", l.values.clone()),
-                    ]),
-                )
-            })
-            .collect(),
-    )
+    obj(lines
+        .iter()
+        .map(|l| {
+            (
+                l.id,
+                obj(vec![
+                    ("name", s(l.name)),
+                    ("status", s(l.status.clone())),
+                    ("progress", s(l.progress.clone())),
+                    ("values", l.values.clone()),
+                ]),
+            )
+        })
+        .collect())
 }
 
 fn print_json(lines: &[Line]) {
@@ -1887,38 +1958,35 @@ fn print_json(lines: &[Line]) {
 }
 
 fn block_json(lines: &[Line], generated: &str) -> J {
-    let body = obj(
-        lines
-            .iter()
-            .map(|l| {
-                let sources = J::Obj(
-                    l.sources
-                        .iter()
-                        .map(|(path, stat)| {
-                            let v = match stat {
-                                None => J::Null,
-                                Some((mtime, size)) => obj(vec![
-                                    ("mtime", s(mtime.clone())),
-                                    ("size", J::UInt(*size)),
-                                ]),
-                            };
-                            (path.clone(), v)
-                        })
-                        .collect(),
-                );
-                (
-                    l.id,
-                    obj(vec![
-                        ("name", s(l.name)),
-                        ("status", s(l.status.clone())),
-                        ("progress", s(l.progress.clone())),
-                        ("values", l.values.clone()),
-                        ("sources", sources),
-                    ]),
-                )
-            })
-            .collect(),
-    );
+    let body = obj(lines
+        .iter()
+        .map(|l| {
+            let sources = J::Obj(
+                l.sources
+                    .iter()
+                    .map(|(path, stat)| {
+                        let v = match stat {
+                            None => J::Null,
+                            Some((mtime, size)) => {
+                                obj(vec![("mtime", s(mtime.clone())), ("size", J::UInt(*size))])
+                            }
+                        };
+                        (path.clone(), v)
+                    })
+                    .collect(),
+            );
+            (
+                l.id,
+                obj(vec![
+                    ("name", s(l.name)),
+                    ("status", s(l.status.clone())),
+                    ("progress", s(l.progress.clone())),
+                    ("values", l.values.clone()),
+                    ("sources", sources),
+                ]),
+            )
+        })
+        .collect());
     obj(vec![("generated", s(generated)), ("lines", body)])
 }
 
@@ -1992,7 +2060,10 @@ fn deep_command(c: &Ctx, kind: DeepKind) -> Option<Vec<String>> {
         DeepKind::None => None,
         DeepKind::Usenet7 => Some(vec![
             PY.to_string(),
-            c.drm.join("_progress_audit_7groups.py").display().to_string(),
+            c.drm
+                .join("_progress_audit_7groups.py")
+                .display()
+                .to_string(),
             "--check-state".to_string(),
         ]),
         DeepKind::Mail2d => Some(vec![
@@ -2027,7 +2098,11 @@ fn run_deep(c: &Ctx, lines: &[Line]) {
                     .unwrap_or_else(|| "(无输出)".to_string());
                 println!("[{}] {}", pad(l.id, 8), last);
             }
-            Err(e) => println!("[{}] 深档失败：{}", pad(l.id, 8), trunc_chars(&format!("{e}"), 80)),
+            Err(e) => println!(
+                "[{}] 深档失败：{}",
+                pad(l.id, 8),
+                trunc_chars(&format!("{e}"), 80)
+            ),
         }
     }
 }
@@ -2244,7 +2319,10 @@ fn write_block(c: &Ctx, lines: &[Line]) -> i32 {
             if jeq(&new_lines, old_lines) {
                 println!(
                     "  [write-block] 内容（lines）无变化，未写盘（幂等）；generated 保持 {}",
-                    old_blk.get("generated").and_then(|x| x.as_str()).unwrap_or("")
+                    old_blk
+                        .get("generated")
+                        .and_then(|x| x.as_str())
+                        .unwrap_or("")
                 );
                 return 0;
             }
@@ -2372,7 +2450,10 @@ fn mail2d_cov(c: &Ctx) -> Option<(i64, f64)> {
     let out = run_py_capture(&[PY.to_string(), p.display().to_string()], &c.drm, 900).ok()?;
     let re = Regex::new(r"已覆盖\s+(\d+)（([\d.]+)%；completed 库按全库计").ok()?;
     let caps = re.captures(&out)?;
-    Some((caps.get(1)?.as_str().parse().ok()?, caps.get(2)?.as_str().parse().ok()?))
+    Some((
+        caps.get(1)?.as_str().parse().ok()?,
+        caps.get(2)?.as_str().parse().ok()?,
+    ))
 }
 
 fn usenet43(c: &Ctx) -> Option<(i64, i64, f64, i64, i64)> {
@@ -2406,20 +2487,20 @@ fn aline(c: &Ctx) -> Option<(i64, i64, f64)> {
 }
 
 fn line_of<'a>(lines: &'a [Line], id: &str) -> &'a Line {
-    lines
-        .iter()
-        .find(|l| l.id == id)
-        .expect("线定义缺失")
+    lines.iter().find(|l| l.id == id).expect("线定义缺失")
 }
 
 fn j_int(v: &J, key: &str) -> Option<i64> {
     match v {
-        J::Obj(pairs) => pairs.iter().find(|(k, _)| k == key).and_then(|(_, x)| match x {
-            J::Int(n) => Some(*n),
-            J::UInt(n) => Some(*n as i64),
-            J::Float(x) => Some(*x as i64),
-            _ => None,
-        }),
+        J::Obj(pairs) => pairs
+            .iter()
+            .find(|(k, _)| k == key)
+            .and_then(|(_, x)| match x {
+                J::Int(n) => Some(*n),
+                J::UInt(n) => Some(*n as i64),
+                J::Float(x) => Some(*x as i64),
+                _ => None,
+            }),
         _ => None,
     }
 }
@@ -2494,7 +2575,14 @@ fn progress_report(c: &Ctx, lines: &[Line]) -> i32 {
             "{} {:>12} {:>12}",
             pad("  （闭环库比）", 46),
             format!("{closed}/{libs}"),
-            format!("{:.1}%", if libs > 0 { closed as f64 / libs as f64 * 100.0 } else { 0.0 })
+            format!(
+                "{:.1}%",
+                if libs > 0 {
+                    closed as f64 / libs as f64 * 100.0
+                } else {
+                    0.0
+                }
+            )
         );
     }
     println!("{}", "-".repeat(118));
@@ -2510,11 +2598,7 @@ fn progress_report(c: &Ctx, lines: &[Line]) -> i32 {
         comma(tot_n),
         tot_pct
     );
-    println!(
-        "{} {:>12}",
-        pad("剩余待读", 46),
-        comma(tot_n - tot_d)
-    );
+    println!("{} {:>12}", pad("剩余待读", 46), comma(tot_n - tot_d));
     println!(
         "  注：mail2d 覆盖数取自 `_report_today_total.py`（现跑）；其口径为\
          「completed 库按全库计 ＋ 非闭环库按现存 spec 区间」（后者为**下界**）。"
@@ -2692,9 +2776,21 @@ mod tests {
     #[test]
     fn replace_block_keeps_outside_bytes() {
         let old = sample_doc();
-        let before = format!("{}{}", &old[..old.find(BLOCK_BEGIN).unwrap()], &old[old.find(BLOCK_END).unwrap()..]);
-        let new = replace_block(&old, "{\n \"generated\": \"2026-02-02T02:02\",\n \"lines\": {}\n}").unwrap();
-        let after = format!("{}{}", &new[..new.find(BLOCK_BEGIN).unwrap()], &new[new.find(BLOCK_END).unwrap()..]);
+        let before = format!(
+            "{}{}",
+            &old[..old.find(BLOCK_BEGIN).unwrap()],
+            &old[old.find(BLOCK_END).unwrap()..]
+        );
+        let new = replace_block(
+            &old,
+            "{\n \"generated\": \"2026-02-02T02:02\",\n \"lines\": {}\n}",
+        )
+        .unwrap();
+        let after = format!(
+            "{}{}",
+            &new[..new.find(BLOCK_BEGIN).unwrap()],
+            &new[new.find(BLOCK_END).unwrap()..]
+        );
         assert_eq!(before, after);
         assert!(new.contains("\"2026-02-02T02:02\""));
     }
@@ -2707,9 +2803,7 @@ mod tests {
 
     #[test]
     fn replace_block_rejects_duplicate_marker() {
-        let old = format!(
-            "{BLOCK_BEGIN}\n{{}}\n{BLOCK_END}\n{BLOCK_BEGIN}\n{{}}\n{BLOCK_END}\n"
-        );
+        let old = format!("{BLOCK_BEGIN}\n{{}}\n{BLOCK_END}\n{BLOCK_BEGIN}\n{{}}\n{BLOCK_END}\n");
         let err = replace_block(&old, "{}").err().unwrap();
         assert!(err.contains("标记数异常"));
     }

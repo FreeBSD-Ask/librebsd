@@ -3,3 +3,6 @@
 total_mb=400
 debug_mb=0
 release_bin_mb=10
+# SBOM 与本地文档构建缓存上限（预留键，dbtool cache check 暂不校验，供后续接线）
+sbom_mb=16
+docs_mb=64

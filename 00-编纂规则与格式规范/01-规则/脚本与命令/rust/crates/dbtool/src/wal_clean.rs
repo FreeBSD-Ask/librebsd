@@ -13,12 +13,7 @@ use std::path::Path;
 use std::process::ExitCode;
 
 /// 需要清扫的残留后缀（按最长匹配排序，避免 `*.wal` 误吞 `*.db-wal`）。
-const RESIDUAL_SUFFIXES: &[&str] = &[
-    ".duckdb.wal.tmp",
-    ".duckdb.wal",
-    ".db-wal",
-    ".db-shm",
-];
+const RESIDUAL_SUFFIXES: &[&str] = &[".duckdb.wal.tmp", ".duckdb.wal", ".db-wal", ".db-shm"];
 
 struct Args {
     apply: bool,
@@ -49,7 +44,8 @@ fn parse(args: &[String]) -> Result<Args> {
             "--root" => {
                 i += 1;
                 root = std::path::PathBuf::from(
-                    args.get(i).ok_or_else(|| anyhow::anyhow!("--root 缺参数"))?,
+                    args.get(i)
+                        .ok_or_else(|| anyhow::anyhow!("--root 缺参数"))?,
                 );
             }
             other => anyhow::bail!("未知参数：{other}"),
@@ -104,8 +100,14 @@ mod tests {
         assert!(RESIDUAL_SUFFIXES.contains(&".db-wal"));
         assert!(RESIDUAL_SUFFIXES.contains(&".duckdb.wal.tmp"));
         // `.duckdb.wal.tmp` 必须在 `.duckdb.wal` 之前，否则 ends_with 会误吞
-        let tmp = RESIDUAL_SUFFIXES.iter().position(|s| *s == ".duckdb.wal.tmp").unwrap();
-        let wal = RESIDUAL_SUFFIXES.iter().position(|s| *s == ".duckdb.wal").unwrap();
+        let tmp = RESIDUAL_SUFFIXES
+            .iter()
+            .position(|s| *s == ".duckdb.wal.tmp")
+            .unwrap();
+        let wal = RESIDUAL_SUFFIXES
+            .iter()
+            .position(|s| *s == ".duckdb.wal")
+            .unwrap();
         assert!(tmp < wal);
     }
 }

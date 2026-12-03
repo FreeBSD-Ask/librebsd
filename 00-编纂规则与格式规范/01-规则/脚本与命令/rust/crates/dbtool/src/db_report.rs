@@ -34,9 +34,15 @@ const FUNCTIONAL: &[(&str, &str)] = &[
         "03-原始史料库/14-播客史料/bsd_podcasts_external.duckdb",
     ),
     ("original_sources", "03-原始史料库/original_sources.duckdb"),
-    ("tuhs_wiki", "03-原始史料库/16-TUHS-Wiki史料/tuhs_wiki.duckdb"),
+    (
+        "tuhs_wiki",
+        "03-原始史料库/16-TUHS-Wiki史料/tuhs_wiki.duckdb",
+    ),
     ("research_notes", "04-现代研究文献/research_notes.duckdb"),
-    ("historical_claims", "04-现代研究文献/historical_claims.duckdb"),
+    (
+        "historical_claims",
+        "04-现代研究文献/historical_claims.duckdb",
+    ),
     ("causal_graph", "04-现代研究文献/causal_graph.duckdb"),
     (
         "references_fulltext",
@@ -47,9 +53,15 @@ const FUNCTIONAL: &[(&str, &str)] = &[
         "04-现代研究文献/06-存疑数据库/doubts_standalone.duckdb",
     ),
     ("fact_checks", "07-事实核查记录/fact_checks.duckdb"),
-    ("review_reports", "08-核查报告与多轮复核/review_reports.duckdb"),
+    (
+        "review_reports",
+        "08-核查报告与多轮复核/review_reports.duckdb",
+    ),
     ("cross_indexes", "10-交叉索引/cross_indexes.duckdb"),
-    ("metadata_interfaces", "11-元数据接口/metadata_interfaces.duckdb"),
+    (
+        "metadata_interfaces",
+        "11-元数据接口/metadata_interfaces.duckdb",
+    ),
 ];
 
 const CODE_REPO: &[(&str, &str)] = &[
@@ -141,11 +153,7 @@ fn thousands(n: i64) -> String {
         }
         out.push(ch);
     }
-    if neg {
-        format!("-{out}")
-    } else {
-        out
-    }
+    if neg { format!("-{out}") } else { out }
 }
 
 fn audit_db(root: &Path, name: &str, rel: &str, label: &'static str) -> DbReport {
@@ -270,8 +278,13 @@ pub fn run(root: &Path, skip_version_check: bool) -> Result<u8> {
         let actual = cli_version()?;
         let fp = crate::paths::baseline_path(root);
         if actual != expected {
-            println!("[FAIL] duckdb 版本不一致：实际 {actual}／期望 {expected}（基线 {}）", fp.display());
-            println!("       混版本会使存储格式（v64／v69）与判据假设分裂；确认后重装或经 ADR 变更基线。");
+            println!(
+                "[FAIL] duckdb 版本不一致：实际 {actual}／期望 {expected}（基线 {}）",
+                fp.display()
+            );
+            println!(
+                "       混版本会使存储格式（v64／v69）与判据假设分裂；确认后重装或经 ADR 变更基线。"
+            );
             return Ok(2);
         }
         println!("[INFO] duckdb 版本 {actual} 与基线一致（{}）", fp.display());
@@ -393,14 +406,38 @@ pub fn run(root: &Path, skip_version_check: bool) -> Result<u8> {
         let actual: std::collections::BTreeSet<&str> =
             hc.tables.iter().map(|(t, _)| t.as_str()).collect();
         let design: std::collections::BTreeSet<&str> = [
-            "raw_source", "evidence", "claim", "entity", "chapter", "source_chapter",
-            "source_period", "source_independence", "evidence_entity", "claim_evidence",
-            "claim_entity", "claim_relation", "claim_period", "entity_relation",
-            "entity_relation_type", "entity_type_class", "controlled_vocab",
-            "historical_period", "controversy", "controversy_position", "interpretation",
-            "interp_claim", "interp_evidence", "narrative_unit", "narrative_citation",
-            "consistency_rule", "consistency_check", "provenance_history",
-            "wording_gate_rule", "cross_ref", "schema_meta", "update_log",
+            "raw_source",
+            "evidence",
+            "claim",
+            "entity",
+            "chapter",
+            "source_chapter",
+            "source_period",
+            "source_independence",
+            "evidence_entity",
+            "claim_evidence",
+            "claim_entity",
+            "claim_relation",
+            "claim_period",
+            "entity_relation",
+            "entity_relation_type",
+            "entity_type_class",
+            "controlled_vocab",
+            "historical_period",
+            "controversy",
+            "controversy_position",
+            "interpretation",
+            "interp_claim",
+            "interp_evidence",
+            "narrative_unit",
+            "narrative_citation",
+            "consistency_rule",
+            "consistency_check",
+            "provenance_history",
+            "wording_gate_rule",
+            "cross_ref",
+            "schema_meta",
+            "update_log",
         ]
         .into_iter()
         .collect();
@@ -412,12 +449,20 @@ pub fn run(root: &Path, skip_version_check: bool) -> Result<u8> {
         println!(
             "  Missing from design: {} - {}",
             missing.len(),
-            if missing.is_empty() { "NONE".to_string() } else { py_list(&missing) }
+            if missing.is_empty() {
+                "NONE".to_string()
+            } else {
+                py_list(&missing)
+            }
         );
         println!(
             "  Extra (not in design): {} - {}",
             extra.len(),
-            if extra.is_empty() { "NONE".to_string() } else { py_list(&extra) }
+            if extra.is_empty() {
+                "NONE".to_string()
+            } else {
+                py_list(&extra)
+            }
         );
     }
 
@@ -459,7 +504,10 @@ pub fn run(root: &Path, skip_version_check: bool) -> Result<u8> {
         "  Existing: {}, Missing: {missing}, Errored: {errored}",
         existing.len()
     );
-    println!("  Total size: {total_size:.1} MB ({:.2} GB)", total_size / 1024.0);
+    println!(
+        "  Total size: {total_size:.1} MB ({:.2} GB)",
+        total_size / 1024.0
+    );
     println!("  Total tables: {total_tables}");
     println!("  Total rows: {}", thousands(total_rows));
     Ok(0)
@@ -480,10 +528,7 @@ mod tests {
     #[test]
     fn py_list_matches_python_repr() {
         assert_eq!(py_list(&[]), "[]");
-        assert_eq!(
-            py_list(&["a".to_string(), "b".to_string()]),
-            "['a', 'b']"
-        );
+        assert_eq!(py_list(&["a".to_string(), "b".to_string()]), "['a', 'b']");
     }
 
     #[test]

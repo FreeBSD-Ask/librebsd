@@ -4,21 +4,24 @@ use std::fs;
 use std::path::PathBuf;
 use std::process::ExitCode;
 
-mod audit;
 mod anchors;
+mod audit;
+mod audit_mail2d_batch;
+mod audit_supplement_chain;
 mod backup;
 mod backup_outline;
 mod cache;
 mod catalog;
+mod cleanup;
 mod contract;
 mod db_report;
-mod cleanup;
 mod db_tools;
 mod duck;
 mod evidence_labels;
 mod export_catalog;
-mod fixture_check;
 mod fill_fulltext;
+mod fixture_check;
+mod gc;
 mod ingest_all;
 mod lock;
 mod longline_status;
@@ -28,8 +31,6 @@ mod person_bio;
 mod provenance;
 mod raw;
 mod registry;
-mod audit_supplement_chain;
-mod audit_mail2d_batch;
 mod wal_clean;
 
 use audit::What;
@@ -166,6 +167,12 @@ enum Cmd {
     Cache {
         #[command(subcommand)]
         cmd: cache::Cmd,
+    },
+    /// 可再生垃圾分类扫描与清理（缺省 dry-run；白名单正向删除）
+    Gc {
+        /// 执行删除；缺省只列计划
+        #[arg(long)]
+        apply: bool,
     },
     /// 主存储层逐表行数校验（替代 sqlite2duckdb.py --verify；归档态比 manifest）
     VerifyDb {
@@ -409,9 +416,7 @@ fn run(cli: Cli) -> Result<ExitCode> {
             let code = person_bio::run(&root)?;
             Ok(ExitCode::from(code as u8))
         }
-        Cmd::DbReport {
-            skip_version_check,
-        } => {
+        Cmd::DbReport { skip_version_check } => {
             let code = db_report::run(&root, skip_version_check)?;
             Ok(ExitCode::from(code as u8))
         }
@@ -477,6 +482,10 @@ fn run(cli: Cli) -> Result<ExitCode> {
         }
         Cmd::Cache { cmd } => {
             let code = cache::run(&root, cmd)?;
+            Ok(ExitCode::from(code as u8))
+        }
+        Cmd::Gc { apply } => {
+            let code = gc::run(&root, apply)?;
             Ok(ExitCode::from(code as u8))
         }
         Cmd::VerifyDb { db, list } => {
@@ -638,7 +647,7 @@ fn run(cli: Cli) -> Result<ExitCode> {
             selftest,
         } => {
             let mut a: Vec<String> = Vec::new();
-            let mut push_opt = |a: &mut Vec<String>, flag: &str, v: &Option<String>| {
+            let push_opt = |a: &mut Vec<String>, flag: &str, v: &Option<String>| {
                 if let Some(v) = v {
                     a.push(flag.to_string());
                     a.push(v.clone());

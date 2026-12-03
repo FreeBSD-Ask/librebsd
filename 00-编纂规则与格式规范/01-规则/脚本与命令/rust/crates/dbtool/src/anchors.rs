@@ -86,7 +86,11 @@ fn in_list(values: impl Iterator<Item = String>) -> String {
 pub fn run(root: &Path, outline: Option<&str>, db: Option<&str>) -> Result<u8> {
     let outline_path: PathBuf = match outline {
         Some(p) => PathBuf::from(p),
-        None => root.join("05-卷册大纲").join("目录").join("data").join("outline.txt"),
+        None => root
+            .join("05-卷册大纲")
+            .join("目录")
+            .join("data")
+            .join("outline.txt"),
     };
     let db_path: PathBuf = match db {
         Some(p) => PathBuf::from(p),
@@ -136,11 +140,7 @@ pub fn run(root: &Path, outline: Option<&str>, db: Option<&str>) -> Result<u8> {
         &db_path,
         &format!(
             "SELECT claim_id FROM claim WHERE claim_id IN ({})",
-            in_list(
-                a.cl_ns
-                    .iter()
-                    .map(|(vol, seq)| format!("CL-{vol}-{seq}"))
-            )
+            in_list(a.cl_ns.iter().map(|(vol, seq)| format!("CL-{vol}-{seq}")))
         ),
     )?;
 

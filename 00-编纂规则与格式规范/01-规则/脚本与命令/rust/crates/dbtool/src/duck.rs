@@ -34,7 +34,6 @@ pub fn run_sql_stdin(sql: &str, json: bool) -> Result<String> {
     Ok(String::from_utf8_lossy(&out.stdout).to_string())
 }
 
-
 /// 以指定库为当前库执行 SQL（stdin 传 SQL，不拼命令行参数）。
 pub fn run_sql_db(db: &Path, sql: &str) -> Result<()> {
     let mut child = Command::new(cli_exe())

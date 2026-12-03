@@ -47,7 +47,12 @@ fn is_legacy(scope: &str, rround: &str) -> bool {
 fn check_row(r: &Row) -> Vec<String> {
     let mut probs = Vec::new();
 
-    match r.sources.as_deref().map(str::trim).filter(|s| !s.is_empty()) {
+    match r
+        .sources
+        .as_deref()
+        .map(str::trim)
+        .filter(|s| !s.is_empty())
+    {
         None => probs.push("P1 sources 空或非 JSON 数组".to_string()),
         Some(s) => match serde_json::from_str::<Value>(s) {
             Ok(Value::Array(a)) if !a.is_empty() => {}
@@ -65,7 +70,12 @@ fn check_row(r: &Row) -> Vec<String> {
         },
     }
 
-    if r.check_date.as_deref().map(str::trim).unwrap_or("").is_empty() {
+    if r.check_date
+        .as_deref()
+        .map(str::trim)
+        .unwrap_or("")
+        .is_empty()
+    {
         probs.push("P3 check_date 空".to_string());
     }
 
@@ -138,7 +148,12 @@ pub fn run(root: &Path) -> Result<u8> {
 mod tests {
     use super::*;
 
-    fn row(sources: Option<&str>, doubt: Option<&str>, date: Option<&str>, prio: Option<&str>) -> Row {
+    fn row(
+        sources: Option<&str>,
+        doubt: Option<&str>,
+        date: Option<&str>,
+        prio: Option<&str>,
+    ) -> Row {
         Row {
             pid: "p".into(),
             name: "n".into(),

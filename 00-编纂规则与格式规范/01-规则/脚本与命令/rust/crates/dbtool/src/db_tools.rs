@@ -8,32 +8,77 @@
 //! manifest 与 Python 版同格式（键序 db_name／generated_at／duckdb_file／table_rows／
 //! duckdb_size_mb，2 空格缩进，非 ASCII 原样）。
 
-use anyhow::{bail, Context, Result};
+use anyhow::{Context, Result, bail};
 use serde_json::Value;
 use std::collections::BTreeMap;
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
-use crate::duck::{quote_ident, query_rows, run_sql_db};
+use crate::duck::{query_rows, quote_ident, run_sql_db};
 
 /// 转换范围登记簿：db_name → SQLite 相对路径（2026-08-18 首批：11 代码库 + 4 邮件合并库）。
 const SCOPE: &[(&str, &str)] = &[
-    ("freebsd", r"03-原始史料库\01-代码仓库史料\02-FreeBSD\db\freebsd.db"),
-    ("netbsd", r"03-原始史料库\01-代码仓库史料\03-NetBSD\db\netbsd.db"),
-    ("openbsd", r"03-原始史料库\01-代码仓库史料\04-OpenBSD\db\openbsd.db"),
-    ("dragonfly", r"03-原始史料库\01-代码仓库史料\05-DragonFlyBSD\db\dragonfly.db"),
-    ("openzfs", r"03-原始史料库\01-代码仓库史料\06-OpenZFS\db\openzfs.db"),
-    ("bsd-derivatives", r"03-原始史料库\01-代码仓库史料\07-BSD衍生项目\db\bsd-derivatives.db"),
-    ("illumos-gate", r"03-原始史料库\01-代码仓库史料\08-跨项目对比\db\illumos-gate.db"),
-    ("openssh", r"03-原始史料库\01-代码仓库史料\08-跨项目对比\db\openssh.db"),
-    ("openssh-apple", r"03-原始史料库\01-代码仓库史料\08-跨项目对比\db\openssh-apple.db"),
-    ("darwin", r"03-原始史料库\01-代码仓库史料\09-Darwin\db\darwin.db"),
-    ("linux-kernel", r"03-原始史料库\01-代码仓库史料\10-LinuxKernel\db\linux-kernel.db"),
-    ("openbsd_mail", r"03-原始史料库\11-邮件列表史料\03-openbsd\openbsd_mail.db"),
-    ("dragonfly_mail", r"03-原始史料库\11-邮件列表史料\04-dragonfly\dragonfly_mail.db"),
-    ("other-bsd_mail", r"03-原始史料库\11-邮件列表史料\06-other-bsd\other-bsd_mail.db"),
-    ("usenet_mail", r"03-原始史料库\11-邮件列表史料\07-usenet\usenet_mail.db"),
+    (
+        "freebsd",
+        r"03-原始史料库\01-代码仓库史料\02-FreeBSD\db\freebsd.db",
+    ),
+    (
+        "netbsd",
+        r"03-原始史料库\01-代码仓库史料\03-NetBSD\db\netbsd.db",
+    ),
+    (
+        "openbsd",
+        r"03-原始史料库\01-代码仓库史料\04-OpenBSD\db\openbsd.db",
+    ),
+    (
+        "dragonfly",
+        r"03-原始史料库\01-代码仓库史料\05-DragonFlyBSD\db\dragonfly.db",
+    ),
+    (
+        "openzfs",
+        r"03-原始史料库\01-代码仓库史料\06-OpenZFS\db\openzfs.db",
+    ),
+    (
+        "bsd-derivatives",
+        r"03-原始史料库\01-代码仓库史料\07-BSD衍生项目\db\bsd-derivatives.db",
+    ),
+    (
+        "illumos-gate",
+        r"03-原始史料库\01-代码仓库史料\08-跨项目对比\db\illumos-gate.db",
+    ),
+    (
+        "openssh",
+        r"03-原始史料库\01-代码仓库史料\08-跨项目对比\db\openssh.db",
+    ),
+    (
+        "openssh-apple",
+        r"03-原始史料库\01-代码仓库史料\08-跨项目对比\db\openssh-apple.db",
+    ),
+    (
+        "darwin",
+        r"03-原始史料库\01-代码仓库史料\09-Darwin\db\darwin.db",
+    ),
+    (
+        "linux-kernel",
+        r"03-原始史料库\01-代码仓库史料\10-LinuxKernel\db\linux-kernel.db",
+    ),
+    (
+        "openbsd_mail",
+        r"03-原始史料库\11-邮件列表史料\03-openbsd\openbsd_mail.db",
+    ),
+    (
+        "dragonfly_mail",
+        r"03-原始史料库\11-邮件列表史料\04-dragonfly\dragonfly_mail.db",
+    ),
+    (
+        "other-bsd_mail",
+        r"03-原始史料库\11-邮件列表史料\06-other-bsd\other-bsd_mail.db",
+    ),
+    (
+        "usenet_mail",
+        r"03-原始史料库\11-邮件列表史料\07-usenet\usenet_mail.db",
+    ),
 ];
 
 /// ART 索引计划：等值点查热点列（JOIN 走 hash join 不依赖索引）。
@@ -67,7 +112,9 @@ fn is_known(name: &str) -> bool {
 }
 
 fn size_mb(p: &Path) -> f64 {
-    fs::metadata(p).map(|m| m.len() as f64 / 1_048_576.0).unwrap_or(-1.0)
+    fs::metadata(p)
+        .map(|m| m.len() as f64 / 1_048_576.0)
+        .unwrap_or(-1.0)
 }
 
 fn mtime_display(p: &Path) -> String {
@@ -87,7 +134,11 @@ fn list_tables(db: &Path) -> Result<Vec<String>> {
     )?;
     Ok(rows
         .iter()
-        .filter_map(|r| r.get("table_name").and_then(|v| v.as_str()).map(String::from))
+        .filter_map(|r| {
+            r.get("table_name")
+                .and_then(|v| v.as_str())
+                .map(String::from)
+        })
         .collect())
 }
 
@@ -109,7 +160,9 @@ fn write_manifest(root: &Path, name: &str, db: &Path) -> Result<(usize, f64)> {
     for t in &tables {
         counts.push((t.clone(), table_count(db, t)?));
     }
-    let generated = chrono::Local::now().format("%Y-%m-%dT%H:%M:%S%.6f").to_string();
+    let generated = chrono::Local::now()
+        .format("%Y-%m-%dT%H:%M:%S%.6f")
+        .to_string();
     let rel = mirror_path(root, name)
         .strip_prefix(root)
         .unwrap_or(&mirror_path(root, name))
@@ -177,7 +230,11 @@ pub fn verify(root: &Path, argv: &[String]) -> Result<ExitCode> {
         match argv[i].as_str() {
             "--db" => {
                 i += 1;
-                name = Some(argv.get(i).ok_or_else(|| anyhow::anyhow!("--db 缺参数"))?.clone());
+                name = Some(
+                    argv.get(i)
+                        .ok_or_else(|| anyhow::anyhow!("--db 缺参数"))?
+                        .clone(),
+                );
             }
             "--list" => list = true,
             other => bail!("未知参数：{other}"),
@@ -186,7 +243,10 @@ pub fn verify(root: &Path, argv: &[String]) -> Result<ExitCode> {
     }
     if let Some(n) = &name {
         if !is_known(n) {
-            bail!("未知库名：{n}（可用：{}）", SCOPE.iter().map(|(x, _)| *x).collect::<Vec<_>>().join(", "));
+            bail!(
+                "未知库名：{n}（可用：{}）",
+                SCOPE.iter().map(|(x, _)| *x).collect::<Vec<_>>().join(", ")
+            );
         }
     }
     if list {
@@ -290,13 +350,26 @@ fn cmd_list(root: &Path) -> Result<ExitCode> {
             } else {
                 let s = size_mb(&src);
                 let stale = fs::metadata(&dst)?.modified()? < fs::metadata(&src)?.modified()?;
-                (s, d, mt, if stale { "过期（源已更新）" } else { "最新" }.to_string())
+                (
+                    s,
+                    d,
+                    mt,
+                    if stale {
+                        "过期（源已更新）"
+                    } else {
+                        "最新"
+                    }
+                    .to_string(),
+                )
             }
         } else {
             let s = if src.exists() { size_mb(&src) } else { -1.0 };
             (s, -1.0, "-".to_string(), "未建立".to_string())
         };
-        println!("{:<18} {:>10.1} {:>10.1} {:>12} {}", name, s_mb, d_mb, mtime, status);
+        println!(
+            "{:<18} {:>10.1} {:>10.1} {:>12} {}",
+            name, s_mb, d_mb, mtime, status
+        );
     }
     Ok(ExitCode::SUCCESS)
 }
@@ -310,7 +383,11 @@ pub fn optimize(root: &Path, argv: &[String]) -> Result<ExitCode> {
         match argv[i].as_str() {
             "--db" => {
                 i += 1;
-                name = Some(argv.get(i).ok_or_else(|| anyhow::anyhow!("--db 缺参数"))?.clone());
+                name = Some(
+                    argv.get(i)
+                        .ok_or_else(|| anyhow::anyhow!("--db 缺参数"))?
+                        .clone(),
+                );
             }
             other => bail!("未知参数：{other}"),
         }
@@ -340,7 +417,10 @@ fn optimize_one(root: &Path, name: &str) -> Result<()> {
     }
     let src = src_path(root, name);
     if !src.exists() && manifest_path(root, name).exists() {
-        println!("[归档态] {} SQLite 源已归档，--optimize 直接作用于 DuckDB 主库", name);
+        println!(
+            "[归档态] {} SQLite 源已归档，--optimize 直接作用于 DuckDB 主库",
+            name
+        );
     }
     let before = size_mb(&dst);
     let t0 = std::time::Instant::now();

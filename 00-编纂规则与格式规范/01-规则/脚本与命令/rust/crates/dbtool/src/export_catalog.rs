@@ -65,21 +65,30 @@ pub fn run(root: &Path, check: bool) -> Result<ExitCode> {
         if !ok_p {
             println!(
                 "persons 段漂移：盘上 {} vs 派生 {}",
-                old.get("persons").and_then(|v| v.as_array()).map(|a| a.len()).unwrap_or(0),
+                old.get("persons")
+                    .and_then(|v| v.as_array())
+                    .map(|a| a.len())
+                    .unwrap_or(0),
                 persons.len()
             );
         }
         if !ok_r {
             println!(
                 "refs 段漂移：盘上 {} vs 派生 {}（跑 dbtool export-catalog 重派生）",
-                old.get("refs").and_then(|v| v.as_object()).map(|m| m.len()).unwrap_or(0),
+                old.get("refs")
+                    .and_then(|v| v.as_object())
+                    .map(|m| m.len())
+                    .unwrap_or(0),
                 refs.len()
             );
         }
         return Ok(ExitCode::from(1));
     }
 
-    let version = chrono::Local::now().date_naive().format("%Y-%m-%d").to_string();
+    let version = chrono::Local::now()
+        .date_naive()
+        .format("%Y-%m-%d")
+        .to_string();
     let schema = old
         .get("$schema")
         .and_then(|v| v.as_str())
@@ -189,7 +198,11 @@ fn derive_refs(root: &Path, old: &Value) -> Result<Vec<(String, String)>> {
     ids.sort_unstable();
     ids.dedup();
 
-    let old_refs = old.get("refs").and_then(|v| v.as_object()).cloned().unwrap_or_default();
+    let old_refs = old
+        .get("refs")
+        .and_then(|v| v.as_object())
+        .cloned()
+        .unwrap_or_default();
     let ft_db = root.join(REF_FT_REL);
     let mut unfixed: Vec<String> = Vec::new();
     let mut out: Vec<(String, String)> = Vec::new();

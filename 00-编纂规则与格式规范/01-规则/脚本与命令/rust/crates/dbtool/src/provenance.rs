@@ -82,9 +82,7 @@ fn q_rows(db: &Path, sql: &str) -> Result<Vec<Row>> {
 fn schema_missing(db: &Path) -> Result<Vec<String>> {
     let rows = q_rows(
         db,
-        &format!(
-            "SELECT column_name FROM information_schema.columns WHERE table_name = '{TABLE}'"
-        ),
+        &format!("SELECT column_name FROM information_schema.columns WHERE table_name = '{TABLE}'"),
     )?;
     let have: Vec<String> = rows.iter().map(|r| r.s("column_name")).collect();
     Ok(COLS
@@ -163,9 +161,7 @@ fn metrics(db: &Path, cutoff: &str) -> Result<Metrics> {
     );
     let d5 = q_rows(
         db,
-        &format!(
-            "SELECT COUNT(*) AS g, COALESCE(SUM(c),0) AS r FROM ({sub})"
-        ),
+        &format!("SELECT COUNT(*) AS g, COALESCE(SUM(c),0) AS r FROM ({sub})"),
     )?;
     if let Some(r) = d5.first() {
         m.d5_groups = r.i("g");
@@ -181,7 +177,12 @@ fn metrics(db: &Path, cutoff: &str) -> Result<Metrics> {
     Ok(m)
 }
 
-pub fn run(root: &Path, db_arg: Option<&str>, cutoff_arg: Option<&str>, selftest: bool) -> Result<u8> {
+pub fn run(
+    root: &Path,
+    db_arg: Option<&str>,
+    cutoff_arg: Option<&str>,
+    selftest: bool,
+) -> Result<u8> {
     if selftest {
         return selftest_run();
     }
@@ -357,7 +358,11 @@ pub fn run(root: &Path, db_arg: Option<&str>, cutoff_arg: Option<&str>, selftest
                 r.i("c"),
                 r.s("mn"),
                 r.s("mx"),
-                if r.i("post") == 1 { "（裁定后）" } else { "" }
+                if r.i("post") == 1 {
+                    "（裁定后）"
+                } else {
+                    ""
+                }
             );
         }
     }
@@ -424,7 +429,10 @@ fn selftest_run() -> Result<u8> {
         fails.push(format!("D2a 应报 2 行裁定前存量空 id，实得 {}", m.legacy));
     }
     if m.post != 1 {
-        fails.push(format!("D2b 应报 1 行裁定后空 id（应 FAIL），实得 {}", m.post));
+        fails.push(format!(
+            "D2b 应报 1 行裁定后空 id（应 FAIL），实得 {}",
+            m.post
+        ));
     }
     if m.null_source != 1 {
         fails.push(format!("D3 应报 1 行 source_id 空，实得 {}", m.null_source));

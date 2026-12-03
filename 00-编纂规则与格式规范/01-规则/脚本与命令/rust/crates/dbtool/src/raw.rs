@@ -1073,7 +1073,8 @@ fn prepare_sql(cols: &[String], history: bool) -> String {
     sql
 }
 
-fn run_prepare(db: &Path, apply: bool) -> Result<()> {    let cols = column_names(db, "raw_source")?;
+fn run_prepare(db: &Path, apply: bool) -> Result<()> {
+    let cols = column_names(db, "raw_source")?;
     let history = table_exists(db, "raw_source_history")?;
     let body = prepare_sql(&cols, history);
     let sql = format!(
@@ -1117,10 +1118,7 @@ fn parse_sets(sets: &[String]) -> Result<Vec<(String, String)>> {
             .split_once('=')
             .with_context(|| format!("--set 需 field=value：{item}"))?;
         if !MUTABLE_FIELDS.contains(&k) {
-            bail!(
-                "字段不在白名单：{k}（允许：{}）",
-                MUTABLE_FIELDS.join("、")
-            );
+            bail!("字段不在白名单：{k}（允许：{}）", MUTABLE_FIELDS.join("、"));
         }
         out.push((k.to_string(), v.to_string()));
     }
@@ -1301,7 +1299,9 @@ fn run_reingest(
     ));
     sql.push_str("COMMIT;\n");
     if !apply {
-        println!("[reingest] dry-run：{source_id} → revision {revision}，text_hash {old_text:?} → {new_text}\n{sql}");
+        println!(
+            "[reingest] dry-run：{source_id} → revision {revision}，text_hash {old_text:?} → {new_text}\n{sql}"
+        );
         return Ok(());
     }
     run_sql_stdin(&sql, false).with_context(|| "raw reingest 执行失败")?;
@@ -1455,15 +1455,7 @@ pub fn run(root: &Path, cmd: Cmd) -> Result<()> {
             db,
         } => {
             let db = claims_path(root, db.as_ref());
-            run_rollback(
-                apply,
-                &source_id,
-                to_revision,
-                &reason,
-                &actor,
-                &batch,
-                &db,
-            )
+            run_rollback(apply, &source_id, to_revision, &reason, &actor, &batch, &db)
         }
     }
 }

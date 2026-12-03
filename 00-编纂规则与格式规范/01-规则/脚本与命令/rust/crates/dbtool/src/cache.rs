@@ -51,8 +51,8 @@ fn budget_path(root: &Path) -> PathBuf {
 
 pub fn load_budget(root: &Path) -> Result<Budget> {
     let p = budget_path(root);
-    let text = fs::read_to_string(&p)
-        .with_context(|| format!("读不到预算文件：{}", p.display()))?;
+    let text =
+        fs::read_to_string(&p).with_context(|| format!("读不到预算文件：{}", p.display()))?;
     let mut total_mb = None;
     let mut debug_mb = None;
     let mut release_bin_mb = None;
@@ -108,7 +108,11 @@ pub fn target_entries(target: &Path) -> Vec<(String, u64)> {
     for e in rd.filter_map(|e| e.ok()) {
         let name = e.file_name().to_string_lossy().to_string();
         let p = e.path();
-        let size = if p.is_dir() { dir_size(&p) } else { e.metadata().map(|m| m.len()).unwrap_or(0) };
+        let size = if p.is_dir() {
+            dir_size(&p)
+        } else {
+            e.metadata().map(|m| m.len()).unwrap_or(0)
+        };
         out.push((name, size));
     }
     out.sort();
@@ -238,10 +242,18 @@ pub fn run_check(root: &Path, as_json: bool) -> Result<i32> {
         } else {
             let mut why = Vec::new();
             if total_fail {
-                why.push(format!("target 超预算 {:.1} > {} MB", mb(total), budget.total_mb));
+                why.push(format!(
+                    "target 超预算 {:.1} > {} MB",
+                    mb(total),
+                    budget.total_mb
+                ));
             }
             if debug_fail {
-                why.push(format!("debug 超预算 {:.1} > {} MB", mb(debug), budget.debug_mb));
+                why.push(format!(
+                    "debug 超预算 {:.1} > {} MB",
+                    mb(debug),
+                    budget.debug_mb
+                ));
             }
             if exe_fail {
                 why.push(format!(
@@ -282,7 +294,10 @@ pub fn run_clean(root: &Path, profile: &str, apply: bool) -> Result<()> {
         println!("[缓存] 指定 profile 不存在，无需清理");
         return Ok(());
     }
-    println!("== dbtool cache clean · profile={profile} · {} ==", if apply { "执行" } else { "dry-run" });
+    println!(
+        "== dbtool cache clean · profile={profile} · {} ==",
+        if apply { "执行" } else { "dry-run" }
+    );
     for p in &targets {
         println!(
             "  - 将删除 {}（{:.1} MB）",

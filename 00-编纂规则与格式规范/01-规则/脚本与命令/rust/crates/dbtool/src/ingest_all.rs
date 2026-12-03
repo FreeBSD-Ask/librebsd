@@ -12,7 +12,7 @@
 //! DB 写入走 DuckDB CLI；PDF／EPUB 文本层经 `PYTHON_EXE` 子进程，不 import duckdb。
 //! 缺 PDF／EPUB 依赖时对应格式计为「无文本/待OCR」（no_text），不中断整批，与 Python 一致。
 
-use anyhow::{bail, Context, Result};
+use anyhow::{Context, Result, bail};
 use regex::Regex;
 use serde_json::Value;
 use sha2::{Digest, Sha256};
@@ -117,12 +117,14 @@ pub fn run(root: &Path, argv: &[String]) -> Result<ExitCode> {
     let mut fail = 0usize;
     for (i, (fp, fn_, rel)) in files.iter().enumerate() {
         let low = fn_.to_lowercase();
-        let head: Vec<u8> = fs::read(fp).map(|b| {
-            let mut h = vec![0u8; 4];
-            let n = b.len().min(4);
-            h[..n].copy_from_slice(&b[..n]);
-            h
-        }).unwrap_or_default();
+        let head: Vec<u8> = fs::read(fp)
+            .map(|b| {
+                let mut h = vec![0u8; 4];
+                let n = b.len().min(4);
+                h[..n].copy_from_slice(&b[..n]);
+                h
+            })
+            .unwrap_or_default();
         if low.ends_with(".pdf") && head != b"%PDF" {
             fail += 1;
             continue;
@@ -278,12 +280,16 @@ fn parse(root: &Path, argv: &[String]) -> Result<Args> {
             }
             "--base-dir" => {
                 i += 1;
-                base_dir = PathBuf::from(argv.get(i).ok_or_else(|| anyhow::anyhow!("--base-dir 缺参数"))?);
+                base_dir = PathBuf::from(
+                    argv.get(i)
+                        .ok_or_else(|| anyhow::anyhow!("--base-dir 缺参数"))?,
+                );
             }
             "--resolve-root" => {
                 i += 1;
                 resolve_root = Some(PathBuf::from(
-                    argv.get(i).ok_or_else(|| anyhow::anyhow!("--resolve-root 缺参数"))?,
+                    argv.get(i)
+                        .ok_or_else(|| anyhow::anyhow!("--resolve-root 缺参数"))?,
                 ));
             }
             "--limit" => {
@@ -356,13 +362,26 @@ fn python_import_ok(mod_: &str) -> bool {
 
 fn load_existing(
     db: &Path,
-) -> Result<(std::collections::HashSet<String>, std::collections::HashSet<String>, std::collections::HashSet<String>)> {
-    let fns = single_col(db, "SELECT filename FROM \"references\" WHERE filename IS NOT NULL AND filename <> ''")?;
-    let paths = single_col(db, "SELECT file_path FROM \"references\" WHERE file_path IS NOT NULL AND file_path <> ''")?
-        .into_iter()
-        .map(|p| p.replace('\\', "/"))
-        .collect();
-    let shas = single_col(db, "SELECT sha256 FROM \"references\" WHERE sha256 IS NOT NULL AND sha256 <> ''")?;
+) -> Result<(
+    std::collections::HashSet<String>,
+    std::collections::HashSet<String>,
+    std::collections::HashSet<String>,
+)> {
+    let fns = single_col(
+        db,
+        "SELECT filename FROM \"references\" WHERE filename IS NOT NULL AND filename <> ''",
+    )?;
+    let paths = single_col(
+        db,
+        "SELECT file_path FROM \"references\" WHERE file_path IS NOT NULL AND file_path <> ''",
+    )?
+    .into_iter()
+    .map(|p| p.replace('\\', "/"))
+    .collect();
+    let shas = single_col(
+        db,
+        "SELECT sha256 FROM \"references\" WHERE sha256 IS NOT NULL AND sha256 <> ''",
+    )?;
     Ok((fns, paths, shas))
 }
 
@@ -370,7 +389,12 @@ fn single_col(db: &Path, sql: &str) -> Result<std::collections::HashSet<String>>
     let rows = query_rows(db, sql)?;
     let mut set = std::collections::HashSet::new();
     for r in rows {
-        if let Some(s) = r.get("filename").or_else(|| r.get("file_path")).or_else(|| r.get("sha256")).and_then(|v| v.as_str()) {
+        if let Some(s) = r
+            .get("filename")
+            .or_else(|| r.get("file_path"))
+            .or_else(|| r.get("sha256"))
+            .and_then(|v| v.as_str())
+        {
             if !s.is_empty() {
                 set.insert(s.to_string());
             }
@@ -388,7 +412,10 @@ fn collect_files(
     existing_paths: &std::collections::HashSet<String>,
 ) -> Vec<(PathBuf, String, String)> {
     let mut files: Vec<(PathBuf, String, String)> = Vec::new();
-    for entry in WalkDir::new(base_dir).into_iter().filter_entry(|e| !is_skipped_dir(e)) {
+    for entry in WalkDir::new(base_dir)
+        .into_iter()
+        .filter_entry(|e| !is_skipped_dir(e))
+    {
         let entry = match entry {
             Ok(e) => e,
             Err(_) => continue,
@@ -419,7 +446,12 @@ fn collect_files(
 }
 
 fn is_skipped_dir(entry: &walkdir::DirEntry) -> bool {
-    entry.file_type().is_dir() && entry.file_name().to_str().map(|n| SKIP_DIRS.contains(&n)).unwrap_or(false)
+    entry.file_type().is_dir()
+        && entry
+            .file_name()
+            .to_str()
+            .map(|n| SKIP_DIRS.contains(&n))
+            .unwrap_or(false)
 }
 
 fn rel_to(p: &Path, base_ref: &Path) -> String {
@@ -440,7 +472,11 @@ fn extract_text(fp: &Path, low: &str) -> Result<Option<(String, &'static str)>> 
             None
         });
     }
-    if low.ends_with(".md") || low.ends_with(".txt") || low.ends_with(".srt") || low.ends_with(".vtt") {
+    if low.ends_with(".md")
+        || low.ends_with(".txt")
+        || low.ends_with(".srt")
+        || low.ends_with(".vtt")
+    {
         // 与 Python 一致：入库存**未 trim** 的原文，仅用 trim 后的长度过阈值。
         let text = read_text_ignore(fp)?;
         return Ok(if text.trim().chars().count() > MIN_TEXT {
@@ -696,7 +732,8 @@ mod tests {
 
     #[test]
     fn para_split_matches_python_behavior() {
-        let p = para_split("a\n\nb\n\nthis is a long paragraph that exceeds forty characters in total");
+        let p =
+            para_split("a\n\nb\n\nthis is a long paragraph that exceeds forty characters in total");
         assert_eq!(p[0], "a");
         assert_eq!(p[1], "b");
         assert_eq!(p.len(), 3);
@@ -704,7 +741,9 @@ mod tests {
 
     #[test]
     fn extract_html_text_strips_blocks_and_tags() {
-        let t = extract_html_text("<html><script>var x=1;</script><style>a{}</style><p>hello  world</p></html>");
+        let t = extract_html_text(
+            "<html><script>var x=1;</script><style>a{}</style><p>hello  world</p></html>",
+        );
         assert_eq!(t, "hello world");
     }
 

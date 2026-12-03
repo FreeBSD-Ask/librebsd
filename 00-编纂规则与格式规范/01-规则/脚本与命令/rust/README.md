@@ -20,9 +20,14 @@ cargo test --workspace
 ```text
 cargo clean --profile dev
 cargo clean -p dbtool
+dbtool cache check
+dbtool gc
+dbtool gc --apply
 ```
 
 - 每批结束清理 `target/debug`；需要保留调试目标时，在任务记录登记原因、占用与清理时点。
+- `dbtool cache check`：只读比对 `cache-budget.txt`，超限 exit 1，输出分档明细。
+- `dbtool gc`：可再生垃圾分类扫描（缺省 dry-run）；`--apply` 才删除，白名单正向（`rust/target/{release,debug}`、`script/**/target`、`*.dSYM`、`*.pdb`、`__pycache__`、`rust/target/**/*.tmp`），删前校验路径在仓库根内且不命中禁删前缀，遇占用逐项 SKIP；旁路副本与临时残留仍归既有第三十六／四十件门禁。
 - 临时演练 target（如 `script/.../target`）应在收口前删除，不留在项目树内。
 - 全局 Cargo registry 属用户级缓存，只报告体积，不纳入项目清理。
 
@@ -30,12 +35,14 @@ cargo clean -p dbtool
 
 | 项 | 预算 |
 | -- | ---- |
-| 本批结束 `target/` | ≤500 MB |
-| release 二进制 | ≤10 MB |
-| `target/debug` | 0 或登记例外 |
+| 本批结束 `target/` | ≤400 MB（`cache-budget.txt` 的 `total_mb`） |
+| `target/debug` | 0（`debug_mb`） |
+| release 二进制 | ≤10 MB（`release_bin_mb`） |
+| SBOM 缓存 | ≤16 MB（`sbom_mb`，预留键） |
+| 文档构建缓存 | ≤64 MB（`docs_mb`，预留键） |
 | `target/` 入库 | 0 |
 
-**本批实测（2026-12-01）**：`cargo clean --profile dev` 清 938.7 MiB；重建后 `target/` 393 MB（release 279 MB、debug 0）、`dbtool.exe` 2.4 MB、`dbtool-lock.exe` 821 KB，均低于预算。
+**最近实测（2026-12-03）**：`dbtool cache check` 报 target 646.7 MB（release 396.2、debug 250.5）、`dbtool.exe` 3.43 MB；总量与 debug 超预算，处置为 `dbtool gc --apply` 或 `dbtool cache clean --profile dev --apply`。
 
 ## 四、测量
 
@@ -52,3 +59,13 @@ ls target/release/dbtool.exe
 
 - 长时调试、性能剖析需要完整 debug 信息时，可临时改回 `debug=2`，但应在同批恢复 `debug=0` 并清理。
 - 依赖升级导致 release 体积突增时，先审计新增依赖，再决定是否接受。
+
+## 六、工具与标准指针
+
+| 项 | 位置 | 口径 |
+| -- | ---- | ---- |
+| 标准版本单点声明 | `engineering-standards.txt` | OSPS／SLSA／SPDX 等版本与来源；换版走 ADR |
+| 依赖与许可证政策 | `deny.toml` | `cargo deny check` 四节（advisories／licenses／bans／sources） |
+| 供应链审计 | `supply-chain/` | cargo-vet `config.toml`＋`audits.toml` |
+| 缓存预算自检 | `dbtool cache check` | 只读比对 `cache-budget.txt`，超限 exit 1 |
+| 可再生垃圾清理 | `dbtool gc` | 缺省 dry-run；白名单见 §二，`--apply` 才删除 |
