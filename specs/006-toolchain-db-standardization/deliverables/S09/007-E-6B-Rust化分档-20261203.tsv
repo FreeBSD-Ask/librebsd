@@ -1,6 +1,6 @@
 path	type	lifecycle	db_class	duckdb_import	dbtool_equiv	action	batch	note
 00-编纂规则与格式规范/01-规则/脚本与命令/README.md	md	resource	N	N		no-op	S09	资源件，不适用 Rust 化
-00-编纂规则与格式规范/01-规则/脚本与命令/_longline_status.py	py	experimental	A	Y	longline-status（待实现）	port	B1	007-D §2.3 A 类唯一余项；另一代理 Rust 化中，本批不改
+00-编纂规则与格式规范/01-规则/脚本与命令/_longline_status.py	py	retired	A	Y	longline-status	retire	B1	2026-12-03 已由 dbtool longline-status 完整替代并删除 Python；parity 见 E5-9
 00-编纂规则与格式规范/01-规则/脚本与命令/_outline_common.py	py	experimental	N	N		port	B3	experimental（判据缺：selftest）
 00-编纂规则与格式规范/01-规则/脚本与命令/annotate_tree_notes.py	py	experimental	N	N		port	B3	experimental（判据缺：selftest）
 00-编纂规则与格式规范/01-规则/脚本与命令/apply_fixes.py	py	stable	N	N		port	B2	stable 固定脚本

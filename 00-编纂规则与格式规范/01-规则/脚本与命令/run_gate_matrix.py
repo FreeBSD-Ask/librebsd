@@ -42,7 +42,7 @@ def p(name):
 GATES = [
     # ---- G1 常备五件 ----
     ("standing_sync_baseline", "G1", [PY, p("sync_refactor2026_baseline.py"), "--check"], REPO, 480),
-    ("standing_longline", "G1", [PY, p("_longline_status.py"), "--check"], REPO, 480),
+    ("standing_longline", "G1", [DBTOOL, "longline-status", "--check"], REPO, 480),
     ("standing_gate_registry", "G1", [PY, p("audit_gate_registry.py")], REPO, 480),
     ("standing_sidecar", "G1", [PY, p("audit_sidecar_backup.py")], REPO, 1800),
     ("standing_rule_dup", "G1", [PY, p("audit_rule_dup.py")], REPO, 480),
@@ -97,7 +97,7 @@ GATES = [
     ("db_health", "G6", [DBTOOL, "db-report"], REPO, 480),
     ("folder_db_integrity", "G6", [PY, p("audit_folder_db_integrity.py"), "--all", "--dry-run"], REPO, 900),
     ("provenance_dupes", "G6", [DBTOOL, "provenance"], REPO, 480),
-    ("claimdb_guard", "G6", [PY, p("claimdb_guard.py"), "--db", "historical_claims"], REPO, 480),
+    ("claimdb_guard", "G6", [DBTOOL, "audit", "guard", "--db", "historical_claims"], REPO, 480),
     ("person_bio_integrity", "G6", [DBTOOL, "person-bio"], REPO, 480),
     # ---- G7 复核套件与浏览器回归 ----
     ("scan_invisible", "G7", [PY, p("scan_md_invisible.py")], REPO, 1800),

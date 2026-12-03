@@ -1,5 +1,32 @@
 path	ext	bytes	as_of	date_asof	date_source	age_days	ttl	tracked	purpose
 script/_008_alloy_summary.py	.py	2634	2026-12-03	2026-12-02	mtime-suspect	-1	unknown	false	一次性汇总 Alloy 收据（008 公理化计算）。临时工具：script/ 不入库。
+script/_e6_f_backup.py	.py	2215	2026-12-03	2026-12-03	mtime-suspect	-1	unknown	false	E-6 缺口 A：freebsd_mail_core 类型化前专项正式备份（tar.gz + json 清单）。
+script/_e6_f_base.sql	.sql	2791	2026-12-03	2026-12-03	mtime-suspect	-1	unknown	false	
+script/_e6_f_base2.sql	.sql	757	2026-12-03	2026-12-03	mtime-suspect	-1	unknown	false	
+script/_e6_f_base3.sql	.sql	705	2026-12-03	2026-12-03	mtime-suspect	-1	unknown	false	
+script/_e6_f_base4.sql	.sql	867	2026-12-03	2026-12-03	mtime-suspect	-1	unknown	false	
+script/_e6_f_base5.sql	.sql	403	2026-12-03	2026-12-03	mtime-suspect	-1	unknown	false	
+script/_e6_f_export.sql	.sql	78	2026-12-03	2026-12-03	mtime-suspect	-1	unknown	false	
+script/_e6_f_import.sql	.sql	151	2026-12-03	2026-12-03	mtime-suspect	-1	unknown	false	
+script/_e6_f_verify.sql	.sql	1814	2026-12-03	2026-12-03	mtime-suspect	-1	unknown	false	
+script/_e6_f_y100.py	.py	5569	2026-12-03	2026-12-03	mtime-suspect	-1	unknown	false	E-6 缺口 A：year=100 的 99 行原始 mbox 回核与处置决策。
+script/_e6_f_y100_export.sql	.sql	558	2026-12-03	2026-12-03	mtime-suspect	-1	unknown	false	
+script/_e6_f_y100_update.sql	.sql	13382	2026-12-03	2026-12-03	mtime-suspect	-1	unknown	false	
+script/_fts_a.sql	.sql	235	2026-12-03	2026-12-03	mtime-suspect	-1	unknown	false	
+script/_fts_b.sql	.sql	424	2026-12-03	2026-12-03	mtime-suspect	-1	unknown	false	
+script/_fts_check_body.sql	.sql	431	2026-12-03	2026-12-03	mtime-suspect	-1	unknown	false	
+script/_fts_postcheck.sql	.sql	586	2026-12-03	2026-12-03	mtime-suspect	-1	unknown	false	
+script/_fts_probe.sql	.sql	535	2026-12-03	2026-12-03	mtime-suspect	-1	unknown	false	
+script/_fts_probe100k.sql	.sql	577	2026-12-03	2026-12-03	mtime-suspect	-1	unknown	false	
+script/_fts_probe_bsd.sql	.sql	349	2026-12-03	2026-12-03	mtime-suspect	-1	unknown	false	
+script/_fts_run.py	.py	1700	2026-12-03	2026-12-03	mtime-suspect	-1	unknown	false	FTS build runner: run a DuckDB CLI script against a DB with a hard wall-clock ti
+script/_fts_samples_linux_a.sql	.sql	524	2026-12-03	2026-12-03	mtime-suspect	-1	unknown	false	
+script/_fts_samples_linux_b.sql	.sql	508	2026-12-03	2026-12-03	mtime-suspect	-1	unknown	false	
+script/_fts_samples_netbsd.sql	.sql	502	2026-12-03	2026-12-03	mtime-suspect	-1	unknown	false	
+script/_fts_sizes.sql	.sql	277	2026-12-03	2026-12-03	mtime-suspect	-1	unknown	false	
+script/_fts_storage.sql	.sql	856	2026-12-03	2026-12-03	mtime-suspect	-1	unknown	false	
+script/_fts_syntax_test.sql	.sql	925	2026-12-03	2026-12-03	mtime-suspect	-1	unknown	false	
+script/_fts_verify_linux.sql	.sql	797	2026-12-03	2026-12-03	mtime-suspect	-1	unknown	false	
 script/backup_cleanup_20261202.py	.py	3480	2026-12-03	2026-12-02	filename	1	fresh	false	12-数据库备份 标准档清理（2026-12-02，ykla 明示）。
 script/changelog_3752.sql	.sql	1686	2026-12-03	2026-12-02	content	1	fresh	false	
 script/changelog_3753.sql	.sql	1405	2026-12-03	2026-12-02	content	1	fresh	false	

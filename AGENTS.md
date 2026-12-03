@@ -30,9 +30,9 @@
 
 它汇总全项目 **20 条长线**的**状态 / 权威源（唯一真值）/ 续跑入口 / 健康检查**。已收官线（`CLOSED`／收官／一次性完成）的登记层内容已拆分归档至 [长线任务归档总登记表/](01-项目管理/01-编纂规划与报告归档/长线任务归档总登记表/index.md)（按任务分目录；归档口径与操作规则见 `任务轮替与归档规则.md`），总登记表对应节仅存指针。§十五 变更记录**只保留近三日窗口**：更早条目已轮替至 [长线任务归档总登记表/07-登记表变更记录轮替/](01-项目管理/01-编纂规划与报告归档/长线任务归档总登记表/07-登记表变更记录轮替/index.md)，永久变更记录的唯一载体是 `01-项目管理/00-变更记录/changelog.duckdb`（轮替口径见 `任务轮替与归档规则.md` §三之一）。在推线的**已闭环批次逐批流水**（“`XX_bNNN 已全链闭环`”一类历史叙述）已按任务分别轮替至 08—11 四个分册（mail2d H1／H2／H3／H4），总登记表 §三 子线只留当前状态、下一站、真值源、续跑入口与跨批教训（轮替口径见 `任务轮替与归档规则.md` §三之二）。
 
-- **校验**：`"C:/Program Files/Python315/python.exe" 00-编纂规则与格式规范/01-规则/脚本与命令/_longline_status.py --check`（exit 1 = 数值不一致或权威源缺失）。
-- **刷新**：`… --write-block` 重写内嵌机读块（唯一写操作：写前备份、写后断言块外内容逐字节未变、内容不变则不写盘）。
-- **总进度**：`… --progress`（**分档口径**，不提供单一数字：消息口径被 mail2d 主导、等权口径被已收官小线抬高；见登记表 §十六）。
+- **校验**：`00-编纂规则与格式规范/01-规则/脚本与命令/rust/target/release/dbtool.exe longline-status --check`（exit 1 = 数值不一致或权威源缺失）。
+- **刷新**：`… longline-status --write-block` 重写内嵌机读块（唯一写操作：写前零副本并打印 SHA-256／字节数、写后断言块外内容逐字节未变、内容不变则不写盘）。
+- **总进度**：`… longline-status --progress`（**分档口径**，不提供单一数字：消息口径被 mail2d 主导、等权口径被已收官小线抬高；见登记表 §十六）。
 - **原则**：登记表是**派生视图**，数字一律由各线权威源派生；与权威源冲突时**以权威源为准**。
 - **纪律**：诊断写权限绝不可对真实登记表试 `'w'` 或截断写（2026-10-15 实测本表一度被清零），应在沙箱副本上做。
 
@@ -223,7 +223,7 @@
 | 新任务准入、复核、收口与台账轮替 | `audit_task_lifecycle.py` | `工程实践规则.md`“任务强制审计、复核与轮替”（L1—L12） | 第三十二件 |
 | 改动闸面内 `.md` 文件 | `audit_markdown_lint.py` | `流程规则/06-门禁体系.md`“文档格式门禁” | 第十件 |
 | 目录页结构或计数变动 | `sync_refactor2026_baseline.py --check` | `流程规则/05-目录页与重构2026.md`“重构大纲目录口径同步规则” | 口径同步 |
-| **常备（每批必跑，不涉改动亦跑）** | `sync_refactor2026_baseline.py --check`＋`_longline_status.py --check`＋`audit_gate_registry.py`＋`audit_sidecar_backup.py`＋`audit_rule_dup.py`＋`audit_spec_pairing.py --check` | `流程规则/05-目录页与重构2026.md`“重构大纲目录口径同步规则”“门禁体系元门禁”“旁路备份残留扫描门禁”；`任务轮替与归档规则.md`；`流程规则/11-治理与体例裁定.md`“规则语料单一落点与去重规则”；`工程实践规则.md`§13（第四十九件 N1—N7） | 口径同步·长线·元门禁·旁路备份·语料去重·第四十九件 |
+| **常备（每批必跑，不涉改动亦跑）** | `sync_refactor2026_baseline.py --check`＋`dbtool longline-status --check`＋`audit_gate_registry.py`＋`audit_sidecar_backup.py`＋`audit_rule_dup.py`＋`audit_spec_pairing.py --check` | `流程规则/05-目录页与重构2026.md`“重构大纲目录口径同步规则”“门禁体系元门禁”“旁路备份残留扫描门禁”；`任务轮替与归档规则.md`；`流程规则/11-治理与体例裁定.md`“规则语料单一落点与去重规则”；`工程实践规则.md`§13（第四十九件 N1—N7） | 口径同步·长线·元门禁·旁路备份·语料去重·第四十九件 |
 
 **件次索引**（判据正文见 `流程规则/00-索引.md` 同名小节）：第五件＝目录页交叉引用门禁（`xref_audit.py`）｜第六件＝大纲注入块证据等级门禁｜第七件＝目录页结构自检门禁｜第八件＝目录页四层解耦与装配｜第九件＝目录页页面资产层完整性门禁｜第十件＝文档格式门禁｜第十一件＝目录页服务器契约门禁｜第十二件＝目录页结构负向自检（`tests/tri_structure_negtest.py`）｜第十三件＝目录页测试夹具新鲜度门禁｜第十四件＝分工注四判据门禁（`audit_note_xref.py`）｜第十五件＝人物库语义完整性门禁｜第十六件＝门禁体系元门禁｜第十七件＝改号同源守卫｜第十八件＝页面版本号递增兜底门禁｜第十九件＝锚解析审计门禁｜第二十件＝重构静默丢失守卫｜第二十二件＝目录页无障碍自动化门禁｜第二十三件＝目录页行为源块作用域门禁｜第二十四件＝全库 Markdown 直角引号清零门禁（`audit_md_quote_glyphs.py`）｜第二十八件＝Markdown 加粗空格门禁（`audit_md_bold_spacing.py`）｜第二十九件＝工程实践基线门禁（`audit_engineering_practice.py`）｜第三十二件＝任务强制审计、复核与轮替门禁（`audit_task_lifecycle.py`）｜第三十三件＝成对锚配平门禁（`audit_anchor_pairs.py`）｜第三十四件＝BEGIN/END 章内配对门禁（`audit_anchor_pair_order.py`）｜第三十五件＝大纲重复锚与重复块门禁（`audit_outline_dup.py`）｜第三十六件＝旁路备份残留扫描门禁（`audit_sidecar_backup.py`）｜第三十七件＝大纲落地一致性门禁（`audit_outline_landing.py`）｜第三十八件＝小节设计台账一致性门禁（`audit_subsection_design.py`；Task 5.4a，ADR-0020）｜第三十九件＝小节标题一致性与证据完整性门禁（`audit_title_consistency.py`）｜第四十一件＝题名术语形态门禁（`audit_title_term_forms.py`）｜第四十二件＝规则语料单一落点与去重门禁（`audit_rule_dup.py`）｜第四十三件＝DOC_MINE 补证链门禁（`dbtool audit-supplement-chain`，D1—D6）｜第四十五件＝条文用语门禁（`audit_rule_modality.py`）｜第四十六件＝里程碑标签台账门禁（`audit_tag_ledger.py`）｜第四十七件＝任务书—specs 绑定校验门禁（`audit_task_spec_binding.py`）｜第四十八件＝全局工具表校验门禁（`audit_tool_registry.py`，B1—B11）｜第四十九件＝建议书—specs 四件套配对与三位编号门禁（`audit_spec_pairing.py`，N1—N7）｜第五十件＝Rust 禁用 unsafe 门禁（`audit_rust_unsafe.py`，U1—U3）。
 

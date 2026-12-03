@@ -21,6 +21,7 @@ mod fixture_check;
 mod fill_fulltext;
 mod ingest_all;
 mod lock;
+mod longline_status;
 mod migrate;
 mod paths;
 mod person_bio;
@@ -315,6 +316,30 @@ enum Cmd {
         /// 判据非空自检
         #[arg(long)]
         selftest: bool,
+    },
+    /// 长线任务总表：派生／校验／刷新登记表机读块（替代 _longline_status.py）
+    LonglineStatus {
+        /// 追加各线自带只读状态命令
+        #[arg(long)]
+        deep: bool,
+        /// 同结构 JSON 输出
+        #[arg(long)]
+        json: bool,
+        /// 打印可粘贴进登记表的机读块
+        #[arg(long = "emit-block")]
+        emit_block: bool,
+        /// 仅刷新登记表内机读块（唯一写操作）
+        #[arg(long = "write-block")]
+        write_block: bool,
+        /// 与登记表内嵌块比对，exit 1=不一致
+        #[arg(long)]
+        check: bool,
+        /// 全项目总进度（分档口径）
+        #[arg(long)]
+        progress: bool,
+        /// 机读块生成时间允许的最大天数
+        #[arg(long = "max-age-days", default_value_t = 7)]
+        max_age_days: i64,
     },
 }
 
@@ -652,6 +677,26 @@ fn run(cli: Cli) -> Result<ExitCode> {
             }
             audit_mail2d_batch::run(&root, &a)
         }
+        Cmd::LonglineStatus {
+            deep,
+            json,
+            emit_block,
+            write_block,
+            check,
+            progress,
+            max_age_days,
+        } => longline_status::run(
+            &root,
+            longline_status::Args {
+                deep,
+                json,
+                emit_block,
+                write_block,
+                check,
+                progress,
+                max_age_days,
+            },
+        ),
     }
 }
 
