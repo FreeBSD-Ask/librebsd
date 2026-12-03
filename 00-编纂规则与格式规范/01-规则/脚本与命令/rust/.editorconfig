@@ -1,0 +1,18 @@
+# EditorConfig（Rust workspace 子树）
+# 说明：仓库根暂无 .editorconfig；本文件只为 rust/ 子树给出编码与缩进基线，
+#       避免与根目录“禁止新建路径”红线冲突（根级 .editorconfig 需 ykla 明示后再立）。
+# 与 AGENTS.md 一致：UTF-8 无 BOM、LF。
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+[*.{toml,md,txt,yml,yaml,json}]
+indent_size = 2
+
+[Makefile]
+indent_style = tab

@@ -5,7 +5,7 @@ members = ["crates/dbtool", "crates/db-gates", "crates/waterlock"]
 [workspace.package]
 edition = "2024"
 rust-version = "1.85"
-license = "MIT"
+license = "BSD-2-Clause"
 
 [workspace.lints.rust]
 unsafe_code = "forbid"

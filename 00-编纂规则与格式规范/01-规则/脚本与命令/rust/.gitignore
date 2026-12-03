@@ -1,2 +1,10 @@
+# Rust workspace 产物排除（ADR-0027 补充；原 `/target`、`.mimosa/` 保留）
 /target
 .mimosa/
+
+# Windows 调试符号与 macOS dSYM（构建产物，不入库）
+*.pdb
+*.dSYM/
+
+# 本地 SBOM 输出（CI 产物入 artifact，不入库；本地生成同样排除）
+/sbom/

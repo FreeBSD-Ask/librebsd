@@ -1,0 +1,9 @@
+# cargo-vet 审计记录（本仓库自有审计结论）
+# 依据：ADR-0027；配置见同目录 config.toml。
+# 现状：空审计表。本机未装 cargo-vet，且未执行任何人工审计，故此处不得写入任何结论。
+# 写入纪律：
+#   - 只能由真实审计（`cargo vet certify` 或人工审计记录）产生条目；
+#   - 每条须含 who／criteria／delta／notes（cargo-vet 规范字段），不得编造；
+#   - 第三方公开审计经 imports 引入，不抄写进本文件。
+
+[audits]

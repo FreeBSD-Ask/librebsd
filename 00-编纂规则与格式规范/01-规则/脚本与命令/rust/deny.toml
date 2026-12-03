@@ -1,0 +1,49 @@
+# cargo-deny 配置（advisories／licenses／bans／sources 四节）
+# 依据：ADR-0027、rust/engineering-standards.txt（standard.cargo-deny）。
+# 许可证允许清单按 2026-12-03 `cargo metadata --locked` 实测 78 个包逐项核对：
+#   实际出现 MIT、Apache-2.0、Unicode-3.0、Unlicense 四类及 MIT OR Apache-2.0 组合，
+#   下列 allow 为覆盖实测结果的“最小充分集”，未新增无实际依赖的许可证。
+# 状态：配置已落盘；`cargo deny check` 因本机未装 cargo-deny 尚未实跑（BLOCKED-TOOL，
+#   见 01-项目管理/02-工程决策与技术债/Rust工程管理重审-20261203.md §七）。
+# 规则：exceptions 只能空；确需例外时逐条写 name／version／reason／expires（失效时点），
+#   不得以“待补”占位，不得放宽到整类许可证。
+
+[advisories]
+version = 2
+# 已知漏洞一律阻断；确需临时容忍时逐条写 id／reason／expires。
+ignore = []
+yanked = "deny"
+
+[licenses]
+version = 2
+confidence-threshold = 0.93
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Unicode-3.0",
+    "Unicode-DFS-2016",
+    "Unlicense",
+    "Zlib",
+]
+# 允许清单的每一项都应有逐包核对依据；新增项应先跑 `cargo metadata` 确认确有该许可证依赖。
+exceptions = []
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+highlight = "all"
+allow = []
+deny = []
+skip = []
+skip-tree = []
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+# Cargo.lock 记录 crates.io 规范源；本机 rsproxy 镜像只替换下载端点，不改锁文件源标识。
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []

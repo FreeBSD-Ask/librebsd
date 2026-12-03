@@ -1,0 +1,74 @@
+# Rust 工程标准基线（唯一机读源）
+# 用途：本文件是 Rust 工程标准／工具版本／供应链基线的单点声明；换版一律先走 ADR 并记录差异。
+# 格式：key=value，# 开头为注释；值内可含空格与括号，不做引号包裹。
+# 落定：ADR-0027（2026-12-03）；维护：007-E-6 任务 A 工作组。
+# 实测环境：Windows，PowerShell 7，rustup 1.29.3；cargo 源经本机 rsproxy 镜像（不入仓库）。
+
+schema_version=1
+updated=2026-12-03
+
+# ── 工具链（实测，2026-12-03） ────────────────────────────────────────────
+toolchain.channel=stable
+toolchain.rustc=1.100.1 (20ddd0171 2026-11-25)
+toolchain.cargo=1.100.1 (3acc79c0c 2026-11-05)
+toolchain.rustfmt=1.11.0-stable (20ddd01716 2026-11-25)
+toolchain.clippy=0.1.100 (20ddd01716 2026-11-25)
+toolchain.rustup=1.29.3 (edbc831ce 2026-11-02)
+toolchain.edition=2024
+toolchain.rust-version=1.85
+toolchain.pinning=rust-toolchain.toml 未引入（以 rust-version 与 CI 显式 stable 钉定；引入须走 ADR）
+
+# ── 工具版本目标（cargo search / cargo install 实测可获取版本，2026-12-03） ──
+# 未安装者标 install_status=not-installed；安装与运行命令见《Rust工程管理重审-20261203.md》§七。
+tool.cargo-deny=0.22.2
+tool.cargo-deny.install_status=not-installed（本机安装因 zstd-sys 需要 clang/cc 失败，见重审文档 BLOCKED-TOOL）
+tool.cargo-audit=0.23.0
+tool.cargo-audit.install_status=not-installed
+tool.cargo-vet=0.10.3
+tool.cargo-vet.install_status=not-installed
+tool.cargo-sbom=0.10.0
+tool.cargo-sbom.note=仅支持 SPDX 2.3，不满足本基线 SPDX 3.0.1；不得作为 SBOM 主工具
+tool.cargo-llvm-cov=0.9.2
+tool.cargo-llvm-cov.install_status=installed
+
+# ── 规范性标准（normative，可机判或可逐条复核；未过即 FAIL） ──────────────
+standard.rust-api-guidelines=现行（2026-12-03 快照）
+standard.rust-api-guidelines.check=cargo clippy --workspace --all-targets -- -D warnings；API 评审清单
+standard.cargo-book=现行（profiles／workspace／features／--locked）
+standard.cargo-book.check=Cargo.toml profile；构建统一 --locked；Cargo.lock 入库
+standard.rustfmt=随 toolchain 钉定（1.11.0-stable）
+standard.rustfmt.check=cargo fmt --all -- --check
+standard.clippy=随 toolchain 钉定（0.1.100）
+standard.clippy.check=cargo clippy --workspace --all-targets -- -D warnings
+standard.rustsec-advisory-db=库快照钉定（cargo-audit 运行时拉取）
+standard.rustsec-advisory-db.check=cargo audit；CI 与每批收口
+standard.cargo-deny=advisories／licenses／bans／sources 四节
+standard.cargo-deny.check=cargo deny check（deny.toml 入库）
+standard.cargo-vet=0.10.3（引入，挂公开审计源）
+standard.cargo-vet.check=cargo vet --locked（supply-chain/config.toml＋audits.toml＋imports.lock）
+standard.slsa=1.2
+standard.slsa.scope=Build track 目标（provenance 策略，BUILD.md 记录）
+standard.openssf-osps-baseline=2026.08.28
+standard.openssf-osps-baseline.scope=L1—L2 子集（OSPS-* 控制项对照表）
+standard.openssf-scorecard=5.0
+standard.openssf-scorecard.normative=false
+standard.spdx=3.0.1
+standard.spdx.note=2024-12 正式版；2.x 维护版 2.3.1 仅作兼容；工具须支持 3.0.1
+standard.spdx.tool=未选定（候选 tools-java／Protobom／Microsoft SBOM Tool；选定后此处改为定值并同步 CI）
+standard.reuse=3.x
+standard.reuse.check=REUSE.toml＋LICENSES/（当前仓库未立，见重审文档四态表）
+standard.semver=2.0.0
+standard.keep-a-changelog=1.1.0
+standard.rust-secure-code-guide=现行（Rust Supply Chain Security Guide）
+standard.rust-secure-code-guide.check=提交 Cargo.lock；构建 --locked；features 最小化
+
+# ── 信息性标准（informative，作质量／过程框架映射，不作机械门禁） ────────
+standard.iso-iec-25010=2023
+standard.iso-iec-5055=2021
+standard.iso-iec-ieee-29119=2019—2024
+standard.gb-t-8566=2022
+standard.gb-t-25000-51=2016
+
+# ── 变更纪律 ─────────────────────────────────────────────────────────────
+change_policy=任一版本号变更先走 ADR，记录旧值／新值／差异与迁移影响；本文件与 ADR 同批更新
+normative_verdict=规范性项全绿方可收口；信息性项须在重审文档“标准条款↔工程实践↔证据”矩阵逐条落证据
