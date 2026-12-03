@@ -22,6 +22,7 @@ mod evidence_labels;
 mod export_catalog;
 mod fill_fulltext;
 mod fixture_check;
+mod gate_registry;
 mod gc;
 mod ingest_all;
 mod js_blockscope;
@@ -387,6 +388,15 @@ enum Cmd {
         #[arg(long)]
         list: bool,
         /// 判据非空自检
+        #[arg(long)]
+        selftest: bool,
+    },
+    /// 第十六件门禁：门禁体系元门禁（替代 audit_gate_registry.py；只读）
+    AuditGateRegistry {
+        /// 打印登记表
+        #[arg(long)]
+        list: bool,
+        /// 造 R1／R3／R8 缺陷自检
         #[arg(long)]
         selftest: bool,
     },
@@ -961,6 +971,16 @@ fn run(cli: Cli) -> Result<ExitCode> {
                 a.push("--selftest".to_string());
             }
             note_xref::run(&root, &a)
+        }
+        Cmd::AuditGateRegistry { list, selftest } => {
+            let mut a: Vec<String> = Vec::new();
+            if list {
+                a.push("--list".to_string());
+            }
+            if selftest {
+                a.push("--selftest".to_string());
+            }
+            gate_registry::run_cli(&root, &a)
         }
         Cmd::AuditSpecPairing {
             check,

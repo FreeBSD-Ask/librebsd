@@ -235,7 +235,7 @@ def _paths(root: pathlib.Path):
         "rule_readme": rule_dir / "README.md",
         "cmd_readme": rule_dir / "脚本与命令" / "README.md",
         "agents": root / "AGENTS.md",
-        "registry": rule_dir / "脚本与命令" / "audit_gate_registry.py",
+        "registry": rule_dir / "脚本与命令" / "rust" / "crates" / "dbtool" / "src" / "gate_registry.rs",
         "archive": archive,
         "archive_index": archive / "index.md",
         "specs": root / ".trae" / "specs",

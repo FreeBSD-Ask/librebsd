@@ -30,7 +30,7 @@ ci.yml:gates	130	python "$GATES/audit_outline_dup.py"	第三十五件	audit-outl
 ci.yml:gates	136	python "$GATES/xref_audit.py"	第五件	xref-audit	needed	B2	CI 序 4；只验引用章是否存在（悬空）
 ci.yml:gates	137	python "$GATES/audit_note_xref.py"	第十四件	audit-note-xref	done	B1	已迁移至 dbtool（2026-12-03，ci.yml 第 137 行；批 15）；CI 序 4；四判据，与第五件互补；原 Python 脚本已于 2026-12-03 退役
 ci.yml:gates	145	python "$GATES/audit_outline_landing.py" --root 05-卷册大纲	第三十七件	audit-outline-landing --root	needed	B1	CI 序 4；L13 绝对路径判据 CI 侧用相对根口径
-ci.yml:gates	146	python "$GATES/audit_gate_registry.py"	第十六件	audit-gate-registry	needed	B1	CI 序 4；门禁体系元门禁
+ci.yml:gates	146	python "$GATES/audit_gate_registry.py"	第十六件	audit-gate-registry	done	B1	已迁移至 dbtool（2026-12-04，ci.yml 第 146 行）；CI 序 4；门禁体系元门禁；原 Python 脚本已于 2026-12-04 退役
 ci.yml:gates	147	python "$GATES/audit_engineering_practice.py"	第二十九件	audit-engineering-practice	needed	B1	CI 序 4；E1—E10 工程实践基线
 ci.yml:gates	150	python "$TESTS/outline_selfcheck.py"	目录自检（常备第 14 项 A—J）	outline-selfcheck	needed	B3	CI 序 5；现无判负退出码（README：收口全输出目检），移植须先定义 exit 语义；tests/ 未入 007-E-6B
 ci.yml:gates	151	python "$TESTS/tri_structure_negtest.py"	第十二件	tri-structure-negtest	needed	B3	CI 序 5；夹具路径硬编码 D:\librebsd\script\_vol_adjust_20260927\negfix（第 40 行），CI Ubuntu 侧不可用，移植须改仓库相对推导

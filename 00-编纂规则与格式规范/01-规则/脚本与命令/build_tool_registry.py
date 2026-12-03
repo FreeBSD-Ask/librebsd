@@ -5,7 +5,7 @@
 四源合并：
   ① git ls-files（tracked 真值，一次性全量取）
   ② 规则 grep（01-规则/**/*.md 对工具文件名的引用）
-  ③ audit_gate_registry.py 的 REGISTRY（门禁号与 selftest 声明，ast 解析不 import）
+  ③ Rust `gate_registry.rs` 的 REGISTRY（门禁号与 selftest 声明，源码解析不 import；原 Python 已退役）
   ④ folder_db_registry.csv 行数 + backup_databases.py SCOPE 条目数（仅入 dashboard 交叉核对）
 
 生命周期判据（二值，详见 deliverables/S09/生命周期规则.md）：
@@ -45,6 +45,7 @@ DATE_RE = re.compile(r"20\d{6}|20\d{2}-\d{2}-\d{2}")
 FIXED_DIR = "00-编纂规则与格式规范/01-规则/脚本与命令"
 OUT_REL = "specs/006-toolchain-db-standardization/deliverables/S09"
 GATE_REG = FIXED_DIR + "/audit_gate_registry.py"
+RUST_GATE_REG = FIXED_DIR + "/rust/crates/dbtool/src/gate_registry.rs"
 TZ = timezone(timedelta(hours=8))
 TTL_DAYS = 30
 SCRIPT_EXTS = {".py", ".mjs", ".js", ".sql"}
@@ -128,8 +129,39 @@ def git_created_all(root: Path) -> dict[str, str]:
         return {}
 
 
+def _rust_unescape(s: str) -> str:
+    out, i = [], 0
+    while i < len(s):
+        if s[i] == "\\" and i + 1 < len(s):
+            out.append(s[i + 1]); i += 2
+        else:
+            out.append(s[i]); i += 1
+    return "".join(out)
+
+
 def load_registry_gates(root: Path) -> dict[str, dict]:
-    """ast 解析 audit_gate_registry.py 的 REGISTRY：{script_relpath: {no, selftest}}。"""
+    """解析 Rust PR 表或 Python REGISTRY：{script_relpath: {no, selftest, kind}}。"""
+    rust = root / RUST_GATE_REG
+    if rust.is_file():
+        text = rust.read_text(encoding="utf-8")
+        strat = r'"(?:\\.|[^"\\])*"'
+        pat = re.compile(
+            r"Entry\s*\{\s*no:\s*(%s),\s*script:\s*(%s),\s*kind:\s*(%s),"
+            r"\s*object:\s*(%s),\s*trigger:\s*(%s),\s*selftest:\s*"
+            r"(None|Some\(%s\))," % (strat, strat, strat, strat, strat, strat),
+            re.S,
+        )
+        out: dict[str, dict] = {}
+        for m in pat.finditer(text):
+            def unq(idx: int) -> str:
+                return _rust_unescape(m.group(idx)[1:-1])
+            no = unq(1)
+            script = unq(2).replace("\\", "/")
+            kind = unq(3)
+            sel_raw = m.group(6)
+            sel = None if sel_raw == "None" else _rust_unescape(sel_raw[6:-2])
+            out[script] = {"no": no, "script": script, "kind": kind, "selftest": sel}
+        return out
     p = root / GATE_REG
     if not p.exists():
         return {}
@@ -418,7 +450,7 @@ def dashboard(root: Path, rows: list[dict], oneshot: list[dict]) -> str:
         "",
         f"- ① git ls-files：tracked 判定真值（主表 true {trk.get('true', 0)} 件）",
         f"- ② 规则 grep：规则引用覆盖 {sum(1 for r in rows if r['rule_references'])} 件",
-        f"- ③ audit_gate_registry.py：门禁号回填 {sum(1 for r in rows if r['gates'])} 件",
+        f"- ③ gate_registry.rs：门禁号回填 {sum(1 for r in rows if r['gates'])} 件",
         f"- ④ folder_db_registry.csv {n_reg} 行／backup_databases.py SCOPE {n_scope} 库（量级核对）",
         "",
         "## stable 清单",

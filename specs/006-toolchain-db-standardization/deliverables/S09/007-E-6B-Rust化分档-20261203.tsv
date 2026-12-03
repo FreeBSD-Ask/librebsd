@@ -12,7 +12,7 @@ path	type	lifecycle	db_class	duckdb_import	dbtool_equiv	action	batch	note
 00-编纂规则与格式规范/01-规则/脚本与命令/audit_disk_terminology.py	py	retired	N	N	audit-disk-terminology	retire	B1	2026-12-03 已由 dbtool audit-disk-terminology 替代并删除 Python（P2-11；check／list／selftest 三模式 stdout＋stderr 逐字节相同）
 00-编纂规则与格式规范/01-规则/脚本与命令/audit_engineering_practice.py	py	stable	N	N		port	B1	stable 门禁（第二十九件）
 00-编纂规则与格式规范/01-规则/脚本与命令/audit_folder_db_integrity.py	py	experimental	N	N		port	B1	experimental（判据缺：selftest）
-00-编纂规则与格式规范/01-规则/脚本与命令/audit_gate_registry.py	py	stable	N	N		port	B1	stable 门禁（第十六件）
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_gate_registry.py	py	retired	N	N	audit-gate-registry	retire	B1	2026-12-04 已由 dbtool audit-gate-registry 替代并删除 Python（第十六件；69 条 REGISTRY 机读转录；check／list／selftest 逐字节相同；R2 过渡用 python -m py_compile）
 00-编纂规则与格式规范/01-规则/脚本与命令/audit_index_structure.py	py	experimental	N	N		port	B1	experimental（判据缺：selftest）
 00-编纂规则与格式规范/01-规则/脚本与命令/audit_js_blockscope.py	py	retired	N	N	audit-js-blockscope	retire	B1	2026-12-03 已由 dbtool audit-js-blockscope 替代并删除 Python（第二十三件；parity：全库 11 件输出与 selftest 五用例逐字节相同、12 例合成夹具单测）
 00-编纂规则与格式规范/01-规则/脚本与命令/audit_keyword_index.py	py	stable	N	N		port	B1	stable 门禁（第二十七件）
