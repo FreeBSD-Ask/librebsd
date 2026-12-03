@@ -107,7 +107,7 @@ jobs:
           "$DBTOOL" audit-sequence-continuity
           python "$GATES/audit_data_integrity.py"
           python "$GATES/embed.py" --check
-          python "$GATES/sync_refactor2026_baseline.py" --check
+          "$DBTOOL" sync-baseline --check
           python "$GATES/audit_page_assets.py"
           python "$GATES/audit_server_contract.py"
           "$DBTOOL" audit-page-version-bump

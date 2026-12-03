@@ -113,7 +113,7 @@ path	type	lifecycle	db_class	duckdb_import	dbtool_equiv	action	batch	note
 00-编纂规则与格式规范/01-规则/脚本与命令/sync_cross_references_after_cleanup.py	py	experimental	N	N		port	B3	experimental（判据缺：selftest）
 00-编纂规则与格式规范/01-规则/脚本与命令/sync_gitbook_summary.py	py	experimental	N	N		port	B3	experimental（判据缺：selftest）
 00-编纂规则与格式规范/01-规则/脚本与命令/sync_outline_mirror.py	py	stable	N	N		port	B2	stable 门禁（第二十六件）
-00-编纂规则与格式规范/01-规则/脚本与命令/sync_refactor2026_baseline.py	py	stable	N	N		port	B2	stable 门禁（第二件）
+00-编纂规则与格式规范/01-规则/脚本与命令/sync_refactor2026_baseline.py	py	retired	N	N	sync-baseline	retire	B2	2026-12-04 已由 dbtool sync-baseline 替代并删除 Python（第二件；check／list／selftest／sync／verbose 五模式逐字节相同）
 00-编纂规则与格式规范/01-规则/脚本与命令/sync_review_v2_anchors.py	py	experimental	N	N		port	B3	experimental（判据缺：selftest）
 00-编纂规则与格式规范/01-规则/脚本与命令/task82_baseline.py	py	experimental	N	N		port	B3	experimental（判据缺：selftest）
 00-编纂规则与格式规范/01-规则/脚本与命令/task82_s1_crosscheck.py	py	experimental	C	Y		exempt	S09	007-D §2.3 C 类（长线专属驱动）豁免；待 CLI 化或 ADR 明示

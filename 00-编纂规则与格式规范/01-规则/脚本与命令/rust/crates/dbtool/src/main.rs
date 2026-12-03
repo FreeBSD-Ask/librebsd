@@ -49,6 +49,7 @@ mod sequence_continuity;
 mod sidecar_backup;
 mod silent_loss_guard;
 mod spec_pairing;
+mod sync_baseline;
 mod tool_registry;
 mod wal_clean;
 
@@ -390,6 +391,24 @@ enum Cmd {
         /// 判据非空自检
         #[arg(long)]
         selftest: bool,
+    },
+    /// 第二件门禁：05-卷册大纲/目录口径同步（替代 sync_refactor2026_baseline.py；--sync 除外只读）
+    SyncBaseline {
+        /// 检测漂移（默认）
+        #[arg(long)]
+        check: bool,
+        /// 仅重写标记块内基准行与 BEGIN 日期戳
+        #[arg(long)]
+        sync: bool,
+        /// 打印权威基准
+        #[arg(long)]
+        list: bool,
+        /// 判据非空自检
+        #[arg(long)]
+        selftest: bool,
+        /// 列出全部豁免命中
+        #[arg(long)]
+        verbose: bool,
     },
     /// 第十六件门禁：门禁体系元门禁（替代 audit_gate_registry.py；只读）
     AuditGateRegistry {
@@ -971,6 +990,31 @@ fn run(cli: Cli) -> Result<ExitCode> {
                 a.push("--selftest".to_string());
             }
             note_xref::run(&root, &a)
+        }
+        Cmd::SyncBaseline {
+            check,
+            sync,
+            list,
+            selftest,
+            verbose,
+        } => {
+            let mut a: Vec<String> = Vec::new();
+            if check {
+                a.push("--check".to_string());
+            }
+            if sync {
+                a.push("--sync".to_string());
+            }
+            if list {
+                a.push("--list".to_string());
+            }
+            if selftest {
+                a.push("--selftest".to_string());
+            }
+            if verbose {
+                a.push("--verbose".to_string());
+            }
+            sync_baseline::run(&root, &a)
         }
         Cmd::AuditGateRegistry { list, selftest } => {
             let mut a: Vec<String> = Vec::new();

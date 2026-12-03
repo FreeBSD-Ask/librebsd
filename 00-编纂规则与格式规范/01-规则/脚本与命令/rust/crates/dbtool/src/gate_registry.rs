@@ -46,12 +46,12 @@ const REGISTRY: &[Entry] = &[
     },
     Entry {
         no: "第二件",
-        script: "00-编纂规则与格式规范/01-规则/脚本与命令/sync_refactor2026_baseline.py",
+        script: "00-编纂规则与格式规范/01-规则/脚本与命令/rust/crates/dbtool/src/sync_baseline.rs",
         kind: "门禁",
         object: "口径声明（05-卷册大纲/目录/*.md + AGENTS.md + 规则目录）",
         trigger: "目录页结构或计数变动后",
         selftest: Some("--check"),
-        in_tests_readme: true,
+        in_tests_readme: false,
     },
     Entry {
         no: "第三件",
@@ -678,7 +678,7 @@ const STAGE_MAP: &[(&str, &str)] = &[
     ("proofread_forms.rs", "G3,G4"),
     ("rule_modality.rs", "G4"),
     ("audit_tag_ledger.py", "G5"),
-    ("sync_refactor2026_baseline.py", "G5"),
+    ("sync_baseline.rs", "G5"),
     ("sequence_continuity.rs", "G4"),
     ("visual_regression.mjs", "G4"),
     ("xref_audit.py", "G4"),

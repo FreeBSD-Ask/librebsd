@@ -15,7 +15,7 @@ ci.yml:gates	106	python "$GATES/audit_index_structure.py"	第七件	audit-index-
 ci.yml:gates	107	python "$GATES/audit_sequence_continuity.py"	第三件	audit-sequence-continuity	done	B1	已迁移至 dbtool（2026-12-03，ci.yml 第 107 行）；CI 序 2；原 Python 脚本已于 2026-12-03 退役
 ci.yml:gates	108	python "$GATES/audit_data_integrity.py"	DATA 门禁	audit-data-integrity	needed	B1	CI 序 2；007-E-6B 列 experimental
 ci.yml:gates	109	python "$GATES/embed.py" --check	DATA 门禁	embed --check	needed	B2	CI 序 3；catalog 与内嵌数据块一致性
-ci.yml:gates	110	python "$GATES/sync_refactor2026_baseline.py" --check	第二件（口径同步）	sync-baseline --check	needed	B2	CI 序 3；只重写 BEGIN/END 机读块，--check 为只读漂移检测
+ci.yml:gates	110	python "$GATES/sync_refactor2026_baseline.py" --check	第二件（口径同步）	sync-baseline --check	done	B2	已迁移至 dbtool（2026-12-04，ci.yml 第 110 行）；CI 序 3；--check 只读漂移检测；原 Python 脚本已于 2026-12-04 退役
 ci.yml:gates	111	python "$GATES/audit_page_assets.py"	第九件	—	keep	B1	CI 序 3；fontTools／brotli 经受控 Python 子进程（任务书 §6.7.6），keep-port
 ci.yml:gates	112	python "$GATES/audit_server_contract.py"	第十一件	audit-server-contract	needed	B1	CI 序 2；自起临时 HTTP 服务，Rust std 可复现
 ci.yml:gates	113	python "$GATES/audit_page_version_bump.py"	第十八件	audit-page-version-bump	done	B1	已迁移至 dbtool（2026-12-03，ci.yml 第 113 行）；CI 序 2；页面版本号递增兜底；原 Python 脚本已于 2026-12-03 退役

@@ -17,7 +17,7 @@
 - **范围**：**禁止编纂正文**；工作范围限于大纲、考据、数据库与目录页。
 
 <!-- BEGIN 口径基准（脚本自动维护，勿手改数字，最后同步 2026-11-18） -->
-- **现行大纲目录口径：75 卷 539 章 3 918 节 19 363 小节**（四级；小节数随 Task 8 卷批逐卷回写，2026-11-06 起 V01／V02／V03／V04／V11／V21／V31／V51／V61 等卷已落，逐卷清单见 92 号文 §十一；src 标注见 index.html doc-metrics；本行由 `00-编纂规则与格式规范/01-规则/脚本与命令/sync_refactor2026_baseline.py --sync` 自动维护）。
+- **现行大纲目录口径：75 卷 539 章 3 918 节 19 363 小节**（四级；小节数随 Task 8 卷批逐卷回写，2026-11-06 起 V01／V02／V03／V04／V11／V21／V31／V51／V61 等卷已落，逐卷清单见 92 号文 §十一；src 标注见 index.html doc-metrics；本行由 `dbtool sync-baseline --sync` 自动维护）。
 <!-- END 口径基准（脚本自动维护） -->
 
 卷章数只在标记块与 `05-卷册大纲/目录/index.html` 的 `doc-metrics` 维护，别处不应手写。
@@ -222,8 +222,8 @@
 | 新增／修改 ADR、技术债、工程实践规则或模板 | `audit_engineering_practice.py` | `工程实践规则.md`“门禁与模板接线”（E1—E10） | 第二十九件 |
 | 新任务准入、复核、收口与台账轮替 | `audit_task_lifecycle.py` | `工程实践规则.md`“任务强制审计、复核与轮替”（L1—L12） | 第三十二件 |
 | 改动闸面内 `.md` 文件 | `audit_markdown_lint.py` | `流程规则/06-门禁体系.md`“文档格式门禁” | 第十件 |
-| 目录页结构或计数变动 | `sync_refactor2026_baseline.py --check` | `流程规则/05-目录页与重构2026.md`“重构大纲目录口径同步规则” | 口径同步 |
-| **常备（每批必跑，不涉改动亦跑）** | `sync_refactor2026_baseline.py --check`＋`dbtool longline-status --check`＋`dbtool audit-gate-registry`＋`dbtool audit-sidecar-backup`＋`dbtool audit-rule-dup`＋`dbtool audit-spec-pairing --check` | `流程规则/05-目录页与重构2026.md`“重构大纲目录口径同步规则”“门禁体系元门禁”“旁路备份残留扫描门禁”；`任务轮替与归档规则.md`；`流程规则/11-治理与体例裁定.md`“规则语料单一落点与去重规则”；`工程实践规则.md`§13（第四十九件 N1—N7） | 口径同步·长线·元门禁·旁路备份·语料去重·第四十九件 |
+| 目录页结构或计数变动 | `dbtool sync-baseline --check` | `流程规则/05-目录页与重构2026.md`“重构大纲目录口径同步规则” | 口径同步 |
+| **常备（每批必跑，不涉改动亦跑）** | `dbtool sync-baseline --check`＋`dbtool longline-status --check`＋`dbtool audit-gate-registry`＋`dbtool audit-sidecar-backup`＋`dbtool audit-rule-dup`＋`dbtool audit-spec-pairing --check` | `流程规则/05-目录页与重构2026.md`“重构大纲目录口径同步规则”“门禁体系元门禁”“旁路备份残留扫描门禁”；`任务轮替与归档规则.md`；`流程规则/11-治理与体例裁定.md`“规则语料单一落点与去重规则”；`工程实践规则.md`§13（第四十九件 N1—N7） | 口径同步·长线·元门禁·旁路备份·语料去重·第四十九件 |
 
 **件次索引**（判据正文见 `流程规则/00-索引.md` 同名小节）：第五件＝目录页交叉引用门禁（`xref_audit.py`）｜第六件＝大纲注入块证据等级门禁｜第七件＝目录页结构自检门禁｜第八件＝目录页四层解耦与装配｜第九件＝目录页页面资产层完整性门禁｜第十件＝文档格式门禁｜第十一件＝目录页服务器契约门禁｜第十二件＝目录页结构负向自检（`tests/tri_structure_negtest.py`）｜第十三件＝目录页测试夹具新鲜度门禁｜第十四件＝分工注四判据门禁（`dbtool audit-note-xref`）｜第十五件＝人物库语义完整性门禁｜第十六件＝门禁体系元门禁｜第十七件＝改号同源守卫｜第十八件＝页面版本号递增兜底门禁｜第十九件＝锚解析审计门禁｜第二十件＝重构静默丢失守卫｜第二十二件＝目录页无障碍自动化门禁｜第二十三件＝目录页行为源块作用域门禁｜第二十四件＝全库 Markdown 直角引号清零门禁（`dbtool md-quote-glyphs`）｜第二十八件＝Markdown 加粗空格门禁（`dbtool md-bold-spacing`）｜第二十九件＝工程实践基线门禁（`audit_engineering_practice.py`）｜第三十二件＝任务强制审计、复核与轮替门禁（`audit_task_lifecycle.py`）｜第三十三件＝成对锚配平门禁（`audit_anchor_pairs.py`）｜第三十四件＝BEGIN/END 章内配对门禁（`audit_anchor_pair_order.py`）｜第三十五件＝大纲重复锚与重复块门禁（`dbtool audit-outline-dup`）｜第三十六件＝旁路备份残留扫描门禁（`dbtool audit-sidecar-backup`）｜第三十七件＝大纲落地一致性门禁（`audit_outline_landing.py`）｜第三十八件＝小节设计台账一致性门禁（`audit_subsection_design.py`；Task 5.4a，ADR-0020）｜第三十九件＝小节标题一致性与证据完整性门禁（`audit_title_consistency.py`）｜第四十一件＝题名术语形态门禁（`audit_title_term_forms.py`）｜第四十二件＝规则语料单一落点与去重门禁（`dbtool audit-rule-dup`）｜第四十三件＝DOC_MINE 补证链门禁（`dbtool audit-supplement-chain`，D1—D6）｜第四十五件＝条文用语门禁（`dbtool audit-rule-modality`）｜第四十六件＝里程碑标签台账门禁（`audit_tag_ledger.py`）｜第四十七件＝任务书—specs 绑定校验门禁（`audit_task_spec_binding.py`）｜第四十八件＝全局工具表校验门禁（`dbtool audit-tool-registry`，B1—B11）｜第四十九件＝建议书—specs 四件套配对与三位编号门禁（`dbtool audit-spec-pairing`，N1—N7）｜第五十件＝Rust 禁用 unsafe 门禁（`audit_rust_unsafe.py`，U1—U3）。
 
@@ -243,7 +243,7 @@
 - **Git 克隆目录与更新规则**：所有克隆统一置 `03-原始史料库/01-代码仓库史料/<项目>/`，不应克隆到 `script/`；**强制 `--filter=tree:0`**；增量更新 8 步流程见 `流程规则/00-索引.md`，脚本 `脚本与命令/git_update_duckdb_20260818.py`。
 - **大纲写入幂等防护（WO-007）**：任何脚本向 `05-卷册大纲/` 写自动增补块前应 `has_block()` 检查，写盘统一走 `write_guard()`（`*.db`→`*.duckdb`、UTF-8 无 BOM、LF），见 `wo007_idempotency.py`；判据正文见 `流程规则/00-索引.md`“写入幂等（WO-007 续）”。
 - **目录页更新总则**（2026-09-25 ykla 立规）：`index.html` **每次更新**（不限于结构与计数变动）应 ①联动改毕所有因此失真的周边文件（口径声明、规则与号文、tests 夹具、mounts 分工注；历史快照豁免）②全量测试。
-- **目录页口径同步**：`doc-metrics` 为唯一权威；`sync_refactor2026_baseline.py --check` 检测漂移、`--sync` 只重写 BEGIN/END 标记块。
+- **目录页口径同步**：`doc-metrics` 为唯一权威；`dbtool sync-baseline --check` 检测漂移、`--sync` 只重写 BEGIN/END 标记块。
 - **05-卷册大纲/目录 两账**：施工事实入口＝92 号文 §十一；状态判读＝98 号文 §十一（冲突以 98 为准）；每批收口三处同步落（`changelog`→92 §十一→98 §十一）。
 - **账目纪律**：`id` 应回库核、勿信记载（动态取 `max+1`）；断言是最后防线；“另线 FAIL”集合动态，他线问题只披露不代改。
 

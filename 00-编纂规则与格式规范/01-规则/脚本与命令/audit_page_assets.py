@@ -6,7 +6,7 @@
 
 既有八件（见 `05-卷册大纲/目录/tests/README.md` 配套门禁清单）：
   一 目录页 DATA 数据完整性    audit_data_integrity.py
-  二 口径漂移检测              sync_refactor2026_baseline.py --check
+  二 口径漂移检测              dbtool sync-baseline --check
   三 节号／章号连续性          dbtool audit-sequence-continuity
   四 分工注交叉引用悬空        xref_audit.py
   五 大纲注入块证据等级        audit_evidence_level_labels.py
