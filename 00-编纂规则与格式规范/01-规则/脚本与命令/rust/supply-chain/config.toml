@@ -1,33 +1,22 @@
-# cargo-vet 配置（供应链审计）
-# 依据：ADR-0027 决策“引入 cargo-vet，挂公开审计源”。
-# 状态：骨架已落盘；`imports.lock` 与审计结论只能由 `cargo vet` 联网生成，
-#   本机未装 cargo-vet（0.10.3），imports.lock 尚未生成（BLOCKED-TOOL）。
-# 禁止伪造：不得手写 audits.toml 审计条目或 imports.lock 内容。
-# 首次执行（联网）：
-#   1) cargo install --locked cargo-vet            # 0.10.3
-#   2) cargo vet init                              # 已手工建骨架时可跳过
-#   3) cargo vet --locked                          # 拉取 imports 并生成 imports.lock
-#   4) 按提示对未覆盖 crate 逐项审计或登记豁免
+
+# cargo-vet config file
 
 [cargo-vet]
 version = "0.10"
 
-# 公开审计源（imports 在运行 `cargo vet` 时抓取并写入 imports.lock；URL 以官方仓库为准）
 [imports.bytecode-alliance]
 url = "https://raw.githubusercontent.com/bytecodealliance/wasmtime/main/supply-chain/audits.toml"
-
-[imports.mozilla]
-url = "https://raw.githubusercontent.com/mozilla/supply-chain/main/audits.toml"
 
 [imports.google]
 url = "https://raw.githubusercontent.com/google/supply-chain/main/audits.toml"
 
-# 本仓库成员为未发布内部 crate（不发布到 crates.io），不作为 crates-io 包审计。
-# `cargo vet` 实跑后若策略判据不同，以实跑输出为准并同批修正本文件。
-[policy.dbtool]
-audit-as-crates-io = false
+[imports.mozilla]
+url = "https://raw.githubusercontent.com/mozilla/supply-chain/main/audits.toml"
 
 [policy.db-gates]
+audit-as-crates-io = false
+
+[policy.dbtool]
 audit-as-crates-io = false
 
 [policy.dbtool-lock]
