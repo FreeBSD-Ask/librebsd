@@ -1,0 +1,158 @@
+path	type	lifecycle	db_class	duckdb_import	dbtool_equiv	action	batch	note
+00-编纂规则与格式规范/01-规则/脚本与命令/README.md	md	resource	N	N		no-op	S09	资源件，不适用 Rust 化
+00-编纂规则与格式规范/01-规则/脚本与命令/_longline_status.py	py	experimental	A	Y	longline-status（待实现）	port	B1	007-D §2.3 A 类唯一余项；另一代理 Rust 化中，本批不改
+00-编纂规则与格式规范/01-规则/脚本与命令/_outline_common.py	py	experimental	N	N		port	B3	experimental（判据缺：selftest）
+00-编纂规则与格式规范/01-规则/脚本与命令/annotate_tree_notes.py	py	experimental	N	N		port	B3	experimental（判据缺：selftest）
+00-编纂规则与格式规范/01-规则/脚本与命令/apply_fixes.py	py	stable	N	N		port	B2	stable 固定脚本
+00-编纂规则与格式规范/01-规则/脚本与命令/assemble_index.py	py	stable	N	N		port	B2	stable 门禁（第八件）
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_a11y.py	py	stable	N	N		port	B1	stable 门禁（第二十二件）
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_anchor_pair_order.py	py	stable	N	N		port	B1	stable 门禁（第三十四件）
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_anchor_pairs.py	py	stable	N	N		port	B1	stable 门禁（第三十三件）
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_data_integrity.py	py	experimental	N	N		port	B1	experimental（判据缺：selftest）
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_disk_terminology.py	py	stable	N	N		port	B1	stable 门禁（磁盘层·术语件）
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_engineering_practice.py	py	stable	N	N		port	B1	stable 门禁（第二十九件）
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_folder_db_integrity.py	py	experimental	N	N		port	B1	experimental（判据缺：selftest）
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_gate_registry.py	py	stable	N	N		port	B1	stable 门禁（第十六件）
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_index_structure.py	py	experimental	N	N		port	B1	experimental（判据缺：selftest）
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_js_blockscope.py	py	stable	N	N		port	B1	stable 门禁（第二十三件）
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_keyword_index.py	py	stable	N	N		port	B1	stable 门禁（第二十七件）
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_markdown_lint.py	py	stable	N	N		port	B1	stable 门禁（第十件）
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_md_bold_spacing.py	py	stable	N	N		port	B1	stable 门禁（第二十八件）
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_md_quote_glyphs.py	py	stable	N	N		port	B1	stable 门禁（第二十四件）
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_mirror_ingest.py	py	stable	N	N		port	B1	stable 门禁（第二十五件）
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_note_xref.py	py	stable	N	N		port	B1	stable 门禁（第十四件）
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_oaa_batch.py	py	stable	N	N		port	B1	stable 门禁（第三十件）
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_outline_dup.py	py	stable	N	N		port	B1	stable 门禁（第三十五件）
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_outline_landing.py	py	stable	N	N		port	B1	stable 门禁（第三十七件）
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_page_assets.py	py	stable	N	N		keep-port	B1	fontTools／brotli 经受控 Python 子进程（任务书 §6.7.6）
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_page_version_bump.py	py	stable	N	N		port	B1	stable 门禁（第十八件）
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_proofread_forms.py	py	stable	N	N		port	B1	stable 门禁（第四十四件）
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_renumber_guard.py	py	stable	N	N		port	B1	stable 门禁（第十七件）
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_rule_dup.py	py	stable	N	N		port	B1	stable 门禁（第四十二件）
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_rule_modality.py	py	stable	N	N		port	B1	stable 门禁（第四十五件）
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_rust_unsafe.py	py	stable	N	N		port	B1	stable 门禁（第五十件）
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_sequence_continuity.py	py	experimental	N	N		port	B1	experimental（判据缺：selftest）
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_server_contract.py	py	stable	N	N		port	B1	stable 门禁（第十一件）
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_sidecar_backup.py	py	stable	N	N		port	B1	stable 门禁（第三十六件）
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_silent_loss_guard.py	py	experimental	N	N		port	B1	experimental（判据缺：selftest）
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_spec_pairing.py	py	stable	N	N		port	B1	stable 门禁（第四十九件）
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_subsection_design.py	py	stable	N	N		port	B1	stable 门禁（第三十八件）
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_tag_ledger.py	py	stable	N	N		port	B1	stable 门禁（第四十六件）
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_task_lifecycle.py	py	stable	N	N		port	B1	stable 门禁（第三十二件）
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_task_spec_binding.py	py	stable	N	N		port	B1	stable 门禁（第四十七件）
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_temp_residue.py	py	stable	N	N		port	B1	stable 门禁（第四十件）
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_title_consistency.py	py	stable	N	N		port	B1	stable 门禁（第三十九件）
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_title_term_forms.py	py	stable	N	N		port	B1	stable 门禁（第四十一件）
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_tool_registry.py	py	stable	N	N		port	B1	stable 门禁（第四十八件）
+00-编纂规则与格式规范/01-规则/脚本与命令/auto_ingest_new_pdfs.py	py	deprecated	N	N		retire	B4	已 fail-closed 指向 dbtool ingest-all；stub 待 ykla 明示删除
+00-编纂规则与格式规范/01-规则/脚本与命令/autocorrect-mdpadding-markdownlint-清理工具.md	md	resource	N	N		no-op	S09	资源件，不适用 Rust 化
+00-编纂规则与格式规范/01-规则/脚本与命令/axe.min.js	js	resource	N	N		no-op	S09	第三方 vendored（axe-core），非自有脚本
+00-编纂规则与格式规范/01-规则/脚本与命令/bsdnow_igpu_transcribe.py	py	stable	C	Y		exempt	S09	007-D §2.3 C 类（长线专属驱动）豁免；待 CLI 化或 ADR 明示
+00-编纂规则与格式规范/01-规则/脚本与命令/build_folder_databases.py	py	deprecated	N	N		retire	B4	SQLite 目标格式过时、目标库不存在；去留待 ykla 裁定
+00-编纂规则与格式规范/01-规则/脚本与命令/build_theme_index.py	py	stable	N	N		port	B2	stable 门禁（—）
+00-编纂规则与格式规范/01-规则/脚本与命令/build_title_taskgroups.py	py	experimental	N	N		port	B3	experimental（判据缺：selftest）
+00-编纂规则与格式规范/01-规则/脚本与命令/build_tool_registry.py	py	stable	N	N		port	B2	stable 固定脚本
+00-编纂规则与格式规范/01-规则/脚本与命令/changelog-去重查询.sql	sql	resource	N	N		no-op	S09	SQL 资源件（随规则引用）
+00-编纂规则与格式规范/01-规则/脚本与命令/chapter_matches表操作.sql	sql	resource	N	N		no-op	S09	SQL 资源件（随规则引用）
+00-编纂规则与格式规范/01-规则/脚本与命令/chapter_reviews表操作.sql	sql	resource	N	N		no-op	S09	SQL 资源件（随规则引用）
+00-编纂规则与格式规范/01-规则/脚本与命令/check_date_anomalies.py	py	experimental	N	N		port	B3	experimental（判据缺：selftest）
+00-编纂规则与格式规范/01-规则/脚本与命令/cleanup_duplicate_sources.py	py	experimental	N	N		port	B3	experimental（判据缺：selftest）
+00-编纂规则与格式规范/01-规则/脚本与命令/cleanup_temp.py	py	experimental	N	N		port	B3	experimental（判据缺：selftest）
+00-编纂规则与格式规范/01-规则/脚本与命令/db_registry.tsv	tsv	resource	N	N		no-op	S09	资源件，不适用 Rust 化
+00-编纂规则与格式规范/01-规则/脚本与命令/dedup_databases_global.py	py	experimental	N	N		port	B3	experimental（判据缺：selftest）
+00-编纂规则与格式规范/01-规则/脚本与命令/dedup_folder_databases.py	py	experimental	N	N		port	B3	experimental（判据缺：selftest）
+00-编纂规则与格式规范/01-规则/脚本与命令/dual_marker_probe.py	py	experimental	N	N		port	B3	experimental（判据缺：selftest）
+00-编纂规则与格式规范/01-规则/脚本与命令/duckdb-version-baseline.txt	txt	resource	N	N		no-op	S09	资源件，不适用 Rust 化
+00-编纂规则与格式规范/01-规则/脚本与命令/embed.py	py	stable	N	N		port	B2	stable 门禁（—）
+00-编纂规则与格式规范/01-规则/脚本与命令/fix_md060_delimiters.py	py	experimental	N	N		port	B3	experimental（判据缺：selftest）
+00-编纂规则与格式规范/01-规则/脚本与命令/fix_md_invisible.py	py	experimental	N	N		port	B3	experimental（判据缺：selftest）
+00-编纂规则与格式规范/01-规则/脚本与命令/fix_remaining_volume_refs_20260726.py	py	experimental	N	N		port	B3	experimental（判据缺：selftest）
+00-编纂规则与格式规范/01-规则/脚本与命令/folder_db_common_schema.sql	sql	resource	N	N		no-op	S09	SQL 资源件（随规则引用）
+00-编纂规则与格式规范/01-规则/脚本与命令/folder_db_cross_references.sql	sql	resource	N	N		no-op	S09	SQL 资源件（随规则引用）
+00-编纂规则与格式规范/01-规则/脚本与命令/font_subset_rebuild.py	py	experimental	N	N		keep-port	B3	fontTools／brotli 经受控 Python 子进程（任务书 §6.7.6）
+00-编纂规则与格式规范/01-规则/脚本与命令/git_commit_gate.py	py	stable	N	N		port	B1	stable 门禁（Git 暂存门禁）
+00-编纂规则与格式规范/01-规则/脚本与命令/git_update_duckdb_20260818.py	py	experimental	C	Y		exempt	S09	007-D §2.3 C 类（长线专属驱动）豁免；待 CLI 化或 ADR 明示
+00-编纂规则与格式规范/01-规则/脚本与命令/guard_source_chars.py	py	stable	N	N		port	B2	stable 门禁（—）
+00-编纂规则与格式规范/01-规则/脚本与命令/mail2d_batch_dump.py	py	experimental	C	Y		exempt	S09	007-D §2.3 C 类（长线专属驱动）豁免；待 CLI 化或 ADR 明示
+00-编纂规则与格式规范/01-规则/脚本与命令/mail2d_build_read_ledger.py	py	stable	N	N		port	B2	stable 固定脚本
+00-编纂规则与格式规范/01-规则/脚本与命令/mail2d_merge_cand.py	py	experimental	C	Y		exempt	S09	007-D §2.3 C 类（长线专属驱动）豁免；待 CLI 化或 ADR 明示
+00-编纂规则与格式规范/01-规则/脚本与命令/mail2d_merge_narr.py	py	experimental	N	N		port	B3	experimental（判据缺：selftest）
+00-编纂规则与格式规范/01-规则/脚本与命令/mail2d_prep_batches.py	py	experimental	N	N		port	B3	experimental（判据缺：selftest）
+00-编纂规则与格式规范/01-规则/脚本与命令/mail2d_run_batch.py	py	experimental	C	Y		exempt	S09	007-D §2.3 C 类（长线专属驱动）豁免；待 CLI 化或 ADR 明示
+00-编纂规则与格式规范/01-规则/脚本与命令/mail2d_vn_narr.py	py	experimental	N	N		port	B3	experimental（判据缺：selftest）
+00-编纂规则与格式规范/01-规则/脚本与命令/mail2d核心驱动清单.md	md	resource	N	N		no-op	S09	资源件，不适用 Rust 化
+00-编纂规则与格式规范/01-规则/脚本与命令/mail_core_build.py	py	experimental	C	Y		exempt	S09	ADR-0026 邮件派生链唯一写者；import duckdb 明示豁免
+00-编纂规则与格式规范/01-规则/脚本与命令/mail_dedup_verify.py	py	experimental	N	N		port	B3	experimental（判据缺：selftest）
+00-编纂规则与格式规范/01-规则/脚本与命令/markdownlint-version-baseline.txt	txt	resource	N	N		no-op	S09	资源件，不适用 Rust 化
+00-编纂规则与格式规范/01-规则/脚本与命令/merge_subsections.py	py	stable	N	N		port	B2	stable 门禁（—）
+00-编纂规则与格式规范/01-规则/脚本与命令/oaa_beacon.py	py	experimental	N	N		port	B3	experimental（判据缺：selftest）
+00-编纂规则与格式规范/01-规则/脚本与命令/oaa_fetch.py	py	experimental	C	Y		exempt	S09	007-D §2.3 C 类（长线专属驱动）豁免；待 CLI 化或 ADR 明示
+00-编纂规则与格式规范/01-规则/脚本与命令/oaa_register.py	py	stable	N	N		port	B2	stable 固定脚本
+00-编纂规则与格式规范/01-规则/脚本与命令/oaa_remap_claims.py	py	stable	N	N		port	B2	stable 门禁（—）
+00-编纂规则与格式规范/01-规则/脚本与命令/oaa_scan.py	py	experimental	N	N		port	B3	experimental（判据缺：selftest）
+00-编纂规则与格式规范/01-规则/脚本与命令/oaa_verify.py	py	stable	C	Y		exempt	S09	007-D §2.3 C 类（长线专属驱动）豁免；待 CLI 化或 ADR 明示
+00-编纂规则与格式规范/01-规则/脚本与命令/optimize_folder_databases.py	py	experimental	N	N		port	B3	experimental（判据缺：selftest）
+00-编纂规则与格式规范/01-规则/脚本与命令/outline_registry.py	py	stable	N	N		port	B2	stable 门禁（—）
+00-编纂规则与格式规范/01-规则/脚本与命令/outline_writer.py	py	stable	C	Y		exempt	S09	007-D §2.3 C 类（长线专属驱动）豁免；待 CLI 化或 ADR 明示
+00-编纂规则与格式规范/01-规则/脚本与命令/pandoc-epub转换命令.md	md	resource	N	N		no-op	S09	资源件，不适用 Rust 化
+00-编纂规则与格式规范/01-规则/脚本与命令/premerge_keyguard.py	py	experimental	N	N		port	B1	experimental（判据缺：selftest）
+00-编纂规则与格式规范/01-规则/脚本与命令/python-deps-baseline.txt	txt	resource	N	N		no-op	S09	资源件，不适用 Rust 化
+00-编纂规则与格式规范/01-规则/脚本与命令/reference_duplicates表操作.sql	sql	resource	N	N		no-op	S09	SQL 资源件（随规则引用）
+00-编纂规则与格式规范/01-规则/脚本与命令/references表操作.sql	sql	resource	N	N		no-op	S09	SQL 资源件（随规则引用）
+00-编纂规则与格式规范/01-规则/脚本与命令/rename_volume_dirs_20260726.py	py	experimental	N	N		port	B3	experimental（判据缺：selftest）
+00-编纂规则与格式规范/01-规则/脚本与命令/resolve_cross_references.py	py	experimental	N	N		port	B3	experimental（判据缺：selftest）
+00-编纂规则与格式规范/01-规则/脚本与命令/review_v2_full.py	py	experimental	N	N		port	B3	experimental（判据缺：selftest）
+00-编纂规则与格式规范/01-规则/脚本与命令/review_v2_job_r41.py	py	experimental	N	N		port	B3	experimental（判据缺：selftest）
+00-编纂规则与格式规范/01-规则/脚本与命令/rotate_guard_state.py	py	stable	N	N		port	B1	stable 门禁（—）
+00-编纂规则与格式规范/01-规则/脚本与命令/run_gate_matrix.py	py	stable	N	N		port	B2	stable 固定脚本
+00-编纂规则与格式规范/01-规则/脚本与命令/scan_all_gaps_v4.py	py	experimental	N	N		port	B3	experimental（判据缺：selftest）
+00-编纂规则与格式规范/01-规则/脚本与命令/scan_md_invisible.py	py	experimental	N	N		port	B3	experimental（判据缺：selftest）
+00-编纂规则与格式规范/01-规则/脚本与命令/serve_refactor2026.py	py	experimental	N	N		port	B3	experimental（判据缺：selftest）
+00-编纂规则与格式规范/01-规则/脚本与命令/shard_fetch.py	py	experimental	N	N		port	B3	experimental（判据缺：selftest）
+00-编纂规则与格式规范/01-规则/脚本与命令/sync_chapter_keywords.py	py	stable	N	N		port	B2	stable 固定脚本
+00-编纂规则与格式规范/01-规则/脚本与命令/sync_cross_references_after_cleanup.py	py	experimental	N	N		port	B3	experimental（判据缺：selftest）
+00-编纂规则与格式规范/01-规则/脚本与命令/sync_gitbook_summary.py	py	experimental	N	N		port	B3	experimental（判据缺：selftest）
+00-编纂规则与格式规范/01-规则/脚本与命令/sync_outline_mirror.py	py	stable	N	N		port	B2	stable 门禁（第二十六件）
+00-编纂规则与格式规范/01-规则/脚本与命令/sync_refactor2026_baseline.py	py	stable	N	N		port	B2	stable 门禁（第二件）
+00-编纂规则与格式规范/01-规则/脚本与命令/sync_review_v2_anchors.py	py	experimental	N	N		port	B3	experimental（判据缺：selftest）
+00-编纂规则与格式规范/01-规则/脚本与命令/task82_baseline.py	py	experimental	N	N		port	B3	experimental（判据缺：selftest）
+00-编纂规则与格式规范/01-规则/脚本与命令/task82_s1_crosscheck.py	py	experimental	C	Y		exempt	S09	007-D §2.3 C 类（长线专属驱动）豁免；待 CLI 化或 ADR 明示
+00-编纂规则与格式规范/01-规则/脚本与命令/tesseract-ocr-命令.md	md	resource	N	N		no-op	S09	资源件，不适用 Rust 化
+00-编纂规则与格式规范/01-规则/脚本与命令/tuhs_wiki_crawl.py	py	stable	C	Y		exempt	S09	007-D §2.3 C 类（长线专属驱动）豁免；待 CLI 化或 ADR 明示
+00-编纂规则与格式规范/01-规则/脚本与命令/tuhs_wiki_schema.sql	sql	resource	N	N		no-op	S09	SQL 资源件（随规则引用）
+00-编纂规则与格式规范/01-规则/脚本与命令/verify_tuhs_wiki.py	py	stable	C	Y		exempt	S09	007-D §2.3 C 类（长线专属驱动）豁免；待 CLI 化或 ADR 明示
+00-编纂规则与格式规范/01-规则/脚本与命令/verify_tuhs_wiki_sql.py	py	stable	C	Y		exempt	S09	007-D §2.3 C 类（长线专属驱动）豁免；待 CLI 化或 ADR 明示
+00-编纂规则与格式规范/01-规则/脚本与命令/wo007_idempotency.py	py	experimental	N	N		port	B1	experimental（判据缺：selftest）
+00-编纂规则与格式规范/01-规则/脚本与命令/xref_audit.py	py	stable	N	N		port	B2	stable 门禁（第五件）
+00-编纂规则与格式规范/01-规则/脚本与命令/主题词表.json	json	resource	N	N		no-op	S09	资源件，不适用 Rust 化
+script/_008_alloy_summary.py	py	one-shot	N	N		retire	B4	一次性（script/，TTL unknown）；任务书 §6.7.6 不重建，登记退役
+script/backup_cleanup_20261202.py	py	one-shot	N	N		retire	B4	一次性（script/，TTL fresh）；任务书 §6.7.6 不重建，登记退役
+script/changelog_3752.sql	sql	one-shot	N	N		retire	B4	一次性（script/，TTL fresh）；任务书 §6.7.6 不重建，登记退役
+script/changelog_3753.sql	sql	one-shot	N	N		retire	B4	一次性（script/，TTL fresh）；任务书 §6.7.6 不重建，登记退役
+script/db_inventory_rescan_20261202.py	py	one-shot	N	Y		retire	B4	一次性（script/，TTL fresh）；任务书 §6.7.6 不重建，登记退役
+script/e2_archive_register_20261202.py	py	one-shot	N	Y		retire	B4	一次性（script/，TTL fresh）；任务书 §6.7.6 不重建，登记退役
+script/e3_backup.py	py	one-shot	N	N		retire	B4	一次性（script/，TTL fresh）；任务书 §6.7.6 不重建，登记退役
+script/e3_bool.py	py	one-shot	N	Y		retire	B4	一次性（script/，TTL unknown）；任务书 §6.7.6 不重建，登记退役
+script/e3_pay_boolean.py	py	one-shot	N	Y		retire	B4	一次性（script/，TTL unknown）；任务书 §6.7.6 不重建，登记退役
+script/e3_probe.py	py	one-shot	N	Y		retire	B4	一次性（script/，TTL fresh）；任务书 §6.7.6 不重建，登记退役
+script/e3_upgrade.py	py	one-shot	N	Y		retire	B4	一次性（script/，TTL unknown）；任务书 §6.7.6 不重建，登记退役
+script/e3_verify.py	py	one-shot	N	Y		retire	B4	一次性（script/，TTL fresh）；任务书 §6.7.6 不重建，登记退役
+script/e5_inventory_update.py	py	one-shot	N	N		retire	B4	一次性（script/，TTL fresh）；任务书 §6.7.6 不重建，登记退役
+script/freebsd_build_mail_core.py	py	one-shot	N	Y		retire	B4	一次性（script/，TTL unknown）；任务书 §6.7.6 不重建，登记退役
+script/freebsd_inner_dup_check.py	py	one-shot	N	Y		retire	B4	一次性（script/，TTL unknown）；任务书 §6.7.6 不重建，登记退役
+script/freebsd_key_check.py	py	one-shot	N	Y		retire	B4	一次性（script/，TTL unknown）；任务书 §6.7.6 不重建，登记退役
+script/freebsd_shard_stats.py	py	one-shot	N	Y		retire	B4	一次性（script/，TTL unknown）；任务书 §6.7.6 不重建，登记退役
+script/freebsd_verify_mail_core.py	py	one-shot	N	Y		retire	B4	一次性（script/，TTL unknown）；任务书 §6.7.6 不重建，登记退役
+script/linux_verify_core_20261202.py	py	one-shot	N	Y		retire	B4	一次性（script/，TTL fresh）；任务书 §6.7.6 不重建，登记退役
+script/mail_shard_census_20261202.py	py	one-shot	N	Y		retire	B4	一次性（script/，TTL fresh）；任务书 §6.7.6 不重建，登记退役
+script/regenerate_cert_008.py	py	one-shot	N	N		retire	B4	一次性（script/，TTL unknown）；任务书 §6.7.6 不重建，登记退役
+script/verify_alloy_008.py	py	one-shot	N	N		retire	B4	一次性（script/，TTL unknown）；任务书 §6.7.6 不重建，登记退役
+00-编纂规则与格式规范/01-规则/脚本与命令/clean_wal.py	py	retired	N	N	wal-clean	retire	B4	007-D §2.3；dbtool wal-clean 替代，无 parity 争议
+00-编纂规则与格式规范/01-规则/脚本与命令/export_catalog_data.py	py	retired	A	Y	export-catalog	retire	B4	persons／refs 逐字节 parity（007-D §2.3）
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_fixture_freshness.py	py	retired	A	Y	fixture-check	retire	B4	第十三件；默认面四判据 parity 4/4
+00-编纂规则与格式规范/01-规则/脚本与命令/sqlite2duckdb.py	py	retired	B	Y	verify-db／optimize	retire	B4	1 文件 2 子命令（007-D §2.3 B 类）
+00-编纂规则与格式规范/01-规则/脚本与命令/_fill_fulltext_final.py	py	retired	B	Y	fill-fulltext	retire	B4	dry-run parity 2676 件／前 5 无文件一致
+00-编纂规则与格式规范/01-规则/脚本与命令/_full_ingest_all.py	py	retired	B	Y	ingest-all	retire	B4	全树 5804 件 dry-run 逐项一致（007-D §2.5e）
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_supplement_chain.py	py	retired	A	Y	audit-supplement-chain	retire	B4	第四十三件；--selftest 12/12 parity（007-D §2.5f）
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_mail2d_batch.py	py	retired	A	Y	audit-mail2d-batch	retire	B4	第三十一件；B1—B7 parity（007-D §2.5g）
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_provenance_dupes.py	py	retired	A	Y	provenance	retire	B4	E-5 前置批 2026-12-02（007-D §2.5d）

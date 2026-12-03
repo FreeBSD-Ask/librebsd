@@ -21,6 +21,8 @@ env:
   GATES: 00-编纂规则与格式规范/01-规则/脚本与命令
   TESTS: 05-卷册大纲/目录/tests
   DOC: 05-卷册大纲/目录
+  RUST: 00-编纂规则与格式规范/01-规则/脚本与命令/rust
+  DBTOOL: 00-编纂规则与格式规范/01-规则/脚本与命令/rust/target/release/dbtool
 
 jobs:
   gates:
@@ -73,6 +75,13 @@ jobs:
           bun add -g markdownlint-cli2@0.24.1 markdownlint@0.42.1
           markdownlint-cli2 --version
 
+      # 任务 B 第一批（2026-12-03）：第十三件已由 `dbtool fixture-check` 承载，
+      # 原 `audit_fixture_freshness.py` 已于 2026-12-03 随 E-5 退役删除；
+      # 其余 Python 门禁尚无已验等价子命令，待任务 B 后续批逐件迁移后同法替换。
+      - name: 构建 Rust 门禁工具（dbtool release）
+        working-directory: 00-编纂规则与格式规范/01-规则/脚本与命令/rust
+        run: cargo build --release --locked -p dbtool
+
       # 四个闸层一律 continue-on-error：存量红项（另线在修）不应让后续闸层被 skipped 而失去可见性；
       # 真实结论由末步“汇总门禁结果”给出，任一闸层 FAIL 即整轮失败。
       - name: 文本与格式层门禁
@@ -86,7 +95,7 @@ jobs:
           python "$GATES/audit_js_blockscope.py"
           python "$GATES/audit_mirror_ingest.py"
           python "$GATES/audit_disk_terminology.py"
-          python "$GATES/audit_fixture_freshness.py"
+          "$DBTOOL" fixture-check
           python "$GATES/audit_sidecar_backup.py"
           python "$GATES/audit_keyword_index.py"
 
