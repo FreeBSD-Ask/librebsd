@@ -285,20 +285,34 @@ fn cmd_probe(base: &Path, db: &str, tag: Option<&str>, db_path: Option<&Path>) -
     Ok(if m.is_some() { 0 } else { 2 })
 }
 
-fn cmd_acquire(
-    base: &Path,
-    db: &str,
-    tag: &str,
-    scope: &str,
-    session: Option<&str>,
-    db_path: Option<&Path>,
+struct AcquireArgs<'a> {
+    db: &'a str,
+    tag: &'a str,
+    scope: &'a str,
+    session: Option<&'a str>,
+    db_path: Option<&'a Path>,
     count: Option<i64>,
     ttl: i64,
     force: bool,
-    force_reason: Option<&str>,
+    force_reason: Option<&'a str>,
     max_claim_id: Option<i64>,
     dry_run: bool,
-) -> Result<i32> {
+}
+
+fn cmd_acquire(base: &Path, args: AcquireArgs<'_>) -> Result<i32> {
+    let AcquireArgs {
+        db,
+        tag,
+        scope,
+        session,
+        db_path,
+        count,
+        ttl,
+        force,
+        force_reason,
+        max_claim_id,
+        dry_run,
+    } = args;
     let Some(count) = count.filter(|c| *c > 0) else {
         eprintln!("[exit 2] --count 必填且 >0（锁须知道本批要占多少个号）");
         return Ok(2);
@@ -427,16 +441,26 @@ fn cmd_acquire(
     Ok(0)
 }
 
-fn cmd_release(
-    base: &Path,
-    db: &str,
-    tag: &str,
-    scope: &str,
-    session: Option<&str>,
+struct ReleaseArgs<'a> {
+    db: &'a str,
+    tag: &'a str,
+    scope: &'a str,
+    session: Option<&'a str>,
     rows: Option<i64>,
     distinct: Option<i64>,
     force: bool,
-) -> Result<i32> {
+}
+
+fn cmd_release(base: &Path, args: ReleaseArgs<'_>) -> Result<i32> {
+    let ReleaseArgs {
+        db,
+        tag,
+        scope,
+        session,
+        rows,
+        distinct,
+        force,
+    } = args;
     let lp = lock_path(base, db, tag, scope)?;
     if !lp.exists() {
         println!(
@@ -559,17 +583,19 @@ fn cmd_selftest() -> Result<i32> {
     let ok = (|| -> Result<bool> {
         let c1 = cmd_acquire(
             &base,
-            "historical_claims",
-            "selftest",
-            "db",
-            Some("selftest-session"),
-            Some(&db),
-            Some(2),
-            3600,
-            false,
-            None,
-            None,
-            false,
+            AcquireArgs {
+                db: "historical_claims",
+                tag: "selftest",
+                scope: "db",
+                session: Some("selftest-session"),
+                db_path: Some(&db),
+                count: Some(2),
+                ttl: 3600,
+                force: false,
+                force_reason: None,
+                max_claim_id: None,
+                dry_run: false,
+            },
         )?;
         if c1 != 0 {
             return Ok(false);
@@ -583,35 +609,36 @@ fn cmd_selftest() -> Result<i32> {
         }
         let c2 = cmd_acquire(
             &base,
-            "historical_claims",
-            "selftest",
-            "db",
-            Some("other-session"),
-            Some(&db),
-            Some(2),
-            3600,
-            false,
-            None,
-            None,
-            false,
+            AcquireArgs {
+                db: "historical_claims",
+                tag: "selftest",
+                scope: "db",
+                session: Some("other-session"),
+                db_path: Some(&db),
+                count: Some(2),
+                ttl: 3600,
+                force: false,
+                force_reason: None,
+                max_claim_id: None,
+                dry_run: false,
+            },
         )?;
         if c2 != 1 {
             return Ok(false);
         }
         let c3 = cmd_release(
             &base,
-            "historical_claims",
-            "selftest",
-            "db",
-            Some("selftest-session"),
-            Some(2),
-            Some(2),
-            false,
+            ReleaseArgs {
+                db: "historical_claims",
+                tag: "selftest",
+                scope: "db",
+                session: Some("selftest-session"),
+                rows: Some(2),
+                distinct: Some(2),
+                force: false,
+            },
         )?;
-        if c3 != 0 || lp.exists() {
-            return Ok(false);
-        }
-        Ok(true)
+        Ok(c3 == 0 && !lp.exists())
     })();
     let _ = fs::remove_dir_all(&base);
     match ok {
@@ -651,17 +678,19 @@ fn run() -> Result<i32> {
             dry_run,
         } => cmd_acquire(
             &base,
-            &db,
-            &tag,
-            &scope,
-            session.as_deref(),
-            db_path.as_deref(),
-            count,
-            ttl,
-            force,
-            force_reason.as_deref(),
-            max_claim_id,
-            dry_run,
+            AcquireArgs {
+                db: &db,
+                tag: &tag,
+                scope: &scope,
+                session: session.as_deref(),
+                db_path: db_path.as_deref(),
+                count,
+                ttl,
+                force,
+                force_reason: force_reason.as_deref(),
+                max_claim_id,
+                dry_run,
+            },
         ),
         Cmd::Release {
             db,
@@ -673,13 +702,15 @@ fn run() -> Result<i32> {
             force,
         } => cmd_release(
             &base,
-            &db,
-            &tag,
-            &scope,
-            session.as_deref(),
-            rows,
-            distinct,
-            force,
+            ReleaseArgs {
+                db: &db,
+                tag: &tag,
+                scope: &scope,
+                session: session.as_deref(),
+                rows,
+                distinct,
+                force,
+            },
         ),
         Cmd::Abort {
             db,
