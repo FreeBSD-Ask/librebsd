@@ -57,8 +57,8 @@ GATES = [
     ("engineering_practice", "G2", [PY, p("audit_engineering_practice.py")], REPO, 480),
     # ---- G3 工程与流程 ----
     ("task_lifecycle", "G3", [PY, p("audit_task_lifecycle.py")], REPO, 480),
-    ("supplement_selftest", "G3", [PY, p("audit_supplement_chain.py"), "--selftest"], REPO, 480),
-    ("supplement_check", "G3", [PY, p("audit_supplement_chain.py"), "--check"], REPO, 1800),
+    ("supplement_selftest", "G3", [DBTOOL, "audit-supplement-chain", "--selftest"], REPO, 480),
+    ("supplement_check", "G3", [DBTOOL, "audit-supplement-chain", "--check"], REPO, 1800),
     ("oaa_f1_check", "G3", [PY, p("oaa_remap_claims.py"), "--group", "F1", "--check"], REPO, 480),
     ("oaa_f2_check", "G3", [PY, p("oaa_remap_claims.py"), "--group", "F2", "--check"], REPO, 480),
     ("oaa_f3_check", "G3", [PY, p("oaa_remap_claims.py"), "--group", "F3", "--check"], REPO, 480),

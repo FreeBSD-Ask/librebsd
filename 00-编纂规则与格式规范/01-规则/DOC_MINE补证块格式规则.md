@@ -91,7 +91,7 @@
 1. 《ROW_MINE块体格式规则》§四 的抬头表（当事人自述／二手转述／背景性材料／存疑材料）**只约束邮件来源块**，其 `L1` 措辞（存疑材料）与库内 `evidence_level_convention`（L1 最弱→L5 最强）不一致，属历史遗留；存量约 47 万块**不订正、不扩用**。
 2. 补证块一律按库内 convention 定级与取纪律串，**不应**套用邮件抬头：不应出现“当事人自述”“二手转述”等词，也不应出现“以上为邮件列表……”句式。
 3. 反向亦禁：邮件块不应套用本规则抬头表。
-4. 违反第 2、3 条者，由 `audit_supplement_chain.py` 的 D2 判 FAIL。此条针对 2026-08-31“16,618 块抬头全量错标”事故的同类风险面，不设人工豁免。
+4. 违反第 2、3 条者，由 `dbtool audit-supplement-chain` 的 D2 判 FAIL。此条针对 2026-08-31“16,618 块抬头全量错标”事故的同类风险面，不设人工豁免。
 
 ## 六、补证链（S0—S5）
 
@@ -144,7 +144,7 @@
 
 1. `exceptions/V{NN}.tsv` 该行 `status` 由 `open` 改为 `supplemented`（补证成功）或 `unresolvable`（穷尽查证无果，应同时在 `doubts_standalone.duckdb` 登记 `resolution_status=open`）；并填 `resolution_kind`／`resolution_ref`／`resolution_claim_id`：doc_mine 记 `ref:<REF_ID>` 与 claim 号，row_mine 记块锚，exhausted 记 `doubts:<id>`，structure 记 approval 文号。
 2. 小节 YAML `status`：有块即 `filled`；穷尽无果改 `closed`＋`resolution_reason: unresolvable`；合并／退役改 `closed`＋`resolution_reason: merged`／`retired`（应结构工单）。不应把已决题留在 `skeleton`。
-3. 门禁：`audit_supplement_chain.py` D1—D6 全绿；`audit_outline_landing.py` L1—L19；`audit_subsection_design.py`；`audit_title_consistency.py`；卷级回归 `tests/volume_regression.mjs --vol V{NN}`。
+3. 门禁：`dbtool audit-supplement-chain` D1—D6 全绿；`audit_outline_landing.py` L1—L19；`audit_subsection_design.py`；`audit_title_consistency.py`；卷级回归 `tests/volume_regression.mjs --vol V{NN}`。
 4. 台账守恒：`exceptions` 行数批前批后相等（结构处置除外）；`open + claimed + supplemented + unresolvable = 原 open 总数`。
 
 ## 七、禁止项
@@ -161,7 +161,7 @@
 ## 八、写入与校验
 
 - **写入**：补证块一律由脚本生成（台账 → 块文本），不应手工拼串；抬头与纪律串按 §4.1／§4.2 由 `source_type` 与 `LV` 两列查表生成，不应硬编码单串。
-- **门禁**：`脚本与命令/audit_supplement_chain.py`（第四十三件，2026-11-10 立），六项判据：
+- **门禁**：`dbtool audit-supplement-chain`（第四十三件，2026-11-10 立；2026-12-03 Rust 化），六项判据：
 
 | 判据 | 内容 |
 | ---- | ---- |
@@ -176,7 +176,7 @@
 
 ## 九、变更流程
 
-本规则的块形、抬头表、纪律串、链路顺序与门禁判据的任何变更，应经 ykla 裁定并留痕；变更后应同步：`audit_supplement_chain.py`、补证写入脚本、已落盘块（存量按批次评估，不静默订正）。
+本规则的块形、抬头表、纪律串、链路顺序与门禁判据的任何变更，应经 ykla 裁定并留痕；变更后应同步：`dbtool audit-supplement-chain`、补证写入脚本、已落盘块（存量按批次评估，不静默订正）。
 
 **2026-11-12 修订**：依 ykla 裁定统一联网口径（全 76 卷每题必经、库内命中不豁免）与复核分层；`raw_source` 标识口径统一为 `source_id='SRC-ref:<ID>'`／`namespace='ref'`／`local_pk='<ID>'`（与第四十三件 D3 实现一致）；`supplement` 台账列名以 162 号文 §11.2 十列为准。门禁判据逻辑未变。
 

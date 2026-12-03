@@ -27,6 +27,7 @@ mod person_bio;
 mod provenance;
 mod raw;
 mod registry;
+mod audit_supplement_chain;
 mod wal_clean;
 
 use audit::What;
@@ -253,6 +254,21 @@ enum Cmd {
         /// 判据非空自检（临时夹具，新鲜件 PASS／陈旧件 FAIL）
         #[arg(long)]
         selftest: bool,
+    },
+    /// 第四十三件门禁：DOC_MINE 补证链（替代 audit_supplement_chain.py）
+    AuditSupplementChain {
+        /// 执行判据
+        #[arg(long)]
+        check: bool,
+        /// 判据非空自检（12 例夹具）
+        #[arg(long)]
+        selftest: bool,
+        /// 限定卷（如 V37）
+        #[arg(long)]
+        vol: Option<String>,
+        /// JSON 输出
+        #[arg(long)]
+        json: bool,
     },
 }
 
@@ -511,6 +527,28 @@ fn run(cli: Cli) -> Result<ExitCode> {
                 a.push("--selftest".to_string());
             }
             fixture_check::run(&root, &a)
+        }
+        Cmd::AuditSupplementChain {
+            check,
+            selftest,
+            vol,
+            json,
+        } => {
+            let mut a: Vec<String> = Vec::new();
+            if check {
+                a.push("--check".to_string());
+            }
+            if selftest {
+                a.push("--selftest".to_string());
+            }
+            if let Some(v) = vol {
+                a.push("--vol".to_string());
+                a.push(v);
+            }
+            if json {
+                a.push("--json".to_string());
+            }
+            audit_supplement_chain::run(&root, &a)
         }
     }
 }
