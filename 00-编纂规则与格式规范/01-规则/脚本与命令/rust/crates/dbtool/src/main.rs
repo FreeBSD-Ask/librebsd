@@ -25,6 +25,7 @@ mod gc;
 mod ingest_all;
 mod lock;
 mod longline_status;
+mod md_bold_spacing;
 mod md_quote_glyphs;
 mod migrate;
 mod paths;
@@ -334,6 +335,21 @@ enum Cmd {
         /// JSON 摘要输出
         #[arg(long)]
         json: bool,
+    },
+    /// 第二十八件门禁：Markdown 加粗定界符外侧空格（替代 audit_md_bold_spacing.py；只读）
+    MdBoldSpacing {
+        /// 限定子树；缺省 05-卷册大纲
+        #[arg(long = "scan-root")]
+        scan_root: Option<String>,
+        /// 扫全库（豁免 04-现代研究文献/03-文献下载/）
+        #[arg(long)]
+        all: bool,
+        /// JSON 摘要输出
+        #[arg(long)]
+        json: bool,
+        /// 判据非空自检（临时夹具）
+        #[arg(long)]
+        selftest: bool,
     },
     /// 不可见字符扫描：Zs／Cf／填充符／U+FFFD（替代 scan_md_invisible.py；只读）
     ScanInvisible {
@@ -712,6 +728,28 @@ fn run(cli: Cli) -> Result<ExitCode> {
                 a.push("--json".to_string());
             }
             md_quote_glyphs::run(&root, &a)
+        }
+        Cmd::MdBoldSpacing {
+            scan_root,
+            all,
+            json,
+            selftest,
+        } => {
+            let mut a: Vec<String> = Vec::new();
+            if let Some(r) = scan_root {
+                a.push("--root".to_string());
+                a.push(r);
+            }
+            if all {
+                a.push("--all".to_string());
+            }
+            if json {
+                a.push("--json".to_string());
+            }
+            if selftest {
+                a.push("--selftest".to_string());
+            }
+            md_bold_spacing::run(&root, &a)
         }
         Cmd::ScanInvisible { selftest } => {
             let mut a: Vec<String> = Vec::new();
