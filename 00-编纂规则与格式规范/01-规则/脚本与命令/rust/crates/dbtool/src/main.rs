@@ -40,6 +40,7 @@ mod provenance;
 mod raw;
 mod registry;
 mod renumber_guard;
+mod rule_modality;
 mod scan_invisible;
 mod sequence_continuity;
 mod sidecar_backup;
@@ -381,6 +382,18 @@ enum Cmd {
         /// 只打印 P3／P5 人工复核清单（恒 exit 0）
         #[arg(long)]
         list: bool,
+        /// 判据非空自检
+        #[arg(long)]
+        selftest: bool,
+    },
+    /// 第四十五件门禁：条文用语（能愿动词）停用词（替代 audit_rule_modality.py；只读）
+    AuditRuleModality {
+        /// 全量巡检（只报不判）
+        #[arg(long)]
+        all: bool,
+        /// 只查相对 rev（默认 HEAD）的新增行
+        #[arg(long, num_args = 0..=1, default_missing_value = "HEAD")]
+        diff: Option<String>,
         /// 判据非空自检
         #[arg(long)]
         selftest: bool,
@@ -891,6 +904,11 @@ fn run(cli: Cli) -> Result<ExitCode> {
             }
             note_xref::run(&root, &a)
         }
+        Cmd::AuditRuleModality {
+            all,
+            diff,
+            selftest,
+        } => rule_modality::run(&root, all, diff.as_deref(), selftest),
         Cmd::AuditOutlineDup {
             scan_root,
             csv,

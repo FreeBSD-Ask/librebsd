@@ -47,8 +47,8 @@ GATES = [
     ("standing_sidecar", "G1", [DBTOOL, "audit-sidecar-backup"], REPO, 1800),
     ("standing_rule_dup", "G1", [PY, p("audit_rule_dup.py")], REPO, 480),
     # ---- G2 规则与文档 ----
-    ("rule_modality_selftest", "G2", [PY, p("audit_rule_modality.py"), "--selftest"], REPO, 480),
-    ("rule_modality_diff", "G2", [PY, p("audit_rule_modality.py"), "--diff"], REPO, 480),
+    ("rule_modality_selftest", "G2", [DBTOOL, "audit-rule-modality", "--selftest"], REPO, 480),
+    ("rule_modality_diff", "G2", [DBTOOL, "audit-rule-modality", "--diff"], REPO, 480),
     ("proofread_forms_selftest", "G2", [PY, p("audit_proofread_forms.py"), "--selftest"], REPO, 480),
     ("proofread_forms_check", "G2", [PY, p("audit_proofread_forms.py")], REPO, 480),
     ("md_quote_glyphs", "G2", [DBTOOL, "md-quote-glyphs"], REPO, 1200),

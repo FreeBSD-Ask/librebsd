@@ -303,7 +303,7 @@ REGISTRY = [
          object="03-原始史料库/16-TUHS-Wiki史料/tuhs_wiki.duckdb 的 V1–V12 完整性与保真判据",
          trigger="TUHS Wiki 抓取或重抓后、交付前",
          selftest="--selftest", in_tests_readme=False),
-    dict(no="第四十五件", script="00-编纂规则与格式规范/01-规则/脚本与命令/audit_rule_modality.py",
+    dict(no="第四十五件", script="00-编纂规则与格式规范/01-规则/脚本与命令/rust/crates/dbtool/src/rule_modality.rs",
          kind="门禁", object="条文用语（能愿动词）停用词：必须／不得／严禁／务必／禁止 作为要求型用语",
          trigger="改规则语料后（只判相对 HEAD 的新增行；2026-11-15 立）",
          selftest="--selftest", in_tests_readme=False),
@@ -385,7 +385,7 @@ ALL_STAGES = {"G0", "G1", "G2", "G3", "G4", "G5"}
 STAGE_MAP = {
     "audit_data_integrity.py": "G4",
     "audit_proofread_forms.py": "G3,G4",
-    "audit_rule_modality.py": "G4",
+    "rule_modality.rs": "G4",
     "audit_tag_ledger.py": "G5",
     "sync_refactor2026_baseline.py": "G5",
     "sequence_continuity.rs": "G4",
