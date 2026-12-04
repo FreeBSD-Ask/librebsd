@@ -345,6 +345,7 @@ enum TomlScalar {
     Other,
 }
 
+#[derive(Debug)]
 struct TomlError {
     msg: String,
     line: usize,
