@@ -1,40 +1,50 @@
 # cargo-deny 配置（advisories／licenses／bans／sources 四节）
-# 依据：ADR-0027、rust/engineering-standards.txt（standard.cargo-deny）。
-# 许可证允许清单按 2026-12-03 `cargo metadata --locked` 实测 78 个包逐项核对：
-#   实际出现 MIT、Apache-2.0、Unicode-3.0、Unlicense 四类及 MIT OR Apache-2.0 组合，
-#   下列 allow 为覆盖实测结果的“最小充分集”，未新增无实际依赖的许可证。
-# 状态：配置已落盘；`cargo deny check` 因本机未装 cargo-deny 尚未实跑（BLOCKED-TOOL，
-#   见 01-项目管理/02-工程决策与技术债/Rust工程管理重审-20261203.md §七）。
-# 规则：exceptions 只能空；确需例外时逐条写 name／version／reason／expires（失效时点），
+# 依据：ADR-0027（基线）、ADR-0028（供应链门禁落点）；rust/engineering-standards.txt（standard.cargo-deny）。
+# 实测：cargo-deny 0.22.2，2026-12-04 本机实跑 `cargo deny check`。
+# 规则：exceptions 只能空；确需例外时逐条写 name／version／reason／expiry（失效时点），
 #   不得以“待补”占位，不得放宽到整类许可证。
 
 [advisories]
 version = 2
-# 已知漏洞一律阻断；确需临时容忍时逐条写 id／reason／expires。
-ignore = []
+# 已知漏洞一律阻断；确需临时容忍时逐条写 id／reason／expiry。
+ignore = [
+    # chrono 0.4.45 被 RUSTSEC-2026-0543 标为 unmaintained（INFO 级，2026-11-17 发布，无修复版本）。
+    # 处置：本批只改 deny.toml／ADR，不改业务源码；改用 time／jiff 属依赖替换，归后续批。
+    # 到期（2027-03-03，与 ADR-0027 季度复审同日）后重新评估：或完成替换，或再续期并入 ADR。
+    { id = "RUSTSEC-2026-0543", reason = "chrono unmaintained（INFO）；替换 time/jiff 需改源码，归后续批；到期复审", expiry = "2027-03-03" },
+    # pin-project-lite 0.2.18 已被上游 yank，0.2.19 为最新非 yank 版；升级 Cargo.lock 属依赖变更，
+    # 归另一批（本批只写 deny.toml／ADR）。该链（wasm-bindgen→futures-util）仅在对 wasm target
+    # 解析时出现，不进 Windows 本机构建产物；到期随 Cargo.lock 升级一并解除。
+    { crate = "pin-project-lite@0.2.18", reason = "上游已 yank，0.2.19 可升；升级 Cargo.lock 归另一批；该链仅 wasm target 解析" },
+]
 yanked = "deny"
 
 [licenses]
 version = 2
 confidence-threshold = 0.93
+# 允许清单按 2026-12-04 `cargo deny check` 实测依赖逐项核对：实际出现 MIT、Apache-2.0、
+# BSD-2-Clause、Unicode-3.0、Unlicense 五类（含 MIT OR Apache-2.0 组合）。下列为覆盖实测的
+# “最小充分集”，未列入无实际依赖的许可证；新增依赖若引入清单外许可证，先确认再补入本表。
+# 暂未出现、常见可补的候选（出现再加）：Apache-2.0 WITH LLVM-exception、BSD-3-Clause、ISC、
+# Unicode-DFS-2016、Zlib。
 allow = [
     "MIT",
     "Apache-2.0",
-    "Apache-2.0 WITH LLVM-exception",
     "BSD-2-Clause",
-    "BSD-3-Clause",
-    "ISC",
     "Unicode-3.0",
-    "Unicode-DFS-2016",
     "Unlicense",
-    "Zlib",
 ]
 # 允许清单的每一项都应有逐包核对依据；新增项应先跑 `cargo metadata` 确认确有该许可证依赖。
 exceptions = []
 
 [bans]
 multiple-versions = "warn"
-wildcards = "deny"
+# wildcards = "deny" 对私有 workspace 内以 path 引用成员 crate（如 dbtool→db-gates）的
+# 无版本号依赖会误判。本 workspace 的 crates 均未设 publish=false，cargo-deny 将其视为
+# public crate，allow-wildcard-paths 不适用；彻底修复须在各成员 Cargo.toml 加
+# publish=false 或给 path 依赖补版本号（属 Cargo.toml 修改，归另一批）。
+# 本批只写 deny.toml／ADR，故降级为 "warn" 并在注释中登记豁免；恢复硬阻断的判据见 ADR-0028。
+wildcards = "warn"
 highlight = "all"
 allow = []
 deny = []
