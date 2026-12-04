@@ -1532,6 +1532,56 @@ fn run(cli: Cli) -> Result<ExitCode> {
             }
             premerge_keyguard::run(&root, &a)
         }
+        Cmd::AuditMarkdownLint {
+            list,
+            all,
+            allow_version,
+            selftest,
+        } => {
+            let mut a: Vec<String> = Vec::new();
+            if list {
+                a.push("--list".to_string());
+            }
+            if all {
+                a.push("--all".to_string());
+            }
+            if allow_version {
+                a.push("--allow-version".to_string());
+            }
+            if selftest {
+                a.push("--selftest".to_string());
+            }
+            audit_markdown_lint::run(&root, &a)
+        }
+        Cmd::AuditRustUnsafe {
+            check,
+            list,
+            json,
+            selftest,
+        } => {
+            let mut a: Vec<String> = Vec::new();
+            if check {
+                a.push("--check".to_string());
+            }
+            if list {
+                a.push("--list".to_string());
+            }
+            if json {
+                a.push("--json".to_string());
+            }
+            if selftest {
+                a.push("--selftest".to_string());
+            }
+            audit_rust_unsafe::run(&root, &a)
+        }
+        Cmd::AuditTaskSpecBinding { selftest } => {
+            let mut a: Vec<String> = Vec::new();
+            if selftest {
+                a.push("--selftest".to_string());
+            }
+            task_spec_binding::run(&root, &a)
+        }
+        Cmd::RotateGuardState { args } => rotate_guard_state::run(&root, &args),
         Cmd::GuardSourceChars { fix } => {
             let mut a: Vec<String> = Vec::new();
             if fix {
