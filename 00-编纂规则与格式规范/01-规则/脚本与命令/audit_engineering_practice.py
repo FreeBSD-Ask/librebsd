@@ -8,7 +8,7 @@
 - `00-编纂规则与格式规范/02-操作手册/14-工程实践模板/`：模板接线
 - `00-编纂规则与格式规范/01-规则/工程实践规则.md`：规则登记与复审日期
 - `流程规则.md`（拆分后为转发索引存根）与 `流程规则/`：分册索引与各分册 H2 逐条一致
-- `01-规则/README.md`、`AGENTS.md`、`脚本与命令/README.md`、`audit_gate_registry.py`：接线
+- `01-规则/README.md`、`AGENTS.md`、`脚本与命令/README.md`、`rust/crates/dbtool/src/gate_registry.rs`（原 `audit_gate_registry.py`，2026-12-03 已 Rust 化）：接线
 
 判据
 ----
@@ -79,7 +79,7 @@ def _paths(root: pathlib.Path):
         "flow": rule_dir / "流程规则.md",
         "flow_dir": rule_dir / "流程规则",
         "cmd_readme": rule_dir / "脚本与命令" / "README.md",
-        "registry": rule_dir / "脚本与命令" / "audit_gate_registry.py",
+        "registry": rule_dir / "脚本与命令" / "rust" / "crates" / "dbtool" / "src" / "gate_registry.rs",
         "agents": root / "AGENTS.md",
         "gov": gov,
         "adr_dir": gov / "ADR",
@@ -391,7 +391,7 @@ def run_checks(root: pathlib.Path):
     if "audit_engineering_practice.py" not in _read(p["cmd_readme"]):
         e5_bad.append("脚本与命令/README.md 未登记 audit_engineering_practice.py")
     if "audit_engineering_practice.py" not in _read(p["registry"]):
-        e5_bad.append("audit_gate_registry.py 未登记 audit_engineering_practice.py")
+        e5_bad.append("gate_registry.rs 未登记 audit_engineering_practice.py")
     rows.append(("E5", "规则登记与门禁接线", not e5_bad,
                  "；".join(e5_bad) if e5_bad else "接线一致"))
 
