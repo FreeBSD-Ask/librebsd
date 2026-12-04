@@ -102,7 +102,7 @@ fn build_gates(p: &Paths) -> Vec<Gate> {
     g.push(Gate {
         id: "standing_sync_baseline",
         group: "G1",
-        argv: py("sync_refactor2026_baseline.py", &["--check"], Cwd::Repo, 480),
+        argv: db(&["sync-baseline", "--check"], Cwd::Repo, 480),
         cwd: Cwd::Repo,
         timeout: 480,
     });
@@ -116,7 +116,7 @@ fn build_gates(p: &Paths) -> Vec<Gate> {
     g.push(Gate {
         id: "standing_gate_registry",
         group: "G1",
-        argv: py("audit_gate_registry.py", &[], Cwd::Repo, 480),
+        argv: db(&["audit-gate-registry"], Cwd::Repo, 480),
         cwd: Cwd::Repo,
         timeout: 480,
     });
@@ -160,7 +160,7 @@ fn build_gates(p: &Paths) -> Vec<Gate> {
     g.push(Gate {
         id: "proofread_forms_check",
         group: "G2",
-        argv: py("audit_proofread_forms.py", &[], Cwd::Repo, 480),
+        argv: db(&["audit-proofread-forms"], Cwd::Repo, 480),
         cwd: Cwd::Repo,
         timeout: 480,
     });
@@ -218,28 +218,48 @@ fn build_gates(p: &Paths) -> Vec<Gate> {
     g.push(Gate {
         id: "oaa_f1_check",
         group: "G3",
-        argv: py("oaa_remap_claims.py", &["--group", "F1", "--check"], Cwd::Repo, 480),
+        argv: py(
+            "oaa_remap_claims.py",
+            &["--group", "F1", "--check"],
+            Cwd::Repo,
+            480,
+        ),
         cwd: Cwd::Repo,
         timeout: 480,
     });
     g.push(Gate {
         id: "oaa_f2_check",
         group: "G3",
-        argv: py("oaa_remap_claims.py", &["--group", "F2", "--check"], Cwd::Repo, 480),
+        argv: py(
+            "oaa_remap_claims.py",
+            &["--group", "F2", "--check"],
+            Cwd::Repo,
+            480,
+        ),
         cwd: Cwd::Repo,
         timeout: 480,
     });
     g.push(Gate {
         id: "oaa_f3_check",
         group: "G3",
-        argv: py("oaa_remap_claims.py", &["--group", "F3", "--check"], Cwd::Repo, 480),
+        argv: py(
+            "oaa_remap_claims.py",
+            &["--group", "F3", "--check"],
+            Cwd::Repo,
+            480,
+        ),
         cwd: Cwd::Repo,
         timeout: 480,
     });
     g.push(Gate {
         id: "oaa_f4_check",
         group: "G3",
-        argv: py("oaa_remap_claims.py", &["--group", "F4", "--check"], Cwd::Repo, 480),
+        argv: py(
+            "oaa_remap_claims.py",
+            &["--group", "F4", "--check"],
+            Cwd::Repo,
+            480,
+        ),
         cwd: Cwd::Repo,
         timeout: 480,
     });
@@ -311,7 +331,7 @@ fn build_gates(p: &Paths) -> Vec<Gate> {
     g.push(Gate {
         id: "a11y",
         group: "G4",
-        argv: py("audit_a11y.py", &[], Cwd::Repo, 1800),
+        argv: db(&["audit-a11y"], Cwd::Repo, 1800),
         cwd: Cwd::Repo,
         timeout: 1800,
     });
@@ -474,7 +494,11 @@ fn build_gates(p: &Paths) -> Vec<Gate> {
     g.push(Gate {
         id: "claimdb_guard",
         group: "G6",
-        argv: db(&["audit", "guard", "--db", "historical_claims"], Cwd::Repo, 480),
+        argv: db(
+            &["audit", "guard", "--db", "historical_claims"],
+            Cwd::Repo,
+            480,
+        ),
         cwd: Cwd::Repo,
         timeout: 480,
     });
@@ -591,7 +615,7 @@ fn flush(out: &str, err: &str) {
     let _ = se.flush();
 }
 
-fn cwd_path<'a>(p: &'a Paths, cwd: Cwd) -> &'a PathBuf {
+fn cwd_path(p: &Paths, cwd: Cwd) -> &PathBuf {
     match cwd {
         Cwd::Repo => &p.repo,
         Cwd::Dir05 => &p.dir05,
@@ -709,14 +733,12 @@ fn cmd_selftest(gates: &[Gate]) -> u8 {
         if !GROUPS.contains(&gt.group) {
             bad.push(format!("{} 分组非法 {}", gt.id, gt.group));
         }
-        if gt.timeout <= 0 {
+        if gt.timeout == 0 {
             bad.push(format!("{} 超时非法", gt.id));
         }
         let target = &gt.argv[1];
-        if target.ends_with(".py") || target.ends_with(".mjs") {
-            if !Path::new(target).exists() {
-                bad.push(format!("{} 目标不存在：{}", gt.id, target));
-            }
+        if (target.ends_with(".py") || target.ends_with(".mjs")) && !Path::new(target).exists() {
+            bad.push(format!("{} 目标不存在：{}", gt.id, target));
         }
         // cwd 存在性：此处用 group 推导路径不便，调用方已在 paths 内，故以 argv[0] 无法判断；
         // cwd 只有 repo/dir05 两类，二者恒存在，等价 Python 的 isdir 检查（见 run 中的 paths）。
@@ -727,9 +749,16 @@ fn cmd_selftest(gates: &[Gate]) -> u8 {
     for b in &bad {
         out.push_str(&format!("  FAIL {}\n", b));
     }
-    out.push_str(&format!("自检：{}\n", if bad.is_empty() { "PASS" } else { "FAIL" }));
+    out.push_str(&format!(
+        "自检：{}\n",
+        if bad.is_empty() { "PASS" } else { "FAIL" }
+    ));
     flush(&out, "");
-    if bad.is_empty() { STATUS_OK as u8 } else { STATUS_FAIL as u8 }
+    if bad.is_empty() {
+        STATUS_OK as u8
+    } else {
+        STATUS_FAIL as u8
+    }
 }
 
 fn cmd_list(gates: &[Gate]) -> u8 {
@@ -769,11 +798,7 @@ fn match_long(arg: &str) -> Option<&'static str> {
         .copied()
         .filter(|c| c.starts_with(arg))
         .collect();
-    if hits.len() == 1 {
-        Some(hits[0])
-    } else {
-        None
-    }
+    if hits.len() == 1 { Some(hits[0]) } else { None }
 }
 
 fn parse(args: &[String]) -> Parse {
@@ -801,20 +826,16 @@ fn parse(args: &[String]) -> Parse {
                 Some("--list") => list = true,
                 Some("--selftest") => selftest = true,
                 Some("--help") => return Parse::Help,
-                Some("--out") => {
-                    match args.get(i + 1) {
-                        None => {
-                            return Parse::Err("argument --out: expected one argument".into())
-                        }
-                        Some(v) if v.starts_with('-') && v != "-" && !is_neg_int(v) => {
-                            return Parse::Err("argument --out: expected one argument".into());
-                        }
-                        Some(v) => {
-                            out = Some(v.clone());
-                            i += 1;
-                        }
+                Some("--out") => match args.get(i + 1) {
+                    None => return Parse::Err("argument --out: expected one argument".into()),
+                    Some(v) if v.starts_with('-') && v != "-" && !is_neg_int(v) => {
+                        return Parse::Err("argument --out: expected one argument".into());
                     }
-                }
+                    Some(v) => {
+                        out = Some(v.clone());
+                        i += 1;
+                    }
+                },
                 _ if is_flaglike => unknown.push(a.to_string()),
                 _ => {
                     if !group_set {

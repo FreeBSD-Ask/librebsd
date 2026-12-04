@@ -41,16 +41,16 @@ def p(name):
 # (id, group, argv, cwd, timeout_s)
 GATES = [
     # ---- G1 常备五件 ----
-    ("standing_sync_baseline", "G1", [PY, p("sync_refactor2026_baseline.py"), "--check"], REPO, 480),
+    ("standing_sync_baseline", "G1", [DBTOOL, "sync-baseline", "--check"], REPO, 480),
     ("standing_longline", "G1", [DBTOOL, "longline-status", "--check"], REPO, 480),
-    ("standing_gate_registry", "G1", [PY, p("audit_gate_registry.py")], REPO, 480),
+    ("standing_gate_registry", "G1", [DBTOOL, "audit-gate-registry"], REPO, 480),
     ("standing_sidecar", "G1", [DBTOOL, "audit-sidecar-backup"], REPO, 1800),
     ("standing_rule_dup", "G1", [DBTOOL, "audit-rule-dup"], REPO, 480),
     # ---- G2 规则与文档 ----
     ("rule_modality_selftest", "G2", [DBTOOL, "audit-rule-modality", "--selftest"], REPO, 480),
     ("rule_modality_diff", "G2", [DBTOOL, "audit-rule-modality", "--diff"], REPO, 480),
     ("proofread_forms_selftest", "G2", [DBTOOL, "audit-proofread-forms", "--selftest"], REPO, 480),
-    ("proofread_forms_check", "G2", [PY, p("audit_proofread_forms.py")], REPO, 480),
+    ("proofread_forms_check", "G2", [DBTOOL, "audit-proofread-forms"], REPO, 480),
     ("md_quote_glyphs", "G2", [DBTOOL, "md-quote-glyphs"], REPO, 1200),
     ("markdown_lint", "G2", [PY, p("audit_markdown_lint.py")], REPO, 480),
     ("md_bold_spacing", "G2", [DBTOOL, "md-bold-spacing"], REPO, 480),
@@ -73,7 +73,7 @@ GATES = [
     ("data_integrity", "G4", [PY, p("audit_data_integrity.py")], REPO, 480),
     ("embed_check", "G4", [PY, p("embed.py"), "--check"], DIR05, 480),
     ("page_assets", "G4", [PY, p("audit_page_assets.py")], REPO, 480),
-    ("a11y", "G4", [PY, p("audit_a11y.py")], REPO, 1800),
+    ("a11y", "G4", [DBTOOL, "audit-a11y"], REPO, 1800),
     ("js_blockscope", "G4", [DBTOOL, "audit-js-blockscope"], REPO, 480),
     ("server_contract", "G4", [PY, p("audit_server_contract.py")], REPO, 480),
     ("page_version_bump", "G4", [DBTOOL, "audit-page-version-bump"], REPO, 480),

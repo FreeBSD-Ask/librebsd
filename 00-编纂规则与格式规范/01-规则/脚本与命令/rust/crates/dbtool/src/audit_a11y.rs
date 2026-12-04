@@ -84,7 +84,9 @@ fn resolve_playwright_entry(root: &Path) -> Option<PathBuf> {
         .join("node_modules");
     let candidates = [
         tests_nm.join("playwright").join("index.mjs"),
-        PathBuf::from("C:/Users/ykla/AppData/Roaming/npm/node_modules/@executeautomation/playwright-mcp-server/node_modules/playwright/index.mjs"),
+        PathBuf::from(
+            "C:/Users/ykla/AppData/Roaming/npm/node_modules/@executeautomation/playwright-mcp-server/node_modules/playwright/index.mjs",
+        ),
     ];
     candidates.into_iter().find(|c| c.exists())
 }
@@ -246,7 +248,10 @@ fn run_scan(index_path: &Path, pw_uri: &str, axe: &Path) -> (Option<Value>, Stri
             let payload = &l["A11Y_JSON::".len()..];
             match serde_json::from_str::<Value>(payload) {
                 Ok(v) => (Some(v), tail_chars(&out, 400)),
-                Err(e) => (None, format!("JSON 解析失败：{e}\n{}", tail_chars(&out, 400))),
+                Err(e) => (
+                    None,
+                    format!("JSON 解析失败：{e}\n{}", tail_chars(&out, 400)),
+                ),
             }
         }
     }
@@ -295,7 +300,10 @@ fn judge(data: &Value) -> (bool, Vec<String>) {
     let mut ok = true;
     let mut lines: Vec<String> = Vec::new();
     let empty = Vec::new();
-    let combos = data.get("combos").and_then(Value::as_array).unwrap_or(&empty);
+    let combos = data
+        .get("combos")
+        .and_then(Value::as_array)
+        .unwrap_or(&empty);
 
     // A
     let sev: Vec<(&Value, &Value)> = combos
@@ -323,9 +331,7 @@ fn judge(data: &Value) -> (bool, Vec<String>) {
                 .and_then(Value::as_array)
                 .into_iter()
                 .flatten()
-                .filter(|v| {
-                    v.get("impact").and_then(Value::as_str).unwrap_or("") == "moderate"
-                })
+                .filter(|v| v.get("impact").and_then(Value::as_str).unwrap_or("") == "moderate")
                 .collect::<Vec<_>>()
         })
         .collect();
@@ -351,11 +357,8 @@ fn judge(data: &Value) -> (bool, Vec<String>) {
     // B
     let kb = data.get("keyboard").cloned().unwrap_or(Value::Null);
     let kb_obj = kb.as_object();
-    let kb_get = |k: &str| -> Option<bool> {
-        kb_obj
-            .and_then(|o| o.get(k))
-            .and_then(Value::as_bool)
-    };
+    let kb_get =
+        |k: &str| -> Option<bool> { kb_obj.and_then(|o| o.get(k)).and_then(Value::as_bool) };
     let b_ok = kb_get("opened") == Some(true)
         && kb_get("first") == Some(true)
         && kb_get("afterDown") == Some(true)
@@ -409,7 +412,9 @@ fn judge(data: &Value) -> (bool, Vec<String>) {
         }
     } else {
         ok = false;
-        lines.push("C 媒体分支: FAIL（数据缺失：media 对象缺 normal/forced/contrast/reduced）".to_string());
+        lines.push(
+            "C 媒体分支: FAIL（数据缺失：media 对象缺 normal/forced/contrast/reduced）".to_string(),
+        );
     }
 
     if let Some(errs) = data.get("errors").and_then(Value::as_array) {
@@ -516,11 +521,7 @@ fn cmd_selftest(index: &Path, pw_uri: &str, axe: &Path) -> u8 {
         }
     ));
     flush(&out, "");
-    if hits {
-        0
-    } else {
-        1
-    }
+    if hits { 0 } else { 1 }
 }
 
 struct Opts {
@@ -581,13 +582,19 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
         return Ok(ExitCode::from(2));
     }
     if !axe.exists() {
-        flush(&format!("依赖缺失：{} 不存在（exit 2）\n", axe.display()), "");
+        flush(
+            &format!("依赖缺失：{} 不存在（exit 2）\n", axe.display()),
+            "",
+        );
         return Ok(ExitCode::from(2));
     }
     let pw = match resolve_playwright_entry(root) {
         Some(p) => p,
         None => {
-            flush("依赖缺失：playwright 入口解析失败（候选均不存在）（exit 2）\n", "");
+            flush(
+                "依赖缺失：playwright 入口解析失败（候选均不存在）（exit 2）\n",
+                "",
+            );
             return Ok(ExitCode::from(2));
         }
     };

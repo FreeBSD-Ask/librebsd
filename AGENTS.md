@@ -202,7 +202,7 @@
 | 涉页面变更的每批收口 | `dbtool audit-page-version-bump` | `流程规则/05-目录页与重构2026.md`“页面版本号递增兜底门禁” | 第十八件 |
 | 改内容源或测试夹具 | `dbtool fixture-check` | `流程规则/05-目录页与重构2026.md`“夹具新鲜度门禁” | 第十三件 |
 | 改 `serve_refactor2026.py` 及服务行为 | `audit_server_contract.py` | `流程规则/05-目录页与重构2026.md`“05-卷册大纲/目录服务器” | 第十一件 |
-| 改装配源或模板后（常备） | `audit_a11y.py` | `流程规则/06-门禁体系.md`“目录页与文档门禁判据索引” | 第二十二件 |
+| 改装配源或模板后（常备） | `dbtool audit-a11y` | `流程规则/06-门禁体系.md`“目录页与文档门禁判据索引” | 第二十二件 |
 | 改 `src/js` 行为源或 `doc.js`（常备） | `dbtool audit-js-blockscope` | `流程规则/06-门禁体系.md`“目录页与文档门禁判据索引” | 第二十三件 |
 | 新增／改动任何 `.md`（常备） | `dbtool md-quote-glyphs`（原 `audit_md_quote_glyphs.py` 已退役） | `流程规则/06-门禁体系.md`“直角引号清零门禁” | 第二十四件 |
 | 新增／改动 `05-卷册大纲/` 树内 `.md`（常备） | `dbtool md-bold-spacing`（原 `audit_md_bold_spacing.py` 已退役） | `流程规则/06-门禁体系.md`“Markdown 加粗空格门禁” | 第二十八件 |
