@@ -26,6 +26,7 @@ mod fill_fulltext;
 mod fixture_check;
 mod gate_registry;
 mod gc;
+mod guard_source_chars;
 mod ingest_all;
 mod js_blockscope;
 mod lock;
@@ -645,6 +646,12 @@ enum Cmd {
         /// 把逐件台账（含 sha256）写入指定 TSV 路径
         #[arg(long)]
         dump: Option<String>,
+    },
+    /// 源字符守卫：BOM／直角引号／全角空格／TAB／U+FFFD（替代 guard_source_chars.py；默认只读）
+    GuardSourceChars {
+        /// 把直角引号归一为中文弯引号（唯一写操作）
+        #[arg(long)]
+        fix: bool,
     },
     /// 长线任务总表：派生／校验／刷新登记表机读块（替代 _longline_status.py）
     LonglineStatus {
@@ -1403,6 +1410,13 @@ fn run(cli: Cli) -> Result<ExitCode> {
                 a.push(d);
             }
             sidecar_backup::run(&root, &a)
+        }
+        Cmd::GuardSourceChars { fix } => {
+            let mut a: Vec<String> = Vec::new();
+            if fix {
+                a.push("--fix".to_string());
+            }
+            guard_source_chars::run(&root, &a)
         }
         Cmd::LonglineStatus {
             deep,
