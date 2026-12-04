@@ -22,7 +22,7 @@ ci.yml:gates	113	python "$GATES/audit_page_version_bump.py"	第十八件	audit-p
 ci.yml:gates	114	python "$GATES/audit_title_consistency.py"	第三十九件	audit-title-consistency	needed	B1	CI 序 2；小节标题台账一致性
 ci.yml:gates	115	python "$GATES/audit_title_term_forms.py"	第四十一件	audit-title-term-forms	needed	B1	CI 序 2；题名术语形态
 ci.yml:gates	118	python "$GATES/assemble_index.py" --check	第八件	assemble-index --check	needed	B2	CI 序 3；zlib 字节敏感（README 第 9 条），移植须钉定压缩实现并做逐字节 parity
-ci.yml:gates	119	python "$GATES/audit_subsection_design.py"	第三十八件	audit-subsection-design	needed	B1	CI 序 2；零态合法 PASS
+ci.yml:gates	119	python "$GATES/audit_subsection_design.py"	第三十八件	audit-subsection-design	done	B1	CI 序 2；零态合法 PASS（2026-12-04 Rust 化：dbtool audit-subsection-design）
 ci.yml:gates	120	python "$GATES/merge_subsections.py" --check	第八件配套（四级行合并器）	merge-subsections --check	needed	B2	CI 序 3；零态无 fragment exit 0
 ci.yml:gates	126	python "$GATES/audit_renumber_guard.py"	第十七件	audit-renumber-guard	done	B1	已迁移至 dbtool（2026-12-03，ci.yml 第 126 行）；CI 序 4；改号同源守卫
 ci.yml:gates	129	python "$GATES/audit_silent_loss_guard.py"	第二十件	audit-silent-loss-guard	done	B1	已迁移至 dbtool（2026-12-03，ci.yml 第 129 行）；CI 序 4；T1 真值固化为仓内快照；原 Python 脚本已于 2026-12-03 退役

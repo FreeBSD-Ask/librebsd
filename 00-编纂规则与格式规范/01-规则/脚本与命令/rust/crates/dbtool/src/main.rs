@@ -51,6 +51,7 @@ mod sequence_continuity;
 mod sidecar_backup;
 mod silent_loss_guard;
 mod spec_pairing;
+mod subsection_design;
 mod sync_baseline;
 mod tag_ledger;
 mod tool_registry;
@@ -426,6 +427,21 @@ enum Cmd {
         #[arg(long)]
         csv: Option<String>,
         /// 判据非空自检（16 例）
+        #[arg(long)]
+        selftest: bool,
+    },
+    /// 第三十八件门禁：小节设计台账一致性（替代 audit_subsection_design.py；只读）
+    AuditSubsectionDesign {
+        /// 大纲树根；缺省 <仓库根>/05-卷册大纲
+        #[arg(long = "scan-root")]
+        scan_root: Option<String>,
+        /// 映射层目录；缺省 <root>/映射
+        #[arg(long = "map")]
+        map: Option<String>,
+        /// 只读检查（默认行为，兼容项）
+        #[arg(long)]
+        check: bool,
+        /// 合成夹具自检（含四类负向注入）
         #[arg(long)]
         selftest: bool,
     },
@@ -1075,6 +1091,29 @@ fn run(cli: Cli) -> Result<ExitCode> {
             }
             let default_root = root.join("05-卷册大纲");
             anchor_pair_order::run(&root, &a, &default_root)
+        }
+        Cmd::AuditSubsectionDesign {
+            scan_root,
+            map,
+            check,
+            selftest,
+        } => {
+            let mut a: Vec<String> = Vec::new();
+            if let Some(r) = scan_root {
+                a.push("--scan-root".to_string());
+                a.push(r);
+            }
+            if let Some(m) = map {
+                a.push("--map".to_string());
+                a.push(m);
+            }
+            if check {
+                a.push("--check".to_string());
+            }
+            if selftest {
+                a.push("--selftest".to_string());
+            }
+            subsection_design::run(&root, &a)
         }
         Cmd::AuditAnchorPairs {
             scan_root,

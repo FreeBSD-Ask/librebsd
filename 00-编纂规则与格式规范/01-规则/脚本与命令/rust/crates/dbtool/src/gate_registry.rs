@@ -379,7 +379,7 @@ const REGISTRY: &[Entry] = &[
     },
     Entry {
         no: "第三十八件",
-        script: "00-编纂规则与格式规范/01-规则/脚本与命令/audit_subsection_design.py",
+        script: "00-编纂规则与格式规范/01-规则/脚本与命令/rust/crates/dbtool/src/subsection_design.rs",
         kind: "门禁（小节设计台账一致性，独立计数）",
         object: "第四级小节设计链（ADR-0020，2026-11-06 Task 5.4a 立）：D1 `目录/data/outline.txt` 小节行 ↔ `映射/design/V{NN}.tsv` 台账双射（键＝卷,M,N,P；有行无账＝设计级、有账无行＝游离，均 FAIL）／D2 设计台账 ↔ 树内 `M.N.P-*.md` 双射（每小节必须有 .md，含空骨架；无设计级豁免）／L 有台账且树有落盘的卷须有 `approved/V{NN}.land.ok`（kind=landing）；零态（无小节行且无台账）各判据零工作集 PASS；design 台账表头缺必备列 exit 2。判据分工：题名形态／四源／证据／title.ok hash／例外归第三十九件；outline↔.md↔SUMMARY 三向归第三十七件 L19",
         trigger: "design 台账任何写入后；卷批冻结设计卡（Task 6.5／8.6）与落盘批准前后；outline 四级行合并后必跑（Task 5 起常备）",
@@ -717,7 +717,7 @@ const STAGE_MAP: &[(&str, &str)] = &[
     ("outline_dup.rs", "G3,G4"),
     ("sidecar_backup.rs", "G3,G4"),
     ("audit_outline_landing.py", "G3,G4"),
-    ("audit_subsection_design.py", "G3,G4"),
+    ("subsection_design.rs", "G3,G4"),
     ("audit_title_consistency.py", "G3,G4"),
     ("audit_temp_residue.py", "G3,G4"),
     ("audit_task_spec_binding.py", "G3,G4"),
