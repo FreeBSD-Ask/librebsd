@@ -343,7 +343,7 @@ const REGISTRY: &[Entry] = &[
     },
     Entry {
         no: "第三十四件",
-        script: "00-编纂规则与格式规范/01-规则/脚本与命令/audit_anchor_pair_order.py",
+        script: "00-编纂规则与格式规范/01-规则/脚本与命令/rust/crates/dbtool/src/anchor_pair_order.rs",
         kind: "门禁（BEGIN/END 章内配对，独立计数）",
         object: "05-卷册大纲/ 树内 BEGIN/END 成对锚按**章**配对：排序键＝目录名／文件名节号数值序（禁相对路径字典序，`.10` 不得排在 `.9` 前）；形态覆盖 `FAM:BEGIN`／`FAM:END` 与中文 `FAM:开始`／`FAM:结束`；P1 孤儿 END／P2 未配 BEGIN／P4 未闭合注释；跨章配对拆记为一孤一未配；block 家族（含 close）交由第三十三件判平；ROW_MINE／DEEP_ANALYSIS 不参与",
         trigger: "任一批次改动 05-卷册大纲 的 BEGIN/END 标记后；大纲清理批次收口（2026-10-22 立，TD-022 裁定 6 复核）",
@@ -713,7 +713,7 @@ const STAGE_MAP: &[(&str, &str)] = &[
     ("audit_engineering_practice.py", "G2,G5"),
     ("audit_task_lifecycle.py", "G1,G4,G5"),
     ("anchor_pairs.rs", "G3"),
-    ("audit_anchor_pair_order.py", "G3,G4"),
+    ("anchor_pair_order.rs", "G3,G4"),
     ("outline_dup.rs", "G3,G4"),
     ("sidecar_backup.rs", "G3,G4"),
     ("audit_outline_landing.py", "G3,G4"),

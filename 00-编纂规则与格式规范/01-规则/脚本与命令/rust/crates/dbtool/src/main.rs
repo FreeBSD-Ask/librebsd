@@ -4,6 +4,7 @@ use std::fs;
 use std::path::PathBuf;
 use std::process::ExitCode;
 
+mod anchor_pair_order;
 mod anchor_pairs;
 mod anchors;
 mod audit;
@@ -391,6 +392,21 @@ enum Cmd {
         #[arg(long)]
         list: bool,
         /// 判据非空自检
+        #[arg(long)]
+        selftest: bool,
+    },
+    /// 第三十四件门禁：BEGIN/END 章内配对（替代 audit_anchor_pair_order.py；只读，--csv 除外）
+    AuditAnchorPairOrder {
+        /// 扫描根；缺省 05-卷册大纲
+        #[arg(long = "scan-root")]
+        scan_root: Option<String>,
+        /// P1／P2／P4 命中即 exit 1
+        #[arg(long)]
+        check: bool,
+        /// 异常明细 CSV 落盘路径
+        #[arg(long)]
+        csv: Option<String>,
+        /// 判据非空自检（10 项）
         #[arg(long)]
         selftest: bool,
     },
@@ -1019,6 +1035,30 @@ fn run(cli: Cli) -> Result<ExitCode> {
                 a.push("--selftest".to_string());
             }
             note_xref::run(&root, &a)
+        }
+        Cmd::AuditAnchorPairOrder {
+            scan_root,
+            check,
+            csv,
+            selftest,
+        } => {
+            let mut a: Vec<String> = Vec::new();
+            if let Some(r) = scan_root {
+                a.push("--root".to_string());
+                a.push(r);
+            }
+            if check {
+                a.push("--check".to_string());
+            }
+            if let Some(c) = csv {
+                a.push("--csv".to_string());
+                a.push(c);
+            }
+            if selftest {
+                a.push("--selftest".to_string());
+            }
+            let default_root = root.join("05-卷册大纲");
+            anchor_pair_order::run(&root, &a, &default_root)
         }
         Cmd::AuditAnchorPairs {
             scan_root,
