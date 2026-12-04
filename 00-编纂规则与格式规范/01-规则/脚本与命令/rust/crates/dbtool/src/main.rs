@@ -9,7 +9,10 @@ mod anchor_pairs;
 mod anchors;
 mod audit;
 mod audit_mail2d_batch;
+mod audit_markdown_lint;
+mod audit_rust_unsafe;
 mod audit_supplement_chain;
+mod audit_title_term_forms;
 mod backup;
 mod backup_outline;
 mod cache;
@@ -40,11 +43,13 @@ mod outline_dup;
 mod page_version_bump;
 mod paths;
 mod person_bio;
+mod premerge_keyguard;
 mod proofread_forms;
 mod provenance;
 mod raw;
 mod registry;
 mod renumber_guard;
+mod rotate_guard_state;
 mod rule_dup;
 mod rule_modality;
 mod scan_invisible;
@@ -55,6 +60,8 @@ mod spec_pairing;
 mod subsection_design;
 mod sync_baseline;
 mod tag_ledger;
+mod task_spec_binding;
+mod temp_residue;
 mod tool_registry;
 mod wal_clean;
 mod xref_audit;
@@ -646,6 +653,78 @@ enum Cmd {
         /// 把逐件台账（含 sha256）写入指定 TSV 路径
         #[arg(long)]
         dump: Option<String>,
+    },
+    /// 第四十件门禁：临时残留（替代 audit_temp_residue.py；只读）
+    AuditTempResidue {
+        /// 扫描范围（缺省按脚本默认）
+        #[arg(long)]
+        scope: Option<String>,
+        /// 明细最多打印条数
+        #[arg(long)]
+        limit: Option<String>,
+        /// 只输出 JSON
+        #[arg(long)]
+        json: bool,
+        /// 合成夹具自检
+        #[arg(long)]
+        selftest: bool,
+    },
+    /// 第四十一件门禁：标题术语形态（替代 audit_title_term_forms.py；只读）
+    AuditTitleTermForms {
+        /// 合成夹具自检
+        #[arg(long)]
+        selftest: bool,
+    },
+    /// 合并前键集守卫：fragments 键集与大纲键集一致方可行 merge --write（替代 premerge_keyguard.py；只读）
+    PremergeKeyguard {
+        /// 大纲树根；缺省 <仓库根>/05-卷册大纲（原脚本 `--root`，避全局 --root 改名）
+        #[arg(long = "scan-root")]
+        scan_root: Option<String>,
+        /// 只核该卷（V75 或 75）
+        #[arg(long)]
+        vol: Option<String>,
+    },
+    /// 第十件门禁：Markdown lint 汇总（替代 audit_markdown_lint.py；只读，外部 markdownlint-cli2）
+    AuditMarkdownLint {
+        /// 只打印闸面清单
+        #[arg(long)]
+        list: bool,
+        /// 全审计面统计（仅可见性，恒 exit 0）
+        #[arg(long)]
+        all: bool,
+        /// 允许非钉定版本
+        #[arg(long = "allow-version")]
+        allow_version: bool,
+        /// 判据非空自检
+        #[arg(long)]
+        selftest: bool,
+    },
+    /// 第五十件门禁：Rust unsafe 红线（替代 audit_rust_unsafe.py；只读）
+    AuditRustUnsafe {
+        /// 默认行为（显式指定亦兼容）
+        #[arg(long)]
+        check: bool,
+        /// 列出扫描的 .rs
+        #[arg(long)]
+        list: bool,
+        /// 机器可读输出
+        #[arg(long)]
+        json: bool,
+        /// 正负夹具自检
+        #[arg(long)]
+        selftest: bool,
+    },
+    /// 第四十七件门禁：任务清单与规格绑定（替代 audit_task_spec_binding.py；只读）
+    AuditTaskSpecBinding {
+        /// 判据非空自检
+        #[arg(long)]
+        selftest: bool,
+    },
+    /// guard 状态轮换：pre／post／list／health／restore／prune／selftest（替代 rotate_guard_state.py）
+    RotateGuardState {
+        /// 子命令与其参数（原样透传，与 argparse 同名同义）
+        #[arg(allow_hyphen_values = true, num_args = 1..)]
+        args: Vec<String>,
     },
     /// 源字符守卫：BOM／直角引号／全角空格／TAB／U+FFFD（替代 guard_source_chars.py；默认只读）
     GuardSourceChars {
@@ -1410,6 +1489,48 @@ fn run(cli: Cli) -> Result<ExitCode> {
                 a.push(d);
             }
             sidecar_backup::run(&root, &a)
+        }
+        Cmd::AuditTempResidue {
+            scope,
+            limit,
+            json,
+            selftest,
+        } => {
+            let mut a: Vec<String> = Vec::new();
+            if let Some(v) = scope {
+                a.push("--scope".to_string());
+                a.push(v);
+            }
+            if let Some(v) = limit {
+                a.push("--limit".to_string());
+                a.push(v);
+            }
+            if json {
+                a.push("--json".to_string());
+            }
+            if selftest {
+                a.push("--selftest".to_string());
+            }
+            temp_residue::run(&root, &a)
+        }
+        Cmd::AuditTitleTermForms { selftest } => {
+            let mut a: Vec<String> = Vec::new();
+            if selftest {
+                a.push("--selftest".to_string());
+            }
+            audit_title_term_forms::run(&root, &a)
+        }
+        Cmd::PremergeKeyguard { scan_root, vol } => {
+            let mut a: Vec<String> = Vec::new();
+            if let Some(r) = scan_root {
+                a.push("--root".to_string());
+                a.push(r);
+            }
+            if let Some(v) = vol {
+                a.push("--vol".to_string());
+                a.push(v);
+            }
+            premerge_keyguard::run(&root, &a)
         }
         Cmd::GuardSourceChars { fix } => {
             let mut a: Vec<String> = Vec::new();
