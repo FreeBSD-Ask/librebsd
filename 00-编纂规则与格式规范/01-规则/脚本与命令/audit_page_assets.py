@@ -8,7 +8,7 @@
   一 目录页 DATA 数据完整性    audit_data_integrity.py
   二 口径漂移检测              dbtool sync-baseline --check
   三 节号／章号连续性          dbtool audit-sequence-continuity
-  四 分工注交叉引用悬空        xref_audit.py
+  四 分工注交叉引用悬空        dbtool xref-audit
   五 大纲注入块证据等级        audit_evidence_level_labels.py
   六 目录页结构十一项静态自检  audit_index_structure.py
   七 catalog 与内嵌数据块一致  embed.py --check

@@ -4,7 +4,7 @@
 ================================ 失效横幅 ================================
 ⚠ 2026-10-22 审计：本套件锚点停在 37 卷 352 章 3,023 节，与现行目录不符。
    在锚点同步前**不得作为现行门禁**；现行判据以 `audit_index_structure.py`／
-   `dbtool audit-sequence-continuity`／`xref_audit.py` 为准；锚点同步走
+   `dbtool audit-sequence-continuity`／`dbtool xref-audit` 为准；锚点同步走
    `sync_review_v2_anchors.py`。本横幅只作披露，不改变退出码与调用方式。
 ⚠ 2026-11-17 批 B 改判为**废止**（理由：本套件 D3 等判据的前提是“卷末述评章”体例
    ——342 正章＋10 述评章＝352；该体例已整体迁出、全书改正章制，锚点语义失去对象，
@@ -41,7 +41,7 @@ OK, BAD, INFO = [], [], []
 # 执行入口警告（本件为顶层脚本、无 main()；此处在首次读取产物前打印）：锚点陈旧只披露，
 # 不改变退出码、不阻断现有调用。
 print("⚠ 本套件锚点停在 37 卷 352 章 3,023 节（2026-10-22 审计）；在锚点同步前不得作为现行门禁，"
-      "现行判据以 `audit_index_structure.py`／`dbtool audit-sequence-continuity`／`xref_audit.py` 为准。")
+      "现行判据以 `audit_index_structure.py`／`dbtool audit-sequence-continuity`／`dbtool xref-audit` 为准。")
 
 
 def chk(name, cond, detail=""):

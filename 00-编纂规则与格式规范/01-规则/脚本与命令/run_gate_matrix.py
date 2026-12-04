@@ -68,7 +68,7 @@ GATES = [
     ("assemble_check", "G4", [PY, p("assemble_index.py"), "--check"], DIR05, 480),
     ("index_structure", "G4", [PY, p("audit_index_structure.py")], REPO, 900),
     ("seq_continuity", "G4", [DBTOOL, "audit-sequence-continuity"], REPO, 480),
-    ("xref_audit", "G4", [PY, p("xref_audit.py")], REPO, 480),
+    ("xref_audit", "G4", [DBTOOL, "xref-audit"], REPO, 480),
     ("note_xref", "G4", [DBTOOL, "audit-note-xref"], REPO, 480),
     ("data_integrity", "G4", [PY, p("audit_data_integrity.py")], REPO, 480),
     ("embed_check", "G4", [PY, p("embed.py"), "--check"], DIR05, 480),

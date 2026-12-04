@@ -52,6 +52,7 @@ mod spec_pairing;
 mod sync_baseline;
 mod tool_registry;
 mod wal_clean;
+mod xref_audit;
 
 use audit::What;
 
@@ -389,6 +390,15 @@ enum Cmd {
         #[arg(long)]
         list: bool,
         /// 判据非空自检
+        #[arg(long)]
+        selftest: bool,
+    },
+    /// 第五件门禁：目录页交叉引用悬空审计（替代 xref_audit.py；只读）
+    XrefAudit {
+        /// index.html 路径；缺省 05-卷册大纲/目录/index.html
+        #[arg(long)]
+        file: Option<String>,
+        /// 冻结基准语境豁免双向自检
         #[arg(long)]
         selftest: bool,
     },
@@ -991,6 +1001,7 @@ fn run(cli: Cli) -> Result<ExitCode> {
             }
             note_xref::run(&root, &a)
         }
+        Cmd::XrefAudit { file, selftest } => xref_audit::run(&root, file.as_deref(), selftest),
         Cmd::SyncBaseline {
             check,
             sync,

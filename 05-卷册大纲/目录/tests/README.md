@@ -55,7 +55,7 @@ bun visual_regression.mjs --headless # 无头模式（静默回归，失败退�
 2. `python 00-编纂规则与格式规范/01-规则/脚本与命令/audit_data_integrity.py`（DATA 净化门禁，0 问题）；
 3. `00-编纂规则与格式规范/01-规则/脚本与命令/rust/target/release/dbtool.exe sync-baseline --check`（口径漂移检测）；
 4. `00-编纂规则与格式规范/01-规则/脚本与命令/rust/target/release/dbtool.exe audit-sequence-continuity`（节号／章号连续性＋述评恒末）；
-5. `python 00-编纂规则与格式规范/01-规则/脚本与命令/xref_audit.py`（分工注交叉引用悬空）；
+5. `00-编纂规则与格式规范/01-规则/脚本与命令/rust/target/release/dbtool.exe xref-audit`（分工注交叉引用悬空）；
 6. `python 00-编纂规则与格式规范/01-规则/脚本与命令/audit_index_structure.py`（**第七件：目录页结构静态自检 A／A2／B-N／O**（**O 组＝标题计数概括式与集合名词**，2026-09-27 立：卷／章题命中判 FAIL、节题与注文只 WARN；另含 K／L／M 三组），2026-09-18 新增，其中 **A2 空格形制**于同日补入；**K 三级结构／L 不设附录／M OS 比较节位次**三组于 2026-09-27 补入，见下节；不依赖浏览器，可对备份件用 `--path` 交叉验证）；
 7. `python 00-编纂规则与格式规范/01-规则/脚本与命令/embed.py --check`（catalog 与内嵌数据块一致性）；
 8. `（钉定解释器）python 00-编纂规则与格式规范/01-规则/脚本与命令/assemble_index.py --check`（**第八件：四层解耦装配器的漂移检测**，2026-09-18 新增；重装到内存与磁盘 `index.html` 逐字节比对，不一致即 FAIL。`index.html` 自此为**装配产物**，一切修改走装配器）；**⚠ 解释器须与上次装配一致**——数据块为 gzip -9（mtime=0）压缩，其字节随 zlib 实现而异（2026-09-27 实测：系统解释器为 `zlib 1.3.1.zlib-ng`，base64 333,920 字符＝磁盘基线；托管 3.13.12 为 `zlib 1.3.1`，335,228 字符），两解码结果 JSON 完全相等而**字节不同**，故用另一解释器运行本件会**恒报漂移**（判据本身不具解释器无关性）；装配与 `--check` 一律用钉定解释器——唯一声明源见 `01-规则/脚本与命令/duckdb-version-baseline.txt`）；

@@ -123,7 +123,7 @@ path	type	lifecycle	db_class	duckdb_import	dbtool_equiv	action	batch	note
 00-编纂规则与格式规范/01-规则/脚本与命令/verify_tuhs_wiki.py	py	stable	C	Y		exempt	S09	007-D §2.3 C 类（长线专属驱动）豁免；待 CLI 化或 ADR 明示
 00-编纂规则与格式规范/01-规则/脚本与命令/verify_tuhs_wiki_sql.py	py	stable	C	Y		exempt	S09	007-D §2.3 C 类（长线专属驱动）豁免；待 CLI 化或 ADR 明示
 00-编纂规则与格式规范/01-规则/脚本与命令/wo007_idempotency.py	py	experimental	N	N		port	B1	experimental（判据缺：selftest）
-00-编纂规则与格式规范/01-规则/脚本与命令/xref_audit.py	py	stable	N	N		port	B2	stable 门禁（第五件）
+00-编纂规则与格式规范/01-规则/脚本与命令/xref_audit.py	py	retired	N	N	xref-audit	retire	B2	2026-12-04 已由 dbtool xref-audit 替代并删除 Python（第五件；默认／selftest 逐字节相同）
 00-编纂规则与格式规范/01-规则/脚本与命令/主题词表.json	json	resource	N	N		no-op	S09	资源件，不适用 Rust 化
 script/_008_alloy_summary.py	py	one-shot	N	N		retire	B4	一次性（script/，TTL unknown）；任务书 §6.7.6 不重建，登记退役
 script/backup_cleanup_20261202.py	py	one-shot	N	N		retire	B4	一次性（script/，TTL fresh）；任务书 §6.7.6 不重建，登记退役

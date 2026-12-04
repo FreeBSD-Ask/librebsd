@@ -73,12 +73,12 @@ const REGISTRY: &[Entry] = &[
     },
     Entry {
         no: "第五件",
-        script: "00-编纂规则与格式规范/01-规则/脚本与命令/xref_audit.py",
+        script: "00-编纂规则与格式规范/01-规则/脚本与命令/rust/crates/dbtool/src/xref_audit.rs",
         kind: "门禁",
         object: "分工注交叉引用悬空",
         trigger: "结构重编号后",
         selftest: Some("--selftest"),
-        in_tests_readme: true,
+        in_tests_readme: false,
     },
     Entry {
         no: "第六件",
@@ -681,7 +681,7 @@ const STAGE_MAP: &[(&str, &str)] = &[
     ("sync_baseline.rs", "G5"),
     ("sequence_continuity.rs", "G4"),
     ("visual_regression.mjs", "G4"),
-    ("xref_audit.py", "G4"),
+    ("xref_audit.rs", "G4"),
     ("evidence_labels.rs", "G3"),
     ("audit_index_structure.py", "G4"),
     ("assemble_index.py", "G3,G4"),
