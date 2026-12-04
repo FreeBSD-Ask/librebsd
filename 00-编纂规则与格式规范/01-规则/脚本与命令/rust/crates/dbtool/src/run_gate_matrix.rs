@@ -174,7 +174,7 @@ fn build_gates(p: &Paths) -> Vec<Gate> {
     g.push(Gate {
         id: "markdown_lint",
         group: "G2",
-        argv: py("audit_markdown_lint.py", &[], Cwd::Repo, 480),
+        argv: db(&["audit-markdown-lint"], Cwd::Repo, 480),
         cwd: Cwd::Repo,
         timeout: 480,
     });
@@ -452,7 +452,7 @@ fn build_gates(p: &Paths) -> Vec<Gate> {
     g.push(Gate {
         id: "title_term_forms",
         group: "G5",
-        argv: py("audit_title_term_forms.py", &[], Cwd::Repo, 480),
+        argv: db(&["audit-title-term-forms"], Cwd::Repo, 480),
         cwd: Cwd::Repo,
         timeout: 480,
     });
@@ -558,7 +558,7 @@ fn build_gates(p: &Paths) -> Vec<Gate> {
     g.push(Gate {
         id: "guard_source_chars",
         group: "G8",
-        argv: py("guard_source_chars.py", &[], Cwd::Repo, 480),
+        argv: db(&["guard-source-chars"], Cwd::Repo, 480),
         cwd: Cwd::Repo,
         timeout: 480,
     });

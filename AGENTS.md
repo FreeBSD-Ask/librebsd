@@ -192,10 +192,10 @@
 | 改规则、模板、号文或新增读者可见文档后 | `dbtool audit-proofread-forms`（`--selftest` → 默认） | `流程规则/06-门禁体系.md`“目录页与文档门禁判据索引”；`流程规则/01-复核与验证.md`“校对规程” | 第四十四件 |
 | 改规则语料（`AGENTS.md`／`01-规则/**`／`02-操作手册/**`）后 | `dbtool audit-rule-modality --selftest` → `--diff`（默认 HEAD） | `流程规则/11-治理与体例裁定.md` §二、§四 | 第四十五件 |
 | 打／移动／删除任一 tag，或改标签台账后 | `dbtool audit-tag-ledger`（`--selftest` → `--dump` → `--check`） | `工程实践规则.md` §11；`13-软件工程/09-reflection-generalization.md` §2.10 | 第四十六件 |
-| `specs/006-toolchain-db-standardization/` 包或标准化任务书改动后 | `audit_task_spec_binding.py`（`--selftest` → 默认 `--check`） | `specs/006-toolchain-db-standardization/binding.md` §5；任务书 §16 | 第四十七件 |
+| `specs/006-toolchain-db-standardization/` 包或标准化任务书改动后 | `dbtool audit-task-spec-binding`（`--selftest` → 默认 `--check`） | `specs/006-toolchain-db-standardization/binding.md` §5；任务书 §16 | 第四十七件 |
 | 工具总表重生成后、新增／删除固定脚本后（`audit_*.py` 必登记；每批常备） | `build_tool_registry.py`（先 `--check`）→ `dbtool audit-tool-registry --selftest` → `--check` | `specs/006-toolchain-db-standardization/subspecs/S09-global-tool-registry/spec.md` §4 | 第四十八件 |
 | 新增／修改建议书或 `specs/` 包后 | `dbtool audit-spec-pairing`（`--selftest` → `--check`） | `工程实践规则.md` §13；`specs/007-project-structure-standardization/spec.md` FR-007 | 第四十九件 |
-| 新增／修改 Rust 源码、Rust 工具链或 CodeQL Rust 后 | `audit_rust_unsafe.py`（`--selftest` → `--check`） | `工程实践规则.md` §15；`数据库重构任务书-20261129.md` §14.5 | 第五十件 |
+| 新增／修改 Rust 源码、Rust 工具链或 CodeQL Rust 后 | `dbtool audit-rust-unsafe`（`--selftest` → `--check`） | `工程实践规则.md` §15；`数据库重构任务书-20261129.md` §14.5 | 第五十件 |
 | 改动 `05-卷册大纲/` 内容落地、映射台账、`targets.tsv`／`layout.tsv` 再生（常备） | `audit_outline_landing.py` | `流程规则/06-门禁体系.md`“大纲落地一致性门禁（L1–L17）” | 第三十七件 |
 | 目录页 DATA 段（persons／refs／revs） | `audit_data_integrity.py`、`embed.py --check` | `流程规则/05-目录页与重构2026.md`“DATA 数据完整性门禁” | DATA 门禁 |
 | 页面资产（字体子集／品牌件／自包含性） | `audit_page_assets.py` | `流程规则/05-目录页与重构2026.md`“重构大纲目录页面资产层完整性门禁” | 第九件 |
@@ -208,7 +208,7 @@
 | 新增／改动 `05-卷册大纲/` 树内 `.md`（常备） | `dbtool md-bold-spacing`（原 `audit_md_bold_spacing.py` 已退役） | `流程规则/06-门禁体系.md`“Markdown 加粗空格门禁” | 第二十八件 |
 | 人物库任何写入 | `dbtool person-bio`（原 `audit_person_bio_integrity.py` 已退役） | `流程规则/05-目录页与重构2026.md`“人物库语义完整性门禁” | 第十五件 |
 | `provenance_history` 任何写入 | `dbtool provenance`（原 `audit_provenance_dupes.py` 已退役） | `流程规则/06-门禁体系.md`“审计表完整性门禁” | 数据库类 |
-| 任何批量写库（受控修库／register／批量导入） | `dbtool audit guard --db <库名>`＋`rotate_guard_state.py pre/post` | `流程规则/07-数据库与数据层.md`“写库门禁与全库健康哨兵” | 写库门禁 |
+| 任何批量写库（受控修库／register／批量导入） | `dbtool audit guard --db <库名>`＋`dbtool rotate-guard-state pre/post` | `流程规则/07-数据库与数据层.md`“写库门禁与全库健康哨兵” | 写库门禁 |
 | register 写库 | `dbtool lock probe → acquire → register → release`（Rust；Python 锁脚本为历史兼容） | `流程规则/07-数据库与数据层.md`“写库门禁与全库健康哨兵” | 写库门禁 |
 | F 线开批前（认领清单新鲜度） | `oaa_remap_claims.py --group Fn --check`（存在率／唯一回映率 100% 方可开批；回映用 `--write --apply`） | `F1-F4-全链路规格.md` FR-F13；`ADR-0008` §1.1 | —（回映器，非门禁） |
 | 向 `05-卷册大纲/` 写 ROW_MINE 块（mail2d／OAA 入纲） | `outline_writer.py --selftest` → `--check-only` → `--write`（应配 `--anchor`；dry-run 默认） | `流程规则/07-数据库与数据层.md`“入纲写入器规则”；`ADR-0010` | —（写入器，非门禁） |
@@ -217,11 +217,11 @@
 | 新增／删除门禁脚本 | `dbtool audit-gate-registry` | `流程规则/05-目录页与重构2026.md`“门禁体系元门禁” | 第十六件 |
 | 小节设计台账（`映射/design/`）任何写入后 | `dbtool audit-subsection-design`（D1 outline↔台账／D2 台账↔树 .md／L land.ok；零态合法） | `ADR-0020`；《小节建制与题名规则.md》§九 | 第三十八件 |
 | 小节标题台账（`映射/title-design/`）任何写入后 | `audit_title_consistency.py --check` | `小节建制与题名规则.md` §九；`05-卷册大纲/映射/title-design/风格规范.md` §八 | 第三十九件 |
-| 标题台账术语形态（官方名／人物名／版次） | `audit_title_term_forms.py` | `小节建制与题名规则.md` §4.4；`05-卷册大纲/映射/title-design/风格规范.md` §八 | 第四十一件 |
+| 标题台账术语形态（官方名／人物名／版次） | `dbtool audit-title-term-forms` | `小节建制与题名规则.md` §4.4；`05-卷册大纲/映射/title-design/风格规范.md` §八 | 第四十一件 |
 | 规则语料任何写入后（常备） | `dbtool audit-rule-dup` | `流程规则/11-治理与体例裁定.md`“规则语料单一落点与去重规则”（R1—R4） | 第四十二件 |
 | 新增／修改 ADR、技术债、工程实践规则或模板 | `audit_engineering_practice.py` | `工程实践规则.md`“门禁与模板接线”（E1—E10） | 第二十九件 |
 | 新任务准入、复核、收口与台账轮替 | `audit_task_lifecycle.py` | `工程实践规则.md`“任务强制审计、复核与轮替”（L1—L12） | 第三十二件 |
-| 改动闸面内 `.md` 文件 | `audit_markdown_lint.py` | `流程规则/06-门禁体系.md`“文档格式门禁” | 第十件 |
+| 改动闸面内 `.md` 文件 | `dbtool audit-markdown-lint` | `流程规则/06-门禁体系.md`“文档格式门禁” | 第十件 |
 | 目录页结构或计数变动 | `dbtool sync-baseline --check` | `流程规则/05-目录页与重构2026.md`“重构大纲目录口径同步规则” | 口径同步 |
 | **常备（每批必跑，不涉改动亦跑）** | `dbtool sync-baseline --check`＋`dbtool longline-status --check`＋`dbtool audit-gate-registry`＋`dbtool audit-sidecar-backup`＋`dbtool audit-rule-dup`＋`dbtool audit-spec-pairing --check` | `流程规则/05-目录页与重构2026.md`“重构大纲目录口径同步规则”“门禁体系元门禁”“旁路备份残留扫描门禁”；`任务轮替与归档规则.md`；`流程规则/11-治理与体例裁定.md`“规则语料单一落点与去重规则”；`工程实践规则.md`§13（第四十九件 N1—N7） | 口径同步·长线·元门禁·旁路备份·语料去重·第四十九件 |
 

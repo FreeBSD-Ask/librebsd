@@ -118,7 +118,7 @@ const REGISTRY: &[Entry] = &[
     },
     Entry {
         no: "第十件",
-        script: "00-编纂规则与格式规范/01-规则/脚本与命令/audit_markdown_lint.py",
+        script: "00-编纂规则与格式规范/01-规则/脚本与命令/rust/crates/dbtool/src/audit_markdown_lint.rs",
         kind: "门禁（文档格式类，独立计数）",
         object: "活动 .md 文件格式",
         trigger: "改闸面内 .md 后",
@@ -397,7 +397,7 @@ const REGISTRY: &[Entry] = &[
     },
     Entry {
         no: "第四十件",
-        script: "00-编纂规则与格式规范/01-规则/脚本与命令/audit_temp_residue.py",
+        script: "00-编纂规则与格式规范/01-规则/脚本与命令/rust/crates/dbtool/src/temp_residue.rs",
         kind: "门禁（临时文件残留；执行器 cleanup_temp.py 同件配套，2026-11-28 补实现偿还 TD 缺件）",
         object: "备份后缀族（.bak/.prebak/.orig/.rej/~ 等）／__pycache__/.pyc／错名目录（…/零宽/[MASKED]/[path]/前导._/尾部~）／任务临时目录（_audit_tmp/_tmp_*）；scope=repo 只扫 Git 跟踪树，scope=all 含 script/_tmp/review_logs 本地批跑；零残留 PASS，检出即 FAIL 并指向 cleanup_temp --plan→ykla 审→--apply→--verify",
         trigger: "每批收口（常备，scope=repo）；script/ 本地清理批前后（scope=all）",
@@ -406,7 +406,7 @@ const REGISTRY: &[Entry] = &[
     },
     Entry {
         no: "第四十一件",
-        script: "00-编纂规则与格式规范/01-规则/脚本与命令/audit_title_term_forms.py",
+        script: "00-编纂规则与格式规范/01-规则/脚本与命令/rust/crates/dbtool/src/audit_title_term_forms.rs",
         kind: "门禁（题名术语形态，独立计数）",
         object: "`映射/title-design/*.tsv` 题名列＋论题列对照《小节建制与题名规则》§4.4 形态附表：官方名内部斜杠半角白名单（17 项：CP/M、Net/1、Net/2、System/360、VAX-11/750、TCP/IP、BSD/386、BSD/OS、GNU/Linux、GNU/kFreeBSD、Power 6/32、MI/MD、AIEE/IRE、Darwin/XNU、BSD/Mach、V6/PWB、macOS/Darwin）全库比对，全角变体出现即 FAIL；并列列举全角合法不拦；白名单外拉丁专名披露不拦；判据非空（白名单空 exit 2）",
         trigger: "标题台账任何写入后；每卷标题批收口前；术语形态相关规则修订后（2026-11-03 立，title3a 战役产出，ykla 令“执行最佳建议不计成本”）",
@@ -451,7 +451,7 @@ const REGISTRY: &[Entry] = &[
     },
     Entry {
         no: "—",
-        script: "00-编纂规则与格式规范/01-规则/脚本与命令/guard_source_chars.py",
+        script: "00-编纂规则与格式规范/01-规则/脚本与命令/rust/crates/dbtool/src/guard_source_chars.rs",
         kind: "写盘前守卫",
         object: "装配源字符（直角引号／U+3000／TAB／BOM）",
         trigger: "写装配源前",
@@ -487,7 +487,7 @@ const REGISTRY: &[Entry] = &[
     },
     Entry {
         no: "—",
-        script: "00-编纂规则与格式规范/01-规则/脚本与命令/rotate_guard_state.py",
+        script: "00-编纂规则与格式规范/01-规则/脚本与命令/rust/crates/dbtool/src/rotate_guard_state.rs",
         kind: "写库排他门禁（独立计数）",
         object: "claimdb_guard 快照多槽轮换：单槽 12-数据库备份/claimdb_guard_state.json 被每次非 FAIL 运行就地覆盖 ⇒ 污染态（2026-10-13 广播事故）被记成基线、S2/S4 从此对假水位比对。健康判定只读快照自带指标（不碰库）：fact_max_pct>0.25 或 upd_max_pct>0.50 ⇒ poisoned（＝S1/S3 FAIL 阈值），>0.05 或 distinct/rows<0.90 ⇒ suspect；实测健康 0.994/0.00017 vs 污染 0.025/0.975，差两个数量级。restore --best 取**最近的健康槽**（不是“最近槽”）、--dry-run 只报不换、prune 健康槽至少留 1",
         trigger: "register／claimdb_guard 前后（2026-10-17 立；BASE 走 D:/UNC 双候选＋--base，不可解析 exit 2 不静默空转）",
@@ -586,7 +586,7 @@ const REGISTRY: &[Entry] = &[
     },
     Entry {
         no: "第四十七件",
-        script: "00-编纂规则与格式规范/01-规则/脚本与命令/audit_task_spec_binding.py",
+        script: "00-编纂规则与格式规范/01-规则/脚本与命令/rust/crates/dbtool/src/task_spec_binding.rs",
         kind: "门禁（任务书—specs 绑定校验）",
         object: "specs/006-toolchain-db-standardization/BINDING.tsv（13 行）↔ 三件套 sha256 ↔ 任务书锚点与附录 C manifest 哈希 ↔ frontmatter 一致性（B1—B8）；specs/006 包或任务书改动后必跑",
         trigger: "specs/006 包或任务书改动后；每批收口",
@@ -640,7 +640,7 @@ const REGISTRY: &[Entry] = &[
     },
     Entry {
         no: "第五十件",
-        script: "00-编纂规则与格式规范/01-规则/脚本与命令/audit_rust_unsafe.py",
+        script: "00-编纂规则与格式规范/01-规则/脚本与命令/rust/crates/dbtool/src/audit_rust_unsafe.rs",
         kind: "门禁（Rust 编程约束，独立计数）",
         object: "U1 自有 .rs 的 unsafe 关键字／U2 allow(unsafe_code)／U3 Cargo.toml 未设 unsafe_code = \"forbid\"（workspace 或成员继承）；注释／字符串／字符／raw string 不计；临时区 script/ 不在自有 crate 判据面；当前无 ADR-015 汇编例外",
         trigger: "新增或修改 Rust 源码、Rust 工具链、CodeQL Rust 后（2026-11-30 立）",
@@ -670,7 +670,7 @@ const SELFTEST_DEBT: [&str; 12] = [
     "font_subset_rebuild.py",
     "review_v2_full.py",
     "serve_refactor2026.py",
-    "guard_source_chars.py",
+    "guard_source_chars.rs",
 ];
 
 const STAGE_MAP: &[(&str, &str)] = &[
@@ -690,7 +690,7 @@ const STAGE_MAP: &[(&str, &str)] = &[
     ("outline_registry.py", "G3"),
     ("oaa_remap_claims.py", "G3"),
     ("audit_page_assets.py", "G4"),
-    ("audit_markdown_lint.py", "G3"),
+    ("audit_markdown_lint.rs", "G3"),
     ("audit_server_contract.py", "G4"),
     ("tri_structure_negtest.py", "G3"),
     ("fixture_check.rs", "G3"),
@@ -719,20 +719,20 @@ const STAGE_MAP: &[(&str, &str)] = &[
     ("audit_outline_landing.py", "G3,G4"),
     ("subsection_design.rs", "G3,G4"),
     ("audit_title_consistency.py", "G3,G4"),
-    ("audit_temp_residue.py", "G3,G4"),
-    ("audit_task_spec_binding.py", "G3,G4"),
-    ("audit_title_term_forms.py", "G3,G4"),
+    ("temp_residue.rs", "G3,G4"),
+    ("task_spec_binding.rs", "G3,G4"),
+    ("audit_title_term_forms.rs", "G3,G4"),
     ("rule_dup.rs", "G3,G4"),
     ("audit_supplement_chain.rs", "G3,G4"),
     ("audit_mail2d_batch.rs", "G5"),
     ("audit_oaa_batch.py", "G5"),
     ("git_commit_gate.py", "G5"),
     ("embed.py", "G3,G4"),
-    ("guard_source_chars.py", "G3"),
+    ("guard_source_chars.rs", "G3"),
     ("db_report.rs", "G3"),
     ("audit_folder_db_integrity.py", "G4"),
     ("provenance.rs", "G4"),
-    ("rotate_guard_state.py", "G3"),
+    ("rotate_guard_state.rs", "G3"),
     ("font_subset_rebuild.py", "G3"),
     ("review_v2_full.py", "G4"),
     ("serve_refactor2026.py", "G4"),
@@ -741,7 +741,7 @@ const STAGE_MAP: &[(&str, &str)] = &[
     ("verify_tuhs_wiki_sql.py", "G4"),
     ("tool_registry.rs", "G5"),
     ("spec_pairing.rs", "G1,G5"),
-    ("audit_rust_unsafe.py", "G3,G4"),
+    ("audit_rust_unsafe.rs", "G3,G4"),
     ("schema_contract.rs", "G3,G4"),
 ];
 
