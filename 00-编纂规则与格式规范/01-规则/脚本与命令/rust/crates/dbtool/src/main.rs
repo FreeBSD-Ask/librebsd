@@ -52,6 +52,7 @@ mod sidecar_backup;
 mod silent_loss_guard;
 mod spec_pairing;
 mod sync_baseline;
+mod tag_ledger;
 mod tool_registry;
 mod wal_clean;
 mod xref_audit;
@@ -488,6 +489,21 @@ enum Cmd {
         #[arg(long = "scan-root")]
         scan_root: Option<String>,
         /// 沙箱自检七项
+        #[arg(long)]
+        selftest: bool,
+    },
+    /// 第四十六件门禁：里程碑标签台账（替代 audit_tag_ledger.py；--dump／--selftest 除外只读）
+    AuditTagLedger {
+        /// 判据（默认动作；与缺省等价）
+        #[arg(long)]
+        check: bool,
+        /// 由 git 生成／补齐台账（只增不改；幂等）
+        #[arg(long)]
+        dump: bool,
+        /// 台账摘要
+        #[arg(long)]
+        list: bool,
+        /// 判据非空自检（临时 git 仓库夹具）
         #[arg(long)]
         selftest: bool,
     },
@@ -1114,6 +1130,27 @@ fn run(cli: Cli) -> Result<ExitCode> {
                 a.push("--verbose".to_string());
             }
             sync_baseline::run(&root, &a)
+        }
+        Cmd::AuditTagLedger {
+            check,
+            dump,
+            list,
+            selftest,
+        } => {
+            let mut a: Vec<String> = Vec::new();
+            if check {
+                a.push("--check".to_string());
+            }
+            if dump {
+                a.push("--dump".to_string());
+            }
+            if list {
+                a.push("--list".to_string());
+            }
+            if selftest {
+                a.push("--selftest".to_string());
+            }
+            tag_ledger::run(&root, &a)
         }
         Cmd::AuditGateRegistry { list, selftest } => {
             let mut a: Vec<String> = Vec::new();

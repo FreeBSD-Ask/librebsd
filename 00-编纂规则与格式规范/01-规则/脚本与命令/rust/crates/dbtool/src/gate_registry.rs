@@ -595,7 +595,7 @@ const REGISTRY: &[Entry] = &[
     },
     Entry {
         no: "第四十六件",
-        script: "00-编纂规则与格式规范/01-规则/脚本与命令/audit_tag_ledger.py",
+        script: "00-编纂规则与格式规范/01-规则/脚本与命令/rust/crates/dbtool/src/tag_ledger.rs",
         kind: "门禁（台账类，独立计数）",
         object: "里程碑 tag ↔ 台账（T1 双向覆盖／T2 sha 可解析／T3 未被移动／T4 新增须 annotated／T5 命名形态；台账＝01-项目管理/02-工程决策与技术债/里程碑标签台账.tsv）",
         trigger: "打 tag、移动或删除 tag、改台账后（2026-11-17 立，G-01 偿还）",
@@ -677,7 +677,7 @@ const STAGE_MAP: &[(&str, &str)] = &[
     ("audit_data_integrity.py", "G4"),
     ("proofread_forms.rs", "G3,G4"),
     ("rule_modality.rs", "G4"),
-    ("audit_tag_ledger.py", "G5"),
+    ("tag_ledger.rs", "G5"),
     ("sync_baseline.rs", "G5"),
     ("sequence_continuity.rs", "G4"),
     ("visual_regression.mjs", "G4"),

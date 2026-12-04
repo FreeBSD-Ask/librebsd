@@ -105,7 +105,7 @@ GATES = [
     ("browser_matrix", "G7", [BUN, os.path.join(TESTS, "full_matrix_regression.mjs"), "--headless"], DIR05, 1800),
     ("browser_fullsize", "G7", [BUN, os.path.join(TESTS, "fullsize_regression.mjs"), "--headless"], DIR05, 1800),
     # ---- G8 条件面（批次上下文与域验证器） ----
-    ("tag_ledger", "G8", [PY, p("audit_tag_ledger.py"), "--check"], REPO, 480),
+    ("tag_ledger", "G8", [DBTOOL, "audit-tag-ledger", "--check"], REPO, 480),
     ("keyword_index", "G8", [PY, p("audit_keyword_index.py")], REPO, 900),
     ("guard_source_chars", "G8", [PY, p("guard_source_chars.py")], REPO, 480),
     ("mail2d_batch_selftest", "G8", [DBTOOL, "audit-mail2d-batch", "--selftest"], REPO, 480),
