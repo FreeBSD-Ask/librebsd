@@ -8,6 +8,7 @@ mod anchor_pair_order;
 mod anchor_pairs;
 mod anchors;
 mod audit;
+mod audit_a11y;
 mod audit_mail2d_batch;
 mod audit_markdown_lint;
 mod audit_rust_unsafe;
@@ -52,6 +53,7 @@ mod renumber_guard;
 mod rotate_guard_state;
 mod rule_dup;
 mod rule_modality;
+mod run_gate_matrix;
 mod scan_invisible;
 mod sequence_continuity;
 mod sidecar_backup;
@@ -724,6 +726,18 @@ enum Cmd {
     RotateGuardState {
         /// 子命令与其参数（原样透传，与 argparse 同名同义）
         #[arg(allow_hyphen_values = true, num_args = 1..)]
+        args: Vec<String>,
+    },
+    /// 第二十二件门禁：目录页无障碍（替代 audit_a11y.py；需 bun/axe/playwright，缺失 exit 2）
+    AuditA11y {
+        /// 子命令与其参数（原样透传：--selftest／--help 等）
+        #[arg(allow_hyphen_values = true, num_args = 0..)]
+        args: Vec<String>,
+    },
+    /// 门禁批量执行器（工具类非门禁；替代 run_gate_matrix.py）
+    RunGateMatrix {
+        /// 子命令与其参数（原样透传：--force／--out／--list／--selftest／组名）
+        #[arg(allow_hyphen_values = true, num_args = 0..)]
         args: Vec<String>,
     },
     /// 源字符守卫：BOM／直角引号／全角空格／TAB／U+FFFD（替代 guard_source_chars.py；默认只读）
@@ -1582,6 +1596,8 @@ fn run(cli: Cli) -> Result<ExitCode> {
             task_spec_binding::run(&root, &a)
         }
         Cmd::RotateGuardState { args } => rotate_guard_state::run(&root, &args),
+        Cmd::AuditA11y { args } => audit_a11y::run(&root, &args),
+        Cmd::RunGateMatrix { args } => run_gate_matrix::run(&root, &args),
         Cmd::GuardSourceChars { fix } => {
             let mut a: Vec<String> = Vec::new();
             if fix {
