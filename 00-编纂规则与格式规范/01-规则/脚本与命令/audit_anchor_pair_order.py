@@ -8,7 +8,7 @@
      1 处错位累积放大成数十条“跨卷”伪报（159 批 77 项中 75 项由此产生）。
   3. **形态覆盖**：`FAM:BEGIN`／`FAM:END` 与中文 `FAM:开始`／`FAM:结束` 同族同判；
      `ROW_MINE`／`DEEP_ANALYSIS` 单锚不参与；含 `close`（`/FAM`）的 block 家族由
-     `audit_anchor_pairs.py` 判平，本脚本跳过。
+     `dbtool audit-anchor-pairs` 判平，本脚本跳过。
 
 判据：
   P1 章内孤儿 END（无前置未配 BEGIN）→ FAIL

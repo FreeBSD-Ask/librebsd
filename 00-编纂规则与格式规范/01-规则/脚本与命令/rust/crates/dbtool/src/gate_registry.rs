@@ -334,7 +334,7 @@ const REGISTRY: &[Entry] = &[
     },
     Entry {
         no: "第三十三件",
-        script: "00-编纂规则与格式规范/01-规则/脚本与命令/audit_anchor_pairs.py",
+        script: "00-编纂规则与格式规范/01-规则/脚本与命令/rust/crates/dbtool/src/anchor_pairs.rs",
         kind: "门禁（成对锚配平，独立计数）",
         object: "05-卷册大纲/ 树内 .md 注释锚多行感知配平：数据驱动家族模式 block（G1 全树 open==close）／begin_end（G2 全树 BEGIN==END，单标记豁免）／single（只判单标记）；T4 未闭合注释；文件级仅 INFO，ROW_MINE／DEEP_ANALYSIS 单锚豁免",
         trigger: "任一批次改动 05-卷册大纲 内容后；清理批次前后差分（2026-10-22 立，ADR-0011／TD-022）",
@@ -712,7 +712,7 @@ const STAGE_MAP: &[(&str, &str)] = &[
     ("md_bold_spacing.rs", "G3"),
     ("audit_engineering_practice.py", "G2,G5"),
     ("audit_task_lifecycle.py", "G1,G4,G5"),
-    ("audit_anchor_pairs.py", "G3"),
+    ("anchor_pairs.rs", "G3"),
     ("audit_anchor_pair_order.py", "G3,G4"),
     ("outline_dup.rs", "G3,G4"),
     ("sidecar_backup.rs", "G3,G4"),

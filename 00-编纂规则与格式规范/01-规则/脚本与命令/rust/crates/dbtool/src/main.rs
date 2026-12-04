@@ -4,6 +4,7 @@ use std::fs;
 use std::path::PathBuf;
 use std::process::ExitCode;
 
+mod anchor_pairs;
 mod anchors;
 mod audit;
 mod audit_mail2d_batch;
@@ -390,6 +391,24 @@ enum Cmd {
         #[arg(long)]
         list: bool,
         /// 判据非空自检
+        #[arg(long)]
+        selftest: bool,
+    },
+    /// 第三十三件门禁：成对锚配平（替代 audit_anchor_pairs.py；只读，--json／--csv 除外）
+    AuditAnchorPairs {
+        /// 扫描根；缺省 05-卷册大纲
+        #[arg(long = "scan-root")]
+        scan_root: Option<String>,
+        /// T4／G1／G2 命中即 exit 1
+        #[arg(long)]
+        check: bool,
+        /// 明细 JSON 落盘路径
+        #[arg(long)]
+        json: Option<String>,
+        /// 文件级 INFO 清单 CSV 落盘路径
+        #[arg(long)]
+        csv: Option<String>,
+        /// 判据非空自检（16 例）
         #[arg(long)]
         selftest: bool,
     },
@@ -1000,6 +1019,35 @@ fn run(cli: Cli) -> Result<ExitCode> {
                 a.push("--selftest".to_string());
             }
             note_xref::run(&root, &a)
+        }
+        Cmd::AuditAnchorPairs {
+            scan_root,
+            check,
+            json,
+            csv,
+            selftest,
+        } => {
+            let mut a: Vec<String> = Vec::new();
+            if let Some(r) = scan_root {
+                a.push("--root".to_string());
+                a.push(r);
+            }
+            if check {
+                a.push("--check".to_string());
+            }
+            if let Some(j) = json {
+                a.push("--json".to_string());
+                a.push(j);
+            }
+            if let Some(c) = csv {
+                a.push("--csv".to_string());
+                a.push(c);
+            }
+            if selftest {
+                a.push("--selftest".to_string());
+            }
+            let default_root = root.join("05-卷册大纲");
+            anchor_pairs::run(&root, &a, &default_root)
         }
         Cmd::XrefAudit { file, selftest } => xref_audit::run(&root, file.as_deref(), selftest),
         Cmd::SyncBaseline {
