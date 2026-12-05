@@ -11,8 +11,8 @@
   四 分工注交叉引用悬空        dbtool xref-audit
   五 大纲注入块证据等级        audit_evidence_level_labels.py
   六 目录页结构十一项静态自检  audit_index_structure.py
-  七 catalog 与内嵌数据块一致  embed.py --check
-  八 四层解耦装配零漂移        assemble_index.py --check
+  七 catalog 与内嵌数据块一致  dbtool embed --check
+  八 四层解耦装配零漂移        dbtool assemble-index --check
 
 **共同盲区**：八件皆以「产物 index.html」或「大纲 .md」为对象，**页面级附加件本身
 （内嵌字体子集、品牌派生件、自包含性）无任何门禁**。设立缘由（2026-09-18）：

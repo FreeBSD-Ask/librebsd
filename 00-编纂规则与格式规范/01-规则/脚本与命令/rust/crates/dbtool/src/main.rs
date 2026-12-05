@@ -7,6 +7,7 @@ use std::process::ExitCode;
 mod anchor_pair_order;
 mod anchor_pairs;
 mod anchors;
+mod assemble_index;
 mod audit;
 mod audit_a11y;
 mod audit_mail2d_batch;
@@ -743,6 +744,12 @@ enum Cmd {
     },
     /// 目录页 DATA 装配／漂移检测（簇A；替代 embed.py；--check 仅检测，无参装配）
     Embed {
+        /// 子命令与其参数（原样透传：--check／--help）
+        #[arg(allow_hyphen_values = true, num_args = 0..)]
+        args: Vec<String>,
+    },
+    /// 目录页装配器（簇A第八件；替代 assemble_index.py；无参装配写盘，--check 漂移检测）
+    AssembleIndex {
         /// 子命令与其参数（原样透传：--check／--help）
         #[arg(allow_hyphen_values = true, num_args = 0..)]
         args: Vec<String>,
@@ -1606,6 +1613,7 @@ fn run(cli: Cli) -> Result<ExitCode> {
         Cmd::AuditA11y { args } => audit_a11y::run(&root, &args),
         Cmd::RunGateMatrix { args } => run_gate_matrix::run(&root, &args),
         Cmd::Embed { args } => embed::run(&root, &args),
+        Cmd::AssembleIndex { args } => assemble_index::run(&root, &args),
         Cmd::GuardSourceChars { fix } => {
             let mut a: Vec<String> = Vec::new();
             if fix {

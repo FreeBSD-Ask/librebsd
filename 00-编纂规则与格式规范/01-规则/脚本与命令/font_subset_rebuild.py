@@ -12,16 +12,17 @@ font_subset_rebuild.py — 目录页字体子集重建与 cmap 审计（05-卷�
       并**追加** `data/catalog.json` 的字符串值（浮层人物/文献文本；解耦后
       浮层数据已不再内联为页面里的 `var DATA`）；
     - 新 `@font-face` **写回格式层** `assets/doc.css`——`index.html` 是装配产物，
-      唯一写者为 `assemble_index.py`，**直接写 index.html 会被下次装配回退**。
-      故本脚本写回后**自动**跑一次 `assemble_index.py`（重新装配）再跑
-      `assemble_index.py --check`；任一步非零即 exit 3（TD-018／ADR-0012）。
+      唯一写者为 `dbtool assemble-index`（2026-12-05 簇A Rust 化，原 assemble_index.py 退役），
+      **直接写 index.html 会被下次装配回退**。
+      故本脚本写回后**自动**跑一次 `dbtool assemble-index`（重新装配）再跑
+      `dbtool assemble-index --check`；任一步非零即 exit 3（TD-018／ADR-0012）。
 
 流程（改后必跑）：
     1. 扫描 index.html 可见文本 ＋ data/catalog.json 字符串值，提取字符集；
     2. 从完整字体源（LXGW WenKai Screen webfont tgz）合并全部子集分片；
     3. 按页面字符集子集化（fonttools），输出单片 woff2；
     4. 写回 `assets/doc.css`（替换现有 @font-face 块；40 片 → 1 片，font-display:swap），
-       随即自动重新装配 `index.html` 并跑 `assemble_index.py --check`；
+       随即自动重新装配 `index.html` 并跑 `dbtool assemble-index --check`；
     5. cmap 审计：报告「页面用字中字体缺失」清单，逐字区分
        「源字体本无（系统 fallback，允许）」与「源字体有但重建丢失（回归，禁止）」。
 
@@ -56,11 +57,11 @@ THEME_JS = os.path.join(_DOC, "assets", "theme-preset.js")
 CATALOG_JSON = os.path.join(_DOC, "data", "catalog.json")
 FONT_SOURCE_TGZ = os.path.join(_ROOT, "script", "_font_embed_20260905", "lxgw-wenkai-screen-webfont-1.7.0.tgz")
 FONT_FAMILY = 'LXGW WenKai Screen'
-# 装配器与仓库根（写回 doc.css 后强制装配，TD-018／ADR-0012）
+# 装配器（已 Rust 化：簇A 替代 assemble_index.py，2026-12-05）与仓库根（写回 doc.css 后强制装配，TD-018／ADR-0012）
 REPO = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                      '..', '..', '..'))
-ASSEMBLE = os.path.join(REPO, '00-编纂规则与格式规范', '01-规则', '脚本与命令',
-                        'assemble_index.py')
+DBTOOL = os.path.join(REPO, '00-编纂规则与格式规范', '01-规则', '脚本与命令',
+                      'rust', 'target', 'release', 'dbtool.exe')
 
 from fontTools.merge import Merger
 from fontTools.subset import Subsetter, Options
@@ -183,16 +184,16 @@ def audit_cmap(new_font_bytes, chars, orig_cmap):
 def run_assembly(check):
     """写回 doc.css 后强制装配（唯一写者原则，TD-018／ADR-0012）。
 
-    check=False → 跑 `assemble_index.py` 重新装配 index.html；
-    check=True  → 跑 `assemble_index.py --check` 漂移检测。
+    check=False → 跑 `dbtool assemble-index` 重新装配 index.html；
+    check=True  → 跑 `dbtool assemble-index --check` 漂移检测。
     非零退出即打印 [assembly] FAIL 与子进程末尾 20 行输出，返回 False。
     `--check`（只审计）分支不得调用本函数，避免只读路径触发写盘。
     """
-    cmd = [sys.executable, ASSEMBLE] + (['--check'] if check else [])
+    cmd = [DBTOOL, 'assemble-index'] + (['--check'] if check else [])
     proc = subprocess.run(cmd, cwd=REPO, capture_output=True, text=True,
                           encoding='utf-8', errors='replace')
     if proc.returncode != 0:
-        print('[assembly] FAIL（assemble_index.py%s exit %d）'
+        print('[assembly] FAIL（assemble-index%s exit %d）'
               % (' --check' if check else '', proc.returncode))
         for line in (proc.stdout + proc.stderr).strip().splitlines()[-20:]:
             print('  ' + line)

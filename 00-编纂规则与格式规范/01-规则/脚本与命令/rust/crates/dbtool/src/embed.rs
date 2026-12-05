@@ -14,7 +14,7 @@ use anyhow::Result;
 use regex::Regex;
 use sha2::{Digest, Sha256};
 use std::path::{Path, PathBuf};
-use std::process::{Command, ExitCode};
+use std::process::ExitCode;
 use std::sync::OnceLock;
 
 const PROG: &str = "embed.py";
@@ -26,7 +26,6 @@ struct Paths {
     repo: PathBuf,
     catalog: PathBuf,
     index: PathBuf,
-    assemble: PathBuf,
 }
 
 fn build_paths(root: &Path) -> Paths {
@@ -35,18 +34,14 @@ fn build_paths(root: &Path) -> Paths {
         repo: root.to_path_buf(),
         catalog: dir.join("data").join("catalog.json"),
         index: dir.join("index.html"),
-        assemble: root
-            .join("00-编纂规则与格式规范")
-            .join("01-规则")
-            .join("脚本与命令")
-            .join("assemble_index.py"),
     }
 }
 
 // ---------------------------------------------------------------------------
 // 有序 JSON 模型（保留对象键序，匹配 Python json.loads 的 dict 顺序语义）
 // ---------------------------------------------------------------------------
-enum JVal {
+#[derive(Clone)]
+pub(crate) enum JVal {
     Null,
     Bool(bool),
     Int(i64),
@@ -283,7 +278,7 @@ impl Parser {
     }
 }
 
-fn parse_json(s: &str) -> Result<JVal, String> {
+pub(crate) fn parse_json(s: &str) -> Result<JVal, String> {
     let mut p = Parser::new(s);
     let v = p.parse_value()?;
     p.skip_ws();
@@ -320,29 +315,17 @@ fn jval_eq(a: &JVal, b: &JVal) -> bool {
     }
 }
 
-/// 剔除 `$schema`／`version`（源元数据，不在内嵌数据中）。
-fn strip_meta(v: &JVal) -> JVal {
+/// 顶层剔除 `$schema`／`version`（源元数据，不在内嵌数据中）——**仅顶层，不递归**（与 Python
+/// `embed.py`／`assemble_index.py` 逐字同口径；此前递归会误删嵌套对象里的 version 键，致数据块失真）。
+fn top_content(v: &JVal) -> JVal {
     match v {
         JVal::Obj(o) => JVal::Obj(
             o.iter()
                 .filter(|(k, _)| k != "$schema" && k != "version")
-                .map(|(k, vv)| (k.clone(), strip_meta(vv)))
+                .map(|(k, vv)| (k.clone(), vv.clone()))
                 .collect(),
         ),
-        JVal::Arr(a) => JVal::Arr(a.iter().map(strip_meta).collect()),
-        other => clone_val(other),
-    }
-}
-
-fn clone_val(v: &JVal) -> JVal {
-    match v {
-        JVal::Null => JVal::Null,
-        JVal::Bool(b) => JVal::Bool(*b),
-        JVal::Int(i) => JVal::Int(*i),
-        JVal::Float(f) => JVal::Float(*f),
-        JVal::Str(s) => JVal::Str(s.clone()),
-        JVal::Arr(a) => JVal::Arr(a.iter().map(clone_val).collect()),
-        JVal::Obj(o) => JVal::Obj(o.iter().map(|(k, v)| (k.clone(), clone_val(v))).collect()),
+        other => other.clone(),
     }
 }
 
@@ -351,7 +334,7 @@ fn obj_get<'a>(o: &'a [(String, JVal)], key: &str) -> Option<&'a JVal> {
 }
 
 /// 等价 `json.dumps(..., ensure_ascii=False, separators=(",", ":"))`。
-fn serialize_content(v: &JVal) -> String {
+pub(crate) fn serialize_content(v: &JVal) -> String {
     let mut out = String::new();
     ser_val(v, &mut out);
     out
@@ -424,7 +407,7 @@ fn ser_str(s: &str, out: &mut String) {
 // ---------------------------------------------------------------------------
 const B64: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
 
-fn base64_encode(data: &[u8]) -> String {
+pub(crate) fn base64_encode(data: &[u8]) -> String {
     let mut out = String::with_capacity(data.len().div_ceil(3) * 4);
     for chunk in data.chunks(3) {
         let b0 = chunk[0] as u32;
@@ -458,7 +441,7 @@ fn base64_val(c: u8) -> Option<u32> {
     }
 }
 
-fn base64_decode(s: &str) -> Result<Vec<u8>, String> {
+pub(crate) fn base64_decode(s: &str) -> Result<Vec<u8>, String> {
     let mut out = Vec::new();
     let mut buf = 0u32;
     let mut bits = 0u32;
@@ -481,7 +464,7 @@ fn base64_decode(s: &str) -> Result<Vec<u8>, String> {
 /// 注：Python 用 zlib 等级 9；此处 workspace 无 zlib 绑定（Cargo.toml 冻结），
 /// 采用合法的 stored-block gzip，字节形态不同但任意解码器（含浏览器 DecompressionStream）
 /// 均可解，模块功能契约（可解码、幂等）不变。故不追求与 zlib 字节级一致。
-fn encode_blob(serialized: &str) -> String {
+pub(crate) fn encode_blob(serialized: &str) -> String {
     let gz = gzip_stored(serialized.as_bytes());
     let b64 = base64_encode(&gz);
     fold_cols(&b64, BLOB_COLS)
@@ -530,7 +513,7 @@ fn gzip_stored(data: &[u8]) -> Vec<u8> {
 
 /// 数据块 SRI：对去空白后的 base64 **文本**取 SHA-256（base64，带 padding）。
 /// 与页面装载器同口径：`re.sub(r"\s+","",blob_body)` 后对 ASCII 文本哈希，不解码。
-fn integrity_of(blob_body: &str) -> String {
+pub(crate) fn integrity_of(blob_body: &str) -> String {
     let b64: String = blob_body.chars().filter(|c| !c.is_whitespace()).collect();
     let digest = Sha256::digest(b64.as_bytes());
     format!("sha256-{}", base64_encode(&digest))
@@ -796,7 +779,7 @@ fn inflate(data: &[u8]) -> Option<Vec<u8>> {
     Some(out)
 }
 
-fn gunzip(gz: &[u8]) -> Result<Vec<u8>, String> {
+pub(crate) fn gunzip(gz: &[u8]) -> Result<Vec<u8>, String> {
     if gz.len() < 18 || gz[0] != 0x1f || gz[1] != 0x8b {
         return Err("gzip 魔数非法".into());
     }
@@ -853,7 +836,7 @@ fn gunzip(gz: &[u8]) -> Result<Vec<u8>, String> {
 // ---------------------------------------------------------------------------
 // HTML 重写（四层解耦的数据层）
 // ---------------------------------------------------------------------------
-fn blob_re() -> &'static Regex {
+pub(crate) fn blob_re() -> &'static Regex {
     static RE: OnceLock<Regex> = OnceLock::new();
     RE.get_or_init(|| {
         Regex::new(r#"(?s)(<script type="application/gzip\+base64" id="opt-data-blob"[^>]*>\n)(.*?)(\n</script>)"#)
@@ -1004,14 +987,11 @@ fn write_text(p: &Path, s: &str) -> Result<(), String> {
         .map_err(|e| format!("写入 {} 失败：{}", p.display(), e))
 }
 
-fn load_catalog(paths: &Paths) -> Result<JVal, (String, u8)> {
-    if !paths.catalog.exists() {
-        return Err((
-            format!("错误：catalog 不存在：{}", paths.catalog.display()),
-            1,
-        ));
+pub(crate) fn load_catalog_at(catalog: &Path) -> Result<JVal, (String, u8)> {
+    if !catalog.exists() {
+        return Err((format!("错误：catalog 不存在：{}", catalog.display()), 1));
     }
-    let text = read_text(&paths.catalog).map_err(|e| (e, 1))?;
+    let text = read_text(catalog).map_err(|e| (e, 1))?;
     let data = parse_json(&text).map_err(|e| (format!("错误：catalog 非法 JSON：{}", e), 1))?;
     let persons = obj_get(
         match &data {
@@ -1073,7 +1053,7 @@ fn parse_args(args: &[String]) -> ArgParse {
 }
 
 fn cmd_check(paths: &Paths) -> u8 {
-    let data = match load_catalog(paths) {
+    let data = match load_catalog_at(&paths.catalog) {
         Ok(d) => d,
         Err((msg, code)) => {
             flush("", &format!("{}\n", msg));
@@ -1105,8 +1085,8 @@ fn cmd_check(paths: &Paths) -> u8 {
             return 1;
         }
     };
-    let content_data = strip_meta(&data);
-    let content_embedded = strip_meta(&embedded);
+    let content_data = top_content(&data);
+    let content_embedded = top_content(&embedded);
     let same = jval_eq(&content_data, &content_embedded);
 
     let mut out = String::new();
@@ -1165,43 +1145,21 @@ fn cmd_check(paths: &Paths) -> u8 {
 }
 
 fn run_assembly_check(paths: &Paths) -> bool {
-    let output = Command::new("python")
-        .arg(paths.assemble.display().to_string())
-        .arg("--check")
-        .current_dir(&paths.repo)
-        .env("PYTHONUTF8", "1")
-        .env("PYTHONIOENCODING", "utf-8")
-        .output();
-    match output {
-        Ok(o) => {
-            if o.status.code().unwrap_or(-1) != 0 {
-                let mut combined = o.stdout;
-                combined.extend_from_slice(&o.stderr);
-                let text = String::from_utf8_lossy(&combined);
-                let lines: Vec<&str> = text.trim().lines().collect();
-                let start = lines.len().saturating_sub(20);
-                println!(
-                    "[assembly] FAIL（assemble_index.py --check exit {}）",
-                    o.status.code().unwrap_or(-1)
-                );
-                for line in &lines[start..] {
-                    println!("  {}", line);
-                }
-                false
-            } else {
-                println!("[assembly] PASS");
-                true
-            }
+    // 装配器已 Rust 化（簇A）：写后内联复核 `assemble_index::run_check`，不再经 Python 子进程。
+    match crate::assemble_index::run_check(&paths.repo) {
+        0 => {
+            println!("[assembly] PASS");
+            true
         }
-        Err(e) => {
-            println!("[assembly] FAIL（无法启动 assemble_index.py：{}）", e);
+        code => {
+            println!("[assembly] FAIL（assemble-index --check exit {}）", code);
             false
         }
     }
 }
 
 fn cmd_embed(paths: &Paths) -> u8 {
-    let data = match load_catalog(paths) {
+    let data = match load_catalog_at(&paths.catalog) {
         Ok(d) => d,
         Err((msg, code)) => {
             flush("", &format!("{}\n", msg));
@@ -1222,12 +1180,14 @@ fn cmd_embed(paths: &Paths) -> u8 {
             return 1;
         }
     };
-    let m_start = caps.get(0).map_or(0, |m| m.start());
-    let m_end = caps.get(0).map_or(0, |m| m.end());
+    // 与 Python 同口径：html[:m.start(1)] + sync + head/tail + body_new + html[m.end(2):]
+    // ——按组边界切片（group1 起／group2 止），非整匹配起止；否则会吞掉 `\n</script>` 闭合标签。
+    let m_start = caps.get(1).map_or(0, |m| m.start());
+    let m_end = caps.get(2).map_or(0, |m| m.end());
     let g1 = caps.get(1).map_or("", |m| m.as_str());
     let body_old = caps.get(2).map_or("", |m| m.as_str());
 
-    let content = strip_meta(&data);
+    let content = top_content(&data);
     let serialized = serialize_content(&content);
     let body_new = encode_blob(&serialized);
     let head = &g1[..g1.len().saturating_sub(2)];

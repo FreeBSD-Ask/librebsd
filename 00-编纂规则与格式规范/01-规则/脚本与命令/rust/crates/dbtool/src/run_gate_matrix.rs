@@ -275,8 +275,8 @@ fn build_gates(p: &Paths) -> Vec<Gate> {
     g.push(Gate {
         id: "assemble_check",
         group: "G4",
-        argv: py("assemble_index.py", &["--check"], Cwd::Dir05, 480),
-        cwd: Cwd::Dir05,
+        argv: db(&["assemble-index", "--check"], Cwd::Repo, 480),
+        cwd: Cwd::Repo,
         timeout: 480,
     });
     g.push(Gate {
@@ -317,8 +317,8 @@ fn build_gates(p: &Paths) -> Vec<Gate> {
     g.push(Gate {
         id: "embed_check",
         group: "G4",
-        argv: py("embed.py", &["--check"], Cwd::Dir05, 480),
-        cwd: Cwd::Dir05,
+        argv: db(&["embed", "--check"], Cwd::Repo, 480),
+        cwd: Cwd::Repo,
         timeout: 480,
     });
     g.push(Gate {

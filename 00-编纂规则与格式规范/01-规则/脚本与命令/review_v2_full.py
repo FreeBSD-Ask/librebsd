@@ -1065,8 +1065,8 @@ chk("K5 内容源零直角引号／零 U+3000",
 # 装配漂移（独立调用装配器）
 import subprocess
 
-_rc = subprocess.run([sys.executable, ROOT + "/00-编纂规则与格式规范/01-规则/脚本与命令/assemble_index.py",
-                      "--check"], capture_output=True)
+_rc = subprocess.run([ROOT + "/00-编纂规则与格式规范/01-规则/脚本与命令/rust/target/release/dbtool.exe",
+                      "assemble-index", "--check"], capture_output=True)
 chk("K6 装配器 --check 无漂移（产物 ↔ 源逐字节）", _rc.returncode == 0,
     _rc.stdout.decode("utf-8", "replace").strip()[:60])
 # 格式层／行为层：源正文 ↔ 产物内联块（逐字节，独立于装配器）

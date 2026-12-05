@@ -163,7 +163,7 @@
 ### 一、绝对红线
 
 1. **不撰写正文**（2026-10-14 ykla 令）：全量证据复核止于阶段稿，正文批未经明示批准不应启动。
-2. **不手改装配产物**：`05-卷册大纲/目录/index.html` 是装配产物，一切修改走 `assemble_index.py`；内容只改 `data/outline.txt`，非正文文案只改 `data/ui-strings.json`；不应在源中写 HTML 标记，不应硬编码口径数字（应用占位符）。
+2. **不手改装配产物**：`05-卷册大纲/目录/index.html` 是装配产物，一切修改走 `dbtool assemble-index`；内容只改 `data/outline.txt`，非正文文案只改 `data/ui-strings.json`；不应在源中写 HTML 标记，不应硬编码口径数字（应用占位符）。
 3. **0 信任与联网复核**：事实改写应联网复核；聚合站不应作一手；“未获一手确证”≠“不存在”。
 4. **引号**：一律用弯引号 “”‘’；**禁直角引号（U+300C／U+300D／U+300E／U+300F）**。**引用与代码块逐字保真**，禁“顺手美化”。**文档类文件（.md/.txt，非内容层）的直角引号由 pre-commit hook（`git_commit_gate.py`）自动转弯引号**（仅围栏代码块与行内代码段之外的文本；内容层与逐字保真档案不在改正面，应人工改）。不可见字符清理为全口径、与引号改正面不同（见红线 5）。
 5. **禁 AI 不可见字符**（不可见字符由 pre-commit hook **F2 全口径自动清理**——Cf 删除＋Zs 归一半角空格；U+FFFD 只披露；commit-msg **B4 兜底阻断**，批准标记 `APPROVED-BY-OWNER:` 放行）。**清理口径（2026-10-17 ykla 裁定，详见 `流程规则/03-文件、编码与路径.md`“AI 不可见字符清理规则”）**：①零宽／格式控制符（Unicode Cf 全体，含 U+200B—U+200F、U+2060—U+206F、U+FEFF、U+00AD 等）一律删除；②空格类（U+3000、U+00A0、U+202F 等 Zs 除 U+0020）一律改 1 个半角空格并合并空白串，行首／行尾整段删除；③U+FFFD 系编码损坏标记，默认只报告；经 ykla 明示可清理（2026-10-21 令），应先落台账（文件／位置／前后文），可确证缺字者恢复原字母，无从确证者删除、不臆造字符；④引文内的原文残留字符经 2026-10-17 ykla 明示一并清除（逐字保真红线的明示豁免）；⑤换行形态逐行保留，写盘 UTF-8 无 BOM。工具：`dbtool scan-invisible`（复扫判据）＋`脚本与命令/fix_md_invisible.py`（执行器，默认 dry-run）；分层总览见 `流程规则/03-文件、编码与路径.md`“统一门禁分层总览”。
@@ -181,7 +181,7 @@
 
 | 触发面 | 门禁与脚本 | 判据正文 | 件次 |
 | ------ | ---------- | -------- | ---- |
-| 改任一装配源／模板／行为层 | `assemble_index.py --check` → 九件 → 三套浏览器回归 | `流程规则/05-目录页与重构2026.md`“重构大纲目录四层解耦与装配规则”“目录页与文档门禁判据索引” | 第八件 |
+| 改任一装配源／模板／行为层 | `dbtool assemble-index --check` → 九件 → 三套浏览器回归 | `流程规则/05-目录页与重构2026.md`“重构大纲目录四层解耦与装配规则”“目录页与文档门禁判据索引” | 第八件 |
 | 装配产物结构（增删卷章、改口径、改述评挂靠、重编号） | `audit_index_structure.py` | `流程规则/06-门禁体系.md`“目录页与文档门禁判据索引” | 第七件 |
 | 内容源 `outline.txt` 章结构或改号 | `dbtool audit-renumber-guard`（原 `audit_renumber_guard.py` 已退役）、`dbtool audit-silent-loss-guard` | `流程规则/05-目录页与重构2026.md`“改号同源守卫”“重构静默丢失守卫” | 第十七／二十件 |
 | 注文、分工注、`catalog.json` 的 refs | `dbtool audit-note-xref`、`dbtool xref-audit` | `流程规则/06-门禁体系.md`“目录页与文档门禁判据索引” | 第十四／五件 |
@@ -197,7 +197,7 @@
 | 新增／修改建议书或 `specs/` 包后 | `dbtool audit-spec-pairing`（`--selftest` → `--check`） | `工程实践规则.md` §13；`specs/007-project-structure-standardization/spec.md` FR-007 | 第四十九件 |
 | 新增／修改 Rust 源码、Rust 工具链或 CodeQL Rust 后 | `dbtool audit-rust-unsafe`（`--selftest` → `--check`） | `工程实践规则.md` §15；`数据库重构任务书-20261129.md` §14.5 | 第五十件 |
 | 改动 `05-卷册大纲/` 内容落地、映射台账、`targets.tsv`／`layout.tsv` 再生（常备） | `audit_outline_landing.py` | `流程规则/06-门禁体系.md`“大纲落地一致性门禁（L1–L17）” | 第三十七件 |
-| 目录页 DATA 段（persons／refs／revs） | `audit_data_integrity.py`、`embed.py --check` | `流程规则/05-目录页与重构2026.md`“DATA 数据完整性门禁” | DATA 门禁 |
+| 目录页 DATA 段（persons／refs／revs） | `audit_data_integrity.py`、`dbtool embed --check` | `流程规则/05-目录页与重构2026.md`“DATA 数据完整性门禁” | DATA 门禁 |
 | 页面资产（字体子集／品牌件／自包含性） | `audit_page_assets.py` | `流程规则/05-目录页与重构2026.md`“重构大纲目录页面资产层完整性门禁” | 第九件 |
 | 涉页面变更的每批收口 | `dbtool audit-page-version-bump` | `流程规则/05-目录页与重构2026.md`“页面版本号递增兜底门禁” | 第十八件 |
 | 改内容源或测试夹具 | `dbtool fixture-check` | `流程规则/05-目录页与重构2026.md`“夹具新鲜度门禁” | 第十三件 |
