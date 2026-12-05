@@ -98,7 +98,7 @@ jobs:
           "$DBTOOL" audit-disk-terminology
           "$DBTOOL" fixture-check
           "$DBTOOL" audit-sidecar-backup
-          python "$GATES/audit_keyword_index.py"
+          "$DBTOOL" audit-keyword-index --check
 
       - name: 大纲与目录页结构层门禁
         id: g2

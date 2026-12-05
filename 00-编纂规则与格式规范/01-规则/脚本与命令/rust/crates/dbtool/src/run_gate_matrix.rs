@@ -141,7 +141,7 @@ G7|browser_visual|bun|visual_regression.mjs|dir05|1800
 G7|browser_matrix|bun|full_matrix_regression.mjs|dir05|1800
 G7|browser_fullsize|bun|fullsize_regression.mjs|dir05|1800
 G8|tag_ledger|db|audit-tag-ledger --check|repo|480
-G8|keyword_index|py|audit_keyword_index.py|repo|900
+G8|keyword_index|db|audit-keyword-index --check|repo|900
 G8|guard_source_chars|db|guard-source-chars|repo|480
 G8|mail2d_batch_selftest|db|audit-mail2d-batch --selftest|repo|480
 G8|mirror_ingest_audit|db|audit-mirror-ingest|repo|480
