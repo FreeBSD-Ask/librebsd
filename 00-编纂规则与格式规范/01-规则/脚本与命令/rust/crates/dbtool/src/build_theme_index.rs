@@ -18,24 +18,24 @@ use std::process::ExitCode;
 use anyhow::Result;
 
 const TREE: &str = "05-卷册大纲";
-const KW: &str = "chapter_keywords.json";
-const REV: &str = "theme_index.json";
-const SCHEMA_KW: &str = "theme-index/4";
-const SCHEMA_REV: &str = "theme-reverse/2";
-const VOCAB: &str = "00-编纂规则与格式规范/01-规则/脚本与命令/主题词表.json";
+pub(crate) const KW: &str = "chapter_keywords.json";
+pub(crate) const REV: &str = "theme_index.json";
+pub(crate) const SCHEMA_KW: &str = "theme-index/4";
+pub(crate) const SCHEMA_REV: &str = "theme-reverse/2";
+pub(crate) const VOCAB: &str = "00-编纂规则与格式规范/01-规则/脚本与命令/主题词表.json";
 
-const MIN_T: i64 = 3;
-const MAX_T: i64 = 6;
-const META_MIN: i64 = 1;
-const META_MAX: i64 = 3;
+pub(crate) const MIN_T: i64 = 3;
+pub(crate) const MAX_T: i64 = 6;
+pub(crate) const META_MIN: i64 = 1;
+pub(crate) const META_MAX: i64 = 3;
 const MAX_TECH: usize = 8;
 const MAX_PROJ: usize = 3;
 const MAX_BODY_COUNT: i64 = 10;
 const TRIM_RATIO: f64 = 0.12;
-const META_DOMAIN: &str = "TH-HIS-000";
+pub(crate) const META_DOMAIN: &str = "TH-HIS-000";
 
 #[derive(Debug)]
-struct Fatal(pub String);
+pub(crate) struct Fatal(pub String);
 
 // ------------------------------------------------------------------ 纯 Rust SHA1（无 dep、无 unsafe）
 fn sha1_hex(data: &[u8]) -> String {
@@ -99,7 +99,7 @@ fn sha1_hex(data: &[u8]) -> String {
     s
 }
 
-fn sha256_hex(data: &[u8]) -> String {
+pub(crate) fn sha256_hex(data: &[u8]) -> String {
     let d = Sha256::digest(data);
     let mut s = String::with_capacity(64);
     for b in d {
@@ -111,31 +111,54 @@ fn sha256_hex(data: &[u8]) -> String {
 // ------------------------------------------------------------------ JVal 访问器与 Python indent 序列化
 use crate::embed::JVal;
 
-fn as_obj(v: &JVal) -> Option<&Vec<(String, JVal)>> {
-    if let JVal::Obj(o) = v { Some(o) } else { None }
+pub(crate) fn as_obj(v: &JVal) -> Option<&Vec<(String, JVal)>> {
+    if let JVal::Obj(o) = v {
+        Some(o)
+    } else {
+        None
+    }
 }
-fn as_arr(v: &JVal) -> Option<&Vec<JVal>> {
-    if let JVal::Arr(a) = v { Some(a) } else { None }
+pub(crate) fn as_obj_mut(v: &mut JVal) -> Option<&mut Vec<(String, JVal)>> {
+    if let JVal::Obj(o) = v {
+        Some(o)
+    } else {
+        None
+    }
 }
-fn as_str(v: &JVal) -> Option<&str> {
-    if let JVal::Str(s) = v { Some(s) } else { None }
+pub(crate) fn as_arr(v: &JVal) -> Option<&Vec<JVal>> {
+    if let JVal::Arr(a) = v {
+        Some(a)
+    } else {
+        None
+    }
 }
-fn as_int(v: &JVal) -> Option<i64> {
-    if let JVal::Int(i) = v { Some(*i) } else { None }
+pub(crate) fn as_str(v: &JVal) -> Option<&str> {
+    if let JVal::Str(s) = v {
+        Some(s)
+    } else {
+        None
+    }
 }
-fn as_bool(v: &JVal) -> Option<bool> {
+pub(crate) fn as_int(v: &JVal) -> Option<i64> {
+    if let JVal::Int(i) = v {
+        Some(*i)
+    } else {
+        None
+    }
+}
+pub(crate) fn as_bool(v: &JVal) -> Option<bool> {
     if let JVal::Bool(b) = v {
         Some(*b)
     } else {
         None
     }
 }
-fn obj_get<'a>(o: &'a [(String, JVal)], k: &str) -> Option<&'a JVal> {
+pub(crate) fn obj_get<'a>(o: &'a [(String, JVal)], k: &str) -> Option<&'a JVal> {
     o.iter().find(|(kk, _)| kk == k).map(|(_, v)| v)
 }
 
 /// 复刻 `json.dumps(ensure_ascii=False, indent=N)`：逐字节。
-fn py_dumps_indent(v: &JVal, indent: usize) -> String {
+pub(crate) fn py_dumps_indent(v: &JVal, indent: usize) -> String {
     let mut out = String::new();
     ser(v, 0, indent, &mut out);
     out
@@ -240,7 +263,7 @@ re_once!(
 );
 
 // ------------------------------------------------------------------ 词表加载
-fn load_vocab(path: &Path) -> Result<(JVal, String), Fatal> {
+pub(crate) fn load_vocab(path: &Path) -> Result<(JVal, String), Fatal> {
     if !path.is_file() {
         return Err(Fatal(format!("词表不存在：{}", path.display())));
     }
@@ -744,12 +767,10 @@ fn build_matcher(vocab: &JVal) -> (Node, HashMap<String, Vec<String>>, HashMap<S
                 continue;
             }
             let is_banned = {
-                let mut labels = vec![
-                    obj_get(o, "prefLabel")
-                        .and_then(as_str)
-                        .unwrap_or("")
-                        .to_string(),
-                ];
+                let mut labels = vec![obj_get(o, "prefLabel")
+                    .and_then(as_str)
+                    .unwrap_or("")
+                    .to_string()];
                 if let Some(alts) = obj_get(o, "altLabels").and_then(as_arr) {
                     for a in alts {
                         if let Some(s) = as_str(a) {
@@ -1698,10 +1719,10 @@ fn sort_dedup(
 }
 
 // ------------------------------------------------------------------ 序列化与检查
-fn dumps(doc: &JVal) -> String {
+pub(crate) fn dumps(doc: &JVal) -> String {
     py_dumps_indent(doc, 1) + "\n"
 }
-fn dumps_rev(doc: &JVal) -> String {
+pub(crate) fn dumps_rev(doc: &JVal) -> String {
     py_dumps_indent(doc, 0) + "\n"
 }
 fn strip_ts(doc: &JVal) -> JVal {
@@ -1728,7 +1749,7 @@ fn strip_ts(doc: &JVal) -> JVal {
         doc.clone()
     }
 }
-fn load_disk(dir: &Path, name: &str) -> Result<Option<JVal>, Fatal> {
+pub(crate) fn load_disk(dir: &Path, name: &str) -> Result<Option<JVal>, Fatal> {
     let p = dir.join(name);
     if !p.is_file() {
         return Ok(None);
@@ -1739,7 +1760,7 @@ fn load_disk(dir: &Path, name: &str) -> Result<Option<JVal>, Fatal> {
         .map_err(|e| Fatal(format!("磁盘 {} 无法解析：{}", name, e)))?;
     Ok(Some(doc))
 }
-fn arr_strings(o: &[(String, JVal)], k: &str) -> Vec<String> {
+pub(crate) fn arr_strings(o: &[(String, JVal)], k: &str) -> Vec<String> {
     obj_get(o, k)
         .and_then(as_arr)
         .map(|a| {
@@ -1750,7 +1771,7 @@ fn arr_strings(o: &[(String, JVal)], k: &str) -> Vec<String> {
         .unwrap_or_default()
 }
 
-fn check_all(out_dir: &Path, deep: bool) -> Result<Vec<String>, Fatal> {
+pub(crate) fn check_all(out_dir: &Path, deep: bool) -> Result<Vec<String>, Fatal> {
     let mut problems = Vec::new();
     let kw = match load_disk(out_dir, KW)? {
         Some(x) => x,
@@ -2020,7 +2041,7 @@ fn write_all(out_dir: &Path) -> Result<Vec<String>, Fatal> {
     Ok(written)
 }
 
-fn list_stats(out_dir: &Path) -> Result<i32, Fatal> {
+pub(crate) fn list_stats(out_dir: &Path) -> Result<i32, Fatal> {
     let kw = match load_disk(out_dir, KW)? {
         Some(x) => x,
         None => {

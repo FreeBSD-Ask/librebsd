@@ -10,6 +10,7 @@ mod anchors;
 mod assemble_index;
 mod audit;
 mod audit_a11y;
+mod audit_keyword_index;
 mod audit_mail2d_batch;
 mod audit_markdown_lint;
 mod audit_rust_unsafe;
@@ -762,6 +763,12 @@ enum Cmd {
     /// 大纲主题词索引生成器（簇B；替代 build_theme_index.py；--check/--deep/--write/--list）
     BuildThemeIndex {
         /// 子命令与其参数（原样透传：--check／--deep／--write／--list／--help）
+        #[arg(allow_hyphen_values = true, num_args = 0..)]
+        args: Vec<String>,
+    },
+    /// 主题词索引门禁（簇B；替代 audit_keyword_index.py；--check/--list/--selftest）
+    AuditKeywordIndex {
+        /// 子命令与其参数（原样透传：--check／--list／--selftest／--help）
         #[arg(allow_hyphen_values = true, num_args = 0..)]
         args: Vec<String>,
     },
@@ -1626,6 +1633,7 @@ fn run(cli: Cli) -> Result<ExitCode> {
         Cmd::Embed { args } => embed::run(&root, &args),
         Cmd::AssembleIndex { args } => assemble_index::run(&root, &args),
         Cmd::BuildThemeIndex { args } => build_theme_index::run(&root, &args),
+        Cmd::AuditKeywordIndex { args } => audit_keyword_index::run(&root, &args),
         Cmd::GuardSourceChars { fix } => {
             let mut a: Vec<String> = Vec::new();
             if fix {
