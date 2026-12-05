@@ -8,11 +8,11 @@
 //! `base64_decode`／`gunzip`。数据块经 `gzip_stored`（存储块）产出——合法可解压，浏览器装载器与
 //! `_blob_canon` 按解压载荷比对（§6.8.4 决策：不需与 Python `gzip -9` 字节兼容）。
 //!
-//! 用法：`dbtool assemble-index`（装配写盘）｜`--check`（漂移检测）｜`-h`。
+//! 用法：`dbtool assemble-index`（装配写盘）｜`--check`（漂移检测）｜`--selftest`（转义自检）｜`-h`。
 //! 退出码：0 一致／装配成功；1 漂移；2 用法错误。
 //!
 //! 与 Python 原件的差异（据 §6.8.4 确认结论）：①数据块压缩为存储块（载荷等价，`_blob_canon` 免疫）；
-//! ②`--selftest` 暂未移植（非门禁调用面）。
+//! ②`--selftest` 只保留安全加固面（JSON-LD／UI 文案转义），不逐项复刻 Python 的全文自检。
 
 use anyhow::Result;
 use regex::Regex;
@@ -966,6 +966,29 @@ pub(crate) fn run_check(root: &Path) -> u8 {
     }
 }
 
+/// 安全加固自检：JSON-LD／UI 文案中的 `<` 必须转义，避免 `</script>` 提前闭合内嵌数据块。
+fn run_selftest() -> u8 {
+    let cases = [
+        ("</script>", "&lt;/script&gt;"),
+        ("a<!--b", "a&lt;!--b"),
+        ("x & y > z", "x &amp; y &gt; z"),
+        ("plain", "plain"),
+    ];
+    for (input, want) in cases {
+        let got = html_escape(input);
+        if got != want {
+            eprintln!("[FAIL] html_escape({input:?}) = {got:?}，期望 {want:?}");
+            return 1;
+        }
+    }
+    println!(
+        "[PASS] JSON-LD／UI 文案转义自检 {}/{}",
+        cases.len(),
+        cases.len()
+    );
+    0
+}
+
 pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
     let paths = build_paths(root);
     let mut check = false;
@@ -985,8 +1008,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
         }
     }
     if selftest {
-        eprintln!("{PROG}: --selftest 暂未移植（非门禁调用面；--check 由真实数据与 --help 覆盖）");
-        return Ok(ExitCode::from(2));
+        return Ok(ExitCode::from(run_selftest()));
     }
     let code = if check {
         cmd_check(&paths)
