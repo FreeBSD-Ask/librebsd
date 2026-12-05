@@ -250,8 +250,7 @@ fn scan_chapters(
         scan_sections(root, vol, &mut chap, anomalies);
         vol.chapters.push(chap);
     }
-    vol.chapters
-        .sort_by_key(|x| (x.num, x.name.clone()));
+    vol.chapters.sort_by_key(|x| (x.num, x.name.clone()));
 }
 
 fn scan_sections(
@@ -310,8 +309,7 @@ fn scan_sections(
         scan_subs(root, &base_rel, &sname, chap, &mut sec, anomalies);
         chap.sections.push(sec);
     }
-    chap.sections
-        .sort_by_key(|x| (x.num, x.name.clone()));
+    chap.sections.sort_by_key(|x| (x.num, x.name.clone()));
     let nums: Vec<i64> = chap.sections.iter().map(|s| s.num).collect();
     let seq: Vec<i64> = (1..=nums.len() as i64).collect();
     if !nums.is_empty() && nums != seq {
@@ -383,8 +381,7 @@ fn scan_subs(
             num: pnum,
         });
     }
-    sec.subs
-        .sort_by_key(|x| (x.num, x.name.clone()));
+    sec.subs.sort_by_key(|x| (x.num, x.name.clone()));
 }
 
 fn tree_counts(tree: &Tree) -> (i64, i64, i64, i64, i64) {

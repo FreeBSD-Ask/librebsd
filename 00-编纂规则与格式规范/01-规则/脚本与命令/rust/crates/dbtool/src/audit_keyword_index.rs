@@ -6,7 +6,7 @@
 //! 退出码：0 PASS；1 FAIL；2 致命。
 
 use crate::build_theme_index as bti;
-use crate::embed::{JVal, parse_json};
+use crate::embed::{parse_json, JVal};
 use regex::Regex;
 use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
