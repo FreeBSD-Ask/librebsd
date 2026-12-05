@@ -1976,7 +1976,7 @@ fn jval_eq(a: &JVal, b: &JVal) -> bool {
     }
 }
 
-fn write_all(out_dir: &Path) -> Result<Vec<String>, Fatal> {
+pub(crate) fn write_all(out_dir: &Path) -> Result<Vec<String>, Fatal> {
     let (vocab, vsha) = load_vocab(Path::new(VOCAB))?;
     let volumes = scan_tree(out_dir)?;
     let csha = content_sha(&volumes, out_dir);
@@ -2166,7 +2166,7 @@ pub(crate) fn list_stats(out_dir: &Path) -> Result<i32, Fatal> {
 
 const HELP: &str = "usage: build-theme-index [--check] [--deep] [--write] [--list] [--selftest] [--help]\n\n大纲主题词索引生成器（theme-index/4）\n";
 
-fn run_selftest(root: &Path) -> ExitCode {
+pub(crate) fn run_selftest(root: &Path) -> i32 {
     let tmp = root.join("script").join("_theme_selftest");
     let _ = std::fs::remove_dir_all(&tmp);
     let v = "第01卷-测试卷";
@@ -2278,11 +2278,11 @@ fn run_selftest(root: &Path) -> ExitCode {
     match rt {
         Ok(_) => {
             println!("selftest: PASS（结构／元节／词数／反查／题面漂移均命中）");
-            ExitCode::SUCCESS
+            0
         }
         Err(e) => {
             println!("selftest: FAIL {}", e);
-            ExitCode::from(1)
+            1
         }
     }
 }
@@ -2311,7 +2311,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
         }
     }
     if selftest {
-        return Ok(run_selftest(root));
+        return Ok(ExitCode::from(run_selftest(root) as u8));
     }
     let code: i32 = if write {
         match write_all(&out_dir) {

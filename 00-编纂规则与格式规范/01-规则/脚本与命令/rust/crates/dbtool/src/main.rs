@@ -69,6 +69,7 @@ mod silent_loss_guard;
 mod spec_pairing;
 mod subsection_design;
 mod sync_baseline;
+mod sync_outline_mirror;
 mod tag_ledger;
 mod task_spec_binding;
 mod temp_residue;
@@ -776,6 +777,12 @@ enum Cmd {
     /// 邮件素材审计 fix 判定原地应用（簇B；替代 apply_fixes.py；--dry-run/--selftest）
     ApplyFixes {
         /// 宿主相对路径与开关（原样透传：--dry-run／--selftest／--help／host...）
+        #[arg(allow_hyphen_values = true, num_args = 0..)]
+        args: Vec<String>,
+    },
+    /// 大纲目录镜像全量再生与双射校验（簇B；替代 sync_outline_mirror.py；--check/--write/--list/--selftest）
+    SyncOutlineMirror {
+        /// 子命令与其参数（原样透传：--check／--write／--list／--selftest／--verbose／--root／--out）
         #[arg(allow_hyphen_values = true, num_args = 0..)]
         args: Vec<String>,
     },
@@ -1642,6 +1649,7 @@ fn run(cli: Cli) -> Result<ExitCode> {
         Cmd::BuildThemeIndex { args } => build_theme_index::run(&root, &args),
         Cmd::AuditKeywordIndex { args } => audit_keyword_index::run(&root, &args),
         Cmd::ApplyFixes { args } => apply_fixes::run(&root, &args),
+        Cmd::SyncOutlineMirror { args } => sync_outline_mirror::run(&root, &args),
         Cmd::GuardSourceChars { fix } => {
             let mut a: Vec<String> = Vec::new();
             if fix {
