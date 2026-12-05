@@ -334,7 +334,7 @@ jobs:
       # 第五十件：CI 侧兜底（源码层已有 Cargo.toml forbid 与本地钩子，此处防绕过）。
       # Python 入口 audit_rust_unsafe.py 已随批 41 退役为 dbtool audit-rust-unsafe。
       - name: Rust unsafe 门禁自检（第五十件）
-        run: "$DBTOOL" audit-rust-unsafe --selftest
+        run: '"$DBTOOL" audit-rust-unsafe --selftest'
 
       - name: Rust unsafe 门禁（第五十件）
-        run: "$DBTOOL" audit-rust-unsafe --check
+        run: '"$DBTOOL" audit-rust-unsafe --check'
