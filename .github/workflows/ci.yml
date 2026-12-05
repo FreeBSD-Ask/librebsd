@@ -291,7 +291,9 @@ jobs:
 
       - name: 转换为 SPDX 3.0.1 JSON（sbom-convert）
         run: |
-          "$RUNNER_TEMP/sbom-convert/sbom-convert" sbom/dbtool.spdx.json -f spdx-3.0.1 -e json -o sbom/dbtool.spdx3.json
+          # 子命令为 `convert <input>`（0.0.8 无顶层位置参数）；输出走 stdout 重定向，
+          # 不用 -o——0.0.8 的 -o 分支在部分平台静默不落盘（2026-12-05 本机实测）。
+          "$RUNNER_TEMP/sbom-convert/sbom-convert" convert sbom/dbtool.spdx.json -f spdx-3.0.1 -e json > sbom/dbtool.spdx3.json
           test -s sbom/dbtool.spdx3.json
           grep -q '3\.0\.1' sbom/dbtool.spdx3.json
 
