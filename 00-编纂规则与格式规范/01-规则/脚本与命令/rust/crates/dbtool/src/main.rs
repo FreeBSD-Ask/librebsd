@@ -20,6 +20,7 @@ mod backup_outline;
 mod cache;
 mod catalog;
 mod cleanup;
+mod cli_io;
 mod contract;
 mod db_report;
 mod db_tools;
