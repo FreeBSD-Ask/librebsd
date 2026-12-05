@@ -23,25 +23,11 @@ use serde_json::Value;
 use std::path::{Path, PathBuf};
 use std::process::{Command, ExitCode};
 
+use crate::cli_io::flush;
+
 const PROG: &str = "audit_a11y.py";
 const USAGE: &str = "usage: audit_a11y.py [-h] [--selftest]";
 const HELP: &str = "usage: audit_a11y.py [-h] [--selftest]\n\n第二十二件门禁：目录页无障碍自动化审计（axe-core）\n\noptions:\n  -h, --help  show this help message and exit\n  --selftest  判据非空：缺陷副本须被拦下\n";
-
-fn nl() -> &'static str {
-    if cfg!(windows) { "\r\n" } else { "\n" }
-}
-
-/// 把逻辑换行 `\n` 转为平台换行后写出（等价 Python print 的文本模式 stdout）。
-fn flush(out: &str, err: &str) {
-    use std::io::Write;
-    let nl = nl();
-    let mut so = std::io::stdout();
-    let _ = so.write_all(out.replace('\n', nl).as_bytes());
-    let _ = so.flush();
-    let mut se = std::io::stderr();
-    let _ = se.write_all(err.replace('\n', nl).as_bytes());
-    let _ = se.flush();
-}
 
 /// 等价 Python `pathlib.Path.as_uri()`：盘符/UNC 路径 → `file://` URI，百分号编码非保留字符。
 /// 复刻实测行为：盘符 `C:/…` → `file:///C:/…`，`@`→`%40`；其余 ASCII 字母数字及

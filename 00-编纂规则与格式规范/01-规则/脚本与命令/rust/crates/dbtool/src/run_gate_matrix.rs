@@ -17,6 +17,8 @@ use std::process::{Command, ExitCode};
 use std::thread;
 use std::time::{Duration, Instant};
 
+use crate::cli_io::flush;
+
 const PROG: &str = "run_gate_matrix.py";
 const USAGE: &str = "usage: run_gate_matrix.py [-h] [--force] [--out OUT] [--list] [--selftest]\n                          [group]";
 const HELP: &str = "usage: run_gate_matrix.py [-h] [--force] [--out OUT] [--list] [--selftest]\n                          [group]\n\n门禁批量执行器（工具类非门禁；节奏见 流程规则/06）\n\npositional arguments:\n  group       G1..G8 或 all\n\noptions:\n  -h, --help  show this help message and exit\n  --force     忽略既有 results.jsonl 全量重跑\n  --out OUT   结果目录（默认本脚本目录）\n  --list\n  --selftest\n";
@@ -35,8 +37,8 @@ enum Cwd {
 }
 
 struct Gate {
-    id: &'static str,
-    group: &'static str,
+    id: String,
+    group: String,
     argv: Vec<String>,
     cwd: Cwd,
     timeout: u64,
@@ -74,545 +76,139 @@ fn build_paths(root: &Path) -> Paths {
     }
 }
 
+/// 门禁表：每行 `组|id|类型|参数|工作目录|超时秒`。
+/// 类型：`db`＝dbtool 子命令；`py`＝脚本目录 Python 脚本＋附加参数；
+/// `bun`＝tests 下 `.mjs`（自动加 `--headless`）；`pyt`＝tests 下 Python 脚本。
+/// 参数以空格分隔（脚本名与子命令均不含空格）；`#` 开头与空行为注释。
+/// 表存为单个字符串字面量：逐项 `Gate {}` 字面量在 Sonar CPD 归一化后互相重复
+/// （65 项 × 7 行），整表重复率曾达 47%，故改为数据行 + 单次解析。
+const GATE_TABLE: &str = "\
+G1|standing_sync_baseline|db|sync-baseline --check|repo|480
+G1|standing_longline|db|longline-status --check|repo|480
+G1|standing_gate_registry|db|audit-gate-registry|repo|480
+G1|standing_sidecar|db|audit-sidecar-backup|repo|1800
+G1|standing_rule_dup|db|audit-rule-dup|repo|480
+G2|rule_modality_selftest|db|audit-rule-modality --selftest|repo|480
+G2|rule_modality_diff|db|audit-rule-modality --diff|repo|480
+G2|proofread_forms_selftest|db|audit-proofread-forms --selftest|repo|480
+G2|proofread_forms_check|db|audit-proofread-forms|repo|480
+G2|md_quote_glyphs|db|md-quote-glyphs|repo|1200
+G2|markdown_lint|db|audit-markdown-lint|repo|480
+G2|md_bold_spacing|db|md-bold-spacing|repo|480
+G2|engineering_practice|py|audit_engineering_practice.py|repo|480
+G3|task_lifecycle|py|audit_task_lifecycle.py|repo|480
+G3|supplement_selftest|db|audit-supplement-chain --selftest|repo|480
+G3|supplement_check|db|audit-supplement-chain --check|repo|1800
+G3|oaa_f1_check|py|oaa_remap_claims.py --group F1 --check|repo|480
+G3|oaa_f2_check|py|oaa_remap_claims.py --group F2 --check|repo|480
+G3|oaa_f3_check|py|oaa_remap_claims.py --group F3 --check|repo|480
+G3|oaa_f4_check|py|oaa_remap_claims.py --group F4 --check|repo|480
+G3|outline_writer_selftest|py|outline_writer.py --selftest|repo|480
+G4|assemble_check|db|assemble-index --check|repo|480
+G4|index_structure|py|audit_index_structure.py|repo|900
+G4|seq_continuity|db|audit-sequence-continuity|repo|480
+G4|xref_audit|db|xref-audit|repo|480
+G4|note_xref|db|audit-note-xref|repo|480
+G4|data_integrity|py|audit_data_integrity.py|repo|480
+G4|embed_check|db|embed --check|repo|480
+G4|page_assets|py|audit_page_assets.py|repo|480
+G4|a11y|db|audit-a11y|repo|1800
+G4|js_blockscope|db|audit-js-blockscope|repo|480
+G4|server_contract|py|audit_server_contract.py|repo|480
+G4|page_version_bump|db|audit-page-version-bump|repo|480
+G4|fixture_freshness|db|fixture-check|repo|480
+G4|tri_negtest|pyt|tri_structure_negtest.py|dir05|1800
+G4|outline_selfcheck|pyt|outline_selfcheck.py|dir05|480
+G5|renumber_guard|db|audit-renumber-guard|repo|480
+G5|silent_loss|db|audit-silent-loss-guard|repo|480
+G5|anchor_pair_order|db|audit-anchor-pair-order|repo|900
+G5|anchor_pairs_check|db|audit-anchor-pairs --check|repo|900
+G5|outline_dup|db|audit-outline-dup|repo|900
+G5|outline_landing|py|audit_outline_landing.py|repo|900
+G5|anchor_resolution|db|anchors|repo|480
+G5|evidence_labels|db|evidence-labels|repo|900
+G5|subsection_design|db|audit-subsection-design|repo|480
+G5|title_consistency|py|audit_title_consistency.py --check|repo|480
+G5|title_term_forms|db|audit-title-term-forms|repo|480
+G5|disk_terminology|db|audit-disk-terminology|repo|900
+G6|db_health|db|db-report|repo|480
+G6|folder_db_integrity|py|audit_folder_db_integrity.py --all --dry-run|repo|900
+G6|provenance_dupes|db|provenance|repo|480
+G6|claimdb_guard|db|audit guard --db historical_claims|repo|480
+G6|person_bio_integrity|db|person-bio|repo|480
+G7|scan_invisible|db|scan-invisible|repo|1800
+G7|browser_visual|bun|visual_regression.mjs|dir05|1800
+G7|browser_matrix|bun|full_matrix_regression.mjs|dir05|1800
+G7|browser_fullsize|bun|fullsize_regression.mjs|dir05|1800
+G8|tag_ledger|db|audit-tag-ledger --check|repo|480
+G8|keyword_index|py|audit_keyword_index.py|repo|900
+G8|guard_source_chars|db|guard-source-chars|repo|480
+G8|mail2d_batch_selftest|db|audit-mail2d-batch --selftest|repo|480
+G8|mirror_ingest_audit|db|audit-mirror-ingest|repo|480
+G8|oaa_batch_selftest|py|audit_oaa_batch.py --selftest|repo|480
+G8|tuhs_verify_sql|py|verify_tuhs_wiki_sql.py --offline|repo|900
+G8|tuhs_verify|py|verify_tuhs_wiki.py|repo|1800";
+
 fn build_gates(p: &Paths) -> Vec<Gate> {
-    let mut g: Vec<Gate> = Vec::new();
-    // 子命令 argv 拼装器（cwd／timeout 在 Gate 结构里单独给出）。
-    let py = |script: &str, extra: &[&str], _cwd: Cwd, _to: u64| -> Vec<String> {
-        let mut argv = vec![p.py.to_string(), p.here.join(script).display().to_string()];
-        argv.extend(extra.iter().map(|s| s.to_string()));
-        argv
-    };
-    let db = |args: &[&str], _cwd: Cwd, _to: u64| -> Vec<String> {
-        let mut argv = vec![p.dbtool.display().to_string()];
-        argv.extend(args.iter().map(|s| s.to_string()));
-        argv
-    };
-    let bun = |mjs: &str, _cwd: Cwd, _to: u64| -> Vec<String> {
-        vec![
-            p.bun.to_string(),
-            p.tests.join(mjs).display().to_string(),
-            "--headless".to_string(),
-        ]
-    };
-    let pyt = |script: &str, _cwd: Cwd, _to: u64| -> Vec<String> {
-        vec![p.py.to_string(), p.tests.join(script).display().to_string()]
-    };
-
-    // ---- G1 常备五件 ----
-    g.push(Gate {
-        id: "standing_sync_baseline",
-        group: "G1",
-        argv: db(&["sync-baseline", "--check"], Cwd::Repo, 480),
-        cwd: Cwd::Repo,
-        timeout: 480,
-    });
-    g.push(Gate {
-        id: "standing_longline",
-        group: "G1",
-        argv: db(&["longline-status", "--check"], Cwd::Repo, 480),
-        cwd: Cwd::Repo,
-        timeout: 480,
-    });
-    g.push(Gate {
-        id: "standing_gate_registry",
-        group: "G1",
-        argv: db(&["audit-gate-registry"], Cwd::Repo, 480),
-        cwd: Cwd::Repo,
-        timeout: 480,
-    });
-    g.push(Gate {
-        id: "standing_sidecar",
-        group: "G1",
-        argv: db(&["audit-sidecar-backup"], Cwd::Repo, 1800),
-        cwd: Cwd::Repo,
-        timeout: 1800,
-    });
-    g.push(Gate {
-        id: "standing_rule_dup",
-        group: "G1",
-        argv: db(&["audit-rule-dup"], Cwd::Repo, 480),
-        cwd: Cwd::Repo,
-        timeout: 480,
-    });
-
-    // ---- G2 规则与文档 ----
-    g.push(Gate {
-        id: "rule_modality_selftest",
-        group: "G2",
-        argv: db(&["audit-rule-modality", "--selftest"], Cwd::Repo, 480),
-        cwd: Cwd::Repo,
-        timeout: 480,
-    });
-    g.push(Gate {
-        id: "rule_modality_diff",
-        group: "G2",
-        argv: db(&["audit-rule-modality", "--diff"], Cwd::Repo, 480),
-        cwd: Cwd::Repo,
-        timeout: 480,
-    });
-    g.push(Gate {
-        id: "proofread_forms_selftest",
-        group: "G2",
-        argv: db(&["audit-proofread-forms", "--selftest"], Cwd::Repo, 480),
-        cwd: Cwd::Repo,
-        timeout: 480,
-    });
-    g.push(Gate {
-        id: "proofread_forms_check",
-        group: "G2",
-        argv: db(&["audit-proofread-forms"], Cwd::Repo, 480),
-        cwd: Cwd::Repo,
-        timeout: 480,
-    });
-    g.push(Gate {
-        id: "md_quote_glyphs",
-        group: "G2",
-        argv: db(&["md-quote-glyphs"], Cwd::Repo, 1200),
-        cwd: Cwd::Repo,
-        timeout: 1200,
-    });
-    g.push(Gate {
-        id: "markdown_lint",
-        group: "G2",
-        argv: db(&["audit-markdown-lint"], Cwd::Repo, 480),
-        cwd: Cwd::Repo,
-        timeout: 480,
-    });
-    g.push(Gate {
-        id: "md_bold_spacing",
-        group: "G2",
-        argv: db(&["md-bold-spacing"], Cwd::Repo, 480),
-        cwd: Cwd::Repo,
-        timeout: 480,
-    });
-    g.push(Gate {
-        id: "engineering_practice",
-        group: "G2",
-        argv: py("audit_engineering_practice.py", &[], Cwd::Repo, 480),
-        cwd: Cwd::Repo,
-        timeout: 480,
-    });
-
-    // ---- G3 工程与流程 ----
-    g.push(Gate {
-        id: "task_lifecycle",
-        group: "G3",
-        argv: py("audit_task_lifecycle.py", &[], Cwd::Repo, 480),
-        cwd: Cwd::Repo,
-        timeout: 480,
-    });
-    g.push(Gate {
-        id: "supplement_selftest",
-        group: "G3",
-        argv: db(&["audit-supplement-chain", "--selftest"], Cwd::Repo, 480),
-        cwd: Cwd::Repo,
-        timeout: 480,
-    });
-    g.push(Gate {
-        id: "supplement_check",
-        group: "G3",
-        argv: db(&["audit-supplement-chain", "--check"], Cwd::Repo, 1800),
-        cwd: Cwd::Repo,
-        timeout: 1800,
-    });
-    g.push(Gate {
-        id: "oaa_f1_check",
-        group: "G3",
-        argv: py(
-            "oaa_remap_claims.py",
-            &["--group", "F1", "--check"],
-            Cwd::Repo,
-            480,
-        ),
-        cwd: Cwd::Repo,
-        timeout: 480,
-    });
-    g.push(Gate {
-        id: "oaa_f2_check",
-        group: "G3",
-        argv: py(
-            "oaa_remap_claims.py",
-            &["--group", "F2", "--check"],
-            Cwd::Repo,
-            480,
-        ),
-        cwd: Cwd::Repo,
-        timeout: 480,
-    });
-    g.push(Gate {
-        id: "oaa_f3_check",
-        group: "G3",
-        argv: py(
-            "oaa_remap_claims.py",
-            &["--group", "F3", "--check"],
-            Cwd::Repo,
-            480,
-        ),
-        cwd: Cwd::Repo,
-        timeout: 480,
-    });
-    g.push(Gate {
-        id: "oaa_f4_check",
-        group: "G3",
-        argv: py(
-            "oaa_remap_claims.py",
-            &["--group", "F4", "--check"],
-            Cwd::Repo,
-            480,
-        ),
-        cwd: Cwd::Repo,
-        timeout: 480,
-    });
-    g.push(Gate {
-        id: "outline_writer_selftest",
-        group: "G3",
-        argv: py("outline_writer.py", &["--selftest"], Cwd::Repo, 480),
-        cwd: Cwd::Repo,
-        timeout: 480,
-    });
-
-    // ---- G4 目录页与 HTML ----
-    g.push(Gate {
-        id: "assemble_check",
-        group: "G4",
-        argv: db(&["assemble-index", "--check"], Cwd::Repo, 480),
-        cwd: Cwd::Repo,
-        timeout: 480,
-    });
-    g.push(Gate {
-        id: "index_structure",
-        group: "G4",
-        argv: py("audit_index_structure.py", &[], Cwd::Repo, 900),
-        cwd: Cwd::Repo,
-        timeout: 900,
-    });
-    g.push(Gate {
-        id: "seq_continuity",
-        group: "G4",
-        argv: db(&["audit-sequence-continuity"], Cwd::Repo, 480),
-        cwd: Cwd::Repo,
-        timeout: 480,
-    });
-    g.push(Gate {
-        id: "xref_audit",
-        group: "G4",
-        argv: db(&["xref-audit"], Cwd::Repo, 480),
-        cwd: Cwd::Repo,
-        timeout: 480,
-    });
-    g.push(Gate {
-        id: "note_xref",
-        group: "G4",
-        argv: db(&["audit-note-xref"], Cwd::Repo, 480),
-        cwd: Cwd::Repo,
-        timeout: 480,
-    });
-    g.push(Gate {
-        id: "data_integrity",
-        group: "G4",
-        argv: py("audit_data_integrity.py", &[], Cwd::Repo, 480),
-        cwd: Cwd::Repo,
-        timeout: 480,
-    });
-    g.push(Gate {
-        id: "embed_check",
-        group: "G4",
-        argv: db(&["embed", "--check"], Cwd::Repo, 480),
-        cwd: Cwd::Repo,
-        timeout: 480,
-    });
-    g.push(Gate {
-        id: "page_assets",
-        group: "G4",
-        argv: py("audit_page_assets.py", &[], Cwd::Repo, 480),
-        cwd: Cwd::Repo,
-        timeout: 480,
-    });
-    g.push(Gate {
-        id: "a11y",
-        group: "G4",
-        argv: db(&["audit-a11y"], Cwd::Repo, 1800),
-        cwd: Cwd::Repo,
-        timeout: 1800,
-    });
-    g.push(Gate {
-        id: "js_blockscope",
-        group: "G4",
-        argv: db(&["audit-js-blockscope"], Cwd::Repo, 480),
-        cwd: Cwd::Repo,
-        timeout: 480,
-    });
-    g.push(Gate {
-        id: "server_contract",
-        group: "G4",
-        argv: py("audit_server_contract.py", &[], Cwd::Repo, 480),
-        cwd: Cwd::Repo,
-        timeout: 480,
-    });
-    g.push(Gate {
-        id: "page_version_bump",
-        group: "G4",
-        argv: db(&["audit-page-version-bump"], Cwd::Repo, 480),
-        cwd: Cwd::Repo,
-        timeout: 480,
-    });
-    g.push(Gate {
-        id: "fixture_freshness",
-        group: "G4",
-        argv: db(&["fixture-check"], Cwd::Repo, 480),
-        cwd: Cwd::Repo,
-        timeout: 480,
-    });
-    g.push(Gate {
-        id: "tri_negtest",
-        group: "G4",
-        argv: pyt("tri_structure_negtest.py", Cwd::Dir05, 1800),
-        cwd: Cwd::Dir05,
-        timeout: 1800,
-    });
-    g.push(Gate {
-        id: "outline_selfcheck",
-        group: "G4",
-        argv: pyt("outline_selfcheck.py", Cwd::Dir05, 480),
-        cwd: Cwd::Dir05,
-        timeout: 480,
-    });
-
-    // ---- G5 大纲与映射 ----
-    g.push(Gate {
-        id: "renumber_guard",
-        group: "G5",
-        argv: db(&["audit-renumber-guard"], Cwd::Repo, 480),
-        cwd: Cwd::Repo,
-        timeout: 480,
-    });
-    g.push(Gate {
-        id: "silent_loss",
-        group: "G5",
-        argv: db(&["audit-silent-loss-guard"], Cwd::Repo, 480),
-        cwd: Cwd::Repo,
-        timeout: 480,
-    });
-    g.push(Gate {
-        id: "anchor_pair_order",
-        group: "G5",
-        argv: db(&["audit-anchor-pair-order"], Cwd::Repo, 900),
-        cwd: Cwd::Repo,
-        timeout: 900,
-    });
-    g.push(Gate {
-        id: "anchor_pairs_check",
-        group: "G5",
-        argv: db(&["audit-anchor-pairs", "--check"], Cwd::Repo, 900),
-        cwd: Cwd::Repo,
-        timeout: 900,
-    });
-    g.push(Gate {
-        id: "outline_dup",
-        group: "G5",
-        argv: db(&["audit-outline-dup"], Cwd::Repo, 900),
-        cwd: Cwd::Repo,
-        timeout: 900,
-    });
-    g.push(Gate {
-        id: "outline_landing",
-        group: "G5",
-        argv: py("audit_outline_landing.py", &[], Cwd::Repo, 900),
-        cwd: Cwd::Repo,
-        timeout: 900,
-    });
-    g.push(Gate {
-        id: "anchor_resolution",
-        group: "G5",
-        argv: db(&["anchors"], Cwd::Repo, 480),
-        cwd: Cwd::Repo,
-        timeout: 480,
-    });
-    g.push(Gate {
-        id: "evidence_labels",
-        group: "G5",
-        argv: db(&["evidence-labels"], Cwd::Repo, 900),
-        cwd: Cwd::Repo,
-        timeout: 900,
-    });
-    g.push(Gate {
-        id: "subsection_design",
-        group: "G5",
-        argv: db(&["audit-subsection-design"], Cwd::Repo, 480),
-        cwd: Cwd::Repo,
-        timeout: 480,
-    });
-    g.push(Gate {
-        id: "title_consistency",
-        group: "G5",
-        argv: py("audit_title_consistency.py", &["--check"], Cwd::Repo, 480),
-        cwd: Cwd::Repo,
-        timeout: 480,
-    });
-    g.push(Gate {
-        id: "title_term_forms",
-        group: "G5",
-        argv: db(&["audit-title-term-forms"], Cwd::Repo, 480),
-        cwd: Cwd::Repo,
-        timeout: 480,
-    });
-    g.push(Gate {
-        id: "disk_terminology",
-        group: "G5",
-        argv: db(&["audit-disk-terminology"], Cwd::Repo, 900),
-        cwd: Cwd::Repo,
-        timeout: 900,
-    });
-
-    // ---- G6 数据库 ----
-    g.push(Gate {
-        id: "db_health",
-        group: "G6",
-        argv: db(&["db-report"], Cwd::Repo, 480),
-        cwd: Cwd::Repo,
-        timeout: 480,
-    });
-    g.push(Gate {
-        id: "folder_db_integrity",
-        group: "G6",
-        argv: py(
-            "audit_folder_db_integrity.py",
-            &["--all", "--dry-run"],
-            Cwd::Repo,
-            900,
-        ),
-        cwd: Cwd::Repo,
-        timeout: 900,
-    });
-    g.push(Gate {
-        id: "provenance_dupes",
-        group: "G6",
-        argv: db(&["provenance"], Cwd::Repo, 480),
-        cwd: Cwd::Repo,
-        timeout: 480,
-    });
-    g.push(Gate {
-        id: "claimdb_guard",
-        group: "G6",
-        argv: db(
-            &["audit", "guard", "--db", "historical_claims"],
-            Cwd::Repo,
-            480,
-        ),
-        cwd: Cwd::Repo,
-        timeout: 480,
-    });
-    g.push(Gate {
-        id: "person_bio_integrity",
-        group: "G6",
-        argv: db(&["person-bio"], Cwd::Repo, 480),
-        cwd: Cwd::Repo,
-        timeout: 480,
-    });
-
-    // ---- G7 复核套件与浏览器回归 ----
-    g.push(Gate {
-        id: "scan_invisible",
-        group: "G7",
-        argv: db(&["scan-invisible"], Cwd::Repo, 1800),
-        cwd: Cwd::Repo,
-        timeout: 1800,
-    });
-    g.push(Gate {
-        id: "browser_visual",
-        group: "G7",
-        argv: bun("visual_regression.mjs", Cwd::Dir05, 1800),
-        cwd: Cwd::Dir05,
-        timeout: 1800,
-    });
-    g.push(Gate {
-        id: "browser_matrix",
-        group: "G7",
-        argv: bun("full_matrix_regression.mjs", Cwd::Dir05, 1800),
-        cwd: Cwd::Dir05,
-        timeout: 1800,
-    });
-    g.push(Gate {
-        id: "browser_fullsize",
-        group: "G7",
-        argv: bun("fullsize_regression.mjs", Cwd::Dir05, 1800),
-        cwd: Cwd::Dir05,
-        timeout: 1800,
-    });
-
-    // ---- G8 条件面（批次上下文与域验证器） ----
-    g.push(Gate {
-        id: "tag_ledger",
-        group: "G8",
-        argv: db(&["audit-tag-ledger", "--check"], Cwd::Repo, 480),
-        cwd: Cwd::Repo,
-        timeout: 480,
-    });
-    g.push(Gate {
-        id: "keyword_index",
-        group: "G8",
-        argv: py("audit_keyword_index.py", &[], Cwd::Repo, 900),
-        cwd: Cwd::Repo,
-        timeout: 900,
-    });
-    g.push(Gate {
-        id: "guard_source_chars",
-        group: "G8",
-        argv: db(&["guard-source-chars"], Cwd::Repo, 480),
-        cwd: Cwd::Repo,
-        timeout: 480,
-    });
-    g.push(Gate {
-        id: "mail2d_batch_selftest",
-        group: "G8",
-        argv: db(&["audit-mail2d-batch", "--selftest"], Cwd::Repo, 480),
-        cwd: Cwd::Repo,
-        timeout: 480,
-    });
-    g.push(Gate {
-        id: "mirror_ingest_audit",
-        group: "G8",
-        argv: db(&["audit-mirror-ingest"], Cwd::Repo, 480),
-        cwd: Cwd::Repo,
-        timeout: 480,
-    });
-    g.push(Gate {
-        id: "oaa_batch_selftest",
-        group: "G8",
-        argv: py("audit_oaa_batch.py", &["--selftest"], Cwd::Repo, 480),
-        cwd: Cwd::Repo,
-        timeout: 480,
-    });
-    g.push(Gate {
-        id: "tuhs_verify_sql",
-        group: "G8",
-        argv: py("verify_tuhs_wiki_sql.py", &["--offline"], Cwd::Repo, 900),
-        cwd: Cwd::Repo,
-        timeout: 900,
-    });
-    g.push(Gate {
-        id: "tuhs_verify",
-        group: "G8",
-        argv: py("verify_tuhs_wiki.py", &[], Cwd::Repo, 1800),
-        cwd: Cwd::Repo,
-        timeout: 1800,
-    });
-
-    g
-}
-
-fn nl() -> &'static str {
-    if cfg!(windows) { "\r\n" } else { "\n" }
-}
-
-fn flush(out: &str, err: &str) {
-    use std::io::Write;
-    let mut so = std::io::stdout();
-    let _ = so.write_all(out.replace('\n', nl()).as_bytes());
-    let _ = so.flush();
-    let mut se = std::io::stderr();
-    let _ = se.write_all(err.replace('\n', nl()).as_bytes());
-    let _ = se.flush();
+    let mut gates = Vec::new();
+    for (idx, raw) in GATE_TABLE.lines().enumerate() {
+        let line = raw.trim();
+        if line.is_empty() || line.starts_with('#') {
+            continue;
+        }
+        let n = idx + 1;
+        let cols: Vec<&str> = line.split('|').collect();
+        assert_eq!(cols.len(), 6, "门禁表第 {n} 行列数错误");
+        let (group, id, kind, args, cwd, timeout) =
+            (cols[0], cols[1], cols[2], cols[3], cols[4], cols[5]);
+        let timeout: u64 = timeout
+            .parse()
+            .unwrap_or_else(|_| panic!("门禁表第 {n} 行超时非法：{timeout}"));
+        let cwd = match cwd {
+            "repo" => Cwd::Repo,
+            "dir05" => Cwd::Dir05,
+            other => panic!("门禁表第 {n} 行工作目录非法：{other}"),
+        };
+        let args: Vec<&str> = args.split_whitespace().collect();
+        let argv = match kind {
+            "db" => std::iter::once(p.dbtool.display().to_string())
+                .chain(args.iter().map(|s| s.to_string()))
+                .collect(),
+            "py" => {
+                let script = args
+                    .first()
+                    .unwrap_or_else(|| panic!("门禁表第 {n} 行缺少脚本名"));
+                let mut argv = vec![p.py.to_string(), p.here.join(script).display().to_string()];
+                argv.extend(args[1..].iter().map(|s| s.to_string()));
+                argv
+            }
+            "bun" => {
+                let script = args
+                    .first()
+                    .unwrap_or_else(|| panic!("门禁表第 {n} 行缺少脚本名"));
+                vec![
+                    p.bun.to_string(),
+                    p.tests.join(script).display().to_string(),
+                    "--headless".to_string(),
+                ]
+            }
+            "pyt" => {
+                let script = args
+                    .first()
+                    .unwrap_or_else(|| panic!("门禁表第 {n} 行缺少脚本名"));
+                vec![p.py.to_string(), p.tests.join(script).display().to_string()]
+            }
+            other => panic!("门禁表第 {n} 行类型非法：{other}"),
+        };
+        gates.push(Gate {
+            id: id.to_string(),
+            group: group.to_string(),
+            argv,
+            cwd,
+            timeout,
+        });
+    }
+    gates
 }
 
 fn cwd_path(p: &Paths, cwd: Cwd) -> &PathBuf {
@@ -724,13 +320,13 @@ fn load_done(path: &Path) -> std::collections::HashSet<String> {
 
 fn cmd_selftest(gates: &[Gate]) -> u8 {
     let mut bad: Vec<String> = Vec::new();
-    let ids: Vec<&str> = gates.iter().map(|g| g.id).collect();
+    let ids: Vec<&str> = gates.iter().map(|g| g.id.as_str()).collect();
     let uniq: std::collections::HashSet<&str> = ids.iter().copied().collect();
     if ids.len() != uniq.len() {
         bad.push("id 重复".to_string());
     }
     for gt in gates {
-        if !GROUPS.contains(&gt.group) {
+        if !GROUPS.contains(&gt.group.as_str()) {
             bad.push(format!("{} 分组非法 {}", gt.id, gt.group));
         }
         if gt.timeout == 0 {
@@ -765,9 +361,9 @@ fn cmd_list(gates: &[Gate]) -> u8 {
     let mut out = String::new();
     let mut cur: Option<&str> = None;
     for gt in gates {
-        if cur != Some(gt.group) {
+        if cur != Some(gt.group.as_str()) {
             out.push_str(&format!("== {}\n", gt.group));
-            cur = Some(gt.group);
+            cur = Some(gt.group.as_str());
         }
         out.push_str(&format!("  {:<26} {}s\n", gt.id, gt.timeout));
     }
@@ -920,7 +516,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
         if parsed.group != "all" && parsed.group != gt.group {
             continue;
         }
-        if done.contains(gt.id) {
+        if done.contains(gt.id.as_str()) {
             continue;
         }
         let cwd = cwd_path(&paths, gt.cwd);
@@ -932,8 +528,8 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
         let tail = tail_utf8(&out_bytes);
         let ts = chrono::Local::now().format("%Y-%m-%dT%H:%M:%S").to_string();
         let rec = Rec {
-            id: gt.id,
-            group: gt.group,
+            id: &gt.id,
+            group: &gt.group,
             exit: code,
             dur_s,
             tail: &tail,
@@ -978,7 +574,7 @@ mod tests {
     fn ids_unique() {
         let paths = build_paths(Path::new("/repo"));
         let gates = build_gates(&paths);
-        let uniq: std::collections::HashSet<&str> = gates.iter().map(|g| g.id).collect();
+        let uniq: std::collections::HashSet<&str> = gates.iter().map(|g| g.id.as_str()).collect();
         assert_eq!(uniq.len(), gates.len());
     }
 }

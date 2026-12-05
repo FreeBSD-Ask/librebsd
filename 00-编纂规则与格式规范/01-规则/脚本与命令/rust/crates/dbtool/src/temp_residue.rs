@@ -16,6 +16,8 @@ use std::path::Path;
 use std::process::{Command, ExitCode};
 use std::sync::OnceLock;
 
+use crate::cli_io::flush;
+
 const PROG: &str = "audit_temp_residue.py";
 const USAGE: &str = "usage: audit_temp_residue.py [-h] [--scope {repo,all}] [--selftest] [--json]\n                             [--limit LIMIT]";
 const HELP: &str = "usage: audit_temp_residue.py [-h] [--scope {repo,all}] [--selftest] [--json]\n                             [--limit LIMIT]\n\n临时文件残留门禁（第四十件）\n\noptions:\n  -h, --help          show this help message and exit\n  --scope {repo,all}\n  --selftest\n  --json\n  --limit LIMIT\n";
@@ -46,20 +48,6 @@ struct Residue {
     path: String,
     kind: &'static str,
     detail: String,
-}
-
-fn nl() -> &'static str {
-    if cfg!(windows) { "\r\n" } else { "\n" }
-}
-
-fn flush(out: &str, err: &str) {
-    use std::io::Write;
-    let mut so = std::io::stdout();
-    let _ = so.write_all(out.replace('\n', nl()).as_bytes());
-    let _ = so.flush();
-    let mut se = std::io::stderr();
-    let _ = se.write_all(err.replace('\n', nl()).as_bytes());
-    let _ = se.flush();
 }
 
 fn git_tracked(root: &Path) -> HashSet<String> {

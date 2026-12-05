@@ -22,6 +22,8 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, ExitCode, Stdio};
 use std::time::{Duration, Instant, UNIX_EPOCH};
 
+use crate::json_text::escape_json;
+
 const BLOCK_BEGIN: &str = "<!-- LONGLINE_STATUS_BEGIN";
 const BLOCK_END: &str = "LONGLINE_STATUS_END -->";
 const PY: &str = "C:/Program Files/Python315/python.exe";
@@ -178,22 +180,6 @@ fn fmt_float(x: f64) -> String {
         }
     } else {
         format!("{x:?}")
-    }
-}
-
-fn escape_json(out: &mut String, text: &str) {
-    for ch in text.chars() {
-        match ch {
-            '"' => out.push_str("\\\""),
-            '\\' => out.push_str("\\\\"),
-            '\n' => out.push_str("\\n"),
-            '\r' => out.push_str("\\r"),
-            '\t' => out.push_str("\\t"),
-            '\u{08}' => out.push_str("\\b"),
-            '\u{0c}' => out.push_str("\\f"),
-            c if (c as u32) < 0x20 => out.push_str(&format!("\\u{:04x}", c as u32)),
-            c => out.push(c),
-        }
     }
 }
 

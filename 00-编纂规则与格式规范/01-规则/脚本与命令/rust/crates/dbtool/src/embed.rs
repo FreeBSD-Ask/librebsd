@@ -17,6 +17,10 @@ use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 use std::sync::OnceLock;
 
+use crate::cli_io::flush;
+use crate::deflate_tables::{DIST_BASE, DIST_EXTRA, LENGTH_BASE, LENGTH_EXTRA};
+use crate::json_text::escape_json;
+
 const PROG: &str = "embed.py";
 const HELP: &str = "usage: embed.py [-h] [--check]\n\n目录页 DATA 装配脚本\n\noptions:\n  -h, --help  show this help message and exit\n  --check     仅检测 catalog 与内嵌 DATA 漂移\n";
 
@@ -348,7 +352,7 @@ fn ser_val(v: &JVal, out: &mut String) {
         JVal::Float(f) => out.push_str(&py_float(*f)),
         JVal::Str(s) => {
             out.push('"');
-            ser_str(s, out);
+            escape_json(out, s);
             out.push('"');
         }
         JVal::Arr(a) => {
@@ -368,7 +372,7 @@ fn ser_val(v: &JVal, out: &mut String) {
                     out.push(',');
                 }
                 out.push('"');
-                ser_str(k, out);
+                escape_json(out, k);
                 out.push_str("\":");
                 ser_val(val, out);
             }
@@ -383,22 +387,6 @@ fn py_float(f: f64) -> String {
         format!("{:.1}", f)
     } else {
         format!("{}", f)
-    }
-}
-
-fn ser_str(s: &str, out: &mut String) {
-    for c in s.chars() {
-        match c {
-            '"' => out.push_str("\\\""),
-            '\\' => out.push_str("\\\\"),
-            '\n' => out.push_str("\\n"),
-            '\r' => out.push_str("\\r"),
-            '\t' => out.push_str("\\t"),
-            '\u{08}' => out.push_str("\\b"),
-            '\u{0c}' => out.push_str("\\f"),
-            c if (c as u32) < 0x20 => out.push_str(&format!("\\u{:04x}", c as u32)),
-            c => out.push(c),
-        }
     }
 }
 
@@ -586,22 +574,6 @@ impl<'a> BitReader<'a> {
         self.bitcnt = 0;
     }
 }
-
-const LENGTH_BASE: [u16; 29] = [
-    3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131,
-    163, 195, 227, 258,
-];
-const LENGTH_EXTRA: [u8; 29] = [
-    0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0,
-];
-const DIST_BASE: [u16; 30] = [
-    1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129, 193, 257, 385, 513, 769, 1025, 1537,
-    2049, 3073, 4097, 6145, 8193, 12289, 16385, 24577,
-];
-const DIST_EXTRA: [u8; 30] = [
-    0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13,
-    13,
-];
 
 struct Huff {
     count: [i32; 16],
@@ -1017,20 +989,6 @@ pub(crate) fn load_catalog_at(catalog: &Path) -> Result<JVal, (String, u8)> {
     Ok(data)
 }
 
-fn nl() -> &'static str {
-    if cfg!(windows) { "\r\n" } else { "\n" }
-}
-
-fn flush(out: &str, err: &str) {
-    use std::io::Write;
-    let mut so = std::io::stdout();
-    let _ = so.write_all(out.replace('\n', nl()).as_bytes());
-    let _ = so.flush();
-    let mut se = std::io::stderr();
-    let _ = se.write_all(err.replace('\n', nl()).as_bytes());
-    let _ = se.flush();
-}
-
 enum ArgParse {
     Check,
     Embed,
@@ -1052,33 +1010,53 @@ fn parse_args(args: &[String]) -> ArgParse {
     ArgParse::Embed
 }
 
+/// `--check` 与装配共用的装载段：catalog 校验 + index.html 数据块定位。
+/// 返回物化的组边界与正文，避开 `Captures` 对 `html` 的借用。
+struct IndexParts {
+    data: JVal,
+    html: String,
+    m_start: usize,
+    m_end: usize,
+    g1: String,
+    body: String,
+}
+
+fn load_index(paths: &Paths) -> Result<IndexParts, (String, u8)> {
+    let data = load_catalog_at(&paths.catalog)?;
+    let html = read_text(&paths.index).map_err(|e| (e, 1))?;
+    let caps = blob_re().captures(&html).ok_or_else(|| {
+        (
+            "错误：index.html 未定位压缩数据块 opt-data-blob".to_string(),
+            1,
+        )
+    })?;
+    let m_start = caps.get(1).map_or(0, |m| m.start());
+    let m_end = caps.get(2).map_or(0, |m| m.end());
+    let g1 = caps.get(1).map_or("", |m| m.as_str()).to_string();
+    let body = caps.get(2).map_or("", |m| m.as_str()).to_string();
+    Ok(IndexParts {
+        data,
+        html,
+        m_start,
+        m_end,
+        g1,
+        body,
+    })
+}
+
 fn cmd_check(paths: &Paths) -> u8 {
-    let data = match load_catalog_at(&paths.catalog) {
-        Ok(d) => d,
+    let parts = match load_index(paths) {
+        Ok(p) => p,
         Err((msg, code)) => {
             flush("", &format!("{}\n", msg));
             return code;
         }
     };
-    let html = match read_text(&paths.index) {
-        Ok(h) => h,
-        Err(e) => {
-            flush("", &format!("{}\n", e));
-            return 1;
-        }
-    };
-    let caps = match blob_re().captures(&html) {
-        Some(c) => c,
-        None => {
-            flush("", "错误：index.html 未定位压缩数据块 opt-data-blob\n");
-            return 1;
-        }
-    };
-    let whole = caps.get(0).map_or("", |m| m.as_str());
-    let g1 = caps.get(1).map_or("", |m| m.as_str());
-    let body = caps.get(2).map_or("", |m| m.as_str());
-    let _ = whole;
-    let embedded = match decode_blob(body) {
+    let data = parts.data;
+    let html = parts.html;
+    let g1 = parts.g1;
+    let body = parts.body;
+    let embedded = match decode_blob(&body) {
         Ok(e) => e,
         Err(e) => {
             flush("", &format!("错误：数据块解码失败：{}\n", e));
@@ -1132,7 +1110,7 @@ fn cmd_check(paths: &Paths) -> u8 {
     }
 
     let head = &g1[..g1.len().saturating_sub(2)];
-    let want = integrity_of(body);
+    let want = integrity_of(&body);
     let sri_ok = head.contains(&format!("data-integrity=\"{}\"", want));
     if sri_ok {
         out.push_str("数据块 data-integrity 自洽：✅ 一致\n");
@@ -1159,33 +1137,21 @@ fn run_assembly_check(paths: &Paths) -> bool {
 }
 
 fn cmd_embed(paths: &Paths) -> u8 {
-    let data = match load_catalog_at(&paths.catalog) {
-        Ok(d) => d,
+    let parts = match load_index(paths) {
+        Ok(p) => p,
         Err((msg, code)) => {
             flush("", &format!("{}\n", msg));
             return code;
         }
     };
-    let html = match read_text(&paths.index) {
-        Ok(h) => h,
-        Err(e) => {
-            flush("", &format!("{}\n", e));
-            return 1;
-        }
-    };
-    let caps = match blob_re().captures(&html) {
-        Some(c) => c,
-        None => {
-            flush("", "错误：index.html 未定位压缩数据块 opt-data-blob\n");
-            return 1;
-        }
-    };
+    let data = parts.data;
+    let html = parts.html;
     // 与 Python 同口径：html[:m.start(1)] + sync + head/tail + body_new + html[m.end(2):]
     // ——按组边界切片（group1 起／group2 止），非整匹配起止；否则会吞掉 `\n</script>` 闭合标签。
-    let m_start = caps.get(1).map_or(0, |m| m.start());
-    let m_end = caps.get(2).map_or(0, |m| m.end());
-    let g1 = caps.get(1).map_or("", |m| m.as_str());
-    let body_old = caps.get(2).map_or("", |m| m.as_str());
+    let m_start = parts.m_start;
+    let m_end = parts.m_end;
+    let g1 = parts.g1;
+    let body_old = parts.body;
 
     let content = top_content(&data);
     let serialized = serialize_content(&content);
