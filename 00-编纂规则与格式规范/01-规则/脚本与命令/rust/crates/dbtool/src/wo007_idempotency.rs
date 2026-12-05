@@ -225,7 +225,7 @@ pub fn compute_write_text_lf(text: &str) -> (String, Vec<String>) {
 /// 要么是旧全文、要么是新全文。本函数**不改动任何字节**：编码与 CRLF／库名／术语
 /// 归一由调用方（write_guard／write_text_lf）先做好，此处只负责把给定字节整体落盘。
 /// 本轮 fixture 不调用本函数（不写盘）。
-fn atomic_write_bytes(path: &Path, data: &[u8]) -> std::io::Result<()> {
+pub(crate) fn atomic_write_bytes(path: &Path, data: &[u8]) -> std::io::Result<()> {
     use std::io::Write;
     let dir = path.parent().filter(|p| !p.as_os_str().is_empty());
     let dir = dir.unwrap_or_else(|| Path::new("."));

@@ -7,6 +7,7 @@ use std::process::ExitCode;
 mod anchor_pair_order;
 mod anchor_pairs;
 mod anchors;
+mod apply_fixes;
 mod assemble_index;
 mod audit;
 mod audit_a11y;
@@ -769,6 +770,12 @@ enum Cmd {
     /// 主题词索引门禁（簇B；替代 audit_keyword_index.py；--check/--list/--selftest）
     AuditKeywordIndex {
         /// 子命令与其参数（原样透传：--check／--list／--selftest／--help）
+        #[arg(allow_hyphen_values = true, num_args = 0..)]
+        args: Vec<String>,
+    },
+    /// 邮件素材审计 fix 判定原地应用（簇B；替代 apply_fixes.py；--dry-run/--selftest）
+    ApplyFixes {
+        /// 宿主相对路径与开关（原样透传：--dry-run／--selftest／--help／host...）
         #[arg(allow_hyphen_values = true, num_args = 0..)]
         args: Vec<String>,
     },
@@ -1634,6 +1641,7 @@ fn run(cli: Cli) -> Result<ExitCode> {
         Cmd::AssembleIndex { args } => assemble_index::run(&root, &args),
         Cmd::BuildThemeIndex { args } => build_theme_index::run(&root, &args),
         Cmd::AuditKeywordIndex { args } => audit_keyword_index::run(&root, &args),
+        Cmd::ApplyFixes { args } => apply_fixes::run(&root, &args),
         Cmd::GuardSourceChars { fix } => {
             let mut a: Vec<String> = Vec::new();
             if fix {
