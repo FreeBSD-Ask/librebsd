@@ -17,6 +17,7 @@ mod audit_supplement_chain;
 mod audit_title_term_forms;
 mod backup;
 mod backup_outline;
+mod build_theme_index;
 mod cache;
 mod catalog;
 mod cleanup;
@@ -71,6 +72,7 @@ mod task_spec_binding;
 mod temp_residue;
 mod tool_registry;
 mod wal_clean;
+mod wo007_idempotency;
 mod xref_audit;
 
 use audit::What;
@@ -754,6 +756,12 @@ enum Cmd {
     /// 目录页装配器（簇A第八件；替代 assemble_index.py；无参装配写盘，--check 漂移检测）
     AssembleIndex {
         /// 子命令与其参数（原样透传：--check／--help）
+        #[arg(allow_hyphen_values = true, num_args = 0..)]
+        args: Vec<String>,
+    },
+    /// 大纲主题词索引生成器（簇B；替代 build_theme_index.py；--check/--deep/--write/--list）
+    BuildThemeIndex {
+        /// 子命令与其参数（原样透传：--check／--deep／--write／--list／--help）
         #[arg(allow_hyphen_values = true, num_args = 0..)]
         args: Vec<String>,
     },
@@ -1617,6 +1625,7 @@ fn run(cli: Cli) -> Result<ExitCode> {
         Cmd::RunGateMatrix { args } => run_gate_matrix::run(&root, &args),
         Cmd::Embed { args } => embed::run(&root, &args),
         Cmd::AssembleIndex { args } => assemble_index::run(&root, &args),
+        Cmd::BuildThemeIndex { args } => build_theme_index::run(&root, &args),
         Cmd::GuardSourceChars { fix } => {
             let mut a: Vec<String> = Vec::new();
             if fix {
