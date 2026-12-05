@@ -1351,7 +1351,7 @@
 
   function volOfKey(key) {
     if (state.volIndex && state.volIndex.has(key)) return state.volIndex.get(key);
-    var m = /^[Vv](\d+)/.exec(key);
+    var m = key.match(/^[Vv](\d+)/);
     return m ? Number(m[1]) : null;
   }
 
