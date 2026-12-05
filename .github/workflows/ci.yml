@@ -88,7 +88,8 @@ jobs:
         id: g1
         continue-on-error: true
         run: |
-          python "$GATES/audit_markdown_lint.py"
+          # 第十件已由 `dbtool audit-markdown-lint` 承载（2026-12-02 随 0a60874de 批 41 退役 Python 入口）
+          "$DBTOOL" audit-markdown-lint
           "$DBTOOL" md-quote-glyphs
           "$DBTOOL" md-bold-spacing
           "$DBTOOL" scan-invisible
@@ -106,17 +107,21 @@ jobs:
           python "$GATES/audit_index_structure.py"
           "$DBTOOL" audit-sequence-continuity
           python "$GATES/audit_data_integrity.py"
-          python "$GATES/embed.py" --check
+          # 目录页 DATA 装配／漂移检测：Python 入口 embed.py 已随 636952c89 退役为 dbtool 子命令
+          "$DBTOOL" embed --check
           "$DBTOOL" sync-baseline --check
           python "$GATES/audit_page_assets.py"
           python "$GATES/audit_server_contract.py"
           "$DBTOOL" audit-page-version-bump
           python "$GATES/audit_title_consistency.py"
-          python "$GATES/audit_title_term_forms.py"
+          # 第四十一件（标题术语形态）已由 dbtool 子命令承载（2026-12-02 批 41 退役）
+          "$DBTOOL" audit-title-term-forms
           # 2026-11-06（ADR-0020）四级新增：装配漂移自证／小节设计台账一致性（第三十八件，
           #   零态合法 PASS）／四级行合并器幂等自证（零态无 fragment exit 0）
-          python "$GATES/assemble_index.py" --check
-          python "$GATES/audit_subsection_design.py"
+          # assemble_index.py 已随 636952c89 整体 Rust 化退役为 dbtool assemble-index
+          "$DBTOOL" assemble-index --check
+          # 第三十八件已由 dbtool 子命令承载（批 41 退役 Python 入口）
+          "$DBTOOL" audit-subsection-design
           python "$GATES/merge_subsections.py" --check
 
       - name: 守卫、锚与交叉引用层门禁
@@ -153,13 +158,14 @@ jobs:
       - name: Python 语法编译检查（CI 专用，非项目门禁）
         run: python -m compileall -q "$GATES" "$TESTS"
 
-      # 安全加固自检：JSON-LD／UI 文案 `</` 转义（assemble_index）。
+      # 安全加固自检：JSON-LD／UI 文案 `</` 转义（assemble-index）。
       # 归档解包 data 过滤＋verify_archive 完整性判据原由 backup_databases.py 自检，
       # 该 Python 入口已于 2026-12-02 随 9b9036adc 退役（备份转 Rust `dbtool backup`）；
       # Rust 侧功能测试待 dbtool 测试接入本工作流后补回。非 continue-on-error：自检不过即整轮失败。
+      # assemble_index.py 已随 636952c89 整体 Rust 化退役为 dbtool assemble-index（--selftest 已接入）
       - name: 安全加固自检（JSON-LD 转义）
         run: |
-          python "$GATES/assemble_index.py" --selftest
+          "$DBTOOL" assemble-index --selftest
 
       - name: Node 语法冒烟（CI 专用，非项目门禁；浏览器套件仅本机可运行）
         run: |
@@ -277,7 +283,7 @@ jobs:
       - name: 下载并校验 sbom-convert 0.0.8（Linux x64）
         run: |
           mkdir -p "$RUNNER_TEMP/sbom-convert"
-          curl -fsSL -o "$RUNNER_TEMP/sbom-convert.tar.gz" \
+          curl -fsSL --proto '=https' --tlsv1.2 -o "$RUNNER_TEMP/sbom-convert.tar.gz" \
             https://github.com/protobom/sbom-convert/releases/download/v0.0.8/sbom-convert_linux_amd64.tar.gz
           echo "90d3bbb13ed29eadb214ae2adbcdc5a26699000bf0898c0eebd3307b33c457ed  $RUNNER_TEMP/sbom-convert.tar.gz" | sha256sum -c -
           tar -xzf "$RUNNER_TEMP/sbom-convert.tar.gz" -C "$RUNNER_TEMP/sbom-convert"
@@ -326,8 +332,9 @@ jobs:
         run: cargo vet --locked
 
       # 第五十件：CI 侧兜底（源码层已有 Cargo.toml forbid 与本地钩子，此处防绕过）。
+      # Python 入口 audit_rust_unsafe.py 已随批 41 退役为 dbtool audit-rust-unsafe。
       - name: Rust unsafe 门禁自检（第五十件）
-        run: python "$GATES/audit_rust_unsafe.py" --selftest
+        run: "$DBTOOL" audit-rust-unsafe --selftest
 
       - name: Rust unsafe 门禁（第五十件）
-        run: python "$GATES/audit_rust_unsafe.py" --check
+        run: "$DBTOOL" audit-rust-unsafe --check

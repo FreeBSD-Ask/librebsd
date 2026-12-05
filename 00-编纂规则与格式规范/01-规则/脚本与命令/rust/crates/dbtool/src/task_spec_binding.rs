@@ -17,8 +17,11 @@ use std::path::Path;
 use std::process::ExitCode;
 use std::sync::OnceLock;
 
+use crate::cli_io::{flush, nl};
+
 const SPEC_DIR: &str = "specs/006-toolchain-db-standardization";
-const TASK_BOOK_REL: &str = "01-项目管理/01-编纂规划与报告归档/工具链与数据库标准化-任务书-20261127.md";
+const TASK_BOOK_REL: &str =
+    "01-项目管理/01-编纂规划与报告归档/工具链与数据库标准化-任务书-20261127.md";
 const IGNORE: [&str; 3] = ["axiomatic", "deliverables", "__pycache__"];
 
 fn manifest_re() -> &'static Regex {
@@ -29,24 +32,6 @@ fn manifest_re() -> &'static Regex {
 fn fm_re() -> &'static Regex {
     static RE: OnceLock<Regex> = OnceLock::new();
     RE.get_or_init(|| Regex::new(r"(?s)^---\n(.*?)\n---\n").expect("FM"))
-}
-
-fn nl() -> &'static str {
-    if cfg!(windows) {
-        "\r\n"
-    } else {
-        "\n"
-    }
-}
-
-fn flush(out: &str, err: &str) {
-    use std::io::Write;
-    let mut so = std::io::stdout();
-    let _ = so.write_all(out.replace('\n', nl()).as_bytes());
-    let _ = so.flush();
-    let mut se = std::io::stderr();
-    let _ = se.write_all(err.replace('\n', nl()).as_bytes());
-    let _ = se.flush();
 }
 
 fn sha256_file(path: &Path) -> Result<String> {
@@ -128,7 +113,10 @@ fn check_root(root: &Path) -> Result<CheckOut> {
     if rows.len() != 13 {
         fails.push(format!("B1：行数 {}", rows.len()));
     }
-    let ids: HashSet<String> = rows.iter().map(|r| field(r, "spec_id").to_string()).collect();
+    let ids: HashSet<String> = rows
+        .iter()
+        .map(|r| field(r, "spec_id").to_string())
+        .collect();
     let mut expected: HashSet<String> = HashSet::new();
     expected.insert("M".to_string());
     for i in 1..=12 {
@@ -321,7 +309,7 @@ fn patch_binding(tmp: &Path, sid: &str, field_name: &str, value: &str) -> Result
 fn drop_row(tmp: &Path, sid: &str) -> Result<()> {
     let bp = tmp.join(SPEC_DIR).join("BINDING.tsv");
     let text = fs::read_to_string(&bp)?;
-    let mut lines: Vec<String> = text.split('\n').map(|s| s.to_string()).collect();
+    let lines: Vec<String> = text.split('\n').map(|s| s.to_string()).collect();
     if lines.is_empty() {
         return Ok(());
     }

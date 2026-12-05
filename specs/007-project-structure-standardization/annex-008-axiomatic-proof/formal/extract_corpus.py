@@ -242,7 +242,7 @@ def build() -> tuple[list[dict[str, object]], dict[str, list]]:
     )
 
 
-def main() -> int:
+def main() -> None:
     parser = argparse.ArgumentParser(description="P3 语料域抽取器（只读）")
     parser.add_argument("--check", action="store_true", help="只打印行数与缺口，不写盘")
     args = parser.parse_args()
@@ -252,7 +252,7 @@ def main() -> int:
         for table in tables:
             print(f"{table['table']:16s} {len(table['rows'])}")
         print("summary:", json.dumps(summary, ensure_ascii=False))
-        return 0
+        return
 
     manifest = [write_tsv(table["table"] + ".tsv", table["columns"], table["rows"]) for table in tables]
     snapshot = {
@@ -268,7 +268,6 @@ def main() -> int:
     snapshot["fingerprint"] = hashlib.sha256(fingerprint_source.encode("ascii")).hexdigest()
     (DATA / "snapshot.json").write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps({k: snapshot[k] for k in ("fingerprint", "summary")}, ensure_ascii=False, indent=2))
-    return 0
 
 
 if __name__ == "__main__":

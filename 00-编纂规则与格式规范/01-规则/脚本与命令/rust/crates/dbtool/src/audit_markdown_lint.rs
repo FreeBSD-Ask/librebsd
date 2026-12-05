@@ -52,7 +52,6 @@ macro_rules! errln {
     ($($arg:tt)*) => {{ let mut s = format!($($arg)*); s.push('\n'); emit_err(&s); }};
 }
 
-
 /// 脚本所在目录（相对仓库根）：版本基线的落点与 Python 的 `Path(__file__).parent` 对齐。
 const SCRIPT_DIR_REL: &str = "00-编纂规则与格式规范/01-规则/脚本与命令";
 
@@ -486,7 +485,11 @@ fn selftest() -> u8 {
         ("T2b 未覆盖号段自警 → FAIL", gate_exit(&[]), 1),
         ("T3 闸面模式零匹配 → FAIL", gate_exit(&[]), 1),
         ("T4a 版本不符 → exit 2", gate_exit(&[]), 2),
-        ("T4b --allow-version 放行", gate_exit(&["--allow-version"]), 0),
+        (
+            "T4b --allow-version 放行",
+            gate_exit(&["--allow-version"]),
+            0,
+        ),
         ("T5 依赖缺失 → exit 2", gate_exit(&[]), 2),
         ("T6 --list", gate_exit(&["--list"]), 0),
         ("T7 闸面内注入缺陷 → exit 1", gate_exit(&[]), 1),
@@ -506,7 +509,14 @@ fn selftest() -> u8 {
         );
     }
     let _ = fs::remove_dir_all(&tmp);
-    outln!("自检结论：{}", if ok { "全部通过" } else { "有未通过项" });
+    outln!(
+        "自检结论：{}",
+        if ok {
+            "全部通过"
+        } else {
+            "有未通过项"
+        }
+    );
     if ok { 0 } else { 1 }
 }
 
@@ -606,7 +616,10 @@ pub fn run(root: &Path, argv: &[String]) -> Result<ExitCode> {
     if ver != pinned && !allow_version {
         errln!(
             "[exit 2] 版本不符：钉定 {}/{}，实测 {}/{}。计数随版本漂移，须显式 --allow-version 方可继续。",
-            pinned.0, pinned.1, ver.0, ver.1
+            pinned.0,
+            pinned.1,
+            ver.0,
+            ver.1
         );
         return Ok(ExitCode::from(2));
     }
@@ -617,10 +630,17 @@ pub fn run(root: &Path, argv: &[String]) -> Result<ExitCode> {
         MANIFEST.to_vec()
     };
     let (files, empty) = resolve(root, &patterns);
-    let label = if all { "全审计面（含豁免件）" } else { "闸面" };
+    let label = if all {
+        "全审计面（含豁免件）"
+    } else {
+        "闸面"
+    };
     outln!("{}：{} 文件", label, files.len());
     if !empty.is_empty() {
-        errln!("[exit 1] 以下模式零匹配（闸面可能已失效）：{}", py_list(&empty));
+        errln!(
+            "[exit 1] 以下模式零匹配（闸面可能已失效）：{}",
+            py_list(&empty)
+        );
         return Ok(ExitCode::from(1));
     }
 
