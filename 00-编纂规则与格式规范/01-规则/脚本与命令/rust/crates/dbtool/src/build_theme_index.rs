@@ -112,39 +112,19 @@ pub(crate) fn sha256_hex(data: &[u8]) -> String {
 use crate::embed::JVal;
 
 pub(crate) fn as_obj(v: &JVal) -> Option<&Vec<(String, JVal)>> {
-    if let JVal::Obj(o) = v {
-        Some(o)
-    } else {
-        None
-    }
+    if let JVal::Obj(o) = v { Some(o) } else { None }
 }
 pub(crate) fn as_obj_mut(v: &mut JVal) -> Option<&mut Vec<(String, JVal)>> {
-    if let JVal::Obj(o) = v {
-        Some(o)
-    } else {
-        None
-    }
+    if let JVal::Obj(o) = v { Some(o) } else { None }
 }
 pub(crate) fn as_arr(v: &JVal) -> Option<&Vec<JVal>> {
-    if let JVal::Arr(a) = v {
-        Some(a)
-    } else {
-        None
-    }
+    if let JVal::Arr(a) = v { Some(a) } else { None }
 }
 pub(crate) fn as_str(v: &JVal) -> Option<&str> {
-    if let JVal::Str(s) = v {
-        Some(s)
-    } else {
-        None
-    }
+    if let JVal::Str(s) = v { Some(s) } else { None }
 }
 pub(crate) fn as_int(v: &JVal) -> Option<i64> {
-    if let JVal::Int(i) = v {
-        Some(*i)
-    } else {
-        None
-    }
+    if let JVal::Int(i) = v { Some(*i) } else { None }
 }
 pub(crate) fn as_bool(v: &JVal) -> Option<bool> {
     if let JVal::Bool(b) = v {
@@ -767,10 +747,12 @@ fn build_matcher(vocab: &JVal) -> (Node, HashMap<String, Vec<String>>, HashMap<S
                 continue;
             }
             let is_banned = {
-                let mut labels = vec![obj_get(o, "prefLabel")
-                    .and_then(as_str)
-                    .unwrap_or("")
-                    .to_string()];
+                let mut labels = vec![
+                    obj_get(o, "prefLabel")
+                        .and_then(as_str)
+                        .unwrap_or("")
+                        .to_string(),
+                ];
                 if let Some(alts) = obj_get(o, "altLabels").and_then(as_arr) {
                     for a in alts {
                         if let Some(s) = as_str(a) {

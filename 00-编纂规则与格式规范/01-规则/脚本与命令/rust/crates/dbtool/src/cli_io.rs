@@ -18,3 +18,35 @@ pub(crate) fn flush(out: &str, err: &str) {
     let _ = se.write_all(err.replace('\n', nl()).as_bytes());
     let _ = se.flush();
 }
+
+/// 子命令参数解析结果（`parse()` 返回，`dispatch()` 消费）。
+pub(crate) enum Parsed<T> {
+    Opts(T),
+    Help,
+    Err(String),
+}
+
+/// 统一处理 `parse()` 结果：`Help` 打印帮助并返回 0；`Err` 按 argparse 口径打印
+/// `<usage>\n<prog>: error: <msg>` 并返回 2；`Opts` 原样交回。
+///
+/// 返回 `Err(exit_code)` 表示调用方应直接 `return Ok(exit_code)`。此前各模块
+/// `run()` 各抄一份同样的分派序言，合并到此处以消除重复。
+pub(crate) fn dispatch<T>(
+    parsed: Parsed<T>,
+    help: &str,
+    usage: &str,
+    prog: &str,
+) -> Result<T, std::process::ExitCode> {
+    match parsed {
+        Parsed::Opts(o) => Ok(o),
+        Parsed::Help => {
+            flush(help, "");
+            Err(std::process::ExitCode::SUCCESS)
+        }
+        Parsed::Err(msg) => {
+            let err = format!("{usage}\n{prog}: error: {msg}\n");
+            flush("", &err);
+            Err(std::process::ExitCode::from(2))
+        }
+    }
+}

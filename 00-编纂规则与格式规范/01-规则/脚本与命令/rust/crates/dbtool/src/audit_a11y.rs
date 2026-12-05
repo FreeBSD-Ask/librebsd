@@ -23,7 +23,7 @@ use serde_json::Value;
 use std::path::{Path, PathBuf};
 use std::process::{Command, ExitCode};
 
-use crate::cli_io::flush;
+use crate::cli_io::{dispatch, flush};
 
 const PROG: &str = "audit_a11y.py";
 const USAGE: &str = "usage: audit_a11y.py [-h] [--selftest]";
@@ -514,11 +514,7 @@ struct Opts {
     selftest: bool,
 }
 
-enum Parse {
-    Opts(Opts),
-    Help,
-    Err(String),
-}
+type Parse = crate::cli_io::Parsed<Opts>;
 
 fn parse(args: &[String]) -> Parse {
     let mut selftest = false;
@@ -538,17 +534,9 @@ fn parse(args: &[String]) -> Parse {
 }
 
 pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
-    let opts = match parse(args) {
-        Parse::Help => {
-            flush(HELP, "");
-            return Ok(ExitCode::SUCCESS);
-        }
-        Parse::Err(msg) => {
-            let err = format!("{USAGE}\n{PROG}: error: {msg}\n");
-            flush("", &err);
-            return Ok(ExitCode::from(2));
-        }
-        Parse::Opts(o) => o,
+    let opts = match dispatch(parse(args), HELP, USAGE, PROG) {
+        Ok(o) => o,
+        Err(code) => return Ok(code),
     };
 
     // 依赖检查（顺序同 Python main）。AXE 与 Python 的 HERE/axe.min.js 对应：

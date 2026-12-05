@@ -6,7 +6,7 @@
 //! 退出码：0 PASS；1 FAIL；2 致命。
 
 use crate::build_theme_index as bti;
-use crate::embed::{parse_json, JVal};
+use crate::embed::{JVal, parse_json};
 use regex::Regex;
 use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
@@ -423,8 +423,15 @@ fn set_obj(o: &mut Vec<(String, JVal)>, k: &str, v: JVal) {
     }
     o.push((k.to_string(), v));
 }
-fn get_obj_mut<'a>(o: &'a mut Vec<(String, JVal)>, k: &str) -> Option<&'a mut JVal> {
+fn get_obj_mut<'a>(o: &'a mut [(String, JVal)], k: &str) -> Option<&'a mut JVal> {
     o.iter_mut().find(|(kk, _)| kk == k).map(|(_, v)| v)
+}
+
+/// 取 `sections[sid]` 的可变行对象（判据 4/5 的夹具共用）。
+fn sect_row_mut<'a>(doc: &'a mut JVal, sid: &str) -> Option<&'a mut Vec<(String, JVal)>> {
+    let o = bti::as_obj_mut(doc)?;
+    let s = get_obj_mut(o, "sections").and_then(bti::as_obj_mut)?;
+    get_obj_mut(s, sid).and_then(bti::as_obj_mut)
 }
 
 fn write_doc(path: &Path, doc: &JVal) {
@@ -432,7 +439,6 @@ fn write_doc(path: &Path, doc: &JVal) {
     let _ = std::fs::write(path, text);
 }
 
-#[allow(clippy::collapsible_if)]
 fn apply_case(doc: &mut JVal, idx: usize, sid: &str, tid: &str) {
     match idx {
         0 => {
@@ -471,30 +477,18 @@ fn apply_case(doc: &mut JVal, idx: usize, sid: &str, tid: &str) {
         }
         4 => {
             // 词数越界：themes 截 1，删 auto
-            if let Some(o) = bti::as_obj_mut(doc) {
-                if let Some(s) = get_obj_mut(o, "sections").and_then(bti::as_obj_mut) {
-                    if let Some(r) = get_obj_mut(s, sid).and_then(bti::as_obj_mut) {
-                        if let Some(t) = get_obj_mut(r, "themes") {
-                            if let JVal::Arr(a) = t {
-                                a.truncate(1);
-                            }
-                        }
-                        r.retain(|(k, _)| k != "auto");
-                    }
+            if let Some(r) = sect_row_mut(doc, sid) {
+                if let Some(JVal::Arr(a)) = get_obj_mut(r, "themes") {
+                    a.truncate(1);
                 }
+                r.retain(|(k, _)| k != "auto");
             }
         }
         5 => {
             // 悬空主题：themes.push(TH-XX-999)
-            if let Some(o) = bti::as_obj_mut(doc) {
-                if let Some(s) = get_obj_mut(o, "sections").and_then(bti::as_obj_mut) {
-                    if let Some(r) = get_obj_mut(s, sid).and_then(bti::as_obj_mut) {
-                        if let Some(t) = get_obj_mut(r, "themes") {
-                            if let JVal::Arr(a) = t {
-                                a.push(JVal::Str("TH-XX-999".into()));
-                            }
-                        }
-                    }
+            if let Some(r) = sect_row_mut(doc, sid) {
+                if let Some(JVal::Arr(a)) = get_obj_mut(r, "themes") {
+                    a.push(JVal::Str("TH-XX-999".into()));
                 }
             }
         }
