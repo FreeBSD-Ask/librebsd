@@ -32,12 +32,27 @@ import time
 import urllib.error
 import urllib.request
 from pathlib import Path
+from urllib.parse import urlparse
 
 DEFAULT_BASE = "http://127.0.0.1:8899"
 DEFAULT_DATA = Path(__file__).resolve().parent / "data" / "suggest"
+LOOPBACK_HOSTS = {"127.0.0.1", "localhost", "::1"}
+
+
+def validate_base(base: str) -> str:
+    """服务端地址白名单：仅本机回环 HTTP(S)，且不允许 userinfo。"""
+    parsed = urlparse(base)
+    if parsed.scheme not in ("http", "https"):
+        raise SystemExit("--base 仅支持 http／https")
+    if parsed.username or parsed.password:
+        raise SystemExit("--base 不应包含用户信息")
+    if (parsed.hostname or "").lower() not in LOOPBACK_HOSTS:
+        raise SystemExit("--base 仅允许本机回环地址（127.0.0.1／localhost／::1）")
+    return base.rstrip("/")
 
 
 def call(base: str, method: str, path: str, payload=None, timeout=20):
+    base = validate_base(base)
     data = None
     headers = {}
     if payload is not None:

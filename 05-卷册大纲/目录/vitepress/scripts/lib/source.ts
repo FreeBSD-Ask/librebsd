@@ -40,11 +40,11 @@ export function segs(title: string): Seg[] {
   const out: Seg[] = []
   const re = /⟦en:([^⟧]*)⟧/g
   let last = 0
-  let m: RegExpExecArray | null
-  while ((m = re.exec(title))) {
-    if (m.index > last) out.push({ t: 'zh', s: title.slice(last, m.index) })
+  for (const m of title.matchAll(re)) {
+    const at = m.index ?? 0
+    if (at > last) out.push({ t: 'zh', s: title.slice(last, at) })
     out.push({ t: 'en', s: m[1] })
-    last = m.index + m[0].length
+    last = at + m[0].length
   }
   const tail = title.slice(last)
   if (tail) out.push({ t: 'zh', s: tail })
@@ -88,8 +88,7 @@ export function cnToNum(s: string): number {
 function noteGroups(tail: string): string[] {
   const out: string[] = []
   const re = /〔[^〕]*〕/g
-  let m: RegExpExecArray | null
-  while ((m = re.exec(tail))) out.push(m[0])
+  for (const m of tail.matchAll(re)) out.push(m[0])
   const rest = tail.replace(re, '').trim()
   if (rest) out.push(rest)
   return out

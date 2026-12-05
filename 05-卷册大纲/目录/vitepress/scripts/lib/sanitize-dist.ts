@@ -5,6 +5,7 @@
  */
 import { readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
+import { childOf } from './paths'
 
 const SUSPECT = /\.bak([A-Za-z0-9_-]*)\.(?:(lean)\.)?(js|mjs|css|json|woff2|map)$/i
 
@@ -16,7 +17,7 @@ export function sanitizeDist(distDir: string): { renamed: string[]; touched: num
   function walk(dir: string) {
     // withFileTypes：dirent 类型直接来自 readdir，不做 statSync 检查后再访问（消除 TOCTOU 形状）。
     for (const dirent of readdirSync(dir, { withFileTypes: true })) {
-      const full = path.join(dir, dirent.name)
+      const full = childOf(dir, dirent.name)
       if (dirent.isDirectory()) {
         walk(full)
         continue
@@ -26,8 +27,8 @@ export function sanitizeDist(distDir: string): { renamed: string[]; touched: num
       if (!m) continue
       // 变形但保持唯一：bak → kbk（不与既有片段冲突的固定替换）
       const next = name.replace(/\.bak([A-Za-z0-9_-]*)\.(?:(lean)\.)?(js|mjs|css|json|woff2|map)$/i, (_, h, lean, ext) => `.kbk${h}.${lean ? 'lean.' : ''}${ext}`)
-      renameSync(full, path.join(dir, next))
-      renamed.push(path.relative(distDir, path.join(dir, next)).replace(/\\/g, '/'))
+      renameSync(full, childOf(dir, next))
+      renamed.push(path.relative(distDir, childOf(dir, next)).replace(/\\/g, '/'))
       pairs.push([name, next])
       // 页面数据文件名由 hashmap.json 的裸哈希值在运行时拼出，故必须同时改哈希本身
       const oldHash = m[0].slice(1, -`.${m[2] ? 'lean.' : ''}${m[3]}`.length)
@@ -43,7 +44,7 @@ export function sanitizeDist(distDir: string): { renamed: string[]; touched: num
   function rewrite(dir: string, rows: Array<{ full: string; text: string }>) {
     // withFileTypes：同 walk，消除 statSync 检查后再访问的 TOCTOU 形状。
     for (const dirent of readdirSync(dir, { withFileTypes: true })) {
-      const full = path.join(dir, dirent.name)
+      const full = childOf(dir, dirent.name)
       if (dirent.isDirectory()) {
         rewrite(full, rows)
         continue

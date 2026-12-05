@@ -8,6 +8,7 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs'
 import path from 'node:path'
 import { SITE_ROOT } from './source'
+import { childOf } from './paths'
 
 /** 05-卷册大纲（站点根的上两级）。 */
 const OUTLINE_ROOT = path.resolve(SITE_ROOT, '..', '..')
@@ -124,7 +125,7 @@ function escapeAnglesInText(s: string): string {
       out += '<'
       continue
     }
-    const m = /^<[^\s<>]*>/.exec(rest)
+    const m = rest.match(/^<[^\s<>]*>/)
     if (m) {
       const inner = m[0].slice(1, -1)
       if (/^(https?:\/\/|mailto:)/i.test(inner) || /^[^\s<>]+@[^\s<>]+$/.test(inner)) {
@@ -145,20 +146,20 @@ export function loadTreeIndex(): Map<string, SubTree> {
     const vm = volDir.match(/^第(\d+)卷-/)
     if (!vm) continue
     const volNo = Number(vm[1])
-    const volPath = path.join(OUTLINE_ROOT, volDir)
+    const volPath = childOf(OUTLINE_ROOT, volDir)
     if (!statSync(volPath).isDirectory()) continue
     for (const chDir of readdirSync(volPath)) {
       if (!/^第\d+章-/.test(chDir)) continue
-      const chPath = path.join(volPath, chDir)
+      const chPath = childOf(volPath, chDir)
       if (!statSync(chPath).isDirectory()) continue
       for (const secDir of readdirSync(chPath)) {
         if (!/^\d+\.\d+-/.test(secDir)) continue
-        const secPath = path.join(chPath, secDir)
+        const secPath = childOf(chPath, secDir)
         if (!statSync(secPath).isDirectory()) continue
         for (const f of readdirSync(secPath)) {
           const fm2 = f.match(/^(\d+\.\d+\.\d+)-.*\.md$/)
           if (!fm2) continue
-          const text = readFileSync(path.join(secPath, f), 'utf8')
+          const text = readFileSync(childOf(secPath, f), 'utf8')
           const { fm, body } = parseFrontmatter(text)
           idx.set(`${volNo}/${fm2[1]}`, {
             status: fm.status ?? '',

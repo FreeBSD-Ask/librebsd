@@ -24,6 +24,7 @@ import { spawn, spawnSync } from 'node:child_process'
 import { SITE_ROOT, readOutline } from './lib/source'
 import { buildSearchIndex } from './lib/search-index'
 import { sanitizeDist } from './lib/sanitize-dist'
+import { childOf } from './lib/paths'
 
 const args = process.argv.slice(2)
 const argOf = (k: string) => (args.includes(k) ? args[args.indexOf(k) + 1] : null)
@@ -69,7 +70,7 @@ let done = 0
 const t0 = Date.now()
 
 for (const s of shards) {
-  const src = path.join(BUILD, s.key)
+  const src = childOf(BUILD, s.key)
   mkdirSync(src, { recursive: true })
   if (s.pagesSrc) {
     if (!existsSync(s.pagesSrc)) {
@@ -111,11 +112,13 @@ if (failures.length) {
 rmSync(DIST, { recursive: true, force: true })
 mkdirSync(DIST, { recursive: true })
 const tMerge = Date.now()
+/** 系统目录下的 robocopy：固定绝对路径，不读取环境变量决定可执行程序。 */
+const ROBOCOPY = 'C:\\Windows\\System32\\robocopy.exe'
 function fastCopy(from: string, to: string) {
   if (!existsSync(from)) return
-  if (process.platform === 'win32') {
-    const robocopy = `${process.env.SystemRoot || 'C:\\Windows'}\\System32\\robocopy.exe`;
-    const r = spawnSync(robocopy, [from, to, '/E', '/MT:16', '/R:1', '/W:1', '/NFL', '/NDL', '/NJH', '/NJS'], { stdio: 'ignore' })
+  // 仅当系统盘就是 C: 且 robocopy 存在时走多线程复制；否则回落 cpSync（行为等价）。
+  if (process.platform === 'win32' && existsSync(ROBOCOPY)) {
+    const r = spawnSync(ROBOCOPY, [from, to, '/E', '/MT:16', '/R:1', '/W:1', '/NFL', '/NDL', '/NJH', '/NJS'], { stdio: 'ignore' })
     if (r.status !== null && r.status >= 8) throw new Error(`robocopy ${from} → ${to} exit=${r.status}`)
     return
   }
@@ -138,7 +141,7 @@ const htmlRels: string[] = []
 function walkHtml(dir: string, rel = '') {
   // withFileTypes：与 walkText 同口径，消除 statSync 检查后再访问的 TOCTOU 形状。
   for (const dirent of readdirSync(dir, { withFileTypes: true })) {
-    const full = path.join(dir, dirent.name)
+    const full = childOf(dir, dirent.name)
     const r = rel ? `${rel}/${dirent.name}` : dirent.name
     if (dirent.isDirectory()) walkHtml(full, r)
     else if (dirent.name.endsWith('.html') && dirent.name !== '404.html') htmlRels.push(r)
@@ -234,7 +237,7 @@ const dupHits: string[] = []
 function walkText(dir: string, rel = '') {
   // withFileTypes：dirent 类型直接来自 readdir，不做 statSync 检查后再读文件（消除 TOCTOU 形状）。
   for (const dirent of readdirSync(dir, { withFileTypes: true })) {
-    const full = path.join(dir, dirent.name)
+    const full = childOf(dir, dirent.name)
     const r = rel ? `${rel}/${dirent.name}` : dirent.name
     if (dirent.isDirectory()) { walkText(full, r); continue }
     if (!/\.(html|js|mjs|css|json|xml)$/i.test(dirent.name)) continue

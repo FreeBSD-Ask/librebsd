@@ -14,6 +14,7 @@ import path from 'node:path'
 import {
   ASSEMBLED_PATH, SITE_ROOT, readOutline, readSummary, parseMetrics, parseAssembledTitles, plain,
 } from './lib/source'
+import { childOf } from './lib/paths'
 
 function head<T>(arr: T[], n = 10): string {
   return arr.slice(0, n).map((x) => '    ' + JSON.stringify(x)).join('\n')
@@ -127,10 +128,10 @@ let genSecNum = 0
 const carriers: Array<{ kind: 'vol' | 'ch'; overview: number; volNote: number; src: number; secNum: number }> = []
 const volDirs = readdirSync(SITE_ROOT).filter((n) => /^v\d{2}$/.test(n))
 for (const d of volDirs) {
-  const dir = path.join(SITE_ROOT, d)
+  const dir = childOf(SITE_ROOT, d)
   for (const f of readdirSync(dir)) {
     if (!f.endsWith('.md')) continue
-    const t = readFileSync(path.join(dir, f), 'utf8')
+    const t = readFileSync(childOf(dir, f), 'utf8')
     for (const m of t.matchAll(/\{#(vol-[^}]+)\}/g)) genIds.add(m[1])
     // 卷页为纯 HTML 块（装配式 section.doc-block），锚以 id="vol-…" 形态出现——两形并收
     for (const m of t.matchAll(/\sid="(vol-[^"]+)"/g)) genIds.add(m[1])
@@ -152,15 +153,15 @@ for (const d of volDirs) {
 let subPages = 0
 const subBad: string[] = []
 for (const d of volDirs) {
-  const dir = path.join(SITE_ROOT, d)
+  const dir = childOf(SITE_ROOT, d)
   for (const f of readdirSync(dir)) {
     if (!/^c\d+$/.test(f)) continue
-    const cdir = path.join(dir, f)
+    const cdir = childOf(dir, f)
     if (!statSync(cdir).isDirectory()) continue
     for (const s of readdirSync(cdir)) {
       if (!s.endsWith('.md')) continue
       subPages++
-      const t = readFileSync(path.join(cdir, s), 'utf8')
+      const t = readFileSync(childOf(cdir, s), 'utf8')
       const m = t.match(/^# (\d+\.\d+\.\d+)/m)
       const want = s.replace(/\.md$/, '').replace(/-/g, '.')
       if (!m || m[1] !== want) subBad.push(`${d}/${f}/${s}`)
