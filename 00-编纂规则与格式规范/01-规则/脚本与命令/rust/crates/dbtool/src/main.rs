@@ -24,6 +24,7 @@ mod db_report;
 mod db_tools;
 mod disk_terminology;
 mod duck;
+mod embed;
 mod evidence_labels;
 mod export_catalog;
 mod fill_fulltext;
@@ -737,6 +738,12 @@ enum Cmd {
     /// 门禁批量执行器（工具类非门禁；替代 run_gate_matrix.py）
     RunGateMatrix {
         /// 子命令与其参数（原样透传：--force／--out／--list／--selftest／组名）
+        #[arg(allow_hyphen_values = true, num_args = 0..)]
+        args: Vec<String>,
+    },
+    /// 目录页 DATA 装配／漂移检测（簇A；替代 embed.py；--check 仅检测，无参装配）
+    Embed {
+        /// 子命令与其参数（原样透传：--check／--help）
         #[arg(allow_hyphen_values = true, num_args = 0..)]
         args: Vec<String>,
     },
@@ -1598,6 +1605,7 @@ fn run(cli: Cli) -> Result<ExitCode> {
         Cmd::RotateGuardState { args } => rotate_guard_state::run(&root, &args),
         Cmd::AuditA11y { args } => audit_a11y::run(&root, &args),
         Cmd::RunGateMatrix { args } => run_gate_matrix::run(&root, &args),
+        Cmd::Embed { args } => embed::run(&root, &args),
         Cmd::GuardSourceChars { fix } => {
             let mut a: Vec<String> = Vec::new();
             if fix {
@@ -1629,11 +1637,25 @@ fn run(cli: Cli) -> Result<ExitCode> {
 }
 
 fn main() -> ExitCode {
-    let cli = Cli::parse();
-    match run(cli) {
-        Ok(code) => code,
-        Err(e) => {
+    // debug 构建主线程栈（Windows 默认 1MB，`RUST_MIN_STACK` 不改主线程）在 clap 大 `Cli`
+    // 解析树等路径上会溢出——release 优化虽可容纳，但 debug 运行／`cargo run`／真机调试一律
+    // 不可用。将 parse+run 置于放大栈（512MB）的工作线程，debug/release 均稳健；clap 的
+    // `--help`／解析错误经 `process::exit` 直接终止进程，不受线程边界影响。
+    let handle = std::thread::Builder::new()
+        .stack_size(512 * 1024 * 1024)
+        .spawn(|| {
+            let cli = Cli::parse();
+            run(cli)
+        })
+        .expect("spawn dbtool worker thread");
+    match handle.join() {
+        Ok(Ok(code)) => code,
+        Ok(Err(e)) => {
             eprintln!("[FAIL] {e:#}");
+            ExitCode::from(2)
+        }
+        Err(_) => {
+            eprintln!("[FAIL] worker thread panicked");
             ExitCode::from(2)
         }
     }
