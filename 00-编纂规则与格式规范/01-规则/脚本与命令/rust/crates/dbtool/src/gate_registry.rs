@@ -325,7 +325,7 @@ const REGISTRY: &[Entry] = &[
     },
     Entry {
         no: "第三十二件",
-        script: "00-编纂规则与格式规范/01-规则/脚本与命令/audit_task_lifecycle.py",
+        script: "00-编纂规则与格式规范/01-规则/脚本与命令/rust/crates/dbtool/src/audit_task_lifecycle.rs",
         kind: "门禁（任务强制审计、复核与轮替，独立计数）",
         object: "任务审计台账／复核台账／TG 缺口登记：L1 表头、L2 准入、L3 收口、L4 字段、L5 枚举、L6 唯一、L7 复核轮次与角色、L8 复核引用、L9 轮替阈值、L10 轮替双源、L11 接线、L12 理论适用性",
         trigger: "新任务开工前、任务收口前、每季度轮替检查（2026-10-22 立）",
@@ -711,7 +711,7 @@ const STAGE_MAP: &[(&str, &str)] = &[
     ("audit_keyword_index.rs", "G4"),
     ("md_bold_spacing.rs", "G3"),
     ("audit_engineering_practice.rs", "G2,G5"),
-    ("audit_task_lifecycle.py", "G1,G4,G5"),
+    ("audit_task_lifecycle.rs", "G1,G4,G5"),
     ("anchor_pairs.rs", "G3"),
     ("anchor_pair_order.rs", "G3,G4"),
     ("outline_dup.rs", "G3,G4"),

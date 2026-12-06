@@ -96,7 +96,7 @@ G2|md_quote_glyphs|db|md-quote-glyphs|repo|1200
 G2|markdown_lint|db|audit-markdown-lint|repo|480
 G2|md_bold_spacing|db|md-bold-spacing|repo|480
 G2|engineering_practice|db|audit-engineering-practice|repo|480
-G3|task_lifecycle|py|audit_task_lifecycle.py|repo|480
+G3|task_lifecycle|db|audit-task-lifecycle|repo|480
 G3|supplement_selftest|db|audit-supplement-chain --selftest|repo|480
 G3|supplement_check|db|audit-supplement-chain --check|repo|1800
 G3|oaa_f1_check|py|oaa_remap_claims.py --group F1 --check|repo|480
