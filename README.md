@@ -47,7 +47,7 @@
 
 ```sh
 python 00-编纂规则与格式规范/01-规则/脚本与命令/audit_markdown_lint.py
-python 00-编纂规则与格式规范/01-规则/脚本与命令/audit_outline_landing.py
+00-编纂规则与格式规范/01-规则/脚本与命令/rust/target/release/dbtool.exe audit-outline-landing --root 05-卷册大纲
 00-编纂规则与格式规范/01-规则/脚本与命令/rust/target/release/dbtool.exe longline-status --check
 node 05-卷册大纲/目录/tests/visual_regression.mjs --headless
 ```

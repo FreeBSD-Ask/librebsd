@@ -124,7 +124,7 @@ G5|silent_loss|db|audit-silent-loss-guard|repo|480
 G5|anchor_pair_order|db|audit-anchor-pair-order|repo|900
 G5|anchor_pairs_check|db|audit-anchor-pairs --check|repo|900
 G5|outline_dup|db|audit-outline-dup|repo|900
-G5|outline_landing|py|audit_outline_landing.py|repo|900
+G5|outline_landing|db|audit-outline-landing|repo|900
 G5|anchor_resolution|db|anchors|repo|480
 G5|evidence_labels|db|evidence-labels|repo|900
 G5|subsection_design|db|audit-subsection-design|repo|480

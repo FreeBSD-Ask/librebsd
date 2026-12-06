@@ -13,12 +13,13 @@ mod audit;
 mod audit_a11y;
 mod audit_data_integrity;
 mod audit_engineering_practice;
-mod audit_task_lifecycle;
 mod audit_keyword_index;
 mod audit_mail2d_batch;
 mod audit_markdown_lint;
+mod audit_outline_landing;
 mod audit_rust_unsafe;
 mod audit_supplement_chain;
+mod audit_task_lifecycle;
 mod audit_title_term_forms;
 mod backup;
 mod backup_outline;
@@ -804,6 +805,15 @@ enum Cmd {
     /// 任务强制审计、复核与轮替门禁（第三十二件；替代 audit_task_lifecycle.py；--selftest／--list／--root）
     AuditTaskLifecycle {
         /// 参数（原样透传：--selftest／--list／--root <路径>）
+        #[arg(allow_hyphen_values = true, num_args = 0..)]
+        args: Vec<String>,
+    },
+    /// 大纲落地一致性门禁 L1–L19（第三十七件；替代 audit_outline_landing.py；--root／--map／--json／--selftest）
+    AuditOutlineLanding {
+        /// 大纲根（默认 <仓库根>/05-卷册大纲；本地参数遮蔽全局 --root，保持原脚本 CLI 语义）
+        #[arg(long)]
+        root: Option<PathBuf>,
+        /// 参数（原样透传：--map <映射层>／--json／--selftest／--check）
         #[arg(allow_hyphen_values = true, num_args = 0..)]
         args: Vec<String>,
     },
@@ -1674,6 +1684,14 @@ fn run(cli: Cli) -> Result<ExitCode> {
         Cmd::AuditDataIntegrity { args } => audit_data_integrity::run(&root, &args),
         Cmd::AuditEngineeringPractice { args } => audit_engineering_practice::run(&root, &args),
         Cmd::AuditTaskLifecycle { args } => audit_task_lifecycle::run(&root, &args),
+        Cmd::AuditOutlineLanding { root: oroot, args } => {
+            let mut passthrough = args;
+            if let Some(p) = oroot {
+                passthrough.insert(0, p.to_string_lossy().to_string());
+                passthrough.insert(0, "--root".to_string());
+            }
+            audit_outline_landing::run(&root, &passthrough)
+        }
         Cmd::GuardSourceChars { fix } => {
             let mut a: Vec<String> = Vec::new();
             if fix {
@@ -1709,10 +1727,37 @@ fn main() -> ExitCode {
     // 解析树等路径上会溢出——release 优化虽可容纳，但 debug 运行／`cargo run`／真机调试一律
     // 不可用。将 parse+run 置于放大栈（512MB）的工作线程，debug/release 均稳健；clap 的
     // `--help`／解析错误经 `process::exit` 直接终止进程，不受线程边界影响。
+    // `audit-outline-landing` 的 `--root` 语义是大纲根（默认 `<仓库根>/05-卷册大纲`），
+    // 与全局 `--root`（仓库根）同名，全局参数会先被 clap 吃掉。此处先从 argv 剥离该子命令
+    // 之后的 `--root`／`--root=`，解析后回填本地参数，保持原脚本 CLI 语义。
+    let mut argv: Vec<std::ffi::OsString> = std::env::args_os().collect();
+    let mut outline_root: Option<std::path::PathBuf> = None;
+    if let Some(pos) = argv.iter().position(|a| a == "audit-outline-landing") {
+        let mut i = pos + 1;
+        while i < argv.len() {
+            let arg = argv[i].to_string_lossy().to_string();
+            if arg == "--root" && i + 1 < argv.len() {
+                outline_root = Some(std::path::PathBuf::from(argv.remove(i + 1)));
+                argv.remove(i);
+                continue;
+            }
+            if let Some(v) = arg.strip_prefix("--root=") {
+                outline_root = Some(std::path::PathBuf::from(v));
+                argv.remove(i);
+                continue;
+            }
+            i += 1;
+        }
+    }
     let handle = std::thread::Builder::new()
         .stack_size(512 * 1024 * 1024)
-        .spawn(|| {
-            let cli = Cli::parse();
+        .spawn(move || {
+            let mut cli = Cli::parse_from(argv);
+            if let Cmd::AuditOutlineLanding { root, .. } = &mut cli.cmd {
+                if root.is_none() {
+                    *root = outline_root;
+                }
+            }
             run(cli)
         })
         .expect("spawn dbtool worker thread");

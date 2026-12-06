@@ -10,7 +10,7 @@
 //! 用法：`dbtool apply-fixes [--dry-run] [--selftest] <host1相对路径> ...`
 
 use crate::build_theme_index::{as_int, as_obj, as_str, obj_get};
-use crate::embed::{parse_json, JVal};
+use crate::embed::{JVal, parse_json};
 use regex::Regex;
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
