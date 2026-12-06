@@ -36,6 +36,10 @@ pub(crate) const SCOPE: &[(&str, &str)] = &[
         "historical_claims",
         r"04-现代研究文献\historical_claims.duckdb",
     ),
+    (
+        "historical_claims_audit",
+        r"04-现代研究文献\historical_claims_audit.duckdb",
+    ),
     ("causal_graph", r"04-现代研究文献\causal_graph.duckdb"),
     (
         "references_fulltext",
