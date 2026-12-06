@@ -106,7 +106,7 @@ jobs:
         run: |
           python "$GATES/audit_index_structure.py"
           "$DBTOOL" audit-sequence-continuity
-          python "$GATES/audit_data_integrity.py"
+          "$DBTOOL" audit-data-integrity
           # 目录页 DATA 装配／漂移检测：Python 入口 embed.py 已随 636952c89 退役为 dbtool 子命令
           "$DBTOOL" embed --check
           "$DBTOOL" sync-baseline --check

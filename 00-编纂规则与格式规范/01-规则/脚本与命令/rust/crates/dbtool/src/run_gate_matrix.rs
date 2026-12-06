@@ -109,7 +109,7 @@ G4|index_structure|py|audit_index_structure.py|repo|900
 G4|seq_continuity|db|audit-sequence-continuity|repo|480
 G4|xref_audit|db|xref-audit|repo|480
 G4|note_xref|db|audit-note-xref|repo|480
-G4|data_integrity|py|audit_data_integrity.py|repo|480
+G4|data_integrity|db|audit-data-integrity|repo|480
 G4|embed_check|db|embed --check|repo|480
 G4|page_assets|py|audit_page_assets.py|repo|480
 G4|a11y|db|audit-a11y|repo|1800

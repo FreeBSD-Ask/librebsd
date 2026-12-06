@@ -11,6 +11,7 @@ mod apply_fixes;
 mod assemble_index;
 mod audit;
 mod audit_a11y;
+mod audit_data_integrity;
 mod audit_keyword_index;
 mod audit_mail2d_batch;
 mod audit_markdown_lint;
@@ -783,6 +784,12 @@ enum Cmd {
     /// 大纲目录镜像全量再生与双射校验（簇B；替代 sync_outline_mirror.py；--check/--write/--list/--selftest）
     SyncOutlineMirror {
         /// 子命令与其参数（原样透传：--check／--write／--list／--selftest／--verbose／--root／--out）
+        #[arg(allow_hyphen_values = true, num_args = 0..)]
+        args: Vec<String>,
+    },
+    /// 目录页 DATA 数据完整性审计（DATA 门禁；替代 audit_data_integrity.py；[index.html 路径]）
+    AuditDataIntegrity {
+        /// 参数（原样透传：[index.html 路径]）
         #[arg(allow_hyphen_values = true, num_args = 0..)]
         args: Vec<String>,
     },
@@ -1650,6 +1657,7 @@ fn run(cli: Cli) -> Result<ExitCode> {
         Cmd::AuditKeywordIndex { args } => audit_keyword_index::run(&root, &args),
         Cmd::ApplyFixes { args } => apply_fixes::run(&root, &args),
         Cmd::SyncOutlineMirror { args } => sync_outline_mirror::run(&root, &args),
+        Cmd::AuditDataIntegrity { args } => audit_data_integrity::run(&root, &args),
         Cmd::GuardSourceChars { fix } => {
             let mut a: Vec<String> = Vec::new();
             if fix {

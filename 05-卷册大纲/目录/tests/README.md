@@ -52,7 +52,7 @@ bun visual_regression.mjs --headless # 无头模式（静默回归，失败退�
 ## 配套门禁（改后必跑）
 
 1. `bun tests/visual_regression.mjs --headless`（本套件）；
-2. `python 00-编纂规则与格式规范/01-规则/脚本与命令/audit_data_integrity.py`（DATA 净化门禁，0 问题）；
+2. `dbtool audit-data-integrity`（DATA 净化门禁，0 问题；`rust/crates/dbtool/src/audit_data_integrity.rs`，2026-12-06 Rust 化、`audit_data_integrity.py` 退役）；
 3. `00-编纂规则与格式规范/01-规则/脚本与命令/rust/target/release/dbtool.exe sync-baseline --check`（口径漂移检测）；
 4. `00-编纂规则与格式规范/01-规则/脚本与命令/rust/target/release/dbtool.exe audit-sequence-continuity`（节号／章号连续性＋述评恒末）；
 5. `00-编纂规则与格式规范/01-规则/脚本与命令/rust/target/release/dbtool.exe xref-audit`（分工注交叉引用悬空）；

@@ -197,7 +197,7 @@
 | 新增／修改建议书或 `specs/` 包后 | `dbtool audit-spec-pairing`（`--selftest` → `--check`） | `工程实践规则.md` §13；`specs/007-project-structure-standardization/spec.md` FR-007 | 第四十九件 |
 | 新增／修改 Rust 源码、Rust 工具链或 CodeQL Rust 后 | `dbtool audit-rust-unsafe`（`--selftest` → `--check`） | `工程实践规则.md` §15；`数据库重构任务书-20261129.md` §14.5 | 第五十件 |
 | 改动 `05-卷册大纲/` 内容落地、映射台账、`targets.tsv`／`layout.tsv` 再生（常备） | `audit_outline_landing.py` | `流程规则/06-门禁体系.md`“大纲落地一致性门禁（L1–L17）” | 第三十七件 |
-| 目录页 DATA 段（persons／refs／revs） | `audit_data_integrity.py`、`dbtool embed --check` | `流程规则/05-目录页与重构2026.md`“DATA 数据完整性门禁” | DATA 门禁 |
+| 目录页 DATA 段（persons／refs／revs） | `dbtool audit-data-integrity`、`dbtool embed --check` | `流程规则/05-目录页与重构2026.md`“DATA 数据完整性门禁” | DATA 门禁 |
 | 页面资产（字体子集／品牌件／自包含性） | `audit_page_assets.py` | `流程规则/05-目录页与重构2026.md`“重构大纲目录页面资产层完整性门禁” | 第九件 |
 | 涉页面变更的每批收口 | `dbtool audit-page-version-bump` | `流程规则/05-目录页与重构2026.md`“页面版本号递增兜底门禁” | 第十八件 |
 | 改内容源或测试夹具 | `dbtool fixture-check` | `流程规则/05-目录页与重构2026.md`“夹具新鲜度门禁” | 第十三件 |

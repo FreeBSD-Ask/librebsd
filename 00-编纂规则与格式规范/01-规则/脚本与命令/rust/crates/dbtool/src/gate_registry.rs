@@ -37,7 +37,7 @@ struct Entry {
 const REGISTRY: &[Entry] = &[
     Entry {
         no: "第一件",
-        script: "00-编纂规则与格式规范/01-规则/脚本与命令/audit_data_integrity.py",
+        script: "00-编纂规则与格式规范/01-规则/脚本与命令/rust/crates/dbtool/src/audit_data_integrity.rs",
         kind: "门禁",
         object: "目录页 DATA 段",
         trigger: "改 DATA 段后",
@@ -659,7 +659,7 @@ const REGISTRY: &[Entry] = &[
 ];
 
 const SELFTEST_DEBT: [&str; 12] = [
-    "audit_data_integrity.py",
+    "audit_data_integrity.rs",
     "sequence_continuity.rs",
     "visual_regression.mjs",
     "audit_index_structure.py",
@@ -674,7 +674,7 @@ const SELFTEST_DEBT: [&str; 12] = [
 ];
 
 const STAGE_MAP: &[(&str, &str)] = &[
-    ("audit_data_integrity.py", "G4"),
+    ("audit_data_integrity.rs", "G4"),
     ("proofread_forms.rs", "G3,G4"),
     ("rule_modality.rs", "G4"),
     ("tag_ledger.rs", "G5"),
