@@ -1,6 +1,7 @@
 kind=title
 vol=V01
 title_count=370
-ledger_sha256=52419dd6d03106ced1733bb4c87344a44b303e21bf2c86b6f065e8d3d6164b05
+ledger_sha256=b11fb3d722aabff3ac682eb42a06ccd73d8ccd3cf67d96ab5439ab835d6281ed
 approved_by=ykla
-approved_at=2026-11-28
+approved_at=2026-12-06
+note=008-5 T311 落账订正（B1 动词起首 1、C8b 尾簇 2、F2 专名源数 1，共 4 题；status=final；status_pre008 存原 final；supersedes bca8235d）

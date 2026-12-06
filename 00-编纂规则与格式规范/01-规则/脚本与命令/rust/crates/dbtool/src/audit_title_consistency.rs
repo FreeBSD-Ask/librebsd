@@ -411,6 +411,7 @@ struct Row {
     source_count: String,
     sources: String,
     status: String,
+    status_pre008: String,
     line: usize,
 }
 
@@ -808,18 +809,20 @@ fn run_gate(
 
     // 汇总
     let mut all_rows: Vec<Row> = Vec::new();
-    for (vol, (p, _hdr, body)) in &design {
+    for (vol, (p, hdr, body)) in &design {
+        let sp_idx = hdr.iter().position(|h| h == "status_pre008");
         for (idx, c) in body.iter().enumerate() {
             let ln = idx + 2;
-            if c.len() != DESIGN_HDR.len() {
+            if c.len() != hdr.len() || c.len() < DESIGN_HDR.len() {
                 return Err(format!(
                     "{} 第 {} 行列数 {} ≠ {}",
                     p.display(),
                     ln,
                     c.len(),
-                    DESIGN_HDR.len()
+                    hdr.len()
                 ));
             }
+            let status_pre008 = sp_idx.and_then(|i| c.get(i)).cloned().unwrap_or_default();
             all_rows.push(Row {
                 sid: c[0].clone(),
                 vol: c[1].clone(),
@@ -831,6 +834,7 @@ fn run_gate(
                 source_count: c[7].clone(),
                 sources: c[8].clone(),
                 status: c[9].clone(),
+                status_pre008,
                 line: ln,
             });
             let _ = vol;
@@ -946,12 +950,18 @@ fn run_gate(
 
     let bad4: Vec<String> = all_rows
         .iter()
-        .filter(|r| !in_list(&STATUS_OK, &r.status))
+        .filter(|r| {
+            if in_list(&STATUS_OK, &r.status) {
+                return false;
+            }
+            // FR-030／T121：status 置空须以 status_pre008 留原值，二者并存才放行。
+            !(r.status.trim().is_empty() && !r.status_pre008.trim().is_empty())
+        })
         .map(|r| r.sid.clone())
         .collect();
     ctx.f(
         "A4",
-        "A4 status 枚举合法",
+        "A4 status 枚举合法（含 T121 置空例外）",
         bad4.clone(),
         format!(
             "非法 {} 处：{}",
