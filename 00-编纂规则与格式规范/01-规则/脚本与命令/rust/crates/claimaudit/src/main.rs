@@ -64,13 +64,16 @@ enum Commands {
         #[arg(long)]
         db: Option<PathBuf>,
     },
-    /// 卷域预分（T115a）：按卷负载 LPT 预分 N 组（卷为不可分单元）
+    /// 卷域划分（T115a/T115b）：按卷负载 LPT 分 N 组（卷为不可分单元）
     Partition {
         #[arg(long, default_value_t = 10)]
         groups: usize,
-        /// 预分负载指标：subsec（T115a，按小节数；claim 数复平衡属 T115b）
+        /// 负载指标：subsec（T115a，按小节数）或 claim（T115b，读独立库 claim 数）
         #[arg(long, default_value = "subsec")]
         metric: String,
+        /// 目标库（metric=claim 时读 slot_assignment）；缺省独立库
+        #[arg(long)]
+        db: Option<PathBuf>,
         /// 输出 TSV 路径（--apply 时写盘）
         #[arg(long = "out")]
         out: Option<PathBuf>,
@@ -104,8 +107,16 @@ fn run(cli: Cli) -> Result<()> {
         Commands::Partition {
             groups,
             metric,
+            db,
             out,
-        } => cmd_partition(&root, groups, &metric, out.as_deref(), cli.apply),
+        } => cmd_partition(
+            &root,
+            groups,
+            &metric,
+            db.as_deref(),
+            out.as_deref(),
+            cli.apply,
+        ),
     }
 }
 
@@ -281,17 +292,19 @@ SELECT
     }
 }
 
-/// T115a 卷域预分：按卷负载指标 LPT（Longest Processing Time）预分 N 组。
+/// T115a/T115b 卷域划分：按卷负载指标 LPT（Longest Processing Time）分 N 组。
+/// metric=subsec（T115a，按小节数）；metric=claim（T115b，读独立库 v0 归卷 claim 数）。
 /// 卷为不可分单元，同卷章不跨组。`--apply` 写 TSV；缺省 dry-run 打印各组负载。
 fn cmd_partition(
     root: &Path,
     groups: usize,
     metric: &str,
+    db: Option<&Path>,
     out: Option<&Path>,
     apply: bool,
 ) -> Result<()> {
-    if metric != "subsec" {
-        bail!("T115a 预分 metric 仅支持 subsec（claim 数复平衡属 T115b）：{metric}");
+    if metric != "subsec" && metric != "claim" {
+        bail!("partition metric 仅支持 subsec（T115a）或 claim（T115b）：{metric}");
     }
     let tsv = root.join("05-卷册大纲").join("映射").join("targets.tsv");
     let text =
@@ -314,8 +327,48 @@ fn cmd_partition(
         }
     }
 
-    // 以 subsec 数降序 LPT 分配到当前负载最小的组
-    let mut vols: Vec<(u32, u64)> = vol_sub.iter().map(|(v, s)| (*v, *s)).collect();
+    // 从独立库 slot_assignment 取各卷 v0 归卷 claim 数（输出记录；LPT 负载按 metric 选）
+    let mut vol_claim = std::collections::BTreeMap::<u32, u64>::new();
+    let undecided: u64 = {
+        let db_path = db.map(|p| p.to_path_buf()).unwrap_or_else(|| {
+            root.join("04-现代研究文献")
+                .join("historical_claims_audit.duckdb")
+        });
+        let rows = duck::query_rows(
+            &db_path,
+            "SELECT target_uid, count(*) AS c FROM slot_assignment \
+             WHERE verdict='NEEDS_COMPLETION' GROUP BY target_uid",
+        )?;
+        for r in &rows {
+            let uid = r.get("target_uid").and_then(|v| v.as_str()).unwrap_or("");
+            let c = r.get("c").and_then(|v| v.as_u64()).unwrap_or(0);
+            if let Some(num) = uid.strip_prefix("V-") {
+                if let Ok(vol) = num.parse::<u32>() {
+                    vol_claim.insert(vol, c);
+                }
+            }
+        }
+        let u = duck::query_rows(
+            &db_path,
+            "SELECT count(*) AS c FROM slot_assignment WHERE verdict='UNDECIDED'",
+        )?;
+        u.first()
+            .and_then(|r| r.get("c"))
+            .and_then(|v| v.as_u64())
+            .unwrap_or(0)
+    };
+
+    let load_map: &std::collections::BTreeMap<u32, u64> = if metric == "claim" {
+        &vol_claim
+    } else {
+        &vol_sub
+    };
+
+    // 以负载降序 LPT 分配到当前负载最小的组（卷为不可分单元）
+    let mut vols: Vec<(u32, u64)> = vol_title
+        .keys()
+        .map(|v| (*v, load_map.get(v).copied().unwrap_or(0)))
+        .collect();
     vols.sort_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(&b.0)));
     let mut loads = vec![0u64; groups];
     let mut assign = std::collections::BTreeMap::<u32, usize>::new();
@@ -329,13 +382,13 @@ fn cmd_partition(
         "[claimaudit] partition：metric={metric} groups={groups} vol={}",
         assign.len()
     );
+    if metric == "claim" {
+        let avg = undecided / (groups as u64).max(1);
+        eprintln!("  v0 UNDECIDED 候选池 {undecided}（均分 {groups} 组，各约 {avg}）");
+    }
     for (idx, &load) in loads.iter().enumerate() {
         let n = assign.values().filter(|&&x| x == idx + 1).count();
-        eprintln!(
-            "  domain_group {:>2}：卷 {n:>2}，subsec 负载 {}",
-            idx + 1,
-            load
-        );
+        eprintln!("  domain_group {:>2}：卷 {n:>2}，负载 {load}", idx + 1);
     }
     let max = *loads.iter().max().unwrap_or(&0);
     let min = *loads.iter().min().unwrap_or(&0);
@@ -349,11 +402,12 @@ fn cmd_partition(
     let dest = out
         .map(|p| p.to_path_buf())
         .unwrap_or_else(|| root.join("05-卷册大纲").join("映射").join("卷域划分.tsv"));
-    let mut csv = String::from("vol_no,vol_title,subsec_count,domain_group\n");
+    let mut csv = String::from("vol_no,vol_title,subsec_count,claim_count,domain_group\n");
     for (v, title) in &vol_title {
         let s = vol_sub.get(v).copied().unwrap_or(0);
+        let c = vol_claim.get(v).copied().unwrap_or(0);
         let g = assign.get(v).copied().unwrap_or(0);
-        csv.push_str(&format!("{v},{},{s},{g}\n", csv_field(title)));
+        csv.push_str(&format!("{v},{},{s},{c},{g}\n", csv_field(title)));
     }
     std::fs::write(&dest, csv).with_context(|| format!("写 {} 失败", dest.display()))?;
     eprintln!(
