@@ -11,6 +11,7 @@ use std::process::ExitCode;
 
 mod duck;
 mod judge;
+mod reconcile;
 
 #[derive(Parser)]
 #[command(
@@ -61,10 +62,22 @@ enum Commands {
         #[arg(long, default_value_t = 0)]
         sample: usize,
     },
-    /// 原始库哈希对账（T303）
+    /// 原始库哈希对账（T303）→ 写 source_reconciliation_g{N}
     Reconcile {
+        /// 卷域组号（2—11）
+        #[arg(long, default_value_t = 2)]
+        group: u32,
         #[arg(long)]
         batch: Option<String>,
+        /// 本组输出库；缺省 04-现代研究文献/historical_claims_audit_g{N}.duckdb
+        #[arg(long = "out-db")]
+        out_db: Option<PathBuf>,
+        /// 目标库；缺省独立库
+        #[arg(long = "audit-db")]
+        audit_db: Option<PathBuf>,
+        /// claim 库；缺省 historical_claims.duckdb
+        #[arg(long = "claim-db")]
+        claim_db: Option<PathBuf>,
     },
     /// 双库互指（T320）
     Link {
@@ -151,7 +164,36 @@ fn run(cli: Cli) -> Result<()> {
             };
             judge::run(&cfg)
         }
-        Commands::Reconcile { batch } => cmd_stub("reconcile", batch.as_deref(), cli.apply),
+        Commands::Reconcile {
+            group,
+            batch,
+            out_db,
+            audit_db,
+            claim_db,
+        } => {
+            let audit = audit_db.map(|p| p.to_path_buf()).unwrap_or_else(|| {
+                root.join("04-现代研究文献")
+                    .join("historical_claims_audit.duckdb")
+            });
+            let claim = claim_db.map(|p| p.to_path_buf()).unwrap_or_else(|| {
+                root.join("04-现代研究文献")
+                    .join("historical_claims.duckdb")
+            });
+            let out = out_db.map(|p| p.to_path_buf()).unwrap_or_else(|| {
+                root.join("04-现代研究文献")
+                    .join(format!("historical_claims_audit_g{group}.duckdb"))
+            });
+            let batch = batch.unwrap_or_else(|| format!("008-{group}-recon-b001"));
+            let _ = audit; // reconcile 只读 claim 库与组库
+            let cfg = reconcile::ReconCfg {
+                group,
+                batch,
+                claim_db: claim,
+                out_db: out,
+                apply: cli.apply,
+            };
+            reconcile::run(&cfg)
+        }
         Commands::Link { batch } => cmd_stub("link", batch.as_deref(), cli.apply),
         Commands::Normalize => cmd_stub("normalize", None, cli.apply),
         Commands::Rubric => cmd_stub("rubric", None, cli.apply),
