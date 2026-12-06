@@ -91,7 +91,7 @@ const VOL_KW: &[(u32, &str, f64)] = &[
     // V24 4.4BSD 系列与源码独立：从 Alpha、Encumbered 到 Lite（1992—1995）
     (24, "4.4bsd", 0.95),
     (24, "4.4bsd-lite", 0.95),
-    (24, "lite", 0.70),
+    (24, "lite", 0.55),
     (24, "encumbered", 0.85),
     (24, "alpha", 0.55),
     (24, "csrg", 0.80),
@@ -122,7 +122,7 @@ const VOL_KW: &[(u32, &str, f64)] = &[
     // V52 FreeBSD／NetBSD／OpenBSD／DragonFly 技术发展横向比较（1993—2026）
     (52, "dragonfly", 0.90),
     (52, "横向", 0.88),
-    (52, "比较", 0.60),
+    (52, "比较", 0.55),
     (52, "freebsd", 0.78),
     (52, "netbsd", 0.78),
     (52, "openbsd", 0.78),
@@ -137,8 +137,8 @@ const VOL_KW: &[(u32, &str, f64)] = &[
     (73, "史学史", 0.95),
     (73, "编史", 0.85),
     (73, "史学", 0.75),
-    (73, "记忆", 0.60),
-    (73, "争议", 0.60),
+    (73, "记忆", 0.55),
+    (73, "争议", 0.55),
 ];
 
 /// 路由下限：UNDECIDED 候选命中权重低于此值不入本组候选（留待归属组）。
@@ -426,6 +426,7 @@ CREATE TEMP TABLE cand AS
     AND EXISTS (
       SELECT 1 FROM vkw k
       WHERE lower(coalesce(c.claim_text,'')) LIKE '%' || k.kw || '%'
+        AND k.w >= 0.60 -- 与 ROUTE_MIN_W 同步：低于路由阈值的泛词不拉候选
     );
 SELECT
   c.claim_id, cand.cur_uid, cand.v0,
