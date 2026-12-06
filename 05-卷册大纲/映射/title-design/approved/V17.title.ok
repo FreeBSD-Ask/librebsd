@@ -1,6 +1,7 @@
 kind=title
 vol=V17
 title_count=60
-ledger_sha256=d9e34ac405901308a930b61a73733ef7a8d386e60ac09af1688976e935b0ab05
+ledger_sha256=f1016ae4d637ced390ca4725a0eb54a5cbdaf52997ad05764c3041c1d6d42224
 approved_by=ykla
-approved_at=2026-11-27
+approved_at=2026-12-06
+note=008-6 T311 改题落账（第4章12行 title→选中题去公式化重拟、status=final；status_pre008 列存原 final 可回退；title_version=2 记 target_identity；第三十九件 H3 要求已批卷无 draft 故取 final；supersedes ef675c03）
