@@ -95,7 +95,7 @@ G2|proofread_forms_check|db|audit-proofread-forms|repo|480
 G2|md_quote_glyphs|db|md-quote-glyphs|repo|1200
 G2|markdown_lint|db|audit-markdown-lint|repo|480
 G2|md_bold_spacing|db|md-bold-spacing|repo|480
-G2|engineering_practice|py|audit_engineering_practice.py|repo|480
+G2|engineering_practice|db|audit-engineering-practice|repo|480
 G3|task_lifecycle|py|audit_task_lifecycle.py|repo|480
 G3|supplement_selftest|db|audit-supplement-chain --selftest|repo|480
 G3|supplement_check|db|audit-supplement-chain --check|repo|1800

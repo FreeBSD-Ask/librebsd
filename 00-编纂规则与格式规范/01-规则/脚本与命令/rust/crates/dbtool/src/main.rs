@@ -12,6 +12,7 @@ mod assemble_index;
 mod audit;
 mod audit_a11y;
 mod audit_data_integrity;
+mod audit_engineering_practice;
 mod audit_keyword_index;
 mod audit_mail2d_batch;
 mod audit_markdown_lint;
@@ -790,6 +791,12 @@ enum Cmd {
     /// 目录页 DATA 数据完整性审计（DATA 门禁；替代 audit_data_integrity.py；[index.html 路径]）
     AuditDataIntegrity {
         /// 参数（原样透传：[index.html 路径]）
+        #[arg(allow_hyphen_values = true, num_args = 0..)]
+        args: Vec<String>,
+    },
+    /// 工程实践基线门禁（第二十九件；替代 audit_engineering_practice.py；--selftest／--list／--root）
+    AuditEngineeringPractice {
+        /// 参数（原样透传：--selftest／--list／--root <路径>）
         #[arg(allow_hyphen_values = true, num_args = 0..)]
         args: Vec<String>,
     },
@@ -1658,6 +1665,7 @@ fn run(cli: Cli) -> Result<ExitCode> {
         Cmd::ApplyFixes { args } => apply_fixes::run(&root, &args),
         Cmd::SyncOutlineMirror { args } => sync_outline_mirror::run(&root, &args),
         Cmd::AuditDataIntegrity { args } => audit_data_integrity::run(&root, &args),
+        Cmd::AuditEngineeringPractice { args } => audit_engineering_practice::run(&root, &args),
         Cmd::GuardSourceChars { fix } => {
             let mut a: Vec<String> = Vec::new();
             if fix {

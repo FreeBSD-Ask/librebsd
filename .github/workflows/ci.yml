@@ -149,7 +149,7 @@ jobs:
           # CI 环境改用相对根口径，免因 runner 检出根更长而系统性误判（本机仍按原口径必跑）。
           python "$GATES/audit_outline_landing.py" --root 05-卷册大纲
           "$DBTOOL" audit-gate-registry
-          python "$GATES/audit_engineering_practice.py"
+          "$DBTOOL" audit-engineering-practice
           # 第三十二件（任务生命周期）暂不收编：其扫描面为工作区 `specs/`，按红线不入库，
           # 全新克隆下恒“扫描面缺失”exit 2。本机批流程照跑，CI 侧留待该件改为仓内台账后并入。
           python "$TESTS/outline_selfcheck.py"
