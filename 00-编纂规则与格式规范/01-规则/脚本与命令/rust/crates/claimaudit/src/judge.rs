@@ -121,7 +121,7 @@ const VOL_KW: &[(u32, &str, f64)] = &[
     (42, "jason thornton", 0.90),
     // V52 FreeBSD／NetBSD／OpenBSD／DragonFly 技术发展横向比较（1993—2026）
     (52, "dragonfly", 0.90),
-    (52, "横向", 0.88),
+    (52, "横向", 0.55), // 泛词：鼠标/打印边距等伪命中，降至阈值下
     (52, "比较", 0.55),
     (52, "freebsd", 0.78),
     (52, "netbsd", 0.78),
@@ -706,14 +706,10 @@ fn score_one(
         ("NEEDS_COMPLETION", Some(rc))
     };
 
-    // L=5 时直接落到唯一子节 uid；否则留在卷级，待补全阶段细化。
-    let target_uid = if l == 5 {
-        best_subsec.unwrap_or_else(|| format!("V-{vol:03}"))
-    } else if f.cur_uid.is_empty() {
-        format!("V-{vol:03}")
-    } else {
-        f.cur_uid.clone()
-    };
+    // U-13（2026-12-07 实测）：机器子节匹配（二元组重合）误判率高，落点一律卷级；
+    // L=5 仅表“有能力唯一映射”，子节落位留 T317 人工复核后再细化。
+    let _ = best_subsec;
+    let target_uid = format!("V-{vol:03}");
 
     Some(Scored {
         claim_id: f.claim_id.clone(),
