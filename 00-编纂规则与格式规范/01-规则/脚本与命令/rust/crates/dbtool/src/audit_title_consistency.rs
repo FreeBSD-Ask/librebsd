@@ -354,7 +354,12 @@ fn load_design(dir: &Path) -> std::result::Result<Design, String> {
             None => continue,
         };
         if hdr.len() < DESIGN_HDR.len()
-            || hdr.iter().take(DESIGN_HDR.len()).map(|s| s.as_str()).collect::<Vec<_>>() != DESIGN_HDR
+            || hdr
+                .iter()
+                .take(DESIGN_HDR.len())
+                .map(|s| s.as_str())
+                .collect::<Vec<_>>()
+                != DESIGN_HDR
         {
             return Err(format!("{} 表头不合 schema：{}", name, py_list(&hdr)));
         }

@@ -26,6 +26,7 @@ Q 种「可见标记泄漏」加粗与章题 @@ 两形态、2026-10-10 补入的
    判据是否有效被掩盖——2026-09-27 实测 N 组夹具全组曾因此「假拦下」。
 """
 import re
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -35,7 +36,8 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parents[1]
 REPO = BASE.parents[1]
 SRC = BASE / "index.html"
-AUDIT = REPO / "00-编纂规则与格式规范" / "01-规则" / "脚本与命令" / "audit_index_structure.py"
+DBTOOL = REPO / "00-编纂规则与格式规范" / "01-规则" / "脚本与命令" / "rust" / "target" / "release" / ("dbtool.exe" if os.name == "nt" else "dbtool")
+AUDIT_ARGS = [str(DBTOOL), "audit-index-structure"]
 # 历史归档引用，勿改：夹具副本目录留在 script 归档区（README 第十二件注明“保留不清理”）。
 OUT = Path(r"d:\librebsd\script\_vol_adjust_20260927\negfix")
 OUT.mkdir(parents=True, exist_ok=True)
@@ -62,7 +64,7 @@ def _doc_apply(mutate, note=""):
 
 def run(path, tag, want_group):
     """跑门禁，返回（是否被拦下，该组行）。"""
-    r = subprocess.run([sys.executable, str(AUDIT), "--path", str(path)],
+    r = subprocess.run(AUDIT_ARGS + ["--path", str(path)],
                        capture_output=True, text=True, encoding="utf-8")
     out = (r.stdout or "") + (r.stderr or "")
     # 优先取本组 ❌ 明细行（N 组判据的命中原因在明细行内）；无则退回本组 INFO 行
@@ -489,7 +491,7 @@ results = [run(p, tag, grp) for p, tag, grp in cases]
 # N-f 软限断言（2026-09-27 ykla 裁定：节题长度阈值是**软限制**，逾限只示 WARN）：
 #   须报 N-f WARN，且门禁 exit 0（不得判 FAIL、不得阻断）。夹具须 LF 写出，否则先被 A 组
 #   「含 CRLF」拦下，本判据被掩盖——2026-09-27 实测该坑曾令 N 组全部夹具「假拦下」。
-r_nf = subprocess.run([sys.executable, str(AUDIT), "--path", str(p11)],
+r_nf = subprocess.run(AUDIT_ARGS + ["--path", str(p11)],
                       capture_output=True, text=True, encoding="utf-8")
 o_nf = (r_nf.stdout or "") + (r_nf.stderr or "")
 nf_warn = [l for l in o_nf.split("\n") if "N-f" in l and "WARN" in l]
@@ -498,7 +500,7 @@ nf_soft_ok = (r_nf.returncode == 0 and bool(nf_warn) and not nf_fail)   # 须报
 
 # O 组软硬断言（2026-09-27 立）：①专名正控既不 FAIL 也不 WARN；②节题软示只 WARN 且 exit 0。
 def _run_raw(path):
-    r = subprocess.run([sys.executable, str(AUDIT), "--path", str(path)],
+    r = subprocess.run(AUDIT_ARGS + ["--path", str(path)],
                        capture_output=True, text=True, encoding="utf-8")
     return r.returncode, (r.stdout or "") + (r.stderr or "")
 

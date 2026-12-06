@@ -13,6 +13,7 @@ mod audit;
 mod audit_a11y;
 mod audit_data_integrity;
 mod audit_engineering_practice;
+mod audit_index_structure;
 mod audit_keyword_index;
 mod audit_mail2d_batch;
 mod audit_markdown_lint;
@@ -806,6 +807,12 @@ enum Cmd {
     /// 任务强制审计、复核与轮替门禁（第三十二件；替代 audit_task_lifecycle.py；--selftest／--list／--root）
     AuditTaskLifecycle {
         /// 参数（原样透传：--selftest／--list／--root <路径>）
+        #[arg(allow_hyphen_values = true, num_args = 0..)]
+        args: Vec<String>,
+    },
+    /// 目录页结构静态自检门禁（第七件；替代 audit_index_structure.py；--path <文件>／--root）
+    AuditIndexStructure {
+        /// 参数（原样透传：--path <index.html>／--root）
         #[arg(allow_hyphen_values = true, num_args = 0..)]
         args: Vec<String>,
     },
@@ -1692,6 +1699,7 @@ fn run(cli: Cli) -> Result<ExitCode> {
         Cmd::AuditEngineeringPractice { args } => audit_engineering_practice::run(&root, &args),
         Cmd::AuditTaskLifecycle { args } => audit_task_lifecycle::run(&root, &args),
         Cmd::AuditTitleConsistency { args } => audit_title_consistency::run(&root, &args),
+        Cmd::AuditIndexStructure { args } => audit_index_structure::run(&root, &args),
         Cmd::AuditOutlineLanding { root: oroot, args } => {
             let mut passthrough = args;
             if let Some(p) = oroot {

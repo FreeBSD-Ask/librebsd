@@ -3,7 +3,7 @@
 
 ================================ 失效横幅 ================================
 ⚠ 2026-10-22 审计：本套件锚点停在 37 卷 352 章 3,023 节，与现行目录不符。
-   在锚点同步前**不得作为现行门禁**；现行判据以 `audit_index_structure.py`／
+   在锚点同步前**不得作为现行门禁**；现行判据以 `dbtool audit-index-structure`／
    `dbtool audit-sequence-continuity`／`dbtool xref-audit` 为准；锚点同步走
    `sync_review_v2_anchors.py`。本横幅只作披露，不改变退出码与调用方式。
 ⚠ 2026-11-17 批 B 改判为**废止**（理由：本套件 D3 等判据的前提是“卷末述评章”体例
@@ -41,7 +41,7 @@ OK, BAD, INFO = [], [], []
 # 执行入口警告（本件为顶层脚本、无 main()；此处在首次读取产物前打印）：锚点陈旧只披露，
 # 不改变退出码、不阻断现有调用。
 print("⚠ 本套件锚点停在 37 卷 352 章 3,023 节（2026-10-22 审计）；在锚点同步前不得作为现行门禁，"
-      "现行判据以 `audit_index_structure.py`／`dbtool audit-sequence-continuity`／`dbtool xref-audit` 为准。")
+      "现行判据以 `dbtool audit-index-structure`／`dbtool audit-sequence-continuity`／`dbtool xref-audit` 为准。")
 
 
 def chk(name, cond, detail=""):
@@ -987,10 +987,10 @@ print()
 print("=" * 78)
 print("I. 文档一致性：门禁「十项」表述与 A2 判据（4 项）")
 print("=" * 78)
-a2 = rd(ROOT + "/00-编纂规则与格式规范/01-规则/脚本与命令/audit_index_structure.py")
-chk("I1 audit_index_structure.py 含 A2 空格形制判据并并入总判定",
-    "A2 空格形制" in a2 and "sp_bad" in a2 and "or sp_bad" in a2)
-chk("I2 audit_index_structure.py 十一项判据 A／A2／B–J 齐备",
+a2 = rd(ROOT + "/00-编纂规则与格式规范/01-规则/脚本与命令/rust/crates/dbtool/src/audit_index_structure.rs")
+chk("I1 dbtool audit-index-structure 含 A2 空格形制判据并并入总判定",
+    "A2 空格形制" in a2 and "sp_bad" in a2 and "!sp_bad.is_empty()" in a2)
+chk("I2 dbtool audit-index-structure 判据 A／A2 齐备",
     all(k in a2 for k in ("A 编码", "A2 空格形制")) and "I doc-metrics" in a2)
 docs10 = {
     "AGENTS.md": rd(ROOT + "/AGENTS.md"),

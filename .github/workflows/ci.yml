@@ -104,7 +104,7 @@ jobs:
         id: g2
         continue-on-error: true
         run: |
-          python "$GATES/audit_index_structure.py"
+          "$DBTOOL" audit-index-structure
           "$DBTOOL" audit-sequence-continuity
           "$DBTOOL" audit-data-integrity
           # 目录页 DATA 装配／漂移检测：Python 入口 embed.py 已随 636952c89 退役为 dbtool 子命令

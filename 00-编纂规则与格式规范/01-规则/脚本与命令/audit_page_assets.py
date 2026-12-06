@@ -10,7 +10,7 @@
   三 节号／章号连续性          dbtool audit-sequence-continuity
   四 分工注交叉引用悬空        dbtool xref-audit
   五 大纲注入块证据等级        audit_evidence_level_labels.py
-  六 目录页结构十一项静态自检  audit_index_structure.py
+  六 目录页结构静态自检            dbtool audit-index-structure
   七 catalog 与内嵌数据块一致  dbtool embed --check
   八 四层解耦装配零漂移        dbtool assemble-index --check
 

@@ -105,7 +105,7 @@ G3|oaa_f3_check|py|oaa_remap_claims.py --group F3 --check|repo|480
 G3|oaa_f4_check|py|oaa_remap_claims.py --group F4 --check|repo|480
 G3|outline_writer_selftest|py|outline_writer.py --selftest|repo|480
 G4|assemble_check|db|assemble-index --check|repo|480
-G4|index_structure|py|audit_index_structure.py|repo|900
+G4|index_structure|db|audit-index-structure|repo|900
 G4|seq_continuity|db|audit-sequence-continuity|repo|480
 G4|xref_audit|db|xref-audit|repo|480
 G4|note_xref|db|audit-note-xref|repo|480
