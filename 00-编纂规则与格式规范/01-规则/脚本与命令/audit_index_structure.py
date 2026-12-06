@@ -389,11 +389,12 @@ def main():
                 sec_total += 1
                 sm = re.search(r'<span class="sec-num">([\d.]+)</span>(.*)$', li, re.S)
                 if not sm:
-                    sec_bad.append((cid, li[:60]))
+                    sec_bad.append((cid, re.sub(r"\x00SUB\d+\x00", "", li)[:60]))
                     titles.append("")
                     continue
                 snums.append(sm.group(1))
                 rest = re.sub(r'<span class="src">.*?</span>', "", sm.group(2), flags=re.S)
+                rest = re.sub(r"\x00SUB\d+\x00", "", rest)   # 剥离小节占位哨兵（2026-12-06：防 NUL 泄漏与题文污染）
                 titles.append(re.sub(r"<[^>]+>", "", rest).strip())
                 if not re.sub(r"<[^>]+>", "", rest).strip():
                     sec_bad.append((cid, "空节题 " + sm.group(1)))
@@ -435,7 +436,7 @@ def main():
                 if nk is None or "本章书目述评" in nk:
                     continue
                 os_bad.append((cid, f"{snums[k] if k < len(snums) else '?'} {tt[:36]}", nk[:26]))
-            txts = [re.sub(r"<[^>]+>", "", x) for x in lis]
+            txts = [re.sub(r"\x00SUB\d+\x00", "", re.sub(r"<[^>]+>", "", x)) for x in lis]
             last = txts[-1].strip() if txts else ""
             has_bib = any("本章书目述评" in x for x in txts)
             if has_bib and "本章书目述评" not in last:
@@ -444,6 +445,7 @@ def main():
                 _lt = re.sub(
                     r'<span class="src">.*?</span>', "", lis[-1], flags=re.S
                 )
+                _lt = re.sub(r"\x00SUB\d+\x00", "", _lt)
                 bib_none.append((cid, re.sub(r"<[^>]+>", "", _lt).strip()[:40]))
         if _seg_li != _ch_li:
             tri_bad.append((vid, f"章外孤立节行 {_seg_li - _ch_li} 条"))
