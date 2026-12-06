@@ -1,7 +1,7 @@
 kind=title
 vol=V01
 title_count=370
-ledger_sha256=b11fb3d722aabff3ac682eb42a06ccd73d8ccd3cf67d96ab5439ab835d6281ed
+ledger_sha256=2f372c1f81cff8a65ec3f20dc7ca402849bd43d8ea830479cdff61a2501bb3ce
 approved_by=ykla
-approved_at=2026-12-06
-note=008-5 T311 落账订正（B1 动词起首 1、C8b 尾簇 2、F2 专名源数 1，共 4 题；status=final；status_pre008 存原 final；supersedes bca8235d）
+approved_at=2026-12-07
+note=008-5 T311 第2章落账订正二（C8b 2.7.2 尾“归属”→著录；status=final；supersedes dc086c15）
