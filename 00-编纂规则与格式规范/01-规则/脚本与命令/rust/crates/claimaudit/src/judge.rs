@@ -1,0 +1,896 @@
+//! T301 落位精判引擎（六维五态）v1：机器预核。
+//!
+//! 口径来源：`specs/008-claim-doubt-evidence-base/quality-rubric.md` v2.1 与
+//! `criteria_dict`（`criteria_v0_20261206`）。本引擎按 §5.4 承担“客观维先由
+//! claimaudit 预核”的部分：每条仍标注两名评审位，第二评审位固定为
+//! `machine-pending-human`，表示人工双盲签署尚未完成（FR-017／NFR-011），
+//! 不得以机判冒充签署。
+//!
+//! 候选集（卷为不可分单元，本组只判本组卷）：
+//!   1) v0 已归卷：`slot_assignment.verdict='NEEDS_COMPLETION'` 且卷属本组；
+//!   2) v0 候选池：`verdict='UNDECIDED'` 且文本命中本组卷强特征词者。
+//!
+//! 未命中本组卷的候选不写行，留在主表待其归属组处理（不越组写）。
+//!
+//! 六维（整数 1—5）：T 主题／E 证据／A 准确／F 格式（五字段完整）／
+//! P 溯源／L 可填充（唯一子节）。Q20 = 5T+5E+3A+3F+2P+2L（满分 100）。
+//! 五态守序链：REJECTED > QUALIFIED > NEEDS_EVIDENCE > UNDECIDED > NEEDS_COMPLETION。
+//! U-02（ykla 2026-12-06 定）：完整五字段方可 QUALIFIED；缺字段落补全队列。
+
+use anyhow::{Context, Result, bail};
+use serde_json::Value;
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
+use std::path::{Path, PathBuf};
+
+use crate::duck;
+
+pub const JUDGE_VER: &str = "claimaudit-0.3.0-judge-v1";
+pub const CRITERIA_VER: &str = "criteria_v0_20261206";
+pub const TARGET_SET_VER: &str = "target_set_v0_20261206";
+
+/// 卷强特征词词典（按 domain_group 分组累积：g2 七卷、g10 八卷）。
+/// w 为匹配权重：专名 ≥0.8，领域词 0.4—0.6；低于 `ROUTE_MIN_W` 不入路由。
+/// 未列入的卷不能路由 UNDECIDED 候选池（`load_candidates` 会 bail），
+/// 新增组须先补本卷词条；同词面跨组重叠由 008-12 合并复平衡（U-05）。
+const VOL_KW: &[(u32, &str, f64)] = &[
+    // V15 CSRG 组织、档案、教育与学术扩散
+    (15, "csrg", 0.95),
+    (15, "berkeley", 0.80),
+    (15, "伯克利", 0.75),
+    (15, "档案", 0.45),
+    (15, "学术扩散", 0.55),
+    // V18 Linux
+    (18, "linux", 0.90),
+    (18, "torvalds", 0.95),
+    (18, "kernel", 0.70),
+    (18, "minix", 0.60),
+    (18, "gpl", 0.60),
+    (18, "内核", 0.55),
+    // V27 BSD 大分裂
+    (27, "freebsd", 0.90),
+    (27, "netbsd", 0.90),
+    (27, "openbsd", 0.90),
+    (27, "386bsd", 0.90),
+    (27, "分裂", 0.55),
+    (27, "fork", 0.55),
+    // V28 分裂前人物志
+    (28, "ritchie", 0.75),
+    (28, "thompson", 0.75),
+    (28, "mckusick", 0.75),
+    (28, "人物", 0.55),
+    (28, "csrg", 0.80),
+    (28, "berkeley", 0.75),
+    // V29 文化、社会与哲学
+    (29, "文化", 0.55),
+    (29, "哲学", 0.55),
+    (29, "社会", 0.50),
+    (29, "许可", 0.50),
+    (29, "共同体", 0.50),
+    // V31 技术专题史
+    (31, "技术", 0.45),
+    (31, "内核", 0.55),
+    (31, "网络", 0.50),
+    (31, "文件系统", 0.55),
+    (31, "虚拟内存", 0.55),
+    (31, "驱动", 0.50),
+    // V63 BSD-Linux 关系史
+    (63, "bsd/linux", 0.95),
+    (63, "bsd-linux", 0.95),
+    (63, "关系", 0.45),
+    // ===== domain_group=10（008-10）：V14／V24／V26／V39／V42／V52／V61／V73 =====
+    // V14 CSRG 后期发行、可移植性与源码独立化（1983—1992）
+    (14, "csrg", 0.95),
+    (14, "4.3bsd", 0.85),
+    (14, "tahoe", 0.85),
+    (14, "reno", 0.80),
+    (14, "berkeley", 0.80),
+    (14, "mckusick", 0.85),
+    (14, "karels", 0.85),
+    (14, "可移植", 0.65),
+    (14, "源码独立", 0.80),
+    // V24 4.4BSD 系列与源码独立：从 Alpha、Encumbered 到 Lite（1992—1995）
+    (24, "4.4bsd", 0.95),
+    (24, "4.4bsd-lite", 0.95),
+    (24, "lite", 0.70),
+    (24, "encumbered", 0.85),
+    (24, "alpha", 0.55),
+    (24, "csrg", 0.80),
+    // V26 BSD 的早期变种与商业授权源流（1982—1995）
+    (26, "bsdi", 0.90),
+    (26, "bsd/os", 0.90),
+    (26, "sunos", 0.80),
+    (26, "ultrix", 0.85),
+    (26, "osf/1", 0.85),
+    (26, "mt xinu", 0.85),
+    (26, "pc/ix", 0.80),
+    (26, "venix", 0.80),
+    (26, "商业授权", 0.80),
+    (26, "变种", 0.65),
+    // V39 FreeBSD 文化、社会与哲学（1993—2026）
+    (39, "freebsd", 0.85),
+    (39, "文化", 0.60),
+    (39, "哲学", 0.60),
+    (39, "社区", 0.55),
+    (39, "共同体", 0.55),
+    // V42 NetBSD 人物：可移植路线的参与者（1993—2026）
+    (42, "netbsd", 0.90),
+    (42, "人物", 0.65),
+    (42, "matthew green", 0.90),
+    (42, "christos zoulas", 0.90),
+    (42, "charles hannum", 0.90),
+    (42, "jason thornton", 0.90),
+    // V52 FreeBSD／NetBSD／OpenBSD／DragonFly 技术发展横向比较（1993—2026）
+    (52, "dragonfly", 0.90),
+    (52, "横向", 0.88),
+    (52, "比较", 0.60),
+    (52, "freebsd", 0.78),
+    (52, "netbsd", 0.78),
+    (52, "openbsd", 0.78),
+    // V61 BSD 分支的安全工程：防线、漏洞与响应（1988—2026）
+    (61, "openssh", 0.90),
+    (61, "cve", 0.90),
+    (61, "安全工程", 0.88),
+    (61, "漏洞", 0.75),
+    (61, "安全", 0.62),
+    (61, "exploit", 0.65),
+    // V73 BSD 史学史：书写、记忆与争议（1980—2026）
+    (73, "史学史", 0.95),
+    (73, "编史", 0.85),
+    (73, "史学", 0.75),
+    (73, "记忆", 0.60),
+    (73, "争议", 0.60),
+];
+
+/// 路由下限：UNDECIDED 候选命中权重低于此值不入本组候选（留待归属组）。
+const ROUTE_MIN_W: f64 = 0.60;
+
+/// 子节标题二元组停用字（避免“的／与／年”等泛字造成假匹配）。
+const BIGRAM_STOP: &str =
+    "的了与和及或在从到为是有无之其这那不很也都就而年月日了着过地得所把被让给对向由以便等个";
+
+/// `judge` 运行参数。
+pub struct JudgeCfg {
+    pub root: PathBuf,
+    pub group: u32,
+    pub batch: String,
+    pub limit: usize,
+    pub out_db: PathBuf,
+    pub audit_db: PathBuf,
+    pub claim_db: PathBuf,
+    pub apply: bool,
+    pub sample: usize,
+}
+
+/// 单条判定结果。
+struct Scored {
+    claim_id: String,
+    target_uid: String,
+    vol: u32,
+    match_score: f64,
+    t: i32,
+    e: i32,
+    a: i32,
+    f: i32,
+    p: i32,
+    l: i32,
+    verdict: &'static str,
+    reason_code: Option<&'static str>,
+}
+
+/// 一行的特征（由 SQL 聚合）。
+struct Feat {
+    claim_id: String,
+    cur_uid: String,
+    v0_verdict: String,
+    claim_text: String,
+    claim_type: String,
+    evidence_level: String,
+    status: String,
+    time_start: Option<String>,
+    date_display: Option<String>,
+    controversy_id: Option<String>,
+    quality_note: Option<String>,
+    strength: i32, // 3 strong / 2 moderate / 1 weak / 0 none
+    has_quote: bool,
+    has_key: bool,
+    has_hash: bool,
+    first_hand: bool,
+    has_title: bool,
+    has_author: bool,
+    has_anchor: bool,
+}
+
+pub fn run(cfg: &JudgeCfg) -> Result<()> {
+    let (vols, vol_titles) = load_group_vols(&cfg.root, cfg.group)?;
+    if vols.is_empty() {
+        bail!("卷域划分中找不到 group={}", cfg.group);
+    }
+    eprintln!(
+        "[judge] group={} 卷={:?} batch={} mode={}",
+        cfg.group,
+        vols,
+        cfg.batch,
+        if cfg.apply { "apply" } else { "dry-run" }
+    );
+
+    // 子节索引（本组卷的 active subsec，按 path 首段取卷）
+    let subsecs = load_subsecs(&cfg.audit_db, &vols)?;
+    let subsec_index = build_subsec_index(&subsecs);
+    eprintln!(
+        "[judge] 子节索引：{} 卷 / {} 子节",
+        subsec_index.len(),
+        subsecs.len()
+    );
+
+    // 候选取数（NEEDS_COMPLETION 本组卷 + UNDECIDED 命中本组强特征词）
+    let rows = load_candidates(cfg, &vols)?;
+    let total = rows.len();
+    eprintln!("[judge] 候选 claim={total}（limit={}）", cfg.limit);
+
+    // 断点续跑：读输出库已判 claim
+    let done = if cfg.apply {
+        load_done(&cfg.out_db, cfg.group)?
+    } else {
+        HashSet::new()
+    };
+    if !done.is_empty() {
+        eprintln!("[judge] 输出库已有 {} 条，跳过（续跑）", done.len());
+    }
+
+    // 逐条评分
+    let mut scored: Vec<Scored> = Vec::with_capacity(total);
+    let mut dist: BTreeMap<&str, u64> = BTreeMap::new();
+    let mut per_vol: BTreeMap<u32, u64> = BTreeMap::new();
+    let mut origin: BTreeMap<String, u64> = BTreeMap::new();
+    let mut seen: HashSet<String> = HashSet::new();
+    for row in &rows {
+        let feat = parse_feat(row)?;
+        if !seen.insert(feat.claim_id.clone()) || done.contains(&feat.claim_id) {
+            continue;
+        }
+        let Some(s) = score_one(&feat, &vols, &vol_titles, &subsec_index) else {
+            continue; // 不入本组（未达路由阈值）
+        };
+        *origin.entry(feat.v0_verdict.clone()).or_default() += 1;
+        *dist.entry(s.verdict).or_default() += 1;
+        *per_vol.entry(s.vol).or_default() += 1;
+        scored.push(s);
+        if scored.len() >= cfg.limit {
+            break;
+        }
+    }
+
+    eprintln!("[judge] 本轮判定 {} 条", scored.len());
+    for (o, n) in &origin {
+        eprintln!("  来源 {o}: {n}");
+    }
+    for (v, n) in &dist {
+        eprintln!("  五态 {v}: {n}");
+    }
+    for (v, n) in &per_vol {
+        let title = vol_titles.get(v).map(String::as_str).unwrap_or("");
+        eprintln!("  卷 {v}（{title}）: {n}");
+    }
+    // 抽样留痕：逐条打印六维与五态，供人工复核口径（不影响写库）。
+    for s in scored.iter().take(cfg.sample) {
+        eprintln!(
+            "  sample {} -> {} T{} E{} A{} F{} P{} L{} Q20={} verdict={} reason={:?}",
+            s.claim_id,
+            s.target_uid,
+            s.t,
+            s.e,
+            s.a,
+            s.f,
+            s.p,
+            s.l,
+            5 * s.t + 5 * s.e + 3 * s.a + 3 * s.f + 2 * s.p + 2 * s.l,
+            s.verdict,
+            s.reason_code
+        );
+    }
+
+    if !cfg.apply {
+        eprintln!("[judge] dry-run；加 --apply 写本组输出库");
+        return Ok(());
+    }
+
+    write_rows(cfg, &scored)?;
+    Ok(())
+}
+
+/// 读 `卷域划分.tsv`（CSV：vol_no,vol_title,subsec_count,claim_count,domain_group），
+/// 取指定 domain_group 的卷与题名。题名可能含逗号，故按“首列 + 中段 + 末三列”解析。
+fn load_group_vols(root: &Path, group: u32) -> Result<(Vec<u32>, BTreeMap<u32, String>)> {
+    let path = root.join("05-卷册大纲").join("映射").join("卷域划分.tsv");
+    let text =
+        std::fs::read_to_string(&path).with_context(|| format!("读不到 {}", path.display()))?;
+    let mut vols = Vec::new();
+    let mut titles = BTreeMap::new();
+    for line in text.lines().skip(1) {
+        let line = line.trim();
+        if line.is_empty() {
+            continue;
+        }
+        let f: Vec<&str> = line.split(',').collect();
+        if f.len() < 5 {
+            continue;
+        }
+        let n = f.len();
+        let g: u32 = match f[n - 1].trim().parse() {
+            Ok(v) => v,
+            Err(_) => continue,
+        };
+        if g != group {
+            continue;
+        }
+        let vol: u32 = f[0]
+            .trim()
+            .parse()
+            .with_context(|| format!("卷号非法：{line}"))?;
+        let title = f[1..n - 3].join(",");
+        vols.push(vol);
+        titles.insert(vol, title);
+    }
+    vols.sort_unstable();
+    Ok((vols, titles))
+}
+
+/// 从 target_set 读本组卷的 active 子节：`path` 形如 `/18/1/1/1`，首段为卷号。
+fn load_subsecs(audit_db: &Path, vols: &[u32]) -> Result<Vec<(String, u32, String)>> {
+    let in_list = vols
+        .iter()
+        .map(|v| v.to_string())
+        .collect::<Vec<_>>()
+        .join(",");
+    let sql = format!(
+        "SELECT target_uid, path, title FROM target_set \
+         WHERE level='subsec' AND status='active' \
+           AND CAST(split_part(path,'/',2) AS INTEGER) IN ({in_list})"
+    );
+    let rows = duck::query_rows(audit_db, &sql)?;
+    let mut out = Vec::with_capacity(rows.len());
+    for r in &rows {
+        let uid = r
+            .get("target_uid")
+            .and_then(Value::as_str)
+            .unwrap_or("")
+            .to_string();
+        let path = r.get("path").and_then(Value::as_str).unwrap_or("");
+        let title = r
+            .get("title")
+            .and_then(Value::as_str)
+            .unwrap_or("")
+            .to_string();
+        let vol: u32 = path
+            .split('/')
+            .nth(1)
+            .and_then(|s| s.parse().ok())
+            .unwrap_or(0);
+        if uid.is_empty() || vol == 0 {
+            continue;
+        }
+        out.push((uid, vol, title));
+    }
+    Ok(out)
+}
+
+/// 每卷的子节术语索引：term -> 子节 uid 集合。
+type SubsecIndex = HashMap<u32, HashMap<String, BTreeSet<String>>>;
+
+fn build_subsec_index(subsecs: &[(String, u32, String)]) -> SubsecIndex {
+    let mut idx: SubsecIndex = HashMap::new();
+    for (uid, vol, title) in subsecs {
+        let terms = extract_terms(title);
+        let vol_idx = idx.entry(*vol).or_default();
+        for t in terms {
+            vol_idx.entry(t).or_default().insert(uid.clone());
+        }
+    }
+    idx
+}
+
+/// 候选 SQL：ATTACH claim 库（只读）与 audit 库（只读），聚合证据特征。
+fn load_candidates(cfg: &JudgeCfg, vols: &[u32]) -> Result<Vec<Value>> {
+    let vol_uids = vols
+        .iter()
+        .map(|v| duck::quote_literal(&format!("V-{v:03}")))
+        .collect::<Vec<_>>()
+        .join(",");
+    let mut kw_values = String::new();
+    for (vol, kw, w) in VOL_KW {
+        if !vols.contains(vol) {
+            continue;
+        }
+        if !kw_values.is_empty() {
+            kw_values.push(',');
+        }
+        kw_values.push_str(&format!("({vol},{},{w})", duck::quote_literal(kw)));
+    }
+    if kw_values.is_empty() {
+        bail!("本组卷无强特征词，无法路由候选池");
+    }
+    let sql = format!(
+        r#"
+ATTACH {claim_db} AS hc (READ_ONLY);
+CREATE TEMP TABLE vkw(vol INT, kw VARCHAR, w DOUBLE);
+INSERT INTO vkw VALUES {kw_values};
+CREATE TEMP TABLE cand AS
+  SELECT s.claim_id, s.target_uid AS cur_uid, s.verdict AS v0
+  FROM slot_assignment s
+  WHERE s.verdict='NEEDS_COMPLETION' AND s.target_uid IN ({vol_uids})
+  UNION
+  SELECT s.claim_id, '' AS cur_uid, s.verdict AS v0
+  FROM slot_assignment s
+  JOIN hc.claim c ON c.claim_id = s.claim_id
+  WHERE s.verdict='UNDECIDED'
+    AND EXISTS (
+      SELECT 1 FROM vkw k
+      WHERE lower(coalesce(c.claim_text,'')) LIKE '%' || k.kw || '%'
+    );
+SELECT
+  c.claim_id, cand.cur_uid, cand.v0,
+  coalesce(c.claim_text,'') AS claim_text,
+  coalesce(c.claim_type,'') AS claim_type,
+  coalesce(c.evidence_level,'') AS evidence_level,
+  coalesce(c.status,'') AS status,
+  c.time_start, c.date_display, c.controversy_id, c.quality_note,
+  coalesce(max(CASE ce.strength
+             WHEN 'decisive' THEN 5 WHEN 'direct' THEN 5 WHEN 'strong' THEN 4
+             WHEN 'moderate' THEN 3 WHEN 'contextual' THEN 3
+             WHEN 'weak' THEN 2 ELSE 0 END),0) AS strength,
+  coalesce(max(CASE WHEN e.quote IS NOT NULL AND length(e.quote)>0 THEN 1 ELSE 0 END),0) AS has_quote,
+  coalesce(max(CASE WHEN rs.source_db IS NOT NULL AND rs.local_pk IS NOT NULL THEN 1 ELSE 0 END),0) AS has_key,
+  coalesce(max(CASE WHEN rs.text_hash IS NOT NULL AND length(rs.text_hash)>0 THEN 1 ELSE 0 END),0) AS has_hash,
+  coalesce(max(CASE WHEN rs.first_hand THEN 1 ELSE 0 END),0) AS first_hand,
+  coalesce(max(CASE WHEN rs.title IS NOT NULL AND length(rs.title)>0 THEN 1 ELSE 0 END),0) AS has_title,
+  coalesce(max(CASE WHEN rs.author IS NOT NULL AND length(rs.author)>0 THEN 1 ELSE 0 END),0) AS has_author,
+  coalesce(max(CASE WHEN e.anchor IS NOT NULL AND length(e.anchor)>0 THEN 1 ELSE 0 END),0) AS has_anchor
+FROM cand
+JOIN hc.claim c ON c.claim_id = cand.claim_id
+LEFT JOIN hc.claim_evidence ce ON ce.claim_id = c.claim_id
+LEFT JOIN hc.evidence e ON e.evidence_id = ce.evidence_id
+LEFT JOIN hc.raw_source rs ON rs.source_id = e.source_id
+GROUP BY c.claim_id, cand.cur_uid, cand.v0, c.claim_text, c.claim_type,
+         c.evidence_level, c.status, c.time_start, c.date_display,
+         c.controversy_id, c.quality_note
+ORDER BY c.claim_id
+"#,
+        claim_db = duck::quote_literal(&cfg.claim_db.to_string_lossy()),
+    );
+    duck::query_rows_script(&cfg.audit_db, &sql)
+}
+
+fn parse_feat(r: &Value) -> Result<Feat> {
+    let s = |k: &str| r.get(k).and_then(Value::as_str).map(str::to_string);
+    // SQL 聚合把布尔以 0/1 整数输出，故 bool 与整数两种形态都接受。
+    let b = |k: &str| {
+        r.get(k)
+            .map(|v| v.as_bool().unwrap_or_else(|| v.as_i64().unwrap_or(0) != 0))
+            .unwrap_or(false)
+    };
+    let i = |k: &str| r.get(k).and_then(Value::as_i64).unwrap_or(0) as i32;
+    Ok(Feat {
+        claim_id: s("claim_id").context("缺 claim_id")?,
+        cur_uid: s("cur_uid").unwrap_or_default(),
+        v0_verdict: s("v0").unwrap_or_default(),
+        claim_text: s("claim_text").unwrap_or_default(),
+        claim_type: s("claim_type").unwrap_or_default(),
+        evidence_level: s("evidence_level").unwrap_or_default(),
+        status: s("status").unwrap_or_default(),
+        time_start: s("time_start"),
+        date_display: s("date_display"),
+        controversy_id: s("controversy_id"),
+        quality_note: s("quality_note"),
+        strength: i("strength"),
+        has_quote: b("has_quote"),
+        has_key: b("has_key"),
+        has_hash: b("has_hash"),
+        first_hand: b("first_hand"),
+        has_title: b("has_title"),
+        has_author: b("has_author"),
+        has_anchor: b("has_anchor"),
+    })
+}
+
+/// 六维评分＋五态判定。返回 None 表示不入本组（候选池未达路由阈值）。
+fn score_one(
+    f: &Feat,
+    vols: &[u32],
+    vol_titles: &BTreeMap<u32, String>,
+    subsec_index: &SubsecIndex,
+) -> Option<Scored> {
+    let text_l = f.claim_text.to_lowercase();
+
+    // 1) 定卷：已归卷沿用；候选池按强特征词加权取最高。
+    let (vol, match_score, strong) = if !f.cur_uid.is_empty() {
+        let vol = vol_of_uid(&f.cur_uid).filter(|v| vols.contains(v))?;
+        let (w, kw_hit) = best_kw(&text_l, vol);
+        (vol, w.max(0.30), kw_hit)
+    } else {
+        let mut best: Option<(u32, f64, bool)> = None;
+        for &v in vols {
+            let (w, kw_hit) = best_kw(&text_l, v);
+            if best.as_ref().is_none_or(|b| w > b.1) {
+                best = Some((v, w, kw_hit));
+            }
+        }
+        let (v, w, kw_hit) = best?;
+        if w < ROUTE_MIN_W {
+            return None; // 不入本组
+        }
+        (v, w, kw_hit)
+    };
+    let _ = vol_titles;
+
+    // 2) T 主题相符
+    let t = if strong {
+        5
+    } else if match_score >= 0.60 {
+        4
+    } else if match_score >= 0.45 {
+        3
+    } else {
+        2
+    };
+
+    // 3) E 证据充分：强度 × 等级上限 × 引文门
+    let level_cap = match f.evidence_level.as_str() {
+        "L1" => 5,
+        "L2" | "L3" | "L4" => 4,
+        "L5" => 3,
+        _ => 3,
+    };
+    let strength_score = f.strength.clamp(0, 5); // SQL 已折算为 0—5
+    let mut e = if strength_score == 0 {
+        if f.has_quote { 2 } else { 1 }
+    } else {
+        strength_score.min(level_cap)
+    };
+    if !f.has_quote {
+        e = e.min(3);
+    }
+
+    // 4) A 史实准确：以既有复核状态为代理（机器不能判真伪，故标注预核）
+    let a = if f.status == "rejected" {
+        2
+    } else if f.status == "supported" && f.controversy_id.is_none() && !has_doubt(&f.quality_note) {
+        4
+    } else {
+        3
+    };
+
+    // 5) F 格式合规（U-02：完整五字段方可 ≥4）
+    let f1_text = f.claim_text.chars().count() >= 20;
+    let f2_evidence = f.has_quote;
+    let f3_context = f.time_start.is_some() || f.date_display.is_some();
+    let f4_analysis = matches!(
+        f.claim_type.as_str(),
+        "INTERPRETATION"
+            | "COMPARISON"
+            | "CONTROVERSY"
+            | "CAUSAL_CLAIM"
+            | "ORIGIN_CLAIM"
+            | "MOTIVATION"
+            | "FIRST_APPEARANCE"
+    ) || f.controversy_id.is_some()
+        || f.quality_note.is_some();
+    let f5_citation = (f.has_title && f.has_author) || f.has_anchor;
+    let fields = [f1_text, f2_evidence, f3_context, f4_analysis, f5_citation]
+        .iter()
+        .filter(|b| **b)
+        .count();
+    let fm = match fields {
+        5 => 4, // 五字段齐备；术语微差留待校对，不拔高到 5
+        4 => 3,
+        3 => 2,
+        _ => 1,
+    };
+
+    // 6) P 溯源完整
+    let p = if f.has_key && f.has_hash && f.first_hand {
+        5
+    } else if f.has_key && f.has_hash {
+        4
+    } else if f.has_key {
+        3
+    } else if f.strength > 0 {
+        2
+    } else {
+        1
+    };
+
+    // 7) L 可填充：子节标题术语重合度（附最优子节 uid，供 L=5 直接落位）
+    let (l, best_subsec) = match_subsec(&f.claim_text, vol, subsec_index);
+
+    // 8) 五态守序链（quality-rubric §四）
+    let q20 = 5 * t + 5 * e + 3 * a + 3 * fm + 2 * p + 2 * l;
+    let (verdict, reason) = if t < 3 || l < 3 || a < 2 {
+        (
+            "REJECTED",
+            Some(if a < 2 {
+                "CORRECT_ACCURACY"
+            } else {
+                "OUT_OF_SCOPE"
+            }),
+        )
+    } else if t >= 4 && e >= 4 && a >= 4 && fm >= 4 && p >= 4 && l == 5 && q20 >= 80 {
+        ("QUALIFIED", None)
+    } else if t >= 4 && l >= 4 && (e < 4 || p < 4) {
+        (
+            "NEEDS_EVIDENCE",
+            Some(if p < 4 {
+                "REPAIR_PROVENANCE"
+            } else {
+                "COMPLETE_CITATION"
+            }),
+        )
+    } else if l == 3 {
+        ("UNDECIDED", Some("SPLIT_TARGET"))
+    } else {
+        let rc = if fm < 4 {
+            "COMPLETE_FIELDS"
+        } else if a < 4 {
+            "CORRECT_ACCURACY"
+        } else {
+            "COMPLETE_FIELDS"
+        };
+        ("NEEDS_COMPLETION", Some(rc))
+    };
+
+    // L=5 时直接落到唯一子节 uid；否则留在卷级，待补全阶段细化。
+    let target_uid = if l == 5 {
+        best_subsec.unwrap_or_else(|| format!("V-{vol:03}"))
+    } else if f.cur_uid.is_empty() {
+        format!("V-{vol:03}")
+    } else {
+        f.cur_uid.clone()
+    };
+
+    Some(Scored {
+        claim_id: f.claim_id.clone(),
+        target_uid,
+        vol,
+        match_score: match_score.clamp(0.0, 1.0),
+        t,
+        e,
+        a,
+        f: fm,
+        p,
+        l,
+        verdict,
+        reason_code: reason,
+    })
+}
+
+fn has_doubt(note: &Option<String>) -> bool {
+    note.as_deref().map(|s| s.contains("存疑")).unwrap_or(false)
+}
+
+/// 卷号解析：`V-018` -> 18。
+fn vol_of_uid(uid: &str) -> Option<u32> {
+    uid.strip_prefix("V-").and_then(|s| s.parse().ok())
+}
+
+/// 某卷最强特征词命中：返回 (最高权重, 是否专名级 ≥0.8)。
+fn best_kw(text_l: &str, vol: u32) -> (f64, bool) {
+    let mut best = 0.0f64;
+    for (v, kw, w) in VOL_KW {
+        if *v == vol && text_l.contains(kw) && *w > best {
+            best = *w;
+        }
+    }
+    (best, best >= 0.8)
+}
+
+/// 子节匹配：以 claim 术语与子节标题术语的重合计分，返回 (L 值, 最优子节 uid)。
+fn match_subsec(text: &str, vol: u32, idx: &SubsecIndex) -> (i32, Option<String>) {
+    let Some(vol_idx) = idx.get(&vol) else {
+        return (4, None);
+    };
+    let terms = extract_terms(text);
+    if terms.is_empty() {
+        return (4, None);
+    }
+    let mut score: HashMap<&str, i32> = HashMap::new();
+    for term in &terms {
+        if let Some(uids) = vol_idx.get(term) {
+            let w = if term.is_ascii() { 2 } else { 1 };
+            for uid in uids {
+                *score.entry(uid.as_str()).or_default() += w;
+            }
+        }
+    }
+    if score.is_empty() {
+        return (4, None); // 定卷但未定子节
+    }
+    let mut vals: Vec<i32> = score.values().copied().collect();
+    vals.sort_unstable_by(|a, b| b.cmp(a));
+    let top = vals[0];
+    let ties = vals.iter().filter(|v| **v == top).count();
+    let best_uid = score
+        .iter()
+        .find(|(_, v)| **v == top)
+        .map(|(k, _)| (*k).to_string());
+    if top >= 2 && ties == 1 {
+        (5, best_uid)
+    } else if top >= 1 && ties == 1 {
+        (4, best_uid)
+    } else if top >= 1 && ties <= 3 {
+        (3, None)
+    } else {
+        (4, None)
+    }
+}
+
+/// 术语抽取：ASCII 词（长度≥2，权重高）+ 中文二元组（过滤停用字）。
+fn extract_terms(text: &str) -> BTreeSet<String> {
+    let mut out = BTreeSet::new();
+    let lower = text.to_lowercase();
+    // ASCII 词
+    let mut cur = String::new();
+    for ch in lower.chars() {
+        if ch.is_ascii_alphanumeric() || ch == '.' || ch == '+' || ch == '-' || ch == '_' {
+            cur.push(ch);
+        } else {
+            if cur.len() >= 2 && cur.chars().any(|c| c.is_ascii_alphabetic()) {
+                out.insert(cur.clone());
+            }
+            cur.clear();
+        }
+    }
+    if cur.len() >= 2 && cur.chars().any(|c| c.is_ascii_alphabetic()) {
+        out.insert(cur);
+    }
+    // 中文二元组
+    let chars: Vec<char> = text.chars().collect();
+    for i in 0..chars.len().saturating_sub(1) {
+        let a = chars[i];
+        let b = chars[i + 1];
+        if is_cjk(a) && is_cjk(b) {
+            let bg: String = [a, b].iter().collect();
+            if !bg.chars().any(|c| BIGRAM_STOP.contains(c)) {
+                out.insert(bg);
+            }
+        }
+    }
+    out
+}
+
+fn is_cjk(c: char) -> bool {
+    ('\u{4e00}'..='\u{9fff}').contains(&c)
+}
+
+/// 读输出库已判 claim_id（断点续跑）。
+fn load_done(out_db: &Path, group: u32) -> Result<HashSet<String>> {
+    if !out_db.exists() {
+        return Ok(HashSet::new());
+    }
+    let table = format!("slot_assignment_g{group}");
+    let sql = format!("SELECT claim_id FROM \"{table}\"");
+    match duck::query_rows(out_db, &sql) {
+        Ok(rows) => Ok(rows
+            .iter()
+            .filter_map(|r| {
+                r.get("claim_id")
+                    .and_then(Value::as_str)
+                    .map(str::to_string)
+            })
+            .collect()),
+        Err(_) => Ok(HashSet::new()), // 表尚未建
+    }
+}
+
+/// 写本组输出库：建表（同主表结构，表名加 `_g{N}`）＋按批插入。
+fn write_rows(cfg: &JudgeCfg, rows: &[Scored]) -> Result<()> {
+    let out_db = &cfg.out_db;
+    let table = format!("slot_assignment_g{}", cfg.group);
+    let ddl = format!(
+        r#"
+CREATE TABLE IF NOT EXISTS "{table}" (
+  claim_id        VARCHAR NOT NULL,
+  target_uid      VARCHAR NOT NULL,
+  match_score     DECIMAL(5,4) NOT NULL CHECK (match_score BETWEEN 0 AND 1),
+  t               INTEGER NOT NULL CHECK (t BETWEEN 0 AND 5),
+  e               INTEGER NOT NULL CHECK (e BETWEEN 0 AND 5),
+  a               INTEGER NOT NULL CHECK (a BETWEEN 0 AND 5),
+  f               INTEGER NOT NULL CHECK (f BETWEEN 0 AND 5),
+  p               INTEGER NOT NULL CHECK (p BETWEEN 0 AND 5),
+  l               INTEGER NOT NULL CHECK (l BETWEEN 0 AND 5),
+  verdict         VARCHAR NOT NULL CHECK (verdict IN ('QUALIFIED','NEEDS_EVIDENCE','NEEDS_COMPLETION','UNDECIDED','REJECTED')),
+  reason_code     VARCHAR,
+  criteria_ver    VARCHAR NOT NULL,
+  target_set_ver  VARCHAR NOT NULL,
+  judge_ver       VARCHAR NOT NULL,
+  batch           VARCHAR NOT NULL,
+  reviewer_a      VARCHAR NOT NULL,
+  reviewer_b      VARCHAR NOT NULL,
+  adjudicator     VARCHAR,
+  judged_at       TIMESTAMP NOT NULL,
+  PRIMARY KEY (claim_id, target_uid, batch)
+);
+CREATE INDEX IF NOT EXISTS idx_{table}_verdict ON "{table}" (verdict);
+CREATE INDEX IF NOT EXISTS idx_{table}_target  ON "{table}" (target_uid);
+"#
+    );
+    duck::run_sql_db(out_db, &ddl)?;
+    if rows.is_empty() {
+        eprintln!("[judge] 建表完成，本轮无行可写 -> {}", out_db.display());
+        return Ok(());
+    }
+
+    let now = chrono::Local::now().format("%Y-%m-%d %H:%M:%S").to_string();
+    let mut values = String::new();
+    for r in rows {
+        if !values.is_empty() {
+            values.push(',');
+        }
+        values.push_str(&format!(
+            "({},{},{:.4},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{})",
+            duck::quote_literal(&r.claim_id),
+            duck::quote_literal(&r.target_uid),
+            r.match_score,
+            r.t,
+            r.e,
+            r.a,
+            r.f,
+            r.p,
+            r.l,
+            duck::quote_literal(r.verdict),
+            r.reason_code
+                .map(duck::quote_literal)
+                .unwrap_or_else(|| "NULL".into()),
+            duck::quote_literal(CRITERIA_VER),
+            duck::quote_literal(TARGET_SET_VER),
+            duck::quote_literal(JUDGE_VER),
+            duck::quote_literal(&cfg.batch),
+            duck::quote_literal("claimaudit-judge-v1"),
+            duck::quote_literal("machine-pending-human"),
+            "NULL",
+            duck::quote_literal(&now),
+        ));
+    }
+    let sql = format!(
+        "INSERT OR REPLACE INTO \"{table}\" \
+         (claim_id,target_uid,match_score,t,e,a,f,p,l,verdict,reason_code,\
+          criteria_ver,target_set_ver,judge_ver,batch,reviewer_a,reviewer_b,adjudicator,judged_at) \
+         VALUES {values};"
+    );
+    duck::run_sql_db(out_db, &sql)?;
+    eprintln!(
+        "[judge] 写入 {table} {} 行 -> {}",
+        rows.len(),
+        out_db.display()
+    );
+    Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn vol_uid_parse() {
+        assert_eq!(vol_of_uid("V-018"), Some(18));
+        assert_eq!(vol_of_uid(""), None);
+        assert_eq!(vol_of_uid("SS-1"), None);
+    }
+
+    #[test]
+    fn terms_ascii_and_cjk() {
+        let t = extract_terms("FreeBSD 4.4BSD 的分裂与 Torvalds");
+        assert!(t.contains("freebsd"));
+        assert!(t.contains("4.4bsd"));
+        assert!(t.contains("torvalds"));
+        assert!(t.contains("分裂"));
+    }
+
+    #[test]
+    fn group_csv_with_comma_title() {
+        // 题名含逗号时仍按末三列解析
+        let line = "1,自由与必然, 从图灵机到 UNIX,370,0,5";
+        let f: Vec<&str> = line.split(',').collect();
+        let n = f.len();
+        assert_eq!(f[n - 1], "5");
+        assert_eq!(f[1..n - 3].join(","), "自由与必然, 从图灵机到 UNIX");
+    }
+}

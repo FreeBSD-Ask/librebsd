@@ -10,6 +10,7 @@ use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
 mod duck;
+mod judge;
 
 #[derive(Parser)]
 #[command(
@@ -36,11 +37,29 @@ enum Commands {
         #[arg(long = "out")]
         out: Option<PathBuf>,
     },
-    /// 落位判定（T116：元数据路由→语义精化）：claim→卷/节归卷
+    /// 落位判定（T301：六维五态精判）→ 写本组输出库 slot_assignment_g{N}
     Judge {
+        /// 卷域组号（卷域划分.tsv 的 domain_group，2—11）
+        #[arg(long, default_value_t = 2)]
+        group: u32,
         /// 批次标签
         #[arg(long)]
         batch: Option<String>,
+        /// 单批上限（建议 ≤2000）
+        #[arg(long, default_value_t = 2000)]
+        limit: usize,
+        /// 本组输出库；缺省 04-现代研究文献/historical_claims_audit_g{N}.duckdb
+        #[arg(long = "out-db")]
+        out_db: Option<PathBuf>,
+        /// 目标库（读 target_set）；缺省独立库
+        #[arg(long = "audit-db")]
+        audit_db: Option<PathBuf>,
+        /// claim 库；缺省 historical_claims.duckdb
+        #[arg(long = "claim-db")]
+        claim_db: Option<PathBuf>,
+        /// 抽样打印条数（逐条六维与五态，供口径复核）
+        #[arg(long, default_value_t = 0)]
+        sample: usize,
     },
     /// 原始库哈希对账（T303）
     Reconcile {
@@ -97,7 +116,41 @@ fn run(cli: Cli) -> Result<()> {
     eprintln!("[claimaudit] root={} mode={mode}", root.display());
     match cli.cmd {
         Commands::Targets { out } => cmd_targets(&root, out.as_deref(), cli.apply),
-        Commands::Judge { batch } => cmd_stub("judge", batch.as_deref(), cli.apply),
+        Commands::Judge {
+            group,
+            batch,
+            limit,
+            out_db,
+            audit_db,
+            claim_db,
+            sample,
+        } => {
+            let audit = audit_db.map(|p| p.to_path_buf()).unwrap_or_else(|| {
+                root.join("04-现代研究文献")
+                    .join("historical_claims_audit.duckdb")
+            });
+            let claim = claim_db.map(|p| p.to_path_buf()).unwrap_or_else(|| {
+                root.join("04-现代研究文献")
+                    .join("historical_claims.duckdb")
+            });
+            let out = out_db.map(|p| p.to_path_buf()).unwrap_or_else(|| {
+                root.join("04-现代研究文献")
+                    .join(format!("historical_claims_audit_g{group}.duckdb"))
+            });
+            let batch = batch.unwrap_or_else(|| format!("008-{group}-b001"));
+            let cfg = judge::JudgeCfg {
+                root: root.clone(),
+                group,
+                batch,
+                limit,
+                out_db: out,
+                audit_db: audit,
+                claim_db: claim,
+                apply: cli.apply,
+                sample,
+            };
+            judge::run(&cfg)
+        }
         Commands::Reconcile { batch } => cmd_stub("reconcile", batch.as_deref(), cli.apply),
         Commands::Link { batch } => cmd_stub("link", batch.as_deref(), cli.apply),
         Commands::Normalize => cmd_stub("normalize", None, cli.apply),

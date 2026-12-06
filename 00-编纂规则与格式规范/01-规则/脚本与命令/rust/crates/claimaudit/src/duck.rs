@@ -68,6 +68,40 @@ pub fn query_rows(db: &Path, sql: &str) -> Result<Vec<Value>> {
     Ok(parsed.as_array().cloned().unwrap_or_default())
 }
 
+/// 执行多语句脚本（stdin），返回最后一条 SELECT 的 JSON 行。
+/// 用于需要 ATTACH／TEMP TABLE 的复杂查询；非 SELECT 语句不产生结果集。
+pub fn query_rows_script(db: &Path, sql: &str) -> Result<Vec<Value>> {
+    let mut child = Command::new(cli_exe())
+        .arg(db)
+        .arg("-json")
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn()
+        .with_context(|| format!("无法执行 {}", cli_exe()))?;
+    child
+        .stdin
+        .as_mut()
+        .context("stdin 不可用")?
+        .write_all(sql.as_bytes())
+        .context("写入 SQL 失败")?;
+    let out = child.wait_with_output().context("等待 duckdb 失败")?;
+    if !out.status.success() {
+        bail!(
+            "duckdb 脚本执行失败（{}）：{}",
+            out.status,
+            String::from_utf8_lossy(&out.stderr)
+        );
+    }
+    let text = String::from_utf8_lossy(&out.stdout);
+    let trimmed = text.trim();
+    if trimmed.is_empty() {
+        return Ok(Vec::new());
+    }
+    let parsed: Value = serde_json::from_str(trimmed).context("解析 duckdb JSON 输出失败")?;
+    Ok(parsed.as_array().cloned().unwrap_or_default())
+}
+
 /// SQL 字符串字面量转义（单引号加倍），供拼接参数值使用。
 pub fn quote_literal(text: &str) -> String {
     format!("'{}'", text.replace('\'', "''"))

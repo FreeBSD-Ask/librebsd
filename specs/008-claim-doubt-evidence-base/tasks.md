@@ -61,6 +61,7 @@
 > **执行顺序**：T317（5 候选）→T311（改题落账）→T312（装配门禁）→T301—T310（精判／疑库／对账／填充）→T313—T316（链接／复核／台账／回归）→T320—T325（互指／纠正／重评／疑库辅助／章批验收／组内对账）。**先改题后填充**，不得反转。
 
 - [ ] T301 本卷域 claim 精判：`claimaudit` 分批，双人独立六维五态，写 `slot_assignment`（FR-003、FR-017、NFR-010、NFR-011）
+  - **008-2 机判 v1 已跑（2026-12-06）**：`claimaudit judge --group 2`，12 236 条入 `slot_assignment_g2`；人工双盲签署未完成（`reviewer_b=machine-pending-human`）。口径见 `judge-engine-v1.md`。
 - [ ] T302 本卷域疑库：`doubts_to_resolve` 四态（保留／落位／关闭／不合格），写 `doubt_review_008`（FR-005）
 - [ ] T303 本卷域对账：`evidence.quote`／`text_hash` ↔ `raw_source` ↔ 本地原件行，差异四分类，写 `source_reconciliation`，E 回填（FR-008）
 - [ ] T304 旧卷号映射：本卷域涉 vol 1—24 者经 `mapping.duckdb`／reference 表归一，缺口留痕不猜（FR-007）
