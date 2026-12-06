@@ -20,6 +20,7 @@ mod audit_outline_landing;
 mod audit_rust_unsafe;
 mod audit_supplement_chain;
 mod audit_task_lifecycle;
+mod audit_title_consistency;
 mod audit_title_term_forms;
 mod backup;
 mod backup_outline;
@@ -805,6 +806,12 @@ enum Cmd {
     /// 任务强制审计、复核与轮替门禁（第三十二件；替代 audit_task_lifecycle.py；--selftest／--list／--root）
     AuditTaskLifecycle {
         /// 参数（原样透传：--selftest／--list／--root <路径>）
+        #[arg(allow_hyphen_values = true, num_args = 0..)]
+        args: Vec<String>,
+    },
+    /// 小节标题一致性与证据完整性门禁（第三十九件；替代 audit_title_consistency.py；--root／--json／--json-out／--selftest）
+    AuditTitleConsistency {
+        /// 参数（原样透传：--root <仓库根>／--json／--json-out <路径>／--selftest／--check）
         #[arg(allow_hyphen_values = true, num_args = 0..)]
         args: Vec<String>,
     },
@@ -1684,6 +1691,7 @@ fn run(cli: Cli) -> Result<ExitCode> {
         Cmd::AuditDataIntegrity { args } => audit_data_integrity::run(&root, &args),
         Cmd::AuditEngineeringPractice { args } => audit_engineering_practice::run(&root, &args),
         Cmd::AuditTaskLifecycle { args } => audit_task_lifecycle::run(&root, &args),
+        Cmd::AuditTitleConsistency { args } => audit_title_consistency::run(&root, &args),
         Cmd::AuditOutlineLanding { root: oroot, args } => {
             let mut passthrough = args;
             if let Some(p) = oroot {
@@ -1732,7 +1740,10 @@ fn main() -> ExitCode {
     // 之后的 `--root`／`--root=`，解析后回填本地参数，保持原脚本 CLI 语义。
     let mut argv: Vec<std::ffi::OsString> = std::env::args_os().collect();
     let mut outline_root: Option<std::path::PathBuf> = None;
-    if let Some(pos) = argv.iter().position(|a| a == "audit-outline-landing") {
+    if let Some(pos) = argv
+        .iter()
+        .position(|a| a == "audit-outline-landing" || a == "audit-title-consistency")
+    {
         let mut i = pos + 1;
         while i < argv.len() {
             let arg = argv[i].to_string_lossy().to_string();
@@ -1755,7 +1766,13 @@ fn main() -> ExitCode {
             let mut cli = Cli::parse_from(argv);
             if let Cmd::AuditOutlineLanding { root, .. } = &mut cli.cmd {
                 if root.is_none() {
-                    *root = outline_root;
+                    *root = outline_root.clone();
+                }
+            }
+            if let Cmd::AuditTitleConsistency { args } = &mut cli.cmd {
+                if let Some(p) = outline_root {
+                    args.insert(0, p.to_string_lossy().to_string());
+                    args.insert(0, "--root".to_string());
                 }
             }
             run(cli)

@@ -144,7 +144,7 @@
 
 1. `exceptions/V{NN}.tsv` 该行 `status` 由 `open` 改为 `supplemented`（补证成功）或 `unresolvable`（穷尽查证无果，应同时在 `doubts_standalone.duckdb` 登记 `resolution_status=open`）；并填 `resolution_kind`／`resolution_ref`／`resolution_claim_id`：doc_mine 记 `ref:<REF_ID>` 与 claim 号，row_mine 记块锚，exhausted 记 `doubts:<id>`，structure 记 approval 文号。
 2. 小节 YAML `status`：有块即 `filled`；穷尽无果改 `closed`＋`resolution_reason: unresolvable`；合并／退役改 `closed`＋`resolution_reason: merged`／`retired`（应结构工单）。不应把已决题留在 `skeleton`。
-3. 门禁：`dbtool audit-supplement-chain` D1—D6 全绿；`dbtool audit-outline-landing` L1—L19；`dbtool audit-subsection-design`；`audit_title_consistency.py`；卷级回归 `tests/volume_regression.mjs --vol V{NN}`。
+3. 门禁：`dbtool audit-supplement-chain` D1—D6 全绿；`dbtool audit-outline-landing` L1—L19；`dbtool audit-subsection-design`；`dbtool audit-title-consistency`；卷级回归 `tests/volume_regression.mjs --vol V{NN}`。
 4. 台账守恒：`exceptions` 行数批前批后相等（结构处置除外）；`open + claimed + supplemented + unresolvable = 原 open 总数`。
 
 ## 七、禁止项

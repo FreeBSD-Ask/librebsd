@@ -388,7 +388,7 @@ const REGISTRY: &[Entry] = &[
     },
     Entry {
         no: "第三十九件",
-        script: "00-编纂规则与格式规范/01-规则/脚本与命令/audit_title_consistency.py",
+        script: "00-编纂规则与格式规范/01-规则/脚本与命令/rust/crates/dbtool/src/audit_title_consistency.rs",
         kind: "门禁（小节标题一致性与证据完整性，独立计数）",
         object: "`映射/title-design` 与 `title-evidence` 台账：A 台账结构（id 唯一／层级对位／order 连续／status 枚举）／B 形态 T1–T7（名词短语下限、禁日期起头、禁转述动词、禁纯版本号、禁工序词、长度 8—40、年代括注）／C 字符 C1–C6（中英空格、直角引号、ASCII 句读、控制字符、空白与不可见字符、Port 术语）／D 语义下限（thesis 非空、层级一致、同节字数极差 ≤14、例外登记）／E 证据齐（字段枚举、每标题有证、id 不悬空）／F 四源覆盖（计数一致、≥2 源、专名／标准号／年代题 ≥3 源、单源题为 0）／G 重复题（同节、同卷）／H 批准一致（title.ok hash、approvals 行、已批卷无 draft）／I 例外（id 在册、枚举）；零态（无 V*.tsv）标 N/A 并 PASS；表头违约 exit 2",
         trigger: "标题台账任何写入后；每卷标题批呈审前；全量标题线推进期（2026-10-29 立，Task 3A.3）",
@@ -718,7 +718,7 @@ const STAGE_MAP: &[(&str, &str)] = &[
     ("sidecar_backup.rs", "G3,G4"),
     ("audit_outline_landing.rs", "G3,G4"),
     ("subsection_design.rs", "G3,G4"),
-    ("audit_title_consistency.py", "G3,G4"),
+    ("audit_title_consistency.rs", "G3,G4"),
     ("temp_residue.rs", "G3,G4"),
     ("task_spec_binding.rs", "G3,G4"),
     ("audit_title_term_forms.rs", "G3,G4"),

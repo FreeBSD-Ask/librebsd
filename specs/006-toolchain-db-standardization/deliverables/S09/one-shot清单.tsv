@@ -1,12 +1,23 @@
 path	ext	bytes	as_of	date_asof	date_source	age_days	ttl	tracked	purpose
 script/008_build_audit_db.sql	.sql	7452	2026-12-06	2026-12-06	content	0	fresh	false	
+script/008_g10_init_group_db.sql	.sql	3803	2026-12-06	2026-12-06	content	0	fresh	false	
+script/008_g3_pilot_export.sql	.sql	2456	2026-12-06	2026-12-06	content	0	fresh	false	
+script/008_g4_group_tables.sql	.sql	2677	2026-12-06	2026-12-06	content	0	fresh	false	
+script/008_g4_init_group_db.sql	.sql	3777	2026-12-06	2026-12-06	content	0	fresh	false	
+script/008_g4_pilot_export.sql	.sql	3500	2026-12-06	2026-12-06	content	0	fresh	false	
+script/008_g8_init_group_db.sql	.sql	3912	2026-12-06	2026-12-06	content	0	fresh	false	
+script/008_g8_pilot_export.sql	.sql	3283	2026-12-06	2026-12-06	content	0	fresh	false	
 script/008_identity_criteria.sql	.sql	1753	2026-12-06	2026-12-06	content	0	fresh	false	
 script/008_import_target_set.sql	.sql	579	2026-12-06	2026-12-06	mtime-suspect	-1	unknown	false	
 script/008_judge_load.sql	.sql	2661	2026-12-06	2026-12-06	content	0	fresh	false	
 script/008_judge_probe.sql	.sql	1682	2026-12-06	2026-12-06	mtime-suspect	-1	unknown	false	
 script/008_register.py	.py	1365	2026-12-06	2026-12-06	content	0	fresh	false	T106 登记：将 historical_claims_audit 追加/更新到 folder_db_registry.csv（临时脚本，不入库）。
 script/008_schema_meta.sql	.sql	907	2026-12-06	2026-12-06	content	0	fresh	false	
+script/_008_7_init_g7.sql	.sql	4378	2026-12-06	2026-12-06	mtime-suspect	-1	unknown	false	
+script/_008_7_queue.py	.py	2553	2026-12-06	2026-12-06	mtime-suspect	-1	unknown	false	008-7 卷域综合组：卷/章队列与基线清点（只读临时脚本，不入库）。
+script/_008_7_retrieval_proto.py	.py	6484	2026-12-06	2026-12-06	mtime-suspect	-1	unknown	false	T301 候选检索原型 v3（只读临时脚本，不入库）。
 script/_008_alloy_summary.py	.py	2634	2026-12-06	2026-12-02	mtime-suspect	-1	unknown	false	一次性汇总 Alloy 收据（008 公理化计算）。临时工具：script/ 不入库。
+script/_008_g10_adjudicate.py	.py	3597	2026-12-06	2026-12-06	mtime-suspect	-1	unknown	false	008-10 T301 试点批裁决辅助（临时脚本，不入库）。
 script/_e6_inspect2.py	.py	1229	2026-12-06	2026-12-03	mtime-suspect	-1	unknown	false	E6 只读检查 2：fields 内容、当前 3 列样例命中、约束。
 script/_e6_inspect3.py	.py	1157	2026-12-06	2026-12-03	mtime-suspect	-1	unknown	false	诊断 FTS 字段限定语义（当前 3 列）。
 script/_e6_rebuild_fts.py	.py	4666	2026-12-06	2026-12-05	mtime-suspect	-1	unknown	false	E6 重建 linux_mail_core FTS 为四列（补 body）。
@@ -15,6 +26,8 @@ script/_review_core.py	.py	3041	2026-12-06	2026-12-06	mtime-suspect	-1	unknown	f
 script/_review_fts.py	.py	2467	2026-12-06	2026-12-06	mtime-suspect	-1	unknown	false	007 复核｜FTS 存在性 + §9.5 关键列类型（只读）。小库跑样例命中，linux 只查 metadata。临时脚本不入库。
 script/_review_ra.py	.py	2669	2026-12-06	2026-12-06	mtime-suspect	-1	unknown	false	007 已完成部分全量复核｜registry + 归档（只读）。临时脚本，不入库。
 script/_review_t17.py	.py	3535	2026-12-06	2026-09-24	content	73	stale	false	007 已完成部分全量复核｜数据库重构 T1-T17 产物（只读、串行低内存）。临时脚本不入库。
+script/_tmp_check_v01c1.py	.py	1296	2026-12-06	2026-12-06	mtime-suspect	-1	unknown	false	
+script/_tmp_fix_sel_v01c1.py	.py	1533	2026-12-06	2026-12-06	mtime-suspect	-1	unknown	false	
 script/backup_cleanup_20261202.py	.py	3480	2026-12-06	2026-12-02	filename	4	fresh	false	12-数据库备份 标准档清理（2026-12-02，ykla 明示）。
 script/changelog_3752.sql	.sql	1686	2026-12-06	2026-12-02	content	4	fresh	false	
 script/changelog_3753.sql	.sql	1405	2026-12-06	2026-12-02	content	4	fresh	false	

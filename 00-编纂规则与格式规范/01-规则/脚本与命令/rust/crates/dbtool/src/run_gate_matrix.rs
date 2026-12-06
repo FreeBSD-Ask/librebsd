@@ -128,7 +128,7 @@ G5|outline_landing|db|audit-outline-landing|repo|900
 G5|anchor_resolution|db|anchors|repo|480
 G5|evidence_labels|db|evidence-labels|repo|900
 G5|subsection_design|db|audit-subsection-design|repo|480
-G5|title_consistency|py|audit_title_consistency.py --check|repo|480
+G5|title_consistency|db|audit-title-consistency --check|repo|480
 G5|title_term_forms|db|audit-title-term-forms|repo|480
 G5|disk_terminology|db|audit-disk-terminology|repo|900
 G6|db_health|db|db-report|repo|480

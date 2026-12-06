@@ -113,7 +113,7 @@ jobs:
           python "$GATES/audit_page_assets.py"
           python "$GATES/audit_server_contract.py"
           "$DBTOOL" audit-page-version-bump
-          python "$GATES/audit_title_consistency.py"
+          "$DBTOOL" audit-title-consistency --check
           # 第四十一件（标题术语形态）已由 dbtool 子命令承载（2026-12-02 批 41 退役）
           "$DBTOOL" audit-title-term-forms
           # 2026-11-06（ADR-0020）四级新增：装配漂移自证／小节设计台账一致性（第三十八件，
