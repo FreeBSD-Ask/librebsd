@@ -53,6 +53,7 @@ mod lock;
 mod longline_status;
 mod md_bold_spacing;
 mod md_quote_glyphs;
+mod merge_subsections;
 mod migrate;
 mod mirror_ingest;
 mod note_xref;
@@ -821,6 +822,12 @@ enum Cmd {
     /// 页面资产层完整性门禁（第九件；替代 audit_page_assets.py；--root <树根>／--selftest）
     AuditPageAssets {
         /// 参数（原样透传：--root <树根>／--selftest）
+        #[arg(allow_hyphen_values = true, num_args = 0..)]
+        args: Vec<String>,
+    },
+    /// outline.txt 第四级小节行合并器（ADR-0020 唯一写者；替代 merge_subsections.py；--check／--write／--vols／--strict／--selftest）
+    MergeSubsections {
+        /// 参数（原样透传：--root <大纲根>／--check／--write／--vols／--strict／--selftest）
         #[arg(allow_hyphen_values = true, num_args = 0..)]
         args: Vec<String>,
     },
@@ -1717,6 +1724,7 @@ fn run(cli: Cli) -> Result<ExitCode> {
         Cmd::AuditIndexStructure { args } => audit_index_structure::run(&root, &args),
         Cmd::AuditPageAssets { args } => audit_page_assets::run(&root, &args),
         Cmd::AuditServerContract { args } => audit_server_contract::run(&root, &args),
+        Cmd::MergeSubsections { args } => merge_subsections::run(&root, &args),
         Cmd::AuditOutlineLanding { root: oroot, args } => {
             let mut passthrough = args;
             if let Some(p) = oroot {
@@ -1766,7 +1774,10 @@ fn main() -> ExitCode {
     let mut argv: Vec<std::ffi::OsString> = std::env::args_os().collect();
     let mut outline_root: Option<std::path::PathBuf> = None;
     if let Some(pos) = argv.iter().position(|a| {
-        a == "audit-outline-landing" || a == "audit-title-consistency" || a == "audit-page-assets"
+        a == "audit-outline-landing"
+            || a == "audit-title-consistency"
+            || a == "audit-page-assets"
+            || a == "merge-subsections"
     }) {
         let mut i = pos + 1;
         while i < argv.len() {
@@ -1800,6 +1811,12 @@ fn main() -> ExitCode {
                 }
             }
             if let Cmd::AuditPageAssets { args } = &mut cli.cmd {
+                if let Some(ref p) = outline_root {
+                    args.insert(0, p.to_string_lossy().to_string());
+                    args.insert(0, "--root".to_string());
+                }
+            }
+            if let Cmd::MergeSubsections { args } = &mut cli.cmd {
                 if let Some(ref p) = outline_root {
                     args.insert(0, p.to_string_lossy().to_string());
                     args.insert(0, "--root".to_string());

@@ -122,7 +122,7 @@ jobs:
           "$DBTOOL" assemble-index --check
           # 第三十八件已由 dbtool 子命令承载（批 41 退役 Python 入口）
           "$DBTOOL" audit-subsection-design
-          python "$GATES/merge_subsections.py" --check
+          "$DBTOOL" merge-subsections --check
 
       - name: 守卫、锚与交叉引用层门禁
         id: g3

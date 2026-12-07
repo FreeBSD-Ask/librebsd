@@ -550,7 +550,7 @@ const REGISTRY: &[Entry] = &[
     },
     Entry {
         no: "—",
-        script: "00-编纂规则与格式规范/01-规则/脚本与命令/merge_subsections.py",
+        script: "00-编纂规则与格式规范/01-规则/脚本与命令/rust/crates/dbtool/src/merge_subsections.rs",
         kind: "四级行合并器（outline.txt 小节行唯一写者，ADR-0020）",
         object: "把 `映射/design/fragments/V{NN}.tsv` 按卷序合并进 `目录/data/outline.txt`：复合键 V/C/S/P 卷章状态机定位（裸节号跨卷重复 74 次干执行实证）、放行条件＝`title.ok` 且 `ledger_sha256` 与当前台账文件字节 sha256 一致（与第三十九件 H1 同算法；台账变动即拒绝）、幂等（fragment 为真值：同键更新／缺键插入／fragment 外删除）、--check 默认 dry-run／--write 落盘（UTF-8 无 BOM、LF）／--strict 拒绝卷 exit 1；fragment 表头契约缺列 exit 2",
         trigger: "卷批标题批准后（合并标题与空骨架行）；Task 8 每卷批；outline.txt 四级行任何写入只许走本器（2026-11-06 立，Task 5.4b）",
@@ -686,7 +686,7 @@ const STAGE_MAP: &[(&str, &str)] = &[
     ("audit_index_structure.rs", "G4"),
     ("assemble_index.rs", "G3,G4"),
     ("outline_writer.py", "G3,G4"),
-    ("merge_subsections.py", "G3,G4"),
+    ("merge_subsections.rs", "G3,G4"),
     ("outline_registry.py", "G3"),
     ("oaa_remap_claims.py", "G3"),
     ("audit_page_assets.rs", "G4"),
