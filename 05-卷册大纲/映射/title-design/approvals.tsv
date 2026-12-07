@@ -675,4 +675,9 @@ title	V35	156	11a4f22b5374cd8b8ddd7cb4f72fe629cb975f826514d7aa8450ad8b4b1a5c23	y
 title	V75	579	27a548fb84c00b9f12499716bee8d6d453e2030787648606639b89740bc19af6	ykla	2026-12-07	008-4 T311 V75 第10章 63 题落账（五候选批 R1b0084V75C10；status=final；status_pre008 存原 final；supersedes 见 ok 文件）
 title	V35	156	8cb734228324121deb2fda72d0d3e57934e0f19db23b6ca5ace39bffcc925b1e	ykla	2026-12-07	008-5 T311 V35 第3章 66 题落账（五候选 batch R32b0085V35C3；status=final；status_pre008 存原 final）（supersedes 11a4f22b5374）
 title	V75	579	d6b9e39c35f242f6c41b90b724aa0a4f7ddf06c37b4a0cb10845fb8610f583b1	ykla	2026-12-07	008-4 T311 V75 第11章 40 题落账（五候选批 R1b0084V75C11；status=final；status_pre008 存原 final；supersedes 见 ok 文件）
-title	V56	187	38a2967940cd7744f88a01bedefb1d64af838c1d0b29e0dff6ff069ce416847d	ykla	2026-12-07	008-3 T311 V56 第1章 35 题落账（五候选 batch dg3-V56C1-20261207；status=final；status_pre008 存原 final）
+title	V75	579	f1b989ff85835ffa93b16a2143c17306bf6629976305fa5ddae1b46e31116a3e	ykla	2026-12-07	008-4 T311 V75 第12章 24 题落账（五候选批 R1b0084V75C12；status=final；status_pre008 存原 final；supersedes 见 ok 文件）
+title	V56	187	a4484d12d567a54eca6014e428de1cda6a0c6f09a12f119e07f34ee93fd8db20	ykla	2026-12-07	008-3 T311 V56 第1章 35 题落账（五候选 batch dg3-V56C1-20261207；status=final；status_pre008 存原 final；1.7.2 避依据尾簇）
+title	V50	103	6ac83d5ad85d90e750b174da3fe7c6bc93bd5bc8efedaa42c4753f5dc0fc407b	ykla	2026-12-07	008-5 T121 V50 整卷加 status_pre008 存原 final；第1章 status 置空待 T317（supersedes ac6827784f70）
+title	V50	103	18daff5292af4df61f21854d89d6aa3289101ab5f524c3c885b9659f4292647d	ykla	2026-12-07	008-5 T311 V50 第1章 25 题落账（五候选 batch R33b0085V50C1；status=final；status_pre008 存原 final）（supersedes 6ac83d5ad85d）
+title	V50	103	7b05ad8c2c5774298e295ad3cdd090072db6c973dd25336e5e41f3c9646df1e6	ykla	2026-12-07	008-5 T311 V50 第2章 18 题落账（五候选 batch R34b0085V50C2；status=final；status_pre008 存原 final）（supersedes 18daff5292af）
+title	V50	103	ce6e4f980fca705f30d5e379c4367a0dbf0b471bcbda12242a0a08a4448846a7	ykla	2026-12-07	008-5 T311 V50 第2章 18 题落账（五候选 batch R34b0085V50C2；status=final；status_pre008 存原 final）（supersedes 7b05ad8c2c57）
