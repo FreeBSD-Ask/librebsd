@@ -609,3 +609,10 @@ title	V01	370	6b0bf3ea523473a31ce380d349434f6427bf92a86435bb667b55045bea98a140	y
 title	V01	370	c9965e9475d82bf7d992f1e4029b4a7c44c67ac09799a8f45c8ab87bd60780f5	ykla	2026-12-07	008-5 T311 第3章落账订正（C8b：3.1.3 设计→构造、3.2.4 条件→约束、3.3.2 条件→支撑、3.3.5 条件→成型；status=final；supersedes 6b0bf3ea）
 title	V15	114	d4879fe465356b0132bab84870d6ddfca4ac635fab913ef94b68bc523a56a944	ykla	2026-12-07	008-2 T311 第1章 18 题落账（五候选 batch R1b0082V15C1；title→选中题、status=final；status_pre008 存原 final；supersedes 7d3c5ea9）
 title	V01	370	eb4c20fc9fdc64fffda5b8601707a01930df14d7e7faaf07994d4da1515f4726	ykla	2026-12-07	008-5 T311 第4章 36 题落账（五候选 batch R8b0085V01C4；status=final；status_pre008 存原 final；supersedes c9965e9475d8）
+title	V75	579	d92ec05bf1af31b2d9848e1c442d45120e50b3521e10b76c1059292fe6b573cc	ykla	2026-12-07	008-4 T311 V75 第1章 35 题落账（五候选样本获批；status=final；status_pre008 存原 final；supersedes 469d5ad4）
+title	V75	579	7ea98033255c72bfb9fc709fb70dccd887c2813dfb2f6c534510670bc19003f7	ykla	2026-12-07	008-4 T311 V75 第1章 35 题落账（五候选样本获批；status=final；status_pre008 存原 final；supersedes 469d5ad4）
+title	V01	370	9d840c6b2e633b0a87fd4bf5e8cb539d79b52aa9224f0a3dc0603b066a05be64	ykla	2026-12-07	008-5 T311 第5章 30 题落账（五候选 batch R9b0085V01C5；status=final；status_pre008 存原 final；supersedes eb4c20fc9fdc）
+title	V75	579	7ea98033255c72bfb9fc709fb70dccd887c2813dfb2f6c534510670bc19003f7	ykla	2026-12-07	008-4 T311 V75 第1章 35 题落账（五候选样本获批；status=final；status_pre008 存原 final；supersedes 469d5ad4）
+title	V75	579	7ea98033255c72bfb9fc709fb70dccd887c2813dfb2f6c534510670bc19003f7	ykla	2026-12-07	008-4 T311 V75 第1章 35 题落账订正（C8b 尾簇：方式×5／方法×5／清单×4／归属×4／限度×4 超限→改 6 题尾词；status=final；status_pre008 存原 final；supersedes d92ec05b
+title	V15	114	a743b136c8202f6bc53d552a12e713062f02f00c1956d585492d0a6778e36dc1	ykla	2026-12-07	008-2 T311 第2章 18 题落账（五候选 batch R1b0082V15C2；含 B1 订正 2.3.1→档案基座与记忆分辨率；status=final；status_pre008 不变；supersedes d4879fe4）
+title	V01	370	1a60576792a8c53a02f27654f8f0efe48d640f1a7b0eb391bcec72b4c3584d5a	ykla	2026-12-07	008-5 T311 第5章 30 题落账（五候选 batch R9b0085V01C5；status=final；status_pre008 存原 final；supersedes 9d840c6b2e63）
