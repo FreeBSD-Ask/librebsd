@@ -1,7 +1,7 @@
 kind=title
 vol=V22
 title_count=150
-ledger_sha256=56ab9eecefb587dd02a56d0788dc7d5f155510de2857764df87244769ca4c77e
+ledger_sha256=161dda42dd2d831a97348340567e82009d6532515400fb3d6e38f09c46fa4f05
 approved_by=ykla
 approved_at=2026-11-04
 note=J1 连接号统一一字线（ykla 2026-11-14 裁定）：台账仅连接号形变，ledger_sha256 随之重算，审批内容未变；重算校验为逐行去连接号后等同（2026-11-15）
