@@ -109,7 +109,7 @@ const REGISTRY: &[Entry] = &[
     },
     Entry {
         no: "第九件",
-        script: "00-编纂规则与格式规范/01-规则/脚本与命令/audit_page_assets.py",
+        script: "00-编纂规则与格式规范/01-规则/脚本与命令/rust/crates/dbtool/src/audit_page_assets.rs",
         kind: "门禁",
         object: "页面资产层（字体子集／品牌件／自包含／夹具）",
         trigger: "改装配源或字体子集后",
@@ -689,7 +689,7 @@ const STAGE_MAP: &[(&str, &str)] = &[
     ("merge_subsections.py", "G3,G4"),
     ("outline_registry.py", "G3"),
     ("oaa_remap_claims.py", "G3"),
-    ("audit_page_assets.py", "G4"),
+    ("audit_page_assets.rs", "G4"),
     ("audit_markdown_lint.rs", "G3"),
     ("audit_server_contract.py", "G4"),
     ("tri_structure_negtest.py", "G3"),

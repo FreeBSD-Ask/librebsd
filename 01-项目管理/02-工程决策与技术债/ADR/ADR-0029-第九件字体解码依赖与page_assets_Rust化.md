@@ -1,6 +1,6 @@
 # ADR-0029：第九件字体解码依赖与 page_assets Rust 化（woff2-patched＋ttf-parser）
 
-- **状态**：草案（2026-12-07，007-E 第九件前置，ykla 裁定预研四问全取推荐项；待随 page_assets 移植批收口转“已接受”）
+- **状态**：已接受（2026-12-07，007-E 第九件前置裁定＋同日移植批收口：`dbtool audit-page-assets` 落地、A—E 五组 parity、E4 selftest 四用例 PASS）
 - **日期**：2026-12-07
 - **裁决人**：用户（ykla，裁定：路线取 A 纯 Rust 解码；deny.toml 允许清单新增 BSD-3-Clause；tgz 交叉核验移出 Rust 门禁；cargo-vet 随 bootstrap 完成后统一导入）
 - **执行者**：007-E

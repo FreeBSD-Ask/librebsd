@@ -47,7 +47,7 @@ bun visual_regression.mjs --headless # 无头模式（静默回归，失败退�
 
 - T21：页内导航历史中性（数据／回归）——ykla 令“无论怎样点击都不应当产生历史记录（应仅有一个）”。判据＝history.length 差量恒 0：①点卷链接 ②点章链接 ③按 n ④按 p ⑤滚轮增量滑动，逐步记录 len 且全部等于初始值；同时以滚动位置变化与片段非空确证操作已生效（防“全拦死”假绿）（2026-10-14 增）
 
-> 上列 23 条对应 `record()` **25 项**（T7a/b/c 记 3 项）。清单条目与 `record()` 调用的一一对应由第九件门禁 `audit_page_assets.py` 的 E 层静态核验。
+> 上列 23 条对应 `record()` **25 项**（T7a/b/c 记 3 项）。清单条目与 `record()` 调用的一一对应由第九件门禁 `dbtool audit-page-assets` 的 E 层静态核验。
 
 ## 配套门禁（改后必跑）
 
@@ -59,7 +59,7 @@ bun visual_regression.mjs --headless # 无头模式（静默回归，失败退�
 6. `00-编纂规则与格式规范/01-规则/脚本与命令/rust/target/release/dbtool.exe audit-index-structure（实现：`audit_index_structure.rs`）`（**第七件：目录页结构静态自检 A／A2／B-N／O**（**O 组＝标题计数概括式与集合名词**，2026-09-27 立：卷／章题命中判 FAIL、节题与注文只 WARN；另含 K／L／M 三组），2026-09-18 新增，其中 **A2 空格形制**于同日补入；**K 三级结构／L 不设附录／M OS 比较节位次**三组于 2026-09-27 补入，见下节；不依赖浏览器，可对备份件用 `--path` 交叉验证）；
 7. `00-编纂规则与格式规范/01-规则/脚本与命令/rust/target/release/dbtool.exe embed --check`（Rust 模块 `embed.rs`；**DATA 门禁：catalog 与内嵌数据块一致性**，2026-12-05 簇A Rust 化、`embed.py` 退役）；
 8. `00-编纂规则与格式规范/01-规则/脚本与命令/rust/target/release/dbtool.exe assemble-index --check`（Rust 模块 `assemble_index.rs`；**第八件：四层解耦装配器的漂移检测**，2026-09-18 新增、2026-12-05 簇A Rust 化、`assemble_index.py` 退役；重装到内存与磁盘 `index.html` 逐字节比对，不一致即 FAIL；内嵌数据块按 `_blob_canon` 解压载荷比对，不再受 zlib 实现漂移影响——原 Python 版的解释器钉定告示随 Rust 化失效）。`index.html` 自此为**装配产物**，一切修改走 `dbtool assemble-index`）；
-9. `C:/Python314/python.exe 00-编纂规则与格式规范/01-规则/脚本与命令/audit_page_assets.py`（**第九件：页面资产层完整性**，2026-09-18 新增；内嵌字体子集覆盖度／品牌派生件形制／自包含性／**本目录夹具口径一致性＋未决项交叉核验（E4，2026-10-11 补）**——其中 E3 即本 README 断言清单与 `visual_regression.mjs` `record()` 编号集的双向吻合、E4 即页面“未决项”格与内容源结构性待补声明双向一致（独立实现；`--selftest` 四用例）。**须用带 fontTools＋brotli 的解释器**（2026-10-11 校正：原指定 venv 已失效、不再硬编码单一环境路径；任一含 fontTools＋brotli 的解释器均可，如系统 `C:/Python314/python.exe`））；
+9. `00-编纂规则与格式规范/01-规则/脚本与命令/rust/target/release/dbtool.exe audit-page-assets`（**第九件：页面资产层完整性**，2026-09-18 新增；内嵌字体子集覆盖度／品牌派生件形制／自包含性／**本目录夹具口径一致性＋未决项交叉核验（E4，2026-10-11 补）**——其中 E3 即本 README 断言清单与 `visual_regression.mjs` `record()` 编号集的双向吻合、E4 即页面“未决项”格与内容源结构性待补声明双向一致（独立实现；`--selftest` 四用例；实现：`audit_page_assets.rs`）。**2026-12-07 起纯 Rust 解码**（woff2-patched 0.4.0＋ttf-parser 0.25.1，ADR-0029），不再要求 fontTools＋brotli；`--refresh-source-cmap` 已移交 `font_subset_rebuild.py`）；
 10. `python tests/tri_structure_negtest.py`（**第十二件：结构判据负向自检**，2026-09-27 新增；构造**二十二种**缺陷副本——K 组三级结构三类／L 组章题以“附录”起首／M 组比较节后接非述评节／N 组结构裁决八类（N-a2／N-b1／N-c／N-d 2026-09-27 随 M-7 追加；N-e／N-g／N-h／N-i 同日补遗）／C 组卷内重题（2026-10-10）／O 组计数概括式两类／P 组括注不配对（2026-09-30）／Q 组可见标记泄漏三形态（加粗／章题 @@／**语言标记 ⟦⟧，2026-10-12 136 批追加**）／Q2 组谱系残留（2026-10-08）／R 组卷头主体声明（2026-10-06）——逐一确认第七件能把它们判 FAIL，且拦下原因正是对应判据。**判据“存在”不等于判据“有效”**，无负向自检则判据逻辑写错而恒判 PASS 无法察觉。夹具副本置于 `script/_vol_adjust_20260927/negfix/`，保留不清理）。
 11. `C:/Python314/python.exe 00-编纂规则与格式规范/01-规则/脚本与命令/audit_server_contract.py`（**第十一件：目录页服务器契约**，2026-09-28 新增；以**运行中的服务器**为对象——既有九件对象面为产物 `index.html` 与大纲 `.md`，服务器此前**不在任何门禁面内**。八项真实 HTTP 断言：压缩且解压正文与磁盘**逐字节相等**／`Cache-Control` 不含 `no-store`／条件请求回 304 且正文 0 字节／目录列表不可枚举／白名单（备份件与构建期件一律 404）／三项安全响应头齐备／路径穿越拦截／新鲜度。**自动起临时实例、绑 `127.0.0.1` ＋ 空闲端口、跑完即杀**，不触碰正式服务。`--selftest` 对内置缺陷服务器跑须 A／B／D／F 全命中）。
 12. `python 00-编纂规则与格式规范/01-规则/脚本与命令/audit_fixture_freshness.py`（**第十三件：测试夹具新鲜度**，2026-09-28 新增；从内容源 `data/outline.txt` **派生**真值比对 `tests/*.mjs` 写死值——口径族／溯源注族／豁免防腐烂／判据覆盖。**设立缘由**：第 9 件门禁 E3 只验**编号集**双向吻合，**不验数值新鲜度**，内容源一改而夹具未改即静默陈旧。**豁免**：现为空表——`_regr_on_backup.mjs` 已于 2026-10-29 淘汰（所绑定备份件磁盘与 git 均无，套件恒不可跑）；豁免不等于免检——不再需要豁免即 FAIL）。

@@ -111,7 +111,7 @@ G4|xref_audit|db|xref-audit|repo|480
 G4|note_xref|db|audit-note-xref|repo|480
 G4|data_integrity|db|audit-data-integrity|repo|480
 G4|embed_check|db|embed --check|repo|480
-G4|page_assets|py|audit_page_assets.py|repo|480
+G4|page_assets|db|audit-page-assets|repo|480
 G4|a11y|db|audit-a11y|repo|1800
 G4|js_blockscope|db|audit-js-blockscope|repo|480
 G4|server_contract|py|audit_server_contract.py|repo|480

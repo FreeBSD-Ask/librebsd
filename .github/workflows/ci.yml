@@ -110,7 +110,7 @@ jobs:
           # 目录页 DATA 装配／漂移检测：Python 入口 embed.py 已随 636952c89 退役为 dbtool 子命令
           "$DBTOOL" embed --check
           "$DBTOOL" sync-baseline --check
-          python "$GATES/audit_page_assets.py"
+          "$DBTOOL" audit-page-assets
           python "$GATES/audit_server_contract.py"
           "$DBTOOL" audit-page-version-bump
           "$DBTOOL" audit-title-consistency --check

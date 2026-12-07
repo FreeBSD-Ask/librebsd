@@ -18,6 +18,7 @@ mod audit_keyword_index;
 mod audit_mail2d_batch;
 mod audit_markdown_lint;
 mod audit_outline_landing;
+mod audit_page_assets;
 mod audit_rust_unsafe;
 mod audit_supplement_chain;
 mod audit_task_lifecycle;
@@ -813,6 +814,12 @@ enum Cmd {
     /// 目录页结构静态自检门禁（第七件；替代 audit_index_structure.py；--path <文件>／--root）
     AuditIndexStructure {
         /// 参数（原样透传：--path <index.html>／--root）
+        #[arg(allow_hyphen_values = true, num_args = 0..)]
+        args: Vec<String>,
+    },
+    /// 页面资产层完整性门禁（第九件；替代 audit_page_assets.py；--root <树根>／--selftest）
+    AuditPageAssets {
+        /// 参数（原样透传：--root <树根>／--selftest）
         #[arg(allow_hyphen_values = true, num_args = 0..)]
         args: Vec<String>,
     },
@@ -1700,6 +1707,7 @@ fn run(cli: Cli) -> Result<ExitCode> {
         Cmd::AuditTaskLifecycle { args } => audit_task_lifecycle::run(&root, &args),
         Cmd::AuditTitleConsistency { args } => audit_title_consistency::run(&root, &args),
         Cmd::AuditIndexStructure { args } => audit_index_structure::run(&root, &args),
+        Cmd::AuditPageAssets { args } => audit_page_assets::run(&root, &args),
         Cmd::AuditOutlineLanding { root: oroot, args } => {
             let mut passthrough = args;
             if let Some(p) = oroot {
@@ -1748,10 +1756,9 @@ fn main() -> ExitCode {
     // 之后的 `--root`／`--root=`，解析后回填本地参数，保持原脚本 CLI 语义。
     let mut argv: Vec<std::ffi::OsString> = std::env::args_os().collect();
     let mut outline_root: Option<std::path::PathBuf> = None;
-    if let Some(pos) = argv
-        .iter()
-        .position(|a| a == "audit-outline-landing" || a == "audit-title-consistency")
-    {
+    if let Some(pos) = argv.iter().position(|a| {
+        a == "audit-outline-landing" || a == "audit-title-consistency" || a == "audit-page-assets"
+    }) {
         let mut i = pos + 1;
         while i < argv.len() {
             let arg = argv[i].to_string_lossy().to_string();
@@ -1778,7 +1785,13 @@ fn main() -> ExitCode {
                 }
             }
             if let Cmd::AuditTitleConsistency { args } = &mut cli.cmd {
-                if let Some(p) = outline_root {
+                if let Some(ref p) = outline_root {
+                    args.insert(0, p.to_string_lossy().to_string());
+                    args.insert(0, "--root".to_string());
+                }
+            }
+            if let Cmd::AuditPageAssets { args } = &mut cli.cmd {
+                if let Some(ref p) = outline_root {
                     args.insert(0, p.to_string_lossy().to_string());
                     args.insert(0, "--root".to_string());
                 }

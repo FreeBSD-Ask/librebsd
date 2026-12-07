@@ -39,6 +39,7 @@ font_subset_rebuild.py — 目录页字体子集重建与 cmap 审计（05-卷�
 """
 import argparse
 import base64
+import hashlib
 import io
 import os
 import re
@@ -56,6 +57,7 @@ DOC_JS = os.path.join(_DOC, "assets", "doc.js")
 THEME_JS = os.path.join(_DOC, "assets", "theme-preset.js")
 CATALOG_JSON = os.path.join(_DOC, "data", "catalog.json")
 FONT_SOURCE_TGZ = os.path.join(_ROOT, "script", "_font_embed_20260905", "lxgw-wenkai-screen-webfont-1.7.0.tgz")
+FONT_SOURCE_CMAP = os.path.join(_DOC, "data", "font-source-cmap.txt")
 FONT_FAMILY = 'LXGW WenKai Screen'
 # 装配器（已 Rust 化：簇A 替代 assemble_index.py，2026-12-05）与仓库根（写回 doc.css 后强制装配，TD-018／ADR-0012）
 REPO = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
@@ -117,6 +119,66 @@ def extract_visible_chars(src):
              if ord(c) >= 0x20 and not (0x7f <= ord(c) < 0xa0)
              and c not in '"\\{}[]:,.']
     return valid
+
+
+def cmap_to_ranges(cps):
+    """码位集合 → 区间列表 [(a, b), ...]（升序、已合并）。"""
+    srt = sorted(cps)
+    if not srt:
+        return []
+    out = []
+    a = b = srt[0]
+    for c in srt[1:]:
+        if c == b + 1:
+            b = c
+        else:
+            out.append((a, b))
+            a = b = c
+    out.append((a, b))
+    return out
+
+
+def ranges_to_text(rng):
+    return "\n".join("%04X-%04X" % (a, b) if a != b else "%04X" % a for a, b in rng)
+
+
+def load_source_font_cmap(tgz_path):
+    """从字体源 tgz 合并全部分片 cmap → 码位集合。"""
+    cps = set()
+    n = 0
+    with tarfile.open(tgz_path) as t:
+        for m in t.getnames():
+            if m.endswith(".woff2") and "files/" in m:
+                tt = TTFont(io.BytesIO(t.extractfile(m).read()))
+                cps.update(tt.getBestCmap().keys())
+                n += 1
+    return cps, n
+
+
+def refresh_source_cmap():
+    """从字体源 tgz 重建 data/font-source-cmap.txt（B4 基准；2026-12-07 自
+    audit_page_assets.py 移交，ADR-0029）。"""
+    if not os.path.exists(FONT_SOURCE_TGZ):
+        print("错误：字体源 tgz 缺失，无法重建基准清单：", FONT_SOURCE_TGZ)
+        return 2
+    cps, n = load_source_font_cmap(FONT_SOURCE_TGZ)
+    sha = hashlib.sha256(open(FONT_SOURCE_TGZ, "rb").read()).hexdigest()
+    head = (
+        "# 霞鹜文楷屏幕版（LXGW WenKai Screen）源字体字符覆盖清单\n"
+        "# 用途：05-卷册大纲/目录 第九件门禁 dbtool audit-page-assets 的 B4 判据基准\n"
+        "# 生成：python font_subset_rebuild.py --refresh-source-cmap\n"
+        "# 字体源：script/_font_embed_20260905/lxgw-wenkai-screen-webfont-1.7.0.tgz\n"
+        "#   字体源 sha256：%s\n"
+        "#   分片数：%d ／ 合并后码位数：%d\n"
+        "# 格式：每行一个码位区间 `XXXX-YYYY`，单码位写作 `XXXX`（十六进制大写，4—6 位）\n"
+        % (sha, n, len(cps))
+    )
+    txt = head + ranges_to_text(cmap_to_ranges(cps)) + "\n"
+    with open(FONT_SOURCE_CMAP, "w", encoding="utf-8", newline="\n") as f:
+        f.write(txt)
+    print("已重建 %s：%d 码位 → %d 区间，%d 字节"
+          % (FONT_SOURCE_CMAP, len(cps), len(cmap_to_ranges(cps)), len(txt.encode("utf-8"))))
+    return 0
 
 
 def load_full_font_slices(tgz_path, tmpdir):
@@ -205,7 +267,12 @@ def run_assembly(check):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--check', action='store_true', help='仅审计不写回')
+    ap.add_argument('--refresh-source-cmap', action='store_true',
+                    help='从字体源 tgz 重建 data/font-source-cmap.txt 后退出')
     args = ap.parse_args()
+
+    if args.refresh_source_cmap:
+        sys.exit(refresh_source_cmap())
 
     src = load_index()
     chars = extract_visible_chars(src)
