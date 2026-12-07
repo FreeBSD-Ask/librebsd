@@ -180,7 +180,8 @@ const VOL_KW: &[(u32, &str, f64)] = &[
     (12, "2bsd", 0.90),
     (12, "3bsd", 0.90),
     (12, "bill joy", 0.85),
-    (12, "joy", 0.65),
+    // 不设裸 "joy"（0.65）：LIKE '%joy%' 会命中 Joyner／Joyce／enjoy／joystick／Joyent
+    // 等姓氏与普通词，实测 V-012 177 条候选 159 条误路由（2026-12-07 g6-b005）。
     // V17 Minix 的世界（1987—1991）——minix 权重高于 V18 的 0.60，归本卷；torvalds 让 V18
     (17, "minix", 0.90),
     (17, "tanenbaum", 0.90),
