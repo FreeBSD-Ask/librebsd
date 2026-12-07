@@ -25,12 +25,16 @@ confidence-threshold = 0.93
 # 允许清单按 2026-12-04 `cargo deny check` 实测依赖逐项核对：实际出现 MIT、Apache-2.0、
 # BSD-2-Clause、Unicode-3.0、Unlicense 五类（含 MIT OR Apache-2.0 组合）。下列为覆盖实测的
 # “最小充分集”，未列入无实际依赖的许可证；新增依赖若引入清单外许可证，先确认再补入本表。
-# 暂未出现、常见可补的候选（出现再加）：Apache-2.0 WITH LLVM-exception、BSD-3-Clause、ISC、
+# 暂未出现、常见可补的候选（出现再加）：Apache-2.0 WITH LLVM-exception、ISC、
 # Unicode-DFS-2016、Zlib。
+# 2026-12-07 补 BSD-3-Clause：第九件 page_assets 拟引入 woff2-patched 0.4.0→brotli 7.0.0，
+# 其声明 “BSD-3-Clause AND MIT”（`cargo deny check` 实测，见 ADR-0029 spike）。BSD-3-Clause 为
+# permissive 无 copyleft，与既有 MIT／Apache 同类；补入后 allow＝六类，exceptions 仍保持空。
 allow = [
     "MIT",
     "Apache-2.0",
     "BSD-2-Clause",
+    "BSD-3-Clause",
     "Unicode-3.0",
     "Unlicense",
 ]
