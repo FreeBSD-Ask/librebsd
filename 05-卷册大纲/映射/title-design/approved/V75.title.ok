@@ -1,6 +1,7 @@
 kind=title
 vol=V75
 title_count=579
-ledger_sha256=469d5ad416644bcc1071da6137bee1fcbcaa2c99e2f2bcde76ea081a97622dae
+ledger_sha256=7ea98033255c72bfb9fc709fb70dccd887c2813dfb2f6c534510670bc19003f7
 approved_by=ykla
-approved_at=2026-11-19
+approved_at=2026-12-07
+note=008-4 T311 V75 第1章 35 题落账订正（C8b 尾簇：方式×5／方法×5／清单×4／归属×4／限度×4 超限→改 6 题尾词；status=final；status_pre008 存原 final；supersedes d92ec05b
