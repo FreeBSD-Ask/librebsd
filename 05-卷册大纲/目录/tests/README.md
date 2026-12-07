@@ -64,17 +64,17 @@ bun visual_regression.mjs --headless # 无头模式（静默回归，失败退�
 11. `00-编纂规则与格式规范/01-规则/脚本与命令/rust/target/release/dbtool.exe audit-server-contract`（**第十一件：目录页服务器契约**，2026-09-28 新增；实现 `audit_server_contract.rs`；以**运行中的服务器**为对象——既有九件对象面为产物 `index.html` 与大纲 `.md`，服务器此前**不在任何门禁面内**。八项真实 HTTP 断言：压缩且解压正文与磁盘**逐字节相等**／`Cache-Control` 不含 `no-store`／条件请求回 304 且正文 0 字节／目录列表不可枚举／白名单（备份件与构建期件一律 404）／三项安全响应头齐备／路径穿越拦截／新鲜度。**自动起临时实例、绑 `127.0.0.1` ＋ 空闲端口、跑完即杀**，不触碰正式服务。`--selftest` 对内置缺陷服务器跑须 A／B／D／F 全命中）。
 12. `python 00-编纂规则与格式规范/01-规则/脚本与命令/audit_fixture_freshness.py`（**第十三件：测试夹具新鲜度**，2026-09-28 新增；从内容源 `data/outline.txt` **派生**真值比对 `tests/*.mjs` 写死值——口径族／溯源注族／豁免防腐烂／判据覆盖。**设立缘由**：第 9 件门禁 E3 只验**编号集**双向吻合，**不验数值新鲜度**，内容源一改而夹具未改即静默陈旧。**豁免**：现为空表——`_regr_on_backup.mjs` 已于 2026-10-29 淘汰（所绑定备份件磁盘与 git 均无，套件恒不可跑）；豁免不等于免检——不再需要豁免即 FAIL）。
 13. `python 00-编纂规则与格式规范/01-规则/脚本与命令/audit_gate_registry.py`（**第十六件：门禁体系元门禁**，2026-09-28 新增；断言“登记表 ↔ 磁盘实况 ↔ 规则文档”三方一致。**设立缘由**：本项目反复出现“工具已文档化 ≠ 工具已生效”——`markdownlint-cli2` 长期未接入门禁、`_scan_blockfn_scope.py` 未升格即随临时目录消失、`serve_refactor2026.py` 标称固定脚本却无登记无引用。首跑即抓出三处真实不一致）。
-14. `C:/Python314/python.exe tests/outline_selfcheck.py`（**目录自检——目录批次收口复核（A-J 判据组）**，2026-10-11 入常备面，承 129 号文 §四-2 批准；独立复核通道——其立件缘由即九件门禁与三套回归**均未捕获**的一轮两处缺口；只读、秒级、无参数。C／J 组锚点与真值源登记见下节；锚点失效**逐项自报**、不再整件中断（2026-10-11 三修 R7 后加固）；**硬判负面＝C 组全 ✅＋G 组 0 处**，其余为软示面）
+14. `00-编纂规则与格式规范/01-规则/脚本与命令/rust/target/release/dbtool.exe outline-selfcheck`（**目录自检——目录批次收口复核（A-J 判据组）**，2026-10-11 入常备面，承 129 号文 §四-2 批准；独立复核通道——其立件缘由即九件门禁与三套回归**均未捕获**的一轮两处缺口；只读、秒级、无参数。C／J 组锚点与真值源登记见下节；锚点失效**逐项自报**、不再整件中断（2026-10-11 三修 R7 后加固）；**硬判负面＝C 组全 ✅＋G 组 0 处**，其余为软示面）
 15. `00-编纂规则与格式规范/01-规则/脚本与命令/rust/target/release/dbtool.exe audit-a11y`（Rust 模块 `audit_a11y.rs`；**第二十二件：无障碍自动化审计（axe-core）**，2026-10-12 新增，138 批 wave3，**2026-12-04 Rust 化、Python 退役**；四组合 axe 扫描 critical/serious=0（moderate 记 INFO）＋`#exportMenu` 键盘契约＋三媒体分支非空转；axe 经 `addInitScript` 特权注入绕过页面 CSP；`--selftest` 缺陷副本自证——页面含两处 `</body>` 字面，夹具须 `rpartition` 锚定 DOM 层闭合。依赖 bun（PATH）＋同目录 `axe.min.js`（4.14.0，MPL-2.0）。首跑即抓出 `.page-version` 对比度 serious 与 `.opt-tools` 非 landmark，均于 138 批修复）
 16. `00-编纂规则与格式规范/01-规则/脚本与命令/rust/target/release/dbtool.exe audit-js-blockscope`（**第二十三件：行为源块作用域逃逸审计**，2026-10-12 新增，143 批 wave5 H2 升格；function 具名声明于普通块内且块外引用即 FAIL——严格模式 ReferenceError 风险的历史教训固化；mini-lexer 净文本＋括号栈分类；豁免＝同名多声明遮蔽／形参绑定（现库实测校准）；`--selftest` 五用例自证。清单驱动扫描 src/js/*＋theme-preset.js）
 
 > 上列 14 件中，第 1 件为浏览器侧，第 9 件需带 fontTools＋brotli 的解释器；第 11 件自起临时服务；第 14 件为目录自检（只读、秒级）；其余以托管 `python` 无参或 `--check` 运行即可；第 15 件为无障碍 axe 扫描（约 1.5 分钟，四组合＋键盘＋媒体）。
 
-> 另两套件：`full_matrix_regression.mjs`（36 组合 × 17 断言）、`fullsize_regression.mjs`（27 档宽度），与 `visual_regression.mjs` 同属浏览器侧。**三套浏览器回归 ＋ 十五件命令行门禁 ＝ 常备 18 件**（1 件浏览器套件为 `visual_regression.mjs`，另两套为其同族；2026-09-28 由 12 件扩为 16 件——新增第 11／12／13 件；**2026-10-11 补入 `outline_selfcheck.py` 为第 14 项，常备 16 → 17 件；**2026-10-12 补入 `audit_a11y.py` 为第 15 项，常备 17 → 18 件；2026-10-12 补入 `audit_js_blockscope.py` 为第 16 项，常备 18 → 19 件**），全绿方得登记台账与 changelog。
+> 另两套件：`full_matrix_regression.mjs`（36 组合 × 17 断言）、`fullsize_regression.mjs`（27 档宽度），与 `visual_regression.mjs` 同属浏览器侧。**三套浏览器回归 ＋ 十五件命令行门禁 ＝ 常备 18 件**（1 件浏览器套件为 `visual_regression.mjs`，另两套为其同族；2026-09-28 由 12 件扩为 16 件——新增第 11／12／13 件；**2026-10-11 补入 `outline_selfcheck.py` 为第 14 项，常备 16 → 17 件（2026-12-08 Rust 化为 `dbtool outline-selfcheck`）；**2026-10-12 补入 `audit_a11y.py` 为第 15 项，常备 17 → 18 件；2026-10-12 补入 `audit_js_blockscope.py` 为第 16 项，常备 18 → 19 件**），全绿方得登记台账与 changelog。
 
 ## outline_selfcheck 锚点登记（2026-10-11 入常备面同步登记）
 
-`tests/outline_selfcheck.py` 的 C／J 两组以**卷题关键词**为锚（真值源＝`data/outline.txt` 卷题，按内容识别、不读设计表）。**改对应卷题前须同步本件**，否则报“锚点失效”自报行；锚腐已四度发生（C1 于 10-05、R4 于 10-10、R7 于 10-11、R2／R10／C2 于 10-23）——本清单即此类改动的同步面：
+原 `tests/outline_selfcheck.py`（2026-12-08 Rust 化为 `dbtool outline-selfcheck`，实现 `outline_selfcheck.rs`）的 C／J 两组以**卷题关键词**为锚（真值源＝`data/outline.txt` 卷题，按内容识别、不读设计表）。**改对应卷题前须同步本件**，否则报“锚点失效”自报行；锚腐已四度发生（C1 于 10-05、R4 于 10-10、R7 于 10-11、R2／R10／C2 于 10-23）——本清单即此类改动的同步面：
 
 - **C1**：`UNIX 战争` 位次早于 `BSD UNIX 大分裂`
 - **R2**：`BSD UNIX 文化、社会与哲学` 位次早于 `BSD UNIX 技术专题史`

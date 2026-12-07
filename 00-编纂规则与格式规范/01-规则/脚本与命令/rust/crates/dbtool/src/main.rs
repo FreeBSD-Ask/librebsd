@@ -58,6 +58,7 @@ mod migrate;
 mod mirror_ingest;
 mod note_xref;
 mod outline_dup;
+mod outline_selfcheck;
 mod page_version_bump;
 mod paths;
 mod person_bio;
@@ -828,6 +829,12 @@ enum Cmd {
     /// outline.txt 第四级小节行合并器（ADR-0020 唯一写者；替代 merge_subsections.py；--check／--write／--vols／--strict／--selftest）
     MergeSubsections {
         /// 参数（原样透传：--root <大纲根>／--check／--write／--vols／--strict／--selftest）
+        #[arg(allow_hyphen_values = true, num_args = 0..)]
+        args: Vec<String>,
+    },
+    /// 目录自检收口复核（A—J 十组；替代 tests/outline_selfcheck.py）
+    OutlineSelfcheck {
+        /// 参数（原样透传）
         #[arg(allow_hyphen_values = true, num_args = 0..)]
         args: Vec<String>,
     },
@@ -1725,6 +1732,7 @@ fn run(cli: Cli) -> Result<ExitCode> {
         Cmd::AuditPageAssets { args } => audit_page_assets::run(&root, &args),
         Cmd::AuditServerContract { args } => audit_server_contract::run(&root, &args),
         Cmd::MergeSubsections { args } => merge_subsections::run(&root, &args),
+        Cmd::OutlineSelfcheck { args } => outline_selfcheck::run(&root, &args),
         Cmd::AuditOutlineLanding { root: oroot, args } => {
             let mut passthrough = args;
             if let Some(p) = oroot {

@@ -118,7 +118,7 @@ G4|server_contract|db|audit-server-contract|repo|480
 G4|page_version_bump|db|audit-page-version-bump|repo|480
 G4|fixture_freshness|db|fixture-check|repo|480
 G4|tri_negtest|pyt|tri_structure_negtest.py|dir05|1800
-G4|outline_selfcheck|pyt|outline_selfcheck.py|dir05|480
+G4|outline_selfcheck|db|outline-selfcheck|dir05|480
 G5|renumber_guard|db|audit-renumber-guard|repo|480
 G5|silent_loss|db|audit-silent-loss-guard|repo|480
 G5|anchor_pair_order|db|audit-anchor-pair-order|repo|900

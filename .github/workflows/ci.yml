@@ -152,7 +152,7 @@ jobs:
           "$DBTOOL" audit-engineering-practice
           # 第三十二件（任务生命周期）暂不收编：其扫描面为工作区 `specs/`，按红线不入库，
           # 全新克隆下恒“扫描面缺失”exit 2。本机批流程照跑，CI 侧留待该件改为仓内台账后并入。
-          python "$TESTS/outline_selfcheck.py"
+          "$DBTOOL" outline-selfcheck
           python "$TESTS/tri_structure_negtest.py"
 
       - name: Python 语法编译检查（CI 专用，非项目门禁）
