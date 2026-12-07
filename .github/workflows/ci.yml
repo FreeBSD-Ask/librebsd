@@ -111,7 +111,7 @@ jobs:
           "$DBTOOL" embed --check
           "$DBTOOL" sync-baseline --check
           "$DBTOOL" audit-page-assets
-          python "$GATES/audit_server_contract.py"
+          "$DBTOOL" audit-server-contract
           "$DBTOOL" audit-page-version-bump
           "$DBTOOL" audit-title-consistency --check
           # 第四十一件（标题术语形态）已由 dbtool 子命令承载（2026-12-02 批 41 退役）

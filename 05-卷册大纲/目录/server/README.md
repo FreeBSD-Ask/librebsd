@@ -62,7 +62,7 @@ netsh advfirewall firewall delete rule name=senseindex-8090
 
 ## 行为契约
 
-由**第十一件门禁** `00-编纂规则与格式规范/01-规则/脚本与命令/audit_server_contract.py`
+由**第十一件门禁** `dbtool audit-server-contract`（2026-12-07 由 `audit_server_contract.py` Rust 化；实现 `rust/crates/dbtool/src/audit_server_contract.rs`）
 逐项核验（八项断言，全部走真实 HTTP）：
 
 | 项 | 行为 |
@@ -100,4 +100,4 @@ netsh advfirewall firewall delete rule name=senseindex-8090
 | 启动没反应 | 端口被占用时脚本**静默退出（退出码 0）**——先确认是否已有实例在跑：`netstat -ano \| findstr :8090` |
 | 启动报“白名单资产缺失” | docroot 下缺 `index.html` 或 `assets/favicon.ico`；用 `--root` 指定正确目录 |
 | 无控制台看不到错误 | 用 `python.exe`（而非 `pythonw.exe`）启动，或看 `%LOCALAPPDATA%\senseindex\serve_refactor2026.err.log` |
-| 想验证行为契约 | `python 00-编纂规则与格式规范/01-规则/脚本与命令/audit_server_contract.py`（自动起临时实例、绑 127.0.0.1、跑完即杀） |
+| 想验证行为契约 | `dbtool audit-server-contract`（自动起临时实例、绑 127.0.0.1、跑完即杀；`--base` 测外部目标） |

@@ -20,6 +20,7 @@ mod audit_markdown_lint;
 mod audit_outline_landing;
 mod audit_page_assets;
 mod audit_rust_unsafe;
+mod audit_server_contract;
 mod audit_supplement_chain;
 mod audit_task_lifecycle;
 mod audit_title_consistency;
@@ -820,6 +821,13 @@ enum Cmd {
     /// 页面资产层完整性门禁（第九件；替代 audit_page_assets.py；--root <树根>／--selftest）
     AuditPageAssets {
         /// 参数（原样透传：--root <树根>／--selftest）
+        #[arg(allow_hyphen_values = true, num_args = 0..)]
+        args: Vec<String>,
+    },
+    /// 目录页服务器契约门禁（第十一件；替代 audit_server_contract.py；--port／--base／--selftest／--keep／--record）
+    #[command(disable_help_flag = true)]
+    AuditServerContract {
+        /// 参数（原样透传）
         #[arg(allow_hyphen_values = true, num_args = 0..)]
         args: Vec<String>,
     },
@@ -1708,6 +1716,7 @@ fn run(cli: Cli) -> Result<ExitCode> {
         Cmd::AuditTitleConsistency { args } => audit_title_consistency::run(&root, &args),
         Cmd::AuditIndexStructure { args } => audit_index_structure::run(&root, &args),
         Cmd::AuditPageAssets { args } => audit_page_assets::run(&root, &args),
+        Cmd::AuditServerContract { args } => audit_server_contract::run(&root, &args),
         Cmd::AuditOutlineLanding { root: oroot, args } => {
             let mut passthrough = args;
             if let Some(p) = oroot {

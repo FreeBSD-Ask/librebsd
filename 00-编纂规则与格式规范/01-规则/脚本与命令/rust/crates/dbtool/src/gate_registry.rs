@@ -127,7 +127,7 @@ const REGISTRY: &[Entry] = &[
     },
     Entry {
         no: "第十一件",
-        script: "00-编纂规则与格式规范/01-规则/脚本与命令/audit_server_contract.py",
+        script: "00-编纂规则与格式规范/01-规则/脚本与命令/rust/crates/dbtool/src/audit_server_contract.rs",
         kind: "门禁（服务器，独立计数）",
         object: "运行中的目录页服务器（8 项 HTTP 契约）",
         trigger: "改服务器脚本后",
@@ -691,7 +691,7 @@ const STAGE_MAP: &[(&str, &str)] = &[
     ("oaa_remap_claims.py", "G3"),
     ("audit_page_assets.rs", "G4"),
     ("audit_markdown_lint.rs", "G3"),
-    ("audit_server_contract.py", "G4"),
+    ("audit_server_contract.rs", "G4"),
     ("tri_structure_negtest.py", "G3"),
     ("fixture_check.rs", "G3"),
     ("note_xref.rs", "G3"),
@@ -1102,7 +1102,7 @@ fn selftest(root: &Path) -> Result<u8> {
     let reg = [
         Entry {
             no: "T1",
-            script: "00-编纂规则与格式规范/01-规则/脚本与命令/audit_server_contract.py",
+            script: "00-编纂规则与格式规范/01-规则/脚本与命令/rust/crates/dbtool/src/audit_server_contract.rs",
             kind: "t",
             object: "t",
             trigger: "t",

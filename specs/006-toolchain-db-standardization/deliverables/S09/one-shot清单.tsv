@@ -4,6 +4,9 @@ script/008_g10_init_group_db.sql	.sql	3803	2026-12-07	2026-12-06	content	1	fresh
 script/008_g3_full_load.sql	.sql	2881	2026-12-07	2026-12-06	content	1	fresh	false	
 script/008_g3_land_v21c1.py	.py	1948	2026-12-07	2026-12-07	content	0	fresh	false	008-3 T311 落账：V21 第1章 12 小节替换新题（ykla 2026-12-07 批准样本）。
 script/008_g3_land_v21c2.py	.py	1483	2026-12-07	2026-12-07	mtime-suspect	-1	unknown	false	008-3 T311 落账：V21 第2章 48 小节从候选 TSV 选中题替换 V21.tsv title 列。
+script/008_g3_land_v21c3.py	.py	2282	2026-12-07	2026-12-07	mtime-suspect	-1	unknown	false	008-3 T311：V21 第3章从候选选中题替换 V21.tsv，含避旧题同形校验。
+script/008_g3_land_v21c45.py	.py	1295	2026-12-07	2026-12-07	mtime-suspect	-1	unknown	false	008-3 T311：V21 第4章＋第5章从候选选中题替换 V21.tsv（幂等）。
+script/008_g3_land_v22.py	.py	1742	2026-12-07	2026-12-07	content	0	fresh	false	008-3 T311：按候选选中题落 V22 指定章到 V22.tsv，并重签 title.ok／追 approvals。
 script/008_g3_migrate_to_g3db.sql	.sql	3448	2026-12-07	2026-12-06	content	1	fresh	false	
 script/008_g3_pilot_export.sql	.sql	2456	2026-12-07	2026-12-06	content	1	fresh	false	
 script/008_g3_pilot_export_full.sql	.sql	1122	2026-12-07	2026-12-06	content	1	fresh	false	
@@ -46,14 +49,22 @@ script/_008_g2_t311_v15c2.py	.py	2214	2026-12-07	2026-12-07	content	0	fresh	fals
 script/_008_g2_t311_v15c2_fix.py	.py	2312	2026-12-07	2026-12-07	content	0	fresh	false	
 script/_008_g2_t311_v15c3.py	.py	2070	2026-12-07	2026-12-07	content	0	fresh	false	
 script/_008_g2_t311_v15c4.py	.py	2398	2026-12-07	2026-12-07	content	0	fresh	false	
+script/_008_g2_t311_v18c1.py	.py	2248	2026-12-07	2026-12-07	content	0	fresh	false	
+script/_008_g2_t311_v18c1_fix.py	.py	2080	2026-12-07	2026-12-07	content	0	fresh	false	
 script/_008_g2_t311c2_changelog.sql	.sql	1285	2026-12-07	2026-12-07	content	0	fresh	false	
 script/_008_g2_t311c3_changelog.sql	.sql	1157	2026-12-07	2026-12-07	content	0	fresh	false	
 script/_008_g2_t311c4_changelog.sql	.sql	1288	2026-12-07	2026-12-07	content	0	fresh	false	
+script/_008_g2_t312_changelog.sql	.sql	1842	2026-12-07	2026-12-07	content	0	fresh	false	
 script/_008_g2_t312_v15_A.py	.py	3985	2026-12-07	2026-12-07	mtime-suspect	-1	unknown	false	
+script/_008_g2_t312_v15_final.py	.py	2573	2026-12-07	2026-12-07	content	0	fresh	false	
+script/_008_g2_t312_v15_fixyi.py	.py	1553	2026-12-07	2026-12-07	content	0	fresh	false	
 script/_008_g2_t317_changelog.sql	.sql	1679	2026-12-07	2026-12-07	content	0	fresh	false	
 script/_008_g2_t317_v15c2.py	.py	9865	2026-12-07	2026-12-07	mtime-suspect	-1	unknown	false	
 script/_008_g2_t317_v15c3.py	.py	14768	2026-12-07	2026-12-07	mtime-suspect	-1	unknown	false	
 script/_008_g2_t317_v15c4.py	.py	16205	2026-12-07	2026-12-07	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c1.py	.py	15606	2026-12-07	2026-12-07	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c2.py	.py	5860	2026-12-07	2026-12-07	mtime-suspect	-1	unknown	false	
+script/_008_g2_v18c1_changelog.sql	.sql	1025	2026-12-07	2026-12-07	content	0	fresh	false	
 script/_e6_inspect2.py	.py	1229	2026-12-07	2026-12-03	mtime-suspect	-1	unknown	false	E6 只读检查 2：fields 内容、当前 3 列样例命中、约束。
 script/_e6_inspect3.py	.py	1157	2026-12-07	2026-12-03	mtime-suspect	-1	unknown	false	诊断 FTS 字段限定语义（当前 3 列）。
 script/_e6_rebuild_fts.py	.py	4666	2026-12-07	2026-12-05	mtime-suspect	-1	unknown	false	E6 重建 linux_mail_core FTS 为四列（补 body）。
@@ -68,14 +79,17 @@ script/_g4_score_b002.py	.py	9941	2026-12-07	2026-12-07	content	0	fresh	false	00
 script/_g4_score_pilot.py	.py	6355	2026-12-07	2026-12-06	mtime-suspect	-1	unknown	false	008-4 T301 试点：主会话第一遍评分（T/L 人工定，E/P/F/A 按 v2.1 机判代理）。
 script/_g4_v75_candidates.py	.py	8812	2026-12-07	2026-12-06	mtime-suspect	-1	unknown	false	008-4 V75 第 1 章五候选样本：数据与评分生成（v2，按 C8d／C8e 校正选型）。
 script/_g4_v75_ch2_candidates.py	.py	9318	2026-12-07	2026-12-07	mtime-suspect	-1	unknown	false	008-4 V75 第 2 章五候选：数据与评分生成（同第 1 章程序）。
-script/_g4_v75_ch3_candidates.py	.py	18195	2026-12-07	2026-12-07	mtime-suspect	-1	unknown	false	008-4 V75 第 3 章五候选：生成＋预检（尾簇对注册上限／卷内查重／B 系列／C8a/C8c／D3）。
+script/_g4_v75_ch3_candidates.py	.py	18177	2026-12-07	2026-12-07	mtime-suspect	-1	unknown	false	008-4 V75 第 3 章五候选：生成＋预检（尾簇对注册上限／卷内查重／B 系列／C8a/C8c／D3）。
 script/_g4_v75_ch_exports.py	.py	829	2026-12-07	2026-12-07	mtime-suspect	-1	unknown	false	导出 V75 指定章小节 ID 与现题（旧题，作五候选基线）。
+script/_g4_v75_gen.py	.py	2646	2026-12-07	2026-12-07	mtime-suspect	-1	unknown	false	008-4 V75 通用五候选生成器：读 JSON（sid→5 题），复用 ch3 预检，出候选 tsv。
+script/_g4_v75_gen2.py	.py	2811	2026-12-07	2026-12-07	mtime-suspect	-1	unknown	false	008-4 V75 通用生成器 v2：读紧凑 JSON（sid→拟选标题），合成其余 4 候选，复用 ch3 预检。
 script/_review_core.py	.py	3041	2026-12-07	2026-12-06	mtime-suspect	-1	unknown	false	007 已完成部分全量复核｜七族 core（只读、串行低内存）。只跑传入 argv 的库。临时脚本不入库。
 script/_review_fts.py	.py	2467	2026-12-07	2026-12-06	mtime-suspect	-1	unknown	false	007 复核｜FTS 存在性 + §9.5 关键列类型（只读）。小库跑样例命中，linux 只查 metadata。临时脚本不入库。
 script/_review_ra.py	.py	2669	2026-12-07	2026-12-06	mtime-suspect	-1	unknown	false	007 已完成部分全量复核｜registry + 归档（只读）。临时脚本，不入库。
 script/_review_t17.py	.py	3535	2026-12-07	2026-09-24	content	74	stale	false	007 已完成部分全量复核｜数据库重构 T1-T17 产物（只读、串行低内存）。临时脚本不入库。
 script/_t311_g10_candidates.py	.py	4998	2026-12-07	2026-12-07	mtime-suspect	-1	unknown	false	T311 候选表落盘（008-10）：8 卷第 1 章 338 节×5 候选 → title-design/title_candidate/V{NN}-ch1.
 script/_t311_g10_land.py	.py	7780	2026-12-07	2026-12-07	content	0	fresh	false	T311 落账（008-10）：8 卷第 1 章 307 题 → title-design/V{NN}.tsv + 树件改名 + title.ok 重签。
+script/_t311_g10_land_ch2.py	.py	6585	2026-12-07	2026-12-07	content	0	fresh	false	T311 第 2 章批落账（008-10）：八卷第 2 章 252 题 → tsv + 树件改名 + title.ok 重签。
 script/_t311_g10_precheck.py	.py	3714	2026-12-07	2026-12-07	mtime-suspect	-1	unknown	false	T311 落账预检（008-10）：把样本拟选题代入 title-design 副本，算 C8b 尾簇/C8c/C8d/C8e。
 script/_t311_g10_records.py	.py	2510	2026-12-07	2026-12-07	content	0	fresh	false	T311 落账后给 8 份呈审件追加“落账记录”节（数据取自 _t311_g10_land_report.json）。
 script/_tmp_0085_v01_t121_t311.py	.py	3622	2026-12-07	2026-12-06	content	1	fresh	false	

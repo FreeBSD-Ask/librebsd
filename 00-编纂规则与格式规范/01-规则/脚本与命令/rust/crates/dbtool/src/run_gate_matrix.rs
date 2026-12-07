@@ -114,7 +114,7 @@ G4|embed_check|db|embed --check|repo|480
 G4|page_assets|db|audit-page-assets|repo|480
 G4|a11y|db|audit-a11y|repo|1800
 G4|js_blockscope|db|audit-js-blockscope|repo|480
-G4|server_contract|py|audit_server_contract.py|repo|480
+G4|server_contract|db|audit-server-contract|repo|480
 G4|page_version_bump|db|audit-page-version-bump|repo|480
 G4|fixture_freshness|db|fixture-check|repo|480
 G4|tri_negtest|pyt|tri_structure_negtest.py|dir05|1800
