@@ -1,6 +1,7 @@
 kind=title
 vol=V73
 title_count=196
-ledger_sha256=bf30e7a5675538cfc0a2925868a228e4e72d254ccc84f3c4a593424dcf9358e0
+ledger_sha256=6890a17dd82a7905ffc48c6aab3b0793bf3de9f02ca4bae5f0b1b174534a186e
 approved_by=ykla
-approved_at=2026-11-04
+approved_at=2026-12-07
+note=008-10 T311 V73 第1章 31 题落账（status_pre008 存原 final；C8b 尾簇订正 0 题；单评口径 008-10）

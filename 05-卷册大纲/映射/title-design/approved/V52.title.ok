@@ -1,6 +1,7 @@
 kind=title
 vol=V52
 title_count=262
-ledger_sha256=befef9ea0cc1403a9416579cfdd7bf2e5648d77508f5cc5d8c66cbf5a5a8b3de
+ledger_sha256=30adaeedfef25572a79c2c72807c3adfa48d4b12b48445fd00e949917a2cc4d4
 approved_by=ykla
-approved_at=2026-11-04
+approved_at=2026-12-07
+note=008-10 T311 V52 第1章 48 题落账（status_pre008 存原 final；C8b 尾簇订正 0 题；单评口径 008-10）

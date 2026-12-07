@@ -1,6 +1,7 @@
 kind=title
 vol=V39
 title_count=441
-ledger_sha256=0fa0d5d91ca0e4ea8bc5c9bb7914ea105ff9510c7fcd56f4ebcc846ce86516a6
+ledger_sha256=5b809114099c64be56ec65f6b8072afdc5f6a99384076639278bd20b30bf8c7c
 approved_by=ykla
-approved_at=2026-11-04
+approved_at=2026-12-07
+note=008-10 T311 V39 第1章 45 题落账（status_pre008 存原 final；C8b 尾簇订正 0 题；单评口径 008-10）

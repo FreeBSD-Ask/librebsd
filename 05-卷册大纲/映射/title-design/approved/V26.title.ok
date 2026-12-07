@@ -1,6 +1,7 @@
 kind=title
 vol=V26
 title_count=90
-ledger_sha256=ad7d05a9506771c8702c0fac8685db1e0a9e147011406d0cf42445d35c0fa030
+ledger_sha256=92f0acb9b725e0db909d50a4eb4cd526ed98e3eed66d6a497c04025d972634c5
 approved_by=ykla
-approved_at=2026-11-27
+approved_at=2026-12-07
+note=008-10 T311 V26 第1章 25 题落账（status_pre008 存原 final；C8b 尾簇订正 0 题；单评口径 008-10）

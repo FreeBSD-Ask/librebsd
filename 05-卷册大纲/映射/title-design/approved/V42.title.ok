@@ -1,6 +1,7 @@
 kind=title
 vol=V42
 title_count=150
-ledger_sha256=8debb44f13264f23b19345d331a4ffaf7dd0351b05025c491373fbab7ea92719
+ledger_sha256=d3a5886416566b41d48dd5f8000bb6e2bc9f6cf47f807379446d378c3ceacfb1
 approved_by=ykla
-approved_at=2026-11-04
+approved_at=2026-12-07
+note=008-10 T311 V42 第1章 36 题落账（status_pre008 存原 final；C8b 尾簇订正 2 题；单评口径 008-10）
