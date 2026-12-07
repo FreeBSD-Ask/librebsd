@@ -1,7 +1,7 @@
 kind=title
 vol=V50
 title_count=103
-ledger_sha256=ac6827784f7074f9bd6616b18b7543bae6773878a8a83104d491c457061e476c
+ledger_sha256=a1a229870fc388d52d47b40b02c841717abf0e6143be9cb228415563a2b30341
 approved_by=ykla
-approved_at=2026-11-26
-note=retitle-V50-c5 第 5 章 22 题（G5 全责线，拟定面免批＝162 v4.1）；supersedes ad36289815eebb7c
+approved_at=2026-12-07
+note=008-5 T311 V50 第5章 22 题落账（五候选 batch R37b0085V50C5；status=final；status_pre008 存原 final）（supersedes 8a7699dd0670）
