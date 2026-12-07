@@ -1,7 +1,7 @@
 kind=title
 vol=V30
 title_count=208
-ledger_sha256=807ff9c86796d697101b0256c7813ac94897cde8ffe815bba4381a8e53a243b7
+ledger_sha256=dfd046d73715520830aad24238adaeb2f1f4a6672ebb3b392ddc4aa27b3f2629
 approved_by=ykla
-approved_at=2026-11-04
-note=J1 连接号统一一字线（ykla 2026-11-14 裁定）：台账仅连接号形变，ledger_sha256 随之重算，审批内容未变；重算校验为逐行去连接号后等同（2026-11-15）
+approved_at=2026-12-07
+note=008-4 T311 V30 第13章 16 题落账（五候选批 R1b0084V30C13；status=final；status_pre008 存原值）
