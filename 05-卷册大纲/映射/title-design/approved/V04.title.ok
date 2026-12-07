@@ -1,6 +1,7 @@
 kind=title
 vol=V04
 title_count=168
-ledger_sha256=64f7c1708093012c40586e39ee4dbc5cc2604a1acedf8312db2c5d1ccf523ea1
+ledger_sha256=d8c2785b3e804dec0454118068f4ee4b47e8ce8f76aaa70cb96e9dbfb64276cb
 approved_by=ykla
-approved_at=2026-11-26
+approved_at=2026-12-07
+note=008-5 T311 第1章 36 题落账（五候选 batch R15b0085V04C1；status=final；status_pre008 存原 final）（supersedes 5e6243b42c6b）
