@@ -84,6 +84,7 @@ mod tag_ledger;
 mod task_spec_binding;
 mod temp_residue;
 mod tool_registry;
+mod tri_structure_negtest;
 mod wal_clean;
 mod wo007_idempotency;
 mod xref_audit;
@@ -834,6 +835,12 @@ enum Cmd {
     },
     /// 目录自检收口复核（A—J 十组；替代 tests/outline_selfcheck.py）
     OutlineSelfcheck {
+        /// 参数（原样透传）
+        #[arg(allow_hyphen_values = true, num_args = 0..)]
+        args: Vec<String>,
+    },
+    /// 结构判据负向自检（第十二件；替代 tests/tri_structure_negtest.py）
+    TriStructureNegtest {
         /// 参数（原样透传）
         #[arg(allow_hyphen_values = true, num_args = 0..)]
         args: Vec<String>,
@@ -1733,6 +1740,7 @@ fn run(cli: Cli) -> Result<ExitCode> {
         Cmd::AuditServerContract { args } => audit_server_contract::run(&root, &args),
         Cmd::MergeSubsections { args } => merge_subsections::run(&root, &args),
         Cmd::OutlineSelfcheck { args } => outline_selfcheck::run(&root, &args),
+        Cmd::TriStructureNegtest { args } => tri_structure_negtest::run(&root, &args),
         Cmd::AuditOutlineLanding { root: oroot, args } => {
             let mut passthrough = args;
             if let Some(p) = oroot {
