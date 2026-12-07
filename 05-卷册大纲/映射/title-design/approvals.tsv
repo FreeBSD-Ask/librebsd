@@ -704,3 +704,6 @@ title	V18	608	2aa6a77113212ce3ca364d2eb07ae6cb45aff181e491ce2cf0f6b5db63691b39	y
 title	V16	240	9b16d221cafbc0b049334c323f11265e0fa99f920f40b24ec921c9cc149d180f	ykla	2026-12-07	008-3 T311 V16 第2章 60 题落账（五候选 batch dg3-V16C2-20261207；status=final；status_pre008 存原 final；卷级 8-12 37.3%）
 title	V65	278	97bf60c450dbd28bcf12c90f4bffadc73b01f1fd80625bbb37322dea3c33917c	ykla	2026-12-07	008-5 T311 V65 第3章 18 题落账（五候选 batch R40b0085V65C3；status=final；status_pre008 存原 final）（supersedes 114b78ee95b3）
 title	V16	240	88bc58c2dcdef20aa4ed1595f17161d4844374c6e2378121c79d4bb1e2434039	ykla	2026-12-07	008-3 T311 V16 第3章 66 题落账（五候选 batch dg3-V16C3-20261207；status=final；status_pre008 存原 final；6 题避旧题同形、13 题避尾簇；卷级 8-12 56.5%）
+title	V18	608	f7d8873d4a07192c2d6e6d31619b880949f9acbc31296b9ae7809c6a98c12938	ykla	2026-12-07	REVERT 008-2：V18 第1-5章 289 题打回并回退 pre-008 题（ykla 2026-12-07 判“长度雷同、语义不通”，全量复核后一并打回；ch4b/ch4c/ch5a/ch5b 落账行作废、ch5c 候选作废；ledger→f7d8873d）
+title	V16	240	fc5bde19ae91faad273fc4d02a9c30264585f25c39358af667db0f757816cc77	ykla	2026-12-07	008-3 T311 V16 第4章 24 题落账（batch dg3-V16C45-20261207；status=final；status_pre008 存原 final；5 题避旧题同形）
+title	V16	240	e82f0e47fba81a558a63381f905f3bb63c9a643c975e383afbd37bcebe581512	ykla	2026-12-07	008-3 T311 V16 第5章 18 题落账（batch dg3-V16C45-20261207；status=final；status_pre008 存原 final；1 题避日期起头、1 题避旧题同形）
