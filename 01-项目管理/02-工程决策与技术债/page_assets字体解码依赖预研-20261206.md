@@ -84,3 +84,24 @@
 
 - 本文不改任何脚本、门禁或 CI；`audit_page_assets.py` 原样保留。
 - 裁定后动作顺序：ADR（若取 A）→ spike 证据入 ADR → 移植 `audit_page_assets.rs` → parity（含 B1—B4 与 E 组）→ 退役与工具总表回写。
+
+## 8. A 方案 spike 实测（2026-12-07）
+
+一次性 `_tmp` 独立 crate（不入库、不进仓依赖），从真树 `index.html` base64 解出内嵌 woff2，用 `woff2-patched 0.4.0` 解 TTF、用 `ttf-parser 0.25.1` 取 cmap：
+
+| 实测项 | 结果 |
+| ------ | ---- |
+| 解码正确性 | Rust 解码后 cmap **2165 码位与 fontTools 4.62.1＋brotlicffi 逐码位一致**（基线同文件同码位集，差集为空） |
+| 构建 | 全新 `cargo build --release` 11.66 s（含 7 个新依赖首编） |
+| unsafe | `woff2-patched-0.4.0/src` 源码 0 处 `unsafe`；传递依赖 unsafe 按第三方审计处理 |
+| 许可 vs deny.toml 允许清单 | woff2-patched Apache-2.0、ttf-parser MIT OR Apache-2.0、bitvec MIT、bytes／safer-bytes MIT、four-cc MIT/Apache-2.0、thiserror MIT OR Apache-2.0——均在现允许清单内；**brotli 7.0.0 声明 `BSD-3-Clause AND MIT`，BSD-3-Clause 不在允许清单** |
+| cargo-vet | CI 仍为 bootstrap 例外（`continue-on-error`，`imports.lock` 未生成），非硬门禁；新依赖待 bootstrap 完成后导入 `supply-chain` |
+
+**结论**：A 方案技术上成立，B2“独立解析”可完整保留。唯一硬门禁成本是 `deny.toml` 允许清单须新增 `BSD-3-Clause`（deny.toml 注释已列为“出现再加”候选；补入须附本次实测依据，exceptions 保持空）。
+
+## 9. 四问的 spike 后建议（待 ykla 最终裁定）
+
+1. **tgz 现场交叉核验**：从 Rust 门禁移除（不加 `flate2`／`tar`），核验留在 `font_subset_rebuild.py` 重建模式；B3 覆盖度判据不弱化。
+2. **`--refresh-source-cmap` 维护模式**：留 Python 重建工具，Rust 门禁只消费清单。
+3. **cargo-vet**：新依赖随 bootstrap 完成后统一导入 `supply-chain`，无需逐条限期豁免；deny 侧只需补 `BSD-3-Clause` 一项。
+4. **判据降级**：spike 通过，B2 无需降级（保持“独立解析”）；C 方案不作回退。
