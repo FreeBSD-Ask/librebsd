@@ -668,3 +668,7 @@ title	V22	150	9124903697947f6940bf7c11fca51fbdccf027e65fb9ddf7e571d71a749d24af	y
 title	V35	156	6827dec828df9603bc10928a465e0f7cd48839211c83b4d961f6c2c3742df267	ykla	2026-12-07	008-5 T121 V35 整卷加 status_pre008 存原 final；第1章 status 置空待 T317（supersedes da9a3fc8d493）
 title	V35	156	9c64aa64d9a9e208509de85b4f76db739ca13f52491ffe165c31d1feeb062f07	ykla	2026-12-07	008-5 T311 V35 第1章 78 题落账（五候选 batch R29b0085V35C1；status=final；status_pre008 存原 final）（supersedes 6827dec828df）
 title	V22	150	2224c045d17f087a3fd4b76a8b6759bc114cf7b9108ea129cd36fb80cf4ec98b	ykla	2026-12-07	008-3 T311 V22 第5章 18 题落账（batch dg3-V22C45；status=final；status_pre008 存原 final；1 题改避旧题同形）
+title	V75	579	2c45e6e0985b8737992e55fea1d49f9bf6d96831a25ae44bcc5f5d929e4b957f	ykla	2026-12-07	008-4 T311 V75 第9章 70 题落账（五候选批 R1b0084V75C9；status=final；status_pre008 存原 final；supersedes 见 ok 文件）
+title	V35	156	6290cb159b7bf80a110491f324689630bf07aec0bfb6a3d56d366caf0be831c6	ykla	2026-12-07	008-5 T311 V35 第2章 12 题落账（五候选 batch R31b0085V35C2；status=final；status_pre008 存原 final）（supersedes 9c64aa64d9a9）
+title	V18	608	050e55632a5ed713da0f88620dcb9b03ded02791806387897657406e2e83e06b	ykla	2026-12-07	008-2 T311 V18 第2章 12 题落账（五候选 R1b0082V18C2；含 C8a 订正 2.2.3 闭环→成形；supersedes 7a51a722）
+title	V35	156	11a4f22b5374cd8b8ddd7cb4f72fe629cb975f826514d7aa8450ad8b4b1a5c23	ykla	2026-12-07	008-5 T311 V35 第2章 12 题落账（五候选 batch R31b0085V35C2；status=final；status_pre008 存原 final）（supersedes 6290cb159b7b）
