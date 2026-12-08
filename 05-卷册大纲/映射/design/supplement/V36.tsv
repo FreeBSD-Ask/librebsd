@@ -259,3 +259,7 @@ V36.13.5.2	corpus_gap	3912	CL-RM-499647	academic_work	secondary	D1/L3	supp-V36-b
 V36.13.5.2	corpus_gap	3912	CL-RM-499648	academic_work	secondary	D1/L3	supp-V36-b021	supplemented	13.5.2B：powerpc64le 端口引入（b75abea4d087）
 V36.13.5.3	corpus_gap	3912	CL-RM-499649	academic_work	secondary	D1/L3	supp-V36-b021	supplemented	13.5.3A：i686 收益与 i486 编译器缺陷
 V36.13.5.3	corpus_gap	3912	CL-RM-499650	academic_work	secondary	D1/L3	supp-V36-b021	supplemented	13.5.3B：i386 CPUTYPE 上调预计为最后一次
+V36.15.1.1	corpus_gap	694	CL-RM-499651	academic_work	secondary	D1/L3	supp-V36-b023	supplemented	15.1.1A：pkgbase 定义四要点（pkg／10.0／拆包／2015 启动）
+V36.15.1.1	corpus_gap	694	CL-RM-499652	academic_work	secondary	D1/L3	supp-V36-b023	supplemented	15.1.1B：2019 年状态 Not yet but close、bsd.*.mk 缺陷
+V36.15.1.2	corpus_gap	694	CL-RM-499653	academic_work	secondary	D1/L3	supp-V36-b023	supplemented	15.1.2A：元包／安装器组／更新自动装新包／多候选
+V36.15.1.2	corpus_gap	694	CL-RM-499654	academic_work	secondary	D1/L3	supp-V36-b023	supplemented	15.1.2B：WITH／WITHOUT 与包元数据并存
