@@ -255,3 +255,7 @@ V36.13.4.1	corpus_gap	3912	CL-RM-499643	academic_work	secondary	D1/L3	supp-V36-b
 V36.13.4.1	corpus_gap	3912	CL-RM-499644	academic_work	secondary	D1/L3	supp-V36-b020	supplemented	13.4.1B：486／586 须自建发行版
 V36.13.4.2	corpus_gap	3912	CL-RM-499645	academic_work	secondary	D1/L3	supp-V36-b020	supplemented	13.4.2A：64 位原子操作的用户空间下限
 V36.13.4.2	corpus_gap	3912	CL-RM-499646	academic_work	secondary	D1/L3	supp-V36-b020	supplemented	13.4.2B：32 位测试走 lib32 与 COMPAT_FREEBSD32
+V36.13.5.2	corpus_gap	3912	CL-RM-499647	academic_work	secondary	D1/L3	supp-V36-b021	supplemented	13.5.2A：全 powerpc 转 LLVM、32 位改 Secure-PLT
+V36.13.5.2	corpus_gap	3912	CL-RM-499648	academic_work	secondary	D1/L3	supp-V36-b021	supplemented	13.5.2B：powerpc64le 端口引入（b75abea4d087）
+V36.13.5.3	corpus_gap	3912	CL-RM-499649	academic_work	secondary	D1/L3	supp-V36-b021	supplemented	13.5.3A：i686 收益与 i486 编译器缺陷
+V36.13.5.3	corpus_gap	3912	CL-RM-499650	academic_work	secondary	D1/L3	supp-V36-b021	supplemented	13.5.3B：i386 CPUTYPE 上调预计为最后一次
