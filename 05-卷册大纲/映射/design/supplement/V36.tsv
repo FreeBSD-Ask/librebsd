@@ -217,3 +217,7 @@ V36.9.8.3	corpus_gap	11312	CL-RM-498744	official_doc	primary	D2	supp-V36-p2-b043
 V36.9.9.1	corpus_gap	11301	CL-RM-498747	official_doc	primary	D2	supp-V36-p2-b044	supplemented	联网新建：逐字取证（ref11301）
 V36.9.9.2	corpus_gap	11313	CL-RM-498748	news	primary	D2	supp-V36-p2-b044	supplemented	联网新建：逐字取证（20261127_ms_win8_launch_ref-new）
 V36.9.9.3	corpus_gap	11314	CL-RM-498749	official_doc	primary	D2	supp-V36-p2-b044	supplemented	联网新建：逐字取证（20261127_oracle_sol11_1_ds_ref-new）
+V36.10.1.1	corpus_gap	4091	CL-RM-499602	academic_work	secondary	D1/L3	supp-V36-b014	supplemented	10.1.1A：clang 默认平台不再构建 GCC（10.0R relnotes）
+V36.10.1.1	corpus_gap	4091	CL-RM-499603	academic_work	secondary	D1/L3	supp-V36-b014	supplemented	10.1.1B：pc98 等平台仍构建 GCC（r255321）
+V36.10.1.3	corpus_gap	4091	CL-RM-499604	academic_work	secondary	D1/L3	supp-V36-b014	supplemented	10.1.3A：GNU patch／sort 由 BSD 版替代（r255191／r241511）
+V36.10.1.3	corpus_gap	4091	CL-RM-499605	academic_work	secondary	D1/L3	supp-V36-b014	supplemented	10.1.3B：ar／ranlib／bc／dc 的 BSD 版替换
