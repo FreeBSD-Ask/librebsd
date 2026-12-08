@@ -1,7 +1,7 @@
 kind=title
 vol=V42
 title_count=150
-ledger_sha256=5e3befdcfd25b4cde87a4d70fabdc7e86021d058cfec107d829b472b85b7f568
+ledger_sha256=f71424d9d927c32b79db00d284a79d3befe76908cd1b6a90c30e2d420877604f
 approved_by=ykla
-approved_at=2026-12-07
-note=008-10 T311 V42 第2章 36 题落账（status_pre008 存原 final；C8b 预检零超限；单评口径 008-10；U-16 维持 0 题见任务书）
+approved_at=2026-12-08
+note=008-10 T311 批量落账（ch3 起，78 题；G2 重名订正 1 题；单评口径 008-10）

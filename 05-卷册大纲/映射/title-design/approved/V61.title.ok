@@ -1,7 +1,7 @@
 kind=title
 vol=V61
 title_count=440
-ledger_sha256=df63d4499054db80e647eb73a54398e2482d34531dfbcbf898dea92236e0065d
+ledger_sha256=ff4dcba73edaf5b02265791efe1a3443711efe9ba83050707a2d135ba7efcddb
 approved_by=ykla
-approved_at=2026-12-07
-note=008-10 T311 V61 第2章 60 题落账（status_pre008 存原 final；C8b 预检零超限；单评口径 008-10；U-16 维持 0 题见任务书）
+approved_at=2026-12-08
+note=008-10 T311 批量落账（ch3 起，314 题；G2 重名订正 1 题；单评口径 008-10）
