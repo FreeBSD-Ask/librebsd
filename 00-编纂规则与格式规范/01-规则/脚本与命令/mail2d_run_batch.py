@@ -39,6 +39,9 @@ import _git_lsfiles
 
 import duckdb
 
+# SEC-01：关闭 Windows 当前目录可执行文件搜索（裸 git 调用；子进程继承）。
+os.environ.setdefault("NoDefaultCurrentDirectoryInExePath", "1")
+
 sys.stdout.reconfigure(encoding="utf-8")
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = r"d:\librebsd"

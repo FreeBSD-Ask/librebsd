@@ -441,7 +441,14 @@ fn py_round2(x: f64) -> f64 {
 
 // ---------------------------------------------------------------- DuckDB CLI
 fn duck_bin() -> String {
-    std::env::var("DUCKDB_BIN").unwrap_or_else(|_| "duckdb".to_string())
+    if let Ok(v) = std::env::var("DUCKDB_BIN") {
+        if Path::new(&v).is_absolute() {
+            return v;
+        }
+    }
+    exe_resolve::resolve("duckdb")
+        .to_string_lossy()
+        .into_owned()
 }
 
 fn duck_rows(db: &Path, sql: &str) -> Result<Vec<Value>> {

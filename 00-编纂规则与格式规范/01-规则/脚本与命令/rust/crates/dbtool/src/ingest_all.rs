@@ -344,7 +344,12 @@ fn dep_report() {
 }
 
 fn python_import_ok(mod_: &str) -> bool {
-    let python = std::env::var("PYTHON_EXE").unwrap_or_else(|_| "python".to_string());
+    let python = match std::env::var("PYTHON_EXE") {
+        Ok(v) if std::path::Path::new(&v).is_absolute() => v,
+        _ => exe_resolve::resolve("python")
+            .to_string_lossy()
+            .into_owned(),
+    };
     Command::new(python)
         .arg("-c")
         .arg(format!("import {mod_}"))
@@ -618,7 +623,12 @@ enum WorkerOut {
 }
 
 fn run_worker(fp: &Path, worker: &str, timeout_secs: u64) -> WorkerOut {
-    let python = std::env::var("PYTHON_EXE").unwrap_or_else(|_| "python".to_string());
+    let python = match std::env::var("PYTHON_EXE") {
+        Ok(v) if std::path::Path::new(&v).is_absolute() => v,
+        _ => exe_resolve::resolve("python")
+            .to_string_lossy()
+            .into_owned(),
+    };
     let mut child = match Command::new(python)
         .arg("-c")
         .arg(worker)

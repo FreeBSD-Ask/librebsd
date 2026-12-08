@@ -51,7 +51,7 @@ struct Residue {
 }
 
 fn git_tracked(root: &Path) -> HashSet<String> {
-    let out = Command::new("git")
+    let out = Command::new(exe_resolve::resolve("git"))
         .args(["ls-files", "-z"])
         .current_dir(root)
         .output();

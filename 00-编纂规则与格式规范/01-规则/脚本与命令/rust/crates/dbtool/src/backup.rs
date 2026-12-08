@@ -362,7 +362,7 @@ fn make_archive(out_dir: &Path, gz_path: &Path) -> Result<()> {
         bail!("目标归档已存在：{}", gz_path.display());
     }
     run_checked(
-        Command::new("tar")
+        Command::new(exe_resolve::resolve("tar"))
             .arg("-czf")
             .arg(gz_path)
             .arg("-C")
@@ -377,7 +377,7 @@ fn verify_archive(gz_path: &Path, expect_tables: i64) -> (bool, String) {
     let result = (|| -> Result<(bool, String)> {
         fs::create_dir_all(&dir)?;
         run_checked(
-            Command::new("tar")
+            Command::new(exe_resolve::resolve("tar"))
                 .arg("-xzf")
                 .arg(gz_path)
                 .arg("-C")

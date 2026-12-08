@@ -92,7 +92,7 @@ fn ledger_path(root: &Path) -> PathBuf {
 }
 
 fn git_out(args: &[&str], cwd: &Path) -> Option<String> {
-    let out = Command::new("git")
+    let out = Command::new(exe_resolve::resolve("git"))
         .args(args)
         .current_dir(cwd)
         .output()
@@ -347,7 +347,7 @@ fn nanos() -> u128 {
 }
 
 fn git_quiet(args: &[&str], cwd: &Path, env: &[(String, String)]) {
-    let mut cmd = Command::new("git");
+    let mut cmd = Command::new(exe_resolve::resolve("git"));
     cmd.args(args).current_dir(cwd);
     for (k, v) in env {
         cmd.env(k, v);
@@ -508,7 +508,7 @@ pub fn run(root: &Path, argv: &[String]) -> Result<ExitCode> {
         println!("[exit 2] 参数互斥：--check／--dump／--list／--selftest 只能取一");
         return Ok(ExitCode::from(2));
     }
-    let git_ok = Command::new("git")
+    let git_ok = Command::new(exe_resolve::resolve("git"))
         .arg("--version")
         .output()
         .map(|o| o.status.success())

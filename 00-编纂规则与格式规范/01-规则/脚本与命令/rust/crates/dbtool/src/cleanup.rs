@@ -14,7 +14,7 @@
 //! `--execute` 执行。`--selftest` 用临时库夹具断言 9 项判据。`references` 为 DuckDB
 //! 保留字，SQL 一律双引号。
 
-use anyhow::{Result, bail};
+use anyhow::{Context, Result, bail};
 use serde_json::json;
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -379,8 +379,40 @@ fn hex(b: &[u8]) -> String {
 }
 
 fn root_join(fp: &str) -> PathBuf {
-    // 夹具用绝对路径时 Path::join 直接取绝对路径
+    // 只读检查用：夹具用绝对路径时 Path::join 直接取绝对路径。
+    // 删除路径一律走 safe_delete_path，不经过本函数。
     Path::new(fp).to_path_buf()
+}
+
+/// 删除前路径核验：目标必须位于 root 内且非符号链接（防库内 file_path 被篡改后
+/// 删除宿主任意文件）。绝对路径只在确实落在 root 内时才接受（自测夹具即此形态）。
+fn safe_delete_path(root: &Path, fp: &str) -> Result<PathBuf> {
+    if fp.trim().is_empty() {
+        bail!("空路径，拒绝删除");
+    }
+    let p = Path::new(fp);
+    let full = if p.is_absolute() {
+        p.to_path_buf()
+    } else {
+        root.join(p)
+    };
+    let canon_root = root
+        .canonicalize()
+        .with_context(|| format!("无法解析清理根：{}", root.display()))?;
+    let canon = full
+        .canonicalize()
+        .with_context(|| format!("无法解析待删路径：{}", full.display()))?;
+    if !canon.starts_with(&canon_root) {
+        bail!(
+            "路径越界（不在 {} 内）：{}",
+            canon_root.display(),
+            canon.display()
+        );
+    }
+    if fs::symlink_metadata(&full)?.file_type().is_symlink() {
+        bail!("拒绝删除符号链接：{}", full.display());
+    }
+    Ok(canon)
 }
 
 fn pre_deletion_checks(db: &Path, item: &serde_json::Value) -> (bool, String) {
@@ -423,7 +455,7 @@ fn pre_deletion_checks(db: &Path, item: &serde_json::Value) -> (bool, String) {
     (true, "通过".to_string())
 }
 
-fn execute_deletion(db: &Path, _root: &Path, item: &serde_json::Value) -> Result<(bool, String)> {
+fn execute_deletion(db: &Path, root: &Path, item: &serde_json::Value) -> Result<(bool, String)> {
     let ref_id = item["reference_id"].as_str().unwrap_or("").to_string();
     let fp = item["file_path"].as_str().unwrap_or("").to_string();
     let reason = item["reason"].as_str().unwrap_or("").to_string();
@@ -431,7 +463,10 @@ fn execute_deletion(db: &Path, _root: &Path, item: &serde_json::Value) -> Result
     if !ok {
         return Ok((false, format!("核验失败: {msg}")));
     }
-    let full = root_join(&fp);
+    let full = match safe_delete_path(root, &fp) {
+        Ok(p) => p,
+        Err(e) => return Ok((false, format!("路径核验失败: {e}"))),
+    };
     let mut file_deleted = false;
     if full.exists() {
         if let Err(e) = fs::remove_file(&full) {
@@ -1033,5 +1068,28 @@ mod tests {
     fn epoch_date_known() {
         // 2026-12-02 ≈ 1796169600（UTC 0 点）；按 UTC 计算
         assert_eq!(epoch_to_date(1796169600), "2026-12-02");
+    }
+
+    #[test]
+    fn safe_delete_path_rejects_outside_root() {
+        let base = std::env::temp_dir().join(format!("cleanup_path_guard_{}", std::process::id()));
+        let root = base.join("root");
+        let outside = base.join("outside.txt");
+        let _ = fs::remove_dir_all(&base);
+        fs::create_dir_all(&root).unwrap();
+        fs::write(root.join("inside.txt"), "x").unwrap();
+        fs::write(&outside, "x").unwrap();
+
+        // 根内相对路径：通过
+        let ok = safe_delete_path(&root, "inside.txt").unwrap();
+        assert_eq!(ok, root.join("inside.txt").canonicalize().unwrap());
+        // 根外绝对路径：拒绝
+        assert!(safe_delete_path(&root, &outside.to_string_lossy()).is_err());
+        // .. 越界：拒绝
+        assert!(safe_delete_path(&root, "../outside.txt").is_err());
+        // 空路径：拒绝
+        assert!(safe_delete_path(&root, "  ").is_err());
+
+        let _ = fs::remove_dir_all(&base);
     }
 }

@@ -15,6 +15,9 @@ import time
 
 import duckdb
 
+# SEC-01：关闭 Windows 当前目录可执行文件搜索（裸 git 调用；子进程继承）。
+os.environ.setdefault("NoDefaultCurrentDirectoryInExePath", "1")
+
 BASE = r"d:\librebsd"
 CODE = os.path.join(BASE, "03-原始史料库", "01-代码仓库史料")
 STATE = os.path.join(BASE, "script", "_git_update_duckdb_state.jsonl")

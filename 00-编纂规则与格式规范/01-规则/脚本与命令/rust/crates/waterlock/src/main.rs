@@ -207,7 +207,7 @@ fn quote_literal(text: &str) -> String {
 }
 
 fn run_duckdb_json(sql: &str) -> Result<Value> {
-    let mut child = Command::new("duckdb")
+    let mut child = Command::new(exe_resolve::resolve("duckdb"))
         .arg("-json")
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())

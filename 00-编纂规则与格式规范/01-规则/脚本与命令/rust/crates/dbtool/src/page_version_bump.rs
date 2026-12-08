@@ -84,7 +84,7 @@ fn judge(old: &Extracted, new: &Extracted) -> (bool, String) {
 }
 
 fn head_text(root: &Path) -> Option<String> {
-    let out = Command::new("git")
+    let out = Command::new(exe_resolve::resolve("git"))
         .args(["show", &format!("HEAD:{REL}")])
         .current_dir(root)
         .output()

@@ -206,7 +206,7 @@ fn run_scan(index_path: &Path, pw_uri: &str, axe: &Path) -> (Option<Value>, Stri
         Ok(p) => p,
         Err(e) => return (None, format!("写入运行器失败：{e}")),
     };
-    let output = Command::new("bun")
+    let output = Command::new(exe_resolve::resolve("bun"))
         .arg(&js)
         .arg(index_path)
         .arg(axe)

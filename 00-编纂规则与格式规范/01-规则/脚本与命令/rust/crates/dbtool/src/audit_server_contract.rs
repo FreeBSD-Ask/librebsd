@@ -1404,10 +1404,13 @@ fn write_record(path: &str, rows: &[Row], title: &str, exit_code: i32, ctx: &Ctx
 fn python_exe() -> String {
     for cand in ["python", "python3", "py"] {
         if which(cand).is_some() {
-            return cand.to_string();
+            // 必须返回绝对路径：裸名会让 Windows 先搜当前目录（CWE-426）。
+            return exe_resolve::resolve(cand).to_string_lossy().into_owned();
         }
     }
-    "python".to_string()
+    exe_resolve::resolve("python")
+        .to_string_lossy()
+        .into_owned()
 }
 
 fn which(name: &str) -> Option<PathBuf> {

@@ -1215,7 +1215,7 @@ fn anchors_from_git(rev: &str, repo_root: &Path) -> (AnchorSet, Vec<String>) {
     let mut mi_keys: HashSet<String> = HashSet::new();
     let rm_pat = rx(r"ROW_MINE:\s*([\w-]+)\.([\w.]+)\.(\d+)");
     for (pat, kind) in [("ROW_MINE:[^>]*", "rm"), ("MAIL_INSIGHT:[^>]*", "mi")] {
-        let out = Command::new("git")
+        let out = Command::new(exe_resolve::resolve("git"))
             .arg("grep")
             .arg("-o")
             .arg("-E")

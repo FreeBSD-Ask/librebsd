@@ -61,8 +61,15 @@
 """
 import os
 import re
+import shutil
 import subprocess
 import sys
+
+# SEC-01：Windows 的 CreateProcessW 默认在当前目录之前搜索可执行文件，仓库根放一个
+# git.exe 即可劫持本钩子调用的 git。此 OS 级开关关闭该搜索序（实测生效），且随子进程
+# 继承；git 本身另取 which 解析出的绝对路径（双保险）。
+os.environ.setdefault("NoDefaultCurrentDirectoryInExePath", "1")
+_GIT = shutil.which("git") or "git"
 
 THRESHOLD = 5242880  # 5 MB
 TAG_IGNORED = "APPROVED-IGNORED:"
@@ -126,7 +133,7 @@ ROOT_FILE_WHITELIST = {
 
 
 def run_git(args, cwd=None):
-    return subprocess.run(["git"] + args, capture_output=True, cwd=cwd)
+    return subprocess.run([_GIT] + args, capture_output=True, cwd=cwd)
 
 
 def staged_items():
@@ -297,7 +304,7 @@ def _git_batch_check(paths):
     for i in range(0, len(paths), 5000):
         chunk = paths[i:i + 5000]
         inp = "".join(":%s\n" % p for p in chunk).encode("utf-8", "surrogateescape")
-        p = subprocess.run(["git", "cat-file", "--batch-check"], input=inp,
+        p = subprocess.run([_GIT, "cat-file", "--batch-check"], input=inp,
                            capture_output=True, cwd=os.getcwd())
         for path, line in zip(chunk, p.stdout.split(b"\n")):
             parts = line.split()
@@ -315,7 +322,7 @@ def _git_batch_blobs(paths):
     for i in range(0, len(paths), 2000):
         chunk = paths[i:i + 2000]
         inp = "".join(":%s\n" % p for p in chunk).encode("utf-8", "surrogateescape")
-        proc = subprocess.Popen(["git", "cat-file", "--batch"], stdin=subprocess.PIPE,
+        proc = subprocess.Popen([_GIT, "cat-file", "--batch"], stdin=subprocess.PIPE,
                                 stdout=subprocess.PIPE, cwd=os.getcwd())
         out, _ = proc.communicate(inp)
         pos = 0
@@ -338,7 +345,7 @@ def _batch_ignored(paths):
     if not paths:
         return set()
     inp = b"".join(p.encode("utf-8", "surrogateescape") + b"\0" for p in paths)
-    p = subprocess.run(["git", "check-ignore", "--stdin", "-z", "--no-index"],
+    p = subprocess.run([_GIT, "check-ignore", "--stdin", "-z", "--no-index"],
                        input=inp, capture_output=True, cwd=os.getcwd())
     if p.returncode not in (0, 1):
         return set()
@@ -476,7 +483,7 @@ def selftest():
         repo = os.path.join(base, name)
         os.makedirs(repo)
         def g(*a):
-            return subprocess.run(["git"] + list(a), cwd=repo, capture_output=True)
+            return subprocess.run([_GIT] + list(a), cwd=repo, capture_output=True)
         g("init", "-q")
         g("config", "user.email", "gate@test")
         g("config", "user.name", "gate")
@@ -660,7 +667,7 @@ def selftest():
     legacy = os.path.join(repo, "docs", "legacy.md.bak")
     open(legacy, "w", encoding="utf-8").write("x\n")
     g("add", "-A")
-    subprocess.run(["git", "commit", "-q", "--no-verify", "-m", "基线：遗留旁路副本"],
+    subprocess.run([_GIT, "commit", "-q", "--no-verify", "-m", "基线：遗留旁路副本"],
                    cwd=repo, capture_output=True)
     os.remove(legacy)
     g("add", "-A")

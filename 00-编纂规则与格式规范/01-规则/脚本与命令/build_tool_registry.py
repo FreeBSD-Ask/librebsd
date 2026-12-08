@@ -32,6 +32,7 @@ import argparse
 import ast
 import csv
 import hashlib
+import os
 import re
 import subprocess
 import sys
@@ -39,6 +40,9 @@ import warnings
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+
+# SEC-01：关闭 Windows 当前目录可执行文件搜索（裸 git 调用）。
+os.environ.setdefault("NoDefaultCurrentDirectoryInExePath", "1")
 
 DATE_RE = re.compile(r"20\d{6}|20\d{2}-\d{2}-\d{2}")
 

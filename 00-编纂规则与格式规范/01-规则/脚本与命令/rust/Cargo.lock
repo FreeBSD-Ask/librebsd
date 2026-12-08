@@ -185,6 +185,7 @@ dependencies = [
  "anyhow",
  "chrono",
  "clap",
+ "exe-resolve",
  "serde_json",
 ]
 
@@ -275,6 +276,7 @@ dependencies = [
  "chrono",
  "clap",
  "db-gates",
+ "exe-resolve",
  "regex",
  "serde",
  "serde_json",
@@ -291,6 +293,7 @@ dependencies = [
  "anyhow",
  "chrono",
  "clap",
+ "exe-resolve",
  "serde_json",
 ]
 
@@ -303,6 +306,10 @@ dependencies = [
  "block-buffer",
  "crypto-common",
 ]
+
+[[package]]
+name = "exe-resolve"
+version = "0.1.0"
 
 [[package]]
 name = "find-msvc-tools"

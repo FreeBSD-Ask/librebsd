@@ -19,7 +19,10 @@ import sys
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent  # d:\librebsd
+# 本件位于 00-编纂规则与格式规范/01-规则/脚本与命令/，仓库根为上溯四级。
+# 原写法 parent.parent 实得 01-规则（注释却称 d:\librebsd），与 FOLDER_DB_MAP 的
+# 根相对目录不符；2026-12-08 SEC-02 复核时连带订正。
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
 LOG_DIR = PROJECT_ROOT / "script" / "_folder_db_logs"
 BJT = timezone(timedelta(hours=8))
 
@@ -48,8 +51,21 @@ def get_db_path(db_name: str) -> Path:
 
 
 def resolve_file_path(rel_path: str) -> Path:
-    """将 POSIX 风格相对路径解析为磁盘绝对路径。"""
-    return PROJECT_ROOT / rel_path
+    """将 POSIX 风格相对路径解析为磁盘绝对路径；越界（绝对路径／..）即拒绝。
+
+    库内 file_path 若被篡改，直接 PROJECT_ROOT / rel_path 会落到仓库外并随
+    unlink 删除宿主任意文件，故此处强制包含校验。
+    """
+    root = PROJECT_ROOT.resolve()
+    raw = root / rel_path
+    if raw.is_symlink():
+        raise SystemExit(f"符号链接，拒绝删除：{rel_path}")
+    p = raw.resolve()
+    try:
+        p.relative_to(root)
+    except ValueError:
+        raise SystemExit(f"路径越界，拒绝操作：{rel_path}")
+    return p
 
 
 def compute_sha256(file_path: Path) -> str:

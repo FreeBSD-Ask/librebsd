@@ -205,7 +205,7 @@ fn scan_file(path: &Path) -> Vec<(usize, &'static str, &'static str)> {
 
 /// `git ls-files -z --cached --others --exclude-standard -- <pattern>`；失败回退 None。
 fn git_ls(root: &Path, pattern: &str) -> Option<Vec<PathBuf>> {
-    let out = Command::new("git")
+    let out = Command::new(exe_resolve::resolve("git"))
         .arg("-C")
         .arg(root)
         .args([

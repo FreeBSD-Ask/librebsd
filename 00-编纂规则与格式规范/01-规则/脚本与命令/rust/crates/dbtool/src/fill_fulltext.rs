@@ -304,7 +304,12 @@ fn para_split(text: &str) -> Vec<String> {
 }
 
 fn pdf_extract(real: &Path, timeout_secs: u64) -> Option<String> {
-    let python = std::env::var("PYTHON_EXE").unwrap_or_else(|_| "python".to_string());
+    let python = match std::env::var("PYTHON_EXE") {
+        Ok(v) if Path::new(&v).is_absolute() => v,
+        _ => exe_resolve::resolve("python")
+            .to_string_lossy()
+            .into_owned(),
+    };
     let mut child = Command::new(python)
         .arg("-c")
         .arg(PDF_WORKER)

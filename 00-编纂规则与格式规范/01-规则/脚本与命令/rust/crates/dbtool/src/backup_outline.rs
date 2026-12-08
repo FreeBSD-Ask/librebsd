@@ -70,7 +70,7 @@ fn backup_one(root: &Path) -> Result<Value> {
     let stamp = Local::now().format("%Y%m%d_%H%M%S").to_string();
     let gz = dir.join(format!("{stamp}.tar.gz"));
     let (n_files, total_bytes) = scan_stats(&src);
-    let status = Command::new("tar")
+    let status = Command::new(exe_resolve::resolve("tar"))
         .arg("-czf")
         .arg(&gz)
         .arg("-C")
