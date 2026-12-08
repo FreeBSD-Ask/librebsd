@@ -279,3 +279,9 @@ V36.11.2.1	corpus_gap	1793	CL-RM-499667	academic_work	secondary	D1/L3	supp-V36-b
 V36.11.2.1	corpus_gap	1793	CL-RM-499668	academic_work	secondary	D1/L3	supp-V36-b027	supplemented	11.2.1B：loader(8) 在 UEFI 运行时执行、原生 ARM64 loader
 V36.11.2.2	corpus_gap	1793	CL-RM-499669	academic_work	secondary	D1/L3	supp-V36-b027	supplemented	11.2.2A：PCIe 200+ 端点分三 zone
 V36.11.2.2	corpus_gap	1793	CL-RM-499670	academic_work	secondary	D1/L3	supp-V36-b027	supplemented	11.2.2B：中断仅 MSI／MSI-X、ITS quirk
+V36.10.3.2	corpus_gap	60	CL-RM-499671	academic_work	secondary	D1/L3	supp-V36-b028	supplemented	10.3.2A：Ports 源码／packages 二进制两套互补技术
+V36.10.3.2	corpus_gap	1819	CL-RM-499672	academic_work	secondary	D1/L3	supp-V36-b028	supplemented	10.3.2B：几乎每个 port 另有预编译 package
+V36.10.3.2	corpus_gap	60	CL-RM-499673	academic_work	secondary	D1/L3	supp-V36-b028	supplemented	10.3.2C：HEAD 与季度分支混用冲突、须同分支
+V36.15.8.3	corpus_gap	1982	CL-RM-499676	academic_work	secondary	D1/L3	supp-V36-b029	supplemented	15.8.3A：镜像包选择 fairly arbitrary
+V36.15.8.3	corpus_gap	1982	CL-RM-499677	academic_work	secondary	D1/L3	supp-V36-b029	supplemented	15.8.3B：个人仓库与可信度缺口
+V36.15.8.3	corpus_gap	1982	CL-RM-499678	academic_work	secondary	D1/L3	supp-V36-b029	supplemented	15.8.3C：拟纳入 release 基础设施
