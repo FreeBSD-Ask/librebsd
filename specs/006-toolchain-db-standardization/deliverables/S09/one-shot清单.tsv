@@ -77,6 +77,8 @@ script/_008_g2_t311_v18c6cr2.py	.py	1708	2026-12-08	2026-12-08	content	0	fresh	f
 script/_008_g2_t311_v18c6dr2.py	.py	1731	2026-12-08	2026-12-08	content	0	fresh	false	
 script/_008_g2_t311_v18c7ar2.py	.py	1705	2026-12-08	2026-12-08	content	0	fresh	false	
 script/_008_g2_t311_v18c7br2.py	.py	1702	2026-12-08	2026-12-08	content	0	fresh	false	
+script/_008_g2_t311_v18c7cr2.py	.py	1705	2026-12-08	2026-12-08	content	0	fresh	false	
+script/_008_g2_t311_v18c7dr2.py	.py	1708	2026-12-08	2026-12-08	content	0	fresh	false	
 script/_008_g2_t311c2_changelog.sql	.sql	1285	2026-12-08	2026-12-07	content	1	fresh	false	
 script/_008_g2_t311c3_changelog.sql	.sql	1157	2026-12-08	2026-12-07	content	1	fresh	false	
 script/_008_g2_t311c4_changelog.sql	.sql	1288	2026-12-08	2026-12-07	content	1	fresh	false	
@@ -89,6 +91,7 @@ script/_008_g2_t317_v15c2.py	.py	9865	2026-12-08	2026-12-07	mtime-suspect	-1	unk
 script/_008_g2_t317_v15c3.py	.py	14768	2026-12-08	2026-12-07	mtime-suspect	-1	unknown	false	
 script/_008_g2_t317_v15c4.py	.py	16205	2026-12-08	2026-12-07	mtime-suspect	-1	unknown	false	
 script/_008_g2_t317_v18c1.py	.py	15606	2026-12-08	2026-12-07	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c1ar3.py	.py	4260	2026-12-08	2026-12-08	mtime-suspect	-1	unknown	false	
 script/_008_g2_t317_v18c1r2.py	.py	9132	2026-12-08	2026-12-07	mtime-suspect	-1	unknown	false	
 script/_008_g2_t317_v18c2.py	.py	5860	2026-12-08	2026-12-07	mtime-suspect	-1	unknown	false	
 script/_008_g2_t317_v18c2r2.py	.py	4056	2026-12-08	2026-12-07	mtime-suspect	-1	unknown	false	
@@ -114,6 +117,9 @@ script/_008_g2_t317_v18c6cr2.py	.py	7019	2026-12-08	2026-12-08	mtime-suspect	-1	
 script/_008_g2_t317_v18c6dr2.py	.py	5876	2026-12-08	2026-12-08	mtime-suspect	-1	unknown	false	
 script/_008_g2_t317_v18c7ar2.py	.py	5256	2026-12-08	2026-12-08	mtime-suspect	-1	unknown	false	
 script/_008_g2_t317_v18c7br2.py	.py	5915	2026-12-08	2026-12-08	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c7cr2.py	.py	6021	2026-12-08	2026-12-08	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c7dr2.py	.py	6062	2026-12-08	2026-12-08	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c7er2.py	.py	6161	2026-12-08	2026-12-08	mtime-suspect	-1	unknown	false	
 script/_008_g2_v18c1_changelog.sql	.sql	1025	2026-12-08	2026-12-07	content	1	fresh	false	
 script/_008_g2_v18c2_changelog.sql	.sql	849	2026-12-08	2026-12-07	content	1	fresh	false	
 script/_008_g2_v18c3_changelog.sql	.sql	777	2026-12-08	2026-12-07	content	1	fresh	false	
@@ -155,8 +161,14 @@ script/_tmp_0085_v01_t121_t311.py	.py	3622	2026-12-08	2026-12-06	content	2	fresh
 script/_tmp_check_v01c1.py	.py	1296	2026-12-08	2026-12-06	mtime-suspect	-1	unknown	false	
 script/_tmp_fix_sel_v01c1.py	.py	1533	2026-12-08	2026-12-06	mtime-suspect	-1	unknown	false	
 script/_v39ch10_gen.py	.py	6612	2026-12-08	2026-12-08	content	0	fresh	false	生成 V39 第 10 章五候选呈审件（008-10 T317）。
+script/_v39ch12_gen.py	.py	8162	2026-12-08	2026-12-08	content	0	fresh	false	生成 V39 第 12 章五候选呈审件（008-10 T317）。
 script/_v39ch8_gen.py	.py	9135	2026-12-08	2026-12-08	content	0	fresh	false	生成 V39 第 8 章五候选呈审件（008-10 T317）。数据驱动，避免长表格输出截断。
 script/_v39ch9_gen.py	.py	7753	2026-12-08	2026-12-08	content	0	fresh	false	生成 V39 第 9 章五候选呈审件（008-10 T317）。
+script/_v61ch4a_gen.py	.py	7429	2026-12-08	2026-12-08	content	0	fresh	false	生成 V61 第 4 章（4.1—4.7）五候选呈审件前半（008-10 T317）。
+script/_v61ch4b_gen.py	.py	7666	2026-12-08	2026-12-08	content	0	fresh	false	生成 V61 第 4 章（4.8—4.14）五候选呈审件前半（008-10 T317）。
+script/_v61ch5a_gen.py	.py	6771	2026-12-08	2026-12-08	content	0	fresh	false	生成 V61 第 5 章（5.1—5.6）五候选呈审件首段（008-10 T317）。
+script/_v61ch5b_gen.py	.py	6824	2026-12-08	2026-12-08	content	0	fresh	false	生成 V61 第 5 章（5.7—5.12）五候选呈审件首段（008-10 T317）。
+script/_v61ch5c_gen.py	.py	6866	2026-12-08	2026-12-08	content	0	fresh	false	生成 V61 第 5 章（5.13—5.18）五候选呈审件首段（008-10 T317）。
 script/backup_cleanup_20261202.py	.py	3480	2026-12-08	2026-12-02	filename	6	fresh	false	12-数据库备份 标准档清理（2026-12-02，ykla 明示）。
 script/changelog_3752.sql	.sql	1686	2026-12-08	2026-12-02	content	6	fresh	false	
 script/changelog_3753.sql	.sql	1405	2026-12-08	2026-12-02	content	6	fresh	false	
@@ -203,6 +215,11 @@ script/gen_v56c2.py	.py	6208	2026-12-08	2026-12-07	content	1	fresh	false
 script/gen_v56c3.py	.py	5832	2026-12-08	2026-12-07	content	1	fresh	false	
 script/gen_v56c45.py	.py	9656	2026-12-08	2026-12-07	mtime-suspect	-1	unknown	false	
 script/gen_v64c1.py	.py	8234	2026-12-08	2026-12-08	mtime-suspect	-1	unknown	false	
+script/gen_v64c2.py	.py	7984	2026-12-08	2026-12-08	mtime-suspect	-1	unknown	false	
+script/gen_v64c3.py	.py	6848	2026-12-08	2026-12-07	content	1	fresh	false	
+script/gen_v64c4.py	.py	2546	2026-12-08	2026-12-07	content	1	fresh	false	
+script/gen_v64c5.py	.py	2364	2026-12-08	2026-12-07	content	1	fresh	false	
+script/gen_v64c6.py	.py	2558	2026-12-08	2026-12-07	content	1	fresh	false	
 script/linux_verify_core_20261202.py	.py	4823	2026-12-08	2026-12-02	filename	6	fresh	false	E-4 验收：linux_mail_core 全项校验（2026-12-02）。
 script/mail_shard_census_20261202.py	.py	4721	2026-12-08	2026-12-02	filename	6	fresh	false	E-1 W1-2：邮件族全量清点（2026-12-02）。
 script/regenerate_cert_008.py	.py	6339	2026-12-08	2026-12-05	mtime-suspect	-1	unknown	false	临时：008 合并域（v2.0）重跑公理化后，重算模型/语料哈希并再生 certificate.json 与 verification_output.txt。

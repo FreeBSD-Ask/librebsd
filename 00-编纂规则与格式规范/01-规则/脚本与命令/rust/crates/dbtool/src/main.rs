@@ -59,6 +59,7 @@ mod migrate;
 mod mirror_ingest;
 mod note_xref;
 mod outline_dup;
+mod outline_registry;
 mod outline_selfcheck;
 mod page_version_bump;
 mod paths;
@@ -848,6 +849,12 @@ enum Cmd {
     },
     /// 文件夹级数据库完整性复核（替代 audit_folder_db_integrity.py；--db／--all／--dry-run）
     AuditFolderDbIntegrity {
+        /// 参数（原样透传）
+        #[arg(allow_hyphen_values = true, num_args = 0..)]
+        args: Vec<String>,
+    },
+    /// 目标注册表与漂移机制（替代 outline_registry.py；--write／--check／--sync／--selftest／--outline／--targets／--drift-dir）
+    OutlineRegistry {
         /// 参数（原样透传）
         #[arg(allow_hyphen_values = true, num_args = 0..)]
         args: Vec<String>,
@@ -1748,6 +1755,7 @@ fn run(cli: Cli) -> Result<ExitCode> {
         Cmd::MergeSubsections { args } => merge_subsections::run(&root, &args),
         Cmd::OutlineSelfcheck { args } => outline_selfcheck::run(&root, &args),
         Cmd::TriStructureNegtest { args } => tri_structure_negtest::run(&root, &args),
+        Cmd::OutlineRegistry { args } => outline_registry::run(&root, &args),
         Cmd::AuditFolderDbIntegrity { args } => audit_folder_db_integrity::run(&root, &args),
         Cmd::AuditOutlineLanding { root: oroot, args } => {
             let mut passthrough = args;

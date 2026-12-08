@@ -559,7 +559,7 @@ const REGISTRY: &[Entry] = &[
     },
     Entry {
         no: "—",
-        script: "00-编纂规则与格式规范/01-规则/脚本与命令/outline_registry.py",
+        script: "00-编纂规则与格式规范/01-规则/脚本与命令/rust/crates/dbtool/src/outline_registry.rs",
         kind: "目标注册表与漂移机制（执行器）",
         object: "由 `05-卷册大纲/目录/data/outline.txt` 派生稳定节点 ID（V-001／C-0001／S-000001）并生成 `05-卷册大纲/映射/targets.tsv`；漂移算法（同父同题→同层同题→模糊改题≥0.86→新增，未匹配旧节点退役）落 `05-卷册大纲/映射/drift/drift-report.tsv`；`--write` 生成（默认 dry-run）／`--check` 只读检测／`--sync [--write]` 同步／`--selftest` 六类场景自证",
         trigger: "大纲结构变动后（改号／重排／改题／增删）；Task 3 生产版（2026-10-23 立）",
@@ -687,7 +687,7 @@ const STAGE_MAP: &[(&str, &str)] = &[
     ("assemble_index.rs", "G3,G4"),
     ("outline_writer.py", "G3,G4"),
     ("merge_subsections.rs", "G3,G4"),
-    ("outline_registry.py", "G3"),
+    ("outline_registry.rs", "G3"),
     ("oaa_remap_claims.py", "G3"),
     ("audit_page_assets.rs", "G4"),
     ("audit_markdown_lint.rs", "G3"),
