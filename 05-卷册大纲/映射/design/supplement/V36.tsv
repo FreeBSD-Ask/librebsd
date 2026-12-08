@@ -297,3 +297,5 @@ V36.11.6.1	corpus_gap	1875	CL-RM-499688	academic_work	secondary	D1/L3	supp-V36-b
 V36.11.6.1	corpus_gap	1875	CL-RM-499689	academic_work	secondary	D1/L3	supp-V36-b032	supplemented	11.6.1C：12.0 前 pc98 支持移除
 V36.13.1.3	corpus_gap	1875	CL-RM-499690	academic_work	secondary	D1/L3	supp-V36-b033	supplemented	13.1.3A：数年开发、基本自举、部分包可用
 V36.13.1.3	corpus_gap	1875	CL-RM-499691	academic_work	secondary	D1/L3	supp-V36-b033	supplemented	13.1.3B：硬件谱低中高端陆续到位
+V36.15.4.3	corpus_gap	3917	CL-RM-499695	academic_work	secondary	D1/L3	supp-V36-b034	supplemented	15.4.3A：15.0 原生实现 Linux inotify(2)，系统调用不 API 兼容、libc 提供兼容接口
+V36.15.4.3	corpus_gap	3917	CL-RM-499696	academic_work	secondary	D1/L3	supp-V36-b034	supplemented	15.4.3B：Linuxulator 亦实现 inotify(2) 系统调用
