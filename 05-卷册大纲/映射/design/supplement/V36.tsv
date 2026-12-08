@@ -240,3 +240,8 @@ V36.10.4.2	corpus_gap	4091	CL-RM-499628	academic_work	secondary	D1/L3	supp-V36-b
 V36.10.4.2	corpus_gap	4091	CL-RM-499629	academic_work	secondary	D1/L3	supp-V36-b017	supplemented	10.4.2B：UFS 挂载态 growfs 扩容（r243246）
 V36.10.6.3	corpus_gap	4091	CL-RM-499630	academic_work	secondary	D1/L3	supp-V36-b017	supplemented	10.6.3A：USB 音频参考设计 2.0 支持（r240609）
 V36.10.6.3	corpus_gap	4091	CL-RM-499631	academic_work	secondary	D1/L3	supp-V36-b017	supplemented	10.6.3B：re／vr 大修、wpi 稳定性修复
+V36.15.1.3	corpus_gap	3917	CL-RM-499632	academic_work	secondary	D1/L3	supp-V36-b018	supplemented	15.1.3A：FreeBSD-base 仓库定义进 /etc/pkg/FreeBSD.conf、默认禁（5d832135a971）
+V36.15.1.3	corpus_gap	3917	CL-RM-499633	academic_work	secondary	D1/L3	supp-V36-b018	supplemented	15.1.3B：EN-23:19:pkgbase（14.0-RELEASE 版本号勘误）
+V36.15.1.3	corpus_gap	3917	CL-RM-499634	academic_work	secondary	D1/L3	supp-V36-b018	supplemented	15.1.3C：freebsd-base(7) 手册页新增（e1632b827b1a）
+V36.15.7.1	corpus_gap	3917	CL-RM-499635	academic_work	secondary	D1/L3	supp-V36-b018	supplemented	15.7.1A：i386／armv6／32 位 powerpc 退役，armv7 留存
+V36.15.7.1	corpus_gap	3912	CL-RM-499636	academic_work	secondary	D1/L3	supp-V36-b018	supplemented	15.7.1B：13.0 移除 ARMv5、默认改 armv7（eb4977bd0fb2）
