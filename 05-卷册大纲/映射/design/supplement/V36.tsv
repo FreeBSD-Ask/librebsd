@@ -227,3 +227,10 @@ V36.10.4.1	corpus_gap	4091	CL-RM-499608	academic_work	secondary	D1/L3	supp-V36-b
 V36.10.4.1	corpus_gap	4091	CL-RM-499609	academic_work	secondary	D1/L3	supp-V36-b015	supplemented	10.4.1B：virtio 净室实现（r227652）
 V36.10.5.1	corpus_gap	4091	CL-RM-499610	academic_work	secondary	D1/L3	supp-V36-b015	supplemented	10.5.1A：BIND 移出、unbound 导入
 V36.10.5.1	corpus_gap	4091	CL-RM-499611	academic_work	secondary	D1/L3	supp-V36-b015	supplemented	10.5.1B：nslookup／dig 连带移出（r255949）
+V36.10.2.3	corpus_gap	4091	CL-RM-499619	academic_work	secondary	D1/L3	supp-V36-b016	supplemented	10.2.3A：sysinstall 及 libdisk／libftpio／sade 移除（r225937）
+V36.10.2.3	corpus_gap	4091	CL-RM-499620	academic_work	secondary	D1/L3	supp-V36-b016	supplemented	10.2.3B：bsdinstall ZFS 根安装与统一菜单（r256361）
+V36.10.6.1	corpus_gap	4091	CL-RM-499621	academic_work	secondary	D1/L3	supp-V36-b016	supplemented	10.6.1A：nvme(4) 加入、面向 PCIe SSD（r240616）
+V36.10.6.1	corpus_gap	4091	CL-RM-499622	academic_work	secondary	D1/L3	supp-V36-b016	supplemented	10.6.1B：Mellanox 固件 2.30.3200 与 ConnectX3 VPI（r255932）
+V36.10.6.2	corpus_gap	4091	CL-RM-499623	academic_work	secondary	D1/L3	supp-V36-b016	supplemented	10.6.2A：Raspberry Pi 支持加入（r239922）
+V36.10.6.2	corpus_gap	4091	CL-RM-499624	academic_work	secondary	D1/L3	supp-V36-b016	supplemented	10.6.2B：ARMv6／ARMv7、SMP、TLS 与新 SoC（r239268）
+V36.10.6.2	corpus_gap	4091	CL-RM-499625	academic_work	secondary	D1/L3	supp-V36-b016	supplemented	10.6.2C：ARM 超级页支持（r254918）
