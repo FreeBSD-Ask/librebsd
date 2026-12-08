@@ -6,7 +6,7 @@ import re
 import sys
 from pathlib import Path
 
-ROOT = Path(r"D:\librebsd")
+ROOT = Path(__file__).resolve().parents[3]  # 仓库根（不写死盘符）
 STG = ROOT / "script/_staging/pilot_samples_20260930"
 SNAP = STG / "snapshots"
 OUTLINE = ROOT / "05-卷册大纲"

@@ -22,7 +22,7 @@
 import difflib, io, os, re, sys
 
 sys.stdout.reconfigure(encoding="utf-8")
-ROOT = r"D:\librebsd"
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))  # 仓库根（不写死盘符）
 OUTLINE = os.path.join(ROOT, "05-卷册大纲")
 SUM = os.path.join(OUTLINE, "SUMMARY.md")
 H2_BODY = "## 正文"

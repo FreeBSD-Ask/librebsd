@@ -2,6 +2,10 @@
 """检查数据库中的日期异常值 -- 只读模式，使用任务指定的精确路径"""
 import sqlite3
 import os
+from pathlib import Path
+
+# 仓库根由上溯本件位置得到，不写死盘符（换机／沙箱可用）。
+ROOT = Path(__file__).resolve().parents[3]
 
 def check_db(label, db_path, queries):
     """对单个数据库执行一组只读查询"""
@@ -55,7 +59,7 @@ def check_db(label, db_path, queries):
 
 # ---- 数据库 1: linux-kernel.db ----
 check_db("1. Linux Kernel 代码仓库", 
-    r"d:\librebsd\03-原始史料库\01-代码仓库史料\10-LinuxKernel\db\linux-kernel.db",
+    str(ROOT) + r"\03-原始史料库\01-代码仓库史料\10-LinuxKernel\db\linux-kernel.db",
     [
         ("MAX/MIN author_date", "SELECT MAX(author_date), MIN(author_date) FROM commits;"),
         ("异常日期 (>2030 或 <1970)", "SELECT author_date FROM commits WHERE author_date > '2030-01-01' OR author_date < '1970-01-01' LIMIT 10;"),
@@ -63,7 +67,7 @@ check_db("1. Linux Kernel 代码仓库",
 
 # ---- 数据库 2: freebsd.db ----
 check_db("2. FreeBSD 代码仓库",
-    r"d:\librebsd\03-原始史料库\01-代码仓库史料\02-FreeBSD\db\freebsd.db",
+    str(ROOT) + r"\03-原始史料库\01-代码仓库史料\02-FreeBSD\db\freebsd.db",
     [
         ("MAX/MIN author_date", "SELECT MAX(author_date), MIN(author_date) FROM commits;"),
         ("author_date < 1990", "SELECT author_date FROM commits WHERE author_date < '1990-01-01' LIMIT 10;"),
@@ -71,7 +75,7 @@ check_db("2. FreeBSD 代码仓库",
 
 # ---- 数据库 3: openbsd_mail.db ----
 check_db("3. OpenBSD 邮件列表",
-    r"d:\librebsd\03-原始史料库\11-邮件列表史料\03-openbsd\openbsd_mail.db",
+    str(ROOT) + r"\03-原始史料库\11-邮件列表史料\03-openbsd\openbsd_mail.db",
     [
         ("MAX/MIN year", "SELECT MAX(year), MIN(year) FROM messages;"),
         ("year < 1990 分组统计", "SELECT year, COUNT(*) FROM messages WHERE year < 1990 GROUP BY year ORDER BY year;"),
@@ -79,7 +83,7 @@ check_db("3. OpenBSD 邮件列表",
 
 # ---- 数据库 4: dragonfly.db (任务指定路径 04-DragonFlyBSD) ----
 check_db("4. DragonFly BSD 代码仓库 (任务指定路径 04-DragonFlyBSD)",
-    r"d:\librebsd\03-原始史料库\01-代码仓库史料\04-DragonFlyBSD\db\dragonfly.db",
+    str(ROOT) + r"\03-原始史料库\01-代码仓库史料\04-DragonFlyBSD\db\dragonfly.db",
     [
         ("MAX/MIN author_date", "SELECT MAX(author_date), MIN(author_date) FROM commits;"),
         ("author_date < 2000", "SELECT author_date FROM commits WHERE author_date < '2000-01-01' LIMIT 10;"),
@@ -87,7 +91,7 @@ check_db("4. DragonFly BSD 代码仓库 (任务指定路径 04-DragonFlyBSD)",
 
 # 补充: 如果 04-DragonFlyBSD 不存在，尝试 05-DragonFlyBSD
 check_db("4b. DragonFly BSD 代码仓库 (实际路径 05-DragonFlyBSD)",
-    r"d:\librebsd\03-原始史料库\01-代码仓库史料\05-DragonFlyBSD\db\dragonfly.db",
+    str(ROOT) + r"\03-原始史料库\01-代码仓库史料\05-DragonFlyBSD\db\dragonfly.db",
     [
         ("MAX/MIN author_date", "SELECT MAX(author_date), MIN(author_date) FROM commits;"),
         ("author_date < 2000", "SELECT author_date FROM commits WHERE author_date < '2000-01-01' LIMIT 10;"),
@@ -95,7 +99,7 @@ check_db("4b. DragonFly BSD 代码仓库 (实际路径 05-DragonFlyBSD)",
 
 # ---- 数据库 5: freebsd_mail.db ----
 check_db("5. FreeBSD 邮件列表",
-    r"d:\librebsd\03-原始史料库\11-邮件列表史料\01-freebsd\freebsd_mail.db",
+    str(ROOT) + r"\03-原始史料库\11-邮件列表史料\01-freebsd\freebsd_mail.db",
     [
         ("MAX/MIN year", "SELECT MAX(year), MIN(year) FROM messages;"),
         ("year < 1990 分组统计", "SELECT year, COUNT(*) FROM messages WHERE year < 1990 GROUP BY year ORDER BY year;"),
