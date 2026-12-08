@@ -263,3 +263,7 @@ V36.15.1.1	corpus_gap	694	CL-RM-499651	academic_work	secondary	D1/L3	supp-V36-b0
 V36.15.1.1	corpus_gap	694	CL-RM-499652	academic_work	secondary	D1/L3	supp-V36-b023	supplemented	15.1.1B：2019 年状态 Not yet but close、bsd.*.mk 缺陷
 V36.15.1.2	corpus_gap	694	CL-RM-499653	academic_work	secondary	D1/L3	supp-V36-b023	supplemented	15.1.2A：元包／安装器组／更新自动装新包／多候选
 V36.15.1.2	corpus_gap	694	CL-RM-499654	academic_work	secondary	D1/L3	supp-V36-b023	supplemented	15.1.2B：WITH／WITHOUT 与包元数据并存
+V36.11.1.1	corpus_gap	1793	CL-RM-499655	academic_work	secondary	D1/L3	supp-V36-b024	supplemented	11.1.1A：ARM 支持 grassroots→enterprise
+V36.11.1.1	corpus_gap	1793	CL-RM-499656	academic_work	secondary	D1/L3	supp-V36-b024	supplemented	11.1.1B：arm64 端口排进 11.0、补齐 Tier-1 属性
+V36.11.1.3	corpus_gap	1793	CL-RM-499657	academic_work	secondary	D1/L3	supp-V36-b024	supplemented	11.1.3A：Tier-1＝自举＋完整 Ports 包集合
+V36.11.1.3	corpus_gap	1793	CL-RM-499658	academic_work	secondary	D1/L3	supp-V36-b024	supplemented	11.1.3B：ThunderX 1／10／40 Gbps 实测
