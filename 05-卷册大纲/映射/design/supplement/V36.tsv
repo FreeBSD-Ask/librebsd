@@ -271,3 +271,7 @@ V36.15.2.3	corpus_gap	1982	CL-RM-499661	academic_work	secondary	D1/L3	supp-V36-b
 V36.15.2.3	corpus_gap	1982	CL-RM-499662	academic_work	secondary	D1/L3	supp-V36-b025	supplemented	15.2.3B：自建镜像不被项目签名或支持
 V36.15.8.1	corpus_gap	1982	CL-RM-499659	academic_work	secondary	D1/L3	supp-V36-b025	supplemented	15.8.1A：base.txz 被 pkgbase 细分为包集合
 V36.15.8.1	corpus_gap	1982	CL-RM-499660	academic_work	secondary	D1/L3	supp-V36-b025	supplemented	15.8.1B：主张项目自建／托管容器镜像
+V36.15.3.1	corpus_gap	3917	CL-RM-499663	academic_work	secondary	D1/L3	supp-V36-b026	supplemented	15.3.1A：bsdinstall 安装后装固件包
+V36.15.3.1	corpus_gap	3917	CL-RM-499664	academic_work	secondary	D1/L3	supp-V36-b026	supplemented	15.3.1B：pkgbase 升级须先装 bootstrap
+V36.15.8.2	corpus_gap	1982	CL-RM-499665	academic_work	secondary	D1/L3	supp-V36-b026	supplemented	15.8.2A：签名路径（PGP／sigstore／cosign）
+V36.15.8.2	corpus_gap	1982	CL-RM-499666	academic_work	secondary	D1/L3	supp-V36-b026	supplemented	15.8.2B：pkg 元数据存 sqlite、可记录难复现
