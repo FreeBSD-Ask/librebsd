@@ -604,7 +604,7 @@ const REGISTRY: &[Entry] = &[
     },
     Entry {
         no: "—",
-        script: "00-编纂规则与格式规范/01-规则/脚本与命令/verify_tuhs_wiki_sql.py",
+        script: "00-编纂规则与格式规范/01-规则/脚本与命令/rust/crates/dbtool/src/verify_tuhs_wiki_sql.rs",
         kind: "验证器（独立 SQL 复核，独立计数）",
         object: "同一语料库的 V1–V5／V10／V12 独立 SQL 复算（不复用主验证器判据代码）",
         trigger: "主验证器通过后，交叉复核轮",
@@ -727,7 +727,7 @@ const STAGE_MAP: &[(&str, &str)] = &[
     ("serve_refactor2026.py", "G4"),
     ("build_theme_index.rs", "G3"),
     ("verify_tuhs_wiki.py", "G4"),
-    ("verify_tuhs_wiki_sql.py", "G4"),
+    ("verify_tuhs_wiki_sql.rs", "G4"),
     ("tool_registry.rs", "G5"),
     ("spec_pairing.rs", "G1,G5"),
     ("audit_rust_unsafe.rs", "G3,G4"),
