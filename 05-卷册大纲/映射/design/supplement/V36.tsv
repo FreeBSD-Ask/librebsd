@@ -245,3 +245,9 @@ V36.15.1.3	corpus_gap	3917	CL-RM-499633	academic_work	secondary	D1/L3	supp-V36-b
 V36.15.1.3	corpus_gap	3917	CL-RM-499634	academic_work	secondary	D1/L3	supp-V36-b018	supplemented	15.1.3C：freebsd-base(7) 手册页新增（e1632b827b1a）
 V36.15.7.1	corpus_gap	3917	CL-RM-499635	academic_work	secondary	D1/L3	supp-V36-b018	supplemented	15.7.1A：i386／armv6／32 位 powerpc 退役，armv7 留存
 V36.15.7.1	corpus_gap	3912	CL-RM-499636	academic_work	secondary	D1/L3	supp-V36-b018	supplemented	15.7.1B：13.0 移除 ARMv5、默认改 armv7（eb4977bd0fb2）
+V36.13.2.2	corpus_gap	3912	CL-RM-499637	academic_work	secondary	D1/L3	supp-V36-b019	supplemented	13.2.2A：arm64 ISO 安装镜像与 Rock64／RockPro64 SD 配置
+V36.13.2.2	corpus_gap	3912	CL-RM-499638	academic_work	secondary	D1/L3	supp-V36-b019	supplemented	13.2.2B：linux(4) ABI 兼容层默认启用（6659d8e7c26）
+V36.13.2.3	corpus_gap	3912	CL-RM-499639	academic_work	secondary	D1/L3	supp-V36-b019	supplemented	13.2.3A：arm64 pmap ASID 支持（50e3ab6bcf8c）
+V36.13.2.3	corpus_gap	3912	CL-RM-499640	academic_work	secondary	D1/L3	supp-V36-b019	supplemented	13.2.3B：arm64 gdb(4) 内核调试器（bbfa199cbc16）
+V36.13.5.1	corpus_gap	3912	CL-RM-499641	academic_work	secondary	D1/L3	supp-V36-b019	supplemented	13.5.1A：LLVM 全套升至 11.0.1（39b7445e15cd）
+V36.13.5.1	corpus_gap	3912	CL-RM-499642	academic_work	secondary	D1/L3	supp-V36-b019	supplemented	13.5.1B：移除 binutils 2.17 与 GCC 4.2.1（0ad202f312f6 等）
