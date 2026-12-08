@@ -285,3 +285,7 @@ V36.10.3.2	corpus_gap	60	CL-RM-499673	academic_work	secondary	D1/L3	supp-V36-b02
 V36.15.8.3	corpus_gap	1982	CL-RM-499676	academic_work	secondary	D1/L3	supp-V36-b029	supplemented	15.8.3A：镜像包选择 fairly arbitrary
 V36.15.8.3	corpus_gap	1982	CL-RM-499677	academic_work	secondary	D1/L3	supp-V36-b029	supplemented	15.8.3B：个人仓库与可信度缺口
 V36.15.8.3	corpus_gap	1982	CL-RM-499678	academic_work	secondary	D1/L3	supp-V36-b029	supplemented	15.8.3C：拟纳入 release 基础设施
+V36.13.1.1	corpus_gap	1875	CL-RM-499681	academic_work	secondary	D1/L3	supp-V36-b030	supplemented	13.1.1A：三层定义 Tier-1／2／3
+V36.13.1.1	corpus_gap	1875	CL-RM-499682	academic_work	secondary	D1/L3	supp-V36-b030	supplemented	13.1.1B：Tier-1 四项保证
+V36.13.2.1	corpus_gap	1875	CL-RM-499679	academic_work	secondary	D1/L3	supp-V36-b030	supplemented	13.2.1A：arm64 2021 获 Tier-1
+V36.13.2.1	corpus_gap	1875	CL-RM-499680	academic_work	secondary	D1/L3	supp-V36-b030	supplemented	13.2.1B：arm64 曾为 Tier-2、修 ports
