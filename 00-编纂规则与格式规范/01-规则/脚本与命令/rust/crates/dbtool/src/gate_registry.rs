@@ -505,15 +505,6 @@ const REGISTRY: &[Entry] = &[
     },
     Entry {
         no: "—",
-        script: "00-编纂规则与格式规范/01-规则/脚本与命令/review_v2_full.py",
-        kind: "复算套件（独立复算）",
-        object: "产物 index.html 与内容源",
-        trigger: "每批目录重构后",
-        selftest: None,
-        in_tests_readme: false,
-    },
-    Entry {
-        no: "—",
         script: "00-编纂规则与格式规范/01-规则/脚本与命令/serve_refactor2026.py",
         kind: "服务器（固定脚本）",
         object: "服务器白名单／压缩／缓存／安全头",
@@ -658,7 +649,7 @@ const REGISTRY: &[Entry] = &[
     },
 ];
 
-const SELFTEST_DEBT: [&str; 12] = [
+const SELFTEST_DEBT: [&str; 11] = [
     "audit_data_integrity.rs",
     "sequence_continuity.rs",
     "visual_regression.mjs",
@@ -668,7 +659,6 @@ const SELFTEST_DEBT: [&str; 12] = [
     "outline_selfcheck.rs",
     "audit_folder_db_integrity.rs",
     "font_subset_rebuild.py",
-    "review_v2_full.py",
     "serve_refactor2026.py",
     "guard_source_chars.rs",
 ];
@@ -734,7 +724,6 @@ const STAGE_MAP: &[(&str, &str)] = &[
     ("provenance.rs", "G4"),
     ("rotate_guard_state.rs", "G3"),
     ("font_subset_rebuild.py", "G3"),
-    ("review_v2_full.py", "G4"),
     ("serve_refactor2026.py", "G4"),
     ("build_theme_index.rs", "G3"),
     ("verify_tuhs_wiki.py", "G4"),
