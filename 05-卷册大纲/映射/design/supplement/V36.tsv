@@ -303,3 +303,5 @@ V36.15.3.2	corpus_gap	3917	CL-RM-499699	academic_work	secondary	D1/L3	supp-V36-b
 V36.15.3.2	corpus_gap	3917	CL-RM-499700	academic_work	secondary	D1/L3	supp-V36-b035	supplemented	15.3.2B：包化升级须先启用 FreeBSD-base 仓库并装 bootstrap 包
 V36.15.3.2	corpus_gap	3917	CL-RM-499701	academic_work	secondary	D1/L3	supp-V36-b035	supplemented	15.3.2C：15.0 预发布用户不能直接用 pkg(8) 升级，须从源码树手工拷贝
 V36.15.3.2	corpus_gap	3917	CL-RM-499702	academic_work	secondary	D1/L3	supp-V36-b035	supplemented	15.3.2D：从源码升级仍支持（编译 releng/15.0）
+V36.15.7.2	corpus_gap	3917	CL-RM-499705	academic_work	secondary	D1/L3	supp-V36-b036	supplemented	15.7.2A：i386／armv6／32 位 powerpc 退役，32 位应用走兼容模式，armv7 为最后受支持 32 位平台
+V36.15.7.2	corpus_gap	3912	CL-RM-499706	academic_work	secondary	D1/L3	supp-V36-b036	supplemented	15.7.2B：13.0 移除 ARMv5，TARGET=arm 默认改 armv7
