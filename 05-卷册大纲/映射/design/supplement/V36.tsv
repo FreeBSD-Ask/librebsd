@@ -275,3 +275,7 @@ V36.15.3.1	corpus_gap	3917	CL-RM-499663	academic_work	secondary	D1/L3	supp-V36-b
 V36.15.3.1	corpus_gap	3917	CL-RM-499664	academic_work	secondary	D1/L3	supp-V36-b026	supplemented	15.3.1B：pkgbase 升级须先装 bootstrap
 V36.15.8.2	corpus_gap	1982	CL-RM-499665	academic_work	secondary	D1/L3	supp-V36-b026	supplemented	15.8.2A：签名路径（PGP／sigstore／cosign）
 V36.15.8.2	corpus_gap	1982	CL-RM-499666	academic_work	secondary	D1/L3	supp-V36-b026	supplemented	15.8.2B：pkg 元数据存 sqlite、可记录难复现
+V36.11.2.1	corpus_gap	1793	CL-RM-499667	academic_work	secondary	D1/L3	supp-V36-b027	supplemented	11.2.1A：Boot ROM→BL1—BL3→Cavium UEFI
+V36.11.2.1	corpus_gap	1793	CL-RM-499668	academic_work	secondary	D1/L3	supp-V36-b027	supplemented	11.2.1B：loader(8) 在 UEFI 运行时执行、原生 ARM64 loader
+V36.11.2.2	corpus_gap	1793	CL-RM-499669	academic_work	secondary	D1/L3	supp-V36-b027	supplemented	11.2.2A：PCIe 200+ 端点分三 zone
+V36.11.2.2	corpus_gap	1793	CL-RM-499670	academic_work	secondary	D1/L3	supp-V36-b027	supplemented	11.2.2B：中断仅 MSI／MSI-X、ITS quirk
