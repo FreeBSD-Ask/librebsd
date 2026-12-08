@@ -389,8 +389,14 @@ def stage_commitmsg(msg):
     # B6：单段文件名 UTF-8 字节 >255（Linux NAME_MAX）。本机 NTFS 按字符计可建，Linux 检出会
     # ENAMETOOLONG 而使 CI 在「检出」即失败，届时门禁根本跑不到——故必须在提交口拦。
     bad_longname = []
+    # B7：路径含换行／回车。git 允许此类路径，而 `git cat-file --batch-check` 以换行
+    # 分隔对象规格，会把一个路径拆成两条而错位，使 G2 体积检查与内容扫描漏检。
+    bad_ctrlname = []
     for st, path, old in items:
         if st == "D":
+            continue
+        if "\n" in path or "\r" in path:
+            bad_ctrlname.append(repr(path))
             continue
         for comp in path.split("/"):
             n = len(comp.encode("utf-8", "surrogateescape"))
@@ -442,6 +448,9 @@ def stage_commitmsg(msg):
     if bad_corner:
         errs.append("H3 暂存 .md 含直角引号六码位（第二十四件全库清零不变量的提交期兜底；"
                     "F1 不自动改正代码上下文与内容层/逐字保真面，故此处阻断）：\n  " + "\n  ".join(bad_corner))
+    if bad_ctrlname:
+        errs.append("B7 暂存路径含换行或回车（会破坏 cat-file 批读协议，无放行标记）：\n  "
+                    + "\n  ".join(bad_ctrlname))
     h1 = check_msg_quality(msg)
     if h1:
         errs.append("H1 提交说明不满足质量判据（无放行标记，改写即可）：\n  " + "\n  ".join(h1))
