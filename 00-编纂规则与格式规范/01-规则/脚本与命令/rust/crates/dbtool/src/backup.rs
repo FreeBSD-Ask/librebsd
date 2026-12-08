@@ -372,10 +372,47 @@ fn make_archive(out_dir: &Path, gz_path: &Path) -> Result<()> {
     )
 }
 
+/// 归档成员名校验：只允许平铺的普通文件名（可带 `./` 前缀）。
+/// 拒绝绝对路径、盘符、`..`、反斜杠与子目录，防被替换的归档把文件写到解包目录之外。
+fn validate_archive_members(members: &[String]) -> Result<()> {
+    for m in members {
+        let rel = m.strip_prefix("./").unwrap_or(m);
+        if rel.is_empty() || rel.ends_with('/') {
+            continue; // 目录项
+        }
+        if rel.contains('\\') || rel.contains(':') || rel.contains("..") {
+            bail!("归档成员路径非法：{m}");
+        }
+        if Path::new(rel).components().count() != 1 {
+            bail!("归档成员含子目录：{m}");
+        }
+    }
+    Ok(())
+}
+
+fn archive_members(gz_path: &Path) -> Result<Vec<String>> {
+    let out = Command::new(exe_resolve::resolve("tar"))
+        .arg("-tzf")
+        .arg(gz_path)
+        .output()
+        .context("无法执行 tar -tzf")?;
+    if !out.status.success() {
+        bail!(
+            "tar -tzf 失败：{}",
+            String::from_utf8_lossy(&out.stderr).trim()
+        );
+    }
+    Ok(String::from_utf8_lossy(&out.stdout)
+        .lines()
+        .map(str::to_string)
+        .collect())
+}
+
 fn verify_archive(gz_path: &Path, expect_tables: i64) -> (bool, String) {
     let dir = tmp_dir("duckdb_archchk");
     let result = (|| -> Result<(bool, String)> {
         fs::create_dir_all(&dir)?;
+        validate_archive_members(&archive_members(gz_path)?)?;
         run_checked(
             Command::new(exe_resolve::resolve("tar"))
                 .arg("-xzf")
@@ -447,7 +484,8 @@ pub(crate) fn record_run_log(ok: bool, text: &str) {
             if line.is_empty() {
                 continue;
             }
-            match NaiveDateTime::parse_from_str(&line[..line.len().min(19)], "%Y-%m-%d %H:%M:%S") {
+            let head: String = line.chars().take(19).collect();
+            match NaiveDateTime::parse_from_str(&head, "%Y-%m-%d %H:%M:%S") {
                 Ok(t) if t >= cutoff => kept.push(line),
                 Ok(_) => {}
                 Err(_) => kept.push(line),
@@ -746,4 +784,29 @@ pub fn run(root: &Path, args: BackupArgs) -> Result<()> {
         return Ok(());
     }
     bail!("请指定 --all、--db <name>、--prune-only 或 --list")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn archive_member_validation() {
+        // 正常归档：平铺文件＋目录项
+        assert!(
+            validate_archive_members(&[
+                "./".to_string(),
+                "./schema.sql".to_string(),
+                "./messages.parquet".to_string(),
+            ])
+            .is_ok()
+        );
+        // 越界与异形成员
+        for bad in ["../evil", "C:/evil", "sub/evil", "..\\evil", "/abs/evil"] {
+            assert!(
+                validate_archive_members(&[bad.to_string()]).is_err(),
+                "应拒绝：{bad}"
+            );
+        }
+    }
 }
