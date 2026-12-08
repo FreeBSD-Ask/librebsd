@@ -103,7 +103,7 @@ G3|oaa_f1_check|db|oaa-remap-claims --group F1 --check|repo|480
 G3|oaa_f2_check|db|oaa-remap-claims --group F2 --check|repo|480
 G3|oaa_f3_check|db|oaa-remap-claims --group F3 --check|repo|480
 G3|oaa_f4_check|db|oaa-remap-claims --group F4 --check|repo|480
-G3|outline_writer_selftest|py|outline_writer.py --selftest|repo|480
+G3|outline_writer_selftest|db|outline-writer --selftest|repo|480
 G4|assemble_check|db|assemble-index --check|repo|480
 G4|index_structure|db|audit-index-structure|repo|900
 G4|seq_continuity|db|audit-sequence-continuity|repo|480

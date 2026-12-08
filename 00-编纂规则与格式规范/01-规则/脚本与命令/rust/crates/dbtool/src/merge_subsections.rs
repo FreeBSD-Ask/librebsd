@@ -544,7 +544,7 @@ fn main_flow(o: &Opts) -> i32 {
                 if t.chars().all(|c| c.is_ascii_digit()) && !t.is_empty() {
                     t.parse::<i32>().unwrap_or(0)
                 } else {
-                    cn2int(&t[1..]).unwrap_or(0)
+                    cn2int(t.strip_prefix('第').unwrap_or(t)).unwrap_or(0)
                 }
             })
             .collect();

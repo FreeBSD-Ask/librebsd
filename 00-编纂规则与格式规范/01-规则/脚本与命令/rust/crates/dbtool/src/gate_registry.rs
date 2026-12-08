@@ -532,7 +532,7 @@ const REGISTRY: &[Entry] = &[
     },
     Entry {
         no: "—",
-        script: "00-编纂规则与格式规范/01-规则/脚本与命令/outline_writer.py",
+        script: "00-编纂规则与格式规范/01-规则/脚本与命令/rust/crates/dbtool/src/outline_writer.rs",
         kind: "入纲写入器（唯一实现）",
         object: "mail2d／OAA 入纲宿主写入（块追加面）：宿主＝小节 .md（claim_map hosts／outline_map 权威，不猜文件名；multi 由 narr 宿主列消歧）、块级锚点幂等（ROW_MINE: lib.messages.pk；扫描面默认宿主所在章节目录）、路径 commonpath 断言（写点 allow-root／读点 input-root 分层＋启动打印生效路径）、临时件→fsync→os.replace＋全或无回滚、写后断言增量＝计划数；--check-only 供 F／OAA 线核查认领清单可解析率。F 线块内整行替换仍属 apply_fixes.rs（TD-016／TD-017）",
         trigger: "每批 mail2d／OAA 入纲（2026-10-22 立，替代 _outline_<tag>.py 批内一次性脚本，ADR-0010；生产切换为准阶段二）",
@@ -675,7 +675,7 @@ const STAGE_MAP: &[(&str, &str)] = &[
     ("evidence_labels.rs", "G3"),
     ("audit_index_structure.rs", "G4"),
     ("assemble_index.rs", "G3,G4"),
-    ("outline_writer.py", "G3,G4"),
+    ("outline_writer.rs", "G3,G4"),
     ("merge_subsections.rs", "G3,G4"),
     ("outline_registry.rs", "G3"),
     ("oaa_remap_claims.rs", "G3"),

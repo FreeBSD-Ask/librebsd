@@ -63,6 +63,7 @@ mod oaa_remap_claims;
 mod outline_dup;
 mod outline_registry;
 mod outline_selfcheck;
+mod outline_writer;
 mod page_version_bump;
 mod paths;
 mod person_bio;
@@ -869,6 +870,12 @@ enum Cmd {
     },
     /// OAA 批次收口对账门禁（第三十件；替代 audit_oaa_batch.py；S1–S7／--reconcile-ledger／--selftest）
     AuditOaaBatch {
+        /// 参数（原样透传）
+        #[arg(allow_hyphen_values = true, num_args = 0..)]
+        args: Vec<String>,
+    },
+    /// 入纲写入器（ADR-0010 执行件；替代 outline_writer.py；--write／--check-only／--selftest 等）
+    OutlineWriter {
         /// 参数（原样透传）
         #[arg(allow_hyphen_values = true, num_args = 0..)]
         args: Vec<String>,
@@ -1771,6 +1778,7 @@ fn run(cli: Cli) -> Result<ExitCode> {
         Cmd::TriStructureNegtest { args } => tri_structure_negtest::run(&root, &args),
         Cmd::OutlineRegistry { args } => outline_registry::run(&root, &args),
         Cmd::OaaRemapClaims { args } => oaa_remap_claims::run(&root, &args),
+        Cmd::OutlineWriter { args } => outline_writer::run(&root, &args),
         Cmd::AuditFolderDbIntegrity { args } => audit_folder_db_integrity::run(&root, &args),
         Cmd::AuditOaaBatch { args } => audit_oaa_batch::run(&root, &args),
         Cmd::AuditOutlineLanding { root: oroot, args } => {
@@ -1827,6 +1835,7 @@ fn main() -> ExitCode {
             || a == "audit-page-assets"
             || a == "merge-subsections"
             || a == "oaa-remap-claims"
+            || a == "outline-writer"
     }) {
         let mut i = pos + 1;
         while i < argv.len() {
@@ -1872,6 +1881,12 @@ fn main() -> ExitCode {
                 }
             }
             if let Cmd::OaaRemapClaims { args } = &mut cli.cmd {
+                if let Some(ref p) = outline_root {
+                    args.insert(0, p.to_string_lossy().to_string());
+                    args.insert(0, "--root".to_string());
+                }
+            }
+            if let Cmd::OutlineWriter { args } = &mut cli.cmd {
                 if let Some(ref p) = outline_root {
                     args.insert(0, p.to_string_lossy().to_string());
                     args.insert(0, "--root".to_string());
