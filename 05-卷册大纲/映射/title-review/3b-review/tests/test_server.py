@@ -33,7 +33,7 @@ DESIGN_REL = Path("05-卷册大纲") / "映射" / "title-design"
 MACHINE_REL = Path("05-卷册大纲") / "映射" / "title-review" / "full-review" / "机判结果.tsv"
 HUMAN_REL = Path("05-卷册大纲") / "映射" / "title-review" / "full-review" / "人判" / "人判总表.tsv"
 
-EXPECTED = {"units": 23722, "chapters": 539, "sections": 3918, "subsections": 19265, "vols": 75}
+EXPECTED = {"units": 23820, "chapters": 539, "sections": 3918, "subsections": 19363, "vols": 75}
 HUMAN_FAIL_WORDS = {"fail", "有问题", "不通过", "未通过"}
 
 

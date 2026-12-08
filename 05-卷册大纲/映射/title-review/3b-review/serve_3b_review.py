@@ -57,8 +57,8 @@ MERGE_TARGETS = ("prev", "next", "parent")
 EXPECTED_TOTALS = {
     "chapters": 539,
     "sections": 3918,
-    "subsections": 19265,
-    "units": 23722,
+    "subsections": 19363,
+    "units": 23820,
 }
 MAX_BODY = 64 * 1024 * 1024
 
