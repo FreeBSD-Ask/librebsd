@@ -299,3 +299,7 @@ V36.13.1.3	corpus_gap	1875	CL-RM-499690	academic_work	secondary	D1/L3	supp-V36-b
 V36.13.1.3	corpus_gap	1875	CL-RM-499691	academic_work	secondary	D1/L3	supp-V36-b033	supplemented	13.1.3B：硬件谱低中高端陆续到位
 V36.15.4.3	corpus_gap	3917	CL-RM-499695	academic_work	secondary	D1/L3	supp-V36-b034	supplemented	15.4.3A：15.0 原生实现 Linux inotify(2)，系统调用不 API 兼容、libc 提供兼容接口
 V36.15.4.3	corpus_gap	3917	CL-RM-499696	academic_work	secondary	D1/L3	supp-V36-b034	supplemented	15.4.3B：Linuxulator 亦实现 inotify(2) 系统调用
+V36.15.3.2	corpus_gap	3917	CL-RM-499699	academic_work	secondary	D1/L3	supp-V36-b035	supplemented	15.3.2A：升级先备份；freebsd-update 发行件路径仍支持（快照↔RELEASE，未修改系统）
+V36.15.3.2	corpus_gap	3917	CL-RM-499700	academic_work	secondary	D1/L3	supp-V36-b035	supplemented	15.3.2B：包化升级须先启用 FreeBSD-base 仓库并装 bootstrap 包
+V36.15.3.2	corpus_gap	3917	CL-RM-499701	academic_work	secondary	D1/L3	supp-V36-b035	supplemented	15.3.2C：15.0 预发布用户不能直接用 pkg(8) 升级，须从源码树手工拷贝
+V36.15.3.2	corpus_gap	3917	CL-RM-499702	academic_work	secondary	D1/L3	supp-V36-b035	supplemented	15.3.2D：从源码升级仍支持（编译 releng/15.0）
