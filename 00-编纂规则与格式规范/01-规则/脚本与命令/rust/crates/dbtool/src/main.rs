@@ -18,6 +18,7 @@ mod audit_index_structure;
 mod audit_keyword_index;
 mod audit_mail2d_batch;
 mod audit_markdown_lint;
+mod audit_oaa_batch;
 mod audit_outline_landing;
 mod audit_page_assets;
 mod audit_rust_unsafe;
@@ -862,6 +863,12 @@ enum Cmd {
     },
     /// 大纲 claims 清单回映检查器（替代 oaa_remap_claims.py；--claims／--group／--root／--check／--write／--apply／--stamp／--report／--selftest）
     OaaRemapClaims {
+        /// 参数（原样透传）
+        #[arg(allow_hyphen_values = true, num_args = 0..)]
+        args: Vec<String>,
+    },
+    /// OAA 批次收口对账门禁（第三十件；替代 audit_oaa_batch.py；S1–S7／--reconcile-ledger／--selftest）
+    AuditOaaBatch {
         /// 参数（原样透传）
         #[arg(allow_hyphen_values = true, num_args = 0..)]
         args: Vec<String>,
@@ -1765,6 +1772,7 @@ fn run(cli: Cli) -> Result<ExitCode> {
         Cmd::OutlineRegistry { args } => outline_registry::run(&root, &args),
         Cmd::OaaRemapClaims { args } => oaa_remap_claims::run(&root, &args),
         Cmd::AuditFolderDbIntegrity { args } => audit_folder_db_integrity::run(&root, &args),
+        Cmd::AuditOaaBatch { args } => audit_oaa_batch::run(&root, &args),
         Cmd::AuditOutlineLanding { root: oroot, args } => {
             let mut passthrough = args;
             if let Some(p) = oroot {

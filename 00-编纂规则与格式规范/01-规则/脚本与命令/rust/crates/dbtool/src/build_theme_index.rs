@@ -38,7 +38,7 @@ pub(crate) const META_DOMAIN: &str = "TH-HIS-000";
 pub(crate) struct Fatal(pub String);
 
 // ------------------------------------------------------------------ 纯 Rust SHA1（无 dep、无 unsafe）
-fn sha1_hex(data: &[u8]) -> String {
+pub(crate) fn sha1_hex(data: &[u8]) -> String {
     let mut h: [u32; 5] = [
         0x6745_2301,
         0xEFCD_AB89,

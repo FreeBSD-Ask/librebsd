@@ -307,7 +307,7 @@ const REGISTRY: &[Entry] = &[
     },
     Entry {
         no: "第三十件",
-        script: "00-编纂规则与格式规范/01-规则/脚本与命令/audit_oaa_batch.py",
+        script: "00-编纂规则与格式规范/01-规则/脚本与命令/rust/crates/dbtool/src/audit_oaa_batch.rs",
         kind: "门禁（OAA 批次收口对账，独立计数）",
         object: "OAA 批次三面对账：分片↔判读（同名件／行数／key 集合／JSON 合法性与重复 key）↔ledger（key 总量与重复）",
         trigger: "每批 OAA 收口前（2026-10-22 立）",
@@ -725,7 +725,7 @@ const STAGE_MAP: &[(&str, &str)] = &[
     ("rule_dup.rs", "G3,G4"),
     ("audit_supplement_chain.rs", "G3,G4"),
     ("audit_mail2d_batch.rs", "G5"),
-    ("audit_oaa_batch.py", "G5"),
+    ("audit_oaa_batch.rs", "G5"),
     ("git_commit_gate.py", "G5"),
     ("embed.rs", "G3,G4"),
     ("guard_source_chars.rs", "G3"),
