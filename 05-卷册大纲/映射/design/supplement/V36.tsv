@@ -234,3 +234,9 @@ V36.10.6.1	corpus_gap	4091	CL-RM-499622	academic_work	secondary	D1/L3	supp-V36-b
 V36.10.6.2	corpus_gap	4091	CL-RM-499623	academic_work	secondary	D1/L3	supp-V36-b016	supplemented	10.6.2A：Raspberry Pi 支持加入（r239922）
 V36.10.6.2	corpus_gap	4091	CL-RM-499624	academic_work	secondary	D1/L3	supp-V36-b016	supplemented	10.6.2B：ARMv6／ARMv7、SMP、TLS 与新 SoC（r239268）
 V36.10.6.2	corpus_gap	4091	CL-RM-499625	academic_work	secondary	D1/L3	supp-V36-b016	supplemented	10.6.2C：ARM 超级页支持（r254918）
+V36.10.2.1	corpus_gap	4091	CL-RM-499626	academic_work	secondary	D1/L3	supp-V36-b017	supplemented	10.2.1A：byacc 引入（r235723）与 lex→flex（r250881）
+V36.10.2.1	corpus_gap	4091	CL-RM-499627	academic_work	secondary	D1/L3	supp-V36-b017	supplemented	10.2.1B：BSD cpio 取代 GNU cpio，保留 gcpio
+V36.10.4.2	corpus_gap	4091	CL-RM-499628	academic_work	secondary	D1/L3	supp-V36-b017	supplemented	10.4.2A：amd64 内核内存上限 1TB→4TB（r254466）
+V36.10.4.2	corpus_gap	4091	CL-RM-499629	academic_work	secondary	D1/L3	supp-V36-b017	supplemented	10.4.2B：UFS 挂载态 growfs 扩容（r243246）
+V36.10.6.3	corpus_gap	4091	CL-RM-499630	academic_work	secondary	D1/L3	supp-V36-b017	supplemented	10.6.3A：USB 音频参考设计 2.0 支持（r240609）
+V36.10.6.3	corpus_gap	4091	CL-RM-499631	academic_work	secondary	D1/L3	supp-V36-b017	supplemented	10.6.3B：re／vr 大修、wpi 稳定性修复
