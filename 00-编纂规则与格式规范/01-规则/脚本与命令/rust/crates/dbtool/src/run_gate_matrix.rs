@@ -99,10 +99,10 @@ G2|engineering_practice|db|audit-engineering-practice|repo|480
 G3|task_lifecycle|db|audit-task-lifecycle|repo|480
 G3|supplement_selftest|db|audit-supplement-chain --selftest|repo|480
 G3|supplement_check|db|audit-supplement-chain --check|repo|1800
-G3|oaa_f1_check|py|oaa_remap_claims.py --group F1 --check|repo|480
-G3|oaa_f2_check|py|oaa_remap_claims.py --group F2 --check|repo|480
-G3|oaa_f3_check|py|oaa_remap_claims.py --group F3 --check|repo|480
-G3|oaa_f4_check|py|oaa_remap_claims.py --group F4 --check|repo|480
+G3|oaa_f1_check|db|oaa-remap-claims --group F1 --check|repo|480
+G3|oaa_f2_check|db|oaa-remap-claims --group F2 --check|repo|480
+G3|oaa_f3_check|db|oaa-remap-claims --group F3 --check|repo|480
+G3|oaa_f4_check|db|oaa-remap-claims --group F4 --check|repo|480
 G3|outline_writer_selftest|py|outline_writer.py --selftest|repo|480
 G4|assemble_check|db|assemble-index --check|repo|480
 G4|index_structure|db|audit-index-structure|repo|900

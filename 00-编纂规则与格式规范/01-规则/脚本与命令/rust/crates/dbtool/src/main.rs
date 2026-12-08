@@ -58,6 +58,7 @@ mod merge_subsections;
 mod migrate;
 mod mirror_ingest;
 mod note_xref;
+mod oaa_remap_claims;
 mod outline_dup;
 mod outline_registry;
 mod outline_selfcheck;
@@ -855,6 +856,12 @@ enum Cmd {
     },
     /// 目标注册表与漂移机制（替代 outline_registry.py；--write／--check／--sync／--selftest／--outline／--targets／--drift-dir）
     OutlineRegistry {
+        /// 参数（原样透传）
+        #[arg(allow_hyphen_values = true, num_args = 0..)]
+        args: Vec<String>,
+    },
+    /// 大纲 claims 清单回映检查器（替代 oaa_remap_claims.py；--claims／--group／--root／--check／--write／--apply／--stamp／--report／--selftest）
+    OaaRemapClaims {
         /// 参数（原样透传）
         #[arg(allow_hyphen_values = true, num_args = 0..)]
         args: Vec<String>,
@@ -1756,6 +1763,7 @@ fn run(cli: Cli) -> Result<ExitCode> {
         Cmd::OutlineSelfcheck { args } => outline_selfcheck::run(&root, &args),
         Cmd::TriStructureNegtest { args } => tri_structure_negtest::run(&root, &args),
         Cmd::OutlineRegistry { args } => outline_registry::run(&root, &args),
+        Cmd::OaaRemapClaims { args } => oaa_remap_claims::run(&root, &args),
         Cmd::AuditFolderDbIntegrity { args } => audit_folder_db_integrity::run(&root, &args),
         Cmd::AuditOutlineLanding { root: oroot, args } => {
             let mut passthrough = args;
@@ -1810,6 +1818,7 @@ fn main() -> ExitCode {
             || a == "audit-title-consistency"
             || a == "audit-page-assets"
             || a == "merge-subsections"
+            || a == "oaa-remap-claims"
     }) {
         let mut i = pos + 1;
         while i < argv.len() {
@@ -1849,6 +1858,12 @@ fn main() -> ExitCode {
                 }
             }
             if let Cmd::MergeSubsections { args } = &mut cli.cmd {
+                if let Some(ref p) = outline_root {
+                    args.insert(0, p.to_string_lossy().to_string());
+                    args.insert(0, "--root".to_string());
+                }
+            }
+            if let Cmd::OaaRemapClaims { args } = &mut cli.cmd {
                 if let Some(ref p) = outline_root {
                     args.insert(0, p.to_string_lossy().to_string());
                     args.insert(0, "--root".to_string());

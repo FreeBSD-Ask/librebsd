@@ -14,6 +14,7 @@ script/008_g3_pilot_export_full.sql	.sql	1122	2026-12-08	2026-12-06	content	2	fr
 script/008_g3_pilot_load.sql	.sql	740	2026-12-08	2026-12-06	content	2	fresh	false	
 script/008_g3_pilot_reviews.sql	.sql	7667	2026-12-08	2026-12-06	content	2	fresh	false	
 script/008_g3_pool_load.sql	.sql	4060	2026-12-08	2026-12-06	content	2	fresh	false	
+script/008_g3_t121_status_pre008.py	.py	1990	2026-12-08	2026-12-08	content	0	fresh	false	008-3 T121 补齐：为七卷标题台账追加 status_pre008 列（存原 status），重签 title.ok，追 approvals 更正行。
 script/008_g3_t303_gen.py	.py	3837	2026-12-08	2026-12-06	content	2	fresh	false	008-4 T303：为 db_text 邮件源批量生成 source_reconciliation 差异 SQL。
 script/008_g3_t303_misc.sql	.sql	4293	2026-12-08	2026-12-06	content	2	fresh	false	
 script/008_g3_t303_usenet.sql	.sql	1430	2026-12-08	2026-12-06	content	2	fresh	false	
@@ -54,6 +55,10 @@ script/_008_g2_t311_v15c3.py	.py	2070	2026-12-08	2026-12-07	content	1	fresh	fals
 script/_008_g2_t311_v15c4.py	.py	2398	2026-12-08	2026-12-07	content	1	fresh	false	
 script/_008_g2_t311_v18c1.py	.py	2248	2026-12-08	2026-12-07	content	1	fresh	false	
 script/_008_g2_t311_v18c1_fix.py	.py	2080	2026-12-08	2026-12-07	content	1	fresh	false	
+script/_008_g2_t311_v18c1ar3.py	.py	1780	2026-12-08	2026-12-08	content	0	fresh	false	
+script/_008_g2_t311_v18c1br3.py	.py	1783	2026-12-08	2026-12-08	content	0	fresh	false	
+script/_008_g2_t311_v18c1cr3.py	.py	1783	2026-12-08	2026-12-08	content	0	fresh	false	
+script/_008_g2_t311_v18c1dr3.py	.py	1795	2026-12-08	2026-12-08	content	0	fresh	false	
 script/_008_g2_t311_v18c1r2.py	.py	1674	2026-12-08	2026-12-07	content	1	fresh	false	
 script/_008_g2_t311_v18c2.py	.py	1898	2026-12-08	2026-12-07	content	1	fresh	false	
 script/_008_g2_t311_v18c2r2.py	.py	1625	2026-12-08	2026-12-07	content	1	fresh	false	
@@ -92,9 +97,13 @@ script/_008_g2_t317_v15c3.py	.py	14768	2026-12-08	2026-12-07	mtime-suspect	-1	un
 script/_008_g2_t317_v15c4.py	.py	16205	2026-12-08	2026-12-07	mtime-suspect	-1	unknown	false	
 script/_008_g2_t317_v18c1.py	.py	15606	2026-12-08	2026-12-07	mtime-suspect	-1	unknown	false	
 script/_008_g2_t317_v18c1ar3.py	.py	4260	2026-12-08	2026-12-08	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c1br3.py	.py	4145	2026-12-08	2026-12-08	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c1cr3.py	.py	4161	2026-12-08	2026-12-08	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c1dr3.py	.py	3124	2026-12-08	2026-12-08	mtime-suspect	-1	unknown	false	
 script/_008_g2_t317_v18c1r2.py	.py	9132	2026-12-08	2026-12-07	mtime-suspect	-1	unknown	false	
 script/_008_g2_t317_v18c2.py	.py	5860	2026-12-08	2026-12-07	mtime-suspect	-1	unknown	false	
 script/_008_g2_t317_v18c2r2.py	.py	4056	2026-12-08	2026-12-07	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c2r3.py	.py	4216	2026-12-08	2026-12-08	mtime-suspect	-1	unknown	false	
 script/_008_g2_t317_v18c3.py	.py	20112	2026-12-08	2026-12-07	mtime-suspect	-1	unknown	false	
 script/_008_g2_t317_v18c3ar2.py	.py	6951	2026-12-08	2026-12-07	mtime-suspect	-1	unknown	false	
 script/_008_g2_t317_v18c3br2.py	.py	6839	2026-12-08	2026-12-07	mtime-suspect	-1	unknown	false	
@@ -153,6 +162,7 @@ script/_t311_g10_candidates.py	.py	4998	2026-12-08	2026-12-07	mtime-suspect	-1	u
 script/_t311_g10_candidates_ch2.py	.py	5004	2026-12-08	2026-12-07	mtime-suspect	-1	unknown	false	T311 候选表落盘（008-10）：8 卷第 2 章 252 节×5 候选 → title-design/title_candidate/V{NN}-ch1.
 script/_t311_g10_fix_v73_255.py	.py	2158	2026-12-08	2026-12-07	content	1	fresh	false	V73.2.5.5 B3 订正：承认建构的书写底线 → 建构自认的伦理要求（tsv＋树件＋H1＋title.ok＋样本）。
 script/_t311_g10_land.py	.py	7780	2026-12-08	2026-12-07	content	1	fresh	false	T311 落账（008-10）：8 卷第 1 章 307 题 → title-design/V{NN}.tsv + 树件改名 + title.ok 重签。
+script/_t311_g10_land_all.py	.py	6768	2026-12-08	2026-12-08	content	0	fresh	false	T311 批量落账（008-10）：把各卷所有呈审件的拟选题落到 title-design/V{NN}.tsv。
 script/_t311_g10_land_ch2.py	.py	6585	2026-12-08	2026-12-07	content	1	fresh	false	T311 第 2 章批落账（008-10）：八卷第 2 章 252 题 → tsv + 树件改名 + title.ok 重签。
 script/_t311_g10_precheck.py	.py	3714	2026-12-08	2026-12-07	mtime-suspect	-1	unknown	false	T311 落账预检（008-10）：把样本拟选题代入 title-design 副本，算 C8b 尾簇/C8c/C8d/C8e。
 script/_t311_g10_records.py	.py	2510	2026-12-08	2026-12-07	content	1	fresh	false	T311 落账后给 8 份呈审件追加“落账记录”节（数据取自 _t311_g10_land_report.json）。
@@ -169,6 +179,10 @@ script/_v61ch4b_gen.py	.py	7666	2026-12-08	2026-12-08	content	0	fresh	false	生�
 script/_v61ch5a_gen.py	.py	6771	2026-12-08	2026-12-08	content	0	fresh	false	生成 V61 第 5 章（5.1—5.6）五候选呈审件首段（008-10 T317）。
 script/_v61ch5b_gen.py	.py	6824	2026-12-08	2026-12-08	content	0	fresh	false	生成 V61 第 5 章（5.7—5.12）五候选呈审件首段（008-10 T317）。
 script/_v61ch5c_gen.py	.py	6866	2026-12-08	2026-12-08	content	0	fresh	false	生成 V61 第 5 章（5.13—5.18）五候选呈审件首段（008-10 T317）。
+script/_v61ch6a_gen.py	.py	7519	2026-12-08	2026-12-08	content	0	fresh	false	生成 V61 第 6 章（6.1—6.7）五候选呈审件前半（008-10 T317）。
+script/_v61ch6b_gen.py	.py	7573	2026-12-08	2026-12-08	content	0	fresh	false	生成 V61 第 6 章（6.8—6.14）五候选呈审件前半（008-10 T317）。
+script/_v61ch7a_gen.py	.py	6761	2026-12-08	2026-12-08	content	0	fresh	false	生成 V61 第 7 章（7.1—7.6）五候选呈审件前半（008-10 T317）。
+script/_v61ch7b_gen.py	.py	6056	2026-12-08	2026-12-08	content	0	fresh	false	生成 V61 第 7 章（7.7—7.11）五候选呈审件前半（008-10 T317）。
 script/backup_cleanup_20261202.py	.py	3480	2026-12-08	2026-12-02	filename	6	fresh	false	12-数据库备份 标准档清理（2026-12-02，ykla 明示）。
 script/changelog_3752.sql	.sql	1686	2026-12-08	2026-12-02	content	6	fresh	false	
 script/changelog_3753.sql	.sql	1405	2026-12-08	2026-12-02	content	6	fresh	false	
@@ -220,6 +234,9 @@ script/gen_v64c3.py	.py	6848	2026-12-08	2026-12-07	content	1	fresh	false
 script/gen_v64c4.py	.py	2546	2026-12-08	2026-12-07	content	1	fresh	false	
 script/gen_v64c5.py	.py	2364	2026-12-08	2026-12-07	content	1	fresh	false	
 script/gen_v64c6.py	.py	2558	2026-12-08	2026-12-07	content	1	fresh	false	
+script/gen_v64c7.py	.py	4489	2026-12-08	2026-12-07	content	1	fresh	false	
+script/gen_v64c8.py	.py	4330	2026-12-08	2026-12-07	content	1	fresh	false	
+script/gen_v64c9.py	.py	4183	2026-12-08	2026-12-07	content	1	fresh	false	
 script/linux_verify_core_20261202.py	.py	4823	2026-12-08	2026-12-02	filename	6	fresh	false	E-4 验收：linux_mail_core 全项校验（2026-12-02）。
 script/mail_shard_census_20261202.py	.py	4721	2026-12-08	2026-12-02	filename	6	fresh	false	E-1 W1-2：邮件族全量清点（2026-12-02）。
 script/regenerate_cert_008.py	.py	6339	2026-12-08	2026-12-05	mtime-suspect	-1	unknown	false	临时：008 合并域（v2.0）重跑公理化后，重算模型/语料哈希并再生 certificate.json 与 verification_output.txt。

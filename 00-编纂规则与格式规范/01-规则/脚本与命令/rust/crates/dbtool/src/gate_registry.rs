@@ -523,7 +523,7 @@ const REGISTRY: &[Entry] = &[
     },
     Entry {
         no: "—",
-        script: "00-编纂规则与格式规范/01-规则/脚本与命令/oaa_remap_claims.py",
+        script: "00-编纂规则与格式规范/01-规则/脚本与命令/rust/crates/dbtool/src/oaa_remap_claims.rs",
         kind: "F 线认领清单回映器（检查＋写模式）",
         object: "`claims_F*.txt`（1,097 条）在目录化后字面存在率 0.00%——按“卷号＋章题＋节题去数字前缀”唯一回映现行树；`--check` 只读统计；`--write [--apply]` 就地改写（prebak、歧义/未匹配拒写、写后逐行在盘断言、幂等二跑 0 改动）；`--selftest` 判据非空",
         trigger: "F 线开批前（认领清单新鲜度：存在率／唯一回映率须 100%）；大纲结构变动后",
@@ -688,7 +688,7 @@ const STAGE_MAP: &[(&str, &str)] = &[
     ("outline_writer.py", "G3,G4"),
     ("merge_subsections.rs", "G3,G4"),
     ("outline_registry.rs", "G3"),
-    ("oaa_remap_claims.py", "G3"),
+    ("oaa_remap_claims.rs", "G3"),
     ("audit_page_assets.rs", "G4"),
     ("audit_markdown_lint.rs", "G3"),
     ("audit_server_contract.rs", "G4"),
