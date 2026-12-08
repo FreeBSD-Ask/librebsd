@@ -221,3 +221,9 @@ V36.10.1.1	corpus_gap	4091	CL-RM-499602	academic_work	secondary	D1/L3	supp-V36-b
 V36.10.1.1	corpus_gap	4091	CL-RM-499603	academic_work	secondary	D1/L3	supp-V36-b014	supplemented	10.1.1B：pc98 等平台仍构建 GCC（r255321）
 V36.10.1.3	corpus_gap	4091	CL-RM-499604	academic_work	secondary	D1/L3	supp-V36-b014	supplemented	10.1.3A：GNU patch／sort 由 BSD 版替代（r255191／r241511）
 V36.10.1.3	corpus_gap	4091	CL-RM-499605	academic_work	secondary	D1/L3	supp-V36-b014	supplemented	10.1.3B：ar／ranlib／bc／dc 的 BSD 版替换
+V36.10.3.1	corpus_gap	4091	CL-RM-499606	academic_work	secondary	D1/L3	supp-V36-b015	supplemented	10.3.1A：pkg 六工具移除、pkg(7) 成入口
+V36.10.3.1	corpus_gap	4091	CL-RM-499607	academic_work	secondary	D1/L3	supp-V36-b015	supplemented	10.3.1B：pkg2ng 数据库转换（r257444）
+V36.10.4.1	corpus_gap	4091	CL-RM-499608	academic_work	secondary	D1/L3	supp-V36-b015	supplemented	10.4.1A：bhyve 准入线（VT-x／EPT，r245652）
+V36.10.4.1	corpus_gap	4091	CL-RM-499609	academic_work	secondary	D1/L3	supp-V36-b015	supplemented	10.4.1B：virtio 净室实现（r227652）
+V36.10.5.1	corpus_gap	4091	CL-RM-499610	academic_work	secondary	D1/L3	supp-V36-b015	supplemented	10.5.1A：BIND 移出、unbound 导入
+V36.10.5.1	corpus_gap	4091	CL-RM-499611	academic_work	secondary	D1/L3	supp-V36-b015	supplemented	10.5.1B：nslookup／dig 连带移出（r255949）
