@@ -251,3 +251,7 @@ V36.13.2.3	corpus_gap	3912	CL-RM-499639	academic_work	secondary	D1/L3	supp-V36-b
 V36.13.2.3	corpus_gap	3912	CL-RM-499640	academic_work	secondary	D1/L3	supp-V36-b019	supplemented	13.2.3B：arm64 gdb(4) 内核调试器（bbfa199cbc16）
 V36.13.5.1	corpus_gap	3912	CL-RM-499641	academic_work	secondary	D1/L3	supp-V36-b019	supplemented	13.5.1A：LLVM 全套升至 11.0.1（39b7445e15cd）
 V36.13.5.1	corpus_gap	3912	CL-RM-499642	academic_work	secondary	D1/L3	supp-V36-b019	supplemented	13.5.1B：移除 binutils 2.17 与 GCC 4.2.1（0ad202f312f6 等）
+V36.13.4.1	corpus_gap	3912	CL-RM-499643	academic_work	secondary	D1/L3	supp-V36-b020	supplemented	13.4.1A：i386 默认 CPUTYPE 486→686
+V36.13.4.1	corpus_gap	3912	CL-RM-499644	academic_work	secondary	D1/L3	supp-V36-b020	supplemented	13.4.1B：486／586 须自建发行版
+V36.13.4.2	corpus_gap	3912	CL-RM-499645	academic_work	secondary	D1/L3	supp-V36-b020	supplemented	13.4.2A：64 位原子操作的用户空间下限
+V36.13.4.2	corpus_gap	3912	CL-RM-499646	academic_work	secondary	D1/L3	supp-V36-b020	supplemented	13.4.2B：32 位测试走 lib32 与 COMPAT_FREEBSD32
