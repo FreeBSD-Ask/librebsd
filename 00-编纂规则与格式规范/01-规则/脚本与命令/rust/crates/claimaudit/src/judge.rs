@@ -401,6 +401,84 @@ const VOL_KW: &[(u32, &str, f64)] = &[
     (68, "谷歌编程之夏", 0.90),
     (68, "google summer", 0.90),
     (68, "summer of code", 0.90),
+    // ===== domain_group=1（008-11）：V05／V34／V37／V43／V46／V49／V55 =====
+    // V05 UNIX 软件工程、哲学、叙事记忆与系统再思考（1969—1989）
+    (5, "软件工程", 0.75),
+    (5, "软件危机", 0.85),
+    (5, "结构化编程", 0.80),
+    (5, "叙事记忆", 0.80),
+    (5, "unix 哲学", 0.80),
+    (5, "sccs", 0.75),
+    (5, "编程环境", 0.70),
+    (5, "设计哲学", 0.70),
+    (5, "软件工具", 0.65),
+    // V34 GNU／Linux 与 BSD：来源、参照与判定（1987—2026）——linux／gnu 权重低于 V18／V16
+    (34, "gnu/linux", 0.95),
+    (34, "glibc", 0.90),
+    (34, "systemd", 0.80),
+    (34, "发行版", 0.75),
+    (34, "debian", 0.75),
+    (34, "posix", 0.75),
+    (34, "开源", 0.60),
+    (34, "linux", 0.55),
+    (34, "gnu", 0.55),
+    // V37 FreeBSD 技术专题史（1993—2026）
+    (37, "freebsd", 0.95),
+    (37, "bhyve", 0.90),
+    (37, "capsicum", 0.90),
+    (37, "jail", 0.85),
+    (37, "geom", 0.85),
+    (37, "kse", 0.85),
+    (37, "devfs", 0.80),
+    (37, "dtrace", 0.75),
+    (37, "vfs", 0.75),
+    (37, "内核模块", 0.70),
+    (37, "网络栈", 0.70),
+    (37, "调度器", 0.65),
+    // V43 NetBSD 文化、社会与哲学：可移植项目的观念与惯例
+    (43, "netbsd", 0.95),
+    (43, "pkgsrc", 0.90),
+    (43, "跨平台", 0.80),
+    (43, "慈善", 0.80),
+    (43, "多平台", 0.75),
+    (43, "代码整洁", 0.75),
+    (43, "学术传统", 0.70),
+    (43, "基金会", 0.65),
+    (43, "治理", 0.60),
+    (43, "社区", 0.55),
+    (43, "可移植", 0.55),
+    // V46 OpenBSD 人物志：安全路线的维护者（1995—2026）
+    (46, "openbsd", 0.95),
+    (46, "deraadt", 0.90),
+    (46, "pledge", 0.90),
+    (46, "unveil", 0.90),
+    (46, "provos", 0.85),
+    (46, "espie", 0.80),
+    (46, "tedu", 0.80),
+    (46, "维护者", 0.55),
+    // V49 DragonFly BSD 技术专题史（2003—2026）
+    (49, "dragonfly", 0.95),
+    (49, "hammer2", 0.95),
+    (49, "lwkt", 0.95),
+    (49, "vkernel", 0.95),
+    (49, "轻量内核线程", 0.95),
+    (49, "hammer", 0.90),
+    (49, "虚拟内核", 0.90),
+    (49, "dsched", 0.90),
+    (49, "消息传递", 0.75),
+    (49, "dillon", 0.70),
+    // V55 当代 BSD 学术史：分裂后诸系的研究文献与史学（1993—2026）
+    (55, "史学史", 0.90),
+    (55, "historiography", 0.90),
+    (55, "学术史", 0.85),
+    (55, "口述史", 0.85),
+    (55, "史料学", 0.85),
+    (55, "研究文献", 0.80),
+    (55, "二手文献", 0.80),
+    (55, "学位论文", 0.75),
+    (55, "peer review", 0.70),
+    (55, "同行评议", 0.70),
+    (55, "档案", 0.55),
 ];
 
 /// 路由下限：UNDECIDED 候选命中权重低于此值不入本组候选（留待归属组）。
@@ -421,6 +499,8 @@ pub struct JudgeCfg {
     pub claim_db: PathBuf,
     pub apply: bool,
     pub sample: usize,
+    /// 组表后缀（缺省同 group；任务组号与 domain_group 号不同时显式指定）
+    pub table_suffix: String,
 }
 
 /// 单条判定结果。
@@ -491,7 +571,7 @@ pub fn run(cfg: &JudgeCfg) -> Result<()> {
 
     // 断点续跑：读输出库已判 claim
     let done = if cfg.apply {
-        load_done(&cfg.out_db, cfg.group)?
+        load_done(&cfg.out_db, &cfg.table_suffix)?
     } else {
         HashSet::new()
     };
@@ -1022,11 +1102,11 @@ fn is_cjk(c: char) -> bool {
 }
 
 /// 读输出库已判 claim_id（断点续跑）。
-fn load_done(out_db: &Path, group: u32) -> Result<HashSet<String>> {
+fn load_done(out_db: &Path, table_suffix: &str) -> Result<HashSet<String>> {
     if !out_db.exists() {
         return Ok(HashSet::new());
     }
-    let table = format!("slot_assignment_g{group}");
+    let table = format!("slot_assignment_g{table_suffix}");
     let sql = format!("SELECT claim_id FROM \"{table}\"");
     match duck::query_rows(out_db, &sql) {
         Ok(rows) => Ok(rows
@@ -1044,7 +1124,7 @@ fn load_done(out_db: &Path, group: u32) -> Result<HashSet<String>> {
 /// 写本组输出库：建表（同主表结构，表名加 `_g{N}`）＋按批插入。
 fn write_rows(cfg: &JudgeCfg, rows: &[Scored]) -> Result<()> {
     let out_db = &cfg.out_db;
-    let table = format!("slot_assignment_g{}", cfg.group);
+    let table = format!("slot_assignment_g{}", cfg.table_suffix);
     let ddl = format!(
         r#"
 CREATE TABLE IF NOT EXISTS "{table}" (
