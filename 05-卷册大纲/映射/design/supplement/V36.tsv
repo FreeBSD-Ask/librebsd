@@ -305,3 +305,6 @@ V36.15.3.2	corpus_gap	3917	CL-RM-499701	academic_work	secondary	D1/L3	supp-V36-b
 V36.15.3.2	corpus_gap	3917	CL-RM-499702	academic_work	secondary	D1/L3	supp-V36-b035	supplemented	15.3.2D：从源码升级仍支持（编译 releng/15.0）
 V36.15.7.2	corpus_gap	3917	CL-RM-499705	academic_work	secondary	D1/L3	supp-V36-b036	supplemented	15.7.2A：i386／armv6／32 位 powerpc 退役，32 位应用走兼容模式，armv7 为最后受支持 32 位平台
 V36.15.7.2	corpus_gap	3912	CL-RM-499706	academic_work	secondary	D1/L3	supp-V36-b036	supplemented	15.7.2B：13.0 移除 ARMv5，TARGET=arm 默认改 armv7
+V36.15.9.1	corpus_gap	3917	CL-RM-499707	academic_work	secondary	D1/L3	supp-V36-b037	supplemented	15.9.1A：fdisk(8) 弃用甚久未移除，运行仅提示迁移 gpart(8)
+V36.15.9.1	corpus_gap	3917	CL-RM-499708	academic_work	secondary	D1/L3	supp-V36-b037	supplemented	15.9.1B：syscons(4) 弃用无时间表，时程挂在 Giant 锁退役（预计一两个大版本周期）
+V36.15.9.1	corpus_gap	3917	CL-RM-499709	academic_work	secondary	D1/L3	supp-V36-b037	supplemented	15.9.1C：shar 已移除，以 sysutils/freebsd-shar 端口续存
