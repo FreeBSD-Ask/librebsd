@@ -367,6 +367,25 @@ write("static/css/librebsd.css", `/* 首页卷目表：卷题左对齐，章／�
   width: 6rem;
   text-align: center;
 }
+
+/* 左栏对齐 book.bsdcn.org：滚动条隐藏，桌面端从顶栏下沿开始。 */
+.VPSidebar {
+  scrollbar-width: none;
+}
+.VPSidebar::-webkit-scrollbar {
+  display: none;
+}
+@media (min-width: 60rem) {
+  .VPSidebar {
+    top: var(--vp-nav-height);
+    bottom: auto;
+    height: calc(100vh - var(--vp-nav-height));
+    padding-top: 2rem;
+  }
+  .VPSidebar > .curtain {
+    display: none;
+  }
+}
 `);
 
 // zola.toml
@@ -427,7 +446,6 @@ custom_css = "css/librebsd.css"
 feed_url = ${tomlString(`${baseUrl}/feed.rss`)}
 
 nav = [
-  { text = "目录", link = "@/_index.md" },
   { text = "GitHub", link = "https://github.com/FreeBSD-Ask/librebsd" }
 ]
 social_links = [
