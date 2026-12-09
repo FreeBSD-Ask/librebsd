@@ -311,3 +311,6 @@ V36.15.9.1	corpus_gap	3917	CL-RM-499709	academic_work	secondary	D1/L3	supp-V36-b
 V36.10.7.2	corpus_gap	3910	CL-RM-499711	academic_work	secondary	D1/L3	supp-V36-b038	supplemented	10.7.2A：clang 默认平台不再默认构建 GCC 与 GNU libstdc
 V36.10.7.2	corpus_gap	3910	CL-RM-499712	academic_work	secondary	D1/L3	supp-V36-b038	supplemented	10.7.2B：pc98 等 clang 非默认平台仍默认构建 GCC 4.2.1 与 libstdc++
 V36.10.7.2	corpus_gap	3910	CL-RM-499713	academic_work	secondary	D1/L3	supp-V36-b038	supplemented	10.7.2C：六个旧 pkg_* 工具移除，二进制包安装须用 pkg(7)
+V36.10.5.2	corpus_gap	3910	CL-RM-499714	academic_work	secondary	D1/L3	supp-V36-b039	supplemented	10.5.2A：BIND 移出基本系统，unbound 接入作本地 DNS 解析（含 DNSSEC）
+V36.10.5.2	corpus_gap	3910	CL-RM-499715	academic_work	secondary	D1/L3	supp-V36-b039	supplemented	10.5.2B：unbound 非 BIND 替代品，最新 BIND 仍在 Ports
+V36.10.5.2	corpus_gap	3910	CL-RM-499716	academic_work	secondary	D1/L3	supp-V36-b039	supplemented	10.5.2C：nslookup／dig 移出基本系统，改用 host／drill 或 dns/bind-tools 端口
