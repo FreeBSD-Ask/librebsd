@@ -147,7 +147,7 @@ G8|mail2d_batch_selftest|db|audit-mail2d-batch --selftest|repo|480
 G8|mirror_ingest_audit|db|audit-mirror-ingest|repo|480
 G8|oaa_batch_selftest|db|audit-oaa-batch --selftest|repo|480
 G8|tuhs_verify_sql|db|verify-tuhs-wiki-sql --offline|repo|900
-G8|tuhs_verify|py|verify_tuhs_wiki.py|repo|1800";
+G8|tuhs_verify|db|verify-tuhs-wiki|repo|1800";
 
 fn build_gates(p: &Paths) -> Vec<Gate> {
     let mut gates = Vec::new();

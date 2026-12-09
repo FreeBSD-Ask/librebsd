@@ -90,6 +90,7 @@ mod task_spec_binding;
 mod temp_residue;
 mod tool_registry;
 mod tri_structure_negtest;
+mod verify_tuhs_wiki;
 mod verify_tuhs_wiki_sql;
 mod wal_clean;
 mod wo007_idempotency;
@@ -886,6 +887,12 @@ enum Cmd {
     },
     /// TUHS Wiki 独立 SQL 复核器（替代 verify_tuhs_wiki_sql.py；--db／--root／--round／--offline／--selftest）
     VerifyTuhsWikiSql {
+        /// 参数（原样透传）
+        #[arg(allow_hyphen_values = true, num_args = 0..)]
+        args: Vec<String>,
+    },
+    /// TUHS Wiki 史料库 V1–V12 验证器（替代 verify_tuhs_wiki.py；--db／--root／--round／--sample／--skip-network／--selftest）
+    VerifyTuhsWiki {
         /// 参数（原样透传）
         #[arg(allow_hyphen_values = true, num_args = 0..)]
         args: Vec<String>,
@@ -1793,6 +1800,7 @@ fn run(cli: Cli) -> Result<ExitCode> {
         Cmd::OutlineSelfcheck { args } => outline_selfcheck::run(&root, &args),
         Cmd::TriStructureNegtest { args } => tri_structure_negtest::run(&root, &args),
         Cmd::VerifyTuhsWikiSql { args } => verify_tuhs_wiki_sql::run(&root, &args),
+        Cmd::VerifyTuhsWiki { args } => verify_tuhs_wiki::run(&root, &args),
         Cmd::OutlineRegistry { args } => outline_registry::run(&root, &args),
         Cmd::OaaRemapClaims { args } => oaa_remap_claims::run(&root, &args),
         Cmd::OutlineWriter { args } => outline_writer::run(&root, &args),

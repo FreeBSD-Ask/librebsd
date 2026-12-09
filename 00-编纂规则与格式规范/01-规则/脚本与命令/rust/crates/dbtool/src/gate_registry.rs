@@ -41,7 +41,7 @@ const REGISTRY: &[Entry] = &[
         kind: "门禁",
         object: "目录页 DATA 段",
         trigger: "改 DATA 段后",
-        selftest: None,
+        selftest: Some("--selftest"),
         in_tests_readme: true,
     },
     Entry {
@@ -649,8 +649,7 @@ const REGISTRY: &[Entry] = &[
     },
 ];
 
-const SELFTEST_DEBT: [&str; 9] = [
-    "audit_data_integrity.rs",
+const SELFTEST_DEBT: [&str; 8] = [
     "visual_regression.mjs",
     "audit_index_structure.rs",
     "tri_structure_negtest.rs",
@@ -1195,7 +1194,7 @@ mod tests {
     #[test]
     fn tables_registered() {
         assert!(REGISTRY.len() >= 60);
-        assert_eq!(SELFTEST_DEBT.len(), 9);
+        assert_eq!(SELFTEST_DEBT.len(), 8);
         assert!(STAGE_MAP.len() >= REGISTRY.len());
     }
 }
