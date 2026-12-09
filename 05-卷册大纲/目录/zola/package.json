@@ -1,0 +1,8 @@
+{
+  "name": "librebsd-zola-site",
+  "private": true,
+  "description": "《给我自由——一部 BSD 的历史》Zola 站点构建依赖（Pagefind 索引）",
+  "devDependencies": {
+    "pagefind": "1.6.0"
+  }
+}

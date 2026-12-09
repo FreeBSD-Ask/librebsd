@@ -1,0 +1,123 @@
+# 目录页站点部署：大纲＋卷树 → Zola（zola-vitepress-theme）→ GitHub Pages
+# 依据：ADR-0030（替代 ADR-0021 的 VitePress 部署线）。
+# 任一步失败即中止；第三方 action 一律钉定 40 位提交 SHA（与社区其他仓库同口径）。
+# 运行时：bun（禁 npm／npx／pnpm／yarn）。
+name: Deploy Outline Site (Zola)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '05-卷册大纲/目录/**'
+      - '05-卷册大纲/SUMMARY.md'
+      - '05-卷册大纲/第*卷*/**'
+      - '.github/workflows/deploy-zola-pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: 生成与构建
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: read
+      pages: write
+    steps:
+      - name: 检出书稿
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: 检出主题
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          repository: FreeBSD-Ask/zola-vitepress-theme
+          path: theme
+          ref: main
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: 安装 Zola
+        uses: taiki-e/install-action@9f78f439ff4ba5688fff80825994fe9316579347  # v2
+        with:
+          tool: zola@0.23.6
+
+      - name: 安装 bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6  # v2
+        with:
+          bun-version: '1.4.5'
+
+      - name: 安装 Pagefind（锁定锁文件）
+        working-directory: 05-卷册大纲/目录/zola
+        run: bun install --frozen-lockfile
+
+      - name: 配置 Pages
+        id: pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d  # v6
+
+      - name: 解析站点基址
+        id: base
+        env:
+          PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          # GitHub Pages 把自定义域名报告为 http://，站点实际由 https 提供。
+          URL="${PAGES_BASE_URL:-https://docs.bsdcn.org/librebsd}"
+          URL="${URL/http:\/\//https://}"
+          URL="${URL%/}"
+          case "$URL" in
+            */librebsd) ;;
+            *) URL="$URL/librebsd" ;;
+          esac
+          echo "url=$URL" >> "$GITHUB_OUTPUT"
+
+      - name: 生成站点（大纲＋卷树 → Zola 内容与侧栏）
+        env:
+          BASE_URL: ${{ steps.base.outputs.url }}
+          SITE_DIR: ${{ runner.temp }}/site
+        run: |
+          bun run "05-卷册大纲/目录/zola/build.ts" \
+            --out "$SITE_DIR" \
+            --theme "$GITHUB_WORKSPACE/theme" \
+            --base-url "$BASE_URL"
+          test -f "$SITE_DIR/zola.toml"
+          test -f "$SITE_DIR/content/_index.md"
+
+      - name: 构建并索引（zola build → feed.rss → pagefind）
+        env:
+          SITE_DIR: ${{ runner.temp }}/site
+        run: |
+          export PATH="$GITHUB_WORKSPACE/05-卷册大纲/目录/zola/node_modules/.bin:$PATH"
+          cd "$SITE_DIR"
+          sh build.sh
+          test -f public/index.html
+          test -f public/feed.rss
+          test -d public/pagefind
+          du -sh public
+
+      - name: 上传产物
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9  # v5
+        with:
+          path: ${{ runner.temp }}/site/public
+
+  deploy:
+    name: 部署
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: 部署到 GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346  # v5

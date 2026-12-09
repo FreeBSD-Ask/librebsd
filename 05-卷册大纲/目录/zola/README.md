@@ -1,0 +1,96 @@
+# 目录站生成器（Zola）
+
+把 `05-卷册大纲/` 的卷册大纲与卷树生成一个 Zola 站点，主题使用
+[zola-vitepress-theme](https://github.com/FreeBSD-Ask/zola-vitepress-theme)。
+生成器只读大纲与卷树；站点内容、侧栏、上一页／下一页都在构建期派生，不向源树回写。
+
+## 数据源（只读）
+
+- `05-卷册大纲/目录/data/outline.txt`：显示真值，提供卷／章／节／小节四级题名、卷导言、节注与卷级定位注。
+- `05-卷册大纲/第NN卷-…/第M章-…/A.B-…/`：卷树，一个小节一个 Markdown 文件，正文原样进入站点。
+- `05-卷册大纲/目录/assets/`：站点图标（`logo.svg`、`favicon.ico`、`apple-touch-icon.png`）。
+
+`outline.txt` 与卷树必须一一对应；缺文件、节号重复或题名对不上时生成器直接报错退出，不产出半成品。
+
+## 生成
+
+```sh
+cd 05-卷册大纲/目录/zola
+bun install --frozen-lockfile
+
+bun run build.ts \
+  --out ../../../_tmp/zola-site \
+  --theme ../../../zola-vitepress-theme \
+  --base-url https://docs.bsdcn.org/librebsd
+```
+
+构建时把本目录的 Pagefind 加进 `PATH`：
+
+```sh
+export PATH="$PWD/node_modules/.bin:$PATH"
+cd ../../../_tmp/zola-site
+sh build.sh
+```
+
+参数：
+
+- `--out`：输出目录，必须为空或可安全重建；脚本会拒绝把仓库根、`05-卷册大纲/` 或 `目录/` 当输出目录。
+- `--theme`：zola-vitepress-theme 的仓库路径。CI 检出到 `theme/`，本地指向工作副本。
+- `--base-url`：站点绝对地址，不带末尾斜杠；项目页必须包含 `/librebsd`。
+- `--limit-vol N`：只生成前 N 卷，供本地试构建，不作为部署产物。
+
+生成器写出以下内容：
+
+- `content/_index.md`：首页，含全书指标与 75 卷卷目表。
+- `content/vNN/_index.md`：卷页，含卷导言、定位注与章目。
+- `content/vNN/cMM/_index.md`：章页，含节标题锚点与小节链接。
+- `content/vNN/cMM/A-B-C.md`：小节页，正文取自卷树同名文件。
+- `toc.json`：首页与根侧栏（75 卷）。
+- `toc.doc.vNN.json`：卷页侧栏（章目）。
+- `toc.doc.vNN.cMM.json`、`toc.doc.vNN.cMM/A-B.json`：章页与小节页侧栏数据，供支持按章／按节取侧栏的主题版本使用。
+- `zola.toml`、`build.sh`、`static/css/librebsd.css`、`static/` 图标、`themes/zola-vitepress-theme/` 主题运行期副本。
+
+## 构建
+
+```sh
+export PATH="$PWD/node_modules/.bin:$PATH"
+cd ../../../_tmp/zola-site
+sh build.sh
+```
+
+`build.sh` 依次执行 `zola build`、把 `public/feed.xml` 复制为 `public/feed.rss`、运行
+`pagefind --site public` 生成搜索索引。Zola 版本 0.23.6，Pagefind 由本目录
+`package.json` 锁定为 1.6.0。
+
+## 部署
+
+`.github/workflows/deploy-zola-pages.yml` 在以下路径变动时触发：
+
+- `05-卷册大纲/目录/**`
+- `05-卷册大纲/SUMMARY.md`
+- `05-卷册大纲/第*卷*/**`
+- 工作流文件本身
+
+流程：检出书稿与主题仓库 → 安装 Zola 0.23.6 与 bun → 安装 Pagefind →
+生成站点 → `sh build.sh` → 上传 `public/` → 部署 GitHub Pages。
+`base_url` 取 `configure-pages` 的输出并归一化为 HTTPS；缺失时回退到
+`https://docs.bsdcn.org/librebsd`。工作流内所有第三方 action 按 40 位提交 SHA 钉定。
+
+## 站点约定
+
+- 路由：`/vNN/`、`/vNN/cMM/`、`/vNN/cMM/A-B-C/`；章页保留旧站锚点
+  `{#vol-<卷>-ch-<章>-sec-<节>}`，便于旧链接继续定位。
+- 侧栏：当前主题主线按卷取 `toc.doc.vNN.json`，小节页因此显示本卷章目（约 10 项），
+  章内阅读靠页尾上一页／下一页。生成器同时写出章级与节级 toc，主题支持按章／按节
+  取侧栏后无需改生成器即可缩小侧栏。
+- 搜索：Pagefind 静态索引，首页与各内容页共用顶部搜索框。
+- 体积：全书 19 363 个小节页，本地全量 `public/` 约 588 MB（含 Pagefind 索引），
+  低于 GitHub Pages 1 GB 上限。
+
+## 实测基线（2026-12-09，本地）
+
+- 规模：75 卷、539 章、3 918 节、19 363 小节，与 `outline.txt` 全量对齐，零差异。
+- 构建：Zola 生成 19 363 页与 614 个 section，约 15.6 s；Pagefind 索引约 17.8 s。
+- 浏览器验证：首页、卷页、章页、小节页、搜索、暗色模式、移动端抽屉与横向溢出检查全部通过。
+- 主题兼容：以 zola-vitepress-theme `main`（`git archive` 导出的干净副本）构建通过，
+  `zola check` 与站内链接由构建期解析保障。
