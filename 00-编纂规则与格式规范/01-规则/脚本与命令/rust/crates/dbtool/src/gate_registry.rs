@@ -500,7 +500,7 @@ const REGISTRY: &[Entry] = &[
         kind: "重建器（字体子集）",
         object: "内嵌字体子集／源字体覆盖",
         trigger: "大纲增字、改字体源或重建字体后",
-        selftest: None,
+        selftest: Some("--selftest"),
         in_tests_readme: false,
     },
     Entry {
@@ -649,9 +649,8 @@ const REGISTRY: &[Entry] = &[
     },
 ];
 
-const SELFTEST_DEBT: [&str; 3] = [
+const SELFTEST_DEBT: [&str; 2] = [
     "visual_regression.mjs",
-    "font_subset_rebuild.py",
     "serve_refactor2026.py",
 ];
 
@@ -1189,7 +1188,7 @@ mod tests {
     #[test]
     fn tables_registered() {
         assert!(REGISTRY.len() >= 60);
-        assert_eq!(SELFTEST_DEBT.len(), 3);
+        assert_eq!(SELFTEST_DEBT.len(), 2);
         assert!(STAGE_MAP.len() >= REGISTRY.len());
     }
 }

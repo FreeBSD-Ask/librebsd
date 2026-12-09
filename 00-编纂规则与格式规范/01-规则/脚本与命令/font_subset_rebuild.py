@@ -264,12 +264,39 @@ def run_assembly(check):
     return True
 
 
+def selftest():
+    fails = 0
+
+    def check(name, cond):
+        nonlocal fails
+        if cond:
+            print('  [PASS]', name)
+        else:
+            fails += 1
+            print('  [FAIL]', name)
+
+    check('区间合并相邻', cmap_to_ranges([1, 2, 3, 5]) == [(1, 3), (5, 5)])
+    check('区间空集', cmap_to_ranges([]) == [])
+    check('区间乱序并排序', cmap_to_ranges([9, 3, 4]) == [(3, 4), (9, 9)])
+    check('区间转文本', ranges_to_text([(1, 3), (5, 5)]) == '0001-0003\n0005')
+    check('单码位文本', ranges_to_text([(0x41, 0x41)]) == '0041')
+    if fails == 0:
+        print('[PASS] font-subset-rebuild selftest 全过')
+        return 0
+    print('[FAIL] font-subset-rebuild selftest 失败', fails, '项')
+    return 1
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--check', action='store_true', help='仅审计不写回')
+    ap.add_argument('--selftest', action='store_true', help='跑内置自检夹具')
     ap.add_argument('--refresh-source-cmap', action='store_true',
                     help='从字体源 tgz 重建 data/font-source-cmap.txt 后退出')
     args = ap.parse_args()
+
+    if args.selftest:
+        sys.exit(selftest())
 
     if args.refresh_source_cmap:
         sys.exit(refresh_source_cmap())
