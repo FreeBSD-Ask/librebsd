@@ -332,3 +332,5 @@ V36.14.6.2	corpus_gap	11502	CL-RM-499757	academic_work	primary	D1/L3	supp-V36-b0
 V36.14.6.2	corpus_gap	11502	CL-RM-499758	academic_work	primary	D1/L3	supp-V36-b048	supplemented	14.6.2B：iscsi_initiator(4) 移除，替代 iscsi(4) 已存在多年
 V36.14.4.3	corpus_gap	11502	CL-RM-499764	academic_work	primary	D1/L3	supp-V36-b049	supplemented	14.4.3A：OpenSSL 3.0.12 升级，基本系统先用兼容 API、稍后再迁移
 V36.14.4.3	corpus_gap	11502	CL-RM-499765	academic_work	primary	D1/L3	supp-V36-b049	supplemented	14.4.3B：OCF 移除非对称操作，因现代 OpenSSL 版本不使用
+V36.14.4.2	corpus_gap	11502	CL-RM-499772	academic_work	primary	D1/L3	supp-V36-b050	supplemented	14.4.2A：内核 crypto 增 XChaCha20-Poly1035 AEAD 与 curve25519 API
+V36.14.4.2	corpus_gap	11502	CL-RM-499773	academic_work	primary	D1/L3	supp-V36-b050	supplemented	14.4.2B：KTLS 接收卸载扩至 TLS 1.3，收发版本区间不同
