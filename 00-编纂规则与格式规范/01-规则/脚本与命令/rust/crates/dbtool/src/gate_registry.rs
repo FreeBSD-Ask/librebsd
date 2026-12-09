@@ -509,7 +509,7 @@ const REGISTRY: &[Entry] = &[
         kind: "服务器（固定脚本）",
         object: "服务器白名单／压缩／缓存／安全头",
         trigger: "服务器改动或启动前",
-        selftest: None,
+        selftest: Some("--selftest"),
         in_tests_readme: false,
     },
     Entry {
@@ -649,9 +649,7 @@ const REGISTRY: &[Entry] = &[
     },
 ];
 
-const SELFTEST_DEBT: [&str; 1] = [
-    "serve_refactor2026.py",
-];
+const SELFTEST_DEBT: [&str; 0] = [];
 
 const STAGE_MAP: &[(&str, &str)] = &[
     ("audit_data_integrity.rs", "G4"),
@@ -1187,7 +1185,7 @@ mod tests {
     #[test]
     fn tables_registered() {
         assert!(REGISTRY.len() >= 60);
-        assert_eq!(SELFTEST_DEBT.len(), 1);
+        assert_eq!(SELFTEST_DEBT.len(), 0);
         assert!(STAGE_MAP.len() >= REGISTRY.len());
     }
 }

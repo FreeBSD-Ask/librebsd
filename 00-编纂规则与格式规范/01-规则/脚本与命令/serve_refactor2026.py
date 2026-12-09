@@ -270,6 +270,59 @@ def report_failure(exc: BaseException) -> None:
         pass
 
 
+def selftest() -> int:
+    import tempfile
+    import threading
+    import urllib.error
+    import urllib.request
+
+    fails = []
+
+    def check(name, cond):
+        print(("  [PASS] " if cond else "  [FAIL] ") + name)
+        if not cond:
+            fails.append(name)
+
+    with tempfile.TemporaryDirectory() as td:
+        p = write_pid(12345, os.path.join(td, "x.pid"))
+        with open(p, encoding="ascii") as f:
+            ok = p and f.read().strip() == str(os.getpid())
+        check("write_pid 写入当前 PID", bool(ok))
+    check("lan_ip 非空", isinstance(lan_ip(), str) and lan_ip() != "")
+
+    Handler.root = os.path.abspath(DEFAULT_ROOT)
+    Handler._cache = {}
+    missing = [rel for rel in sorted(set(ALLOW.values()))
+               if not os.path.isfile(os.path.join(Handler.root, rel))]
+    if missing:
+        check("白名单资产齐备（HTTP 冒烟）", False)
+    else:
+        srv = Server(("127.0.0.1", 0), Handler)
+        port = srv.server_address[1]
+        th = threading.Thread(target=srv.serve_forever, daemon=True)
+        th.start()
+        try:
+            with urllib.request.urlopen(
+                    "http://127.0.0.1:%d/" % port, timeout=10) as r:
+                check("GET / 200", r.status == 200)
+            try:
+                urllib.request.urlopen(
+                    "http://127.0.0.1:%d/__nope__" % port, timeout=10)
+                check("GET 不存在路径 404", False)
+            except urllib.error.HTTPError as e:
+                check("GET 不存在路径 404", e.code == 404)
+        finally:
+            srv.shutdown()
+            srv.server_close()
+            th.join(5)
+
+    if not fails:
+        print("[PASS] serve-refactor2026 selftest 全过")
+        return 0
+    print("[FAIL] serve-refactor2026 selftest 失败 %d 项" % len(fails))
+    return 1
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(
         description="05-卷册大纲/目录局域网服务器（唯一实现）")
@@ -278,10 +331,14 @@ def main(argv=None) -> int:
     ap.add_argument("--bind", default=DEFAULT_BIND,
                     help="监听地址；局域网用 0.0.0.0，门禁/本机用 127.0.0.1")
     ap.add_argument("--no-pidfile", action="store_true")
+    ap.add_argument("--selftest", action="store_true", help="跑内置自检夹具")
     ap.add_argument("--pidfile", default="",
                     help="PID 文件路径（默认 %%LOCALAPPDATA%%\\senseindex\\"
                          "serve_refactor2026_<port>.pid）")
     args = ap.parse_args(argv)
+
+    if args.selftest:
+        return selftest()
 
     Handler.root = os.path.abspath(args.root)
     Handler._cache = {}
