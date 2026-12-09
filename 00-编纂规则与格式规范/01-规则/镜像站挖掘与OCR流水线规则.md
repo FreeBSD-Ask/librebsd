@@ -141,11 +141,11 @@
 | V11 | 转换保真（30 页标题／链接／代码块差异为零；表格行数 wiki 为零、外链 HTML 按“绝对差 ≤ max(2, 20% 源行数)”容差；布局表折叠的标题层级丢失记 INFO；warnings 逐条披露） | 主验证器 |
 | V12 | 转换台账（每页 conversions 行；版本与 md 哈希一致） | 主验证器／SQL 复核器 |
 
-- **第一轮**：`verify_tuhs_wiki.py` 全量 V1—V12，结果写 `verification`（round `R1`）。
-- **第二轮**：`verify_tuhs_wiki_sql.py` 以独立 SQL 复算 V1—V5／V10／V12（round `R2SQL`），不复用主验证器判据代码；两轮结论不一致即判 FAIL。
+- **第一轮**：`dbtool verify-tuhs-wiki`（原 `verify_tuhs_wiki.py`，2026-12-08 Rust 化）全量 V1—V12，结果写 `verification`（round `R1`）。
+- **第二轮**：`dbtool verify-tuhs-wiki-sql`（原 `verify_tuhs_wiki_sql.py`，2026-12-08 Rust 化）以独立 SQL 复算 V1—V5／V10／V12（round `R2SQL`），不复用主验证器判据代码；两轮结论不一致即判 FAIL。
 - **第三轮**：人工抽样 30 页（覆盖 14 个命名空间，含 ≥5 个外链页），逐字比对源站／外链源与库内 Markdown，抽样清单附报告附录。
 
 ### 6.5 执行件与登记
 
-- 抓取器：`脚本与命令/tuhs_wiki_crawl.py`；主验证器：`脚本与命令/verify_tuhs_wiki.py`；独立复核器：`脚本与命令/verify_tuhs_wiki_sql.py`；Schema：`脚本与命令/tuhs_wiki_schema.sql`。
+- 抓取器：`脚本与命令/tuhs_wiki_crawl.py`；主验证器：`dbtool verify-tuhs-wiki`（原 `脚本与命令/verify_tuhs_wiki.py`）；独立复核器：`dbtool verify-tuhs-wiki-sql`（原 `脚本与命令/verify_tuhs_wiki_sql.py`）；Schema：`脚本与命令/tuhs_wiki_schema.sql`。
 - 库路径登记于 `流程规则.md`“功能数据库唯一真值路径与空壳防治”；备份纳入 `dbtool backup` SCOPE（28 库）；登记簿与看板同步 `11-元数据接口/09-文件夹数据库索引/`。

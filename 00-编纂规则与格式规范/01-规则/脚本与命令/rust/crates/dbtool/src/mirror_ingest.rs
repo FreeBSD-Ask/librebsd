@@ -23,7 +23,7 @@ const TARGETS: [&str; 3] = ["SUMMARY.md", "chapter_keywords.json", "theme_index.
 const SELFTEST_REL: &str = "script/_mirror_ingest_selftest";
 
 fn git(args: &[&str], root: &Path) -> Result<std::process::Output> {
-    Command::new("git")
+    Command::new(exe_resolve::resolve("git"))
         .args(args)
         .current_dir(root)
         .output()

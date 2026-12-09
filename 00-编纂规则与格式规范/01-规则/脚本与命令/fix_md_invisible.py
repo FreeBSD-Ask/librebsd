@@ -23,6 +23,9 @@ import subprocess
 import sys
 import unicodedata
 
+# SEC-01：关闭 Windows 当前目录可执行文件搜索（裸 git 调用；子进程继承）。
+os.environ.setdefault("NoDefaultCurrentDirectoryInExePath", "1")
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 DET = os.path.join(ROOT, "script", "_inv_md", "detail.jsonl")
 OUTDIR = os.path.join(ROOT, "script", "_inv_md")

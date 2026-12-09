@@ -1,7 +1,7 @@
 kind=title
 vol=V69
 title_count=526
-ledger_sha256=cb6bb9bdbb85fd0072cf88b649d34fa661c0a940d498c2f64f684db8bf7d5463
+ledger_sha256=bc79e66b9588c56d158433f93fe8f5115b56587f9b56e9edeb26e4c109f0e83c
 approved_by=ykla
-approved_at=2026-11-05
-note=J1 连接号统一一字线（ykla 2026-11-14 裁定）：台账仅连接号形变，ledger_sha256 随之重算，审批内容未变；重算校验为逐行去连接号后等同（2026-11-15）
+approved_at=2026-12-09
+note=候选全覆盖后首批落账（R1b0088V69 系列）：13 改／513 维持；当前 的题 96.6%、8-12 字 95.6%，距 ≤60% 目标收敛余量大（后续另轮）；ykla 2026-11-19 拟定面免批授权

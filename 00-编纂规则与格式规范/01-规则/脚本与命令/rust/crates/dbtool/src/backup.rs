@@ -357,33 +357,71 @@ fn make_load_relocatable(out_dir: &Path) -> Result<()> {
     Ok(())
 }
 
+/// 以归档文件所在目录为 cwd、只传文件名给 `-f`：Git Bash 的 GNU tar 会把含盘符冒号的
+/// 绝对路径当作远程主机（`Cannot connect to D:`，TD-034）。
+fn tar_cmd(gz_path: &Path, flag: &str) -> Result<Command> {
+    let parent = gz_path
+        .parent()
+        .ok_or_else(|| anyhow::anyhow!("归档路径无父目录：{}", gz_path.display()))?;
+    let name = gz_path
+        .file_name()
+        .ok_or_else(|| anyhow::anyhow!("归档路径无文件名：{}", gz_path.display()))?;
+    let mut cmd = Command::new(exe_resolve::resolve("tar"));
+    cmd.current_dir(parent).arg(flag).arg(name);
+    Ok(cmd)
+}
+
 fn make_archive(out_dir: &Path, gz_path: &Path) -> Result<()> {
     if gz_path.exists() {
         bail!("目标归档已存在：{}", gz_path.display());
     }
-    run_checked(
-        Command::new("tar")
-            .arg("-czf")
-            .arg(gz_path)
-            .arg("-C")
-            .arg(out_dir)
-            .arg("."),
-        "tar -czf",
-    )
+    let mut cmd = tar_cmd(gz_path, "-czf")?;
+    cmd.arg("-C").arg(out_dir).arg(".");
+    run_checked(&mut cmd, "tar -czf")
+}
+
+/// 归档成员名校验：只允许平铺的普通文件名（可带 `./` 前缀）。
+/// 拒绝绝对路径、盘符、`..`、反斜杠与子目录，防被替换的归档把文件写到解包目录之外。
+fn validate_archive_members(members: &[String]) -> Result<()> {
+    for m in members {
+        let rel = m.strip_prefix("./").unwrap_or(m);
+        if rel.is_empty() || rel.ends_with('/') {
+            continue; // 目录项
+        }
+        if rel.contains('\\') || rel.contains(':') || rel.contains("..") {
+            bail!("归档成员路径非法：{m}");
+        }
+        if Path::new(rel).components().count() != 1 {
+            bail!("归档成员含子目录：{m}");
+        }
+    }
+    Ok(())
+}
+
+fn archive_members(gz_path: &Path) -> Result<Vec<String>> {
+    let out = tar_cmd(gz_path, "-tzf")?
+        .output()
+        .context("无法执行 tar -tzf")?;
+    if !out.status.success() {
+        bail!(
+            "tar -tzf 失败：{}",
+            String::from_utf8_lossy(&out.stderr).trim()
+        );
+    }
+    Ok(String::from_utf8_lossy(&out.stdout)
+        .lines()
+        .map(str::to_string)
+        .collect())
 }
 
 fn verify_archive(gz_path: &Path, expect_tables: i64) -> (bool, String) {
     let dir = tmp_dir("duckdb_archchk");
     let result = (|| -> Result<(bool, String)> {
         fs::create_dir_all(&dir)?;
-        run_checked(
-            Command::new("tar")
-                .arg("-xzf")
-                .arg(gz_path)
-                .arg("-C")
-                .arg(&dir),
-            "tar -xzf",
-        )?;
+        validate_archive_members(&archive_members(gz_path)?)?;
+        let mut cmd = tar_cmd(gz_path, "-xzf")?;
+        cmd.arg("-C").arg(&dir);
+        run_checked(&mut cmd, "tar -xzf")?;
         let pq = parquet_files(&dir);
         if (pq.len() as i64) < expect_tables {
             return Ok((
@@ -447,7 +485,8 @@ pub(crate) fn record_run_log(ok: bool, text: &str) {
             if line.is_empty() {
                 continue;
             }
-            match NaiveDateTime::parse_from_str(&line[..line.len().min(19)], "%Y-%m-%d %H:%M:%S") {
+            let head: String = line.chars().take(19).collect();
+            match NaiveDateTime::parse_from_str(&head, "%Y-%m-%d %H:%M:%S") {
                 Ok(t) if t >= cutoff => kept.push(line),
                 Ok(_) => {}
                 Err(_) => kept.push(line),
@@ -746,4 +785,29 @@ pub fn run(root: &Path, args: BackupArgs) -> Result<()> {
         return Ok(());
     }
     bail!("请指定 --all、--db <name>、--prune-only 或 --list")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn archive_member_validation() {
+        // 正常归档：平铺文件＋目录项
+        assert!(
+            validate_archive_members(&[
+                "./".to_string(),
+                "./schema.sql".to_string(),
+                "./messages.parquet".to_string(),
+            ])
+            .is_ok()
+        );
+        // 越界与异形成员
+        for bad in ["../evil", "C:/evil", "sub/evil", "..\\evil", "/abs/evil"] {
+            assert!(
+                validate_archive_members(&[bad.to_string()]).is_err(),
+                "应拒绝：{bad}"
+            );
+        }
+    }
 }

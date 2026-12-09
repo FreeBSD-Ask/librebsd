@@ -1,0 +1,1183 @@
+claim_id	old_status	judge_verdict	target_uid	batch	claim_text
+CL-15-065	rejected	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	据〔USENIX LISA 大会主题演讲·DevOps 运动〕讲者口述：讲者速写运维管理百年史，点明今天所谓常识多是 20 世纪的发明：1911 年泰勒出版《科学管理原理》，把科学方法用于日常劳动——虽然“站在人背后掐秒表”让他落下骂名，但
+CL-15-095	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	据〔计算机历史博物馆「革命」系列讲座对谈〕讲者口述：作者以比尔·盖茨的话开场：若能时间旅行，首站当是1947年11月的贝尔实验室〔16:41〕。彼时电话系统有两大痛处：数以百万计、不断磨损的机电继电器交换机，以及耗电巨大、动辄烧坏、还须预热
+CL-15-096	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	据〔计算机历史博物馆「革命」系列讲座对谈〕讲者口述：晶体管之后的风波同样发人深省。贝尔实验室的规矩不止开门，还包括不得与自己管理的人竞争；诺奖得主菲利普·安德森受访时说，肖克利在巴丁、布拉顿做出点接触晶体管后心生妒意、亲自下场做出结型晶体管
+CL-15-1034	rejected	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	据〔来源不详〕讲者 Peter Hessler 口述：BGP 现可处理 IPv6。
+CL-15-1052	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	据〔来源不详〕讲者 Christian 口述：Catch22 使用 52 个已知恶意的 SSH 公钥，对 IPv4 与 IPv6 同时扫描（IPv6 采用 Public IPv6 Hit List），扫描自 2024 年 4 月 4 日启动
+CL-15-1104	rejected	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	据讲者口述：团队将原本耗时数年的 IPv6 升级流程压缩到数周。
+CL-15-127	rejected	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	据〔USENIX Security 测时奖圆桌〕讲者口述：圆桌致敬获测时奖的 2001 年论文《Inferring Internet Denial-of-Service Activity》。亲历者 Tom Anderson 回忆论文源于偶然
+CL-15-1296	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	据〔来源不详〕讲者口述（Brian Kernighan）：其职业生涯延续至 2000 年仍在贝尔实验室任职。
+CL-15-1322	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	据〔来源不详〕讲者口述：1978 年，在发明晶体管的同一间实验室（贝尔实验室），有人写下了「程序只做一件事，并把这件事做好」这句准则。
+CL-15-1351	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	据〔Ken Thompson 于计算机历史博物馆访谈〕讲者口述：他进入贝尔实验室后被安排参加 Multics 项目，该项目由 GE、贝尔实验室与 MIT 三方合作，定位为一套旨在终结一切分时系统的分时系统。
+CL-15-1447	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	据〔会议不详〕讲者口述：同意令的第二项条款更为要紧，要求 AT&T 将其既有专利向其他美国公司免版税许可、未来专利按合理费率许可，贝尔实验室包含晶体管在内庞大的知识产权宝库因此被撬开、交给了美国工业的其余部分。
+CL-15-1547	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	据〔会议不详〕讲者口述：美国最大的公司审视了日后将运行几乎每一台服务器、手机与超级计算机的软件，判定它不值这个价钱，贝尔实验室砍掉了该项目；随后两位研究者在一台没人想要的被弃计算机上，用三周、其中一人独自在家时，照样把它做出来了。
+CL-15-207	rejected	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	据〔会议不详〕讲者口述：IBM Research 工作（合作者 Vasilis Pappas、Hani Jamjoom）提出 AIN——全 IP 数据中心网络蓝图：批评 TRILL、Portland、VL2 等混融二层/三层的方案增加设计复
+CL-15-208	rejected	UNDECIDED	V-008	t301-dg3-engine-20261207	据〔会议不详〕讲者口述：覆盖路由、移动性与多租户：在交换机与 hypervisor 上运行 OSPF 并按 POD 划分路由区域，链路状态库规模合理，ECMP 可基于 VM 地址负载均衡，广播被视为 legacy 需显式申请可广播前缀；移动
+CL-15-2502	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	据〔会议不详〕讲者口述：他在贝尔实验室做出将 sar 指标经纯内存解引用只读开放给所有进程的原型接口（无系统调用），使 sar 的采集器 sadc 得以每秒百次运行而 CPU 开销不可测，所用机器即他口中说的 “three by two f
+CL-15-272	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	据〔Never lose a Syslog Message 演讲〕讲者口述：讲者称开始改进 syslog 时只有 IPv4，如今 IPv4 与 IPv6 两侧都能承载 UDP、TCP 与 TLS。
+CL-15-2871	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	据〔会议不详讲者口述：讲者称 Multics 至少 80 人参与、其中 10 人来自贝尔实验室，工作从马萨诸塞州一直延伸到亚利桑那州凤凰城；他们花了五年仍未做出一个可用的操作系统。
+CL-15-465	rejected	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	据〔来源不详〕讲者口述：他们在 CV64、Rocket 与 Boom 三个开源 RISC-V 处理器上评估 MoFuzz，发现 19 个 bug，其中 17 个为新 bug、13 个获 CVE 编号且均经开发者确认。
+CL-15-504	rejected	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	据〔来源不详〕讲者口述：引述 Google 统计，IPv6 用户 ISP 占比从 2019 年的 20% 升至 2026 年的 50%（原文作 by two thousand twenty six，为预测值）。
+CL-15-520	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	据〔来源不详〕讲者口述：1964 年 PDP-11 或 PDP-7（转写音作 PDV 7）问世；1969 年 Bell Labs 从 Multics 项目撤出。
+CL-15-521	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	据〔来源不详〕讲者口述：Dennis 着手将 B 编译器改造以生成 PDP-11 指令码，图为早期 PDP 11 s 20（转写音作 PDP-11/20）机型。
+CL-15-551	rejected	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	据〔来源不详〕讲者 Tian Yu Cui 口述：全球已有三分之一互联网用户可通过 IPv6 访问在线服务
+CL-15-552	rejected	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	据〔来源不详〕讲者 Tian Yu Cui 口述：讲者团队在 2018 年 3 月至 7 月对中国科技网（CSTNet）的 IPv6 流量做被动监控
+CL-15-852	rejected	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	据〔来源不详〕讲者口述：NAT 直到约有二百二十万台设备规模时才被提出，同年成立的 IPng 工作组最终演变为 IPv6 工作组。
+CL-RM-000513	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	Fernando Corbató 与 Robert Daley 等于 1961 年 11 月在 MIT 建成并演示 CTSS，为首个可运行的分时系统；1965 年 MIT、贝尔实验室与通用电气联合启动 Multics；Corbató 199
+CL-RM-010064	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	Greg Ordy 定位 RL02 柱面符号扩展缺陷并核验 2.8/2.81/V6/V7 驱动与引导普遍存在
+CL-RM-010339	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	2025 年 Brooks Davis 为压缩构建时间瘦身 devel/llvm11：因 lang/ghc810 与 lang/ghc92 在 armv7/aarch64 的依赖而无法整体移除，只能剥离至仅剩 LLVM 核心——GHC 对旧
+CL-RM-013877	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	威斯康星大学即将淘汰最后一台 V6，佐证 1982 年初 V6 的退场时点
+CL-RM-014978	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	Lyons V6 源码注释书在澳出版、WE 以版权规则阻止美国发行之网络记载
+CL-RM-015506	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	IPv6 自动配置新格式建议：ip6mode 三态向细粒度接口级配置演进
+CL-RM-018031	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	SVR4.0（486）远程 PostScript 打印机 lpfilter 配置：troff 过滤不清、dpost 手工管道可印，文档引导迷（lpadmin -s remote!ps -T PS 三步）
+CL-RM-263878	rejected	UNDECIDED	V-008	t301-dg3-engine-20261207	定位断连是漫游端在 v6-in-v4 隧道内走 IPv6 且 gif 为 1280，改 tun-mtu 并把隧道设 1480 后解决
+CL-RM-295769	rejected	UNDECIDED	V-008	t301-dg3-engine-20261207	Ahmed Kamal 称约 20 台 RHEL5 机器每两三天出现卡死进程，正升级 v6.x，el6 虚拟机试 NFS4.1 一周未复现
+CL-RM-377855	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	Roland Smith 指出该显卡使用 RV620 芯片，图形驱动已支持二维加速，三维硬件加速仍在开发中未就绪，服务器会回落到软渲染
+CL-RM-494176	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	1969 年贝尔实验室退出研制、同年秋 MIT 开始提供 Multics 分时服务、1970 年 GE 把计算机业务售予霍尼韦尔——三方框架在一两年内先去其一、再换设备商。
+CL-RM-494704	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	证据分散于两侧机构：委员会名单横跨伯克利、BBN、贝尔实验室与斯坦福，关系叙述须两侧文书对读。
+CL-RM-494747	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	美国联邦司法中心记述：美国政府诉 AT&T 案于 1982 年 8 月 24 日撤诉，本地运营公司剥离于 1984 年 1 月 1 日实施，各公司合并为七家地区运营公司；AT&T 管理层最不愿失去西电与贝尔实验室，故西电这一制造主体并未被剥
+CL-RM-494938	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	1969 年 4 月，贝尔实验室选择退出 Multics 研制：其加入目标是取得供本机构技术人员使用的分时系统，但计划期已过而系统仍不可用、余下工作量可见地庞大，继续下去意味着租机与人力成本无可信终点。
+CL-RM-495006	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	雏形的主机侧：计算机、数学、统计三系合购的 PDP-11/45 承载当时现行的 Version 4——主机与系统两要素先于用户群到位。
+CL-RM-495059	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	发布快照与内部连续体的两分（当事人自述）：外界按 V4／V5／V6／V7 发行版运转、内部视之为连续体——V6 传习即把某一时点快照交予外部。
+CL-RM-495062	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	访学期产出之一：在 Schriebman 督视下装上贝尔实验室“fifty changes”磁带的修正与改进，进而建议数项内核小增强以疏解瓶颈。
+CL-RM-495063	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	产出的当事人侧来历：Salus 记 V6 装调的副产品为“50 bugs”磁带；Thompson 自述赴伯克利执教前备好系统携行并对 V6 做 diff——同物的叙述两侧并录。
+CL-RM-495073	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	Corbató 与 Clingen 追述：Multics 而今已是 Honeywell 的标准产品，而其规划与研制原是 GE 计算机部门、贝尔实验室（1965–1969）与 MIT Project MAC 三方的合作项目。
+CL-RM-495094	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	multicians.org 的编年式一句记述——贝尔实验室 1969 年退出研制——与其并陈的 Lucent 页叙事（期望被挫折取代）与 Ritchie 叙事（缓慢而显然不可避免）构成同一退出事件的多方叙述。
+CL-RM-495544	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	同一 utree.pl 界面在线逐层列出 V6 版 usr/source 源码树，目录与逐文件字节量、日期并陈（as、c、cref、fort、iolib、m6、mdec、rat、run、s1—s7、salloc、sno、tmg、yacc）。
+CL-RM-495597	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	15.1-RELEASE 提供 amd64、aarch64、armv7、powerpc64、powerpc64le 与 riscv64 六架构的安装与网络安装介质。
+CL-RM-495692	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	1982 年夏，AT&T 依 Computer II 向 FCC 提交分离子公司（即将定名 American Bell）的资本化计划；该子公司定于 1983 年 1 月 1 日启动，拥有独立的工程设计与软件能力，软件能力自西电与贝尔实验室转
+CL-RM-495699	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	Bell 回顾：PDP-11 的总线设计取异步，可容纳速度不同的多种内存配置；UNIBUS 位宽取较大值以换取性能。
+CL-RM-495700	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	计算机历史博物馆年表载：DEC 于 1970 年宣布 PDP-11 的 UNIBUS，意在使仪器与通信领域的多种插卡得以加入并集成。
+CL-RM-495701	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	PDP-11 不设独立 I/O 指令类：外设寄存器与内存同等寻址，全部操作由一套指令完成。
+CL-RM-495703	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	DEC 手册载明：新增设备与既有 PDP-11 家族成员保持兼容，用户可随需求变化增补或更换硬件。
+CL-RM-495736	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	贝尔实验室从 Multics 的退出缓慢而显然不可避免，其计算社区的动荡以此为背景——人员流向构成遗产的另一条线索。
+CL-RM-495740	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	贝尔实验室 1969 年退出 Multics 研制，参与者的去向由此分散到其他机构与项目。
+CL-RM-495747	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	Multics 的规划与开发是三个独立组织的合作成果——MIT 的计算机部门、贝尔实验室与通用电气各有分工。
+CL-RM-495790	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	Temin 与 Galambos 记：分离补贴（separations subsidy）的增长在效果上等于政府对贝尔横向整合的认可，与 1956 年同意令确认其纵向结构之合法同理；监管机构得以把贝尔实验室新技术之利转入本地费率以推行普遍服务
+CL-RM-495813	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	论文记载 RATFOR 的版本已在二十余种计算机、五百余处运行，其使用超出贝尔实验室单一机构。
+CL-RM-495816	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	PDP-11 处理机手册记：中断服务硬件自动保存被中断程序段的状态，随后选择并开始执行相应的服务程序，无需轮询设备以识别中断；设备中断优先级与服务程序优先级相互独立，处理器持续比较自身可编程优先级与各设备优先级，响应高于自身者，低优先级服务
+CL-RM-495817	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	Ritchie 记：B 随 PDP-11 迁入后并未立即取代汇编，以 B 重写操作系统只是顺带之议，多数工具亦然，主因是解释码缓慢，其次为 B 的字寻址与 PDP-11 的字节寻址不合；1971 年开始 C 的设计，1973 年内核以 C 
+CL-RM-495828	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	Kernighan 记：贝尔实验室退出 Multics 项目后，组成员另寻事做；Thompson 仍想做操作系统，但管理层因 Multics 受挫，不肯为操作系统项目购置硬件，众人只能纸上设计系统组件，无法开展实现。
+CL-RM-495857	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	Ritchie 记：1973 年内核以 C 重写是系统定形的分水岭；此前以 B 重写操作系统只是顺带之议，主因是解释码缓慢与 B 的字寻址不合 PDP-11 的字节寻址——语言替换在工具限制与重写收益之间逐步推进。
+CL-RM-495948	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	文档版本沿革可数：v1 标 2012-02-08、v6 标 2018-12-08，六版日期并列于页首。
+CL-RM-495975	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	6.4.2 续修长期问题：安装器读盘几何致卷过小、IPv6 下 panic 与多子进程崩溃三类。
+CL-RM-496099	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	V6 树页以 FileSizeDate 表逐层列 19 条目，逐层对读同一工具通用于异树。
+CL-RM-496109	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	贝尔实验室 1977 年 troff 手册页记：nroff 与 troff 接受夹杂格式控制信息的文本行，将其格式化为可打印、分页且具用户自定风格的文档；两程序高度兼容，通常可用同一输入；nroff 可直接面向多种终端类型输出并利用各自全分
+CL-RM-496130	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	Raymond 记三类线索并存：System III 源码许可明价四万美元一份、贝尔实验室对私下流通的“私带”（bootleg tapes）睁一眼闭一眼、大学之间仍在换码。
+CL-RM-496132	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	Kernighan 记：贝尔实验室文档不止文本，还含数学、表格、图与书目引文，troff 虽能处理但不方便；他们于是创建特殊用途语言，并称这一演变是在文档编制领域重演传统编程语言已有的分层过程；其中第一种是 Eqn，由他与 Lorinda 
+CL-RM-496135	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	贝尔实验室 1977 年 10 月 1 日的 troff 手册页以 “Section 3 (I) Issue 1” 标识版本，列 nroff 与 troff 为 text formatters；版本标识与签发日期并为排版文献定年依据。
+CL-RM-496193	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	本地需求的第二环：Ingres 因不满所分配机时自购 PDP-11/40；其后仍因机时不足另行筹款，1975 年初得款适逢 DEC 发布 11/70、资金合并购入 11/70——教学与研究需求驱动两轮设备迭代。
+CL-RM-496453	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	PDP-11 的继任者 VAX 定为 32 位虚拟地址；设计者依寻址即架构寿命根本限制的模型推断该架构可延续约 24 年（至 1999 年）。
+CL-RM-496456	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	VAX 设计首要约束为代码体积（地址加倍而代码不大于等效 PDP-11），并以单一战略操作系统 VMS 消除 PDP-11 软件乱象——32 位化的产业意图落在软件延续与整合。
+CL-RM-496460	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	哥伦比亚 PDP-11/50 于 1982 年退役，实未出售而置换一台 RP06 磁盘并入 DEC-20 磁盘群——退役设备经置换回流装备体系。
+CL-RM-496466	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	PDP-11 实际达成 500:1 的成本与内存机型跨度，超出原设计目标——机器谱系演化幅度系计划外偶然。
+CL-RM-496488	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	multicians 史料载：Multics 1965 年由 MIT Project MAC、贝尔实验室与通用电气大型计算机产品部联合启动，贝尔实验室 1969 年退出。
+CL-RM-496490	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	multicians 史料载：Multics 1965 年由 MIT Project MAC、贝尔实验室与通用电气三方启动，1969 年秋 MIT 开始提供分时服务——同时代分时系统按研究机构与项目分化。
+CL-RM-496503	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	Ossanna 1977 年末去世后，troff 的维护与改造落到 Kernighan 手中：1979 年春他着手改造 troff 以适配多种照排机，并以保留现行输入规格为基本原则，使 EQN、TBL 与宏包等既有软件继续可用——维护权交接
+CL-RM-496804	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	npf(7) 载明 NPF 为支持 IPv4／IPv6 与 TCP／UDP／ICMP 的第三层包过滤器，设计聚焦高性能、可扩展与模块化。
+CL-RM-496811	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	Fabry 三系联合购置 PDP-11/45 后向 Thompson 订带、1974 年 1 月 Standiford 装机，传播规模以逐笔站点记录为据。
+CL-RM-497541	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	gitweb tag 对象页记 v6.4.2（2025-05-09）发行标签由 Justin C. Sherrill <justin@shiningsilence.com> 签署——标签创建人自 Schubert（2008，v2.0.1）更
+CL-RM-497824	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	V7 手册正文分章第 2 章 System calls 在册，与命令章并列构成按命令、调用与文件分章划分的前两轴。
+CL-RM-498189	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	9.0 公告为 AArch64 标注最高 256 颗 CPU、为 Armv7 标注最高 8 颗 CPU。
+CL-RM-498353	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	TUHS 档案记 32V 提供 V7 环境却未用 VAX 虚存、仅换入换出，硬件能力与系统形态匹配的历史阶段在案。
+CL-RM-498452	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	贝尔实验室的塔格判断：至 1967 年 Multics 项目已难成功，因为三方目标不相容——合作框架未能约束技术路线的分歧。
+CL-RM-498581	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	McKusick 记 VAX 将使 16 位 PDP-11 过时，新机容量带来的跃迁动因在案。
+CL-RM-498596	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	贝尔实验室 1969 年 4 月退出 Multics；其加入目标本是取得可供技术人员使用的分时系统——路线分化导向系统分流。
+CL-RM-498607	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	哥伦比亚的 PDP-11/50 分时实验有 1700 名用户注册，迅速使机器过载——交互经验在小型机上重现。
+CL-RM-498660	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	8.0 的 jail 支持任意命名参数与多 IPv4／IPv6 地址；隔离单元由进程层扩至网络层。
+CL-RM-498894	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	CACM 回顾记：因早期 PC 无硬盘，MINIX 设计为 V7 兼容且可在 256kB 内存、单只 360kB 软驱的 IBM PC 上运行——比 V7 所运行的 PDP-11 配置小得多。
+CL-RM-498916	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	CACM 记：V7（1979）的许可明确禁止写书讲述或向学生授课——禁授条款是既有系统退出课堂的制度原因。
+CL-RM-498943	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	Nokia 贝尔实验室官方史记，1984 年 AT&T 剥离本地电话公司的同时设立独立子公司 AT&T Computer Systems，该子公司使 AT&T 得以进入计算机业务。
+CL-RM-499048	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	McKusick 记，贝尔实验室的最后发行是 32/V；此后 AT&T 的发行（先 System III 后 System V）由另一机构管理，强调稳定的商业发行。
+CL-RM-499318	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	Tanenbaum 2016 年回顾记：1984 年利用在阿姆斯特丹自由大学任教之余重写 V7——教职之余的时间余裕成为写作条件。；引文按 L3 纪律：以上为公开文献记载（官方文档或同时代报道），非当事人直接证词，具体结论仍须回核原文与同期
+CL-RM-499396	supported	NEEDS_EVIDENCE	V-008	t301-dg3-engine-20261207	Tanenbaum 2016 年回顾记：1997 年 MINIX 2 改为 POSIX 兼容而非 V7 兼容，教材第二版随之出版并改与 Woodhull 合著——再版换内容、守体例的当事人表述（引文含斜体标记伪影，照录）。；引文按 L3 纪
+CL-15-089	rejected	UNDECIDED	V-010	t301-dg3-engine-20261207	据〔DTN 延迟容忍网络技术演讲〕讲者口述：一位从“行星际互联网”年代走来的 DTN 元老梳理延迟/中断容忍网络的始末：工作始于 1997 年前后 NASA 与 Vint Cerf 想扩展火星通信的机缘，资金在 DARPA 下一代互联网计划
+CL-15-090	rejected	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	据〔DTN 延迟容忍网络技术演讲〕讲者口述：下半场从 DARPA 演习讲到安全、应用与部署：两辆“移动中”悍马在树下丢失卫星锁定，战术环境典型丢包率 30%，两条烂链路同时打通概率很低，于是先邻居发现直连、失败即回退到帐篷里“有空调、天线无
+CL-15-1449	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	据〔会议不详〕讲者口述：讲者回忆，当只有少数精英计算机科学家在 ARPANET 上持有账号、可用 telnet 登录他处大型机时，安全只是可取的奢侈品、一个被轻忽的附带项，处在需求金字塔的顶端。
+CL-15-145	rejected	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	据〔FAST 会议主题演讲〕讲者口述：这位威斯康星麦迪逊分校计算机系主任（与妻子 Andrea 合用 Arpaci-Dusseau 之姓）回顾了改变其生涯的研究生转折：在数据库课上要选期末项目，有人推荐了一篇被他称为 coolest pap
+CL-15-372	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	据〔来源不详〕讲者 Brooks Davis 口述：CheriABI 相关工作仍在进行，在 DARPA 项目资助下将 ISA 从 MIPS 移植到 RISC-V（转写音作「risk 5」）
+CL-15-445	rejected	UNDECIDED	V-010	t301-dg3-engine-20261207	据〔来源不详〕讲者口述：该侧信道攻击 1997 年由 Boneh、DeMillo、Lipton、Schindler 描述
+CL-RM-000708	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	ARPA IPTO 于 1963 年 3 月授权并资助 MIT Project MAC，初始合同年预算约 300 万美元、首笔拨付约 200 余万美元、经美国海军研究局（ONR）拨付（multicians.org Tom Van Vleck
+CL-RM-017548	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	ARPAnet 主机 RFNM 丢失问题及修复（if_imp.h；仅适用于装有 Chris Kent 3-21 修改的站点）
+CL-RM-493848	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	CSNET 以 ARPANET、Telenet 与 PhoneNet 三层结构及网关互联，国家科学委员会批准五年 500 万美元资助。
+CL-RM-493850	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	1981 年 CSNET 与 DARPA 达成协议，CSNET 流量可共享 ARPANET 基础设施。
+CL-RM-493878	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	项目文档以合同与季度序列编号：BBN 的 ARPANET 运行维护工作按季度技术报告连续编号，每期注明合同号与报告期。
+CL-RM-493880	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	ARPANET 情况手册按年修订，可查版本包括 1976、1978、1979、1980 与 1985 年各版。
+CL-RM-493881	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	国防通信局于 1975 年设立 ARPANET 赞助方组，每年开会两次，首次会议在 1975 年 10 月。
+CL-RM-493922	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	1962 年 10 月，Licklider 出任 DARPA 计算机研究计划首任负责人，联邦资助由此形成专门的计算研究项目线。
+CL-RM-493961	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	1978 年国防通信局《ARPANET 情况手册》载明：ARPANET 是运行中的国防部网络，不打算与同类商业服务竞争。
+CL-RM-493962	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	ICANN 委托专门史记载：国防通信局于 1975 年接管 ARPANET 的日常运营与经费，并以向机构用户计费的方式维持网络运转。
+CL-RM-493964	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	RG 371 记录日程载明，ARPANET 用户与赞助方申请案卷的处置为“用户退出即销毁”，此类案卷不承担长期留存义务，名单缺环可由此解释。
+CL-RM-493968	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	RG 371 记录日程把该网络范围界定为连接 ARPA 资助研究中心与其他国防部单位的运营性资源共享计算机网络，范围表述比手册更严。
+CL-RM-493970	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	ICANN 委托专门史记载，赞助方组是就 ARPANET 运行交换意见并向国防通信局提出运营建议的论坛，政策由该局在组内宣布。
+CL-RM-493971	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	1978 年《ARPANET 情况手册》以附件六（Enclosure 6）形式列出 ARPANET 赞助者名录，名录是手册的构成部分。
+CL-RM-494006	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	1975 年 7 月国防通信局成为 ARPANET 的运行管理者，未决事项的中期处置须按时期区分归属机构。
+CL-RM-494040	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	ARPANET 申请案卷把申请理由、经费准备、技术审查、决定、任务分派逐项留痕，运行层每个环节都有对应文种。
+CL-RM-494145	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	该报告封面把资助方（高级研究计划局）、任务令号（ARPA Order No. 1260）、执行方（BBN）与提交对象（该局局长，经办人 L. G. Roberts）分列。
+CL-RM-494149	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	MIT 与 ARPA 的 Project MAC 合同于 1963 年 7 月 1 日签署——CTSS 后继系统的研制经费来自军方研究资助体系。
+CL-RM-494150	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	Fano 在 1964 年向 ARPA 提交的 Project MAC 经费申请中，把 CTSS 称作“community utility”（公用计算）——公用计算理念直接进入军方经费论证。
+CL-RM-494309	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	因果表述须区分“必需”与“触发”：分组交换架构被判定为克服线路缺陷所必需（necessary），而 Roberts 赴 ARPA 主持网络工程属个人决策层面的触发，二者不可混写为同一因。
+CL-RM-494330	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	该季报封面直呈 ARPA 项目主任 L. G. Roberts，资助意图与执行细节的对接由此在文书上留痕，项目经理的串联角色可据此定位。
+CL-RM-494382	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	本卷载 DARPA 侧史料方法，其边界由反事实限度确定：历史能示资助之影响、不能示无资助时的替代方向，越此即入他卷。
+CL-RM-494420	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	网络工程的取得有明确时点与金额：1968 年 8 月 ARPA 招标、9 月投标，ARPA 授 100 万美元合同，1969 年 9 月首台 IMP 交付 UCLA。
+CL-RM-494429	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	史料基础决定叙述详略：合同、季报与自述三类文书各有覆盖，季报自载研究受 ARPA 合同支持，构成一手骨架。
+CL-RM-494471	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	该侧面与系统研究形成对照：SRI 提供 ARPANET 第二节点作首轮验证，智能研究与网络工程在同一机构内并行。
+CL-RM-494571	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	谈判与执行多留痕于往来文书：BBN 季报封面直呈 ARPA 项目主任 Roberts，任务范围与技术进展在同一文书中对接。
+CL-RM-494573	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	合同要素固定可核：季报合同块并列 ARPA Order 1260、合同号 DAHC15-69-C-0179 与有效期，可用性与交付期要求由此挂靠。
+CL-RM-494608	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	技术沿文档通道流动：BBN 季报封面直呈 ARPA 项目主任，技术进展与任务范围在同一文书中对接，文书是跨机构传递的常规通道。
+CL-RM-494698	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	课题组以合同交付接入承包网络：合同明确加的是 DARPA 承包商所需功能，交付义务由合同条款界定而非由校方规定。
+CL-RM-494756	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	项目制科研的组织形态以大计划、多机构与卓越中心为特征：按该报告，DARPA 惯于就大型计划发包、受助者含多家研究与研究机构，其计算机研究资助集中于 MIT、斯坦福、卡内基梅隆与伯克利等少数卓越中心。
+CL-RM-494757	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	机构自述其组织定位：ARPA 被描述为“以集中研究先进课题为章程的独特管理机构”，其独特性屡被追问，即其形态是管理机构而非自设实验室的研制机构。
+CL-RM-494760	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	自主性的制度条件是审批层级短：按该报告，1960 至 70 年代 DARPA 给项目经理足够经费以塑造连贯计划，计划预算只须两级批准——办公室主任与署长各一级。
+CL-RM-494762	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	遴选与方向设定依项目经理的裁量：按该报告，DARPA 项目经理在遴选与塑形新研究上获显著裁量，与 NSF 依同行评审资助个体研究者形成对照。
+CL-RM-495157	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	成果归档有专门系列：检索回函列明 RG 371 内“Research and Development Studies Relating to Information Processing, ARPA”等系列，成果以研究卷归档。
+CL-RM-495180	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	报告体例自述：季报 No.7 自陈描述 1970 年第三季度 ARPANET 工作的数个方面——季度呈缴的体例形态。
+CL-RM-495185	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	留档口径逐层可查：RG 371 内系列与条目号并列（ARPA 信息处理研究系列条目 UD-13W 17 等）——档案检索按组—系列—条目三层行文。
+CL-RM-495217	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	产业承接的文书形态：AO 198（ARPA 终端系统）条目明记“多个承包商参与了计划”——大计划的产业面由承包商列表承载。
+CL-RM-495733	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	同一章：为在两套代码之间取舍，DARPA 把它们都交给弹道研究实验室的 Mike Muuse 评测，此人为柏克莱与 BBN 双方都认的独立第三方。
+CL-RM-495909	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	ISC 史页：BIND 包最初于 1980 年代初在加州大学柏克莱分校作为研究生项目写成，经费来自 DARPA 的资助。
+CL-RM-496330	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	NSF 为 DARPA 开创但在主要研究挑战解决后不再愿维持的项目提供持续支持——延续资助由使命相配的机构承接，项目收尾不等于技术断线。
+CL-RM-496331	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	ARPANET 运行维护以新合同 F08606-75-C-0032 延续（ARPA Order 2351 第 15 修正案、1975 年 1 月 1 日生效、1976 年 6 月 30 日到期、金额 2,454,098 美元、题名“ARPA
+CL-RM-496461	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	DARPA 站点机器陆续到寿须更换，换代最重成本为研究软件向新机的移植——机器寿命周期决定软件移植节奏。
+CL-RM-496512	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	DARPA 官方政策页记：基础研究资助不受发表限制、出口管制与国籍要求，但为国家安全必要时施加限制——军方资助以基础研究／受限之分决定发表边界。
+CL-RM-496522	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	multicians 史料记 Fano 1964 年向 ARPA 提案中把 CTSS 称作可按需求向学生与研究者供给算力的“社区公用事业”——示范推动公用计算想象。
+CL-RM-496588	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	NRC 报告记：DARPA 1962 年设信息处理技术办公室（IPTO）后两年内即成计算机研究主导资助源，超过其他联邦机构总和——军方项目制资助的建制支点。
+CL-RM-496589	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	DARPA 官方政策页记：每份招标与授标公告均明示该活动是否构成基础研究——资助条款以基础研究／受限方向之分划定开放边界。
+CL-RM-496592	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	ISOC 迁移报告记：ARPANET 的研究职能最终由 NSF 资助的 NSFNET 承接，军事角色由独立的 MILNET 承接——政策机构对既有网络实践的承接。
+CL-RM-496898	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	SEI 官方沿革页记：Morris 蠕虫事件后 DARPA 授权 SEI 设立计算机应急响应小组（即 CERT/CC）——事件后的制度需求落到常设机构的组织安排。
+CL-RM-497047	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	DARPA 设合同监管人（Duane Adams）与 steering committee 指导设计。
+CL-RM-497392	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	Bostic 第四帖记：全部蠕虫相关帖子的完整副本经匿名 ftp 自 ucbvax 与 ucbarpa 以 pub/virus.patch 提供——公告文本即交付点的唯一指引。
+CL-RM-497423	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	生产任务面：合同明载为 DARPA 研究共同体改善系统——训练与生产在合同框架内不分。
+CL-RM-497432	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	体制约束之一：合同任务明载为 DARPA 共同体改善系统。
+CL-RM-497433	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	体制约束之二：目标按 DARPA 共同体需求设定（文件系统、虚存、IPC、网络四目标）。
+CL-RM-497434	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	互动走向之一：首期合同成果令 DARPA 满意而续约——约束与产出的正反馈。
+CL-RM-498200	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	CBI 受美国国防部委托对 ARPA 信息处理技术办公室（IPTO）作四年史学研究并于 1992 年 10 月提交报告，其结论摘要把 IPTO 遗产按三个一般领域清点（研发基础设施、通用质量成果、向军方技术转移），并以分时、网络、图形、人工
+CL-RM-498201	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	DARPA 官方时间线记载：IPTO 生于 1962 年，其后近 50 年负责 DARPA 的信息技术项目；最根本的进展出现在分时、计算机图形、网络、先进微处理器设计、并行处理与人工智能诸领域；2010 年 IPTO 与 TCTO 合并为信
+CL-RM-498205	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	Kahn 回忆 Larry Roberts 1973 年 9 月离开 IPTO 后出任 Telenet 首席执行官，主任更替不是职位对调而是人员向产业界流动。
+CL-RM-498206	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	ONR 的 Denicoff 说服时任 IPTO 主任 Robert Kahn 资助研究 SUR 的存档项目，未竟工作经新机构立项接续并留下报告。
+CL-RM-498237	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	Kahn 回忆 Elkind 先被 Licklider 招至 MIT、后由 Bob Taylor 招入 Xerox PARC，公司—大学—企业实验室的往返构成常见流动路径。
+CL-RM-498238	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	Roberts 宣布离任 ARPA 后因找不到接任者而延后赴 Telenet，离任须先完成岗位交接才得成行。
+CL-RM-498241	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	Roberts 转述林肯实验室主任的话：IPTO 以其掌握 51% 资助为由促成其赴任，借调的制度空间由经费杠杆打开。
+CL-RM-498259	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	DARPA 对 AI 研究相关性的强调在 1970 年代末至 1980 年代增长，制度形成呈现阶段推进。
+CL-RM-498267	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	Newell 评价 DARPA 以其认为最佳的方式构建信息处理领域的卓越，资助模式以平台与人才建设为路径。
+CL-RM-498278	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	AI 研究适合研究生教育、各 AI 中心招生在 DARPA 资助头十年快速增长，合同人力以学生与中心人员为载体。
+CL-RM-498285	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	Kahn 回忆 IPTO 预算随 VLSI 等扩张从四千余万美元级升至九千万乃至两亿美元级，经费科目增长有当事人记载。
+CL-RM-498286	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	BBN 报告把 ARPA Order 号与合同号并列，合同文本的体例要件在案。
+CL-RM-498296	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	Kahn 回忆 IPTO 预算从四千余万美元级升至九千万乃至两亿美元级，当事人数字为概数而非科目台账。
+CL-RM-498297	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	NRC 记 DARPA 基础 AI 经费同期翻倍而 DOD 总体份额下降，表 9.2 与表 9.1 口径不一。
+CL-RM-498401	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	McKusick 记 DARPA 对首期合同结果足够满意、授予资金近五倍的新两年合同，发行成果与资助续期的咬合在案。
+CL-RM-498403	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	McKusick 记合同要求对系统做重大改进使 DARPA 研究社区更好地工作，资助方的验收期待在案。
+CL-RM-498504	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	DARPA 官方页记其授权与拨款分属参众两院军事与拨款委员会、证词转录按委员会发布，听证取数边界的渠道结构在案。
+CL-RM-498587	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	Fano 在 1964 年 ARPA 提案中把 CTSS 称为“community utility”，能在用户需要的时、地、量上供给计算力。
+CL-RM-499586	supported	NEEDS_EVIDENCE	V-010	t301-dg3-engine-20261207	McKusick 追述贡献网络的节点构成：DARPA 合同监管人 Duane Adams 组设指导委员会（steering committee）指导设计并保障研究社区需求，1981 年 4 月至 1983 年 6 月每半年两会——名录由伯克
+CL-15-109	rejected	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	据〔LISA 大会演讲〕讲者口述：CFEngine 创始人把过往数十年的 IT 基础设施管理比作“狩猎采集”阶段：系统任其野性生长、越养越大，人们再从里面“摘浆果”——比如从随手搭起的数据库中取数据——整体相当临时随意〔21:55〕。他主张
+CL-15-126	rejected	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	据〔LISA 2013 主题演讲〕讲者口述：下半场进入“高级火焰图”：内存有分配器函数、brk、mmap、缺页四类视图——malloc 火焰图按字节展示 bash 的 command_word_complete 一次分配 20 KB；有开发
+CL-15-2393	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	据〔Taylor Campbell pkgsrc 交叉编译讲座〕讲者口述：pkgsrc 内部有大量机制来设置工具链包装器——它为交叉工具链（cc、ld 等，以及读 ELF 目标文件类工具）创建符号链接农场并放进 PATH，还会预置 GCC 
+CL-15-3278	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	据〔会议不详〕讲者口述：NetSurf 是一个小而简单的网页浏览器，主要以 C89（转写作 C eighty nine）写成——这一点适合 Plan 9——另用少量 C99 特性与若干处 GCC 扩展；它开源、GPLv2，自带渲染引擎。
+CL-15-3279	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	据〔会议不详〕讲者口述：移植上游代码的挑战分三类：一是编译器差异——Plan 9 的编译器（转写作 Ken C C，疑指 Ken Thompson 一系的 C 编译器）与 GCC 及标准在某些方面不同；二是平台差异——Plan 9 与多数 
+CL-15-3327	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	据〔会议不详〕讲者口述：讲者作正确性评估时称 BASH 测试套件是逾一万个测试用例的大集合，覆盖 Bash 的全部行为，包括其对 POSIX shell 标准的实现以及在此之上的诸多扩展。
+CL-RM-000519	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	Stallman 于 1984 年启动 GNU 项目，1985 年成立 FSF 并发表《GNU 宣言》，1986 年阐明自由软件四项基本自由，1989 年发布 GPL v1；1998 年 OSI 成立标志自由软件运动与开源运动分野
+CL-RM-000605	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	GPL-1.0 发布于 1989 年 2 月（gnu.org 官方标注）；Creative Commons 4.0 许可证发布于 2013-11-25（CC 官方版本历史）
+CL-RM-001504	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	"数字天堂诉柚子科技案（""中国 GPL 第一案""，北京知识产权法院 2015-2018 年审理）中，法院认定 HBuilder 软件中 GPL 3.0 第三方代码与数字天堂自有插件代码构成""独立作品""而非""演绎作品""，GPL 3.0 传染性条"
+CL-RM-001505	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	"罗盒诉玩友案（广州知识产权法院（2019）粤73知民初207号，2020-11-03 开庭审理后判决，双方均未上诉）系中国法院首次在司法判决中明确援引 GPL 3.0 第 8 条""自动终止授权""条款，确认 GPL 违约即丧失许可的法律后果，"
+CL-RM-001506	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	"罗盒诉风灵案（一审深圳市中级人民法院（2019）粤03民初3928号判赔 50 万元；二审最高人民法院知识产权法庭（2021）最高法知民终2063号，判决书 2024-11 公开）与罗盒诉玩友案共同构成中国 GPL 3.0 执行的""姊妹案"""
+CL-RM-011559	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	NMFECC 远程编辑系统：IBM PC 本地 Emacs、Cray 端按屏传输并用 diff 回写，兼及“超级计算机是计算服务器还是完整系统”之问
+CL-RM-011596	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	SDSC 本地内核改造（交互作业第二交换器、系统调用过多惩罚），传 UNICOS 6.0 将引入进程“family”同时调度，SDSC 版 rvi 与 remacs 研发中
+CL-RM-011753	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	早期GNU Emacs终端bug报告
+CL-RM-012112	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	Richard Matthew Stallman 于 2002-2026 年仅在 LKML 留下 79 封（2003 年集中 65 封），2005 年 4 封后空窗 20 年，2026 年 1 封回归，构成自由软件领袖在内核社区的稀疏而象征
+CL-RM-012118	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	bash 维护者 Chet Ramey（凯斯西储大学）于 2001-2026 年在 lkml 与 linux-fsdevel 各留 6 封（共 12 封），2011-2024 年空窗 14 年后 2025-2026 年回归 10 封（时点与
+CL-RM-012166	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	gawk 作者 Robbins 问 1003.2 是否收 awk 及新旧 awk 之别，披露 GNU awk 将 beta、欲破 AT&T 垄断
+CL-RM-012269	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	GNU 的 Kingdon 记 lint 不入 1003.2 draft 9，主张 c89 与 cc 并存：后者可容 ANSI 禁止的扩展
+CL-RM-012301	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	bash 1.05 alias 展开时机之辩：Ramey 释读入时展开系 ksh 同款设计，Litmaath 斥为设计错误并提分行执行方案
+CL-RM-012372	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	Hinckley 评 catgets 与 gettext：字符串作索引乃民族中心主义坏主意，两案皆不值切换，GNU gettext 前史关键
+CL-RM-012403	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	Cygnus 的 Gilmore 以 Multics 类比驳命名空间纯洁论：Multics 本纳万物于文件系统而 UNIX 曾拒之，今日回头恰是轮回
+CL-RM-012456	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	SGI 的 Thompson 报 POSIX 禁 TIOCGPGRP 之害：GNU Emacs 子 shell 与 XView 终端模拟器俱受累
+CL-RM-012998	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	386 UNIX GNU 工具链分发网络汇总：gcc 1.37.1/g++ 二进制经 uucp/BBS/ftp（DePalma、Biro 等）扩散
+CL-RM-013540	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	LessTif 0.83（LGPL Motif 克隆）发布
+CL-RM-015742	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	Jonathan Stone 1991-05 报告 Reno signal.h 对 ANSI 编译器（gcc）不适配——Reno 头文件质量与工具链摩擦史料。
+CL-RM-015875	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	John Gilmore 1988-02-02 讨论 4.3 tar 绝对路径行为与修复——tar 实现者社群（Gilmore/Cygnus 前史）。
+CL-RM-050308	rejected	UNDECIDED	V-016	t301-dg3-engine-20261207	争论 GPL 要求贡献者无偿公开成果是否阻碍改进桌面计算
+CL-RM-050343	rejected	UNDECIDED	V-016	t301-dg3-engine-20261207	呼吁勿在开发组详谈 GPL 之争，并重定向后续讨论
+CL-RM-050437	rejected	UNDECIDED	V-016	t301-dg3-engine-20261207	以 GPL 为由质疑为何要无偿公开自己的成果
+CL-RM-053344	rejected	UNDECIDED	V-016	t301-dg3-engine-20261207	询问 GNU tar 1.11.8 在 BSD/386 1.1 上的移植与二进制获取
+CL-RM-107962	rejected	UNDECIDED	V-016	t301-dg3-engine-20261207	Luke Seubert 追问 GPL 既不禁止牟利又限制开发者，为何仍吸引大量黑客采用
+CL-RM-107963	rejected	UNDECIDED	V-016	t301-dg3-engine-20261207	Luke Seubert 反问 GPL 限制开发者自由，弃置代码或吓退本可接手开发的商业公司
+CL-RM-307775	rejected	UNDECIDED	V-016	t301-dg3-engine-20261207	Dimitry Andric 报告无法复现 fvwm2 链接错误 猜测内联函数依赖 gnu89 标准
+CL-RM-373473	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	波利特罗彭指出Makefile中应写GCC等于或CC等于指定路径且端口构建子系统的变量是CC
+CL-RM-377840	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	Karl Vogel 说他在 GNU tar 1.14 与 1.22 上未遇同样错误，建议 Jay Hall 直接下载源码升级新版
+CL-RM-400721	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	马尼什·蔡恩自述在bin下缺vi时把bash与vim及关联库复制进bin与lib目录作为变通做法
+CL-RM-495260	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	Debian 自述 DFSG 被自由软件社群采纳为 Open Source Definition 的基础。
+CL-RM-495276	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	OSI 官方历史：OSI 的构想是一般性的教育与倡导组织，执行 1998 年 4 月自由软件峰会上议定的总使命。
+CL-RM-495313	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	Using 页：默认可用但须合规，AGPL 许可软件一律不得使用。
+CL-RM-495354	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	Stallman 文：自由软件运动与开源运动如同自由软件社群内的两个政治阵营。
+CL-RM-495356	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	FSF 官方 About 页：FSF 是以推广计算机用户自由为全球使命的非营利组织。
+CL-RM-495359	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	Netscape 1998-01-22 通告：自由源码分发所用许可允许源码修改与再分发、并保证源码版本可免费获得，自称承 GNU 通用公共许可（GPL）之传统。
+CL-RM-495360	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	mozilla.org 1999 年回顾：Netscape 并未以 GNU 通用公共许可发布 Mozilla 代码，且依 GPL 条款，NPL 或 MPL 下的代码无法并入 GPL 程序。
+CL-RM-495363	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	gnu.org 页首说明：本页为 GNU 项目原始通告，由 Richard Stallman 于 1983 年 9 月 27 日发布。
+CL-RM-495364	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	同一页编辑说明：GNU 项目实际历史与初始计划多有不同，真正开工推迟到 1984 年 1 月。
+CL-RM-495365	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	FSF 官方 About：自由软件运动是源于计算文化的最成功社会运动之一，由矢志于自由与共享的全球伦理程序员社群推动。
+CL-RM-495366	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	自由软件定义页 History 节：FSF 不时修订该定义，并列出实质性修改清单与逐条对比链接。
+CL-RM-495367	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	Version 1.169 条目：该次修订为更清楚说明四项自由何以适用商业活动，并说明四项自由已隐含不运行与删除程序的自由。
+CL-RM-495368	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	OSD 页注：开源定义最初源自 Debian 自由软件指导方针（DFSG）。
+CL-RM-495369	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	自由软件定义页：自由 0 为按意愿运行程序、用于任何目的；自由 1 为研究并改动程序，源码可及是此前条件。
+CL-RM-495371	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	自由软件定义页商业一节：“自由软件”并不等于“非商业”；相反，自由程序必须可用于商业使用、商业开发与商业分发。
+CL-RM-495373	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	Stallman 现行版：开源理念主要看重实用优势，不为原则奔走。
+CL-RM-495374	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	Stallman 历史版：对开源运动而言，软件是否开源是实用问题，不是伦理问题。
+CL-RM-495375	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	Stallman 现行版：两词指涉几乎相同的程序范围，但对这些程序的说法因价值不同而深度不同。
+CL-RM-495376	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	Stallman 历史版：开源运动视非自由软件为次优方案；自由软件运动视之为社会问题，并以自由软件为解法。
+CL-RM-495391	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	FSF 官方 About：FSF 持有 GNU 操作系统相当大比例的版权，以及其他自由软件的版权。
+CL-RM-495392	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	FSF 许可与合规页：其许可志愿者团队负责解答问题并向自由软件社群提供优质教育资源。
+CL-RM-495393	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	GNU 许可证清单页：本页由自由软件基金会的许可与合规实验室维护。
+CL-RM-495394	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	同一页：FSF 依三项关键标准对许可分类——是否构成自由软件许可、是否为 copyleft、是否与 GNU GPL 兼容。
+CL-RM-495397	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	Stallman：以“源码可见”为标准的说法远弱于自由软件定义，也远弱于开源的官方定义。
+CL-RM-495400	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	GNU 许可清单页：若认为某项许可被违反，可依其“许可违例”页处理。
+CL-RM-495403	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	Stallman：说某软件“自由”，指它尊重用户的基本自由——运行、研究与改动、以及带或不带改动地再分发副本。
+CL-RM-495404	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	自由软件定义：程序须充分给予用户全部这些自由才算自由软件，否则即非自由。
+CL-RM-495405	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	Stallman 自述：1984 年 1 月辞去 MIT 的工作，开始编写 GNU 软件。
+CL-RM-495409	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	GNU 清单页：除另有注明外，所称兼容许可是同时兼容 GPLv2 与 GPLv3 者。
+CL-RM-495414	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	GPLv3 第 0 条：传播指对作品做出未经许可即可能直接或间接侵权的一切作为，但在计算机上执行或修改私有副本除外。
+CL-RM-495415	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	GPLv3 第 0 条：传播包括复制、分发（含修改与否）、向公众提供，以及某些法域中的其他行为。
+CL-RM-495416	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	GPLv3 第 8 条：除本许可明示允许外不得传播或修改受覆盖作品；违反的尝试无效，并自动终止其在本许可下的权利。
+CL-RM-495417	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	GPLv3 第 8 条：若停止全部违约行为，来自特定版权人的许可即暂时恢复，除非该版权人明确且最终终止其许可。
+CL-RM-495418	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	GPLv3 第 2 条：可制作、运行与传播不予传递的受覆盖作品，且不附条件，只要其许可仍然有效。
+CL-RM-495419	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	GPLv3 第 2 条：本许可授予的一切权利随程序的版权期限而存在，只要满足所定条件即不可撤回。
+CL-RM-495420	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	GPLv3 第 6 条：若在用户产品之内、随其或专为其使用而分发目标码作品，且该分发属向接收者永久或定期转移占有与使用权的交易，则所分发源码须附安装信息。
+CL-RM-495421	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	GPLv3 第 6 条：“安装信息”指在用户产品中从修改过的对应源码出发安装并运行受覆盖作品修改版所需的一切方法、流程、授权密钥或其他信息。
+CL-RM-495422	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	GPLv3 第 11 条：每位贡献者就其实质专利主张授予非独占、全球范围、免许可费的专利许可，涵盖制造、使用、销售、要约销售、进口及运行、修改与传播其贡献版本的内容。
+CL-RM-495423	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	GPLv3 第 11 条：本许可不得被解释为排除或限制依准据专利法本可获得的默示许可或其他侵权抗辩。
+CL-RM-495433	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	同一页：自由软件开发依赖组合第三方代码，而 NASA 许可不允许这样做。
+CL-RM-495437	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	GNU 清单：Netscape 公共许可（NPL）1.0 与 1.1 是自由软件许可、非强 copyleft，但与 GNU GPL 不兼容。
+CL-RM-495438	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	同一页“Netscape JavaScript 许可”条：该许可是 NPL 与 GNU GPL 的择一许可，因此是自由软件许可、与 GPL 兼容，但非强 copyleft。
+CL-RM-495443	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	GNU 清单（改版 BSD 条）：这是宽松、许可式、非 copyleft 的自由软件许可，并与 GNU GPL 兼容。
+CL-RM-495451	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	GNU 清单 GPLv2 条：GPLv2 单凭自身与 GPLv3 不兼容；但多数以 GPLv2 发布的软件允许沿用后续版本 GPL 的条款，此时可用 GPLv3 下的代码完成所需组合。
+CL-RM-495452	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	同一清单判据列表第三项：除另有说明外，兼容许可被判为同时兼容 GPLv2 与 GPLv3。
+CL-RM-495453	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	GNU 清单 Apache 2.0 条：该许可与 GPLv2 不兼容，因其含 GPLv2 没有的要求——专利终止与赔偿条款；FSF 认为专利终止条款是好事，故推荐大程序用 Apache 2.0 而非其他宽松许可。
+CL-RM-495460	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	GNU 许可清单页：本页由自由软件基金会的许可与合规实验室维护。
+CL-RM-495469	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	GNU CSSC 手册：一个 sccs 文件分头与体两部分；头含整个文件与文件内每个版本的信息，体是受控文件的片段流，夹着标明这些片段出现于哪些版本的控制信息。
+CL-RM-495525	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	Raymond 在改词公告中自述：1998 年 1 月 Netscape 公告传出后，他所思为下一阶段——把“自由软件”推进主流企业界。
+CL-RM-495530	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	同一公告：反对者中包括 Richard Stallman——他起初对这个想法有兴趣，后来认为“open source”这个词不够纯粹。
+CL-RM-495532	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	GNU 工程的称谓专文：Linux 通常与 GNU 操作系统结合使用——整个系统基本上是“GNU 加上 Linux”，即 GNU/Linux；市面所谓“Linux”发行版，其实是 GNU/Linux 的发行版。
+CL-RM-495551	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	GNU 用词指南：“FLOSS”意为 Free/Libre and Open Source Software，是为在自由软件与开源之间保持中立而造的缩写（原文该句在“open source”后带空格再断句，此处为截引）。
+CL-RM-495557	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	同一页：由于 DRM 与自由软件本质上不相容，它也使自由软件用户无法平等参与文化生活。
+CL-RM-495560	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	同一评估：由于这些缺陷，FSF 促请不要把 NPL 或 MPL 用于自己的自由软件。
+CL-RM-495562	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	FSF 的评估：按 NPL，社群只能照该许可的规定使用 Netscape 的代码，而 Netscape 可以用社群的改动做任何事——包括用在专有许可的版本里。
+CL-RM-495568	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	GNU 用词指南：请避免把“open”或“open source”当作“free software”的替代词——这些词各指一套基于不同价值的观点。
+CL-RM-495572	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	GNU 30 周年页的庆祝会与 hackathon 通告：活动为“GNU 创始人 Richard Stallman”致辞（该页人物层仅此一处署名）。
+CL-RM-495573	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	同一页引出 “Satellite Events” 列表：请在他国与他人同庆 GNU——该列表按城市／国家逐条列出庆祝活动。
+CL-RM-495586	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	GNU 用词指南：指称开源观点时用该名并无不妥，但谈到“我们、我们的软件或我们的观点”时请不要用这个词——否则会让人以为两方观点相近。
+CL-RM-495603	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	FSF 2006-05-23 西雅图 WinHEC 场外新闻稿：这场突然的抗议标志着 DefectiveByDesign.org 的发起——一个针对大媒体与贩售“数字限制管理”（DRM）之企业的直接行动运动。
+CL-RM-495604	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	FSF 反 DRM 专页“Past actions”年表：2006 年 10 月 3 日为首届国际反 DRM 日。
+CL-RM-495609	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	FSF 2006-05-23 新闻稿：运动经理 Gregory Heller 把这一草根努力概括为快闪抗议、直接行动，以及让人实际参与、帮助叫停 DRM 之愚行的可行办法（原句为句中截引）。
+CL-RM-495611	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	FSF 2009-08-26 发起稿：在 Windows 7 发布之前，本运动的首次公开行动也在当日——正午十二点在历史性的波士顿市民公园举行自由集会（原文此处作双连字符）。
+CL-RM-495624	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	同一影评片尾字幕栏：出镜者依次列为 Torvalds、Stallman、Raymond、Augustin、Perens、Tiemann 等十三人。
+CL-RM-495625	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	GNU 官方译名表“简体中文”条目：Free Software 译作“自由软件”，并注拼音 zi-you ruan-jian。
+CL-RM-495627	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	GNU《什么是自由软件？》简体中译本：另有一伙人用“开源”一词表达与“自由软件”类似而不完全相同的概念（原句跨行排印，引时并作一行）。
+CL-RM-495628	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	O'Reilly 1999 年选集《Open Sources》目录：GNU 与自由软件运动专章列第 4 章（全书 15 章、附录 2 件），作者 Stallman。
+CL-RM-495629	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	同一目录：Linux 专章列第 7 章（作者 Torvalds），与 GNU 章之间隔 Cygnus、Vixie 两章；两章篇幅在目录上不可见，故本块只记章位与章数。
+CL-RM-495633	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	同一书的正式书名与副题：把 1980—1990 年代这段历史整体框为“开源革命”，而目录中 GNU 只占一章（第 4 章）。
+CL-RM-495676	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	同一目录下的 COPYING 为 GNU 通用公共许可证第 2 版全文（标题页署 Version 2, June 1991）——编译器随 GPLv2 条款进入 BSD 发行。
+CL-RM-495677	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	同一 README.BSD 第 2 条：两个 makefile 分工，其中 GNU Makefile 经“显著修改”以适配 BSD 构建（原文跨行，引时并作一段）。
+CL-RM-495939	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	GNU 官方页自述一种流行误解：用户常以为 1991 年是 Torvalds 开发了整个操作系统（只“有一点帮助”）。
+CL-RM-495940	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	同一页给出另一锚点：1992 年 Linux 自由化后，它嵌入了 GNU 体系的最后一块主要缺口。
+CL-RM-495942	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	同一页结尾的规范性呼吁：谈到这套组合时，请称其为 GNU/Linux。
+CL-RM-495970	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	GNU 官方页：BSD 系统今日用一些 GNU 程序，正如 GNU 系统及其变体也用一些 BSD 程序；但作为整体，两者是各自独立演化的两套系统。
+CL-RM-496143	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	初始公告以个人名义发布：Stallman 于 1983-09-27 贴出 GNU 项目原公告，宣言文本为链条起点。
+CL-RM-496144	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	宣言之后转入实施：Stallman 于 1984 年 1 月辞去 MIT 职务并开始写 GNU 软件。
+CL-RM-496147	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	拒斥干预成理念根脚：Stallman 自述离 MIT 是为使校方无从干预 GNU 的自由分发。
+CL-RM-496542	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	学术史综述指出：Thompson 1983 年演讲已点明“二进制代码生成过程不完全受控”的问题，为可复现与自举构建播下兴趣种子；首个公开可复现案例（Cygnus 使 make 等 GNU 工具可复现）迟至 1990 年代且 25 年后才披露
+CL-RM-497575	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	Raymond 自述在 FSF 成立（1984）前已在 Usenet 上发布自撰自由软件，网络发布于基金会成立前已是既有实践。
+CL-RM-497583	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	Stallman 自述听者常因 free 兼指价格与自由而困惑，他讲自由软件时指自由而非价格，价值序的语义基线由当事人明文。
+CL-RM-497584	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	Manifesto 自陈不能凭良心签署保密协议或软件许可协议，并为继续不带耻辱地使用计算机而决定汇集足量自由软件，观念起点是伦理直觉。
+CL-RM-497586	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	Manifesto 载 Harvard 机房曾有源码不公开陈列即不安装程序的馆策并实际拒装过，Stallman 自称深受启发，学术公器传统的公益论证有据。
+CL-RM-497587	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	Stallman 论第三项自由兼具实用与社群心理意义，缺此自由则社群开发不发生，公益论证落在共同体发展上。
+CL-RM-497589	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	Stallman 自述代表自由软件运动同时谈伦理与何为社会之善以及实际物质收益并称两者并重，观念与实用线索的交叠有当事人陈述为据。
+CL-RM-497590	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	Manifesto 开篇自述 GNU 是写作者要免费赠予所有能用者的完整 Unix 兼容系统，运动的起点自述是 GNU 计划本身而非任何前例。
+CL-RM-497592	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	Stallman 陈述支持哪个运动由人自选，可同意自由软件运动、开放源代码运动或都不同意，立场多元由当事人原文并呈。
+CL-RM-497594	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	Stallman 列举 GNU 实际取用的他方成果：TeX 排版器与伯克利某研究组的浮点库代码，两大传统的接触面具体而有限。
+CL-RM-497597	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	Stallman 自述 GNU 一路寻找他人写就可改可插的既有代码并明引 X Window 为例（虽非 copyleft 但属自由软件），代码复用示范的路径在案。
+CL-RM-497599	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	Manifesto 自述为继续不带耻辱地使用计算机而决定汇集足量自由软件并辞去 AI 实验室职务，成型时点的当事人陈述在案。
+CL-RM-497602	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	Stallman 承认开源运动对共同体贡献实质且双方在实务项目上合作，但在伦理问题上两运动根本分歧，并行合作不写成因果。
+CL-RM-497718	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	gnu.org 自陈该页所载即 1983 年 9 月 27 日 Stallman 原始公告，一手文本存世可查。
+CL-RM-497719	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	FSFS 注明公告原文可于《GNU 宣言》处读得，一手文本的存世有出版物指路。
+CL-RM-497752	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	官方目标页载：从任何来源整合许可可接受的好代码；优先 ISC 与伯克利式许可；新增代码不接受 GPL；绝不接受 NDA。
+CL-RM-497816	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	宣言明言 GNU 将能运行 Unix 程序但不与 Unix 全同，兼容的运行面承诺有明文。
+CL-RM-497819	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	当事人长文自陈整系统开发工程浩大，以尽量取用既有自由软件件把目标拉入可达范围，增量策略自述在案。
+CL-RM-497822	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	宣言自陈内核与编译器完工即可发布适于程序开发的 GNU 系统，完工判据即接口对齐的落点。
+CL-RM-497858	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	GNU 英文版定义页逐字载明：另一群体用“open source”一词指称与“free software”接近但不完全相同的概念——同一论述的英文原文在场，可与简体中译本对勘防转译失真。
+CL-RM-497883	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	当事人自述自由软件运动的立场是人有此自由、他人不应阻止，哲学化的权利表述在案。
+CL-RM-497885	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	FSFS 自陈首次结集 Stallman 文章与讲演，宣言文本的版本源流下探至 2002 年结集。
+CL-RM-497898	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	当事人自述编译器计划数年后再展开，先行着手 GNU Emacs，编辑器成为计划第一个落地程序。（当事人自述先做 Emacs 再回头做编译器，编辑器成为第一个落地程序，示范工程可行性在案。）
+CL-RM-497899	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	1984 年 9 月动手写 Emacs，1985 年初已可用并移作日常编辑，工程可行性由自用验证。（Emacs 1984 年 9 月动手、1985 年初可用并移作日常编辑，工程可行性由自用验证在案。）
+CL-RM-497900	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	GNU 官方通讯列出源码分发磁带的介质清单，首批成果以发行清单形态固化。（GNU 官方通讯列出九轨磁带、Exabyte、QIC-24 等介质清单，首批成果以发行清单形态固化在案。）
+CL-RM-497901	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	FSF 接手 Emacs 磁带分发并扩展至其他软件与手册，发行清单的内容由此扩充。（FSF 接手 Emacs 磁带分发并扩至 GNU 与非 GNU 软件及手册，发行清单扩充在案。）
+CL-RM-497905	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	FSF 官方页自述为致力于促进计算机用户自由的 nonprofit，坐实成立的组织性质。（FSF 官方页自述为促进计算机用户自由的 nonprofit 组织，成立性质在案。）
+CL-RM-497906	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	GNU 官方页载 1985 年创立 FSF 并由创始人任主席至 2019 年，创始会长制有确切起讫。（GNU 官方页载 1985 年创立 FSF 且创始人任主席至 2019，创始会长制起讫在案。）
+CL-RM-497907	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	当事人自述约请志同道合者共同创建 FSF，与会长制条目互证组织形态。（当事人自述约请志同道合者共建 FSF，与创始会长制互证组织形态在案。）
+CL-RM-497909	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	FSF 收入昔日主要来自软件副本销售与相关服务，募款构想落实为经费结构。（FSF 收入昔日主要来自软件副本销售与相关服务，募款构想落实的经费结构在案。）
+CL-RM-497910	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	FSF 雇员编写并维护 C 库与 shell 等 GNU 软件包，组织与计划在人员层共生。（FSF 雇员编写维护 C 库与 shell 等 GNU 包，组织与计划在人员层共生的关系在案。）
+CL-RM-497911	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	FSF 官方页自述赞助 GNU 计划——提供完整自由操作系统的持续努力，共生关系有官方定性。（FSF 官方页自述赞助 GNU 计划这一完整自由操作系统努力，共生关系官方定性在案。）
+CL-RM-497935	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	定义页续称须充分具备四项自由方为自由软件，否则判为非自由，清单的判据由此闭合。（定义页称须充分具备四项自由方为自由软件，清单判据由此闭合在案。）
+CL-RM-497939	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	定义页称源码可及为自由软件的必要条件，学习修改自由的展开以技术自主为旨归。（源码可及为自由软件必要条件，学习修改自由展开以技术自主为旨归在案。）
+CL-RM-497945	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	定义页版权署 Free Software Foundation 并有 1996—2026 的维护年份，阐释权威源自持续维护。（定义页版权署 FSF 且有 1996—2026 维护年份，阐释权威源自持续维护在案。）
+CL-RM-497947	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	官方定义页以反转命名解释 Copyleft，概念定型的过程有文本可循。（官方定义页以反转命名解释 Copyleft，概念定型过程有文本可循在案。）
+CL-RM-497948	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	定义页称 proprietary 开发者用版权剥夺自由、GNU 用版权保障自由，故反转命名，巧思即传播策略。（定义页称反转版权命名是为了保障用户自由，命名巧思本身即是传播策略在案。）
+CL-RM-497952	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	定义页自述 GNU 项目目标是给所有用户再分发与修改的自由，承接宣言分发原则。（定义页自述 GNU 目标是给所有用户再分发与修改自由，承接宣言分发原则在案。）
+CL-RM-497953	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	定义页称 Copyleft 为其他程序员增补自由软件提供激励，承继关系的效应面在案。（定义页称 Copyleft 为程序员增补自由软件提供激励，承继关系效应面在案。）
+CL-RM-497954	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	定义页称 Copyleft 是一般概念、须落到具体实现（GNU GPL），定型判定以定义页为出处。（定义页称 Copyleft 须落到 GNU GPL 具体实现，定型判定以定义页为出处在案。）
+CL-RM-497955	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	定义页给出 Copyleft 为令程序及改版保持自由的一般方法，出处的引用规范统一。（定义页给出 Copyleft 为令程序及改版保持自由的一般方法，引用规范统一在案。）
+CL-RM-497960	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	FSF 雇员编写维护 C 库与 shell 等 GNU 包，项目制推进组织化的成效见产出。（FSF 雇员编写维护 C 库与 shell 等 GNU 包，项目制推进的成效在案。）
+CL-RM-497961	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	1985 年约请志同道合者创立 FSF 为免税慈善机构，基金会是组织化的载体。（1985 年创立免税慈善机构 FSF，基金会作为组织化载体在案。）
+CL-RM-497962	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	有职程序员志愿改进 GNU 软件，copyleft 阻止雇主专有化，组织自单点项目扩展为协作网络。（有职程序员志愿改进 GNU 软件且 copyleft 阻止专有化，协作网络扩展在案。）
+CL-RM-497966	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	FSF 销售手册与物品但大部分经费来自会员会费，捐赠与销售双渠道筹措。（FSF 的大部分经费来自会员会费，捐赠与销售双渠道筹措的格局在案。）
+CL-RM-497968	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	自由软件哲学拒绝特定的普遍商业做法但并不反对商业，运动对组织化保持限度自觉。（自由软件哲学并不反对商业本身，运动对组织化保持限度的自觉在案。）
+CL-RM-497971	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	GNU Emacs 于 1984 年 9 月动手、1985 年初可用，与伯克利工程并行的时间地基在案。（Emacs 1984-09 动手、1985 初可用，与伯克利并行的时间地基在案。）
+CL-RM-497973	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	当事人自述尽量采用既有自由软件构件以缩短工程，BSD 与 GNU 的代码互通由此可解。（当事人自述采用既有的自由软件构件以缩短工程，代码互通由此可解在案。）
+CL-RM-497974	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	GNU 以使 Unix 用户易切换为目标，与伯克利以分发自由化为目标的立场差异可对读。（GNU 以 Unix 用户易切换为目标，与伯克利立场差异可对读在案。）
+CL-RM-498025	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	ISC 为新代码首选许可，受 GPL 约束的新增代码不再纳入基本系统，许可收敛先于安全主张。
+CL-RM-498079	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	当事人长文自陈 GNU 各组件皆在 Unix 系统上实现、完整系统未成前组件已可运行于 Unix，进入路径的工具面在案。
+CL-RM-498081	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	当事人估计 GNU/Linux 系统用户已达千万级（Debian、Red Hat 等），既有世界接纳的规模面在案。
+CL-RM-498744	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	9.1 的 LLVM/clang 3.1 已导入但不用于默认构建基本系统；基本系统同时提供 GCC，工具链定义权开始转移。
+CL-RM-498779	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	m0n0wall 官方许可页列明镜像基于并包含多个自由软件包，每个组件的许可都须逐一列明。
+CL-RM-498822	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	libcxxrt 仓库 README 载明：异常处理须由实现 ABI 低层部分的栈展开库协助，libgcc_s 或 libunwind 均可承担该职责。该分工说明异常语义由编译器生成的表与运行库的展开器共同实现，二者缺一不可。
+CL-RM-499018	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	Open Sources 文集目录把 BSD 章（Twenty Years，从 AT&T 所有到可自由再分发）与 GNU、Linux 章并列——BSD 被归入开源运动谱系。
+CL-RM-499021	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	文集同列 Stallman 的 GNU 章与 Torvalds 的 Linux Edge 章——BSD 章在文集中的席位由运动叙事分配，而非按技术影响排定。
+CL-RM-499207	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	1991-08-25 公告自述项目“只是爱好，不会像 GNU 那样大而专业”，当事人把起点框定为个人小项目而非宏大计划。
+CL-RM-499374	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	访谈自述早期版本“极严格版权”禁一切付费、其余近似 GNU copyleft，当事人只陈述条款与动机。
+CL-RM-499376	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	访谈自述 0.12 时删除禁收费条款后“实质上已是 GNU copyleft”，更替事实由当事人叙述。
+CL-RM-499377	supported	NEEDS_EVIDENCE	V-016	t301-dg3-engine-20261207	RELNOTES-0.12 宣布 GNU copyleft 自 2 月 1 日生效，更替的文本凭证在案。
+CL-15-1663	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	据〔FreeBSD Fridays: Intro to FreeBSD（Deb Goodkin 主讲）〕讲者口述：伯克利方面自 1974 年起开始改进与修改 UNIX，此后约二十余年持续工作，直到 1992 年 386BSD 问世——她称那
+CL-15-2560	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	据〔会议不详〕讲者口述：自第七版起，Unix 代码的各个小部分持续逐代跃迁存续，从伯克利 4.3BSD 与网络版传到 386BSD，再到 FreeBSD。
+CL-15-2563	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	据〔会议不详〕讲者口述：386BSD patch kit 的做法被 FreeBSD 及其他操作系统发行版热忱采纳，FreeBSD 的关键创新之一是提供了包管理器。
+CL-15-2667	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	据〔Rod Grimes 在 MeetBSD 2016 讲 FreeBSD 早期史〕讲者口述：386BSD patch kit 的核心是四个人——Terry Lambert 创建了 patch kit，Nate Williams 是最早的 
+CL-15-3235	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	据〔The Quick and Dirty History of UNIX, BSD, and FreeBSD（Kevin Sweeney）讲者口述：386BSD 的补丁包日渐庞大难于处置后，三位补丁协调人 Nate Williams、Ro
+CL-15-783	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	据〔BSDCan（标题被截断）〕讲者 Rodney W Grimes 口述：他自称 FreeBSD 早期奠基者，自一九九二年的 patch kit 与 386bsd 起参与项目。
+CL-15-948	rejected	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	据〔EuroBSD〕讲者 John Baldwin 口述：DDB 内核调试器最初作为 386BSD 移植的一部分出现在 BSD 系列中。
+CL-RM-000710	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	关于 Jolitz 夫妇指控的 Salon 专访作者为记者 Rachel Chalmers，发表于 2000 年 5 月 17 日，并非 Lynne Jolitz 本人写作、亦非 1999 年发表（此前版本存在严重事实错误，已在第 25 章
+CL-RM-010048	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	Donn Seeley 记录 Bill Jolitz 在 USENIX 提醒 PDP-11 与 VAX 长整数字序相反、共享盘文件系统需翻转字序，Seeley 遂自行改造 C 编译器实现内存 VAX 序、寄存器 PDP-11 序
+CL-RM-015672	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	Guido van Rooij 1992-09 报告 root 无密码可从非安全终端登录（386BSD 上复现）——BSD 密码链早期警示。
+CL-RM-015677	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	Jonathan Stone 1992-11 报告 386BSD Net-2 telnet 'send ayt' 失败（BSD telnet 史）。
+CL-RM-015679	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	Christoph Badura 1993-01 提供 ash for 循环解析修复（NET2/386BSD）——shell 与 Ash 历史。
+CL-RM-015680	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	John Kohl 1993-01 报告并补 syscall(2) i386 bug（Net/2 系）——BSD/386 与 386BSD 共源。
+CL-RM-015699	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	Julian Elischer 1992-05 报告 Net/2 ISO 代码 bug（正在移植到 OSF/1）——OSI 协议栈。
+CL-RM-015704	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	David Greenman 1992-08-06 386BSD 内核 /proc/namelist 与 kvm 库补丁（首个 386BSD 修复包）——386BSD 早期修复史。
+CL-RM-015705	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	Greenman 386BSD ps 浮点异常 bug——386BSD libm 与处理器（FPU 链接）。
+CL-RM-015706	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	Greenman 自述 ps aux 修复未完全成功——386BSD 内核调试迭代实况。
+CL-RM-015707	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	Greenman 386BSD ps aux 最终修复（1992-08-09）——386BSD 代码周转第一手。
+CL-RM-015709	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	Scott Hazen Mueller 386BSD SLIP mget 崩溃求助——BSD SLIP 时代问题。
+CL-RM-015725	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	Guido van Rooij 1992-07-02 质疑 ufs_access 超级用户豁免逻辑（386BSD）并引发安全讨论——BSD 权限模型公开审查。
+CL-RM-017246	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	Robert D. Keys 询问 386BSD 0.1.24 与 FreeBSD 1.1 之间的实质性差异（对谱系衔接的提问）
+CL-RM-017269	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	1997 年用户仍问 386BSD 源码/系统是否可得、何处寻（磁带亦问）
+CL-RM-017293	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	Michael Giegerich 对 386BSD 组 rmgroup 动议无异议（支持方表态）
+CL-RM-017294	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	Brian Somers 以「只剩怀旧式反对」的立场同意对 386BSD 组执行 rmgroup
+CL-RM-017296	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	1996 年新用户仍在求购 386BSD 源码（存量需求实证）
+CL-RM-017299	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	1996 年新用户请求对比 BSDI 2.0.1、386BSD、FreeBSD 功能差异（族群模糊期的典型提问）
+CL-RM-017427	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	用户问 386bsd 是否支持双奔腾 SMP（1995 年 386BSD 现状提问；答者告知须转向 FreeBSD 等）
+CL-RM-017429	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	用户问 386BSD（或其表亲系统）能否在双奔腾 SMP 主板上运行（1995-05 386BSD SMP 需求实证）
+CL-RM-051359	rejected	UNDECIDED	V-021	t301-dg3-engine-20261207	回顾 Net/2 源码被主张商业秘密及接口诉讼的法律恐吓历史
+CL-RM-385222	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	2016-08-05 由 Ben Jolitz 向 386BSD GitHub 仓库（github.com/386bsd/386bsd）推送更新，命名 version 2.0；官方站称 Release 2.0“built upon the 
+CL-RM-385223	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	FreeBSD 官方《Explaining BSD》文档载：CSRG 成员 Jolitz 补足 Net/2 缺失代码并于 1992 年初以 386BSD 发布，同时另一批前 CSRG 成员组建 Berkeley Software Desig
+CL-RM-385224	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	386BSD 方面主张：BSD/386 使用 Jolitz 贡献给加州大学的 4.3BSD NET/2 同一代码；Jolitz 1991 年短暂任职 UUNET（后分立出 BSDi），其 UUNET 工作与贡献加州大学者分叉未入 386BS
+CL-RM-385225	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	386BSD 官方 FAQ（Internet Archive 2014-01-13 快照直取）：“386BSD wasn't itself ‘official’”——当时谈判正使该努力回归大学赞助，任何让外部团体成为官方的尝试都会扼杀它
+CL-RM-385227	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	386BSD 官方 FAQ（同上）：“The refusal to incorporate ‘tainted’ code into 386BSD led to the creation of freebsd and netbsd, not 
+CL-RM-385228	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	386BSD 官方 FAQ（同上）：对维基百科“Jolitzes were more reluctant to embrace contributions than CSRG had been”一句驳斥为“This is a fabrica
+CL-RM-493779	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	首篇列出后续各期主题清单：进程上下文切换、首个 386BSD 进程、中断与异常处理、网络、ISA 驱动、引导过程，移植按子系统逐期拆解。
+CL-RM-493785	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	连载目标是把 386BSD 做成研究与教育平台，故在 Release 0.0 发布后转离内核、转入发行。
+CL-RM-493787	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	连载承认所据 NET/2 内核“无专有负担但并不完整”，须补全缺失件才能得到可引导运行的内核。
+CL-RM-493793	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	386BSD 立项即定位于把 BSD 移植到 Intel 80386，使任何拥有 386 PC 的程序员或研究组都能使用完整 UNIX。
+CL-RM-493806	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	386BSD Release 0.1 公告以 comp.unix.bsd 发帖形式载明版本名、发布日与获取站点，属版本时点的一手发行说明。
+CL-RM-493836	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	386BSD 基础移植于 1990 年 12 月由作者贡献给加州大学伯克利分校，个人续作与大学交付由此分界。
+CL-RM-493840	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	386BSD 内核由补全不完整 Net/2 磁带而来，与 BSD/386 同出一源的技术谱系可由发行物与连载文本互证。
+CL-RM-493841	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	NET/2 内核无专有负担但不完整，386BSD 与 BSD/386 同以此一源为基，补全方式决定后续分叉。
+CL-RM-493851	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	Jolitz 自述 1991 年 11 月底抹去其在 4.4BSD 的全部工作，改用原始无负担 NET/2 发行件从头制作 386BSD Release 0.0。
+CL-RM-493864	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	Net/2 与可用系统之间缺六个文件，由 Bill Jolitz 独立补全；McKusick 记述与 DDJ 补篇可互证技术来源。
+CL-RM-493865	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	商业侧由 BSDI 发行受支持版本，386BSD 在兼容机市场介于学术系统与商用系统之间。
+CL-RM-493867	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	386BSD 发布数周即聚集大量追随者，BSD 在 PC 上的重新出现与技术条件对齐而具断代意义。
+CL-RM-493937	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	2016 年 8 月 5 日 Ben Jolitz 向 386BSD GitHub 仓库推送提交 dc8b130，提交信息为 Upgrade to 386BSD 2.0，构成事实上的重启节点。
+CL-RM-493960	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	386BSD 官方 FAQ 自述三年协作期内每日在校园办公室向伯克利提供数千文件与修改，并以评审—再整合—测试为流程，协作形态有当事人自述可据。
+CL-RM-494509	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	裁定书引 Bostic 供述：Net/2 自 UUNET 被下载的数量“in the tens of thousands”——冻结波及的用户规模可据当事人证言估算。
+CL-RM-495148	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	1994 信以替换建议处理和解余波（强烈建议以 Lite 替换 Net/2 代码）——使用条件与版本性质的措辞随法律环境收敛。
+CL-RM-496092	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	FreeBSD 手册自述其起点：1993 年初由“非官方 386BSD 补丁包”最后三位协调者（Nate Williams、Rod Grimes、Jordan Hubbard）发起，原初目标是给 386BSD 出中间快照以解决补丁机制解决不
+CL-RM-496164	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	FreeBSD 手册自述早期版本“基于柏克莱的 4.3BSD-Lite（Net/2）磁带，另有许多组件由 386BSD 与自由软件基金会提供”——三源共构却常被简称为“FreeBSD 前身”。
+CL-RM-496372	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	FreeBSD 官方手册记 1.0 基于 4.3BSD-Lite（Net/2）带并含 386BSD 与自由软件基金会组件。
+CL-RM-496628	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	Hubbard 史稿自述 FreeBSD 1.0 的继承构成：以 U.C. Berkeley 的 4.3BSD-Lite（Net/2）磁带为基础，另有许多组件来自 386BSD 与自由软件基金会。
+CL-RM-496701	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	Jolitz 方 1994 年发行信自述 1.0 由先前发行内容与开发者此前未公开的全新素材构成。
+CL-RM-497036	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	年表载 Net/1（1989）与 Net/2（1991）的自由再分发转向。
+CL-RM-497308	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	FreeBSD 官方手册史节载明：三人认定目标在失去 Bill 支持后仍值得推进，遂采用 David Greenman 拟定的 FreeBSD 名称——身份自立由名称采用句自证，取代此前的 386BSD 0.5／386BSD Interim
+CL-RM-497309	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	FreeBSD 官方手册史节载明：项目原初目标仅为产出 386BSD 的中间快照，以修复补丁集机制无力处理的一批问题，早期工作标题即 386BSD 0.5 或 386BSD Interim——初始目标的边界（修补而非自立）由工作标题句自证。
+CL-RM-497353	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	FreeBSD 官方手册史节载：FreeBSD 1.0 基于 U.C. Berkeley 的 4.3BSD-Lite（“Net/2”）磁带，另含 386BSD 与自由软件基金会提供的诸多组件。
+CL-RM-497373	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	NetBSD 官方史页载明：NetBSD 之根承接自 UCB 4.3BSD，经 Net/2 发行与 386BSD 而来——分流两侧共享同一代码基谱系（UCB→Net/2→386BSD），分流以两份发行物（NetBSD 0.8／FreeBSD
+CL-RM-497375	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	FreeBSD 官方手册史节载明：386BSD 系 Bill Jolitz 的操作系统，且其时已严重缺乏照管近一年——分流时点两侧继承的正是这一近乎无人维护、缺陷积压的代码基；承接方的早期工作集中于清偿此类遗留缺陷（补丁集聚拢修补，见本卷 
+CL-RM-497383	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	FreeBSD 官方手册史节载明：FreeBSD 1.0 基于 U.C. Berkeley 的 4.3BSD-Lite（Net/2）磁带，另有大量组件由 386BSD 与自由软件基金会（FSF）供给——用户空间的组件供给面三分（Berkel
+CL-RM-497448	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	FreeBSD 1.0-RELEASE 发行树目录总览载明：document 子目录为“Net/2 发行（bsd4.3）手册的可印 PostScript 副本”——早期系统的接口文档面原生携带 Net/2 手册，接口直接承袭 4.3BSD-
+CL-RM-497493	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	Linux 0.01 发行注记自述完整源码在附、并已在两台机器上产出运行内核——1991 年的 Linux 与 386BSD 系同处 i386 PC 平台、同期对位由当事人一手自证（同源文件首句 free minix-like kernel
+CL-RM-497494	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	FreeBSD 官方手册史节载明：同期 Novell 与 U.C. Berkeley 就 Net/2 磁带法律地位达成和解——法律争议阴云与 386BSD 一年无人照管的迟滞（本卷 1.4.3 已证）共同构成 PC 用户转向同期自有系统的环
+CL-RM-497625	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	官方项目史页载：对补丁质量的失望与补丁无法并入 386BSD，导致 NetBSD 项目于 1993 年成立。
+CL-RM-497626	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	0.8 公告自述 NetBSD 是基于 386BSD 0.1 的新系统，与 386BSD 主要开发者所持目标不同。
+CL-RM-497627	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	0.8 公告载未来计划包括回到 Net/2 以重整对 HP 9000/300 工作站族等其他架构的支持。
+CL-RM-497632	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	0.8 公告自述 NetBSD 与 386BSD 主要开发者所持目标不同。
+CL-RM-497633	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	官方项目史页载补丁无法并入 386BSD 是 NetBSD 成立的动因之一。
+CL-RM-497635	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	0.8 公告自述：有人可将 NetBSD 看作 386BSD 的过渡发行，我们视其为更多，并因此另予命名。
+CL-RM-497636	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	0.8 公告致谢 UCB 计算机系统研究组（Net/2）、William 与 Lynne Jolitz（将 386BSD 带入世界）及 Net/2 与 386BSD 的数千贡献者。
+CL-RM-497638	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	0.8 公告自述其命名系有意区别于 386BSD 序列。
+CL-RM-497639	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	0.8 公告载 NetBSD 当时与 386BSD 100% 二进制兼容，XFree86 等 386BSD 程序可直接安装运行。
+CL-RM-498970	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	McKusick 记 Net/2 发行后六个月内 Bill Jolitz 写出六个缺失文件的替代，并发布可在 386 PC 上完整编译启动的系统。
+CL-RM-498977	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	Handbook 记首个 CD-ROM（及全网）发行是 1993 年 12 月的 FreeBSD 1.0，基于柏克利 4.3BSD-Lite（Net/2）带并取 386BSD 与 FSF 组件——发行公告本身成为项目史的起点文本。
+CL-RM-498980	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	Handbook 记项目早期工作名为 386BSD 0.5 或 386BSD Interim——命名史保留了“中间快照”的原始意图，编纂意图在名与叙之间显形。
+CL-RM-499159	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	官方史记创立动因是对野生补丁质量的不满与无法纳入 386BSD——创始叙事以技术挫败为因，参与者被压缩为创始人。
+CL-RM-499247	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	Handbook 记 FreeBSD 1.0 基于柏克利 4.3BSD-Lite（Net/2）带并取 386BSD 与 FSF 组件——多机构组件拼成使作者归属落在多个来源之间。
+CL-RM-499338	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	Handbook 记和解条件之一是柏克利承认 Net/2 的三个文件为受限代码须移除——来源标注随法律安排被重新分配。
+CL-RM-499449	supported	NEEDS_EVIDENCE	V-021	t301-dg3-engine-20261207	NetBSD 项目史记创立动因是对野生补丁质量的不满与无法纳入 386BSD——早期补丁散落在非正式渠道，统计无法覆盖。
+CL-15-075	rejected	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	"据〔存储与网格技术大会演讲〕讲者口述：NetApp CTO 办公室的演讲者逐一拆解 WAFL 底层存储子系统的快照与克隆实现，指出其独特性正源于 WAFL 与非易失内存 NVRAM 的写路径设计：快照是文件系统的时间点只读副本，""actua"
+CL-15-128	rejected	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	"据〔USENIX Security 测时奖圆桌〕讲者口述：下半场追问""明知该做为何不做""并剖析攻击经济学。Nick Sullivan 解释 DNS 难防：开放递归解析器可为攻击""launder your requests""〔25:49〕，而"
+CL-15-1804	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	据〔Kirk McKusick《A Narrative History of BSD》讲演〕讲者口述：DARPA 在 VAX/VMS 与 4BSD 之间抉择时，伯克利一方卡在上下文切换速度（讲者称 VMS 快数倍）上无法取胜；某日楼前一辆货
+CL-15-2505	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	据〔Marshall “A Narrative History of BSD” 演讲〕讲者口述：和解的最终安排是：给 70 个文件加上 USL 版权声明并声明这些并非 USL 独有；讲者称这些都是公共头文件、后来证明属公有领域，另外还须移除
+CL-15-2592	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	据〔BSDCan 2023、Hiroki Sato 的《Syspack》演讲〕讲者口述：其框架的部署层支持本地部署，也支持 jail 环境部署，以及在同机或远程（转写作 previously system）上的 beehive（bhyve）
+CL-15-2822	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	据〔Fast Clone Deletion（Sara Hartse，Delphix）讲者口述：克隆是既有数据集的**可变副本**——先对数据集做快照（冻结版本），再据以建克隆，因而可改动。
+CL-15-3329	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	据〔The Making of BSD: The ACTUAL World's First Open-Source Operating System?〕讲者口述：讲者称 1992 年 USL 诉 BSDI 的诉讼提起，导致对 Net 2 发
+CL-15-3331	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	据〔The Making of BSD: The ACTUAL World's First Open-Source Operating System?〕讲者口述：讲者称诉讼最终于 1994 年 1 月和解、大体偏向伯克利：伯克利发行版的 1
+CL-15-499	rejected	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	据〔来源不详〕讲者口述：EFF 在多起诉讼中维护《通信规范法》第 230 条的言论与隐私保护，并在 Carpenter 诉美国案中通过 amicus brief 支持第四修正案适用于手机位置数据。
+CL-RM-000403	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	1992 年 USL（AT&T）对加州大学与 BSDi 提起诉讼，指控 BSD 含专有 AT&T 代码；1994 年双方和解。
+CL-RM-000606	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	MariaDB Business Source License 1.1 的 SPDX 官方标识为 BUSL-1.1；EPL-1.0 官方 URL 文件名为 epl-v10.html
+CL-RM-011614	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	SARA 报告 UNICOS 5 升 6 后 YMP-4/464 的 IOS 冻结与崩溃细节：KFA 德国同类问题、ios mod 60iosys17577a、ldsync 致周期性停顿
+CL-RM-012670	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	YP 因商标纠纷达成和解而官方更名 NIS（1991-05 帖转述）
+CL-RM-015651	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	David Wexelblat（AT&T 员工）1993-07-01 澄清诉讼是 USL（UNIX System Laboratories）而非 AT&T 名义——诉讼主体一手澄清。
+CL-RM-015653	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	Wolfgang Schelongowski（德国）转发并评论诉讼主体——国际社区对 USL 诉讼的感知。
+CL-RM-044268	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Jeff Field 询问用 Post.Office 替换 BSDI 2.0 上的 Sendmail 以便把邮件转发到多个域 并问有无更便宜好用的替代方案
+CL-RM-044277	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	用户报告新装 BSDI 2.1 首次重启后 usr 分区出现大量重复块错误 fsck 修复后问题重现 已用 Adaptec 工具查过无坏道 忽略错误可正常启动
+CL-RM-044282	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Chris Mauritz 回应 Web 服务器调优话题 建议参考 BSDI 网站上的相关调优资料
+CL-RM-044289	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Lance Cavener 询问 BSDI 在 P6 处理器上是否运行良好 以及能否支持多个处理器 称正在自己组装服务器
+CL-RM-044290	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	John Henders 建议参考 Apache 网站上的 BSDI 调优章节 称其涵盖了自己让 BSDI 应对繁忙服务器所需的全部要点
+CL-RM-044293	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Rick 询问如何让 BSDI 的 w 命令显示每个用户被分配的 ppp 编号 称某台终端服务器能显示而其他机器不能 查补丁记录无果
+CL-RM-044294	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Jan Hurst 询问能否在两台用调制解调器相连的 BSDi 机器之间做桥接 以及能否在 ppp 链路上运行 IPX
+CL-RM-044299	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	用户求助为 BSDI 寻找能驱动 Python DAT 自动换带机的备份软件 称 BSDI 代表也无法提供帮助 只想用脚本自动换带
+CL-RM-044305	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	用户报告 Compaq SystemPro 3002 EISA 机器有 24M 内存 EISA 配置与自检都能识别 但 BSDI 只看到 16M
+CL-RM-044310	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Mike Milbach 询问在 BSDI 的 shell 账号上如何上传与下载文件 自称是新手
+CL-RM-044312	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	David Miller 引用 Rahul Dhesi 的质疑 称很少有人承认在高负载生产网络中持续使用 BSDi 加同步卡做多宿主网关
+CL-RM-044327	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	William Petrisko 询问是否有人在 BSDI 1.1 或 2.1 上配好 STB 4-COM 串口卡
+CL-RM-044341	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Darryl Watson 报告在 BSDI 2.0 上用 sendmail 别名触发 Perl 脚本调用 sendfax 时 报无法判断身份而崩溃 求解决办法
+CL-RM-044349	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Kinson Chan 报告用 Adaptec 2940 装 BSDI 2.0 时从引导盘启动停在 loading /root 而拔掉该卡就能通过 询问原因
+CL-RM-044353	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Jeff Nadler 询问是否有人在 BSDI 上装过 Passwd+ 或 npasswd 等主动口令检查器 称这些程序需改造才能配合影子口令文件
+CL-RM-044355	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	S. L. Chan 报告 ckermit 在 BSDI 2.1 上难以使用 从 ftp.bsdi.com 取的 pcomm 补丁编译也失败
+CL-RM-044359	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Jan Hurst 报告把 486 的 BSDi 2.1 机器升级到奔腾后两个文件系统损坏且系统不稳 最终定位为两条 8M 的 EDO 内存 换普通内存即正常
+CL-RM-044371	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	用户报告 BSDI 2.1 上 CGI 的 Perl 脚本会停止运行 而 Apache 与其余服务正常 内存也充足
+CL-RM-044372	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	stephen 报告 BSDI 2.1 每周工作日会出现一次死机 屏幕锁死无法登录只能重启 周五还曾自行重启
+CL-RM-044374	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Gildas Perrot 称欧共体成员国自 1996 至 1997 年起统一夏令时切换日期 询问 BSDI 是否像 HP 那样提供补丁
+CL-RM-044377	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	peter hakanson 称自己查过时区源文件 发现 2.0.1 已包含新的欧洲夏令时规则 并建议通过支持协议向 BSDI 求助
+CL-RM-044380	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Paul Venezia 报告 Adaptec 2940 宽卡在 BSDI 下开机不被识别 已确认即插即用已关闭且无明显中断冲突
+CL-RM-044381	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Devon Lazarus 询问 BSDI 上做 Web 服务器与 SCSI 相关的技术资料 以及日访问五十万次且多数走 CGI 时该配多少内存
+CL-RM-044388	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Kurt Knochner 回应 APC UPS 支持问题 称其公司为 BSDI 开发了 ups watcher 可联系获取更多信息
+CL-RM-044389	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Lance Cavener 询问 BSDI 那篇日处理 4300 万次访问的新闻稿出自何处 称自己到处都找不到
+CL-RM-044390	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Richard Windmann 给出在 BSDI 2.1 上配置虚拟主机的方法 即在 netstart 末尾加 ifconfig 别名
+CL-RM-044391	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Alberto de Poo 报告在 BSDI 2.0.1 上以 root 运行 fsck -p 总提示无写权限 询问是否必须进单用户模式或重启
+CL-RM-044394	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Ruth Miller 询问部门选购路由器 有人建议用 PC 兼做路由器与防火墙 想了解性能影响以及 BSDI 支持网卡数量与 PCI 和 ISA 的吞吐差异
+CL-RM-044397	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Randy Byers 询问在 BSDI 2.1 上可用的终端程序 称 ckermit 难以编译 pcomm 编译也失败
+CL-RM-044408	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	David Buttrick 询问 BSDI 2.1.5 是否支持快速宽 SCSI II 称周围人坚持说不支持 想用手头闲置的宽盘放用户主页
+CL-RM-044436	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Walt Williams 询问在 PC 平台上用 BSDi 跑 FDDI 的情况 并求推荐能用的 SAS 或 DAS FDDI PCI 网卡
+CL-RM-044442	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Lance Cavener 建议用 getty 称自己在 BSDI 上编译 mgetty 遇到大量问题 并反问为何要用 mgetty
+CL-RM-044459	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Anthony Lee 报告一台约五千用户的 BSDI 机器在 /etc/fstab 启用配额后两次神秘重启 其中一次发生在运行 repquota 时
+CL-RM-044460	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Joel Noble 询问是否有人在 BSDI 2.1 上编译过 glimpse 3.6 称光盘附带的 3.0 版改动不足以让 3.6 编译通过
+CL-RM-044465	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Brian Swetland 询问是否有人在 BSDI 2.1 上编译过 pthreads 1.50 或 1.60beta 称连 configure 都过不去
+CL-RM-044479	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Casey Lee 询问何处可以找到 BSDI 2.1 可用的 undump 或 Perl 编译器
+CL-RM-044485	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Ed Rubottom 询问在 BSDI 2.1 上安装 SB 16 声卡的资料
+CL-RM-044490	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Ed Rubottom 再次询问在 BSDI 2.1 上配置 SB 16 声卡的资料
+CL-RM-044496	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Shaleh 询问在 BSDI 2.1 上建立虚拟主机的步骤 希望尽量详细
+CL-RM-044497	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Chuck Rose 报告 Macintosh 通过 MacPPP 与 BSDI 建立 PPP 连接后无法互通 报域名服务器无响应 但服务器本身配置正常
+CL-RM-044503	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Shaleh 请人给出在 BSDI 2.1 上配置虚拟服务器的详细步骤 需要网页 FTP 与邮件的域名解析
+CL-RM-044512	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Lance Cavener 批评有人把伪造发信人的所谓技巧发到本组 称这不是 BSDI 相关话题 也谈不上是缺陷
+CL-RM-044518	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Scott Matthews 询问 BSDI 的价格 是否含 X 窗口 是否有兼容硬件列表与 BSDI 主页等
+CL-RM-044531	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Lance Cavener 称所有兼容 BSDI 的设备都列在手册中 若不在其中就应假定不受支持 建议买确定能用的硬件
+CL-RM-044537	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Lance Cavener 询问是否有人有 BSDI 后续版本的规格资料
+CL-RM-044542	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Brian Hess 询问运行高流量 BSDI 2.1 Web 服务器该配多少内存与 CPU 是买品牌机还是自己组装 需承载约一百五十个虚拟主机
+CL-RM-044543	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	John Farmer 报告在旧 BSDi 1.1 的 486 机器上加内存后开机报 NMI 端口信息 还出现随机重启与异常核心转储 怀疑新内存有问题
+CL-RM-044545	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Guy Fraser 称需要在其 BSDI 主机上建立 NIS 主服务器 只找到 ypbind 没有 ypserve 表示非常着急
+CL-RM-044549	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Jamie Bekkers 报告 Microsoft Exchange 与 BSDI 的 POP 或 Sendmail 之间存在时区问题
+CL-RM-044551	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Alberto de Poo 询问如何让 BSDi 2.0.1 管理两个 IP 以便用 Apache 做基于 IP 的虚拟主机
+CL-RM-044558	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Lance Cavener 称 Linux 系统自带 color-ls 程序 据说可在 BSDi 上不太费力地编译 建议到 sunsite 找
+CL-RM-044566	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	William Hatch 报告把 HP LaserJet 5MP 接到 BSDI 2.1 并口后 lp0 未被识别
+CL-RM-044567	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Jan Hurst 询问 SMC Etherpower 与 3Com 3C595 两款百兆网卡哪个更好 称打算升级 BSDi 2.1
+CL-RM-044569	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Tim Gleeson 报告两台 BSDI 机器上数据段软硬上限设为 16MB 与 64MB 但 limit 却显示 32M
+CL-RM-044580	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Ian Fink 询问如何为 BSDI 2.0.1 增加串口卡 称有人告诉他需找到空闲中断并重编内核 求具体做法
+CL-RM-044583	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Dawn Lovell 询问是否有人在 IBM 非微通道 PC 上运行 BSDI 2.1 的体验 称公司标准化于 IBM 设备但兼容列表上很少见
+CL-RM-044586	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Craig Nordin 询问 Tyan Tomcat II 主板配奔腾 166 或 200 是否可用于 BSDI
+CL-RM-044587	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Joseph Doo 称 3COM 供应商说 3c595 已停产由 3c905 取代 询问在 BSDI 2.1 上该买哪一款百兆 PCI 网卡
+CL-RM-044590	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Warren 发布二手设备出售清单 含 Cisco 2501 路由器与 Codex DSU 及 BSDi 2.0 十六用户许可等 价格面议
+CL-RM-044598	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Tibor Weis 报告有 APC 600VA 与 PowerChute 想接到 BSDI 2.1 服务器 但没有 upsd 支持
+CL-RM-044618	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Bill 询问 KINGSTON EtheRx PCI 百兆以太网卡是否与 BSDI 2.1 兼容
+CL-RM-044621	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Tom 询问如何让 BSDI 2.1 在同一以太网地址上同时公布两个地址并充当子网网关 称试过 ifconfig 与 route 无效
+CL-RM-044632	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Bill 求助为八线小型互联网网关服务器推荐与 BSDI 2.1 兼容的主板与 CPU 及总线 网卡 串口卡 内存与 SCSI 卡配置
+CL-RM-044650	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	David Cannon 建议用 NIS 解决远程口令认证 称可让多台服务器共用一套系统文件 但不确定 NIS 是否已移植到 BSDI
+CL-RM-049021	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Mark Sienkiewicz 解释 BSDI 上 gcc 生成的可执行文件为何偏大，指符号表与库代码占主体。
+CL-RM-049025	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Chip Rosenthal 说明 gwscreen 内核补丁的安装步骤与 BSDI 已获授权的历史。
+CL-RM-049035	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Terry Kennedy 主张不可修复的磁盘软错误应走保修更换，并评 BSDI 支持流程。
+CL-RM-049040	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Craig Nordin 分享 HP 1200e 与 600 磁带机在 BSDI 下的可用性与价格。
+CL-RM-049042	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Darryl Watson 询问如何为 BSDI 2.0 创建或扩大磁盘缓存。
+CL-RM-049044	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	用户询问 BSD 与 BSDI 有何区别。
+CL-RM-049049	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Mark Sienkiewicz 推荐 Qualcomm 的 qpopper 作为 BSDI 的 POP3 服务方案。
+CL-RM-049054	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Jan Hurst 询问 Intel E100 PCI 网卡在 BSDI 2.1 下是否受支持。
+CL-RM-049056	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Gregory Losik 公告 NetZIP 在线服务发布，支持 BSDI 2.0 平台。
+CL-RM-049057	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Bob Baskerville 公告 TEAMate BBS 已支持 BSDI，含 Web 与图形客户端。
+CL-RM-049061	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Brian Gallagher 询问 BSDI 升级购买是否附带技术支持。
+CL-RM-049066	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	David Cannon 指出 BSDI 2.1 补丁可从 ftp.bsdi.com 的 patches 目录获取。
+CL-RM-049068	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	David Drum 征询 BSDI 上 DCE 安全核心与分布式文件系统的实现情况。
+CL-RM-049070	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Jim Rowan 判断 BSDI 上 DCE 与 DFS 均不可用，请对方找到后告知。
+CL-RM-049080	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	T.C. Zhao 公告 XForms 0.81 GUI 工具包发布，提供 BSDI 预编译库。
+CL-RM-049093	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	cjs 求助让 suid perl 脚本在 BSDI 2.0.1 上运行，称始终报无法交换 uid 与 euid。
+CL-RM-049097	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Lance Cavener 报告 Compaq ProSignia 板载 PCnet 网卡在 BSDI 下无法使用。
+CL-RM-049098	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Lance Cavener 称多台 Compaq 上 PCnet 适配器均不可用，BSDI 因此不提供支持。
+CL-RM-049106	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Bob Baskerville 征询社区是否应把 TEAMate BBS 移植到 BSDI。
+CL-RM-049107	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Ian Fink 热烈支持把 TEAMate BBS 移植到 BSDI。
+CL-RM-049118	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	BSDI 2.1 拨号：主机名无法解析而仅认 IP，PPP 输出停滞。
+CL-RM-049120	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	BSDI 2.1 配 Digi PC/Xem 板调制解调器立即掉线的排查。
+CL-RM-049122	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	BSDI 2.1 作路由器时无法为同一网卡加第二个 IP。
+CL-RM-049127	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	求可在 BSDI 2.x 编译的 mgetty 新版。
+CL-RM-049132	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	求 BSDI 可扩展 SNMP 代理（ucd-snmp 等）。
+CL-RM-049134	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Exabyte Eagle96 磁带机与 BSDI 兼容性咨询。
+CL-RM-049206	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	BSDI 2.1 拨号不识别主机名且 PPP 输出停滞。
+CL-RM-049207	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	BSDI 拨号问题的回应与排查建议。
+CL-RM-049216	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	IMAPD 在 BSDI 上编译后连接被拒的排查。
+CL-RM-049218	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	BSDI 安全：非 wheel 组成员能否 su 到 root。
+CL-RM-049223	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	BSDI 的 SLIP 拨入后 ftp 与 telnet 无登录提示。
+CL-RM-049226	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	BSDI 下 C 编程入门求助。
+CL-RM-049227	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	BSDI 2.1 运行数小时后严重变慢的排查。
+CL-RM-049230	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	单网卡承载多个 C 类子网 IP 与 BSDI 作路由。
+CL-RM-049239	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	BSDI 上全功能 POP3 服务器的推荐。
+CL-RM-049245	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	求 BSDI 2.0 可用的 Netscape 2.0 或 Perl 5。
+CL-RM-049246	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	BSDI 推荐磁带机（Wangtek/Archive/Everex）选购咨询。
+CL-RM-049251	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	BSDi 上 DCE 安全核心与 DFS 的可用性讨论。
+CL-RM-049254	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	语音调制解调器与 BSDI/Linux 的驱动软件。
+CL-RM-049266	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	在 BSDI 上配置虚拟主机（多域名）。
+CL-RM-049268	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	WangDAT 与 BSDI 磁带兼容性的回应。
+CL-RM-049275	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	BSDI 虚拟主机配置的完整回应。
+CL-RM-049281	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	BSDI 技术支持给出的虚拟主机配置步骤。
+CL-RM-049283	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	BSDi 上 DCE 安全核心与 DFS 的进一步讨论。
+CL-RM-049284	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	CMU-SNMP 在 BSDI 2.1 上的编译与浏览器选择。
+CL-RM-049286	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	BSDI 2.1 用户计费软件的回应。
+CL-RM-049288	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Mac 的 NFS/Share 挂载 BSDI 导出为只读的问题。
+CL-RM-049291	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	BSDI 作 RADIUS 客户端的重复提问。
+CL-RM-049301	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	BSDI 上全功能 POP3 服务器的推荐求助。
+CL-RM-049302	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	BSDI 上 CD 刻录（cd9660 软件）的经验征集。
+CL-RM-049308	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	用 gated 实现 BSDI 网关负载均衡。
+CL-RM-049310	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	BSDI 2.1 搭建 NNTP 时 active 文件异常。
+CL-RM-049314	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	BSDI 2.1 的自动回复（autoresponder）方案。
+CL-RM-049318	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	面向 ISP 的 BSDI 自动化开户系统咨询。
+CL-RM-049334	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	BSDI 2.1 用户计费软件咨询的重复。
+CL-RM-049336	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	BSDI 2.1 上的 SNMP 软件经验咨询。
+CL-RM-049343	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	BSDI 2.1 虚拟主机配置失败的具体现象。
+CL-RM-049347	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	freeWAIS-sf 在 BSDI 上编译报 sys_errlist 冲突。
+CL-RM-049355	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	BSDI 2.0.1 上 suidperl 无法切换 euid。
+CL-RM-049363	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Majordomo 在 BSDI 2.1 上 make 报错的求助。
+CL-RM-049368	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Win95 向 BSDI 导出文件系统的工具咨询。
+CL-RM-049372	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	BSDI 二手出售信息的回应。
+CL-RM-049389	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	BSDI 2.0 的 PCI SCSI 与网卡支持咨询。
+CL-RM-049398	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	BSDI 2.1 补丁列表的咨询。
+CL-RM-049401	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	BSDI 上 CD 刻录的可行性咨询。
+CL-RM-049416	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	BSDI 2.1 X Window 配置（Diamond Stealth 64）困难。
+CL-RM-049433	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Binh Lam 询问 BSDI 2.0 是否开箱支持 Western Digital PCI 与 SCSI 控制器，或需另取驱动
+CL-RM-049434	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	The Doctor 抱怨 Majordomo 1.93 在 80MB 内存机器上仍报内存不足，向 BSDI 人员求助
+CL-RM-049454	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Drew Gainor 询问如何在 BSDI 服务器上添加 NFS 服务
+CL-RM-049457	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	不可见鼠标指针讨论续，Ian Fink 与 John Fleming 交互排查 BSDI 下 X 指针显示问题
+CL-RM-049458	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Yann Bongiovanni 报告从 ftp.bsdi.com 取得 trafshow 2.0 后编译失败，if_slvar.h 出现语法错误
+CL-RM-049461	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Jordan Hubbard 建议直接安装 DES 发行版即可，无需替换 BSDI 库中的 crypt 实现
+CL-RM-049463	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	回复 trafshow 编译失败，分析 BSDI 头文件与 SLIP 结构定义不匹配
+CL-RM-049471	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Darryl Watson 报告 BSDI 2.0 配 XFree86 与 9 号 Motion 331 PCI 卡无法正常起 X，疑为 S3 Trio64+
+CL-RM-049474	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Roy Jezmajian 询问远程设置 BSDI 系统时间的命令，因服务器在异地不便前往
+CL-RM-049475	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问如何在 BSDI 中安装配置 Sony CDU33A 光驱
+CL-RM-049491	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Michael Giegerich 转述 BSDI 解释可出口 crypt.c 的条件：代码嵌入不允许任意文件加解密之程序
+CL-RM-049493	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	david swartz 询问如何建立只能访问本地网页而不能上互联网的 PPP 账户，环境为 BSDI 2.1 加 Apache
+CL-RM-049498	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	回复 BSDI 用户账户管理，贴出 acct_disabled 小程序源码
+CL-RM-049501	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Chris Goellner 询问在 Compaq ProSigna 300 上装 BSDI 是否可行，担心板载 AMD 网卡不在硬件列表
+CL-RM-049507	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Greg Whalin 简短确认 BSDI 有 Radius 移植版
+CL-RM-049523	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	ircd 编译问题讨论续，交流在 BSDI 上编译 ircd 的经验
+CL-RM-049526	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	BSDI 用户账户禁用讨论续，围绕 acct_disabled 程序
+CL-RM-049540	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 BSDI 如何阻止 root 从伪终端登录
+CL-RM-049545	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	BSDI on Pentium Pro 帖的签名部分，Stavros Siopsis 附上单位与联系方式
+CL-RM-049546	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Stavros Siopsis 报告在 Pentium Pro 200 上从安装盘启动 BSDI 失败，报读第 16 块扇区错误
+CL-RM-049558	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Lance 询问 BSDI 下一版是否提供更好的 PPP 程序，并抱怨 P 前缀困扰用户
+CL-RM-049560	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	CHAP/PPP 讨论续，围绕商业 PPP 包与 BSDI 内置实现
+CL-RM-049572	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	争论 Compaq BIOS 是否阻止 BSDI 访问网卡，反问 BSD/OS 何时依赖 BIOS
+CL-RM-049577	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	CHAP/PPP 讨论续，继续辨析 BSDI 的拨号账号命名设计
+CL-RM-049580	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	报告 BSDI 2.1 配 P120 与 Diamond Stealth 64 PCI 卡时 X 底部按钮栏除时钟外全黑
+CL-RM-049584	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	回复 Pentium Pro 上安装 BSDI 的读盘错误，建议排查硬件与 BIOS 设置
+CL-RM-049585	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	解释 BSDI 采用 Pusername 命名的原因，类比 UUCP 登录的 Uusername 约定
+CL-RM-049588	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Roy 报告 BSDI 匿名 FTP 从本机登录时 ls 无输出，从其他主机登录则正常
+CL-RM-049597	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Dave 询问在 BSDI 中删除系统中所有同名文件的简便命令，如清理 rhosts
+CL-RM-049602	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Andrew White 详细征询外部 SCSI 线缆与主动终端器供应商，用于 BSDI 2.01 系统
+CL-RM-049603	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Java 讨论续，Kaffe 支持 i386 BSDI 2.1，询问是否有人在 2.0.1 上试过
+CL-RM-049605	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 Apache 1.0.5 在 BSDI 高负载网站上的稳定性，回顾 1.0.3 与 1.0.4 的问题
+CL-RM-049618	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Greg Whalin 称 INN 异常最可能源于 BSDI 2.01 虚拟内存代码存在内存泄漏
+CL-RM-049621	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	用户报告 ISP 升级 BSDI 2.1 后 uqwk 消失，自行取得 1.8 版却不会改编译头文件
+CL-RM-049627	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 BSDI 2.1 内含的 DHCP 能否服务 Win95 工作站，手册中未提及
+CL-RM-049630	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Win95 与 BSDi PPP 兼容问题讨论续，分析掉线成因
+CL-RM-049637	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	指出 BSDI 技术支持确认 BusLogic 固件问题，自家网站主机也因此换成 NCR 控制器，作者改用 Adaptec 2940
+CL-RM-049638	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Lance 询问三台电脑共享上网的网卡与布线方案，并求 BSDI 组网资料
+CL-RM-049639	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 BSDI 1.1 上可靠的 PAP 实现
+CL-RM-049640	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Mark Wilson 询问是否有 BSDI 版 Radius
+CL-RM-049648	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Mark Hayes 征求 BSDI 2.1 在 Pentium Pro 200 上的使用经验
+CL-RM-049649	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	评论 BSDI 技术支持质量不一，称 Chris Torek 热心但另有人说过明显不实之言
+CL-RM-049655	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	长文解释 BSDI 采用 P 前缀的合理性，劝新手先理解设计再抱怨
+CL-RM-049657	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	BSDI 用户账户禁用讨论续，补充替代实现
+CL-RM-049666	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 Kaffe Java 虚拟机是否已在 BSDI 2.0.1 上验证
+CL-RM-049671	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	BSDI 2.1 与 Pentium Pro 兼容性讨论续
+CL-RM-049674	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	James Mahon 询问在 BSDI 2.0 上添加第二块 VGA 卡作纯帧存并自写简单驱动
+CL-RM-049677	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Lance 询问 BSDI 下一版是否内置更好的 PPP 程序以支持 CHAP 与 PAP
+CL-RM-049678	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	反驳关于 3Com 卡的说法，指 BSDI 硬件提示页只列 3Com 网卡且未提 DEC 令牌环卡
+CL-RM-049681	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 BSDI 2.1 上如何仅开设 POP 收信账户
+CL-RM-049696	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Lance 抱怨 BSDI 给 PPP 用户加 P 前缀，并催问 CHAP 认证何时可用
+CL-RM-049702	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问制作 PostScript 文档最易上手且 BSDI 自带的软件包
+CL-RM-049703	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Bob Thorp 询问 BSDI/OS 2.1 自带 C 图形库能否生成高质量 JPEG 图
+CL-RM-049706	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	BSDI 技术支持体验讨论，有人抱怨回电极难
+CL-RM-049707	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Jamie Bekkers 询问 BSDI 2.1 是否附带 Samba 服务器及配置说明
+CL-RM-049714	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	建议购买前先查 BSDI 系统需求，指 AMD 芯片不在其支持范围
+CL-RM-049725	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 BSDI 2.01 上如何创建只能在自己主目录工作的受限账户，sh -r 不适用
+CL-RM-049735	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	指出 BSDI 对 5.001m 的改动未并入 5.002，给出 bsdos.sh 提示文件补丁
+CL-RM-049738	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	perl 5.002 安装讨论续，围绕 BSDI 专用提示文件与补丁
+CL-RM-049740	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Lance 坚持其关于 3Com 卡的说法来自 BSDI 技术支持
+CL-RM-049745	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Adam Fishman 报告 BSDI 2.0 加装 Sony CDU-76S 光驱后无法挂载，设备目录中无对应驱动
+CL-RM-049750	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	建议下载 inn 1.4unoff4 并基于 BSDI 源码盘上的配置样例编译安装
+CL-RM-049753	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	报告 BSDI 2.0 与 Windows NT 4.0 测试版共享 wd0 控制器时 disksetup 报数值超出定义域
+CL-RM-049757	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	讨论共享活动补丁在 BSDI 上是否可用，指无人正面答复
+CL-RM-049761	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 Apache 与 Netscape 商业服务器在 BSDI 上的取舍，需要安全服务器
+CL-RM-049764	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	共享活动补丁讨论续，继续交流 BSDI 上的失败现象
+CL-RM-049772	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	报告 BSDI 2.1 干净安装后运行三到四天即自动重启，伴随五声蜂鸣且控制台由彩转单色
+CL-RM-049773	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Chris Spurgeon 询问在 BSDI 上安装亚利桑那大学 glimpse 检索程序，编译报错且原厂不答疑
+CL-RM-049776	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问如何在 BSDI 2.1 上编译安装 Qualcomm 的 PH 服务器
+CL-RM-049778	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Lance 询问 BSDI 是否有类似 Linux 的彩色 ls，并报告 PPP 连接反复报包被截断
+CL-RM-049780	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	抱怨 BSDI 技术支持体验差，称曾需传真才得到真人答复
+CL-RM-049784	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	BSDI 技术支持体验讨论续，多人继续分享经历
+CL-RM-049786	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	BSDI 技术支持体验讨论续，多方交流渠道与响应差异
+CL-RM-049788	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	回复 Win95 拨入 BSDI PPP 的配置要点
+CL-RM-049792	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	回复安装 BSDI 2.1 时出现杂散中断且安装程序找不到光驱，涉两块 BusLogic PCI 卡
+CL-RM-049793	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Jason 询问在 BSDI 上安装 Majordomo 列表服务，文件布局屡屡出错
+CL-RM-049794	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	BSDI 技术支持体验讨论长回复，比较电话与邮件渠道
+CL-RM-049801	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	称一直通过电子邮件联系 BSDI 技术支持，响应尚可
+CL-RM-049805	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	BSDI 技术支持体验讨论续，比较邮件与电话渠道
+CL-RM-049811	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 Netscape 商业服务器在 BSDI 上的使用经验，比较 Apache 加 SSL 与商业方案
+CL-RM-049812	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 BSDI 2.1 上是否有 sudo 命令及其二进制获取途径
+CL-RM-049818	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	BSDI 技术支持体验讨论续，补充邮件渠道的对接人差异
+CL-RM-049819	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	讨论 BusLogic 速率显示缺陷，称其检测极性反了且向 BSDI 反映未获回应
+CL-RM-049820	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	答复 BSDI 上何处获取 sudo，指向科罗拉多大学 ftp 与 cu-sudo.v1.4.tar.Z
+CL-RM-049824	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	报告双 Buslogic PCI SCSI 卡的 P100 装 BSDI 2.1 时出现杂散中断且认不到 CD
+CL-RM-049825	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 INN 1.4unoff4 的 shared-active 补丁在 BSDi 2.1 上编译通过但 nnrpd 报服务不可用
+CL-RM-049829	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 BSDI 能否装在 WD Caviar AC21200 1.2G 硬盘分区上，需否特殊处理
+CL-RM-049832	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	代多位 Win95 用户询问如何通过 PPP 拨入 BSDI 主机，自述无 Win95 无法测试
+CL-RM-049838	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问是否有人在 BSDi 2.1 上成功安装运行安全扫描工具 SATAN 并求提示
+CL-RM-049839	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	参与 BSDI 2.0 用户无法改密码的排查，围绕 passwd 权限与配置分析原因
+CL-RM-049841	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问是否有人成功用 INN 1.4unoff4 或 dnews 替换 BSDI 随附的 INN
+CL-RM-049842	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问是否有人正在为 BSDI 移植 Java
+CL-RM-049844	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	报告 BSDI 2.0 加装 SONY CDU-76S SCSI 光驱后无法挂载，dev 下无 cd 设备节点
+CL-RM-049864	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	指导新用户用 3Com 509 网卡让 NT 上 Eudora Pro 通过 BSDI 收发邮件
+CL-RM-049868	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	报告 BSDI 2.0 上编译 wu-ftp 2.4 失败，缺 vers.o 且 realpath 声明冲突
+CL-RM-049874	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	提供支持 BSDI 的 pstree 1.8 源码下载地址
+CL-RM-049884	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 Harvest Web 缓存是否有人在 BSDI 上跑通、安装难度与获取途径
+CL-RM-049886	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 BSDI 随附 HylaFAX 传真服务器的配置方法与快速入门资料
+CL-RM-049888	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	报告 BSDI 2.1 配 Portmaster 2E 30 时 PPP 登录失败且 pminstall 报不支持
+CL-RM-049890	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	回应 Portmaster 2E 30 与 BSDI 2.1 的 PPP 登录问题，分析认证与终端配置
+CL-RM-049894	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	参与 Portmaster 与 BSDI PPP 拨入问题讨论并给出配置排查建议
+CL-RM-049895	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	报告 Pine 3.93 在 BSDI 2.0 编译时 c-client 与 imapd 链接已存在文件等错误
+CL-RM-049904	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 BSDI 能否支持 9GB 硬盘，或应改用两块 4GB 硬盘搭建新闻服务器
+CL-RM-049906	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	新用户求助 NT 上 Eudora Pro 经 BSDI 收发邮件，附 3Com 509 与 DNS 配置细节
+CL-RM-049907	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	认为 BSDI 可支持 9GB 硬盘，建议用 disksetup 工具进行分区配置
+CL-RM-049908	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	报告 Apache 1.0.3 在 BSDI 2.0.1 加到第 125 个虚拟主机后反向 DNS 解析失效
+CL-RM-049910	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	追问该 Apache 1.0.3 是否与 nl2k 或 BSDI 提供的版本相同
+CL-RM-049912	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	报告在 BSDI 2.1 上编译 Gopher2_2 服务器失败，Makefile.config 第 75 行报错求指点
+CL-RM-049915	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 BSDi 配 Accelerated X 是否支持竖屏显示器及其驱动
+CL-RM-049919	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	报告 MacPPP 2.2 拨入 BSDI 2.1 时登录脚本停在 Password 提示处
+CL-RM-049922	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	回应 Gopher2_2 在 BSDI 2.1 编译失败问题，引述 Makefile.config 报错细节
+CL-RM-049932	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	报告与 BSDI 沟通五日未果改用 1540cf 卡，并询问主板型号与 no BSDI label 报错
+CL-RM-049948	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	报告 BSDi 2.0 上 ftpd 进程滞留需每日清理，怀疑浏览器当 ftp 客户端所致
+CL-RM-049953	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	新手求助在 BSDI 2.1 加 Apache 环境下配置虚拟主机与托管 DNS
+CL-RM-049961	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	报告 486 上 3Com ISA 网卡在 BSDI 2.0 下突然失联，列出多项排查结果求诊断
+CL-RM-049962	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	参与 Xircom 网卡支持讨论，引述 BSDI 支持列表与 AcerNote 笔记本的移植期待
+CL-RM-049973	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问是否有人在 BSDI 上架设 Lotus Notes 与 NotesMail 的 SMTP 网关及潜在难点
+CL-RM-049981	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	参与 BSDI 用户许可证含义讨论，引述并回应关于网关用户计数的疑问
+CL-RM-049990	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	亚利桑那 InternetNow 公司招聘 BSDI 专家顾问，附联系方式与简历投递渠道
+CL-RM-049991	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	抱怨 BSDI 技术支持回电极难，询问他人是否同样遭遇
+CL-RM-050003	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	列出组装 BSDI 服务器所需的 ASUS 主板、Pentium Pro 200 与 128MB 内存等配件报价
+CL-RM-050014	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 BSDI 上是否有类似 Linux pstree 的进程树工具，perl 脚本亦可
+CL-RM-050017	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	讨论 Powered by BSDI 标志，称随 2.1 附带的 bsdi-logo.gif 与官网所用为同一版本
+CL-RM-050018	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问哪款商用 Win95 NFS 客户端能稳定挂载 BSDI 服务器的导出目录
+CL-RM-050021	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问是否有人成功为 BSDI 2.0 编译 Pine 3.93，称随发行版附带的移植已损坏
+CL-RM-050024	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	参与 Adaptec 2940 在 BSDI 上的引导故障讨论并给出排查建议
+CL-RM-050026	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	建议致电 BSDI 取得 ftp 授权，下载新版引导盘与补丁盘以支持 AHA2940U
+CL-RM-050043	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	建议改用免费软件 Samba 让 Win95 访问 BSDI 共享，而非寻找商用 NFS 客户端
+CL-RM-050044	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	报告 BSDi 2.0.1 上链接 X 共享内存扩展失败，怀疑需重新编译 libXext.a
+CL-RM-050047	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	求助配置 BSDI 2.1 防火墙，希望有人解答双网卡路由与 screend 相关问题
+CL-RM-050069	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	肯定 BSDI 可作哑终端主机，指出各 BSD 变体差异主要源于目标定位不同
+CL-RM-050085	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	为 BSDI 拨号服务器寻求一级 RAID 与 UPS 自动关机方案，希望故障时邮件或寻呼告警
+CL-RM-050093	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问能否在不升级到 2.1 的前提下为 BSDI 2.0.1 增加 Adaptec PCI 2940 驱动
+CL-RM-050144	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	认为自动登录失败属脚本问题而非 BSDI 缺陷，因 TTY 模式登录正常
+CL-RM-050161	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	回应 BSDI 2.01 下 PPP 可连接但只能访问本地网络的问题，指向路由配置
+CL-RM-050191	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	再次报告约一周前开始频繁崩溃，已按 BSDI 手册第 97 页步骤收集 typescript 文件
+CL-RM-050211	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问适合 BSDI 的带压缩 4mm DAT 磁带型号，并求解释各 BSD 变体差异的 FAQ
+CL-RM-050231	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	报告 Win95、Shiva、MacPPP 拨入 BSDI 2.1 无法自动登录，只能用 TTY 窗口
+CL-RM-050238	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 BSDI 2.x 上 Real Audio 服务器配置，关注 Apache 下 mime.types 设置
+CL-RM-050244	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	报告 BSDI 2.01 下 PPP 只能访问本地网，外部连接停在等待回应，疑路由问题
+CL-RM-050250	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	报告 BSDI 安装盘认不到真实 NE2000 卡而显示 pe0 与 xir0，技术支持称端口需设 0x320
+CL-RM-050257	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 BSDI 2.1 升级时如何把 SCSI 光驱 sd1 挂载到 /cdrom
+CL-RM-050258	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 BSDI 2.01 上 timed 时间同步用法，含 -F 参数与主从角色强制
+CL-RM-050278	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	解答 BSDI 2.1 下 vi 方向键插入 ABCD 的问题，指终端类型定义与 ibmpc3
+CL-RM-050288	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	再次求助 BSDI 2.01 下 PPP 只能连本地网，疑需 routed 或 gated
+CL-RM-050305	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	征询是否有人愿意转让已购的 BSDI 操作系统
+CL-RM-050325	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	求助 BSDI 无法识别 NE2000 网卡，被建议改用 3Com
+CL-RM-050380	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 BSD/BSDI 2.01 上可用的 SNPP 网关
+CL-RM-050396	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 BSDI 2.1 上除 dump 与 tar 外的商用或免费备份程序
+CL-RM-050401	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	求助让 Livingston 版 radius 在 BSDI 2.1 上适配 master.passwd 口令文件
+CL-RM-050408	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	报告 BSDI 2.1 下 vi 方向键插入 ABCD，求改终端定义的办法
+CL-RM-050420	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	报告 BSDI 2.0 上 Cardinal 28.8 调制解调器用 57600 拨入出现乱码
+CL-RM-050426	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	报告 BSDI 1.1 上 wu-ftpd 虚拟 FTP 用非 RFC822 匿名口令时 ls 报 421
+CL-RM-050443	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 BSDI 2.0 上配置拨入 PPP 的步骤
+CL-RM-050449	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	以请读手册简短回应 BSDI 2.0 拨入 PPP 配置问题
+CL-RM-050496	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 BSDI 自带 wu-ftpd 是否已带虚拟 FTP 编译开关，需否重编
+CL-RM-050507	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	转引 Linux 论坛要人弃用 BSDi 改装的粗暴回应，反问其控制台驱动
+CL-RM-050510	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	回应 BSDI 2.4 上 X 颜色分配失败与弹出菜单变黑问题
+CL-RM-050516	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	续答 BSDI 2.4 上 X 颜色分配与菜单显示异常
+CL-RM-050519	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 BSDI 2.0.1 缺 srand48 与 drand48 函数该如何补充
+CL-RM-050548	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	报告 P60 16M 内存 BSDI 2.1 在负载高时 trap 12 后重启
+CL-RM-050575	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	出售未拆封的 BSDI OS 2.1，售价 350 美元另计运费
+CL-RM-050576	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 BSDI 是否有支持多处理器的计划
+CL-RM-050591	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	重复提问 BSDI 2.4 上 X11R6 颜色分配失败
+CL-RM-050615	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 BSDI 是否有常见问题解答以及在哪里可以找到
+CL-RM-050616	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	反映远程登录 BSDI 服务器时控制台会打印登录消息，询问如何屏蔽
+CL-RM-050619	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	求助在 BSDI 上把 wu-ftp 装到 20 与 21 以外的端口测试，问该改哪些配置
+CL-RM-050623	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	索要可用于主页的 Powered by BSDI 标志，不满意官方主页那一版
+CL-RM-050644	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	报告重新划分子网后 BSDI 主机与新子网互相找不到，求排查思路
+CL-RM-050682	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	表示自己也不知道 BSDI OS 与 BSDI Internet Server 有何区别
+CL-RM-050692	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	求助把 FTP、CERN 与 Harvest 移植到 BSDI 所需的 FAQ 与网址
+CL-RM-050694	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问有哪些适合查阅 BSDI 的好书以及何处可购得
+CL-RM-050701	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	评论 BusLogic 不公开 FlashPoint 底层文档可理解，但驱动作者会陷入困境
+CL-RM-050716	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	求助在 BSDI 2.0 上配置 uucp 的示例资料
+CL-RM-050789	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	再次征集可用于主页的 Powered by BSDI 标志图
+CL-RM-050796	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	为 BSDI 上新增 SCSI II 硬盘给出 disksetup 等命令思路
+CL-RM-050806	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	追问 BSDI 2.1 手册中 SCSI 适配器配置内容的具体出处
+CL-RM-050819	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	指出 BSDI 2.1 手册的故障排查章节有 SCSI 相关内容
+CL-RM-050824	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	指出只是索要寄存器读写方式而非芯片设计，举 BusLogic 公开文档为例
+CL-RM-050827	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	指出 BusLogic 新款 FlashPoint 与 MultiMaster Ultra 同样不公开文档
+CL-RM-050842	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	续议 BusLogic 文档公开程度与厂商合作意愿
+CL-RM-050885	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	求助适用于 BSDI 的防火墙产品，关注 Gauntlet 与其审计功能
+CL-RM-050895	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	求助在纯净 BSDI 2.0.1 上编译 Perl 5.002，索要配置文件
+CL-RM-050897	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	因公司停业出售展台与含源码光盘的 BSDI 2.0
+CL-RM-050906	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	给出 BSDI 上用别名地址与路由配置域别名的具体步骤
+CL-RM-050922	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	续议 BusLogic 文档公开程度与厂商合作
+CL-RM-050923	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	说明 BusLogic 仅 FlashPoint 不公开文档，因涉及底层 SCSI 芯片编程
+CL-RM-050955	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	宣布 Perfect Backup and Restore 已移植到 BSDI/OS 2.1 并提供试用
+CL-RM-050969	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	求购二手 BSDI 拷贝，说明是非营利机构经费紧张
+CL-RM-050971	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	招聘能在加州 Sonoma 现场安装配置 BSDI 与 Apache 的顾问
+CL-RM-050982	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	求助把带影子口令的 Linux 口令文件转换为 BSDI 格式的方法
+CL-RM-050987	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	求助在 BSDI 上完整安装一块新的快速 SCSI II 硬盘
+CL-RM-051001	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	判断 Win95 上独立 Web 页面无法被 BSDI 转发，疑为 DNS 问题
+CL-RM-051030	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	讨论 BSDI 2.x 上的 SLiRP 移植及 2.0 与 2.0.1 的 trap type 12 崩溃缺陷
+CL-RM-051034	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	贴出两张 BusLogic 卡共用 IRQ 9 触发内核 WARNING conflict 的启动信息
+CL-RM-051050	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	指出 Dell SCSI Array 未列入 BSDI 2.1 支持的硬件清单
+CL-RM-051054	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问哪些 PCI SCSI 适配器可兼容 BSDI 2.01 与 2.1
+CL-RM-051055	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	征求适合运行 BSDI 的主板型号，兼顾性能与不过度配置
+CL-RM-051056	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	反映 PPP 链路下远端主机只能看到 BSDI 服务器，无法访问其他主机
+CL-RM-051062	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	反映 BSDI 常见问题解答指向的 Mac 软盘工具在 ftp.bsdi.com 缺失且匿名访问被拒
+CL-RM-051066	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	推荐 Tyan Tempest 2 主板，并建议参考 BSDi 与 Paul Vixie 主页
+CL-RM-051068	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	指出 Intel Zappa 主板不支持校验，与 BSDI 2.1 手册的建议相悖
+CL-RM-051079	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	列举提供源码的商业系统，包括 BSDI、SVR4、VMS、OSF/1 与 SunOS
+CL-RM-051083	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	在 BSDI 2.x 与 Apache 1.0.0 上调试虚拟主机 CGI 与 Qi 数据库问题
+CL-RM-051092	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	讨论在 BSDI 上新增用户后无法按用户名 chown，需重建密码数据库
+CL-RM-051100	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	求助让 BSDI 服务器在启动时识别 com3 与 com4 串口
+CL-RM-051102	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	提供 BSDI 的 PPP 配置帮助文件网址
+CL-RM-051117	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	发布 bsdi mini-FAQ 存档，汇集 BSD/OS 常见问题与解答
+CL-RM-051124	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 Netscape 何时支持 Java，指出 BSDI 是唯一尚无 Java 支持的平台
+CL-RM-051127	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 Waffle 96 发布情况，并提及从 BSDI FTP 获取 U210-001 等补丁
+CL-RM-051135	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	反映 freeWAIS-sf2 在 BSDI 2 上编译困难，征求现成二进制
+CL-RM-051138	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	反映 BSDI 2.0 下 MO 驱动器分区写最后一个扇区报写错误
+CL-RM-051141	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 BSDI 原始磁带设备命名，dump 到 DLT 时报磁带结束
+CL-RM-051157	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	反映 PPP 拨入登录后显示 BSDI 版权信息随即挂断
+CL-RM-051182	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	公告自有 FTP 站点提供 BSDI 软件与补丁
+CL-RM-051183	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问哪些以太网卡可在 BSDI 2.1 上正常工作
+CL-RM-051197	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	再次询问 Dell SCSI Array 是否被 BSDI 2.1 支持
+CL-RM-051223	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	反映软猫在 BSDI 无可用加载器，doscmd 不支持 IRQ 10
+CL-RM-051256	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	指出 BSDI 虽价格不低但确实提供源码，回应商业系统源码之问
+CL-RM-051310	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	反映 BSDI 与 SCO 系统间 PPP 流量突发，疑似流控问题
+CL-RM-051324	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	反映 ftpd 的读取访问文件开关无效，连 BSDI 自身也无法解决
+CL-RM-051329	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	反映向 BSDI 主机上传文件时超时严重几乎不可用
+CL-RM-051332	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	介绍 Morningstar PPP 与 BSDI mslip 的通道绑定方案
+CL-RM-051345	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	反映 digiboard 8i 在 BSDI 下设置端口时报错
+CL-RM-051364	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	反映装有 BSDI 的机器安装 Windows NT 后反复重启
+CL-RM-051370	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 NEXTSTEP 是否唯一需要网卡才能轻松配置 PPP，考虑改用 BSDi
+CL-RM-051382	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	征求在 BSDI 上为 Perl 5 编译 Curses 所需的配置文件
+CL-RM-051391	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	附议 BSDI 技术支持体验良好
+CL-RM-051393	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	反映 BSDI echo 不认反斜杠数字转义，影响 tcsh 中设置终端标题
+CL-RM-051394	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	延续 BSDI 技术支持评价的讨论
+CL-RM-051396	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	再次提出 BSDI 上编译 RADIUS 的影子密码开关与指针警告问题
+CL-RM-051397	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	延续 BSDI 技术支持质量与付费支持的争论
+CL-RM-051422	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	用户称 BSDI 下 3C509 介质须用 DOS 配置程序在卡上设定。
+CL-RM-051445	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	用户坚持 BSDI 下 3C509 介质只能用 DOS 配置工具设定。
+CL-RM-051447	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Andrew White 报告 Perl 5.001 在 BSDI 2.01 上执行 DBM 操作即核心转储。
+CL-RM-051450	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Todd C. Miller 说明 sudo 标准发行版即可用于 BSDI，只需注释 __P 定义与 yyerrok 声明。
+CL-RM-051452	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Greg Shenaut 说明 TIS 防火墙工具包在 BSDI 2.0.1 上的编译修改要点。
+CL-RM-051455	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Paul 询问 BSDI 2.0.1 支持的磁带备份设备与采购渠道。
+CL-RM-051459	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Charles Casey 询问 120MHz 奔腾上 BSDI 可支持多少 SLIP 与 PPP 用户。
+CL-RM-051477	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Greg Shenaut 给出 sudo 在 BSDI 上的编译修改要点与所用版本。
+CL-RM-051486	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	John P. Nelson 说明 BSDI 无法通过 NFS 挂载邮件 spool，因 flock 在 NFS 上不可用。
+CL-RM-051489	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Nick Pikarsky 询问 BSDI 2.0 下如何选择 3C509 Combo 的介质类型。
+CL-RM-051497	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Anthony D'Atri 追问网络操作系统的定义，质疑 BSDI 与 NT 的比较口径。
+CL-RM-051509	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Martin Stary 询问 PentiumPro 200 在 BSDI 下的性能表现。
+CL-RM-051514	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Thomas Naughton 询问 IOMEGA ZIP 盘如何在 Solaris 与 BSDI 间共享数据。
+CL-RM-051518	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Norm 询问如何把 Linux 的口令数据迁移到 BSDI。
+CL-RM-051524	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Barry Johnson 报告 Mac 上的 NCSA Telnet 在 BSDI 下 Ctrl-C 被同时映射为 Interrupt 与 Break。
+CL-RM-051525	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	The Notorious BSD 认为在 Linux 与 BSDI 之间保留口令数据既不可行也不可取。
+CL-RM-051532	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	峯松信明询问 BSDI 上 SoundBlaster 16 的 16 位声音驱动何处可得。
+CL-RM-051537	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Barry Johnson 给出 NCSA Telnet 在 BSDI 下的解决配置。
+CL-RM-051539	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	用户询问 Perl 5.001 能否在 BSDI 上正确编译并使用动态加载。
+CL-RM-051541	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Dale Botkin 询问 BSDI 2.0 与 2.1 下最佳 PCI SCSI 卡选型。
+CL-RM-051543	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	用户征询 Just Logic SQL 数据库在 BSDI 上的可用性。
+CL-RM-051549	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Darryl Watson 询问 BSDI 上能否在不建系统账号的前提下提供 POP3 信箱。
+CL-RM-051551	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Patrick Roberts 求助 TIS 防火墙工具包在 BSDI 2.0.1 上的编译。
+CL-RM-051558	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Anthony D'Atri 征集 BusLogic BT-946C 修订 C 与 E 版差异导致的问题案例。
+CL-RM-051567	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Sun 与 USL 源码树跨平台修改困难的讨论（Terry Lambert）。
+CL-RM-051598	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	在 BSDI 2.0 编译 Dave Taylor 的 Embot 邮件机器人求助。
+CL-RM-051604	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	BSDI 作 internet 服务器配 Win95 客户端的配置求助（chris）。
+CL-RM-051619	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	BSDI 2.0 的 Xaccelerated 服务器配置问题求助（netnews）。
+CL-RM-051694	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Sun 与 USL 源码树维护及跨平台修改困难的讨论（Terry Lambert）。
+CL-RM-051718	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	BSDI 无 uuq，用 uustat 替代 sendbatch 统计（Christian Kratzer）。
+CL-RM-051746	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 Tyan 主板型号变更是否影响 BSDI（The Doctor）。
+CL-RM-051751	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 BSDI 共享库链接方式（Chris Harper）。
+CL-RM-051762	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	求 BSDI 2.0.1 的 libcdrom.a 以编译 workman（Bob Donahue）。
+CL-RM-051766	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Harvest 1.4pl 在 BSDI 编译 _fcvt 未定义的求助（Super Stupid）。
+CL-RM-051783	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 BSDI 上 X.400（ISODE）实现（Caspar Terheggen）。
+CL-RM-051791	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	求 BSDI 2.0.1 上 PPP 详细安装步骤（Paul Murray）。
+CL-RM-051817	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	征求 BSDI 2.0 环境下可用的磁带机型号推荐
+CL-RM-051821	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	争论 NT 与 BSDI 作为网站服务器所能承载的实际日访问量
+CL-RM-051828	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问如何把 BSDI 用户口令迁移到 Linux 并涉及 DES 加密
+CL-RM-051829	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	引微软服务器数据反驳对 BSDI 承载能力的质疑
+CL-RM-051831	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	其站点以 BSDI 2.0 加 Netscape 服务器运行并邀请网友压测
+CL-RM-051833	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问如何在 BSDI 2.0 上配置多 IP 以服务多个虚拟网站
+CL-RM-051835	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	求推荐 BSDI 运维书籍并询问如何进入多用户模式
+CL-RM-051837	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	报告 BSDI 2.0 按他人配方配置拨入 PPP 多次失败
+CL-RM-051855	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	征求 BSDI 平台上可用的邮件自动回复工具
+CL-RM-051859	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 BSDI 是否会支持 Adaptec PCI SCSI 卡
+CL-RM-051860	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 BSDI 上 gcc specs 文件位置以禁用强度削减优化
+CL-RM-051876	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	以微软自用 BSDI 建站推断其对两种系统的取舍
+CL-RM-051878	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	征集 BSDI 2.0.1 可用的 SCSI 可重写光盘驱动器驱动
+CL-RM-051894	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 BSDI 是否支持 Adaptec AHA 2940 PCI SCSI 卡
+CL-RM-051899	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	求 BSDI 1.1 的 NCSA 服务器 Makefile 并报告系统每四天挂起
+CL-RM-051902	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	报告 486 上 BSDI 2.0.1 的 aha 驱动奇偶校验与传输问题
+CL-RM-051906	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	求 BSDI 上用 sendmail 外置数据库处理外部邮件域的实现
+CL-RM-051907	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	希望 BSDI 提供类似 Sun tmpfs 的基于虚拟内存的 /tmp
+CL-RM-051908	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	报告 BSDI 2.0.1 自带 INN 启动报 history 文件缺失
+CL-RM-051914	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	回应外部邮件域实现并称曾在 BSDI 上成功运行
+CL-RM-051921	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问渥太华何处可购买 BSDI 并征集建站经验
+CL-RM-051924	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	报告声霸卡 16 需先从 DOS 软重启才能在 BSDI 工作
+CL-RM-051931	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	休斯顿 ISP 招聘精通 BSDI 的系统管理员
+CL-RM-051937	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	征求 BSDI 2.01 上可用的 IRC 服务器软件
+CL-RM-051950	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	征求 BSDI 2.0.1 的 SCSI 可重写光驱驱动
+CL-RM-051951	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	报告拨号用户经 BSDI 2.0.1 无法使用 RealAudio 服务
+CL-RM-051952	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	列出 BSDI 2.0 服务器硬件配置与 turbo 模式崩溃现象
+CL-RM-051954	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 BSDI 2.0.1 上 gzip 版 zcat 的位置
+CL-RM-051955	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	报告 Win95 经 PPP 连接 BSDI 时出现未知 LCP 错误
+CL-RM-051964	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	报告 BSDI 上 PPP 拨号后两侧网络互不可见
+CL-RM-051975	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	报告 Netrek 等 UDP 类 Winsock 程序经 BSDI PPP 失败
+CL-RM-051976	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	报告 WorkMan 等 CD 播放程序在 BSDI 2.0.1 上找不到光盘
+CL-RM-051981	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 BSDI 上 DigiBoard 多串口卡超过 32 口的配置经验
+CL-RM-051984	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问板载 Adaptec 7870 与 SMC PCI 网卡在 BSDI 下的支持情况
+CL-RM-051996	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	报告 BSDI 2.0.1 作 SLIP 服务器时 Mac 无法访问其他主机
+CL-RM-051997	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	征求 BSDI 上的群发邮件与自动回复软件
+CL-RM-052003	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	建议从 ftp.bsdi.com 获取补丁 u200-13 解决问题
+CL-RM-052024	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	报告 BSDI 2.1 按手册编译内核找不到 scsi 驱动源文件
+CL-RM-052027	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 BSDI 上 DAT 磁带备份软件与自动换带机支持
+CL-RM-052035	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	比较 Sun SS4 与 Pentium 100 加 BSDI 的性价比
+CL-RM-052041	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	回应 BSDI 2.1 内核编译缺 scsi 源文件问题
+CL-RM-052050	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	求 BSDI 1.1 升级到 2.0.1 的经验与注意事项
+CL-RM-052061	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 BSDI 是否支持 FWD SCSI 控制器
+CL-RM-052063	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 BSDI 上更好的 getty 以初始化调制解调器
+CL-RM-052065	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问如何在 BSDI 上按域名实现虚拟 FTP
+CL-RM-052075	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 lsof 3.5 移植到 BSDI 的经验
+CL-RM-052076	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	报告 BSDI 2.0.1 偶发整机锁死且崩溃前 sendmail 活跃
+CL-RM-052100	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问如何卸载 BSDI 2.0 的 Kerberos 与 DES 组件
+CL-RM-052101	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	报告 Mac 端 NFS 客户端挂载 BSDI 服务器时认证失败
+CL-RM-052107	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	征求 BSDI 兼容主板与芯片组的硬件兼容性清单
+CL-RM-052110	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	指出 BSDI 自带文档位于 /usr/share/doc/bsdi 目录
+CL-RM-052121	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Mac 上运行 X 客户端访问 BSDI 服务器讨论续帖
+CL-RM-052123	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 SCO 版 FOXPRO 能否在 BSDI 系统上安装使用
+CL-RM-052128	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	报告 Mac 经 PPP 只能访问 BSDI 主机无法访问其他网络
+CL-RM-052134	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	报告以 BSDI 作 BOOTP 服务器为 PC 与 VAX 分配地址的问题
+CL-RM-052159	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问让 BSDI 主机响应两个不同 IP 地址的最佳做法
+CL-RM-052161	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问如何在二进制版 BSDI 2.0 上配置第二交换区
+CL-RM-052164	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 BSDI 上的 AppleShare 服务与 CAP 支持情况
+CL-RM-052166	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	报告 pppstats 在 BSDI 2.0 的 PPP 上运行时段错误
+CL-RM-052175	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 BSDI 上是否有商业第三方开发环境与 X 工具
+CL-RM-052181	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	报告 procmail 在 BSDI 2.0 编译因 daemon 重声明失败
+CL-RM-052186	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	报告 Empire 游戏在 BSDI 2.0 安装脚本失败
+CL-RM-052193	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 BSDI 2.0 可用的 INN 与 named 最新版本下载处
+CL-RM-052194	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	建议 XAccel 1.2 用户向 BSDI 索取 update_c 补丁
+CL-RM-052196	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	招标为两台 BSDI 1.1 升级到 2.0.1 并列出服务清单
+CL-RM-052672	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	报告 BSDI 2.0.1 拨入线 getty 被杀后 DTR 掉线须复位调制解调器
+CL-RM-052673	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	报告 BSDi 2.0 在 486/66 EISA 上约每三天出现 trap with null CurProc 崩溃
+CL-RM-052675	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问无 TCP 栈与 FTP 的客户如何用 Xmodem 或 Zmodem 从 BSDI 取文件
+CL-RM-052676	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	报告 BSDI 2.0.1 拨入 PPP 用户登出后该接口禁止其他用户登录
+CL-RM-052678	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	报告 BSDI 2.0 建站七个月后反复崩溃报 bhaccb missing mbif
+CL-RM-052680	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	求助 Windows 95 覆盖主引导记录后如何用 bootany 恢复 BSDI 1.1
+CL-RM-052682	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	出售自购的 BSDI 2.0.1 互联网服务器无限制用户版含全部补丁与文档
+CL-RM-052685	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	答复 Apache 在 BSDI 2.x 上运行良好，是 NCSA 的即插即用替代品
+CL-RM-052693	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 BSDI 2.0.1 下 Digiboard Xem 配 V34 调制解调器拨入的设置
+CL-RM-052703	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	给出在 BSDI 2.x 上编译 Apache 0.8.14 所需的 Makefile 改动
+CL-RM-052710	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问可以从哪里 FTP 获取 BSDI 常见问题集
+CL-RM-052723	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	提供 BSDI 常见问题集的网址并称不确定是否为官方版本
+CL-RM-052730	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	征求 BusLogic BT-747 控制器配大容量磁盘作文本数据库的经验
+CL-RM-052735	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问选购运行 BSDI 的主板注意事项以及管线与同步突发缓存的实际收益
+CL-RM-052740	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	报告 BSDI 2.0.1 自带 INN 的每日报告出现大量文件系统错误而手工 fsck 正常
+CL-RM-052761	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	报告 INN 在 BSDI 2.0 上反复报磁盘满错误并附磁盘使用情况
+CL-RM-052775	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	求助为 BSDI 2.0.1 编译 NCSA httpd 1.4.2 的可行办法
+CL-RM-052778	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 BSDI 1.1 编程中如何为新会话首领获取控制终端
+CL-RM-052782	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	报告 BSDI 2.0 服务器自行重启并给出 trap with null curproc 日志
+CL-RM-052788	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	表示将把 BSDI 对某问题的答复转述给其他读者
+CL-RM-052791	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	报告自己也有 trap type 12 崩溃，已按手册做调试内核送 BSDI 分析
+CL-RM-052795	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	求助在 BSDi 2.0 上编译 NOCOL 网络监控工具，遇 curses 库问题
+CL-RM-052798	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	报告 xtacacsd 3.4 在 BSDI 2.0 上以独立模式运行才正常
+CL-RM-052801	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问如何获得 Linux 文件系统支持以便在 BSDI 下使用 Linux 分区
+CL-RM-052808	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问除手册页外还有哪些 BSDI 入门与安装配置资料
+CL-RM-052814	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问除 BSDI 公司外还有何处可购买 BSDI 以节省开支
+CL-RM-052815	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 X25 Atlantis 卡在 BSDI 下使用的资料与经验
+CL-RM-052825	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	提到 Austin Code Works 曾销售 BSDI，可查编程类杂志
+CL-RM-052827	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	报告 perl 5.001m 找不到 dld 库目录以及 BSDI 自带 tar 解包报文件不完整
+CL-RM-052838	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	称普通用户改口令失败是常见问题，指引从 ftp.bsdi.com 取补丁说明
+CL-RM-052850	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问两台 BSDI 2.1 之间如何用两个 28.8k 调制解调器做 PPP 并保持路由
+CL-RM-052856	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 BSDI 自带 SLIP 客户端是否支持 CSLIP 压缩及如何配置
+CL-RM-052868	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 Pentium 加双网卡与 V.35 卡的 BSDI 路由器是否优于 Livingston IRX 111
+CL-RM-052873	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 BSDI 互联网网关服务器可用的 BBS 界面与其它实用工具
+CL-RM-052875	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	报告在 BSDI 2.0 上编译运行 Interviews 3.1 应用立即转储核心
+CL-RM-052883	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问有无软件可在 BSDI 上通过 tacacs 管理 Cisco 2500 路由器
+CL-RM-052891	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	报告 BSDI 1.1 挂载 Sun 导出的 NFS 反复出现服务器无响应与恢复
+CL-RM-052904	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 BSDI 是否支持单色 X 会话以及可用的单色显卡
+CL-RM-052908	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	报告 NCSA telnet 连接 BSDI 2.0.1 时出现回显包括口令及多余字符
+CL-RM-052911	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	求 BSDI 版 popper 服务器最新版及除 ftp.bsdi.com 外的下载站点
+CL-RM-052915	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问在 BSDI 上安装模拟 Exabyte 的外置 Irwin SCSI DAT 磁带机
+CL-RM-052923	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	详述在 BSDI 2.0 上编译带 PPP 的内核时各步骤与遇到的失败
+CL-RM-052928	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 Sybase 是否支持 BSDI 并征求相关信息
+CL-RM-052929	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	指出多数 BSDI 安装中 /tmp 为容量过小的内存盘导致空间不足
+CL-RM-052933	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问如何把一台 BSDI 机器上用户的全部邮件迁到另一台
+CL-RM-052942	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 BSDI 2.0 下是否有 Mac 光盘文件系统支持
+CL-RM-052948	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	回应 UUCP 送新闻的讨论并询问对方是否以 BSDI 作客户端
+CL-RM-052958	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	报告 BSDi 2.0 无法解析 /etc/hosts 中的主机名包括 localhost
+CL-RM-052961	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	报告在 BSDI 2.0 上编译 CERN httpd 失败，实际只需 CGIParse 程序
+CL-RM-052964	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	认为加 -m486 并不会带来特别的指令改进，建议向 BSDI 支持确认
+CL-RM-052969	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 BSDI 能否在 Compaq Proliant 1000 上运行并识别其网卡与 SCSI
+CL-RM-052976	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	求他人邮寄在 BSDI 下编译好的 ppp 可执行文件
+CL-RM-052977	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	认为 Compaq 机器难以运行 BSDI，建议换 3COM 网卡与 BusLogic SCSI
+CL-RM-052993	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	指出 ftp.nebulus.net 与 ftp.bsdi.com 有已编译的 BSDI 工具
+CL-RM-053001	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	求助让 BSDI 接受另一台机器的 SLIP 拨入连接
+CL-RM-053002	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	报告 INN 在 BSDI 2.0 上报磁盘满但各新闻分区实际空间充裕
+CL-RM-053006	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	报告 BSDI 2.0.1 因 INN 相关原因重启并出现 getblk straysize 崩溃
+CL-RM-053009	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 BSDI 2.0 中 talk 的版本以及何处可取得 ytalk
+CL-RM-053017	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问在 BSDI 2.0 上取得 NCR53c810 驱动的方法
+CL-RM-053019	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问是否有人在 BSDI 2.0 的 SCO 模拟模式下做过 SCO 开发
+CL-RM-053022	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	续议 Adaptec 支持问题并询问性能相当且受 BSDi 支持的控制器
+CL-RM-053036	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 USR 28.8 Courier 在 BSDI 下的最佳初始化字符串
+CL-RM-053041	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	报告用 BusLogic 与 ASUS 主板无法让 BSDI 从该机启动
+CL-RM-053052	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 BSDI 支持哪些宽 SCSI 控制器，NCR 53C825 与 BusLogic 956C 是否可用
+CL-RM-053055	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	建议参考 vix.com 上的 BSDI 硬件笔记并质疑另加 BusLogic 的必要性
+CL-RM-053072	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 BSDI/OS 主服务器由 digiboard 换终端服务器的选型建议
+CL-RM-053074	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	叙述新增 SCSI 磁盘并加 swap 条目，指出 BSDi 无 AIX 式在线分区调整
+CL-RM-053075	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	分享在 BSDi 2.0 上配置 flexfax 传真服务器的经验与要点
+CL-RM-053080	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 Samba 是否已有人成功在 BSDI 2.0 编译使用并求下载位置
+CL-RM-053082	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	为 BSDI 管理员征求类似 Linux Journal 的专业杂志推荐
+CL-RM-053090	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 BSDI 2.0 所附 perl 的版本号
+CL-RM-053091	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	称 BSDI 2.0 附 Perl 4.0，并询问编译 Perl 5 源码的特殊步骤
+CL-RM-053098	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	描述交换空间仅剩 17M 的窘境，询问 BSDI 扩充 swap 的办法
+CL-RM-053101	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	反映中文 8 位环境下 celvis 在 BSDI 2.0 编译后无法正常使用
+CL-RM-053109	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问是否有人在 BSDI 上运行 wais 服务器以及是否需要授权
+CL-RM-053110	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	宣布为 BSDI 用户设立 www.bsdi.org 网站并征集建议
+CL-RM-053114	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	感叹找不到可在 BSDI 编译的菜单系统，只能自己用 perl 写
+CL-RM-053115	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 BSDI 上是否有类似 Linux free 命令的内存显示工具
+CL-RM-053124	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	抱怨 BSDI 的 top 内存输出含义不清，不如 Linux 版直观
+CL-RM-053128	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问是否有人成功在 BSDI/SCO 模拟器下运行 Informix 4.1 与 5.0
+CL-RM-053129	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	反映 BSDI 2.0.1 的 PPP 与 Windows 95 RAS 对接失败并报认证错误
+CL-RM-053142	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	报告部分用户用 Eudora 从 BSDI 取信报无法打开临时文件
+CL-RM-053144	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	反映 wu-ftpd 在 BSDI 因 64 位 off_t 需改代码，登录可但 mget 总失败
+CL-RM-053145	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	指出 BSDI 未附字体度量文件，从 ftp.sgi.com 取得后传真字体问题解决
+CL-RM-053154	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	设想用 600M 一次写入多次读取驱动器做安全日志盘，询问 BSDI 实现
+CL-RM-053158	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	征求使用 NCR 芯片且兼容 bsdi 2.0.1 的 SCSI 控制器型号
+CL-RM-053160	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	提到 LiveNet 以 BSDI/OS 2.0 加 Apache 对外提供服务
+CL-RM-053169	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	因菜单程序在 BSDi 上无一能编译而弃用并转向其他系统
+CL-RM-053190	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问在笔记本电脑上安装 BSDI 并同时支持串口与以太网的经验
+CL-RM-053196	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	称已在 BSDI 上运行 Apache，需改动 Makefile 中若干定义
+CL-RM-053206	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	求助两台 BSDI 主机间 PPP 不通，涉及 digiboard 与多种波特率
+CL-RM-053212	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	求助在 bsdi 2.0.1 上设置 PPP 账号及共享 28.8 拨号链路
+CL-RM-053215	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	借微软服务器实际运行 BSDI 讽刺其 NT 宣传
+CL-RM-053218	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	征求 BSDI 系统上廉价磁盘镜像与控制器镜像的 RAID 方案
+CL-RM-053222	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问装在第二块 SCSI 盘上的 BSDI 如何从软盘引导及引导命令
+CL-RM-053224	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 BSDI 2.0 是否支持 2.88Mb 软驱
+CL-RM-053229	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	报告 Netscape Commerce Server 1.1 的管理端口在 BSDI 2.0 上每次访问即崩溃
+CL-RM-053237	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	反映在 BSDI 编译的 CMU SNMP 查询其他机器正常但查本机无响应
+CL-RM-053241	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	简短回复给出 BSDI 官方网站 www.bsdi.com 的地址
+CL-RM-053243	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 BSDI 2.0 上可与 Windows 终端配合的 xmodem 工具
+CL-RM-053247	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 BSDI 2.0 下如何记录匿名 ftp 下载次数
+CL-RM-053248	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 BSDI 如何在单机上响应多域名的 http 请求
+CL-RM-053249	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问如何让 BSDI 而非 DOS 成为默认引导项
+CL-RM-053253	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 BSDI 下如何配置套接字数量及如何判断套接字耗尽
+CL-RM-053254	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	描述交换空间将尽，询问 BSDI 是否只能备份重建或加盘两种选择
+CL-RM-053259	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问是否有人把 lsof 移植到 BSDI 2.0
+CL-RM-053262	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	建议直接用 BSDI/OS 自带的 fstat 替代 lsof
+CL-RM-053264	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问在 BSDI 上挂载光驱的正确设备名与语法
+CL-RM-053265	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	反映 BSDI 2.0 缺少 NIS 所需的 libc 与 sysctl 目录文件
+CL-RM-053266	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问在多虚拟域名环境下如何用 BSDI named 托管新注册的域名
+CL-RM-053280	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	寻找可在 BSDI 2.0 编译运行的 IRC 服务器供本地用户聊天
+CL-RM-053290	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	称 IRC 2.8.21 在 BSDI 上五分钟内编译成功，仅需调整 include 顺序
+CL-RM-053291	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	寻找可在 BSDI 2.0 编译的 Mosaic 2.6 或 2.7 版本
+CL-RM-053299	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	报告 Apache 0.8.8 在 BSDI 2.0 上启动即段错误，而 0.6.5 与 0.8.6 正常
+CL-RM-053309	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问安装 BSDI 时 SCSI 卡设置与磁道扇区参数的确定方式
+CL-RM-053342	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	描述以 BSDI 做防火墙时内网 telnet 到 BSDI 无登录提示
+CL-RM-053356	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 Diamond Stealth 2 VRAM 显卡在 BSDI 下的驱动
+CL-RM-053363	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	详细列出在 BSDi 2.0 上搭建 PPP 服务器所改的配置与遇到的困难
+CL-RM-053366	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	描述用打过补丁的 NCSA 1.4.3 在 BSDI 2.0 上配置多域名服务
+CL-RM-053374	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	反映 rdist 6.1.0 在 bsdi 2.0 上向目标机分发时出现段错误
+CL-RM-053384	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 BSDI 2.0 上 BusLogic PCI SCSI-2 适配器的驱动与补丁
+CL-RM-053399	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	继续 BSDi 2.0 上搭建 PPP 服务器的讨论
+CL-RM-053409	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问是否有人在 BSDI 2.0 上成功编译 undernet IRC 服务器
+CL-RM-053412	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	反映在 BSDI 1.1 与防火墙后配置 xntpd 3.4v 时间服务器遇到困难
+CL-RM-053413	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问如何让 BSDI 的打印队列输出到 SCO 系统或 JetDirect 网卡
+CL-RM-053417	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 FDISK 分区带来的额外开销是否影响 BSDi 文件系统性能
+CL-RM-053423	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	征求带光标键与色彩的 BSDI 登录菜单程序，愿付费购买
+CL-RM-053430	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 BSDi 1.1 配 ATI Graphics Expression 显卡与 ViewSonic 显示器的问题
+CL-RM-053444	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	反映 bsdi 1.1 上 xtpd 无法查询时间服务器而 ntpdate 正常
+CL-RM-053446	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	反映 BSDi 2.0 配 ATI Mach-64 显卡加最新 Accelerated-X 仍无法正常工作
+CL-RM-053449	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	反映 BSDI 2.0 的 WWW 服务器无法执行脚本并求配置帮助
+CL-RM-053455	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	反映在 BSDI 上遇到类似的 httpd 问题
+CL-RM-053456	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	询问 innd 与 sendmail 在 BSDI 上为 uucp 投递新闻所需的配置文件
+CL-RM-053459	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	反映 BSDI 截获 ctrl-c 等控制字符导致 emacs 行为异常
+CL-RM-053460	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	征求为 BSDI/OS 2.0 编译好的 pminstall 与 radiusd
+CL-RM-306494	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Miroslav Lachman持相反意见，认为应改bsdinstall默认值把exec与setuid设为off
+CL-RM-306495	rejected	UNDECIDED	V-022	t301-dg3-engine-20261207	Ben Woods同意应在bsdinstall改默认值，但在改掉之前EC2镜像不应自行变更默认设置
+CL-RM-377884	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	Ruben de Groot 指出目录树是新的并不保证全部可编译或依赖成立，正因如此每次发布前设有冻结期，桌面机他倾向只用随发布提供的二进制包
+CL-RM-377898	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	Gregory Helton 答 ndis 扫描冻结问题 称 8.x 须用 wlan0 设备 先 create wlandev ndis0 再 up scan
+CL-RM-493744	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	1949 年司法部对 Western Electric 提起反垄断诉讼，指控其在电话设备市场排斥其他制造商并攫取垄断利润，请求法院把 Western Electric 从贝尔系统分离并拆为三家相互竞争的单位。
+CL-RM-493748	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	1982 年 1 月 8 日晨，政府诉 AT&T 反垄断案达成和解的传闻开始流传；AT&T 股票上午停牌，正午反垄断助理司法部长 William Baxter 与 AT&T 董事长 Charles L. Brown 共同宣布和解。
+CL-RM-493749	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	立法路径与和解路径在 1981—1982 年交替：AT&T 的立场文件称，只要联邦通信委员会有权对受管制与不受管制活动实施会计与结构分离，AT&T 就应从 1956 年同意令中解脱；相关立法应对既有与未来的反垄断诉讼保持中立。
+CL-RM-493755	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	1996 年 12 月第 13,026 号行政令把非军用加密许可权由国务院移交商务部，诉讼随之转向EAR 阶段。
+CL-RM-493762	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	Telex 控告 IBM 垄断化并图谋垄断电子数据处理设备市场（谢尔曼法两条＋克莱顿法第二条）——计算机产业反垄断诉讼的判例承载。
+CL-RM-493903	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	Lynne Jolitz 反驳称 Net/2 发布前 BSDI 尚不存在，并指对方所称另两名雇员实为 UUNET 人员。
+CL-RM-494021	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	加州大学校董会在法庭之友书状中称，AT&T 所在行业解除管制使 UNIX 转为营利产品，最终促成 1991 年春 USL 的设立，诉讼由此获得产权前提。
+CL-RM-494022	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	3 月 3 日裁定的事实陈述载明 USL 为特拉华公司、AT&T 控股子公司，且系 AT&T 对 UNIX 权利的现受让人，分拆后产权归于该子公司。
+CL-RM-494023	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	校董会书状叙述 USL 与 Novell 合资、首次面向个人计算机许可 UNIX，并引新闻稿称 Novell 将收购 USL 全部股份以买断 AT&T 控股。
+CL-RM-494032	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	BSDI 的驳回动议指出新泽西无反淡化制定法、亦无判例承认该诉因，原告又未指明准据州法，故以欠缺具体事实请求驳回淡化诉因。
+CL-RM-494070	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	麦库西克回忆 BSDI 在禁令听证上主张所用者系大学自由分发的源码外加六个自备文件，愿就这六个文件的内容受查，但不认为应对大学分发的文件负责。
+CL-RM-494071	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	BSDI 以 Rule 12(b)(6) 请求驳回原告第二至第四项诉因，程序上的部分驳回动议先于实体审理，争点被压缩至少数诉因。
+CL-RM-494073	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	USL 向 BSDI 发出第一套质询书，与文件请求同为取证工具，取证清单构成书证面的一手目录。
+CL-RM-494074	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	裁定书首部的出庭律师栏列明 USL 由两家律所、校董会由两家律所、BSDI 由两家律所分任代理，代理阵容见诸文书签署栏。
+CL-RM-494104	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	麦库西克回忆禁令裁定后的下一个周一上午，加州大学即入加州州法院对 USL 提起反诉，时机显出其主动性。
+CL-RM-494105	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	加州大学的州法院诉状主张 USL 未依许可协议为 System V 中的 BSD 代码署名，请求重印文档并通知被许可人。
+CL-RM-494109	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	麦库西克回忆 Novell 首席执行官 Noorda 公开表示宁愿在市场竞争而非在法庭竞争，市场逻辑由此替代法庭对抗。
+CL-RM-494134	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	文书系 1992 至 1993 年间自 UUNET 服务器经 FTP 取得，文件名日期自 920420 至 930303，加夏季裁定与州法院诉状，编年覆盖起诉至和解前。
+CL-RM-494135	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	汇编者明言部分案卷记录似仍密封，尤以最终和解细节未曾得见，档案缺口须以 under seal 界定，不得以缺为无。
+CL-RM-494139	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	汇编者对 2004 年新得和解协议仅评“并无意外，聊胜于无”，编者注本身即为档案状况的一手说明，价值在正文之前。
+CL-RM-494160	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	和解协议第 15 条约定除双方发布联合新闻稿外对协议内容保密，仅限有正当需要的雇员与 USL 母公司 Novell 知悉，惟不以保密排除依联邦或州法提供副本。
+CL-RM-494163	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	协议正文实际经校董会总法律顾问办公室交付取得；另一线索沿 BSDi 公司继受（软件业务售予 Wind River、余下公司改名 iXsystems），两条路径取证成本悬殊。
+CL-RM-494166	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	技术媒体叙述称 BSDi 软件业务 2001 年售予 Wind River Systems、余下公司改名为 iXsystems，相关档案的存放线索因此指向继受公司，尚待实体核对。
+CL-RM-494186	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	Lambert 推断各 UNIX 厂商会倾向支持 BSDI 一侧以留后路：USL 若无垄断则不致抬价，OEM 借潜在威胁压价，诉讼悬置期的渠道盘算由此可征。
+CL-RM-494187	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	BSDI 于 1992 年 6 月在新闻组刊布官方问答，明言 BSD/386 并非 USL UNIX System V 或其他 USL 系统的衍生，社区流传的“BSD 无专有码”论由此有据。
+CL-RM-494190	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	Cuddy 以财力不对等立论：USL/AT&T 律师费对其不过九牛一毛，初创的 BSDI 难以承受连环诉讼，诉讼记忆的民间层由此形成。
+CL-RM-494207	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	备审目录逐条登记宣誓书的提交与送达，可证面以文书覆盖为准，覆盖之外如密封的和解细节须标注推断。
+CL-RM-494209	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	技术媒体以“永远被记为紧张时期”定位诉讼，诉讼记忆承担共同体身份确认的功能，功能见于周年与回顾叙述。
+CL-RM-494210	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	SCO 时代评论假定 TSG 必持有和解协议副本，旧诉讼故事被再取为身份与正当性叙事的原料，叙事经反复引用定型。
+CL-RM-494212	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	记忆层常把和解简化为“仅三文件被删”，法律层清单则为 26 件受限文件、23 件审准衍生与 70 件加注，两层须分列，不得以记忆代文书。
+CL-RM-494293	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	1994-02-04 和解协议第 5 条约定双方律师向新泽西联邦地院提出合意，同意撤销 1993-03-03 与 1993-03-30 两份驳回 USL 初步禁令申请的裁定。
+CL-RM-494294	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	1993-03-03 裁定意见载明，被告以属人管辖欠缺为由请求驳回，其理由之一即“Defendant Regents lack capacity to be sued”，与审判地不当并列提出。
+CL-RM-494295	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	McKusick 第二宣誓书抬头以“the Following Individuals in their Collective Capacity as The Regents of the University of California”
+CL-RM-494297	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	和解协议首段把 The Regents of the University of California 称为“a California corporation”，与 USL 的“a Delaware corporation”并列。
+CL-RM-494298	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	裁定意见所列被告动议为三层：以属人管辖欠缺（含 Regents 无被诉能力）请求驳回、以审判地不当与不便请求移送、请求删改诉状部分内容。
+CL-RM-494313	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	官方发布工程文档记代码冻结期内所有提交须经发布工程团队显式批准，冻结窗阻断普通补丁落地，积压因此形成并留待窗口消化。
+CL-RM-494369	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	McKusick 事后记述：和解的结果是从构成 Net2 的 18,000 个文件中删除 3 个文件、对其他文件作若干小改动，并同意为约 70 个文件添加 USL 版权注记。
+CL-RM-494370	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	协议设定两套互惠注记：UNIX Derived Files 须附 USL Copyright Notice；USL 发行物中源自 BSD 的文件须附 University Copyright Notice，其文本为“Copyright © 
+CL-RM-494371	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	McKusick 记述大学方州法院之诉的请求：USL 未依许可协议为 System V 中使用的 BSD 代码提供应有署名——互惠注记义务可溯至该诉求。
+CL-RM-494372	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	协议第 3(e) 条规定 Exhibit B 所列 UNIX Derived Files 可由大学自由发行、他人亦可自由复制与再发行，无需支付权利金或费用，亦无需与 USL 或大学签署许可协议，条件是保留 USL 版权注记与同一份使用限制清
+CL-RM-494376	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	McKusick 记述：BSDI 主张其所用仅为大学自由发行的源码加六份自写文件，法官接受该主张并要求 USL 仅就六文件重述诉状，否则驳回起诉。
+CL-RM-494378	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	McKusick 记为 1994 年 1 月最终达成和解（a settlement was finally reached in January 1994）。
+CL-RM-494404	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	联合新闻稿引 Novell 董事长 Ray Noorda 语，称和解“permits the University to accomplish its goals but preserves USL's legitimate interes
+CL-RM-494405	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	McKusick 记述：加州州法院起诉之后不久，USL 即由 AT&T 售予 Novell。
+CL-RM-494406	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	McKusick 记述：和解谈判始于 1993 年夏，但双方立场僵持过深，谈判进展缓慢。
+CL-RM-494407	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	案卷载明原告于 1992-04-20 提起本诉，而和解签署在 1994-02-04——诉讼与谈判并行的时段近二十二个月。
+CL-RM-494408	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	McKusick 记述 Novell 首席执行官 Ray Noorda 的公开表态：宁可到市场上竞争，也不在法庭上竞争。
+CL-RM-494411	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	McKusick 记述：在 Ray Noorda 于 USL 一侧的进一步推动下，“many of the sticking points were removed”，谈判僵局方被打破。
+CL-RM-494412	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	McKusick 记述 USL 由 AT&T 售予 Novell 的时点在加州州法院起诉之后不久，与谈判启动同期。
+CL-RM-494413	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	协议第 15 条保密条款把 Novell Corporation 点名为 USL 的母公司，并对其雇员另定可接触范围——签署时 Novell 对 USL 的收购已完成。
+CL-RM-494444	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	据 2004-11-28 的报道，1994 年和解协议于 2004 年 11 月依《加州公共记录法》（Cal. Code § 6250–6270）解封，Groklaw 于 2004-11-26 刊布 PDF 与文本。
+CL-RM-494446	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	Ritchie 在存档页记“Some of the records in the case apparently remain sealed”，并称本人从未见过最终和解细节——解封前封存范围曾及于和解本体。
+CL-RM-494455	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	联合新闻稿同步表述：USL 虽否认大学的请求，仍同意在 UNIX 相关文件中加注大学版权——否认与让步并列，权利边界未被判定。
+CL-RM-494510	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	McKusick 记和解谈判于 1993 年夏启动，把对峙转谈判的分界定在该年夏季。
+CL-RM-494512	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	裁定书把核心争点表述为被告是否擅取原告主张的专有程序并使用发行，诉讼线以版权与商业秘密为轴。
+CL-RM-494514	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	McKusick 给出的时序为：州法院起诉之后 USL 售予 Novell，1993 年夏谈判启动，1994 年 1 月达成和解。
+CL-RM-494516	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	第 15 条把可接触协议副本者限定为双方有正当需要的雇员，并对 USL 另列其母公司 Novell Corporation。
+CL-RM-494539	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	McKusick 记最后阶段：在 Noorda 于 USL 一侧进一步推动下，多数症结被去除，僵局由此化解。
+CL-RM-494543	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	第 8(a) 条的免责只及于大学与董事个人及其关联人，BSDI 不在免责之列；BSDI 的抗辩另受第 7 条约束——USL 与 BSDI 之争未被本协议了结。
+CL-RM-494550	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	裁定书载明 BSDI 未获 AT&T 许可，以 Net2 制造其唯一产品 BSD/386 Source——发行责任的主张把 BSDI 定位为商业化发行者。
+CL-RM-494552	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	第 8(a) 条免责对象为大学与董事个人及其关联人；第 8(b) 条为大学对 USL 的免责——两类主体分别处理。
+CL-RM-494553	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	裁定书把 BSDI 与“collective capacity as The Regents”分列为两类被告，主体区分与协议免责的两分法一致。
+CL-RM-494590	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	第 3(e) 条为 Exhibit B 所列文件设定的条件是保留 USL 版权注记与同一份限制清单即可自由再发行——列内文件无需重写，只需加注。
+CL-RM-494592	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	协议同时设两条处置线：大学侧删停受限文件（第 3(a) 条），USL 侧须在 Exhibit C 所列文件中加注大学版权与致谢（第 3(f) 条）——删除与注记并行推进。
+CL-RM-494596	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	两类清单的边界由定义划定：Restricted Files 为 USL 主张含 UNIX 材料或方法且其再发行受本协议限制者（Exhibit A）；UNIX Derived Files 为可依协议自由发行者（Exhibit B）。
+CL-RM-494629	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	联邦通信委员会总法律顾问的官方文稿把金斯伯里承诺定位为 AT&T 与司法部之间的反垄断和解，称其确立了以受管制垄断取代竞争的国家政策取向，并指其未考虑互连义务等促竞争措施。
+CL-RM-494670	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	官方发布工程文档记发布周期开始前约两个月由发布工程团队确定排期，排期包含冻结日、分支日与构建日等里程碑，上游节奏可提前预知。
+CL-RM-494771	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	协议序言第 8 条把制度动因写得很直白：大学希望再发行一次 BSD 版本（4.4 BSD(Lite)），使其可向第三方公开分发而不受 USL 任何主张的限制。
+CL-RM-494777	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	McKusick 记法官要求 USL“restate their complaint based solely on the six files or he would dismiss it”——六文件又成为诉讼范围的界标。
+CL-RM-494780	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	宣誓书回应对方指控时自陈其“dual role asa director of BSDI and a research assistant to the University”——人员叠合在卷内有当事人自述。
+CL-RM-495231	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	1994 年和解协议第 15 条约定双方对协议内容保密（联合新闻稿除外），但明文自留例外：州大学在联邦或州法要求时得提交协议副本——为 2004 年依公共记录法解封预留契约通道。
+CL-RM-495502	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	同一章：作为和解的一部分，校方同意在约 70 个文件上添加 USL 的版权声明，尽管这些文件继续可被自由再分发。
+CL-RM-495705	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	存档自述多数材料含 AT&T／Novell／SCO 原属源码，使用前须读 Caldera 许可与各件版权声明——受限类缺档以告示形式登记。
+CL-RM-495792	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	Kernighan 记：1984 年剥离后 AT&T 无力或至少无意销售 Unix，早已从科研部门分离的 Unix 支持组（USG，后称 Unix 系统实验室 USL）承接商业机会；USL 自 1984 年起积极营销 Unix，并将其改造为
+CL-RM-496081	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	开放附许可规程：多数材料含原属 AT&T／Novell／SCO 的源码，取用须读 Caldera 许可与逐件版权声明。
+CL-RM-496123	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	另同意对约 70 文件加 USL 版权而仍可自由再分发——改动与保留并存于同一批件。
+CL-RM-496165	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	同一手册把和解诉讼写作“地平线上不期而至的乌云”——重大法律事件在项目自述中被边缘化为天气比喻。
+CL-RM-496267	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	许可同一由发行信载明：无须 AT&T、Novell/USL 或校董先前许可——连续性判断的许可面。
+CL-RM-496470	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	FJC 记：1949 年案政府本请求剥离西电股权，1956 年和解改采远为温和的救济，同意令不含任何资产剥离——结构与行为救济的取舍在 1949—1956 年已见。
+CL-RM-496652	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	Business Wire 新闻稿记：Novell 与 USL 合资设立 Univel 以推广易用 UNIX 系统，Novell 持 55% 份额、双方投入现金与技术权利，合资公司获 3000 万美元现金及其他资产——厂商入股软件子公司的事
+CL-RM-496653	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	UPI 1991-04-03 报道：USL 以私募出售 20% 股权，三大洲十一家投资者（Motorola、ICL、Amdahl、Sun、Novell、Fujitsu、NEC、OKI、东芝、台湾资策会、Olivetti）持股约 20%，AT
+CL-RM-496758	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	第二巡回判决书原文记：司法部 1969 年 1 月 17 日对 IBM 提起谢尔曼法第二条垄断诉讼，约十三年后 1982 年 1 月 8 日以撤案协议收束、原告认定案件 without merit——反垄断诉讼对主机市场结构边界条件的十三年
+CL-RM-497016	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	Veriexec 运行期管理在 strict level 提升至 0 以上即冻结：VERIEXEC_LOAD／VERIEXEC_DELETE／VERIEXEC_FLUSH 一律不再被允许——清单维护只能发生在引导前阶段，构成部署天花板的运行
+CL-RM-497536	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	McKusick 二十周年回顾叙述 1994 年 1 月和解结果：Networking Release 2 的 18,000 个文件中三个文件被移除、其余文件做了若干小改，另同意对约 70 个文件添加 USL 版权（该批文件仍可自由再分发）
+CL-RM-498069	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	2014 年 7 月中旬起项目停发“满 100 美元即挂链”政策并冻结捐款名单，此后名录只作登记不回链、不作广告。
+CL-RM-498712	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	bsdinstall 把安装拆为可独立调用的子目标，脚本可按序调用完成自动安装；人工步骤压缩为选项。
+CL-RM-498714	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	bsdinstall 以 target 与参数组织安装，无参数时按序调用 auto 等子目标；部署被分为分区、安装与配置等环节。
+CL-RM-498717	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	bsdinstall 提供 UEFI 引导器安装目标；固件由 BIOS 转向 UEFI 的启动假设须逐版重修。
+CL-RM-498743	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	bsdinstall 检测分区并安装 UEFI 引导器；启动链的固件—引导器—内核分段决定故障定位。
+CL-RM-498808	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	McKusick 1993 年宣誓书称其与 Bostic 自诉讼开始以数百小时逐文件比对 Net2 与 32V。
+CL-RM-498809	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	1994 年和解协议追述：USL 与 AT&T 依许可协议允许加州大学使用 UNIX 系统软件、准备衍生作品并依协议条款分发。
+CL-RM-498929	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	Temin 与 Galambos 记，1982 年和解的条款结构为：为全国多数地区提供本地电话服务的 BOC 从 AT&T 剥离，AT&T 保留 Western Electric 与 Bell Labs 并继续提供长途服务。
+CL-RM-498934	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	EBSCO 记，和解于 1982 年 1 月 8 日达成，Greene 至同年 8 月才批准，其间对条款作了若干修改。
+CL-RM-498937	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	Temin 与 Galambos 的叙事以 1982 年 1 月 8 日上午的传闻开篇——当日传闻政府反垄断诉讼已达成和解。
+CL-RM-498947	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	Temin 与 Galambos 记，和解沿着 Baxter 主张的路线达成，公司史叙事对此有明确交代。
+CL-RM-499000	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	Nokia 贝尔实验室官方史记，贝尔实验室的 UNIX System Laboratories（USL）亦于 1989 年组织。
+CL-RM-499002	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	官方史记，USO 于 1990 年并入 UNIX Systems Laboratories，USL 由此成为 AT&T 的子公司。
+CL-RM-499003	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	IT History Society 记，合并后的 USL 承担 UNIX 开发与许可活动，成为由 AT&T 组建、拥有与运营的全资子公司。
+CL-RM-499085	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	The Open Group 时间线记，1989 年 AT&T 组建 UNIX Software Operation（USO），为 USL 的分拆作组织准备。
+CL-RM-499170	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	Novell 于 1993 年 6 月 14 日完成对 USL 的收购（换股约 1,110 万股、一次性研发冲销约 2.70 亿美元）；诉讼收束在 Novell 接手之后，产权变动是时点关键变量。
+CL-RM-499254	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	McKusick 记 USL 要求 BSDI 停止以 Unix 名义宣传产品、特别是停用那具误导性的电话号码——媒体框架的攻防由电话号码承载。
+CL-RM-499258	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	McKusick 记 USL 仍不满意并起诉要求禁止 BSDI 销售产品，指称其含专有代码与商业秘密——广告语的余波进入判决书而固化为史料。
+CL-RM-499259	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	McKusick 记初步禁令听证中 BSDI 主张其只是使用柏克利自由分发的源码加六个附加文件——诉讼举证框定了编纂基线的史实底本。
+CL-RM-499260	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	McKusick 记 USL 意识到仅凭六个文件难以成案，遂改而同时起诉 BSDI 与柏克利——举证范围由诉讼策略重定。
+CL-RM-499529	supported	NEEDS_EVIDENCE	V-022	t301-dg3-engine-20261207	巨型化的立法之阈：报告决议附高教立法两年冻结期，为规划让出写作与审议的时间。
+CL-15-108	rejected	UNDECIDED	V-056	t301-dg3-engine-20261207	据〔LISA 2012 大会主题演讲〕讲者口述：接着谈新网络技术 OpenFlow（源自斯坦福 Nick McKeown 与 Guru Parulkar 团队，如今已商业化）：Google 自研 OpenFlow 路由器并替换了全部数据中心
+CL-15-110	rejected	UNDECIDED	V-056	t301-dg3-engine-20261207	据〔LISA 大会演讲〕讲者口述：自动化并非要把人从回路中拿掉，而是让人处在关系图中最合适的位置——可他环顾全球网络运维中心与系统管理现场后坦言，这一点“对人们绝不明显”：工程师敲 vi 的时间恐怕比陪家人还多，视野被单一关系遮蔽，只见树木
+CL-RM-012017	supported	NEEDS_EVIDENCE	V-056	t301-dg3-engine-20261207	查询汇总：SysV man pages 存在但 AT&T 单独收费，各厂商或随包或另收——SysV 在线文档商业化一手细节
+CL-RM-012079	supported	NEEDS_EVIDENCE	V-056	t301-dg3-engine-20261207	MCC 的 Geoff Lane 询问 NQS：存在 Stirling Software 商业版与 NASA 原版两条线，求购原版可得渠道（NQS 商业化与流传线索）
+CL-RM-012436	supported	NEEDS_EVIDENCE	V-056	t301-dg3-engine-20261207	Bernstein 主张废 /dev/tty 与 POSIX sessions：点驳 SunOS 4.1 与 Ultrix 4.0 均未正确实现 sessions 且违 B.7.1.1.4
+CL-RM-012567	supported	NEEDS_EVIDENCE	V-056	t301-dg3-engine-20261207	1991 年 4 月询问 Transarc 公司是否正在将 AFS 产品化——AFS 自 CMU 走向商业化的传播状态证据
+CL-RM-012568	supported	NEEDS_EVIDENCE	V-056	t301-dg3-engine-20261207	提供接入 Internet 的成本样本：已向 NIC 申请 Internet 地址、NearNet 连接约 7000 美元/年（Internet 商业化接入史）
+CL-RM-013019	supported	NEEDS_EVIDENCE	V-056	t301-dg3-engine-20261207	TRW 系统管理员详述 1991 年 SunOS 4.0.3/4.1/4.1.1 混合企业网中 BIND 与 NIS 共存配置实践（YP 域名加号技巧、sendmail.mx、短主机名策略）及 Sun C 库主机名截断问题传闻
+CL-RM-013023	supported	NEEDS_EVIDENCE	V-056	t301-dg3-engine-20261207	程序员以测试程序实证 SunOS 4.1.1 对普通文件的 write 可被信号中断且不重启，而 4.0.3（Sun 3/4c）、HP-UX 7.0、AIX 3.1 均完整完成，记录 4.1.1 内核信号/写语义的行为变更
+CL-RM-015798	supported	NEEDS_EVIDENCE	V-056	t301-dg3-engine-20261207	Cyrus 1988-11-20 移植 4.3 Tahoe 的 rrestore/rmt 到 SunOS 3.5——dump/restore 工具组件史证据。
+CL-RM-017722	supported	NEEDS_EVIDENCE	V-056	t301-dg3-engine-20261207	"cpp 的 #include 指令缺 > 时行号偏移+1（SunOS 3.x/4.0/Ultrix 2.0 同）"
+CL-RM-017839	supported	NEEDS_EVIDENCE	V-056	t301-dg3-engine-20261207	SunOS 4.0 frexp() bug：Sun-4 上 frexp(0.0) 死循环（SunOS 端口缺陷）
+CL-RM-049756	rejected	UNDECIDED	V-056	t301-dg3-engine-20261207	Ryan 询问在 SunOS 4.1.4 的 SparcStation 20 上如何启用 DNS
+CL-RM-496835	supported	NEEDS_EVIDENCE	V-056	t301-dg3-engine-20261207	SunOS 4.0 网络指南自述：经 NFS 可挂载访问其他机器的文件系统。
+CL-RM-498199	supported	NEEDS_EVIDENCE	V-056	t301-dg3-engine-20261207	Dartmouth 官方时间线记载：1966 年 GE 把 DTSS 更名为 Mark-I，并以之建成当时最大的商业分时系统——学界的系统成果转由厂商接续商业化运营。
+CL-RM-499392	supported	NEEDS_EVIDENCE	V-056	t301-dg3-engine-20261207	Woodhull 教学指南收《SunOS Minix：操作系统实验室用工具》（COSC 05/93 技术报告）——实验室采用的可考条目之一。；引文按 L3 纪律：以上为公开文献记载（官方文档或同时代报道），非当事人直接证词，具体结论仍须回核
+CL-15-099	rejected	NEEDS_EVIDENCE	V-064	t301-dg3-engine-20261207	据〔USENIX 会议电子投票专题演讲〕讲者口述：David Dill 抛出全场核心辨析：安全界热炒的外部攻击并非电子投票的要害，内部人攻击才是，而大家专攻外部攻击自有缘由。其一，对内部攻击几乎“没什么有用的可做”——顶多更严审查内部人、更
+CL-15-100	rejected	NEEDS_EVIDENCE	V-064	t301-dg3-engine-20261207	据〔USENIX 会议电子投票专题演讲〕讲者口述：Dill 随即换上攻击者视角，论证内部人舞弊何等难防：他所在县的选举里一纸土地规划就可能牵涉数十亿美元，上届美国总统选举开支逾十亿美元；攻击者可能是狂热分子、候选人，也可能是有组织犯罪或外国
+CL-15-2795	supported	NEEDS_EVIDENCE	V-064	t301-dg3-engine-20261207	据〔portmgr: behind the scenes（René Ladan）讲者口述：portmgr 有由 core team 管辖的章程，ports 管理团队再把它落成一组操作政策。
+CL-RM-493723	supported	NEEDS_EVIDENCE	V-064	t301-dg3-engine-20261207	ACM 于 1947 年 9 月 15 日在纽约哥伦比亚大学的一次会议上成立，初名东部计算机器协会（Eastern Association for Computing Machinery）；1948 年 1 月删去名称中的“东部”一词；19
+CL-RM-494495	supported	NEEDS_EVIDENCE	V-064	t301-dg3-engine-20261207	官方团队页设 Committers 名单专节，并说明以追加域名的方式向提交者发信。
+CL-RM-494828	supported	NEEDS_EVIDENCE	V-064	t301-dg3-engine-20261207	大学实验室以承接国家任务的方式进入合作结构：1956 年经空军请求，MIT 创设 Project Lincoln（今林肯实验室），章程为研究保卫国家免受核攻击的防空问题。
+CL-RM-494862	supported	NEEDS_EVIDENCE	V-064	t301-dg3-engine-20261207	committer(7) 记重大架构改动须在 kernel@ 列表讨论，Dillon 保留否决权；但实际执行中他多只提出使之契合的调整，从未真正行使否决。
+CL-RM-495300	supported	NEEDS_EVIDENCE	V-064	t301-dg3-engine-20261207	TODO 章程：工作组面向所有人开放，以加速组织使命为目标。
+CL-RM-495567	supported	NEEDS_EVIDENCE	V-064	t301-dg3-engine-20261207	doc／ports／src 三库分别以 .hooks/prepare-commit-msg 软链或 core.hooksPath 配置启用提交信息模板钩子，安装规程写入 committers-guide。
+CL-RM-495796	supported	NEEDS_EVIDENCE	V-064	t301-dg3-engine-20261207	法人层级有据可查：在特拉华州注册、以章程治理、按 501(c)(3) 为非营利组织，另设董事会为联系口。
+CL-RM-497341	supported	NEEDS_EVIDENCE	V-064	t301-dg3-engine-20261207	访谈中当事者自陈以治理讲演介入形象叙述（that's my governance talk）。
+CL-RM-497464	supported	NEEDS_EVIDENCE	V-064	t301-dg3-engine-20261207	治理回顾载：Warner Losh 与 Poul-Henning Kamp、Wes Peters 等后拟章程（bylaws），确立 core 由 committers 提名并选举、两年一任的结构。
+CL-RM-497489	supported	NEEDS_EVIDENCE	V-064	t301-dg3-engine-20261207	GAO 审计记：CERT 三项主职能为应急协调机制、脆弱性与修复信息协调点、前瞻安全措施讨论焦点——职责在设立期即按章程列明。
+CL-RM-497661	supported	NEEDS_EVIDENCE	V-064	t301-dg3-engine-20261207	committer(7) 明言文档等简单改动不需预告，复杂议题通常先经列表讨论——审议强度随改动规模而定。
+CL-RM-497678	supported	NEEDS_EVIDENCE	V-064	t301-dg3-engine-20261207	Committer's Guide 记载：此前未在该树域工作过的提交者按常理应在提交前寻求评审、征得相应责任方批准或与导师协作——分层管理对跨域工作的制度语境。
+CL-RM-497969	supported	NEEDS_EVIDENCE	V-064	t301-dg3-engine-20261207	McKusick 称多个章程不同的团体并存可试更多路径，组织化限度的反思表述在案。（多个章程不同的团体并存可试更多路径，组织化限度的反思表述在案。）

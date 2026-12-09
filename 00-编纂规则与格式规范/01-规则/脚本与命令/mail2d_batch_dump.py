@@ -20,7 +20,7 @@ import duckdb
 
 sys.stdout.reconfigure(encoding="utf-8")
 HERE = os.path.dirname(os.path.abspath(__file__))
-BASE = r"d:\librebsd\03-原始史料库\11-邮件列表史料"
+BASE = os.path.join(os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..")), "03-原始史料库", "11-邮件列表史料")  # 不写死盘符
 
 lib = sys.argv[1]
 off = int(sys.argv[2])

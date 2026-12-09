@@ -441,7 +441,14 @@ fn py_round2(x: f64) -> f64 {
 
 // ---------------------------------------------------------------- DuckDB CLI
 fn duck_bin() -> String {
-    std::env::var("DUCKDB_BIN").unwrap_or_else(|_| "duckdb".to_string())
+    if let Ok(v) = std::env::var("DUCKDB_BIN") {
+        if Path::new(&v).is_absolute() {
+            return v;
+        }
+    }
+    exe_resolve::resolve("duckdb")
+        .to_string_lossy()
+        .into_owned()
 }
 
 fn duck_rows(db: &Path, sql: &str) -> Result<Vec<Value>> {
@@ -513,10 +520,23 @@ enum DeepKind {
 
 // ---------------------------------------------------------------- 各线探针
 fn probe_usenet7(c: &Ctx) -> Result<Option<Probe>> {
-    let p = c.drm.join("_PROGRESS_AUDIT_7GROUPS_20260915.json");
-    if !p.exists() {
+    // 原机读源在 script/_db_row_mining/（临时目录，可被清理）；缺失时回退读归档重建件
+    // （TD-033 偿还：2026-12-09 从 usenet_mail.duckdb 逐组对账重建并入库）。
+    let live = c.drm.join("_PROGRESS_AUDIT_7GROUPS_20260915.json");
+    let rebuilt = c.p(&[
+        "01-项目管理",
+        "01-编纂规划与报告归档",
+        "长线任务归档总登记表",
+        "01-usenet行级挖掘7组",
+        "progress_audit_7groups_rebuilt-20261209.json",
+    ]);
+    let p = if live.exists() {
+        live
+    } else if rebuilt.exists() {
+        rebuilt
+    } else {
         return Ok(None);
-    }
+    };
     let d = load_json(&p)?;
     let map = d
         .as_object()
@@ -542,6 +562,12 @@ fn probe_usenet7(c: &Ctx) -> Result<Option<Probe>> {
     } else {
         open_ids.join(",")
     };
+    // 只列实际存在的源：long_task_state.json 的 by_list 细账若尚缺，不冒充为已读源。
+    let mut srcs = vec![p.clone()];
+    let lts = c.drm.join("long_task_state.json");
+    if lts.exists() {
+        srcs.push(lts);
+    }
     Ok(probe(
         if open_ids.is_empty() {
             "CLOSED"
@@ -563,7 +589,7 @@ fn probe_usenet7(c: &Ctx) -> Result<Option<Probe>> {
             ("segments_remaining", J::Int(segs)),
             ("open_lists", arr_str(&open_ids)),
         ]),
-        vec![p.clone(), c.drm.join("long_task_state.json")],
+        srcs,
     ))
 }
 

@@ -46,7 +46,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 # 项目根目录
-ROOT = Path(r"d:\librebsd")
+ROOT = Path(__file__).resolve().parents[3]  # 仓库根（不写死盘符）
 
 # 时区（北京时间）
 BJT = timezone(timedelta(hours=8))

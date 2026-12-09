@@ -1,6 +1,7 @@
 kind=title
 vol=V25
 title_count=57
-ledger_sha256=549d64ce21abf5a020caf21ea03e814d5a84e4e2faa2ad4d2c5183b3c4556e30
+ledger_sha256=410786b362fd2456bb380d40dd4958497df49c25de961119c8404c1c13b86195
 approved_by=ykla
-approved_at=2026-11-04
+approved_at=2026-12-07
+note=008-5 T311 V25 第4章 10 题落账（五候选 batch R28b0085V25C4；status=final；status_pre008 存原 final）（supersedes c996176f7b2b）

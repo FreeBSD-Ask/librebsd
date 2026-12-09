@@ -3,6 +3,7 @@ resolver = "2"
 members = [
     "crates/dbtool",
     "crates/db-gates",
+    "crates/exe-resolve",
     "crates/waterlock",
     "crates/claimaudit",
 ]

@@ -343,7 +343,7 @@ fn load_early(root: &Path, spec: &str) -> Result<String> {
         let Some((commit, path)) = rest.split_once(':') else {
             bail!("--early GIT:<commit>:<path> 形制错误");
         };
-        let out = Command::new("git")
+        let out = Command::new(exe_resolve::resolve("git"))
             .args(["show", &format!("{commit}:{path}")])
             .current_dir(root)
             .output()

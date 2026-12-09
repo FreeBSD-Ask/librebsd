@@ -1,6 +1,8 @@
 kind=title
 vol=V40
 title_count=468
-ledger_sha256=ca139a517972709af5be2f05b6a641f5bba8fc2e5504070e0b51d0f4db5e3549
+ledger_sha256=330b2f51aa906214d89e6761867366dc4ef2eefcb3b2a2309b18f87f069eae55
 approved_by=ykla
-approved_at=2026-11-04
+approved_at=2026-12-07
+supersedes=ca139a51
+note=008-9 T311 V40 全卷 468 题落账（五候选 R1b0089V40C1a—C9；status_pre008 存原 final；C8b 预检 47 处尾簇与形态改写后零超限；单评口径 008-9）

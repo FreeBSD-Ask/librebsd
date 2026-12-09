@@ -609,3 +609,288 @@ title	V01	370	6b0bf3ea523473a31ce380d349434f6427bf92a86435bb667b55045bea98a140	y
 title	V01	370	c9965e9475d82bf7d992f1e4029b4a7c44c67ac09799a8f45c8ab87bd60780f5	ykla	2026-12-07	008-5 T311 第3章落账订正（C8b：3.1.3 设计→构造、3.2.4 条件→约束、3.3.2 条件→支撑、3.3.5 条件→成型；status=final；supersedes 6b0bf3ea）
 title	V15	114	d4879fe465356b0132bab84870d6ddfca4ac635fab913ef94b68bc523a56a944	ykla	2026-12-07	008-2 T311 第1章 18 题落账（五候选 batch R1b0082V15C1；title→选中题、status=final；status_pre008 存原 final；supersedes 7d3c5ea9）
 title	V01	370	eb4c20fc9fdc64fffda5b8601707a01930df14d7e7faaf07994d4da1515f4726	ykla	2026-12-07	008-5 T311 第4章 36 题落账（五候选 batch R8b0085V01C4；status=final；status_pre008 存原 final；supersedes c9965e9475d8）
+title	V75	579	d92ec05bf1af31b2d9848e1c442d45120e50b3521e10b76c1059292fe6b573cc	ykla	2026-12-07	008-4 T311 V75 第1章 35 题落账（五候选样本获批；status=final；status_pre008 存原 final；supersedes 469d5ad4）
+title	V75	579	7ea98033255c72bfb9fc709fb70dccd887c2813dfb2f6c534510670bc19003f7	ykla	2026-12-07	008-4 T311 V75 第1章 35 题落账（五候选样本获批；status=final；status_pre008 存原 final；supersedes 469d5ad4）
+title	V01	370	9d840c6b2e633b0a87fd4bf5e8cb539d79b52aa9224f0a3dc0603b066a05be64	ykla	2026-12-07	008-5 T311 第5章 30 题落账（五候选 batch R9b0085V01C5；status=final；status_pre008 存原 final；supersedes eb4c20fc9fdc）
+title	V75	579	7ea98033255c72bfb9fc709fb70dccd887c2813dfb2f6c534510670bc19003f7	ykla	2026-12-07	008-4 T311 V75 第1章 35 题落账（五候选样本获批；status=final；status_pre008 存原 final；supersedes 469d5ad4）
+title	V75	579	7ea98033255c72bfb9fc709fb70dccd887c2813dfb2f6c534510670bc19003f7	ykla	2026-12-07	008-4 T311 V75 第1章 35 题落账订正（C8b 尾簇：方式×5／方法×5／清单×4／归属×4／限度×4 超限→改 6 题尾词；status=final；status_pre008 存原 final；supersedes d92ec05b
+title	V15	114	a743b136c8202f6bc53d552a12e713062f02f00c1956d585492d0a6778e36dc1	ykla	2026-12-07	008-2 T311 第2章 18 题落账（五候选 batch R1b0082V15C2；含 B1 订正 2.3.1→档案基座与记忆分辨率；status=final；status_pre008 不变；supersedes d4879fe4）
+title	V01	370	1a60576792a8c53a02f27654f8f0efe48d640f1a7b0eb391bcec72b4c3584d5a	ykla	2026-12-07	008-5 T311 第5章 30 题落账（五候选 batch R9b0085V01C5；status=final；status_pre008 存原 final；supersedes 9d840c6b2e63）
+title	V01	370	cee5154a676f01186ca3bb6cbd8134db8d141940c395e16001052223a540f8dc	ykla	2026-12-07	008-5 T311 第6章 18 题落账（五候选 batch R10b0085V01C6；status=final；status_pre008 存原 final；supersedes 1a60576792a8）
+title	V01	370	f08bc1dec772c7bf32a1d9a6ae5366ba1b801862266430dc80133283b067109b	ykla	2026-12-07	008-5 T311 第7章 42 题落账（五候选 batch R11b0085V01C7；status=final；status_pre008 存原 final；supersedes cee5154a676f）
+title	V01	370	f70d5f358ad94497de272f66a5f3b424150f9bc84b1d74dfeb6972e8a13a0027	ykla	2026-12-07	008-5 T311 第8章 54 题落账（五候选 batch R12b0085V01C8；status=final；status_pre008 存原 final；supersedes f08bc1dec772）
+title	V01	370	ac30e22bab94b9111de9ccf137052de94c1c773c04c438322d4d5dd2f42fd0e3	ykla	2026-12-07	008-5 T311 第9章 48 题落账（五候选 batch R13b0085V01C9；status=final；status_pre008 存原 final；supersedes f70d5f358ad9）
+title	V01	370	5c629b8987ea7d9988f05f0ff35e70ba069121420c8f1798f0f8b73ab89202b1	ykla	2026-12-07	008-5 T311 第10章 30 题落账（五候选 batch R14b0085V01C10；status=final；status_pre008 存原 final；supersedes ac30e22bab94）
+title	V01	370	cb7c65d2228100c239795bfef9d615d05641163c38e1e9b740f96c16b52526cf	ykla	2026-12-07	008-5 T311 第10章 30 题落账（五候选 batch R14b0085V01C10；status=final；status_pre008 存原 final；supersedes 5c629b8987ea）
+title	V04	168	5e6243b42c6bd1691ad6b27a88306bfe24c05196e01fc5405287a79c420d6dbd	ykla	2026-12-07	008-5 T121 V04 整卷加 status_pre008 存原 final；第1章 status 置空待 T317（supersedes 64f7c1708093）
+title	V04	168	d8c2785b3e804dec0454118068f4ee4b47e8ce8f76aaa70cb96e9dbfb64276cb	ykla	2026-12-07	008-5 T311 第1章 36 题落账（五候选 batch R15b0085V04C1；status=final；status_pre008 存原 final）（supersedes 5e6243b42c6b）
+title	V04	168	06b0d8249ff3828e9763d624859684ed4dcd23b138830ef16582ca8f6f45793d	ykla	2026-12-07	008-5 T311 第2章 24 题落账（五候选 batch R16b0085V04C2；status=final；status_pre008 存原 final）（supersedes d8c2785b3e80）
+title	V04	168	77c54a2eb06d5b84b257f38eb2a0da88ae58219357d3e547993e8e1bea90e695	ykla	2026-12-07	008-5 T311 第3章 30 题落账（五候选 batch R17b0085V04C3；status=final；status_pre008 存原 final）（supersedes 06b0d8249ff3）
+title	V04	168	99bcf856c30fef8b2a33033999b9e45e1024c0d707163b7b6bd093db9a7919a5	ykla	2026-12-07	008-5 T311 第4章 30 题落账（五候选 batch R18b0085V04C4；status=final；status_pre008 存原 final）（supersedes 77c54a2eb06d）
+title	V15	114	8f04b39682f9ff119207e4f77975080cc5c99c4f95f24db5638db645cf6fe9f2	ykla	2026-12-07	008-2 T311 第3章 36 题落账（五候选 batch R1b0082V15C3；title→选中题、status=final；status_pre008 不变；supersedes a743b136）
+title	V04	168	44cee0c1e7f1115627e7c9b60f6c4307d38b901a6628556db1042e1b91073a54	ykla	2026-12-07	008-5 T311 第5章 24 题落账（五候选 batch R19b0085V04C5；status=final；status_pre008 存原 final）（supersedes 99bcf856c30f）
+title	V75	579	838f4e1de53ae1126a2e5add78af5cc30fb6858643cfbfbc916799acdc95700d	ykla	2026-12-07	008-4 T311 V75 第2章 42 题落账（五候选批 R1b0084V75C2；status=final；status_pre008 存原 final；supersedes 见 ok 文件）
+title	V21	114	95ab825eda80402a0e71825da9320149b7b1336ff0ed74d395ef8d0f632004a8	ykla	2026-12-07	008-3 T311 第1章 12 题落账（五候选 batch dg3-V21C1-20261207；status=final；status_pre008 存原 final；supersedes 7eeee7939979c3588f26d1bb9e54f8f7d89347df634873e6b5000f5b785d9422）
+title	V75	579	838f4e1de53ae1126a2e5add78af5cc30fb6858643cfbfbc916799acdc95700d	ykla	2026-12-07	008-4 T311 V75 第2章 42 题落账（五候选批 R1b0084V75C2；status=final；status_pre008 存原 final；supersedes 见 ok 文件）
+title	V15	114	f54d3f833cb0dbac2013dffdbdde8e2a604c3021133aa4d7819339c8ab9bfdb1	ykla	2026-12-07	008-2 T311 第4章 42 题落账（五候选 batch R1b0082V15C4；title→选中题、status=final；status_pre008 不变；supersedes 8f04b396）
+title	V75	579	838f4e1de53ae1126a2e5add78af5cc30fb6858643cfbfbc916799acdc95700d	ykla	2026-12-07	008-4 T311 V75 第2章 42 题落账（五候选批 R1b0084V75C2；status=final；status_pre008 存原 final；supersedes 见 ok 文件）
+title	V04	168	258783ed21c4a6254d78e6675b1a33b8a802fdd0b114e4a2f58e6dbaf92395c4	ykla	2026-12-07	008-5 T311 第6章 24 题落账（五候选 batch R20b0085V04C6；status=final；status_pre008 存原 final）（supersedes 44cee0c1e7f1）
+title	V75	579	1f4904e4bb4da2e0eb85edb01db6a894ef3f07a54bb719ae8265d3fa8a287411	ykla	2026-12-07	008-4 T311 V75 第2章 42 题落账（五候选批 R1b0084V75C2；status=final；status_pre008 存原 final；supersedes 见 ok 文件）
+title	V75	579	38785fa4e57e73ac2c4d8b00a98dc33861d914c4eab42c78b6fd2bed7368e85a	ykla	2026-12-07	008-4 T311 V75 第2章 42 题落账（五候选批 R1b0084V75C2；status=final；status_pre008 存原 final；supersedes 见 ok 文件）
+title	V21	114	7378657ca09d1355159a07bc6d27e221566edd2850e0b4c41dd07a8ff18cc226	ykla	2026-12-07	008-3 T311 第2章 48 题落账（五候选 batch dg3-V21C2-20261207；status=final；status_pre008 存原 final；预检 11 题扩≥13字避 C8e 超限、4 题改避旧题同形；supersedes 95ab825eda80402a0e71825da9320149b7b1336ff0ed74d395ef8d0f632004a8）
+title	V75	579	e1963bef611eab56969c6328102b695eef112bf15792a3bc703568cba6fbf454	ykla	2026-12-07	008-4 T311 V75 第3章 59 题落账（五候选批 R1b0084V75C3；status=final；status_pre008 存原 final；supersedes 见 ok 文件）
+title	V13	258	d2373082b6683f9fa65fda688dc0b4cd758b31bab411ac8bc2472978b361ba60	ykla	2026-12-07	008-5 T121 V13 整卷加 status_pre008 存原 final；第1章 status 置空待 T317（supersedes 5d8201cb985c）
+title	V13	258	47874441b5f585694162968a6b37d5de3fc134a71f853b1c8949b865dbe8c12a	ykla	2026-12-07	008-5 T311 V13 第1章 66 题落账（五候选 batch R21b0085V13C1；status=final；status_pre008 存原 final）（supersedes d2373082b668）
+title	V21	114	fd2fa5ae8898f10836b05f6464f938fff03de8828500eb6c2dd51974047a6243	ykla	2026-12-07	008-3 T311 第3章 36 题落账（五候选 batch dg3-V21C3-20261207；status=final；status_pre008 存原 final；预检 7 题扩≥13字、3 题改避旧题同形、2 题避形态尾簇；supersedes 7378657ca09d）
+title	V13	258	a0c1661c6d5f02ff8f6298bd930f72b4c06d4c6c46bb0e8291e7a3b6ab87446c	ykla	2026-12-07	008-5 T311 V13 第1章 66 题落账（五候选 batch R21b0085V13C1；status=final；status_pre008 存原 final）（supersedes 47874441b5f5）
+title	V75	579	f854725d5794c6b4d44f05e2b614db4d8c2a8e4950b18b5f0756e695c06178b0	ykla	2026-12-07	008-4 T311 V75 第4章 80 题落账（五候选批 R1b0084V75C4；status=final；status_pre008 存原 final；supersedes 见 ok 文件）
+title	V13	258	3adccb386a6047bb887b8689837c27ca14ecb55cca06a8ae83f41964944c5370	ykla	2026-12-07	008-5 T311 V13 第2章 66 题落账（五候选 batch R22b0085V13C2；status=final；status_pre008 存原 final）（supersedes a0c1661c6d5f）
+title	V21	114	ac748de7baa2864286b6f7ca71e1883de366da7257671f3caeca15da49cbd514	ykla	2026-12-07	008-3 T311 第4—5章 18 题落账（五候选 batch dg3-V21C4/C5-20261207；status=final；status_pre008 存原 final；预检 4.2.1/4.2.3 避旧题同形、5.1.5 清形态尾簇；卷级 C8e 66/114=57.9pct；supersedes fd2fa5ae8898）
+title	V21	114	22c059ef3a1a6f493d87b280e4b2d5234e9ee1bd98b4f427aa573730d0683f3c	ykla	2026-12-07	008-3 T311 第4—5章 18 题落账（五候选 batch dg3-V21C4/C5-20261207；status=final；status_pre008 存原 final；预检 4.2.1/4.2.3 避旧题同形、5.1.5 清形态尾簇、4.2.5 避日期起头；卷级 C8e 66/114=57.9pct；supersedes fd2fa5ae8898）
+title	V75	579	d259ad36cf6ff73922b64ce234f363716e5352051fc14062a903cbfd54aed409	ykla	2026-12-07	008-4 T311 V75 第5章 46 题落账（五候选批 R1b0084V75C5；status=final；status_pre008 存原 final；supersedes 见 ok 文件）
+title	V13	258	4cbbf84f3f54dab7300603cb8145951c2755da99bd18c1d60f9d1d5d75f6c485	ykla	2026-12-07	008-5 T311 V13 第3章 60 题落账（五候选 batch R23b0085V13C3；status=final；status_pre008 存原 final）（supersedes 3adccb386a60）
+title	V15	114	6091a82f2c15ce770ee5a8e5060993ecbc786678cf35c37d666129bdcbed27eb	ykla	2026-12-07	T312 落盘订正（B3 缺字「谊」，4.7.3 协作情谊→协作传统；重签 title.ok／land.ok；supersedes f54d3f83）
+title	V13	258	2c8549b00c6beabf0652ff3050350db41e22a9fbd4a733089f2e7672d1cda4d0	ykla	2026-12-07	008-5 T311 V13 第4章 66 题落账（五候选 batch R24b0085V13C4；status=final；status_pre008 存原 final）（supersedes 4cbbf84f3f54）
+title	V22	150	56ab9eecefb587dd02a56d0788dc7d5f155510de2857764df87244769ca4c77e	ykla	2026-12-07	008-3 T311 V22 第1章 36 题落账（五候选 batch dg3-V22C1-20261207；status=final；status_pre008 存原 final；预检 3 题避日期起头 B2；8-12 字 20/36）
+title	V25	57	d968f7877dd9e37fa323ef393793be6da33572c801dccee3da16d856466c1de5	ykla	2026-12-07	008-5 T121 V25 整卷加 status_pre008 存原 final；第1章 status 置空待 T317（supersedes 549d64ce21ab）
+title	V25	57	163942045cdca119f58d7ec4e35e2401cd5406d38650879311ea3d696a36ff83	ykla	2026-12-07	008-5 T311 V25 第1章 15 题落账（五候选 batch R25b0085V25C1；status=final；status_pre008 存原 final）（supersedes d968f7877dd9）
+title	V75	579	056c30557c041ada025aa80208e5fd25a23a5980ae6da66d648383fa4b83d7b8	ykla	2026-12-07	008-4 T311 V75 第6章 56 题落账（五候选批 R1b0084V75C6；status=final；status_pre008 存原 final；supersedes 见 ok 文件）
+title	V25	57	9b29cc1b8bb3db93a8aa7d3aaec7bc4fe498ced9f33e0b8f2c1d0259e656b9ef	ykla	2026-12-07	008-5 T311 V25 第2章 12 题落账（五候选 batch R26b0085V25C2；status=final；status_pre008 存原 final）（supersedes 163942045cdc）
+title	V25	57	c996176f7b2b9f09e0d6d093eb82a40482757ecbad7841fa2c4e6096d152cb1d	ykla	2026-12-07	008-5 T311 V25 第3章 20 题落账（五候选 batch R27b0085V25C3；status=final；status_pre008 存原 final）（supersedes 9b29cc1b8bb3）
+title	V75	579	22ac564c8c0005ca687cc239c4b7b335d81ff31d6d0f1408ce72f81917e411af	ykla	2026-12-07	008-4 T311 V75 第7章 40 题落账（五候选批 R1b0084V75C7；status=final；status_pre008 存原 final；supersedes 见 ok 文件）
+title	V22	150	161dda42dd2d831a97348340567e82009d6532515400fb3d6e38f09c46fa4f05	ykla	2026-12-07	008-3 T311 V22 第2章 30 题落账（五候选 batch dg3-V22C2-20261207；status=final；status_pre008 存原 final；6 题改避旧题同形；8-12 字 15/30）
+title	V25	57	410786b362fd2456bb380d40dd4958497df49c25de961119c8404c1c13b86195	ykla	2026-12-07	008-5 T311 V25 第4章 10 题落账（五候选 batch R28b0085V25C4；status=final；status_pre008 存原 final）（supersedes c996176f7b2b）
+title	V22	150	e0c62e0cc6227fbbcc444ef36049fc2342010e0c628cc956cb0874809195f259	ykla	2026-12-07	008-3 T311 V22 第3章 36 题落账（五候选 batch dg3-V22C3-20261207；status=final；status_pre008 存原 final；8-12 字 18/36；无日期起头／旧题同形）
+title	V22	150	8ab4287f0985c13f073bbe65c9dfa1f5d9028d3c2a38dfb866b315774643915e	ykla	2026-12-07	008-3 T311 V22 第3章 36 题落账（五候选 batch dg3-V22C3-20261207；status=final；status_pre008 存原 final；8-12 字 18/36；无日期起头／旧题同形／ASCII 逗号）
+title	V18	608	7a51a722670c559bdb3f4fea16e9b41213ac21fe856eed1ac1569b087d7720ee	ykla	2026-12-07	008-2 T311 V18 第1章 42 题落账（五候选 R1b0082V18C1；加 status_pre008；含 B1 订正 1.3.4→渠道形态与反馈；supersedes a59fa012）
+title	V75	579	9d33f4f6c59a392ff0a6ce24bd68202767fdb3c1930fb38975c910aa3e331958	ykla	2026-12-07	008-4 T311 V75 第8章 24 题落账（五候选批 R1b0084V75C8；status=final；status_pre008 存原 final；supersedes 见 ok 文件）
+title	V22	150	9124903697947f6940bf7c11fca51fbdccf027e65fb9ddf7e571d71a749d24af	ykla	2026-12-07	008-3 T311 V22 第4—5章落账前段（batch dg3-V22C45）
+title	V35	156	6827dec828df9603bc10928a465e0f7cd48839211c83b4d961f6c2c3742df267	ykla	2026-12-07	008-5 T121 V35 整卷加 status_pre008 存原 final；第1章 status 置空待 T317（supersedes da9a3fc8d493）
+title	V35	156	9c64aa64d9a9e208509de85b4f76db739ca13f52491ffe165c31d1feeb062f07	ykla	2026-12-07	008-5 T311 V35 第1章 78 题落账（五候选 batch R29b0085V35C1；status=final；status_pre008 存原 final）（supersedes 6827dec828df）
+title	V22	150	2224c045d17f087a3fd4b76a8b6759bc114cf7b9108ea129cd36fb80cf4ec98b	ykla	2026-12-07	008-3 T311 V22 第5章 18 题落账（batch dg3-V22C45；status=final；status_pre008 存原 final；1 题改避旧题同形）
+title	V75	579	2c45e6e0985b8737992e55fea1d49f9bf6d96831a25ae44bcc5f5d929e4b957f	ykla	2026-12-07	008-4 T311 V75 第9章 70 题落账（五候选批 R1b0084V75C9；status=final；status_pre008 存原 final；supersedes 见 ok 文件）
+title	V35	156	6290cb159b7bf80a110491f324689630bf07aec0bfb6a3d56d366caf0be831c6	ykla	2026-12-07	008-5 T311 V35 第2章 12 题落账（五候选 batch R31b0085V35C2；status=final；status_pre008 存原 final）（supersedes 9c64aa64d9a9）
+title	V18	608	050e55632a5ed713da0f88620dcb9b03ded02791806387897657406e2e83e06b	ykla	2026-12-07	008-2 T311 V18 第2章 12 题落账（五候选 R1b0082V18C2；含 C8a 订正 2.2.3 闭环→成形；supersedes 7a51a722）
+title	V35	156	11a4f22b5374cd8b8ddd7cb4f72fe629cb975f826514d7aa8450ad8b4b1a5c23	ykla	2026-12-07	008-5 T311 V35 第2章 12 题落账（五候选 batch R31b0085V35C2；status=final；status_pre008 存原 final）（supersedes 6290cb159b7b）
+title	V75	579	27a548fb84c00b9f12499716bee8d6d453e2030787648606639b89740bc19af6	ykla	2026-12-07	008-4 T311 V75 第10章 63 题落账（五候选批 R1b0084V75C10；status=final；status_pre008 存原 final；supersedes 见 ok 文件）
+title	V35	156	8cb734228324121deb2fda72d0d3e57934e0f19db23b6ca5ace39bffcc925b1e	ykla	2026-12-07	008-5 T311 V35 第3章 66 题落账（五候选 batch R32b0085V35C3；status=final；status_pre008 存原 final）（supersedes 11a4f22b5374）
+title	V75	579	d6b9e39c35f242f6c41b90b724aa0a4f7ddf06c37b4a0cb10845fb8610f583b1	ykla	2026-12-07	008-4 T311 V75 第11章 40 题落账（五候选批 R1b0084V75C11；status=final；status_pre008 存原 final；supersedes 见 ok 文件）
+title	V75	579	f1b989ff85835ffa93b16a2143c17306bf6629976305fa5ddae1b46e31116a3e	ykla	2026-12-07	008-4 T311 V75 第12章 24 题落账（五候选批 R1b0084V75C12；status=final；status_pre008 存原 final；supersedes 见 ok 文件）
+title	V56	187	a4484d12d567a54eca6014e428de1cda6a0c6f09a12f119e07f34ee93fd8db20	ykla	2026-12-07	008-3 T311 V56 第1章 35 题落账（五候选 batch dg3-V56C1-20261207；status=final；status_pre008 存原 final；1.7.2 避依据尾簇）
+title	V50	103	6ac83d5ad85d90e750b174da3fe7c6bc93bd5bc8efedaa42c4753f5dc0fc407b	ykla	2026-12-07	008-5 T121 V50 整卷加 status_pre008 存原 final；第1章 status 置空待 T317（supersedes ac6827784f70）
+title	V50	103	18daff5292af4df61f21854d89d6aa3289101ab5f524c3c885b9659f4292647d	ykla	2026-12-07	008-5 T311 V50 第1章 25 题落账（五候选 batch R33b0085V50C1；status=final；status_pre008 存原 final）（supersedes 6ac83d5ad85d）
+title	V50	103	7b05ad8c2c5774298e295ad3cdd090072db6c973dd25336e5e41f3c9646df1e6	ykla	2026-12-07	008-5 T311 V50 第2章 18 题落账（五候选 batch R34b0085V50C2；status=final；status_pre008 存原 final）（supersedes 18daff5292af）
+title	V50	103	ce6e4f980fca705f30d5e379c4367a0dbf0b471bcbda12242a0a08a4448846a7	ykla	2026-12-07	008-5 T311 V50 第2章 18 题落账（五候选 batch R34b0085V50C2；status=final；status_pre008 存原 final）（supersedes 7b05ad8c2c57）
+title	V18	608	9889ca7337c5b32ca86ed2b529a91e0834640cc14d763eda353561d8c72b113e	ykla	2026-12-07	008-2 T311 V18 第3章 60 题落账（五候选 R1b0082V18C3；title→选中题、status=final；supersedes 050e5563）
+title	V56	187	0a347daa0ab98c75a6babab84abb8832a81b730ddd5ec418a67f13bcbbea97c3	ykla	2026-12-07	008-3 T311 V56 第2章 40 题落账（五候选 batch dg3-V56C2-20261207；status=final；status_pre008 存原 final；5 题避旧题同形、2 题避基线尾簇）
+title	V50	103	f3b8e9a02e72cab1b3bdb25facab1687a68e2d96ebbab877c39858930b6d9b06	ykla	2026-12-07	008-5 T311 V50 第3章 20 题落账（五候选 batch R35b0085V50C3；status=final；status_pre008 存原 final）（supersedes ce6e4f980fca）
+title	V50	103	7c72981967f7bee26f36a732307d2af3fa52027cf594c6e5e6a3fd462bc4e3f6	ykla	2026-12-07	008-5 T311 V50 第3章 20 题落账（五候选 batch R35b0085V50C3；status=final；status_pre008 存原 final）（supersedes f3b8e9a02e72）
+title	V56	187	843b97a495c7fe2903cb1844a3a40279c725fcf669ee12ac9e05d7d3a146e29c	ykla	2026-12-07	008-3 T311 V56 第3章 39 题落账（五候选 batch dg3-V56C3-20261207；status=final；status_pre008 存原 final；3 题避旧题同形、2 题避基线尾簇、3 题补≥13）
+title	V50	103	fc38d6f2dd1fd2e61892b20ec4a0b3127866d456b732775ada375d4353cc311c	ykla	2026-12-07	008-5 T311 V50 第3章 20 题落账（五候选 batch R35b0085V50C3；status=final；status_pre008 存原 final）（supersedes 7c72981967f7）
+title	V50	103	8a7699dd06702248eb5f28baa1708deb605b3422ed7832c890cae6efef248263	ykla	2026-12-07	008-5 T311 V50 第4章 18 题落账（五候选 batch R36b0085V50C4；status=final；status_pre008 存原 final）（supersedes fc38d6f2dd1f）
+title	V50	103	a1a229870fc388d52d47b40b02c841717abf0e6143be9cb228415563a2b30341	ykla	2026-12-07	008-5 T311 V50 第5章 22 题落账（五候选 batch R37b0085V50C5；status=final；status_pre008 存原 final）（supersedes 8a7699dd0670）
+title	V56	187	710683fd2efd2fe95b59f6da47af63f1f56eeff72703fb5451d5d6135fc12356	ykla	2026-12-07	008-3 T311 V56 第4章 35 题落账（batch dg3-V56C45-20261207；status=final；status_pre008 存原 final）
+title	V56	187	1aa12bd4e892e0111539adecb9946a66c2f5a981b35067a3cf6c6403f1654573	ykla	2026-12-07	008-3 T311 V56 第5章 38 题落账（batch dg3-V56C45-20261207；status=final；status_pre008 存原 final；1 题避发行尾簇）
+title	V18	608	72a7358f9e5e01638fbda233e2496c412a1d63c93214a86ab01286db599da335	ykla	2026-12-07	008-2 T311 V18 第4章上 4.1-4.6 共 38 题落账（五候选 R1b0082V18C4a；title→选中题、status=final；supersedes 9889ca73）
+title	V18	608	d41e5409e809daec51f473ad279649c133bd2514e1c086b840993a16390841ec	ykla	2026-12-07	008-2 T311 V18 第4章中 4.7-4.12 共 38 题落账（五候选 R1b0082V18C4b；title→选中题、status=final；supersedes 72a7358f）
+title	V65	278	6a38edacbf5120680e7b194a6f061f25812fc87d07a120345f4e9e42b2fcf1a6	ykla	2026-12-07	008-5 T121 V65 整卷加 status_pre008 存原 final；第1章 status 置空待 T317（supersedes c9a7773b892f）
+title	V65	278	87d85bf1161a4e8307aff10203ff7ca949a881e21bad07279f50a47e0fc7d7f8	ykla	2026-12-07	008-5 T311 V65 第1章 77 题落账（五候选 batch R38b0085V65C1；status=final；status_pre008 存原 final）（supersedes 6a38edacbf51）
+title	V18	608	49931d33bb7243107db7808579c33624c55848b7acb03ea9c7b7a3beaec6fd0f	ykla	2026-12-07	008-2 T311 V18 第4章下 4.13-4.18 共 37 题落账（五候选 R1b0082V18C4c；title→选中题、status=final；supersedes d41e5409）
+title	V18	608	a18f9a8ffba5f491001f06f1236e0ba27617437ffa4fdefba9baae8c10581d46	ykla	2026-12-07	008-2 T311 V18 第5章上 5.1-5.5 共 32 题落账（五候选 R1b0082V18C5a；title→选中题、status=final；supersedes 49931d33）
+title	V65	278	114b78ee95b34670443684b511bcddb34892a952d769b507b68fc6e4aee0fffb	ykla	2026-12-07	008-5 T311 V65 第2章 55 题落账（五候选 batch R39b0085V65C2；status=final；status_pre008 存原 final）（supersedes 87d85bf1161a）
+title	V40	468	330b2f51aa906214d89e6761867366dc4ef2eefcb3b2a2309b18f87f069eae55	ykla	2026-12-07	008-9 T311 V40 全卷 468 题落账（五候选 R1b0089V40）；status_pre008 存原 final；C8b 预检 47 处尾簇与形态改写后零超限；单评口径 008-9
+title	V16	240	f4746948eac26a15fc3fc97b75fbf743e02cdfb6b59c8509b5c2405f8f1fc8bc	ykla	2026-12-07	008-3 T311 V16 第1章 42 题落账（五候选 batch dg3-V16C1-20261207；status=final；status_pre008 存原 final；4 题避旧题同形）
+title	V18	608	2aa6a77113212ce3ca364d2eb07ae6cb45aff181e491ce2cf0f6b5db63691b39	ykla	2026-12-07	008-2 T311 V18 第5章中 5.6-5.10 共 30 题落账（五候选 R1b0082V18C5b；title→选中题、status=final；supersedes a18f9a8f）
+title	V16	240	9b16d221cafbc0b049334c323f11265e0fa99f920f40b24ec921c9cc149d180f	ykla	2026-12-07	008-3 T311 V16 第2章 60 题落账（五候选 batch dg3-V16C2-20261207；status=final；status_pre008 存原 final；卷级 8-12 37.3%）
+title	V65	278	97bf60c450dbd28bcf12c90f4bffadc73b01f1fd80625bbb37322dea3c33917c	ykla	2026-12-07	008-5 T311 V65 第3章 18 题落账（五候选 batch R40b0085V65C3；status=final；status_pre008 存原 final）（supersedes 114b78ee95b3）
+title	V16	240	88bc58c2dcdef20aa4ed1595f17161d4844374c6e2378121c79d4bb1e2434039	ykla	2026-12-07	008-3 T311 V16 第3章 66 题落账（五候选 batch dg3-V16C3-20261207；status=final；status_pre008 存原 final；6 题避旧题同形、13 题避尾簇；卷级 8-12 56.5%）
+title	V18	608	f7d8873d4a07192c2d6e6d31619b880949f9acbc31296b9ae7809c6a98c12938	ykla	2026-12-07	REVERT 008-2：V18 第1-5章 289 题打回并回退 pre-008 题（ykla 2026-12-07 判“长度雷同、语义不通”，全量复核后一并打回；ch4b/ch4c/ch5a/ch5b 落账行作废、ch5c 候选作废；ledger→f7d8873d）
+title	V16	240	fc5bde19ae91faad273fc4d02a9c30264585f25c39358af667db0f757816cc77	ykla	2026-12-07	008-3 T311 V16 第4章 24 题落账（batch dg3-V16C45-20261207；status=final；status_pre008 存原 final；5 题避旧题同形）
+title	V16	240	e82f0e47fba81a558a63381f905f3bb63c9a643c975e383afbd37bcebe581512	ykla	2026-12-07	008-3 T311 V16 第5章 18 题落账（batch dg3-V16C45-20261207；status=final；status_pre008 存原 final；1 题避日期起头、1 题避旧题同形）
+title	V16	240	e53cd38aa888fbe3f536a6936805f30312e6cbc7f43359447301be4fd59bd9db	ykla	2026-12-07	008-3 T311 V16 第6章 30 题落账（五候选 batch dg3-V16C6-20261207；status=final；status_pre008 存原 final；3 题避旧题同形、2 题避尾簇；V16 全卷 240 收官）
+title	V16	240	87f1039692b451f42671f837a68fee5bcc85b81e07abb5df18842695cabc7acd	ykla	2026-12-07	008-3 T311 V16 第6章 30 题落账（五候选 batch dg3-V16C6-20261207；status=final；status_pre008 存原 final；3 题避旧题同形、2 题避尾簇、1 题避专名 F2；V16 全卷 240 收官）
+title	V65	278	768eed0ecbd073890bede780f94ad0e75246c04784ddb55d2909e84becd312eb	ykla	2026-12-07	008-5 T311 V65 第4章 48 题落账（五候选 batch R41b0085V65C4；status=final；status_pre008 存原 final）（supersedes 97bf60c450db）
+title	V65	278	3da55217846a20bdb5d91ede58930969ac73994c91cf10d8ae5c15c2d1812771	ykla	2026-12-07	008-5 T311 V65 第5章 37 题落账（五候选 batch R42b0085V65C5；status=final；status_pre008 存原 final）（supersedes 768eed0ecbd0）
+title	V65	278	f0f82fd793431e406ed1a0f6983ff1b41c215a8ec225cf646fc8886843c94b53	ykla	2026-12-07	008-5 T311 V65 第6章 43 题落账（五候选 batch R43b0085V65C6；status=final；status_pre008 存原 final）（supersedes 3da55217846a）
+title	V10	280	14502b958fddb36d43280dbac48f2801ac2e8efe37d348d7f49b566a4478da53	ykla	2026-12-07	008-3 T311 V10 第1章 40 题落账（五候选 batch dg3-V10C1-20261207；status=final；status_pre008 存原 final；避如何式 B1、禁词 C7、过程尾簇）
+title	V20	114	4846b2f69626c308fd6797fd19611cbeaea52d6c0f2ce06bcf34c4f5301c1c2c	ykla	2026-12-07	008-4 T311 V20 第1章 48 题落账（五候选批 R1b0084V20C1；status=final；status_pre008 存原值）
+title	V10	280	3820d6ac28684d681b6605b5ea496bf7bbe06408586a842748d21e670c55799e	ykla	2026-12-07	008-3 T311 V10 第2章 50 题落账（五候选 batch dg3-V10C2-20261207；status=final；status_pre008 存原 final；长度配比 8-12 约 54%；避动词起首 B1）
+title	V20	114	460f996153cd6337eae0a67d4251712d7383ed378af5662f99b1fe20779cca5d	ykla	2026-12-07	008-4 T311 V20 第2章 24 题落账（五候选批 R1b0084V20C2；status=final；status_pre008 存原值）
+title	V20	114	14303c6995814da09ce0a7d4bcb458ef992b4994f9f117ca135836b10c337f65	ykla	2026-12-07	008-4 T311 V20 第3章 42 题落账（五候选批 R1b0084V20C3；status=final；status_pre008 存原值）
+title	V68	560	ab1d80ffbc499cf67d7f4bf1165343eda09af47328d4f42554f613c34a795f5f	ykla	2026-12-07	008-5 T121 V68 整卷加 status_pre008 存原 final；第1章 status 置空待 T317（supersedes d0920b0dab2c）
+title	V68	560	b348fb589e44e85d271844cb9820fa8065f004fff98bd8cf662f14ccf1f4c7e8	ykla	2026-12-07	008-5 T311 V68 第1章 30 题落账（五候选 batch R44b0085V68C1；status=final；status_pre008 存原 final）（supersedes ab1d80ffbc49）
+title	V18	608	c8f7a9de4ee2eafe7573f1658e088e46410289bda8e889b4598e59bc2b6a5e7d	ykla	2026-12-07	008-2 T311 r2 V18 第1章 42 题落账（新风格批 R2b0082V18C1；均值 12.0、长度种类 8；1.5.1 B3 订正为“术语更替的反乌托邦之喻”；supersedes f7d8873d）
+title	V68	560	ca202fc5da3b14da513d68c5cf05daf51352a4bc139ab05a0addb13d6a52ebe0	ykla	2026-12-07	008-5 T311 V68 第2章 45 题落账（五候选 batch R45b0085V68C2；status=final；status_pre008 存原 final）（supersedes b348fb589e44）
+title	V30	208	4dc916bdce6b9d989fd2dc7a7319ae4647eee48fc6f35a235f27a919b109bd78	ykla	2026-12-07	008-4 T311 V30 第1章 16 题落账（五候选批 R1b0084V30C1；status=final；status_pre008 存原值）
+title	V30	208	15ae27fd75c0dc129e8a1ccaad6bca8a7d569b4f3f75978b0bb1681b55e90a18	ykla	2026-12-07	008-4 T311 V30 第2章 16 题落账（五候选批 R1b0084V30C2；status=final；status_pre008 存原值）
+title	V30	208	5a52865706ad7deceaa88e23cad02f2c9661866fd4d8f7f5e2c7417eec8de039	ykla	2026-12-07	008-4 T311 V30 第4章 16 题落账（五候选批 R1b0084V30C4；status=final；status_pre008 存原值）
+title	V10	280	e0dfbd4913f236b4f90ad99436e0ca3dc957d6530568a7171ad6e6ef625deba4	ykla	2026-12-07	008-3 T311 V10 第3章 55 题落账（五候选 batch dg3-V10C3-20261207；status=final；status_pre008 存原 final；长度配比 8-12 约 55%；多轮避旧题同形与尾簇）
+title	V68	560	d371a9ee97bca2a4802e2b6f45e03eb3902d50eda23d66a47ca8ab74649807d4	ykla	2026-12-07	008-5 T311 V68 第3章 25 题落账（五候选 batch R46b0085V68C3；status=final；status_pre008 存原 final）（supersedes ca202fc5da3b）
+title	V30	208	ffedbcd61cfb99e2251a9722859821f1333e2d603138662cdfbefcd286b5a932	ykla	2026-12-07	008-4 T311 V30 第3章 16 题落账（五候选批 R1b0084V30C3；status=final；status_pre008 存原值）
+title	V30	208	bfe22c4651299012ea4f7610ec0b9656ad5a27fad0574a493ee4b3659c9fb7c0	ykla	2026-12-07	008-4 T311 V30 第5章 16 题落账（五候选批 R1b0084V30C5；status=final；status_pre008 存原值）
+title	V30	208	f8c9926eaa9b32b413fb50124699930b1f56bf8656031bf296404a671989b222	ykla	2026-12-07	008-4 T311 V30 第6章 16 题落账（五候选批 R1b0084V30C6；status=final；status_pre008 存原值）
+title	V30	208	4ab89560deb321bfe8ac840cd7822471ab11470596bcff846dfe76eee0836ce4	ykla	2026-12-07	008-4 T311 V30 第7章 16 题落账（五候选批 R1b0084V30C7；status=final；status_pre008 存原值）
+title	V30	208	03a2e476ef98b1126aac8471daf7334776d3412253bbcd6b881acc6a60797bf2	ykla	2026-12-07	008-4 T311 V30 第8章 16 题落账（五候选批 R1b0084V30C8；status=final；status_pre008 存原值）
+title	V30	208	e8d6856277c6ebe20696d43b1c9f73ad7b35b9a7ebaf42e1fe560aac07b1ed42	ykla	2026-12-07	008-4 T311 V30 第9章 16 题落账（五候选批 R1b0084V30C9；status=final；status_pre008 存原值）
+title	V68	560	2850df39b782c872e57acf18909c34b2c943b35a8be03683d5f79d30a5413d40	ykla	2026-12-07	008-5 T311 V68 第4章 65 题落账（五候选 batch R47b0085V68C4；status=final；status_pre008 存原 final）（supersedes d371a9ee97bc）
+title	V18	608	050cf62a1865611df2ebe829df4595df4aa3b50368f32bad27be895ef3467d9e	ykla	2026-12-07	008-2 T311 r2 V18 第2章 12 题落账（新风格批 R2b0082V18C2；supersedes c8f7a9de）
+title	V30	208	e5f84de6e96b462ab447cf1433bdff85139dffb28fd5d6d61a025ea6df36eb8a	ykla	2026-12-07	008-4 T311 V30 第10章 16 题落账（五候选批 R1b0084V30C10；status=final；status_pre008 存原值）
+title	V30	208	08115335ac0a779714bca3e1e52f34093a403d59510e492a618412513566ce0a	ykla	2026-12-07	008-4 T311 V30 第11章 16 题落账（五候选批 R1b0084V30C11；status=final；status_pre008 存原值）
+title	V30	208	89d3bd351fceb5d1d42573e7336d173a76be241ce3202a5fa4ac42f0934941cd	ykla	2026-12-07	008-4 T311 V30 第12章 16 题落账（五候选批 R1b0084V30C12；status=final；status_pre008 存原值）
+title	V30	208	dfd046d73715520830aad24238adaeb2f1f4a6672ebb3b392ddc4aa27b3f2629	ykla	2026-12-07	008-4 T311 V30 第13章 16 题落账（五候选批 R1b0084V30C13；status=final；status_pre008 存原值）
+title	V10	280	1fab570e409dfcef992e6e7d4075bbf529020f5a0b7e67832c6f6c499870b9b0	ykla	2026-12-07	008-3 T311 V10 第4章 55 题落账（五候选 batch dg3-V10C4-20261207；status=final；status_pre008 存原 final；全量新拟、长度配比 8-12 约 56%、散 5 处尾簇）
+title	V44	360	ca5536346c9996efc40eb489974ef4f4a0eaf921aa1aa79c3c5a19f43b3858f0	ykla	2026-12-07	008-4 T311 V44 第1章 45 题落账（五候选批 R1b0084V44C1；status=final；status_pre008 存原值）
+title	V18	608	f59a4c070376c167ac837131d2732abe4a11117d31f322069946bf5c11e00cde	ykla	2026-12-07	008-2 T311 r2 V18 第3章 60 题落账（新风格批 R2b0082V18C3a／C3b；supersedes 050cf62a）
+title	V10	280	5d1f1c0acc2d9cc2b285e3271de6863e6918c45f1388b8037be9b8c306a5ec19	ykla	2026-12-07	008-3 T311 V10 第5章 40 题落账（五候选 batch dg3-V10C5-20261207；status=final；status_pre008 存原 final；全量新拟、8-12 约 55%、多轮散尾簇）
+title	V44	360	c79f241499a309bdf7b7fe33a5fa305e75b0212611bef383e27852250776572a	ykla	2026-12-07	008-4 T311 V44 第2章 50 题落账（五候选批 R1b0084V44C2；status=final；status_pre008 存原值）
+title	V44	360	fe7bc718e12173239e726bd55f10b6e78a99f054fd57fab2a5cd844f91203fdd	ykla	2026-12-07	008-4 T311 V44 第3章 55 题落账（五候选批 R1b0084V44C3；status=final；status_pre008 存原值）
+title	V44	360	ad027bf381a4c01dfbb0412a5170f7ae66c6b2a168d1c69afd1f8946083708ba	ykla	2026-12-07	008-4 T311 V44 第4章 65 题落账（五候选批 R1b0084V44C4；status=final；status_pre008 存原值）
+title	V68	560	08ff084fa9165cf47b159e0262537db5e2a61b2fa36a370592132d28328f75f4	ykla	2026-12-07	008-5 T311 V68 第5章 40 题落账（五候选 batch R48b0085V68C5；status=final；status_pre008 存原 final）（supersedes 2850df39b782）
+title	V44	360	9934bde96f25548dbd4b88000dcb06e02ff45cf09b9f8cdd6416e99a30b94be3	ykla	2026-12-07	008-4 T311 V44 第5章 50 题落账（五候选批 R1b0084V44C5；status=final；status_pre008 存原值）
+title	V10	280	057365e1369dfe5bee2a25237288083267e375b89c3b0a34597afb4c81326070	ykla	2026-12-07	008-3 T311 V10 第6章 40 题落账（五候选 batch dg3-V10C6-20261207；status=final；status_pre008 存原 final；全量新拟、8-12 约 60%、多轮散尾簇；V10 全卷 280 收官）
+title	V18	608	2d2d5b635e997601c9cf393f62a65ed64c40c4db7a37dffb9c027a0103d5ca31	ykla	2026-12-07	008-2 T311 r2 V18 第4章上 4.1-4.6 共 38 题落账（新风格批 R2b0082V18C4a；4.6.2 B3 订正为“测试套件入树之争的起因”；supersedes f59a4c07）
+title	V44	360	fca9058a0d70f38ed017f5bb58b73efa9c3f275c277c68ac25ad45f85c069692	ykla	2026-12-07	008-4 T311 V44 第6章 45 题落账（五候选批 R1b0084V44C6；status=final；status_pre008 存原值）
+title	V44	360	10d45cc5167436e5ef5180b9f6c8bffcccf4234a5361045eeddab3c009dcc66e	ykla	2026-12-07	008-4 T311 V44 第7章 50 题落账（五候选批 R1b0084V44C7；status=final；status_pre008 存原值）
+title	V68	560	c2b41b45ae0cc1c7489ea73b658d14af003a1e8da602da9cc2a23ff8a7800ce1	ykla	2026-12-07	008-5 T311 V68 第6章 15 题落账（五候选 batch R49b0085V68C6；status=final；status_pre008 存原 final）（supersedes 4fd8e2716c4c）
+title	V68	560	655873756d3d1a5d2f1f752a636b0efe5ef9d56e84e25b7ae676d9ddd6cbc02d	ykla	2026-12-07	008-5 T311 V68 第7章 35 题落账（五候选 batch R50b0085V68C7；status=final；status_pre008 存原 final）（supersedes c2b41b45ae0c）
+title	V47	132	208d70fa11114f8ceebe75cd145663e0dd52c88f7222b055be7c5d10de1803d7	ykla	2026-12-07	008-4 T311 V47 第1章 15 题落账（五候选批 R1b0084V47C1；status=final；status_pre008 存原值）
+title	V47	132	2f5cf9dcbbc952266c116b06b4b7e240d0dc93488786395383554254a58ea15a	ykla	2026-12-07	008-4 T311 V47 第2章 21 题落账（五候选批 R1b0084V47C2；status=final；status_pre008 存原值）
+title	V47	132	9117fadcafe4eebbfe0cb1dfee59071a6c9107efcfa1ff89f34652b415fb909d	ykla	2026-12-07	008-4 T311 V47 第3章 24 题落账（五候选批 R1b0084V47C3；status=final；status_pre008 存原值）
+title	V47	132	00a7bf84d81176a2e4e350768f0b99a5b65bc49db7c1edd82aa3541b684ac685	ykla	2026-12-07	008-4 T311 V47 第4章 21 题落账（五候选批 R1b0084V47C4；status=final；status_pre008 存原值）
+title	V47	132	26c60cde56e83477781702f4572e9150df7208a2b2ad8305395f20cc963e949f	ykla	2026-12-07	008-4 T311 V47 第5章 21 题落账（五候选批 R1b0084V47C5；status=final；status_pre008 存原值）
+title	V47	132	0a1c63cdc23ab8b5c864f28199582d8a8db2fd9638003af98b9fe4a26fdf3eef	ykla	2026-12-07	008-4 T311 V47 第6章 6 题落账（五候选批 R1b0084V47C6；status=final；status_pre008 存原值）
+title	V47	132	d3de330f2965b9bc936a606f04d93ca27c304a9e719bf07332796a9e2af8516d	ykla	2026-12-07	008-4 T311 V47 第7章 24 题落账（五候选批 R1b0084V47C7；status=final；status_pre008 存原值）
+title	V18	608	147f35c677f81eb9e3312264e83bf332da82a081f95c47bcfb62f6b06b2317d0	ykla	2026-12-08	008-2 T311 r2 V18 第4章中 4.7-4.12 共 38 题落账（新风格批 R2b0082V18C4b；supersedes 2d2d5b63）
+title	V68	560	1011eef6b9ccd31633e7b527a6d25d55fb20a4e0f4112e704c9172be37974ba6	ykla	2026-12-07	008-5 T311 V68 第8章 35 题落账（五候选 batch R51b0085V68C8；status=final；status_pre008 存原 final）（supersedes 655873756d3d）
+title	V08	340	c836fc5d11a4d09145eca8e2553f7e41767be51ec2b5bf17308f75af908dfb10	ykla	2026-12-07	008-3 T311 V08 第1章 30 题落账（五候选 batch dg3-V08C1-20261207；status=final；status_pre008 存原 final；8-12 约 60%）
+title	V48	271	1da9d72b3f3d969073d9ffd0dbe741bd51576ac84b549dd33b7bd03457dfca7d	ykla	2026-12-07	008-4 T311 V48 第1章 48 题落账（五候选批 R1b0084V48C1；status=final；status_pre008 存原值）
+title	V18	608	09a35c405cc7a567e9520663723de364e016315cb6eba9490a2555ff872c999d	ykla	2026-12-08	008-2 T311 r2 V18 第4章下 4.13-4.18 共 37 题落账（新风格批 R2b0082V18C4c；第4章 113 全数完成；supersedes 147f35c6）
+title	V68	560	abd9afe01def30bbda02e75560d7dd4208dc9633d97073cf6202ae0d0f2345ee	ykla	2026-12-07	008-5 T311 V68 第9章 25 题落账（五候选 batch R52b0085V68C9；status=final；status_pre008 存原 final）（supersedes 1011eef6b9cc）
+title	V48	271	eb3cdda9e02dbf1ee0fd5ecde9da015885b91158c9561eb667d4860707451faa	ykla	2026-12-07	008-4 T311 V48 第2章 36 题落账（五候选批 R1b0084V48C2；status=final；status_pre008 存原值）
+title	V08	340	9ed1e777931b33201b4ea6a7d48fcc26680ba030a95e99486d8ce2af2d3a6e1d	ykla	2026-12-07	008-3 T311 V08 第2章 30 题落账（五候选 batch dg3-V08C2-20261207；status=final；status_pre008 存原 final）
+title	V68	560	360ad881ea2c56ccc8805319af293a6dbab59e9375be15cdedf99f8bc18fb1c2	ykla	2026-12-07	008-5 T311 V68 第10章 40 题落账（五候选 batch R53b0085V68C10；status=final；status_pre008 存原 final）（supersedes abd9afe01def）
+title	V48	271	a292a42fc54ccae06b0aeafa088ce76ada4688b1a1d0e131a8aaa6c3ac0f5534	ykla	2026-12-07	008-4 T311 V48 第3章 36 题落账（五候选批 R1b0084V48C3；status=final；status_pre008 存原值）
+title	V48	271	ddcba4fb8bb9e9554ea0b8a8e5390f39250948d537786bcc7d7bb0da03cd2acd	ykla	2026-12-07	008-4 T311 V48 第4章 44 题落账（五候选批 R1b0084V48C4；status=final；status_pre008 存原值）
+title	V18	608	bb7adf6dda4ec4cc5ebe2fd098420722c2aaf0298d3a7aef5d7dc769d713c1e9	ykla	2026-12-08	008-2 T311 r2 V18 第5章上 5.1-5.5 共 32 题落账（新风格批 R2b0082V18C5a；5.2.4 B3 订正为“强制力的实施细则与边界”；supersedes 09a35c40）
+title	V48	271	e2e9684773b8b319e77d34533ce6453f16703a823badfdd14454811a63ff4e11	ykla	2026-12-07	008-4 T311 V48 第5章 32 题落账（五候选批 R1b0084V48C5；status=final；status_pre008 存原值）
+title	V48	271	5843ecb268c4dbfba51f37f27a5d3b90d4bc89d02761ec003fb239345be132e5	ykla	2026-12-07	008-4 T311 V48 第6章 31 题落账（五候选批 R1b0084V48C6；status=final；status_pre008 存原值）
+title	V48	271	eb3f0bb64dbf8ce1cab6d9352aae90a1c119130d1520949b53d3941975c51087	ykla	2026-12-07	008-4 T311 V48 第7章 44 题落账（五候选批 R1b0084V48C7；status=final；status_pre008 存原值）
+title	V68	560	727f64f05be3fc27186a59c15ac1802635a9a59d89b0d3cca3ca94084207998a	ykla	2026-12-07	008-5 T311 V68 第11章 40 题落账（五候选 batch R54b0085V68C11；status=final；status_pre008 存原 final）（supersedes 360ad881ea2c）
+title	V68	560	04dadc6497628b280c4e1cbb62d29baafaffa06dec0bf80203d2bc026e43276a	ykla	2026-12-07	008-5 T311 V68 第12章 10 题落账（五候选 batch R55b0085V68C12；status=final；status_pre008 存原 final）（supersedes 727f64f05be3）
+title	V08	340	b67cfee0005523c853f3deaadcc36956ebdfac772dfb73207fb68eceee2471f4	ykla	2026-12-07	008-3 T311 V08 第3章 30 题落账（五候选 batch dg3-V08C3-20261207；status=final；status_pre008 存原 final；全量新拟、8-12 约 50%）
+title	V68	560	0cb14bc8104396052eef0ce50e55037f86f456e9951fd8a4055d39ac7634b4ae	ykla	2026-12-07	008-5 T311 V68 第13章 20 题落账（五候选 batch R56b0085V68C13；status=final；status_pre008 存原 final）（supersedes 04dadc649762）
+title	V18	608	aabb7597bf3c003ee3ca9ba6b538161f60d832d3bb69ecaa884360ce51068c34	ykla	2026-12-08	008-2 T311 r2 V18 第5章中 5.6-5.10 共 30 题落账（新风格批 R2b0082V18C5b；supersedes bb7adf6d）
+title	V66	236	ca681322b384c867dc232b4efe3f50b324e20973d831532727fc3162baddf058	ykla	2026-12-07	008-4 T311 V66 第1章 40 题落账（五候选批 R1b0084V66C1；status=final；status_pre008 存原值）
+title	V66	236	dd7f270ad233e43e22b1e324882821b46ff8a043e0845c2852a88f08b4d85449	ykla	2026-12-07	008-4 T311 V66 第2章 43 题落账（五候选批 R1b0084V66C2；status=final；status_pre008 存原值）
+title	V66	236	6ee434eaddf5313e8d140c4db874d760f92f7780e314aa4663a7759586322ea6	ykla	2026-12-07	008-4 T311 V66 第3章 34 题落账（五候选批 R1b0084V66C3；status=final；status_pre008 存原值）
+title	V66	236	61a3f5f01036e1ea66510e43c9d1b6ad60ec0017f7425762332b81fefe432ba1	ykla	2026-12-07	008-4 T311 V66 第4章 33 题落账（五候选批 R1b0084V66C4；status=final；status_pre008 存原值）
+title	V18	608	2ccb596acb5f868b07bf2749a530d9e78ac82076281879201047b3e1d9130d06	ykla	2026-12-08	008-2 T311 r2 V18 第5章下 5.11-5.14 共 40 题落账（新风格批 R2b0082V18C5c；supersedes aabb7597）
+title	V66	236	d679ea956971f79dd4a89e10421c610d6c640648b07d3bda8f9d9a3d5e89bc88	ykla	2026-12-07	008-4 T311 V66 第5章 33 题落账（五候选批 R1b0084V66C5；status=final；status_pre008 存原值）
+title	V66	236	dc5592ce631c832fb501ceb1d1023e948f28b532cbe1850bfcec0fde17b1ba49	ykla	2026-12-07	008-4 T311 V66 第6章 23 题落账（五候选批 R1b0084V66C6；status=final；status_pre008 存原值）
+title	V66	236	d390946fd96b127f281feaa2670e14bb149981182f079f99ea8ed01616593f28	ykla	2026-12-07	008-4 T311 V66 第7章 30 题落账（五候选批 R1b0084V66C7；status=final；status_pre008 存原值）
+title	V68	560	f59313685b0ee651c3d1105baa8e17e6b7321a1a8d012b5b786b3171c5cd3a44	ykla	2026-12-07	008-5 T311 V68 第14章 30 题落账（五候选 batch R57b0085V68C14；status=final；status_pre008 存原 final）（supersedes 0cb14bc81043）
+title	V68	560	31975e2eb3b8d2fbfcce5473821955218c4fa34a4849e93178025eeaa0832209	ykla	2026-12-07	008-5 T311 V68 第15章 25 题落账（五候选 batch R58b0085V68C15；status=final；status_pre008 存原 final）（supersedes f59313685b0e）
+title	V08	340	7df367c0e9c00598655aaae2c10db004710855e425b5c523d8c91b5be3713767	ykla	2026-12-07	008-3 T311 V08 第4章 35 题落账（五候选 batch dg3-V08C4；status=final；status_pre008 存原 final；全量新拟、多轮散尾簇）
+title	V18	608	827b7e99fb6dce9629167e1abe6b2d75aacb8c55df8232b893292123fa6e9a86	ykla	2026-12-08	008-2 T311 r2 V18 第5章 5.15-5.18 共 28 题落账（新风格批 R2b0082V18C5d；第5章 130 全数完成；supersedes 2ccb596a）
+title	V68	560	ff95a5ac46804680250c8c6c70c8cdcc29a612fbe2b9863be79f982ec1347095	ykla	2026-12-07	008-5 T311 V68 第16章 55 题落账（五候选 batch R59b0085V68C16；status=final；status_pre008 存原 final）（supersedes 31975e2eb3b8）
+title	V68	560	477411acb18b94d47bab27708ee6d61e9fee86c445fb391329702b4e1edc7844	ykla	2026-12-07	008-5 T311 V68 第17章 25 题落账（五候选 batch R60b0085V68C17；status=final；status_pre008 存原 final）（supersedes ff95a5ac4680）
+title	V08	340	d048559063d038b176c56d48be640776bbb0b3b1d5cf93611dcd7e4c5a6d5824	ykla	2026-12-07	008-3 T311 V08 第5章 10 题落账（batch dg3-V08C5；status=final；status_pre008 存原 final；终修尾簇）
+title	V18	608	09ff7b21b5c8ce842f4965df446cc0af1f29ad87c3096c28d09655c27f93601d	ykla	2026-12-08	008-2 T311 r2 V18 第6章上 6.1-6.4 共 24 题落账（新风格批 R2b0082V18C6a；6.4.4 C8a 订正为“新旧词汇对照表的文本形态”；supersedes 827b7e99）
+title	V08	340	4c2a8849cd555112d43a465f1faaa6637fd2f5aea3d226bc4d8902574ddbbcfa	ykla	2026-12-07	008-3 T311 V08 第6章 30 题落账（五候选 batch dg3-V08C6-20261207；status=final；status_pre008 存原 final；全量新拟、8-12 约 53%、多轮换尾散簇）
+title	V18	608	7bd6633b85632ea243190e5301a58e124223f6030200d38ef322b79ebcfb314a	ykla	2026-12-08	008-2 T311 r2 V18 第6章中 6.5-6.9 共 30 题落账（新风格批 R2b0082V18C6b；6.6.2 B3 订正为“类型系统唯一性主张的论据”；supersedes 09ff7b21）
+title	V08	340	df10ca430470b379a9dd95320909eb642aff99dcafe7b6e42172201ed9df075f	ykla	2026-12-07	008-3 T311 V08 第7章 30 题落账（五候选 batch dg3-V08C7-20261207；status=final；status_pre008 存原 final；多轮换尾散簇）
+title	V08	340	fc8d6e178eb38e76ef0b49868a47db7961a282f6d9e10330a51ca8eb04ca8fc5	ykla	2026-12-07	008-3 T311 V08 第8章 55 题落账（batch dg3-V08C8；status=final；status_pre008 存原 final；终散层级簇）
+title	V18	608	251e51447b079713c626691fc81e98b24f042f6b539312ff742c37708d279856	ykla	2026-12-08	008-2 T311 r2 V18 第6章 6.10-6.14 共 31 题落账（新风格批 R2b0082V18C6c；6.13.3 C8a 订正为“词汇动词化改造的补丁形态”；supersedes 7bd6633b）
+title	V08	340	f23df77f57a6ae21bf57f1e388ab214a30165c22a4f36f820eedf49cb4249cd5	ykla	2026-12-07	008-3 T311 V08 第9章 30 题落账（五候选 batch dg3-V08C9-20261207；status=final；status_pre008 存原 final；2 题避旧题同形、3 处散尾簇）
+title	V08	340	e0ec72ea07479ff510aca0e1ba777972b5959ee5f7aed692986faff8cfc7704e	ykla	2026-12-07	008-3 T311 V08 第10章 30 题落账（batch dg3-V08C10；status=final；status_pre008 存原 final；终散机制簇）
+title	V18	608	0125816ede2d24d963993f9f975fb78b9f4071ef2247100f1d0287d3ffeac62d	ykla	2026-12-08	008-2 T311 r2 V18 第6章 6.15-6.18 共 24 题落账（新风格批 R2b0082V18C6d；第6章 109 全数完成；supersedes 251e5144）
+title	V08	340	d014254e25ea1ae057c61b54fd9e8e2b783e3a5561a704d300e3748d1abd0a09	ykla	2026-12-07	008-3 T311 V08 第11章 30 题落账（batch dg3-V08C11；status=final；status_pre008 存原 final；避 C7 禁词）
+title	V18	608	2183dfb5e755853e0fedd96d1db502d5c369e97e3dd9d91ae55048be3d2467ec	ykla	2026-12-08	008-2 T311 r2 V18 第7章上 7.1-7.3 共 20 题落账（新风格批 R2b0082V18C7a；supersedes 0125816e）
+title	V75	579	6c8667f163fa2e4c158d2ceac2249b2d43d1c2cf07629b4362bbe016caeb6ed0	ykla	2026-12-08	008-4 T311 V75 尾簇收口：注销 exempt 注册行前调整 4 题（边界×3→划界/界说/所及、前提×1→条件），C8b 回归默认上限 3
+title	V18	608	cff5c9b41b1178d3d578810c7f4c172e09eef1c72b5f57d114eeac2944a0ddd6	ykla	2026-12-08	008-2 T311 r2 V18 第7章 7.4-7.6 共 24 题落账（新风格批 R2b0082V18C7b；三处 B3 订正；supersedes 2183dfb5）
+title	V64	590	21353c28061e46eb630d28bc928d2f2f8eab713a0bd0e40f14beecca94e03d6f	ykla	2026-12-07	008-3 T311 V64 第1章 70 题落账（batch dg3-V64C1；status=final；status_pre008 存原 final；终散经过簇）
+title	V18	608	de218578bab30791428428b079c3bc9d75db90cdf99ce1da974714aa911065b0	ykla	2026-12-08	008-2 T311 r2 V18 第7章 7.7-7.10 共 25 题落账（新风格批 R2b0082V18C7c；supersedes cff5c9b4）
+title	V64	590	7c778690233ae367dd89d9658b50818466144ffa27bf6eeabf8073d082bd0695	ykla	2026-12-07	008-3 T311 V64 第2章 70 题落账（batch dg3-V64C2；status=final；status_pre008 存原 final；终散职能簇）
+title	V18	608	83512e44b84ad657f5d72199984d1b2bad7ce0f8025ca5794077ed0ccd8c36e8	ykla	2026-12-08	008-2 T311 r2 V18 第7章 7.11-7.14 共 25 题落账（新风格批 R2b0082V18C7d；supersedes de218578）
+title	V64	590	d4cd870b0e1e8d9eb5a756bab78759e10d36e0ec5567790d872821f8f867dde7	ykla	2026-12-07	008-3 T311 V64 第3章：U-16 判读落账（24 改／36 维持，batch dg3-V64C3-20261207；status=final；status_pre008 存原 final）
+title	V64	590	1eaab260fb384db5cb0dbc79b9b0fa597a526e761d229a263a92fb19e18c6303	ykla	2026-12-07	008-3 T311 V64 第4章：U-16 判读落账（29 改／41 维持，batch dg3-V64C4-20261207；status=final；status_pre008 存原 final）
+title	V64	590	aa99b929bf4412971ac698e0a7ddbf76d61cfc5a8dea06c00f84cc1095d49d14	ykla	2026-12-07	008-3 T311 V64 第5章：U-16 判读落账（25 改／35 维持；status=final；status_pre008 存原 final；终散三簇）
+title	V18	608	f7d8873d4a07192c2d6e6d31619b880949f9acbc31296b9ae7809c6a98c12938	ykla	2026-12-08	REVERT 008-2 r2：V18 全卷 550 题回退 pre-008 原题（ykla 2026-12-08 判“不如最开始、不通顺、字数几乎一样”，并指示学习第1卷前3章语感；ledger→f7d8873d）
+title	V64	590	6abfd7a1eca22f65cb3c2dd7bde38b26c0426f2ec27c3ab3d55ef8cb5e51f35f	ykla	2026-12-07	008-3 T311 V64 第6章：U-16 判读落账（31 改／34 维持；status=final；status_pre008 存原 final；终散判读簇）
+title	V18	608	641203f362853cfcc569c40796b2c1bd77720ce49bafd600e89f3bb2d5897b6b	ykla	2026-12-08	008-2 T311 r3 V18 第1章 1.1-1.2 共 12 题落账（学 V01 ch1-3 语感批 R3b0082V18C1a；supersedes f7d8873d）
+title	V64	590	b45ea23c438d3abb1231dac4e9ae6a15d6c3e9ee1f1bb5e122da482f375acf8c	ykla	2026-12-07	008-3 T311 V64 第7章：U-16 判读落账（66 改／4 维持，batch dg3-V64C7-20261207；status=final；status_pre008 存原 final；多轮换尾散簇）
+title	V18	608	c1d3708599e5c679265e4a237f3e4517b0eb15fb27a4b7d2245be6cbe1875861	ykla	2026-12-08	008-2 T311 r3 V18 第1章 1.3-1.4 共 12 题落账（学 V01 ch1-3 语感批 R3b0082V18C1b；supersedes 641203f3）
+title	V18	608	8322fad7ef5a82ea9710cf3cbc0a7935bd3fe2fae2b10bcbb6012b34e8bb722e	ykla	2026-12-08	008-2 T311 r3 V18 第1章 1.5-1.6 共 12 题落账（学 V01 语感批 R3b0082V18C1c；1.5.1 B3 订正为“反乌托邦之喻与术语更替之争”；supersedes 5f998fcf）
+title	V64	590	5a1ba01ffbc5221a05e0d8461c8552570cd6c986993ba5d8525bc98ea7aba02f	ykla	2026-12-07	008-3 T311 V64 第8章：U-16 判读落账（65 改，batch dg3-V64C8-20261207；status=final；status_pre008 存原 final；13 簇逐一换尾）
+title	V18	608	f13add488f80767b9ab1a3601d1c1e3f19f0be1ca4c5930c6d4b47e32c5eb434	ykla	2026-12-08	008-2 T311 r3 V18 第1章 1.7 共 6 题落账（学 V01 ch1-3 语感批 R3b0082V18C1d；第1章 42 全数完成；supersedes 8322fad7）
+title	V64	590	e726a45637dc2169c7c9cdaa475f29de72ab51dfbbc2f126d5ce79067f1388d5	ykla	2026-12-07	008-3 T311 V64 第9章：U-16 判读落账（60 改；status=final；status_pre008 存原 final；避 C8a 空转词；V64 全卷 590 收官）
+title	V21	114	48b7b60033480fccf5959fd8e24aa6aa446f241f6445115fa493a05f1d5bef24	ykla	2026-12-08	008-3 T121 补齐 status_pre008 列（存原 final，对齐 FR-030 与 008-5 V04 口径）；entries 不变（supersedes 22c059ef3a1a）
+title	V22	150	abb57e174e77310d977de8bde2ad9e1f93061e58ea86129f0cc51ceee6e67cbd	ykla	2026-12-08	008-3 T121 补齐 status_pre008 列（存原 final，对齐 FR-030 与 008-5 V04 口径）；entries 不变（supersedes 2224c045d17f）
+title	V56	187	8d37923168a00704ba9727de45714eda55ae0dc17dc5e17dd660eff884c338d6	ykla	2026-12-08	008-3 T121 补齐 status_pre008 列（存原 final，对齐 FR-030 与 008-5 V04 口径）；entries 不变（supersedes 1aa12bd4e892）
+title	V16	240	ff70eb29dccb52d4b9bb1792a68eb9792ee3241a49394323c091b2e993aa8993	ykla	2026-12-08	008-3 T121 补齐 status_pre008 列（存原 final，对齐 FR-030 与 008-5 V04 口径）；entries 不变（supersedes 87f1039692b4）
+title	V10	280	4b818cbf1a181f781442645cb7b3129556d16fe3006aaaa363413fe2007364ab	ykla	2026-12-08	008-3 T121 补齐 status_pre008 列（存原 final，对齐 FR-030 与 008-5 V04 口径）；entries 不变（supersedes 057365e1369d）
+title	V08	340	94666e648ba8aa8206977e6320aad40dfd541fa2c19c61face675bc6dbb87faf	ykla	2026-12-08	008-3 T121 补齐 status_pre008 列（存原 final，对齐 FR-030 与 008-5 V04 口径）；entries 不变（supersedes d014254e25ea）
+title	V64	590	7bccaa71ebda888f770b845f2f577849a28dc95becdc052ff8ea08b2ce5edc33	ykla	2026-12-08	008-3 T121 补齐 status_pre008 列（存原 final，对齐 FR-030 与 008-5 V04 口径）；entries 不变（supersedes e726a45637dc）
+title	V18	608	d36e7744392e7106b98667585233490f5826518ca6d24284b5a855b675f59e83	ykla	2026-12-08	008-2 T311 r3 V18 第2章 共 12 题落账（学 V01 ch1-3 语感批 R3b0082V18C2；supersedes f13add48）
+title	V18	608	b346868704849dd7ee03cf4916b3e450e0b71856e1b7e6e118ecf098defdeaff	ykla	2026-12-08	008-2 T311 r3 V18 第3章 3.1-3.2 共 12 题落账（学 V01 ch1-3 语感批 R3b0082V18C3a；supersedes d36e7744）
+title	V18	608	b266366eb5b25e6aa178b5a993e14b28562aa1d83a892510c16614ef15e7dc09	ykla	2026-12-08	008-2 T311 r3 V18 第3章 3.3-3.4 共 12 题落账（学 V01 ch1-3 语感批 R3b0082V18C3b；supersedes b3468687）
+title	V18	608	966d50fef38bf1dbc704a0e6e255d6b83d0e3c854d256cfa68bdcac0f4097bda	ykla	2026-12-08	008-2 T311 r3 V18 第3章 3.5-3.6 共 12 题落账（学 V01 ch1-3 语感批 R3b0082V18C3c；supersedes b266366e）
+title	V18	608	106316715573bb1c9916b4c0a4379be789b2d76075a917f838ba71ef140a4a17	ykla	2026-12-08	008-2 T311 r3 V18 第3章 3.7-3.8 共 12 题落账（学 V01 ch1-3 语感批 R3b0082V18C3d；supersedes 966d50fe）
+title	V18	608	b8d2656bbbb3fa4cce496f8e393a27254cec60c37327b935082d97b6a3461048	ykla	2026-12-08	008-2 T311 r3 V18 第3章 3.9-3.10 共 12 题落账（学 V01 ch1-3 语感批 R3b0082V18C3e；第3章 60 全数完成；supersedes 10631671）
+title	V18	608	89f4e19b81b7264cb928ab2f2cf37eef0790a10e8ef27c9cd5d767c980dc39c1	ykla	2026-12-08	008-2 T311 r3 V18 第4章 4.1-4.2 共 12 题落账（学 V01 ch1-3 语感批 R3b0082V18C4a；supersedes b8d2656b）
+title	V18	608	8acba9ff4b78d02090553e9cae4cff179bc03e6c89478b6a1eca626560d83e86	ykla	2026-12-08	008-2 T311 r3 V18 第4章 4.3-4.4 共 13 题落账（学 V01 ch1-3 语感批 R3b0082V18C4b；supersedes 89f4e19b）
+title	V18	608	0546e9ceb98938fa861a34f65712cee067c1f8445abf815bc43d95ed7c1cbbdf	ykla	2026-12-08	008-2 T311 r3 V18 第4章 4.5-4.6 共 13 题落账（学 V01 ch1-3 语感批 R3b0082V18C4c；supersedes 8acba9ff）
+title	V18	608	03b010d0aa3c1f13a5e57c9a36258a132de39dc78e4de9ab664b2367f0f1f6e7	ykla	2026-12-08	008-2 T311 r3 V18 第4章 4.7-4.8 共 12 题落账（学 V01 ch1-3 语感批 R3b0082V18C4d；supersedes 0546e9ce）
+title	V18	608	82372ef1077147e4cbe41333cdc41e4541931f9c85c951801f02cbbe8852b4d7	ykla	2026-12-08	008-2 T311 r3 V18 第4章 4.9-4.10 共 14 题落账（学 V01 ch1-3 语感批 R3b0082V18C4e；supersedes 03b010d0）
+title	V18	608	7f6ffa01d4fe8452b1d8c1e21917d5b83855ab645c6da77bfe21eea7e7a068bf	ykla	2026-12-08	008-2 T311 r3 V18 第4章 4.11-4.12 共 12 题落账（学 V01 ch1-3 语感批 R3b0082V18C4f；supersedes 82372ef1）
+title	V18	608	22a297b313ee032421fddac5887273b8828f10db6890b5dd68cfbe8aec9ead63	ykla	2026-12-08	008-2 T311 r3 V18 第4章 4.13-4.14 共 13 题落账（学 V01 ch1-3 语感批 R3b0082V18C4g；supersedes 7f6ffa01）
+title	V18	608	73450e06f3342f40a3860b5722940e6bf2979f5d653556a4c4c044931dd1eda0	ykla	2026-12-08	008-2 T311 r3 V18 第4章 4.15-4.18 共 24 题落账（学 V01 ch1-3 语感批 R3b0082V18C4h／C4i；第4章 113 全数完成；supersedes 22a297b3）
+title	V18	608	e8ce36e6f54a30732ed29f4309690a975532a725a762fa338f0034bd1fb3ec5e	ykla	2026-12-08	008-2 T311 r3 V18 第5章 5.1-5.2 共 13 题落账（学 V01 ch1-3 语感批 R3b0082V18C5a；supersedes 73450e06）
+title	V18	608	1424aacc2ccf6267f4e94c37dace1867b60b0383e42fbf185d520bbc1847feb9	ykla	2026-12-08	008-2 T311 r3 V18 第5章 5.3-5.4 共 12 题落账（学 V01 ch1-3 语感批 R3b0082V18C5b；supersedes e8ce36e6）
+title	V18	608	85c07ac3a6b98e67181b1f4ea4e529a4a3c7ffe02fec519334626e60cc2f62d4	ykla	2026-12-08	008-2 T311 r3 V18 第5章 5.5-5.6 共 13 题落账（学 V01 ch1-3 语感批 R3b0082V18C5c；supersedes 1424aacc）
+title	V18	608	ab11ec5172bfaf4dfc83ad9e7a3ad14c9575443c225f9e1ae0a02780d48892dc	ykla	2026-12-08	008-2 T311 r3 V18 第5章 5.7-5.8 共 12 题落账（学 V01 ch1-3 语感批 R3b0082V18C5d；supersedes 85c07ac3）
+title	V18	608	720dd423634ea7921f8d2b910ec4f734877de43532ec373dea7f34c25b1318a9	ykla	2026-12-08	008-2 T311 r3 V18 第5章 5.9-5.10 共 12 题落账（学 V01 ch1-3 语感批 R3b0082V18C5e；supersedes ab11ec51）
+title	V18	608	1162d941519198135f3fedc25d88f575649231a4bdff09bae423f244d94d873b	ykla	2026-12-08	008-2 T311 r3 V18 第5章 5.11-5.12 共 12 题落账（学 V01 ch1-3 语感批 R3b0082V18C5f；supersedes 720dd423）
+title	V18	608	2cbe8aeb6b3a62309683294f5da04e19a7bd5ecdddba9da3970a26c356a755d8	ykla	2026-12-08	008-2 T311 r3 V18 第5章 5.13-5.14 共 16 题落账（学 V01 ch1-3 语感批 R3b0082V18C5g；supersedes 1162d941）
+title	V18	608	9a2c6e14a5b988223325c24e301532b2802d43ce81c55e6e4d5b534f3d09ef33	ykla	2026-12-08	008-2 T311 r3 V18 第5章 5.15-5.18 共 28 题落账（学 V01 ch1-3 语感批 R3b0082V18C5h；第5章 130 全数完成；supersedes 2cbe8aeb）
+title	V08	340	b9c6407d461a08b9f610b210d31735a5013e532f06b9e460dc6ccd99a789a4b6	ykla	2026-12-08	U+FFFD 清理（V08.3.3.2 题名，可确证缺字恢复；supersedes 94666e648ba8）
+title	V64	590	e9a1ed9bca8c7d333bce37496239005c3a9bb382c54a5e8c329ef9936f201b4d	ykla	2026-12-08	U+FFFD 清理（V64.1.3.4 题名，可确证缺字恢复；supersedes 7bccaa71ebda）
+title	V05	160	3a849902ab70814b23b3f15227379b5d1691e2736330b93ae82c6fe7686d3c4c	ykla	2026-12-08	008-11 T311 第1-2章 115 题落账（五候选全量；第1章 85＋第2章 30；终检含的 46.7%、8-12 字 45.9%；supersedes be3a26c29ae1）；台账任何增删改题即失效重批
+title	V18	608	ed6eb6422694f5014d9c1a48c0efd4680ee18b5aeeafaba3954a77fda3cda312	ykla	2026-12-08	008-2 T311 r3 V18 第6章 6.1-6.2 共 12 题落账（学 V01 ch1-3 语感批 R3b0082V18C6a；supersedes 9a2c6e14）
+title	V05	160	5da45c604cd374c0c5381f8bff199f97fdff49bc8c8e50b2020298243fd00a57	ykla	2026-12-08	008-11 第三十九件订正：V05.1.6.5→文档工具链的共同体扩散（C8b 路径×4）、V05.1.7.2→语言崇拜与工具忽视：批评要点（F2）、V05.2.5.4→共同体通行化：评价尺度（B1）；supersedes 3a849902ab70；台账任何增删改题即失效重批
+title	V18	608	aa68924315b9af82312dbe3e3df496e4d9202581b210c0e5f368451fc0b33a00	ykla	2026-12-08	008-2 T311 r3 V18 第6章 6.3-6.4 共 12 题落账（学 V01 ch1-3 语感批 R3b0082V18C6b；supersedes ed6eb642）
+title	V08	340	9303d45aa1c3ca9058b08371529236c8249c5ae016cfae216ead84b83513fdfb	ykla	2026-12-08	字体覆盖门禁 B3：2 题换写避罕见字（乃値揽烦稽蹴）；supersedes b9c6407d461a
+title	V10	280	3a5e51235f3fecb0a1ada3548baec8b3d27a58a5478f64b70b3b5032d4f0697a	ykla	2026-12-08	字体覆盖门禁 B3：1 题换写避罕见字（乃値揽烦稽蹴）；supersedes 4b818cbf1a18
+title	V16	240	1b146dc7f51dde71ae8a91c13d51892a87f41e357f309d4f9b0569af2aec98fa	ykla	2026-12-08	字体覆盖门禁 B3：1 题换写避罕见字（乃値揽烦稽蹴）；supersedes ff70eb29dccb
+title	V22	150	2fdefb1a57b369fd0ccc49450370d0c2424b2b920033067157dd51d58a22e514	ykla	2026-12-08	字体覆盖门禁 B3：1 题换写避罕见字（乃値揽烦稽蹴）；supersedes abb57e174e77
+title	V64	590	e263727d6420cc003344637be4eba2f8a358c41be70634b1b66c19862546974d	ykla	2026-12-08	字体覆盖门禁 B3：1 题换写避罕见字（乃値揽烦稽蹴）；supersedes e9a1ed9bca8c
+title	V18	608	a410a2917b598bc68ec44fae5bd9f93f8bf5b9d663b800526efb1a465fb3421c	ykla	2026-12-08	008-2 T311 r3 V18 第6章 6.5-6.6 共 12 题落账（学 V01 语感批 R3b0082V18C6c；6.6.2 B3 订正为“类型系统唯一性主张的论据”；supersedes e2dd6ea1）
+title	V56	187	15a6b0b3a4b0189c5e2174384de17105f6d8ce54e01cd4a6580fc70b49ef8d74	ykla	2026-12-08	字体覆盖门禁 B3：1 题换写避罕见字（揽）；supersedes 8d37923168a0
+title	V18	608	b76e468ed4c1cdf354b1ab94b9bfc50b30d9009e1dd766fc4447966dfb9186fe	ykla	2026-12-08	008-2 T311 r3 V18 第6章 6.7-6.8 共 12 题落账（学 V01 ch1-3 语感批 R3b0082V18C6d；supersedes a410a291）
+title	V05	160	14898cb956b3c3407522cbb72c85a2067da670acd33c23fa627f57db54616256	ykla	2026-12-08	008-11 T311 第3章 3.1-3.2 共 10 题落账（五候选全量；supersedes 5da45c60）；台账任何增删改题即失效重批
+title	V18	608	e5cbf88f81bc9c58044403bb51e0728b6df4994ac1e6213a6e2ebf9009c1a28f	ykla	2026-12-08	008-2 T311 r3 V18 第6章 6.9-6.10 共 12 题落账（学 V01 ch1-3 语感批 R3b0082V18C6e；supersedes b76e468e）
+title	V18	608	dab8f12bdf1ff6a8b3554bd744876533e064ccf5109550618e1e80813d96158c	ykla	2026-12-08	008-2 T311 r3 V18 第6章 6.11-6.12 共 13 题落账（学 V01 ch1-3 语感批 R3b0082V18C6f；supersedes e5cbf88f）
+title	V05	160	f4d03a9322c5871e99b54ee646cce7c76fc4a98bae89e75fdbb9831a30d9a4ff	ykla	2026-12-08	008-11 T311 第3章 3.3-3.4 共 10 题落账（五候选全量；supersedes 14898cb9）；台账任何增删改题即失效重批
+title	V18	608	e2c2bea35b946d4ef2de91b3dcc280abd2c6b000ce09687090c1220ab8548313	ykla	2026-12-08	008-2 T311 r3 V18 第6章 6.13-6.14 共 12 题落账（学 V01 ch1-3 语感批 R3b0082V18C6g；supersedes dab8f12b）
+title	V18	608	543abbb222f147351ef906670d3b550af0b259ade124b26b7a140fcabb44778b	ykla	2026-12-08	008-2 T311 r3 V18 第6章 6.15-6.18 共 24 题落账（学 V01 ch1-3 语感批 R3b0082V18C6h；第6章 109 全数完成；supersedes e2c2bea3）
+title	V18	608	8bb09ac4d4128d817897e20397703851451e8f75126763659f821d8477257fc6	ykla	2026-12-08	008-2 T311 r3 V18 第7章 7.1-7.2 共 13 题落账（学 V01 ch1-3 语感批 R3b0082V18C7a；supersedes 543abbb2）
+title	V18	608	7ff8e8fcbccb6192906690fdb81814a743ed471a1743f3b07c82068a7c707c67	ykla	2026-12-08	008-2 T311 r3 V18 第7章 7.3-7.4 共 13 题落账（学 V01 ch1-3 语感批 R3b0082V18C7b；supersedes 8bb09ac4）
+title	V18	608	4c8518b5ea148c01e3086ea3c1bacf3406e291dbd02c45d9b4553a1c85b32d0d	ykla	2026-12-09	008-2 T311 r3 V18 第7章 7.5-7.6 共 18 题落账（学 V01 语感批 R3b0082V18C7c；7.6.3 B3 订正为“特性准入门槛的草案文本”；supersedes 7ff8e8fc）
+title	V08	340	cf57cf54bab8c7917ef7868b0c4c79f541f09f0a3c253924f7a72335b388944a	ykla	2026-12-09	C8b 散簇：V08.3.3.2 尾依据→考订；supersedes 9303d45aa1c3
+title	V18	608	1c1471e1a5953d28b071ce3338a7313e171b4d354a302b1a3195b487c94d1a68	ykla	2026-12-09	008-2 T311 r3 V18 第7章 7.7-7.10 共 25 题落账（学 V01 ch1-3 语感批 R3b0082V18C7d；supersedes 4c8518b5）
+title	V18	608	3793cb392d11b8d9d22e51c5e2ec816b36c6d21bebbac1d0c936eb2ba59413a3	ykla	2026-12-09	008-2 T311 r3 V18 第7章 7.11-7.13 共 19 题落账（学 V01 语感批 R3b0082V18C7e；7.12.1／7.12.6 B3 订正；supersedes 1c1471e1）
+title	V18	608	6eaf561879d01b198d434a90a5c981a43e0393b8a541c8bcf9e89b3b8b1736bd	ykla	2026-12-09	008-2 T311 r3 V18 第7章 7.14-7.16 共 21 题落账（学 V01 ch1-3 语感批 R3b0082V18C7f；supersedes 3793cb39）
+title	V18	608	4ebf587e8862f8907f0f7966e17032562268eb94bcd617d12cdcf839d64f26f2	ykla	2026-12-09	008-2 T311 r3 V18 第7章 7.17-7.18 共 11 题落账（学 V01 ch1-3 语感批 R3b0082V18C7g；第7章 120 全数完成；supersedes 6eaf5618）
+title	V18	608	774e317fc730667b7302f6b2e9d6b5342e7d402286d72396c0702121d2e644a9	ykla	2026-12-09	008-2 T311 r3 V18 第8章 共 22 题落账（学 V01 ch1-3 语感批 R3b0082V18C8；全卷 608 重拟完毕；supersedes 4ebf587e）
+title	V18	608	a50476681a77beb50de498e71953c04da2bf2c4fe3cfeb5545a4d63446fcc52d	ykla	2026-12-09	008-2 尾簇回收 T1-T3：96 题换尾改写（记录/文本/核对/层级/口径/原文 六簇压回阈值；T4 再修 4 题（分层/文档 新簇）；supersedes 774e317f）
+title	V18	608	14621b59fc19119e2ff819edfdc32ae9984536785aa42681f7e3eeb4a0c9160a	ykla	2026-12-09	008-2 尾簇回收 T5：20 题换尾改写（说明/规范 两簇压回阈值；supersedes a5047668）
+title	V18	608	b2e69e9d83d2265deafe9cf67c5c5e736c86151ffaf4e0495993db5c4918bc2b	ykla	2026-12-09	008-2 尾簇回收 T7：程序化收敛 105 题，全卷尾簇均为 ≤3，注销 V18 注册行（supersedes d28dc189）
+title	V18	608	3a46638ef23cefd39fd9319c88ed266bd19ae160babaad861c0c8c89283ba028	ykla	2026-12-09	008-2：5 题避用字体未覆盖字（券稽豫→凭证/凭据/考订/存照/迟疑；字体源 tgz 缺失重建不可行，同 V15 先例；ledger→3a46638e）
+title	V18	608	a1930610dc68924f883fedffc9467f2738ea3b45d4e82ed5361f6136f12267dd	ykla	2026-12-09	008-2：3 题再避新簇（凭据/凭证/考订 各留 3；ledger→a1930610）
+title	V18	608	786dd9167ca3121197062936c3655ef18e0d5485ffe894c9f3475589eb45037a	ykla	2026-12-09	008-2：2 题换至零计数尾（考录/留档；ledger→786dd916）
+title	V27	235	67dd43b73e4a2b9632b1f9b389217c648887e2afc7067cee799235da46fa06e2	ykla	2026-12-09	008-2 T311 r3 V27 1.1-1.2 共 10 题落账（学 V01 ch1-3 语感批 R3b0082V27C1；supersedes 662dae6f）
+title	V27	235	5d31041b002b731d13656734362701065cadc30f66e236c9d74a66f4f0477741	ykla	2026-12-09	008-2 T311 r3 V27 2.1-2.2 共 10 题落账（学 V01 ch1-3 语感批 R3b0082V27C2；supersedes 67dd43b7）
+title	V27	235	9f4b5fdc57ad6588dce7172396f2c1e1ca4b97c8f8278c3430979e580f972bd4	ykla	2026-12-09	008-2 T311 r3 V27 3.1-3.2 共 10 题落账（学 V01 ch1-3 语感批 R3b0082V27C3；supersedes 5d31041b）
+title	V27	235	67cce6ca784afe82ef49e584b51d1a822ac08ffbcd05c4d31c416424776a748f	ykla	2026-12-09	008-2 T311 r3 V27 4.1-4.2 共 10 题落账（学 V01 语感批 R3b0082V27C4；4.1.1 改“锁与调度之争”避尾簇；supersedes 2e4a42d2）
+title	V27	235	10dd6286d98271bba7c5f707f6315495f4b1275b73adcce80e7949eb32be1e26	ykla	2026-12-09	008-2 T311 r3 V27 5.1-5.2 共 10 题落账（学 V01 ch1-3 语感批 R3b0082V27C5；supersedes 67cce6ca）
+title	V27	235	17f838379d08af7f7cbc7d7b6c7aab23e1036ab67d7232942d718273412fb1f9	ykla	2026-12-09	008-2 T311 r3 V27 5.3-5.4 共 10 题落账（学 V01 语感批 R3b0082V27C6；5.3.5 B3、5.3.3 C7 订正；supersedes 0e0d8b84）

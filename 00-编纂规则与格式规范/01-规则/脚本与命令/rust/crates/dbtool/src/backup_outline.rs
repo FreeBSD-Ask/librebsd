@@ -70,9 +70,14 @@ fn backup_one(root: &Path) -> Result<Value> {
     let stamp = Local::now().format("%Y%m%d_%H%M%S").to_string();
     let gz = dir.join(format!("{stamp}.tar.gz"));
     let (n_files, total_bytes) = scan_stats(&src);
-    let status = Command::new("tar")
+    let gz_name = gz
+        .file_name()
+        .ok_or_else(|| anyhow::anyhow!("归档路径无文件名：{}", gz.display()))?;
+    // `-f` 只收文件名并在归档目录内执行：Git Bash 的 GNU tar 会把盘符冒号当远程主机（TD-034）。
+    let status = Command::new(exe_resolve::resolve("tar"))
+        .current_dir(&dir)
         .arg("-czf")
-        .arg(&gz)
+        .arg(gz_name)
         .arg("-C")
         .arg(root)
         .arg("05-卷册大纲")

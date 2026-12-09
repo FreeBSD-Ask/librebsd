@@ -13,12 +13,16 @@ mod audit;
 mod audit_a11y;
 mod audit_data_integrity;
 mod audit_engineering_practice;
+mod audit_folder_db_integrity;
 mod audit_index_structure;
 mod audit_keyword_index;
 mod audit_mail2d_batch;
 mod audit_markdown_lint;
+mod audit_oaa_batch;
 mod audit_outline_landing;
+mod audit_page_assets;
 mod audit_rust_unsafe;
+mod audit_server_contract;
 mod audit_supplement_chain;
 mod audit_task_lifecycle;
 mod audit_title_consistency;
@@ -51,10 +55,15 @@ mod lock;
 mod longline_status;
 mod md_bold_spacing;
 mod md_quote_glyphs;
+mod merge_subsections;
 mod migrate;
 mod mirror_ingest;
 mod note_xref;
+mod oaa_remap_claims;
 mod outline_dup;
+mod outline_registry;
+mod outline_selfcheck;
+mod outline_writer;
 mod page_version_bump;
 mod paths;
 mod person_bio;
@@ -80,6 +89,9 @@ mod tag_ledger;
 mod task_spec_binding;
 mod temp_residue;
 mod tool_registry;
+mod tri_structure_negtest;
+mod verify_tuhs_wiki;
+mod verify_tuhs_wiki_sql;
 mod wal_clean;
 mod wo007_idempotency;
 mod xref_audit;
@@ -614,6 +626,9 @@ enum Cmd {
         /// index.html 路径；缺省 05-卷册大纲/目录/index.html
         #[arg(long)]
         file: Option<String>,
+        /// 跑内置自检夹具（正负例）
+        #[arg(long)]
+        selftest: bool,
     },
     /// 第十八件门禁：页面版本号递增兜底（替代 audit_page_version_bump.py；只读）
     AuditPageVersionBump {
@@ -816,6 +831,79 @@ enum Cmd {
         #[arg(allow_hyphen_values = true, num_args = 0..)]
         args: Vec<String>,
     },
+    /// 页面资产层完整性门禁（第九件；替代 audit_page_assets.py；--root <树根>／--selftest）
+    AuditPageAssets {
+        /// 参数（原样透传：--root <树根>／--selftest）
+        #[arg(allow_hyphen_values = true, num_args = 0..)]
+        args: Vec<String>,
+    },
+    /// outline.txt 第四级小节行合并器（ADR-0020 唯一写者；替代 merge_subsections.py；--check／--write／--vols／--strict／--selftest）
+    MergeSubsections {
+        /// 参数（原样透传：--root <大纲根>／--check／--write／--vols／--strict／--selftest）
+        #[arg(allow_hyphen_values = true, num_args = 0..)]
+        args: Vec<String>,
+    },
+    /// 目录自检收口复核（A—J 十组；替代 tests/outline_selfcheck.py）
+    OutlineSelfcheck {
+        /// 参数（原样透传）
+        #[arg(allow_hyphen_values = true, num_args = 0..)]
+        args: Vec<String>,
+    },
+    /// 结构判据负向自检（第十二件；替代 tests/tri_structure_negtest.py）
+    TriStructureNegtest {
+        /// 参数（原样透传）
+        #[arg(allow_hyphen_values = true, num_args = 0..)]
+        args: Vec<String>,
+    },
+    /// 文件夹级数据库完整性复核（替代 audit_folder_db_integrity.py；--db／--all／--dry-run）
+    AuditFolderDbIntegrity {
+        /// 参数（原样透传）
+        #[arg(allow_hyphen_values = true, num_args = 0..)]
+        args: Vec<String>,
+    },
+    /// 目标注册表与漂移机制（替代 outline_registry.py；--write／--check／--sync／--selftest／--outline／--targets／--drift-dir）
+    OutlineRegistry {
+        /// 参数（原样透传）
+        #[arg(allow_hyphen_values = true, num_args = 0..)]
+        args: Vec<String>,
+    },
+    /// 大纲 claims 清单回映检查器（替代 oaa_remap_claims.py；--claims／--group／--root／--check／--write／--apply／--stamp／--report／--selftest）
+    OaaRemapClaims {
+        /// 参数（原样透传）
+        #[arg(allow_hyphen_values = true, num_args = 0..)]
+        args: Vec<String>,
+    },
+    /// OAA 批次收口对账门禁（第三十件；替代 audit_oaa_batch.py；S1–S7／--reconcile-ledger／--selftest）
+    AuditOaaBatch {
+        /// 参数（原样透传）
+        #[arg(allow_hyphen_values = true, num_args = 0..)]
+        args: Vec<String>,
+    },
+    /// 入纲写入器（ADR-0010 执行件；替代 outline_writer.py；--write／--check-only／--selftest 等）
+    OutlineWriter {
+        /// 参数（原样透传）
+        #[arg(allow_hyphen_values = true, num_args = 0..)]
+        args: Vec<String>,
+    },
+    /// TUHS Wiki 独立 SQL 复核器（替代 verify_tuhs_wiki_sql.py；--db／--root／--round／--offline／--selftest）
+    VerifyTuhsWikiSql {
+        /// 参数（原样透传）
+        #[arg(allow_hyphen_values = true, num_args = 0..)]
+        args: Vec<String>,
+    },
+    /// TUHS Wiki 史料库 V1–V12 验证器（替代 verify_tuhs_wiki.py；--db／--root／--round／--sample／--skip-network／--selftest）
+    VerifyTuhsWiki {
+        /// 参数（原样透传）
+        #[arg(allow_hyphen_values = true, num_args = 0..)]
+        args: Vec<String>,
+    },
+    /// 目录页服务器契约门禁（第十一件；替代 audit_server_contract.py；--port／--base／--selftest／--keep／--record）
+    #[command(disable_help_flag = true)]
+    AuditServerContract {
+        /// 参数（原样透传）
+        #[arg(allow_hyphen_values = true, num_args = 0..)]
+        args: Vec<String>,
+    },
     /// 小节标题一致性与证据完整性门禁（第三十九件；替代 audit_title_consistency.py；--root／--json／--json-out／--selftest）
     AuditTitleConsistency {
         /// 参数（原样透传：--root <仓库根>／--json／--json-out <路径>／--selftest／--check）
@@ -836,6 +924,9 @@ enum Cmd {
         /// 把直角引号归一为中文弯引号（唯一写操作）
         #[arg(long)]
         fix: bool,
+        /// 跑内置自检夹具（正负例）
+        #[arg(long)]
+        selftest: bool,
     },
     /// 长线任务总表：派生／校验／刷新登记表机读块（替代 _longline_status.py）
     LonglineStatus {
@@ -1508,11 +1599,14 @@ fn run(cli: Cli) -> Result<ExitCode> {
             }
             silent_loss_guard::run(&root, &a)
         }
-        Cmd::AuditSequenceContinuity { file } => {
+        Cmd::AuditSequenceContinuity { file, selftest } => {
             let mut a: Vec<String> = Vec::new();
             if let Some(f) = file {
                 a.push("--file".to_string());
                 a.push(f);
+            }
+            if selftest {
+                a.push("--selftest".to_string());
             }
             sequence_continuity::run(&root, &a)
         }
@@ -1700,6 +1794,18 @@ fn run(cli: Cli) -> Result<ExitCode> {
         Cmd::AuditTaskLifecycle { args } => audit_task_lifecycle::run(&root, &args),
         Cmd::AuditTitleConsistency { args } => audit_title_consistency::run(&root, &args),
         Cmd::AuditIndexStructure { args } => audit_index_structure::run(&root, &args),
+        Cmd::AuditPageAssets { args } => audit_page_assets::run(&root, &args),
+        Cmd::AuditServerContract { args } => audit_server_contract::run(&root, &args),
+        Cmd::MergeSubsections { args } => merge_subsections::run(&root, &args),
+        Cmd::OutlineSelfcheck { args } => outline_selfcheck::run(&root, &args),
+        Cmd::TriStructureNegtest { args } => tri_structure_negtest::run(&root, &args),
+        Cmd::VerifyTuhsWikiSql { args } => verify_tuhs_wiki_sql::run(&root, &args),
+        Cmd::VerifyTuhsWiki { args } => verify_tuhs_wiki::run(&root, &args),
+        Cmd::OutlineRegistry { args } => outline_registry::run(&root, &args),
+        Cmd::OaaRemapClaims { args } => oaa_remap_claims::run(&root, &args),
+        Cmd::OutlineWriter { args } => outline_writer::run(&root, &args),
+        Cmd::AuditFolderDbIntegrity { args } => audit_folder_db_integrity::run(&root, &args),
+        Cmd::AuditOaaBatch { args } => audit_oaa_batch::run(&root, &args),
         Cmd::AuditOutlineLanding { root: oroot, args } => {
             let mut passthrough = args;
             if let Some(p) = oroot {
@@ -1708,10 +1814,13 @@ fn run(cli: Cli) -> Result<ExitCode> {
             }
             audit_outline_landing::run(&root, &passthrough)
         }
-        Cmd::GuardSourceChars { fix } => {
+        Cmd::GuardSourceChars { fix, selftest } => {
             let mut a: Vec<String> = Vec::new();
             if fix {
                 a.push("--fix".to_string());
+            }
+            if selftest {
+                a.push("--selftest".to_string());
             }
             guard_source_chars::run(&root, &a)
         }
@@ -1748,10 +1857,14 @@ fn main() -> ExitCode {
     // 之后的 `--root`／`--root=`，解析后回填本地参数，保持原脚本 CLI 语义。
     let mut argv: Vec<std::ffi::OsString> = std::env::args_os().collect();
     let mut outline_root: Option<std::path::PathBuf> = None;
-    if let Some(pos) = argv
-        .iter()
-        .position(|a| a == "audit-outline-landing" || a == "audit-title-consistency")
-    {
+    if let Some(pos) = argv.iter().position(|a| {
+        a == "audit-outline-landing"
+            || a == "audit-title-consistency"
+            || a == "audit-page-assets"
+            || a == "merge-subsections"
+            || a == "oaa-remap-claims"
+            || a == "outline-writer"
+    }) {
         let mut i = pos + 1;
         while i < argv.len() {
             let arg = argv[i].to_string_lossy().to_string();
@@ -1778,7 +1891,31 @@ fn main() -> ExitCode {
                 }
             }
             if let Cmd::AuditTitleConsistency { args } = &mut cli.cmd {
-                if let Some(p) = outline_root {
+                if let Some(ref p) = outline_root {
+                    args.insert(0, p.to_string_lossy().to_string());
+                    args.insert(0, "--root".to_string());
+                }
+            }
+            if let Cmd::AuditPageAssets { args } = &mut cli.cmd {
+                if let Some(ref p) = outline_root {
+                    args.insert(0, p.to_string_lossy().to_string());
+                    args.insert(0, "--root".to_string());
+                }
+            }
+            if let Cmd::MergeSubsections { args } = &mut cli.cmd {
+                if let Some(ref p) = outline_root {
+                    args.insert(0, p.to_string_lossy().to_string());
+                    args.insert(0, "--root".to_string());
+                }
+            }
+            if let Cmd::OaaRemapClaims { args } = &mut cli.cmd {
+                if let Some(ref p) = outline_root {
+                    args.insert(0, p.to_string_lossy().to_string());
+                    args.insert(0, "--root".to_string());
+                }
+            }
+            if let Cmd::OutlineWriter { args } = &mut cli.cmd {
+                if let Some(ref p) = outline_root {
                     args.insert(0, p.to_string_lossy().to_string());
                     args.insert(0, "--root".to_string());
                 }

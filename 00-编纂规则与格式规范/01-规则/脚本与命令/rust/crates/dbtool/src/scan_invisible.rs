@@ -254,7 +254,7 @@ fn parse(argv: &[String]) -> Result<Args> {
 
 /// `git ls-files -z -- *.md`，与 Python 版 `list_md()` 同口径。
 fn git_md_files(root: &Path) -> Result<Vec<String>> {
-    let out = Command::new("git")
+    let out = Command::new(exe_resolve::resolve("git"))
         .arg("ls-files")
         .arg("-z")
         .arg("--")

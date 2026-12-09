@@ -99,11 +99,11 @@ G2|engineering_practice|db|audit-engineering-practice|repo|480
 G3|task_lifecycle|db|audit-task-lifecycle|repo|480
 G3|supplement_selftest|db|audit-supplement-chain --selftest|repo|480
 G3|supplement_check|db|audit-supplement-chain --check|repo|1800
-G3|oaa_f1_check|py|oaa_remap_claims.py --group F1 --check|repo|480
-G3|oaa_f2_check|py|oaa_remap_claims.py --group F2 --check|repo|480
-G3|oaa_f3_check|py|oaa_remap_claims.py --group F3 --check|repo|480
-G3|oaa_f4_check|py|oaa_remap_claims.py --group F4 --check|repo|480
-G3|outline_writer_selftest|py|outline_writer.py --selftest|repo|480
+G3|oaa_f1_check|db|oaa-remap-claims --group F1 --check|repo|480
+G3|oaa_f2_check|db|oaa-remap-claims --group F2 --check|repo|480
+G3|oaa_f3_check|db|oaa-remap-claims --group F3 --check|repo|480
+G3|oaa_f4_check|db|oaa-remap-claims --group F4 --check|repo|480
+G3|outline_writer_selftest|db|outline-writer --selftest|repo|480
 G4|assemble_check|db|assemble-index --check|repo|480
 G4|index_structure|db|audit-index-structure|repo|900
 G4|seq_continuity|db|audit-sequence-continuity|repo|480
@@ -111,14 +111,14 @@ G4|xref_audit|db|xref-audit|repo|480
 G4|note_xref|db|audit-note-xref|repo|480
 G4|data_integrity|db|audit-data-integrity|repo|480
 G4|embed_check|db|embed --check|repo|480
-G4|page_assets|py|audit_page_assets.py|repo|480
+G4|page_assets|db|audit-page-assets|repo|480
 G4|a11y|db|audit-a11y|repo|1800
 G4|js_blockscope|db|audit-js-blockscope|repo|480
-G4|server_contract|py|audit_server_contract.py|repo|480
+G4|server_contract|db|audit-server-contract|repo|480
 G4|page_version_bump|db|audit-page-version-bump|repo|480
 G4|fixture_freshness|db|fixture-check|repo|480
-G4|tri_negtest|pyt|tri_structure_negtest.py|dir05|1800
-G4|outline_selfcheck|pyt|outline_selfcheck.py|dir05|480
+G4|tri_negtest|db|tri-structure-negtest|dir05|1800
+G4|outline_selfcheck|db|outline-selfcheck|dir05|480
 G5|renumber_guard|db|audit-renumber-guard|repo|480
 G5|silent_loss|db|audit-silent-loss-guard|repo|480
 G5|anchor_pair_order|db|audit-anchor-pair-order|repo|900
@@ -132,7 +132,7 @@ G5|title_consistency|db|audit-title-consistency --check|repo|480
 G5|title_term_forms|db|audit-title-term-forms|repo|480
 G5|disk_terminology|db|audit-disk-terminology|repo|900
 G6|db_health|db|db-report|repo|480
-G6|folder_db_integrity|py|audit_folder_db_integrity.py --all --dry-run|repo|900
+G6|folder_db_integrity|db|audit-folder-db-integrity --all --dry-run|repo|900
 G6|provenance_dupes|db|provenance|repo|480
 G6|claimdb_guard|db|audit guard --db historical_claims|repo|480
 G6|person_bio_integrity|db|person-bio|repo|480
@@ -145,9 +145,9 @@ G8|keyword_index|db|audit-keyword-index --check|repo|900
 G8|guard_source_chars|db|guard-source-chars|repo|480
 G8|mail2d_batch_selftest|db|audit-mail2d-batch --selftest|repo|480
 G8|mirror_ingest_audit|db|audit-mirror-ingest|repo|480
-G8|oaa_batch_selftest|py|audit_oaa_batch.py --selftest|repo|480
-G8|tuhs_verify_sql|py|verify_tuhs_wiki_sql.py --offline|repo|900
-G8|tuhs_verify|py|verify_tuhs_wiki.py|repo|1800";
+G8|oaa_batch_selftest|db|audit-oaa-batch --selftest|repo|480
+G8|tuhs_verify_sql|db|verify-tuhs-wiki-sql --offline|repo|900
+G8|tuhs_verify|db|verify-tuhs-wiki|repo|1800";
 
 fn build_gates(p: &Paths) -> Vec<Gate> {
     let mut gates = Vec::new();

@@ -41,7 +41,7 @@ const REGISTRY: &[Entry] = &[
         kind: "门禁",
         object: "目录页 DATA 段",
         trigger: "改 DATA 段后",
-        selftest: None,
+        selftest: Some("--selftest"),
         in_tests_readme: true,
     },
     Entry {
@@ -59,7 +59,7 @@ const REGISTRY: &[Entry] = &[
         kind: "门禁",
         object: "节号／章号连续性 + 述评恒末",
         trigger: "结构变动后",
-        selftest: None,
+        selftest: Some("--selftest"),
         in_tests_readme: false,
     },
     Entry {
@@ -109,7 +109,7 @@ const REGISTRY: &[Entry] = &[
     },
     Entry {
         no: "第九件",
-        script: "00-编纂规则与格式规范/01-规则/脚本与命令/audit_page_assets.py",
+        script: "00-编纂规则与格式规范/01-规则/脚本与命令/rust/crates/dbtool/src/audit_page_assets.rs",
         kind: "门禁",
         object: "页面资产层（字体子集／品牌件／自包含／夹具）",
         trigger: "改装配源或字体子集后",
@@ -127,7 +127,7 @@ const REGISTRY: &[Entry] = &[
     },
     Entry {
         no: "第十一件",
-        script: "00-编纂规则与格式规范/01-规则/脚本与命令/audit_server_contract.py",
+        script: "00-编纂规则与格式规范/01-规则/脚本与命令/rust/crates/dbtool/src/audit_server_contract.rs",
         kind: "门禁（服务器，独立计数）",
         object: "运行中的目录页服务器（8 项 HTTP 契约）",
         trigger: "改服务器脚本后",
@@ -136,7 +136,7 @@ const REGISTRY: &[Entry] = &[
     },
     Entry {
         no: "第十二件",
-        script: "05-卷册大纲/目录/tests/tri_structure_negtest.py",
+        script: "00-编纂规则与格式规范/01-规则/脚本与命令/rust/crates/dbtool/src/tri_structure_negtest.rs",
         kind: "负向自检",
         object: "第七件结构判据的有效性（九种缺陷副本）",
         trigger: "改第七件判据后",
@@ -203,7 +203,7 @@ const REGISTRY: &[Entry] = &[
         kind: "门禁（重构静默丢失守卫，独立计数）",
         object: "T1（2026-09-19 index.html.prebak）↔T3（现行 outline）三时点比对：曾为章、现行零承接且未豁免即 FAIL；豁免 35 条带去向北键防腐烂",
         trigger: "任一批次改 outline 章结构后（88 号文三时点比对法固化，C-12 批 T1.3 残余，2026-10-09 立）",
-        selftest: None,
+        selftest: Some("--selftest"),
         in_tests_readme: false,
     },
     Entry {
@@ -226,11 +226,11 @@ const REGISTRY: &[Entry] = &[
     },
     Entry {
         no: "第二十一件",
-        script: "05-卷册大纲/目录/tests/outline_selfcheck.py",
+        script: "00-编纂规则与格式规范/01-规则/脚本与命令/rust/crates/dbtool/src/outline_selfcheck.rs",
         kind: "自检（目录收口复核）",
         object: "目录结构独立复核（A–J：卷序 7 锚／口径四源／章节号／迁移留痕；锚点失效逐项自报不中断）",
         trigger: "目录批次收口后（另：改卷题后抽查；只读、秒级）",
-        selftest: None,
+        selftest: Some("--selftest"),
         in_tests_readme: true,
     },
     Entry {
@@ -307,7 +307,7 @@ const REGISTRY: &[Entry] = &[
     },
     Entry {
         no: "第三十件",
-        script: "00-编纂规则与格式规范/01-规则/脚本与命令/audit_oaa_batch.py",
+        script: "00-编纂规则与格式规范/01-规则/脚本与命令/rust/crates/dbtool/src/audit_oaa_batch.rs",
         kind: "门禁（OAA 批次收口对账，独立计数）",
         object: "OAA 批次三面对账：分片↔判读（同名件／行数／key 集合／JSON 合法性与重复 key）↔ledger（key 总量与重复）",
         trigger: "每批 OAA 收口前（2026-10-22 立）",
@@ -469,7 +469,7 @@ const REGISTRY: &[Entry] = &[
     },
     Entry {
         no: "—",
-        script: "00-编纂规则与格式规范/01-规则/脚本与命令/audit_folder_db_integrity.py",
+        script: "00-编纂规则与格式规范/01-规则/脚本与命令/rust/crates/dbtool/src/audit_folder_db_integrity.rs",
         kind: "门禁（数据库类）",
         object: "文件夹级数据库与磁盘文件清单一致性",
         trigger: "改文件夹库后",
@@ -505,15 +505,6 @@ const REGISTRY: &[Entry] = &[
     },
     Entry {
         no: "—",
-        script: "00-编纂规则与格式规范/01-规则/脚本与命令/review_v2_full.py",
-        kind: "复算套件（独立复算）",
-        object: "产物 index.html 与内容源",
-        trigger: "每批目录重构后",
-        selftest: None,
-        in_tests_readme: false,
-    },
-    Entry {
-        no: "—",
         script: "00-编纂规则与格式规范/01-规则/脚本与命令/serve_refactor2026.py",
         kind: "服务器（固定脚本）",
         object: "服务器白名单／压缩／缓存／安全头",
@@ -523,7 +514,7 @@ const REGISTRY: &[Entry] = &[
     },
     Entry {
         no: "—",
-        script: "00-编纂规则与格式规范/01-规则/脚本与命令/oaa_remap_claims.py",
+        script: "00-编纂规则与格式规范/01-规则/脚本与命令/rust/crates/dbtool/src/oaa_remap_claims.rs",
         kind: "F 线认领清单回映器（检查＋写模式）",
         object: "`claims_F*.txt`（1,097 条）在目录化后字面存在率 0.00%——按“卷号＋章题＋节题去数字前缀”唯一回映现行树；`--check` 只读统计；`--write [--apply]` 就地改写（prebak、歧义/未匹配拒写、写后逐行在盘断言、幂等二跑 0 改动）；`--selftest` 判据非空",
         trigger: "F 线开批前（认领清单新鲜度：存在率／唯一回映率须 100%）；大纲结构变动后",
@@ -541,7 +532,7 @@ const REGISTRY: &[Entry] = &[
     },
     Entry {
         no: "—",
-        script: "00-编纂规则与格式规范/01-规则/脚本与命令/outline_writer.py",
+        script: "00-编纂规则与格式规范/01-规则/脚本与命令/rust/crates/dbtool/src/outline_writer.rs",
         kind: "入纲写入器（唯一实现）",
         object: "mail2d／OAA 入纲宿主写入（块追加面）：宿主＝小节 .md（claim_map hosts／outline_map 权威，不猜文件名；multi 由 narr 宿主列消歧）、块级锚点幂等（ROW_MINE: lib.messages.pk；扫描面默认宿主所在章节目录）、路径 commonpath 断言（写点 allow-root／读点 input-root 分层＋启动打印生效路径）、临时件→fsync→os.replace＋全或无回滚、写后断言增量＝计划数；--check-only 供 F／OAA 线核查认领清单可解析率。F 线块内整行替换仍属 apply_fixes.rs（TD-016／TD-017）",
         trigger: "每批 mail2d／OAA 入纲（2026-10-22 立，替代 _outline_<tag>.py 批内一次性脚本，ADR-0010；生产切换为准阶段二）",
@@ -550,7 +541,7 @@ const REGISTRY: &[Entry] = &[
     },
     Entry {
         no: "—",
-        script: "00-编纂规则与格式规范/01-规则/脚本与命令/merge_subsections.py",
+        script: "00-编纂规则与格式规范/01-规则/脚本与命令/rust/crates/dbtool/src/merge_subsections.rs",
         kind: "四级行合并器（outline.txt 小节行唯一写者，ADR-0020）",
         object: "把 `映射/design/fragments/V{NN}.tsv` 按卷序合并进 `目录/data/outline.txt`：复合键 V/C/S/P 卷章状态机定位（裸节号跨卷重复 74 次干执行实证）、放行条件＝`title.ok` 且 `ledger_sha256` 与当前台账文件字节 sha256 一致（与第三十九件 H1 同算法；台账变动即拒绝）、幂等（fragment 为真值：同键更新／缺键插入／fragment 外删除）、--check 默认 dry-run／--write 落盘（UTF-8 无 BOM、LF）／--strict 拒绝卷 exit 1；fragment 表头契约缺列 exit 2",
         trigger: "卷批标题批准后（合并标题与空骨架行）；Task 8 每卷批；outline.txt 四级行任何写入只许走本器（2026-11-06 立，Task 5.4b）",
@@ -559,7 +550,7 @@ const REGISTRY: &[Entry] = &[
     },
     Entry {
         no: "—",
-        script: "00-编纂规则与格式规范/01-规则/脚本与命令/outline_registry.py",
+        script: "00-编纂规则与格式规范/01-规则/脚本与命令/rust/crates/dbtool/src/outline_registry.rs",
         kind: "目标注册表与漂移机制（执行器）",
         object: "由 `05-卷册大纲/目录/data/outline.txt` 派生稳定节点 ID（V-001／C-0001／S-000001）并生成 `05-卷册大纲/映射/targets.tsv`；漂移算法（同父同题→同层同题→模糊改题≥0.86→新增，未匹配旧节点退役）落 `05-卷册大纲/映射/drift/drift-report.tsv`；`--write` 生成（默认 dry-run）／`--check` 只读检测／`--sync [--write]` 同步／`--selftest` 六类场景自证",
         trigger: "大纲结构变动后（改号／重排／改题／增删）；Task 3 生产版（2026-10-23 立）",
@@ -568,7 +559,7 @@ const REGISTRY: &[Entry] = &[
     },
     Entry {
         no: "—",
-        script: "00-编纂规则与格式规范/01-规则/脚本与命令/verify_tuhs_wiki.py",
+        script: "00-编纂规则与格式规范/01-规则/脚本与命令/rust/crates/dbtool/src/verify_tuhs_wiki.rs",
         kind: "验证器（语料完整性，独立计数）",
         object: "03-原始史料库/16-TUHS-Wiki史料/tuhs_wiki.duckdb 的 V1–V12 完整性与保真判据",
         trigger: "TUHS Wiki 抓取或重抓后、交付前",
@@ -613,7 +604,7 @@ const REGISTRY: &[Entry] = &[
     },
     Entry {
         no: "—",
-        script: "00-编纂规则与格式规范/01-规则/脚本与命令/verify_tuhs_wiki_sql.py",
+        script: "00-编纂规则与格式规范/01-规则/脚本与命令/rust/crates/dbtool/src/verify_tuhs_wiki_sql.rs",
         kind: "验证器（独立 SQL 复核，独立计数）",
         object: "同一语料库的 V1–V5／V10／V12 独立 SQL 复算（不复用主验证器判据代码）",
         trigger: "主验证器通过后，交叉复核轮",
@@ -658,19 +649,13 @@ const REGISTRY: &[Entry] = &[
     },
 ];
 
-const SELFTEST_DEBT: [&str; 12] = [
-    "audit_data_integrity.rs",
-    "sequence_continuity.rs",
+const SELFTEST_DEBT: [&str; 6] = [
     "visual_regression.mjs",
     "audit_index_structure.rs",
-    "tri_structure_negtest.py",
-    "silent_loss_guard.rs",
-    "outline_selfcheck.py",
-    "audit_folder_db_integrity.py",
+    "tri_structure_negtest.rs",
+    "audit_folder_db_integrity.rs",
     "font_subset_rebuild.py",
-    "review_v2_full.py",
     "serve_refactor2026.py",
-    "guard_source_chars.rs",
 ];
 
 const STAGE_MAP: &[(&str, &str)] = &[
@@ -685,14 +670,14 @@ const STAGE_MAP: &[(&str, &str)] = &[
     ("evidence_labels.rs", "G3"),
     ("audit_index_structure.rs", "G4"),
     ("assemble_index.rs", "G3,G4"),
-    ("outline_writer.py", "G3,G4"),
-    ("merge_subsections.py", "G3,G4"),
-    ("outline_registry.py", "G3"),
-    ("oaa_remap_claims.py", "G3"),
-    ("audit_page_assets.py", "G4"),
+    ("outline_writer.rs", "G3,G4"),
+    ("merge_subsections.rs", "G3,G4"),
+    ("outline_registry.rs", "G3"),
+    ("oaa_remap_claims.rs", "G3"),
+    ("audit_page_assets.rs", "G4"),
     ("audit_markdown_lint.rs", "G3"),
-    ("audit_server_contract.py", "G4"),
-    ("tri_structure_negtest.py", "G3"),
+    ("audit_server_contract.rs", "G4"),
+    ("tri_structure_negtest.rs", "G3"),
     ("fixture_check.rs", "G3"),
     ("note_xref.rs", "G3"),
     ("person_bio.rs", "G4"),
@@ -702,7 +687,7 @@ const STAGE_MAP: &[(&str, &str)] = &[
     ("silent_loss_guard.rs", "G3"),
     ("disk_terminology.rs", "G3"),
     ("gate_registry.rs", "G5"),
-    ("outline_selfcheck.py", "G4"),
+    ("outline_selfcheck.rs", "G4"),
     ("audit_a11y.rs", "G4"),
     ("js_blockscope.rs", "G3"),
     ("md_quote_glyphs.rs", "G3"),
@@ -725,20 +710,19 @@ const STAGE_MAP: &[(&str, &str)] = &[
     ("rule_dup.rs", "G3,G4"),
     ("audit_supplement_chain.rs", "G3,G4"),
     ("audit_mail2d_batch.rs", "G5"),
-    ("audit_oaa_batch.py", "G5"),
+    ("audit_oaa_batch.rs", "G5"),
     ("git_commit_gate.py", "G5"),
     ("embed.rs", "G3,G4"),
     ("guard_source_chars.rs", "G3"),
     ("db_report.rs", "G3"),
-    ("audit_folder_db_integrity.py", "G4"),
+    ("audit_folder_db_integrity.rs", "G4"),
     ("provenance.rs", "G4"),
     ("rotate_guard_state.rs", "G3"),
     ("font_subset_rebuild.py", "G3"),
-    ("review_v2_full.py", "G4"),
     ("serve_refactor2026.py", "G4"),
     ("build_theme_index.rs", "G3"),
-    ("verify_tuhs_wiki.py", "G4"),
-    ("verify_tuhs_wiki_sql.py", "G4"),
+    ("verify_tuhs_wiki.rs", "G4"),
+    ("verify_tuhs_wiki_sql.rs", "G4"),
     ("tool_registry.rs", "G5"),
     ("spec_pairing.rs", "G1,G5"),
     ("audit_rust_unsafe.rs", "G3,G4"),
@@ -1102,7 +1086,7 @@ fn selftest(root: &Path) -> Result<u8> {
     let reg = [
         Entry {
             no: "T1",
-            script: "00-编纂规则与格式规范/01-规则/脚本与命令/audit_server_contract.py",
+            script: "00-编纂规则与格式规范/01-规则/脚本与命令/rust/crates/dbtool/src/audit_server_contract.rs",
             kind: "t",
             object: "t",
             trigger: "t",
@@ -1208,7 +1192,7 @@ mod tests {
     #[test]
     fn tables_registered() {
         assert!(REGISTRY.len() >= 60);
-        assert_eq!(SELFTEST_DEBT.len(), 12);
+        assert_eq!(SELFTEST_DEBT.len(), 6);
         assert!(STAGE_MAP.len() >= REGISTRY.len());
     }
 }

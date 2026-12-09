@@ -1,0 +1,90 @@
+claim_id	assign	note	evidence_level	source_db	local_pk
+CL-1-00128	filled:2.5	WEIRDNIX 栏目对 POSIX 1003.1 的批评（正文为目录噪声，边缘）	L3	login-zazhi	1000
+CL-1-00278	filled:2.2	1994 UniForum 与 SAGE 联合研讨班	L3	login-zazhi	1858
+CL-1-00288	none	与 V06 主题无涉或无判别性	L4	login-zazhi	1914
+CL-1-00398	none	与 V06 主题无涉或无判别性	L4	login-zazhi	2965
+CL-1-00498	filled:1.1	1980 初 USENIX 首聘带薪兼职职员，办公在洛克菲勒大学	L4	login-zazhi	396
+CL-16-00068	filled:2.5	Windows NT POSIX 子系统合规之争	L4	login-zazhi	3316
+CL-16-00078	filled:2.5	IEEE P1003 误读竞赛经 ;login: 发起	L4	login-zazhi	913
+CL-2-00158	filled:2.2	SAGE 系统管理员组织支持模式之争	L4	login-zazhi	2246
+CL-2-00168	filled:2.4	1995 USENIX 会议报道：AFS／RAMA／Schneier	L4	login-zazhi	2323
+CL-2-00198	filled:2.4	首届电子商务研讨会	L4	login-zazhi	2549
+CL-2-00218	filled:2.4	Pentium FDIV 与 USENIX 主席表态	L4	login-zazhi	2650
+CL-2-00268	filled:2.4	tcp_wrappers 生产部署	L4	login-zazhi	2982
+CL-2-00418	filled:2.4	1998 座谈会：集群计算	L4	login-zazhi	4216
+CL-2-00438	filled:2.4	SAGE 就管制立法与倡导职能的内部辩论	L4	login-zazhi	4357
+CL-2-00448	filled:2.4	Region Trap Library 论文	L4	login-zazhi	4419
+CL-2-00468	filled:2.4	SAGE 行业目标转向	L4	login-zazhi	4504
+CL-2-00518	filled:2.4	SAGE 职业分析项目	L4	login-zazhi	4883
+CL-2-00548	filled:2.4	数字经济专题组：知识产权扩张	L4	login-zazhi	5205
+CL-2-00558	filled:2.4	i18n 标准路线之争	L4	login-zazhi	5308
+CL-2-00578	filled:2.4	libsafe／libverify 论文	L4	login-zazhi	5447
+CL-2-00598	filled:2.4	Dan Geer 对网络安全战略草案的回应	L4	login-zazhi	5559
+CL-21-00108	none	与 V06 主题无涉或无判别性	L4	cuj	66
+CL-21-00898	filled:2.4	1992 冬季会 Perl 诗人诗集展示	L1	tpj	203
+CL-21-01818	none	与 V06 主题无涉或无判别性	L2	ddj	3066
+CL-21-03108	V06.3.1.1	1974 多伦多大学并发语言教学，UNIX 进课堂的动因实例	L1	ddj	86
+CL-3-00108	filled:2.4	DDoS 攻击工具的系统梳理	L4	login-zazhi	5337
+CL-4-00178	filled:1.2	1976-12 采纳 Yale Shell 为用户组标准程序	L4	login-zazhi	45
+CL-RM-010048	filled:2.4	USENIX 提醒 PDP-11 与 VAX 长整数字序相反	L2	usenet_mail	277
+CL-RM-011668	filled:2.4	USENIX 冬季会与 UniForum 同城共享商展	L2	usenet_mail	5767
+CL-RM-013778	filled:2.4	1982 冬季会预公告与征稿	L4	usenet_mail	86517
+CL-RM-013848	filled:1.2	cpio 为某期 USENIX 磁带归档格式	L4	usenet_mail	86880
+CL-RM-018038	filled:2.4	OSF 在 USENIX/UniForum 的“BOF”实为讲座之争	L2	usenet_mail	5759
+CL-RM-018098	filled:2.2	达拉斯 USENIX 筹备期对会议成本的抱怨	L3	usenet_mail	6205
+CL-RM-018118	filled:2.4	1985 丹佛教程演讲者征集	L3	usenet_mail	6316
+CL-RM-018198	filled:2.4	1988 春询问下届排期	L2	usenet_mail	6571
+CL-RM-018208	filled:2.2	拨号邮件中继设施 RFP	L3	usenet_mail	6605
+CL-RM-018218	none	会后露营路线，非史料	L2	usenet_mail	6664
+CL-RM-019758	filled:2.2	Women's BOF 与女性午餐安排	L3	usenet_mail	7089
+CL-RM-019938	filled:2.5	会员问卷首列反对软件专利的经费方向	L3	usenet_mail	7712
+CL-RM-019998	filled:2.5	Bellovin 软件专利寒蝉效应论	L3	usenet_mail	7846
+CL-RM-020008	filled:1.1	UUNET/PSI 纠纷与董事利益冲突质疑	L4	usenet_mail	7959
+CL-RM-020018	filled:1.1	USENIX 官方自我简介：1975 年创立、;login: 双月刊等	L4	usenet_mail	8043
+CL-RM-024808	filled:2.4	1984 盐湖城 USENIX 与软件工具组大会议程	L4	usenet_mail	92475
+CL-RM-026998	filled:2.4	八三年夏季会议录载 ksh 论文	L4	usenet_mail	92921
+CL-RM-027718	filled:2.4	Dan Klein 实测 CISC 指令比例	L4	usenet_mail	16082
+CL-RM-028688	filled:2.4	socket→TPI 而非 TLI 的澄清	L4	usenet_mail	156964
+CL-RM-030818	filled:1.2	已向 USENIX 提交支持 RCS 的改版 make	L4	usenet_mail	94413
+CL-RM-031308	filled:2.4	O'Reilly 光盘在波士顿 Usenix 展出	L3	usenet_mail	157409
+CL-RM-031588	filled:2.5	USENIX 标准报告 POSIX.1	L4	usenet_mail	138337
+CL-RM-031598	filled:2.5	USENIX 标准报告 POSIX 一致性测试	L4	usenet_mail	138349
+CL-RM-031608	filled:2.5	PASC 参与度下降、完成 27 项标准	L4	usenet_mail	138361
+CL-RM-034958	V06.3.3.4	哑终端锁主机、教学生 cpio 备份，单用户重启得 root	L4	usenet_mail	31141
+CL-RM-036078	filled:2.5	POSIX.0 会议亲述	L4	usenet_mail	138692
+CL-RM-036138	filled:2.5	WG15 轮廓协调组会议亲述	L4	usenet_mail	138766
+CL-RM-037908	none	与 V06 主题无涉或无判别性	L3	usenet_mail	29861
+CL-RM-040768	V06.3.1.4	学位取决于考试成绩而非掌握程度，汇编课五个程序值一次考试分	L3	usenet_mail	30370
+CL-RM-040968	none	与 V06 主题无涉或无判别性	L3	usenet_mail	30637
+CL-RM-041488	filled:2.5	IEEE 1003.3 测试方法报告	L4	usenet_mail	139708
+CL-RM-041578	filled:2.5	IEEE 1003.0 POSIX 指南报告	L4	usenet_mail	139800
+CL-RM-044038	none	与 V06 主题无涉或无判别性	L3	usenet_mail	140081
+CL-RM-045158	filled:2.5	USENIX 自 1986 年起派机构代表参与 IEEE P1003	L3	usenet_mail	140534
+CL-RM-045198	filled:2.5	POSIX 信号替代方案讨论	L3	usenet_mail	140602
+CL-RM-045758	filled:2.4	pax 论文：POSIX 版 tar 与 cpio 替代	L4	usenet_mail	137140
+CL-RM-071198	filled:2.4	Dallas USENIX 能力机制讨论	L4	usenet_mail	97900
+CL-RM-076538	filled:2.4	AT&T BOF：region 机制被 VM 取代	L4	usenet_mail	60589
+CL-RM-085598	filled:2.4	可变权进程模型论文	L4	usenet_mail	114387
+CL-RM-089168	filled:2.4	密码机十五天破解全小写口令	L4	usenet_mail	123231
+CL-RM-148248	V06.3.1.4	课程项目需新增 setacl 等三系统调用，学生作业形态	L4	freebsd-hackers	1308317
+CL-RM-196378	filled:2.4	BoF 位置	L4	freebsd-advocacy	828185
+CL-RM-236048	filled:2.4	1993 冬季 USENIX 的 LFS 论文	L4	tech-kern	210812
+CL-RM-242818	none	与 V06 主题无涉或无判别性	L3	freebsd-doc	1129917
+CL-RM-258208	filled:2.4	OS QA 志愿者无人应募	L4	freebsd-stable	2601639
+CL-RM-281528	filled:2.4	StackGuard 演讲后的提问	L4	tech-kern	232172
+CL-RM-298688	filled:2.4	ALTQ 用户态 ppp 快照	L4	freebsd-net	1496181
+CL-RM-322118	filled:2.4	Seltzer USENIX 2000 论文	L3	freebsd-fs	1213271
+CL-RM-322168	filled:2.4	FreeNIX 2002 投稿截止提醒	L3	freebsd-fs	1213379
+CL-RM-378928	V06.3.3.4	课程赶时间改用 Sun，实验平台取舍	L4	freebsd-ports	1676524
+CL-RM-387678	filled:2.4	Tcl/Tk BOF 与源码树替换建议	L4	freebsd-ports	1681979
+CL-RM-401478	V06.3.3.4	课程服务器以教师 UID 运行、apache 目录 700 的部署	L4	freebsd-ports	1686110
+CL-RM-408418	none	与 V06 主题无涉或无判别性	L3	freebsd-hackers	2599225
+CL-RM-423308	V06.3.3.1	教 mount(8) 改用 nmount，以源码改动为教学对象	L4	freebsd-arch	865831
+CL-RM-459888	V06.3.1.2	lcc 仅限个人研究教学用途，教育许可约束实例	L3	openbsd_mail	215126
+CL-RM-476758	none	会议杂项／技术细节，不入纲	L3	openbsd_mail	224626
+CL-RM-495028	V06.3.3.3	11/70 装就后先装 V6 研究性装调，先于教学排程	L3	04-现代研究文献/05-参考文献全文数据库/references_fulltext.db	1575
+CL-RM-496838	none	与 V06 主题无涉或无判别性	L2	04-现代研究文献/05-参考文献全文数据库/references_fulltext.db	810
+CL-RM-497428	none	与 V06 主题无涉或无判别性	L4	04-现代研究文献/05-参考文献全文数据库/references_fulltext.db	1575
+CL-RM-499398	V06.3.2.5	西语课程文《用 Minix 学习对称多处理》，教学影响的地域扩散	L3	04-现代研究文献/05-参考文献全文数据库/references_fulltext.duckdb	11363
+CL-RM-499428	V06.3.1.1	创设大学立法明文列教授职，课程骨架的法定来源	L3	04-现代研究文献/05-参考文献全文数据库/references_fulltext.duckdb	11458
+CL-RM-499538	none	与 V06 主题无涉或无判别性	L4	04-现代研究文献/05-参考文献全文数据库/references_fulltext.duckdb	11444

@@ -22,6 +22,9 @@ import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+# SEC-01：关闭 Windows 当前目录可执行文件搜索（裸 git 调用；子进程继承）。
+os.environ.setdefault("NoDefaultCurrentDirectoryInExePath", "1")
+
 ROOT = Path(__file__).resolve().parents[3]
 TZ = timezone(timedelta(hours=8))
 

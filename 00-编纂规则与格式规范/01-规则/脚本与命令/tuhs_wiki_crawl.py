@@ -52,12 +52,15 @@ from __future__ import annotations
 import argparse
 import hashlib
 import html as html_mod
+import ipaddress
 import json
 import os
 import re
 import shutil
+import socket
 import sys
 import tempfile
+import threading
 import time
 import urllib.parse as up
 from datetime import datetime
@@ -305,8 +308,104 @@ class CrawlLog:
         return out
 
 
+# =============================================================================
+# SSRF 防线（外链目标是不可信输入；与 verify_tuhs_wiki.py 各自独立实现）
+# =============================================================================
+SSRF_DNS_TIMEOUT = 5.0
+MAX_REDIRECTS = 5
+_EMBEDDED_V4_PREFIXES = (
+    ipaddress.ip_network("64:ff9b::/96"),
+    ipaddress.ip_network("64:ff9b:1::/48"),
+    ipaddress.ip_network("2002::/16"),
+)
+
+
+class SsrfBlocked(Exception):
+    """SSRF 预检拒绝；str(exc) 为原因代码。"""
+
+
+def _parse_target(url: str) -> Tuple[str, str, int]:
+    """只放行 http/https、无内嵌凭据、主机非空、端口合法。"""
+    try:
+        parts = up.urlsplit(url)
+    except ValueError as exc:
+        raise SsrfBlocked(f"malformed_url:{exc}") from None
+    if parts.scheme not in ("http", "https"):
+        raise SsrfBlocked("scheme_not_allowed")
+    if parts.username or parts.password:
+        raise SsrfBlocked("credentials_in_url")
+    host = parts.hostname
+    if not host:
+        raise SsrfBlocked("empty_host")
+    try:
+        port = parts.port or (443 if parts.scheme == "https" else 80)
+    except ValueError:
+        raise SsrfBlocked("invalid_port") from None
+    return parts.scheme, host, port
+
+
+def _embedded_ipv4(addr: ipaddress.IPv6Address) -> Optional[ipaddress.IPv4Address]:
+    """抽取 NAT64／6to4 地址内嵌的 IPv4（is_global 只看外层，须解嵌再判）。"""
+    if addr in _EMBEDDED_V4_PREFIXES[0] or addr in _EMBEDDED_V4_PREFIXES[1]:
+        return ipaddress.IPv4Address(int(addr) & 0xFFFFFFFF)
+    if addr in _EMBEDDED_V4_PREFIXES[2]:
+        return ipaddress.IPv4Address((int(addr) >> 80) & 0xFFFFFFFF)
+    return None
+
+
+def _resolve_global(host: str, port: int, timeout: float) -> List[str]:
+    """限时解析主机名；任一解析结果非全局即整体拒绝。"""
+    box: Dict[str, Any] = {}
+
+    def _worker() -> None:
+        try:
+            box["infos"] = socket.getaddrinfo(host, port, type=socket.SOCK_STREAM)
+        except BaseException as exc:  # noqa: BLE001
+            box["error"] = exc
+
+    thread = threading.Thread(target=_worker, name="ssrf-resolve", daemon=True)
+    thread.start()
+    thread.join(timeout)
+    if thread.is_alive():
+        raise SsrfBlocked("dns_timeout")
+    if "error" in box:
+        raise SsrfBlocked(f"dns_error:{box['error']}")
+    addresses: List[str] = []
+    for info in box.get("infos") or []:
+        addr = ipaddress.ip_address(str(info[4][0]).split("%", 1)[0])
+        if not addr.is_global:
+            raise SsrfBlocked(f"non_global_address:{addr}")
+        if isinstance(addr, ipaddress.IPv6Address):
+            embedded = _embedded_ipv4(addr)
+            if embedded is not None and not embedded.is_global:
+                raise SsrfBlocked(f"non_global_embedded:{embedded}")
+        if str(addr) not in addresses:
+            addresses.append(str(addr))
+    if not addresses:
+        raise SsrfBlocked("dns_no_address")
+    return addresses
+
+
+def ssrf_rejection(url: str, timeout: float = SSRF_DNS_TIMEOUT) -> Optional[str]:
+    """SSRF 预检：返回拒绝原因，None 表示放行（只校验，不发请求）。
+
+    残余风险：预检与连接之间仍有 DNS 重绑定窗口（本抓取器未做连接钉定），
+    属纵深防御，不等同于完整网络隔离。
+    """
+    try:
+        _scheme, host, port = _parse_target(url)
+        _resolve_global(host, port, timeout)
+    except SsrfBlocked as exc:
+        return str(exc)
+    return None
+
+
 class HttpClient:
-    """同主机 ≥1.5 秒间隔、3 次重试（2／4／8 秒）、逐请求留痕。"""
+    """同主机 ≥1.5 秒间隔、3 次重试（2／4／8 秒）、逐请求留痕。
+
+    外链目标来自页面内容（不可信输入），每次请求（含每跳重定向）先过
+    `ssrf_rejection`：禁止访问本机、内网、链路本地与云元数据地址。
+    """
 
     def __init__(self, log: CrawlLog):
         import requests
@@ -331,6 +430,30 @@ class HttpClient:
 
     def request(self, url: str, url_kind: str, *, stream: bool = False,
                 allow_html_missing: bool = False, attempts: int = 1 + len(RETRY_DELAYS)):
+        """请求入口：逐跳校验 SSRF 防线，手工跟随重定向（每跳重新校验）。"""
+        hop = url
+        for _ in range(MAX_REDIRECTS + 1):
+            reason = ssrf_rejection(hop)
+            if reason:
+                stamp = now_iso()
+                self.stats["failures"] += 1
+                self.log.add(hop, url_kind, 0, None, None, "ssrf_blocked", reason,
+                             stamp, stamp, 0)
+                return None, f"ssrf_blocked:{reason}", None
+            resp, err, retry_resp = self._request_once(
+                hop, url_kind, stream=stream, attempts=attempts)
+            if resp is None:
+                return None, err, retry_resp
+            location = resp.headers.get("Location")
+            if resp.status_code in (301, 302, 303, 307, 308) and location:
+                resp.close()
+                hop = up.urljoin(hop, location)
+                continue
+            return resp, None, None
+        return None, "redirect_limit", None
+
+    def _request_once(self, url: str, url_kind: str, *, stream: bool = False,
+                      attempts: int = 1 + len(RETRY_DELAYS)):
         host = up.urlsplit(url).netloc.lower()
         last_error = None
         for attempt in range(1, attempts + 1):
@@ -339,7 +462,7 @@ class HttpClient:
             t0 = time.monotonic()
             try:
                 resp = self.session.get(url, timeout=HTTP_TIMEOUT, stream=stream,
-                                        allow_redirects=True)
+                                        allow_redirects=False)
                 self.stats["requests"] += 1
                 nbytes = None
                 if not stream:
@@ -384,12 +507,18 @@ class HttpClient:
             resp.close()
 
     def head(self, url: str, url_kind: str = "head"):
+        reason = ssrf_rejection(url)
+        if reason:
+            stamp = now_iso()
+            self.log.add(url, url_kind, 0, None, None, "ssrf_blocked", reason,
+                         stamp, stamp, 0)
+            return None, None
         host = up.urlsplit(url).netloc.lower()
         self._throttle(host)
         started_at = now_iso()
         t0 = time.monotonic()
         try:
-            resp = self.session.head(url, timeout=HTTP_TIMEOUT, allow_redirects=True)
+            resp = self.session.head(url, timeout=HTTP_TIMEOUT, allow_redirects=False)
             duration = int((time.monotonic() - t0) * 1000)
             self.log.add(url, url_kind, 1, resp.status_code, None, None, None,
                          started_at, now_iso(), duration)

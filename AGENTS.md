@@ -113,7 +113,7 @@
 | 工程类批次开工前的标准化文献启发式阅读（ISO／IEEE／国标／官方文档／规范／建议；知难行易第二体现） | `13-软件工程/10-standards-first.md`＋`工程实践规则.md` §0.8 |
 | 高风险任务、长线收口、结构加级后的反思、普适性判定与全局回流 | `13-软件工程/09-reflection-generalization.md`＋`工程实践规则.md` §0.7 |
 | 不可逆里程碑的 tag 命名、annotated 说明、台账与禁移动/force | `13-软件工程/09-reflection-generalization.md` §2.10＋`工程实践规则.md` §11 |
-| 临时文件、垃圾文件、旁路副本、缓存与错名目录的清理 | `工程实践规则.md` §12＋`脚本与命令/cleanup_temp.py`＋`audit_temp_residue.py`（第四十件） |
+| 临时文件、垃圾文件、旁路副本、缓存与错名目录的清理 | `工程实践规则.md` §12＋`脚本与命令/cleanup_temp.py`＋`dbtool audit-temp-residue`（第四十件） |
 | 合规认证、Linux 文化挪用、仅 FreeBSD 内容跨 BSD/UNIX/macOS 扩展 | `主题规则.md` |
 | 项目统摄史观的引用、释读、映射 | `释读规则.md` |
 | 操作系统功能对比与结果回写代码仓库数据库 | `功能对比与数据库回写规则.md` |
@@ -198,10 +198,10 @@
 | 新增／修改 Rust 源码、Rust 工具链或 CodeQL Rust 后 | `dbtool audit-rust-unsafe`（`--selftest` → `--check`） | `工程实践规则.md` §15；`数据库重构任务书-20261129.md` §14.5 | 第五十件 |
 | 改动 `05-卷册大纲/` 内容落地、映射台账、`targets.tsv`／`layout.tsv` 再生（常备） | `dbtool audit-outline-landing` | `流程规则/06-门禁体系.md`“大纲落地一致性门禁（L1–L19）” | 第三十七件 |
 | 目录页 DATA 段（persons／refs／revs） | `dbtool audit-data-integrity`、`dbtool embed --check` | `流程规则/05-目录页与重构2026.md`“DATA 数据完整性门禁” | DATA 门禁 |
-| 页面资产（字体子集／品牌件／自包含性） | `audit_page_assets.py` | `流程规则/05-目录页与重构2026.md`“重构大纲目录页面资产层完整性门禁” | 第九件 |
+| 页面资产（字体子集／品牌件／自包含性） | `dbtool audit-page-assets` | `流程规则/05-目录页与重构2026.md`“重构大纲目录页面资产层完整性门禁” | 第九件 |
 | 涉页面变更的每批收口 | `dbtool audit-page-version-bump` | `流程规则/05-目录页与重构2026.md`“页面版本号递增兜底门禁” | 第十八件 |
 | 改内容源或测试夹具 | `dbtool fixture-check` | `流程规则/05-目录页与重构2026.md`“夹具新鲜度门禁” | 第十三件 |
-| 改 `serve_refactor2026.py` 及服务行为 | `audit_server_contract.py` | `流程规则/05-目录页与重构2026.md`“05-卷册大纲/目录服务器” | 第十一件 |
+| 改 `serve_refactor2026.py` 及服务行为 | `dbtool audit-server-contract` | `流程规则/05-目录页与重构2026.md`“05-卷册大纲/目录服务器” | 第十一件 |
 | 改装配源或模板后（常备） | `dbtool audit-a11y` | `流程规则/06-门禁体系.md`“目录页与文档门禁判据索引” | 第二十二件 |
 | 改 `src/js` 行为源或 `doc.js`（常备） | `dbtool audit-js-blockscope` | `流程规则/06-门禁体系.md`“目录页与文档门禁判据索引” | 第二十三件 |
 | 新增／改动任何 `.md`（常备） | `dbtool md-quote-glyphs`（原 `audit_md_quote_glyphs.py` 已退役） | `流程规则/06-门禁体系.md`“直角引号清零门禁” | 第二十四件 |
@@ -210,8 +210,8 @@
 | `provenance_history` 任何写入 | `dbtool provenance`（原 `audit_provenance_dupes.py` 已退役） | `流程规则/06-门禁体系.md`“审计表完整性门禁” | 数据库类 |
 | 任何批量写库（受控修库／register／批量导入） | `dbtool audit guard --db <库名>`＋`dbtool rotate-guard-state pre/post` | `流程规则/07-数据库与数据层.md`“写库门禁与全库健康哨兵” | 写库门禁 |
 | register 写库 | `dbtool lock probe → acquire → register → release`（Rust；Python 锁脚本为历史兼容） | `流程规则/07-数据库与数据层.md`“写库门禁与全库健康哨兵” | 写库门禁 |
-| F 线开批前（认领清单新鲜度） | `oaa_remap_claims.py --group Fn --check`（存在率／唯一回映率 100% 方可开批；回映用 `--write --apply`） | `F1-F4-全链路规格.md` FR-F13；`ADR-0008` §1.1 | —（回映器，非门禁） |
-| 向 `05-卷册大纲/` 写 ROW_MINE 块（mail2d／OAA 入纲） | `outline_writer.py --selftest` → `--check-only` → `--write`（应配 `--anchor`；dry-run 默认） | `流程规则/07-数据库与数据层.md`“入纲写入器规则”；`ADR-0010` | —（写入器，非门禁） |
+| F 线开批前（认领清单新鲜度） | `dbtool oaa-remap-claims --group Fn --check`（存在率／唯一回映率 100% 方可开批；回映用 `--write --apply`） | `F1-F4-全链路规格.md` FR-F13；`ADR-0008` §1.1 | —（回映器，非门禁） |
+| 向 `05-卷册大纲/` 写 ROW_MINE 块（mail2d／OAA 入纲） | `dbtool outline-writer --selftest` → `--check-only` → `--write`（应配 `--anchor`；dry-run 默认） | `流程规则/07-数据库与数据层.md`“入纲写入器规则”；`ADR-0010` | —（写入器，非门禁） |
 | 改动 `05-卷册大纲/` 磁盘层 | `dbtool audit-disk-terminology` | `流程规则/06-门禁体系.md`“目录页与文档门禁判据索引” | P2-11 |
 | 目录注新增 mat／CL 锚 | `dbtool anchors`（原 `audit_anchor_resolution.py` 已退役） | `流程规则/05-目录页与重构2026.md`“锚解析审计门禁” | 第十九件 |
 | 新增／删除门禁脚本 | `dbtool audit-gate-registry` | `流程规则/05-目录页与重构2026.md`“门禁体系元门禁” | 第十六件 |
@@ -225,7 +225,7 @@
 | 目录页结构或计数变动 | `dbtool sync-baseline --check` | `流程规则/05-目录页与重构2026.md`“重构大纲目录口径同步规则” | 口径同步 |
 | **常备（每批必跑，不涉改动亦跑）** | `dbtool sync-baseline --check`＋`dbtool longline-status --check`＋`dbtool audit-gate-registry`＋`dbtool audit-sidecar-backup`＋`dbtool audit-rule-dup`＋`dbtool audit-spec-pairing --check` | `流程规则/05-目录页与重构2026.md`“重构大纲目录口径同步规则”“门禁体系元门禁”“旁路备份残留扫描门禁”；`任务轮替与归档规则.md`；`流程规则/11-治理与体例裁定.md`“规则语料单一落点与去重规则”；`工程实践规则.md`§13（第四十九件 N1—N7） | 口径同步·长线·元门禁·旁路备份·语料去重·第四十九件 |
 
-**件次索引**（判据正文见 `流程规则/00-索引.md` 同名小节）：第五件＝目录页交叉引用门禁（`dbtool xref-audit`）｜第六件＝大纲注入块证据等级门禁｜第七件＝目录页结构自检门禁（`dbtool audit-index-structure`）｜第八件＝目录页四层解耦与装配｜第九件＝目录页页面资产层完整性门禁｜第十件＝文档格式门禁｜第十一件＝目录页服务器契约门禁｜第十二件＝目录页结构负向自检（`tests/tri_structure_negtest.py`）｜第十三件＝目录页测试夹具新鲜度门禁｜第十四件＝分工注四判据门禁（`dbtool audit-note-xref`）｜第十五件＝人物库语义完整性门禁｜第十六件＝门禁体系元门禁｜第十七件＝改号同源守卫｜第十八件＝页面版本号递增兜底门禁｜第十九件＝锚解析审计门禁｜第二十件＝重构静默丢失守卫｜第二十二件＝目录页无障碍自动化门禁｜第二十三件＝目录页行为源块作用域门禁｜第二十四件＝全库 Markdown 直角引号清零门禁（`dbtool md-quote-glyphs`）｜第二十八件＝Markdown 加粗空格门禁（`dbtool md-bold-spacing`）｜第二十九件＝工程实践基线门禁（`dbtool audit-engineering-practice`）｜第三十二件＝任务强制审计、复核与轮替门禁（`audit_task_lifecycle.rs`）｜第三十三件＝成对锚配平门禁（`dbtool audit-anchor-pairs`）｜第三十四件＝BEGIN/END 章内配对门禁（`dbtool audit-anchor-pair-order`）｜第三十五件＝大纲重复锚与重复块门禁（`dbtool audit-outline-dup`）｜第三十六件＝旁路备份残留扫描门禁（`dbtool audit-sidecar-backup`）｜第三十七件＝大纲落地一致性门禁（`dbtool audit-outline-landing`）｜第三十八件＝小节设计台账一致性门禁（`dbtool audit-subsection-design`；Task 5.4a，ADR-0020）｜第三十九件＝小节标题一致性与证据完整性门禁（`dbtool audit-title-consistency`）｜第四十一件＝题名术语形态门禁（`audit_title_term_forms.py`）｜第四十二件＝规则语料单一落点与去重门禁（`dbtool audit-rule-dup`）｜第四十三件＝DOC_MINE 补证链门禁（`dbtool audit-supplement-chain`，D1—D6）｜第四十五件＝条文用语门禁（`dbtool audit-rule-modality`）｜第四十六件＝里程碑标签台账门禁（`dbtool audit-tag-ledger`）｜第四十七件＝任务书—specs 绑定校验门禁（`audit_task_spec_binding.py`）｜第四十八件＝全局工具表校验门禁（`dbtool audit-tool-registry`，B1—B11）｜第四十九件＝建议书—specs 四件套配对与三位编号门禁（`dbtool audit-spec-pairing`，N1—N7）｜第五十件＝Rust 禁用 unsafe 门禁（`audit_rust_unsafe.py`，U1—U3）。
+**件次索引**（判据正文见 `流程规则/00-索引.md` 同名小节）：第五件＝目录页交叉引用门禁（`dbtool xref-audit`）｜第六件＝大纲注入块证据等级门禁｜第七件＝目录页结构自检门禁（`dbtool audit-index-structure`）｜第八件＝目录页四层解耦与装配｜第九件＝目录页页面资产层完整性门禁｜第十件＝文档格式门禁｜第十一件＝目录页服务器契约门禁｜第十二件＝目录页结构负向自检（`tests/tri_structure_negtest.py`）｜第十三件＝目录页测试夹具新鲜度门禁｜第十四件＝分工注四判据门禁（`dbtool audit-note-xref`）｜第十五件＝人物库语义完整性门禁｜第十六件＝门禁体系元门禁｜第十七件＝改号同源守卫｜第十八件＝页面版本号递增兜底门禁｜第十九件＝锚解析审计门禁｜第二十件＝重构静默丢失守卫｜第二十二件＝目录页无障碍自动化门禁｜第二十三件＝目录页行为源块作用域门禁｜第二十四件＝全库 Markdown 直角引号清零门禁（`dbtool md-quote-glyphs`）｜第二十八件＝Markdown 加粗空格门禁（`dbtool md-bold-spacing`）｜第二十九件＝工程实践基线门禁（`dbtool audit-engineering-practice`）｜第三十二件＝任务强制审计、复核与轮替门禁（`audit_task_lifecycle.rs`）｜第三十三件＝成对锚配平门禁（`dbtool audit-anchor-pairs`）｜第三十四件＝BEGIN/END 章内配对门禁（`dbtool audit-anchor-pair-order`）｜第三十五件＝大纲重复锚与重复块门禁（`dbtool audit-outline-dup`）｜第三十六件＝旁路备份残留扫描门禁（`dbtool audit-sidecar-backup`）｜第三十七件＝大纲落地一致性门禁（`dbtool audit-outline-landing`）｜第三十八件＝小节设计台账一致性门禁（`dbtool audit-subsection-design`；Task 5.4a，ADR-0020）｜第三十九件＝小节标题一致性与证据完整性门禁（`dbtool audit-title-consistency`）｜第四十一件＝题名术语形态门禁（`dbtool audit-title-term-forms`）｜第四十二件＝规则语料单一落点与去重门禁（`dbtool audit-rule-dup`）｜第四十三件＝DOC_MINE 补证链门禁（`dbtool audit-supplement-chain`，D1—D6）｜第四十五件＝条文用语门禁（`dbtool audit-rule-modality`）｜第四十六件＝里程碑标签台账门禁（`dbtool audit-tag-ledger`）｜第四十七件＝任务书—specs 绑定校验门禁（`dbtool audit-task-spec-binding`）｜第四十八件＝全局工具表校验门禁（`dbtool audit-tool-registry`，B1—B11）｜第四十九件＝建议书—specs 四件套配对与三位编号门禁（`dbtool audit-spec-pairing`，N1—N7）｜第五十件＝Rust 禁用 unsafe 门禁（`dbtool audit-rust-unsafe`，U1—U3）。
 
 **门禁纪律**：判据非空、自检连跑、门禁自身会失效三条见 `流程规则/06-门禁体系.md`“目录页与文档门禁判据索引”→“门禁纪律”。
 

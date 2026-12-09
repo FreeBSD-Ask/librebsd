@@ -217,3 +217,122 @@ V36.9.8.3	corpus_gap	11312	CL-RM-498744	official_doc	primary	D2	supp-V36-p2-b043
 V36.9.9.1	corpus_gap	11301	CL-RM-498747	official_doc	primary	D2	supp-V36-p2-b044	supplemented	联网新建：逐字取证（ref11301）
 V36.9.9.2	corpus_gap	11313	CL-RM-498748	news	primary	D2	supp-V36-p2-b044	supplemented	联网新建：逐字取证（20261127_ms_win8_launch_ref-new）
 V36.9.9.3	corpus_gap	11314	CL-RM-498749	official_doc	primary	D2	supp-V36-p2-b044	supplemented	联网新建：逐字取证（20261127_oracle_sol11_1_ds_ref-new）
+V36.10.1.1	corpus_gap	4091	CL-RM-499602	academic_work	secondary	D1/L3	supp-V36-b014	supplemented	10.1.1A：clang 默认平台不再构建 GCC（10.0R relnotes）
+V36.10.1.1	corpus_gap	4091	CL-RM-499603	academic_work	secondary	D1/L3	supp-V36-b014	supplemented	10.1.1B：pc98 等平台仍构建 GCC（r255321）
+V36.10.1.3	corpus_gap	4091	CL-RM-499604	academic_work	secondary	D1/L3	supp-V36-b014	supplemented	10.1.3A：GNU patch／sort 由 BSD 版替代（r255191／r241511）
+V36.10.1.3	corpus_gap	4091	CL-RM-499605	academic_work	secondary	D1/L3	supp-V36-b014	supplemented	10.1.3B：ar／ranlib／bc／dc 的 BSD 版替换
+V36.10.3.1	corpus_gap	4091	CL-RM-499606	academic_work	secondary	D1/L3	supp-V36-b015	supplemented	10.3.1A：pkg 六工具移除、pkg(7) 成入口
+V36.10.3.1	corpus_gap	4091	CL-RM-499607	academic_work	secondary	D1/L3	supp-V36-b015	supplemented	10.3.1B：pkg2ng 数据库转换（r257444）
+V36.10.4.1	corpus_gap	4091	CL-RM-499608	academic_work	secondary	D1/L3	supp-V36-b015	supplemented	10.4.1A：bhyve 准入线（VT-x／EPT，r245652）
+V36.10.4.1	corpus_gap	4091	CL-RM-499609	academic_work	secondary	D1/L3	supp-V36-b015	supplemented	10.4.1B：virtio 净室实现（r227652）
+V36.10.5.1	corpus_gap	4091	CL-RM-499610	academic_work	secondary	D1/L3	supp-V36-b015	supplemented	10.5.1A：BIND 移出、unbound 导入
+V36.10.5.1	corpus_gap	4091	CL-RM-499611	academic_work	secondary	D1/L3	supp-V36-b015	supplemented	10.5.1B：nslookup／dig 连带移出（r255949）
+V36.10.2.3	corpus_gap	4091	CL-RM-499619	academic_work	secondary	D1/L3	supp-V36-b016	supplemented	10.2.3A：sysinstall 及 libdisk／libftpio／sade 移除（r225937）
+V36.10.2.3	corpus_gap	4091	CL-RM-499620	academic_work	secondary	D1/L3	supp-V36-b016	supplemented	10.2.3B：bsdinstall ZFS 根安装与统一菜单（r256361）
+V36.10.6.1	corpus_gap	4091	CL-RM-499621	academic_work	secondary	D1/L3	supp-V36-b016	supplemented	10.6.1A：nvme(4) 加入、面向 PCIe SSD（r240616）
+V36.10.6.1	corpus_gap	4091	CL-RM-499622	academic_work	secondary	D1/L3	supp-V36-b016	supplemented	10.6.1B：Mellanox 固件 2.30.3200 与 ConnectX3 VPI（r255932）
+V36.10.6.2	corpus_gap	4091	CL-RM-499623	academic_work	secondary	D1/L3	supp-V36-b016	supplemented	10.6.2A：Raspberry Pi 支持加入（r239922）
+V36.10.6.2	corpus_gap	4091	CL-RM-499624	academic_work	secondary	D1/L3	supp-V36-b016	supplemented	10.6.2B：ARMv6／ARMv7、SMP、TLS 与新 SoC（r239268）
+V36.10.6.2	corpus_gap	4091	CL-RM-499625	academic_work	secondary	D1/L3	supp-V36-b016	supplemented	10.6.2C：ARM 超级页支持（r254918）
+V36.10.2.1	corpus_gap	4091	CL-RM-499626	academic_work	secondary	D1/L3	supp-V36-b017	supplemented	10.2.1A：byacc 引入（r235723）与 lex→flex（r250881）
+V36.10.2.1	corpus_gap	4091	CL-RM-499627	academic_work	secondary	D1/L3	supp-V36-b017	supplemented	10.2.1B：BSD cpio 取代 GNU cpio，保留 gcpio
+V36.10.4.2	corpus_gap	4091	CL-RM-499628	academic_work	secondary	D1/L3	supp-V36-b017	supplemented	10.4.2A：amd64 内核内存上限 1TB→4TB（r254466）
+V36.10.4.2	corpus_gap	4091	CL-RM-499629	academic_work	secondary	D1/L3	supp-V36-b017	supplemented	10.4.2B：UFS 挂载态 growfs 扩容（r243246）
+V36.10.6.3	corpus_gap	4091	CL-RM-499630	academic_work	secondary	D1/L3	supp-V36-b017	supplemented	10.6.3A：USB 音频参考设计 2.0 支持（r240609）
+V36.10.6.3	corpus_gap	4091	CL-RM-499631	academic_work	secondary	D1/L3	supp-V36-b017	supplemented	10.6.3B：re／vr 大修、wpi 稳定性修复
+V36.15.1.3	corpus_gap	3917	CL-RM-499632	academic_work	secondary	D1/L3	supp-V36-b018	supplemented	15.1.3A：FreeBSD-base 仓库定义进 /etc/pkg/FreeBSD.conf、默认禁（5d832135a971）
+V36.15.1.3	corpus_gap	3917	CL-RM-499633	academic_work	secondary	D1/L3	supp-V36-b018	supplemented	15.1.3B：EN-23:19:pkgbase（14.0-RELEASE 版本号勘误）
+V36.15.1.3	corpus_gap	3917	CL-RM-499634	academic_work	secondary	D1/L3	supp-V36-b018	supplemented	15.1.3C：freebsd-base(7) 手册页新增（e1632b827b1a）
+V36.15.7.1	corpus_gap	3917	CL-RM-499635	academic_work	secondary	D1/L3	supp-V36-b018	supplemented	15.7.1A：i386／armv6／32 位 powerpc 退役，armv7 留存
+V36.15.7.1	corpus_gap	3912	CL-RM-499636	academic_work	secondary	D1/L3	supp-V36-b018	supplemented	15.7.1B：13.0 移除 ARMv5、默认改 armv7（eb4977bd0fb2）
+V36.13.2.2	corpus_gap	3912	CL-RM-499637	academic_work	secondary	D1/L3	supp-V36-b019	supplemented	13.2.2A：arm64 ISO 安装镜像与 Rock64／RockPro64 SD 配置
+V36.13.2.2	corpus_gap	3912	CL-RM-499638	academic_work	secondary	D1/L3	supp-V36-b019	supplemented	13.2.2B：linux(4) ABI 兼容层默认启用（6659d8e7c26）
+V36.13.2.3	corpus_gap	3912	CL-RM-499639	academic_work	secondary	D1/L3	supp-V36-b019	supplemented	13.2.3A：arm64 pmap ASID 支持（50e3ab6bcf8c）
+V36.13.2.3	corpus_gap	3912	CL-RM-499640	academic_work	secondary	D1/L3	supp-V36-b019	supplemented	13.2.3B：arm64 gdb(4) 内核调试器（bbfa199cbc16）
+V36.13.5.1	corpus_gap	3912	CL-RM-499641	academic_work	secondary	D1/L3	supp-V36-b019	supplemented	13.5.1A：LLVM 全套升至 11.0.1（39b7445e15cd）
+V36.13.5.1	corpus_gap	3912	CL-RM-499642	academic_work	secondary	D1/L3	supp-V36-b019	supplemented	13.5.1B：移除 binutils 2.17 与 GCC 4.2.1（0ad202f312f6 等）
+V36.13.4.1	corpus_gap	3912	CL-RM-499643	academic_work	secondary	D1/L3	supp-V36-b020	supplemented	13.4.1A：i386 默认 CPUTYPE 486→686
+V36.13.4.1	corpus_gap	3912	CL-RM-499644	academic_work	secondary	D1/L3	supp-V36-b020	supplemented	13.4.1B：486／586 须自建发行版
+V36.13.4.2	corpus_gap	3912	CL-RM-499645	academic_work	secondary	D1/L3	supp-V36-b020	supplemented	13.4.2A：64 位原子操作的用户空间下限
+V36.13.4.2	corpus_gap	3912	CL-RM-499646	academic_work	secondary	D1/L3	supp-V36-b020	supplemented	13.4.2B：32 位测试走 lib32 与 COMPAT_FREEBSD32
+V36.13.5.2	corpus_gap	3912	CL-RM-499647	academic_work	secondary	D1/L3	supp-V36-b021	supplemented	13.5.2A：全 powerpc 转 LLVM、32 位改 Secure-PLT
+V36.13.5.2	corpus_gap	3912	CL-RM-499648	academic_work	secondary	D1/L3	supp-V36-b021	supplemented	13.5.2B：powerpc64le 端口引入（b75abea4d087）
+V36.13.5.3	corpus_gap	3912	CL-RM-499649	academic_work	secondary	D1/L3	supp-V36-b021	supplemented	13.5.3A：i686 收益与 i486 编译器缺陷
+V36.13.5.3	corpus_gap	3912	CL-RM-499650	academic_work	secondary	D1/L3	supp-V36-b021	supplemented	13.5.3B：i386 CPUTYPE 上调预计为最后一次
+V36.15.1.1	corpus_gap	694	CL-RM-499651	academic_work	secondary	D1/L3	supp-V36-b023	supplemented	15.1.1A：pkgbase 定义四要点（pkg／10.0／拆包／2015 启动）
+V36.15.1.1	corpus_gap	694	CL-RM-499652	academic_work	secondary	D1/L3	supp-V36-b023	supplemented	15.1.1B：2019 年状态 Not yet but close、bsd.*.mk 缺陷
+V36.15.1.2	corpus_gap	694	CL-RM-499653	academic_work	secondary	D1/L3	supp-V36-b023	supplemented	15.1.2A：元包／安装器组／更新自动装新包／多候选
+V36.15.1.2	corpus_gap	694	CL-RM-499654	academic_work	secondary	D1/L3	supp-V36-b023	supplemented	15.1.2B：WITH／WITHOUT 与包元数据并存
+V36.11.1.1	corpus_gap	1793	CL-RM-499655	academic_work	secondary	D1/L3	supp-V36-b024	supplemented	11.1.1A：ARM 支持 grassroots→enterprise
+V36.11.1.1	corpus_gap	1793	CL-RM-499656	academic_work	secondary	D1/L3	supp-V36-b024	supplemented	11.1.1B：arm64 端口排进 11.0、补齐 Tier-1 属性
+V36.11.1.3	corpus_gap	1793	CL-RM-499657	academic_work	secondary	D1/L3	supp-V36-b024	supplemented	11.1.3A：Tier-1＝自举＋完整 Ports 包集合
+V36.11.1.3	corpus_gap	1793	CL-RM-499658	academic_work	secondary	D1/L3	supp-V36-b024	supplemented	11.1.3B：ThunderX 1／10／40 Gbps 实测
+V36.15.2.3	corpus_gap	1982	CL-RM-499661	academic_work	secondary	D1/L3	supp-V36-b025	supplemented	15.2.3A：alpha.pkgbase.live 失去资助停摆
+V36.15.2.3	corpus_gap	1982	CL-RM-499662	academic_work	secondary	D1/L3	supp-V36-b025	supplemented	15.2.3B：自建镜像不被项目签名或支持
+V36.15.8.1	corpus_gap	1982	CL-RM-499659	academic_work	secondary	D1/L3	supp-V36-b025	supplemented	15.8.1A：base.txz 被 pkgbase 细分为包集合
+V36.15.8.1	corpus_gap	1982	CL-RM-499660	academic_work	secondary	D1/L3	supp-V36-b025	supplemented	15.8.1B：主张项目自建／托管容器镜像
+V36.15.3.1	corpus_gap	3917	CL-RM-499663	academic_work	secondary	D1/L3	supp-V36-b026	supplemented	15.3.1A：bsdinstall 安装后装固件包
+V36.15.3.1	corpus_gap	3917	CL-RM-499664	academic_work	secondary	D1/L3	supp-V36-b026	supplemented	15.3.1B：pkgbase 升级须先装 bootstrap
+V36.15.8.2	corpus_gap	1982	CL-RM-499665	academic_work	secondary	D1/L3	supp-V36-b026	supplemented	15.8.2A：签名路径（PGP／sigstore／cosign）
+V36.15.8.2	corpus_gap	1982	CL-RM-499666	academic_work	secondary	D1/L3	supp-V36-b026	supplemented	15.8.2B：pkg 元数据存 sqlite、可记录难复现
+V36.11.2.1	corpus_gap	1793	CL-RM-499667	academic_work	secondary	D1/L3	supp-V36-b027	supplemented	11.2.1A：Boot ROM→BL1—BL3→Cavium UEFI
+V36.11.2.1	corpus_gap	1793	CL-RM-499668	academic_work	secondary	D1/L3	supp-V36-b027	supplemented	11.2.1B：loader(8) 在 UEFI 运行时执行、原生 ARM64 loader
+V36.11.2.2	corpus_gap	1793	CL-RM-499669	academic_work	secondary	D1/L3	supp-V36-b027	supplemented	11.2.2A：PCIe 200+ 端点分三 zone
+V36.11.2.2	corpus_gap	1793	CL-RM-499670	academic_work	secondary	D1/L3	supp-V36-b027	supplemented	11.2.2B：中断仅 MSI／MSI-X、ITS quirk
+V36.10.3.2	corpus_gap	60	CL-RM-499671	academic_work	secondary	D1/L3	supp-V36-b028	supplemented	10.3.2A：Ports 源码／packages 二进制两套互补技术
+V36.10.3.2	corpus_gap	1819	CL-RM-499672	academic_work	secondary	D1/L3	supp-V36-b028	supplemented	10.3.2B：几乎每个 port 另有预编译 package
+V36.10.3.2	corpus_gap	60	CL-RM-499673	academic_work	secondary	D1/L3	supp-V36-b028	supplemented	10.3.2C：HEAD 与季度分支混用冲突、须同分支
+V36.15.8.3	corpus_gap	1982	CL-RM-499676	academic_work	secondary	D1/L3	supp-V36-b029	supplemented	15.8.3A：镜像包选择 fairly arbitrary
+V36.15.8.3	corpus_gap	1982	CL-RM-499677	academic_work	secondary	D1/L3	supp-V36-b029	supplemented	15.8.3B：个人仓库与可信度缺口
+V36.15.8.3	corpus_gap	1982	CL-RM-499678	academic_work	secondary	D1/L3	supp-V36-b029	supplemented	15.8.3C：拟纳入 release 基础设施
+V36.13.1.1	corpus_gap	1875	CL-RM-499681	academic_work	secondary	D1/L3	supp-V36-b030	supplemented	13.1.1A：三层定义 Tier-1／2／3
+V36.13.1.1	corpus_gap	1875	CL-RM-499682	academic_work	secondary	D1/L3	supp-V36-b030	supplemented	13.1.1B：Tier-1 四项保证
+V36.13.2.1	corpus_gap	1875	CL-RM-499679	academic_work	secondary	D1/L3	supp-V36-b030	supplemented	13.2.1A：arm64 2021 获 Tier-1
+V36.13.2.1	corpus_gap	1875	CL-RM-499680	academic_work	secondary	D1/L3	supp-V36-b030	supplemented	13.2.1B：arm64 曾为 Tier-2、修 ports
+V36.13.1.2	corpus_gap	1875	CL-RM-499683	academic_work	secondary	D1/L3	supp-V36-b031	supplemented	13.1.2A：Tier-1 隐含硬件可得性、不要求流行
+V36.13.1.2	corpus_gap	1875	CL-RM-499684	academic_work	secondary	D1/L3	supp-V36-b031	supplemented	13.1.2B：晋升需多团队支持与同意
+V36.13.1.2	corpus_gap	1875	CL-RM-499685	academic_work	secondary	D1/L3	supp-V36-b031	supplemented	13.1.2C：AArch64 中端硬件缺口
+V36.11.6.1	corpus_gap	1875	CL-RM-499687	academic_work	secondary	D1/L3	supp-V36-b032	supplemented	11.6.1A：PC-9800 与 IBM-PC/AT 的技术差异
+V36.11.6.1	corpus_gap	1875	CL-RM-499688	academic_work	secondary	D1/L3	supp-V36-b032	supplemented	11.6.1B：2010 降 Tier-2（软盘引导移除）
+V36.11.6.1	corpus_gap	1875	CL-RM-499689	academic_work	secondary	D1/L3	supp-V36-b032	supplemented	11.6.1C：12.0 前 pc98 支持移除
+V36.13.1.3	corpus_gap	1875	CL-RM-499690	academic_work	secondary	D1/L3	supp-V36-b033	supplemented	13.1.3A：数年开发、基本自举、部分包可用
+V36.13.1.3	corpus_gap	1875	CL-RM-499691	academic_work	secondary	D1/L3	supp-V36-b033	supplemented	13.1.3B：硬件谱低中高端陆续到位
+V36.15.4.3	corpus_gap	3917	CL-RM-499695	academic_work	secondary	D1/L3	supp-V36-b034	supplemented	15.4.3A：15.0 原生实现 Linux inotify(2)，系统调用不 API 兼容、libc 提供兼容接口
+V36.15.4.3	corpus_gap	3917	CL-RM-499696	academic_work	secondary	D1/L3	supp-V36-b034	supplemented	15.4.3B：Linuxulator 亦实现 inotify(2) 系统调用
+V36.15.3.2	corpus_gap	3917	CL-RM-499699	academic_work	secondary	D1/L3	supp-V36-b035	supplemented	15.3.2A：升级先备份；freebsd-update 发行件路径仍支持（快照↔RELEASE，未修改系统）
+V36.15.3.2	corpus_gap	3917	CL-RM-499700	academic_work	secondary	D1/L3	supp-V36-b035	supplemented	15.3.2B：包化升级须先启用 FreeBSD-base 仓库并装 bootstrap 包
+V36.15.3.2	corpus_gap	3917	CL-RM-499701	academic_work	secondary	D1/L3	supp-V36-b035	supplemented	15.3.2C：15.0 预发布用户不能直接用 pkg(8) 升级，须从源码树手工拷贝
+V36.15.3.2	corpus_gap	3917	CL-RM-499702	academic_work	secondary	D1/L3	supp-V36-b035	supplemented	15.3.2D：从源码升级仍支持（编译 releng/15.0）
+V36.15.7.2	corpus_gap	3917	CL-RM-499705	academic_work	secondary	D1/L3	supp-V36-b036	supplemented	15.7.2A：i386／armv6／32 位 powerpc 退役，32 位应用走兼容模式，armv7 为最后受支持 32 位平台
+V36.15.7.2	corpus_gap	3912	CL-RM-499706	academic_work	secondary	D1/L3	supp-V36-b036	supplemented	15.7.2B：13.0 移除 ARMv5，TARGET=arm 默认改 armv7
+V36.15.9.1	corpus_gap	3917	CL-RM-499707	academic_work	secondary	D1/L3	supp-V36-b037	supplemented	15.9.1A：fdisk(8) 弃用甚久未移除，运行仅提示迁移 gpart(8)
+V36.15.9.1	corpus_gap	3917	CL-RM-499708	academic_work	secondary	D1/L3	supp-V36-b037	supplemented	15.9.1B：syscons(4) 弃用无时间表，时程挂在 Giant 锁退役（预计一两个大版本周期）
+V36.15.9.1	corpus_gap	3917	CL-RM-499709	academic_work	secondary	D1/L3	supp-V36-b037	supplemented	15.9.1C：shar 已移除，以 sysutils/freebsd-shar 端口续存
+V36.10.7.2	corpus_gap	3910	CL-RM-499711	academic_work	secondary	D1/L3	supp-V36-b038	supplemented	10.7.2A：clang 默认平台不再默认构建 GCC 与 GNU libstdc
+V36.10.7.2	corpus_gap	3910	CL-RM-499712	academic_work	secondary	D1/L3	supp-V36-b038	supplemented	10.7.2B：pc98 等 clang 非默认平台仍默认构建 GCC 4.2.1 与 libstdc++
+V36.10.7.2	corpus_gap	3910	CL-RM-499713	academic_work	secondary	D1/L3	supp-V36-b038	supplemented	10.7.2C：六个旧 pkg_* 工具移除，二进制包安装须用 pkg(7)
+V36.10.5.2	corpus_gap	3910	CL-RM-499714	academic_work	secondary	D1/L3	supp-V36-b039	supplemented	10.5.2A：BIND 移出基本系统，unbound 接入作本地 DNS 解析（含 DNSSEC）
+V36.10.5.2	corpus_gap	3910	CL-RM-499715	academic_work	secondary	D1/L3	supp-V36-b039	supplemented	10.5.2B：unbound 非 BIND 替代品，最新 BIND 仍在 Ports
+V36.10.5.2	corpus_gap	3910	CL-RM-499716	academic_work	secondary	D1/L3	supp-V36-b039	supplemented	10.5.2C：nslookup／dig 移出基本系统，改用 host／drill 或 dns/bind-tools 端口
+V36.11.1.2	corpus_gap	11498	CL-RM-499728	academic_work	primary	D1/L3	supp-V36-b040	supplemented	11.1.2A：ARM AArch64 初步支持加入（r280259）
+V36.11.1.2	corpus_gap	11498	CL-RM-499729	academic_work	primary	D1/L3	supp-V36-b040	supplemented	11.1.2B：release engineering 支持构建 arm64 虚拟机与存储棒镜像（r281802）
+V36.11.5.1	corpus_gap	11498	CL-RM-499732	academic_work	primary	D1/L3	supp-V36-b041	supplemented	11.5.1A：iwm(4) 自 OpenBSD 导入，支持 Intel 3160／7260／7265（r286441）
+V36.11.5.1	corpus_gap	11498	CL-RM-499733	academic_work	primary	D1/L3	supp-V36-b041	supplemented	11.5.1B：无线栈默认隐藏物理设备，改由 net.wlan.devices 查询（r287197）
+V36.12.5.1	corpus_gap	11499	CL-RM-499739	academic_work	primary	D1/L3	supp-V36-b042	supplemented	12.5.1A：bsdinstall／zfsboot 提供 UEFI+GELI 安装选项（r338282）
+V36.12.5.1	corpus_gap	11499	CL-RM-499740	academic_work	primary	D1/L3	supp-V36-b042	supplemented	12.5.1B：loader 支持 geli，覆盖全架构与类磁盘设备（r336252）
+V36.12.7.2	corpus_gap	11499	CL-RM-499741	academic_work	primary	D1/L3	supp-V36-b043	supplemented	12.7.2A：15 个网络驱动 12.0 弃用、13.0 移除（r339735）
+V36.12.7.2	corpus_gap	11499	CL-RM-499742	academic_work	primary	D1/L3	supp-V36-b043	supplemented	12.7.2B：xlint 与 lint 构建能力移除
+V36.12.4.1	corpus_gap	11499	CL-RM-499744	academic_work	primary	D1/L3	supp-V36-b045	supplemented	12.4.1A：默认 libstand 解释器改为 Lua（r338050）
+V36.12.4.1	corpus_gap	11499	CL-RM-499745	academic_work	primary	D1/L3	supp-V36-b045	supplemented	12.4.1B：lua loader 支持模块黑名单、kernels_autodetect 默认 YES
+V36.14.8.1	corpus_gap	11502	CL-RM-499749	academic_work	primary	D1/L3	supp-V36-b046	supplemented	14.8.1A：bhyve 可选 TPM 直通（命令转发至物理 TPM，67c26eb2a57c）
+V36.14.8.1	corpus_gap	11502	CL-RM-499750	academic_work	primary	D1/L3	supp-V36-b046	supplemented	14.8.1B：bhyve 改进 AMD／Intel GPU 直通，仍为进行中、配置未文档化
+V36.14.2.1	corpus_gap	11502	CL-RM-499754	academic_work	primary	D1/L3	supp-V36-b047	supplemented	14.2.1A：amd64／arm64 支持至 1024 核，动态 CPU 集，cpuset ABI 更新
+V36.14.2.1	corpus_gap	11502	CL-RM-499755	academic_work	primary	D1/L3	supp-V36-b047	supplemented	14.2.1B：CPU 亲和性调用容忍更小集合，便利 MAXCPU 增大
+V36.14.6.2	corpus_gap	11502	CL-RM-499757	academic_work	primary	D1/L3	supp-V36-b048	supplemented	14.6.2A：OPIE 移出基本系统，转 security/opie 端口并清理 PAM 策略
+V36.14.6.2	corpus_gap	11502	CL-RM-499758	academic_work	primary	D1/L3	supp-V36-b048	supplemented	14.6.2B：iscsi_initiator(4) 移除，替代 iscsi(4) 已存在多年
+V36.14.4.3	corpus_gap	11502	CL-RM-499764	academic_work	primary	D1/L3	supp-V36-b049	supplemented	14.4.3A：OpenSSL 3.0.12 升级，基本系统先用兼容 API、稍后再迁移
+V36.14.4.3	corpus_gap	11502	CL-RM-499765	academic_work	primary	D1/L3	supp-V36-b049	supplemented	14.4.3B：OCF 移除非对称操作，因现代 OpenSSL 版本不使用
+V36.14.4.2	corpus_gap	11502	CL-RM-499772	academic_work	primary	D1/L3	supp-V36-b050	supplemented	14.4.2A：内核 crypto 增 XChaCha20-Poly1035 AEAD 与 curve25519 API
+V36.14.4.2	corpus_gap	11502	CL-RM-499773	academic_work	primary	D1/L3	supp-V36-b050	supplemented	14.4.2B：KTLS 接收卸载扩至 TLS 1.3，收发版本区间不同
+V36.11.4.2	corpus_gap	11498	CL-RM-499778	academic_work	primary	D1/L3	supp-V36-b051	supplemented	11.4.2A：VT 配置移除、vt(4) 进 GENERIC，经 loader 启用
+V36.11.4.2	corpus_gap	11498	CL-RM-499779	academic_work	primary	D1/L3	supp-V36-b051	supplemented	11.4.2B：spclkeys 位图改为逐键 kern.vt.kbd_* 变量

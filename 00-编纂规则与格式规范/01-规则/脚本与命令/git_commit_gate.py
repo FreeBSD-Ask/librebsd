@@ -61,8 +61,15 @@
 """
 import os
 import re
+import shutil
 import subprocess
 import sys
+
+# SEC-01：Windows 的 CreateProcessW 默认在当前目录之前搜索可执行文件，仓库根放一个
+# git.exe 即可劫持本钩子调用的 git。此 OS 级开关关闭该搜索序（实测生效），且随子进程
+# 继承；git 本身另取 which 解析出的绝对路径（双保险）。
+os.environ.setdefault("NoDefaultCurrentDirectoryInExePath", "1")
+_GIT = shutil.which("git") or "git"
 
 THRESHOLD = 5242880  # 5 MB
 TAG_IGNORED = "APPROVED-IGNORED:"
@@ -126,7 +133,7 @@ ROOT_FILE_WHITELIST = {
 
 
 def run_git(args, cwd=None):
-    return subprocess.run(["git"] + args, capture_output=True, cwd=cwd)
+    return subprocess.run([_GIT] + args, capture_output=True, cwd=cwd)
 
 
 def staged_items():
@@ -297,7 +304,7 @@ def _git_batch_check(paths):
     for i in range(0, len(paths), 5000):
         chunk = paths[i:i + 5000]
         inp = "".join(":%s\n" % p for p in chunk).encode("utf-8", "surrogateescape")
-        p = subprocess.run(["git", "cat-file", "--batch-check"], input=inp,
+        p = subprocess.run([_GIT, "cat-file", "--batch-check"], input=inp,
                            capture_output=True, cwd=os.getcwd())
         for path, line in zip(chunk, p.stdout.split(b"\n")):
             parts = line.split()
@@ -315,7 +322,7 @@ def _git_batch_blobs(paths):
     for i in range(0, len(paths), 2000):
         chunk = paths[i:i + 2000]
         inp = "".join(":%s\n" % p for p in chunk).encode("utf-8", "surrogateescape")
-        proc = subprocess.Popen(["git", "cat-file", "--batch"], stdin=subprocess.PIPE,
+        proc = subprocess.Popen([_GIT, "cat-file", "--batch"], stdin=subprocess.PIPE,
                                 stdout=subprocess.PIPE, cwd=os.getcwd())
         out, _ = proc.communicate(inp)
         pos = 0
@@ -338,7 +345,7 @@ def _batch_ignored(paths):
     if not paths:
         return set()
     inp = b"".join(p.encode("utf-8", "surrogateescape") + b"\0" for p in paths)
-    p = subprocess.run(["git", "check-ignore", "--stdin", "-z", "--no-index"],
+    p = subprocess.run([_GIT, "check-ignore", "--stdin", "-z", "--no-index"],
                        input=inp, capture_output=True, cwd=os.getcwd())
     if p.returncode not in (0, 1):
         return set()
@@ -382,8 +389,14 @@ def stage_commitmsg(msg):
     # B6：单段文件名 UTF-8 字节 >255（Linux NAME_MAX）。本机 NTFS 按字符计可建，Linux 检出会
     # ENAMETOOLONG 而使 CI 在「检出」即失败，届时门禁根本跑不到——故必须在提交口拦。
     bad_longname = []
+    # B7：路径含换行／回车。git 允许此类路径，而 `git cat-file --batch-check` 以换行
+    # 分隔对象规格，会把一个路径拆成两条而错位，使 G2 体积检查与内容扫描漏检。
+    bad_ctrlname = []
     for st, path, old in items:
         if st == "D":
+            continue
+        if "\n" in path or "\r" in path:
+            bad_ctrlname.append(repr(path))
             continue
         for comp in path.split("/"):
             n = len(comp.encode("utf-8", "surrogateescape"))
@@ -435,6 +448,9 @@ def stage_commitmsg(msg):
     if bad_corner:
         errs.append("H3 暂存 .md 含直角引号六码位（第二十四件全库清零不变量的提交期兜底；"
                     "F1 不自动改正代码上下文与内容层/逐字保真面，故此处阻断）：\n  " + "\n  ".join(bad_corner))
+    if bad_ctrlname:
+        errs.append("B7 暂存路径含换行或回车（会破坏 cat-file 批读协议，无放行标记）：\n  "
+                    + "\n  ".join(bad_ctrlname))
     h1 = check_msg_quality(msg)
     if h1:
         errs.append("H1 提交说明不满足质量判据（无放行标记，改写即可）：\n  " + "\n  ".join(h1))
@@ -476,7 +492,7 @@ def selftest():
         repo = os.path.join(base, name)
         os.makedirs(repo)
         def g(*a):
-            return subprocess.run(["git"] + list(a), cwd=repo, capture_output=True)
+            return subprocess.run([_GIT] + list(a), cwd=repo, capture_output=True)
         g("init", "-q")
         g("config", "user.email", "gate@test")
         g("config", "user.name", "gate")
@@ -660,7 +676,7 @@ def selftest():
     legacy = os.path.join(repo, "docs", "legacy.md.bak")
     open(legacy, "w", encoding="utf-8").write("x\n")
     g("add", "-A")
-    subprocess.run(["git", "commit", "-q", "--no-verify", "-m", "基线：遗留旁路副本"],
+    subprocess.run([_GIT, "commit", "-q", "--no-verify", "-m", "基线：遗留旁路副本"],
                    cwd=repo, capture_output=True)
     os.remove(legacy)
     g("add", "-A")

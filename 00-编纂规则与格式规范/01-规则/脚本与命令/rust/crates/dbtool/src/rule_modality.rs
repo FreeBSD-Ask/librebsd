@@ -171,7 +171,7 @@ fn run_diff(root: &Path, rev: &str) -> Result<u8> {
         "--".to_string(),
     ];
     args.extend(SCOPE.iter().map(|s| (*s).to_string()));
-    let out = Command::new("git")
+    let out = Command::new(exe_resolve::resolve("git"))
         .args(&args)
         .current_dir(root)
         .output()

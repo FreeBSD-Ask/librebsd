@@ -206,3 +206,28 @@ V68.4.2.4	corpus_gap	11481	CL-RM-499577	official_doc	primary	D2	supp-V68-b025	su
 V68.4.2.4	corpus_gap	10147	CL-RM-499578	official_doc	primary	D2	supp-V68-b025	supplemented	本地库取证＋联网核证（2026-11-29）：ref10147｜复用句第二宿主（首宿主 4.1.3A）
 V68.4.2.5	corpus_gap	10359	CL-RM-499579	official_doc	primary	D2	supp-V68-b025	supplemented	本地库取证＋联网核证（2026-11-29）：ref11480｜复用句首宿主
 V68.4.2.5	corpus_gap	11481	CL-RM-499580	official_doc	primary	D2	supp-V68-b025	supplemented	本地库取证＋联网核证（2026-11-29）：ref11481｜复用句第二宿主（首宿主 4.1.5B）
+V68.10.4.2	corpus_gap	10115	CL-RM-499674	academic_work	primary	D1	supp-V68-b001-20261209	supplemented	补源：2018 导师峰会演讲 https://netbsd.org/~kamil/gsoc2018_mentor_summit.html
+V68.10.4.2	corpus_gap	10116	CL-RM-499675	academic_work	primary	D1	supp-V68-b001-20261209	supplemented	补源：2019 导师峰会演讲 https://netbsd.org/~kamil/GSoC2019.html
+V68.11.2.1	corpus_gap	10063	CL-RM-499693	academic_work	primary	D1	supp-V68-b002-20261209	supplemented	补源：OpenBSD 基金会 Activities 页 https://www.openbsdfoundation.org/activities.html（2014/2015 各 5 名学生）
+V68.11.2.2	corpus_gap	11484	CL-RM-499694	academic_work	primary	D1	supp-V68-b003-20261209	supplemented	补源：openbsd-misc 2014-07-01 Ian Sutton 本人自述 systembsd 垫片定位 https://marc.info/?l=openbsd-misc&m=140419238511371&w=2
+V68.11.2.3	corpus_gap	11484	CL-RM-499697	academic_work	primary	D1	supp-V68-b004-20261209	supplemented	复用源：openbsd-misc 2014-07-01 Ian Sutton 自述 ports 常规审查、无 GSoC 特殊待遇（同 11.2.2 源，quote2）
+V68.11.2.4	corpus_gap	10063	CL-RM-499703	academic_work	primary	D1	supp-V68-b005-20261209	supplemented	复用源：activities 页 2013 段原文（缺载证据：列财务/网络/Cybera/KMS 无 GSoC），论零参与年否定断言之证据性质
+V68.11.2.5	corpus_gap	11486	CL-RM-499710	official_doc	primary	D1	supp-V68-b006-20261209	supplemented	新源：Google 官方博客 2014-04-21 学生公告（仅全局统计、不逐组织列名），论首年项目级明细缺载 https://opensource.googleblog.com/2014/04/students-announced-for-google-summer-of.html
+V68.11.1.1	corpus_gap	11487	CL-RM-499717	official_doc	primary	D1	supp-V68-b007-20261209	supplemented	新源：Bob Beck 代表 OpenBSD Foundation 2014-02-25 公告（含免责声明“做 GSoC 不保证成果进 OpenBSD”），证参与主体为基金会法人（mat 9132 所指即此句） https://marc.info/?l=openbsd-misc&m=139328676904326&w=2
+V68.11.1.2	corpus_gap	11488	CL-RM-499718	official_doc	primary	D1	supp-V68-b008-20261209	supplemented	新源：Ken Westerback 代表 OpenBSD Foundation 2015-03-04 公告，证两届参与（2014—2015）之一 https://marc.info/?l=openbsd-announce&m=142548355421826&w=2
+V68.11.1.3	corpus_gap	11489	CL-RM-499719	official_doc	primary	D1	supp-V68-b009-20261209	supplemented	新源：DragonFly 官方 GoogleSoC2008 页（2008 年 7 名额），作家族序/时间序对照（DragonFly 2008 早于 OpenBSD 2014）
+V68.11.1.4	corpus_gap	10063	CL-RM-499720	official_doc	primary	D1	supp-V68-b010-20261209	supplemented	复用源：activities 页 2015 年句（with 5 participating students），与 2014 句对照证两届各 5 人规模持平
+V68.11.1.5	corpus_gap	11490	CL-RM-499721	official_doc	primary	D1	supp-V68-b011-20261209	supplemented	新源：Bob Beck 2017-04-03 openbsd-misc 退出声明（两年参与、官僚负担、回报不足、两名承办者不愿再做），证 2014—2015 两届后并入 2017-04-03 明示退出 https://marc.info/?l=openbsd-misc&m=149119308705465&w=2
+V68.11.3.1	corpus_gap	10123	CL-RM-499723	academic_work	primary	D1	supp-V68-b012-20261209	supplemented	库内源：Melange 2015 OpenBSD 项目页 kristaba（Leo Grange Cirrus KMS），末次参与可考代表项目之一（其余 4 项缺载）
+V68.11.3.2	corpus_gap	10123	CL-RM-499724	academic_work	primary	D1	supp-V68-b013-20261209	supplemented	复用源：ref 10123 DRM/KMS 句（已被含 OpenBSD 的多 BSD 采用），证 Cirrus KMS 属内核图形栈层、与 systembsd ports 层对照
+V68.11.3.3	corpus_gap	11491	CL-RM-499722	official_doc	primary	D1	supp-V68-b014-20261209	supplemented	复用源：Melange 2015 项目页 kremlin（Ian Sutton ARM SD/MMC），逐项登记第二项一手（订正 thesis 除 KMS 外无一手→至少两项）
+V68.11.3.4	corpus_gap	10063	CL-RM-499726	official_doc	primary	D1	supp-V68-b015-20261209	supplemented	复用源：activities 页 2015 段财务句（年度编年体例），证 GSoC 句嵌于年度回溯著录、记录时点晚于事件时点
+V68.11.3.5	corpus_gap	11490	CL-RM-499727	official_doc	primary	D1	supp-V68-b016-20261209	supplemented	复用源：Bob Beck 2017 退出声明另一句（点名两人两年经办不愿再做），与 2015 在案＋2016 缺载三层合证 2015 末次
+V68.11.4.3	corpus_gap	10063	CL-RM-499693	academic_work	primary	D1	supp-V68-b017-20261209	supplemented	复用源：activities 2014 段“5 participating students”不列项目＋openbsd-tech Capsicum 串多人自述（ref 11501）双端参看，证仅有人证无项目页、归属只能标存疑
+V68.11.4.4	corpus_gap	10123	CL-RM-499723	academic_work	primary	D1	supp-V68-b019-20261209	supplemented	复用源：Melange 2015 OpenBSD 项目页 kristaba（Leo Grange Cirrus KMS）作逐年逐项目拾遗范例，证明 Melange 归档才是项目明细主源（activities 页只记人数）
+V68.11.4.5	corpus_gap	10125	CL-RM-499761	academic_work	primary	D1	supp-V68-b020-20261209	supplemented	复用源：Melange 2015 组织页 Projects 段列 5 项但仅 2 项有独立项目页可坐实、余 3 项缺学生/明细，立 A4 编号标注规程（不并入确定序列 P1/P2）
+V68.11.5.1	corpus_gap	10126	CL-RM-499766	academic_work	primary	D1	supp-V68-b021-20261209	supplemented	复用源：marc.info 原帖 Date 头 2017-04-03 04:16:21 UTC（+ 投递行互证），钉退出声明确切发表日与时区；ref 10126 为 txt 原帖存档
+V68.11.5.2	corpus_gap	10126	CL-RM-499770	academic_work	primary	D1	supp-V68-b022-20261209	supplemented	复用源：同一原帖两条并列理由句（too much effort／didn't see enough return），投入端（官僚负担）＋回报端（新开发者不足）并列非递进，主体各为承办者与项目
+V68.11.5.3	corpus_gap	10126	CL-RM-499775	academic_work	primary	D1	supp-V68-b023-20261209	supplemented	复用源：同一原帖点名句（Both Ken Westerback and I organized…Neither of us is willing to do it again），确指两名承办者（Ken Westerback＋Bob Beck）组织 OpenBSD 一端两年、均不愿再做；辨承办者≠导师学生、Bob 不代 Ken 限定
+V68.11.5.4	corpus_gap	10191	CL-RM-499186	official_doc	primary	D1	supp-V68-b024-20261209	supplemented	复用源：新站 Past Programs 归档页按年只列完成项目（起点 2016）；三处入口实测——melange 原链重定向失效、新站归档不覆盖 2015（前端渲染无结果）、唯 Wayback 快照 ref 10125 可读；不写库（复用既有 claim/evidence，避锁）
+V68.11.5.5	corpus_gap	10126	CL-RM-499766	academic_work	primary	D1	supp-V68-b025-20261209	supplemented	负结果：marc 检索页与全 openbsd 邮件库 0 命中引用该帖 mid/thread；未见被引作付费实习或项目自决讨论文本；复用 ref 10126 发表日句（复用 claim 避锁，不写库）

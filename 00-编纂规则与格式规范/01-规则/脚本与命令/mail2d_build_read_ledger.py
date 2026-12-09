@@ -43,7 +43,7 @@ import sys
 import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = r"d:\librebsd"
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))  # 仓库根（不写死盘符）
 MAILDIR = os.path.join(ROOT, "03-原始史料库", "11-邮件列表史料")
 SCOPE_DIRS = ("01-freebsd", "02-netbsd", "03-openbsd", "04-dragonfly", "06-other-bsd")
 

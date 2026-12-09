@@ -5,13 +5,22 @@ use std::io::Write;
 use std::path::Path;
 use std::process::{Command, Stdio};
 
+/// DuckDB 可执行文件：`DUCKDB_BIN` 仅在为绝对路径时采用；否则经 `exe_resolve`
+/// 在 PATH 的绝对目录中解析。绝不返回裸名，避免 Windows 当前目录优先搜索（CWE-426）。
 pub fn cli_exe() -> String {
-    env::var("DUCKDB_BIN").unwrap_or_else(|_| "duckdb".to_string())
+    if let Ok(v) = env::var("DUCKDB_BIN") {
+        if Path::new(&v).is_absolute() {
+            return v;
+        }
+    }
+    exe_resolve::resolve("duckdb")
+        .to_string_lossy()
+        .into_owned()
 }
 
 /// 固定参数、SQL 走 stdin：不把动态路径拼进命令行参数。
 pub fn run_sql_stdin(sql: &str, json: bool) -> Result<String> {
-    let mut cmd = Command::new("duckdb");
+    let mut cmd = Command::new(exe_resolve::resolve("duckdb"));
     if json {
         cmd.arg("-json");
     }

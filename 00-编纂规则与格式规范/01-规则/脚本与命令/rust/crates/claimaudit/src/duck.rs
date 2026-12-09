@@ -11,9 +11,17 @@ use std::io::Write;
 use std::path::Path;
 use std::process::{Command, Stdio};
 
-/// DuckDB 可执行文件；可用环境变量 `DUCKDB_BIN` 覆盖。
+/// DuckDB 可执行文件；可用环境变量 `DUCKDB_BIN` 覆盖（仅接受绝对路径）。
+/// 否则经 `exe_resolve` 在 PATH 绝对目录中解析，绝不返回裸名（CWE-426）。
 pub fn cli_exe() -> String {
-    std::env::var("DUCKDB_BIN").unwrap_or_else(|_| "duckdb".to_string())
+    if let Ok(v) = std::env::var("DUCKDB_BIN") {
+        if Path::new(&v).is_absolute() {
+            return v;
+        }
+    }
+    exe_resolve::resolve("duckdb")
+        .to_string_lossy()
+        .into_owned()
 }
 
 /// 在指定库执行 SQL（不返回值），stdin 传入。

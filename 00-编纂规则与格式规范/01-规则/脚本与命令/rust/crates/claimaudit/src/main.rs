@@ -61,6 +61,9 @@ enum Commands {
         /// 抽样打印条数（逐条六维与五态，供口径复核）
         #[arg(long, default_value_t = 0)]
         sample: usize,
+        /// 组表后缀（缺省同 group；任务组号与 domain_group 号不同时显式指定）
+        #[arg(long = "table-suffix")]
+        table_suffix: Option<String>,
     },
     /// 原始库哈希对账（T303）→ 写 source_reconciliation_g{N}
     Reconcile {
@@ -137,6 +140,7 @@ fn run(cli: Cli) -> Result<()> {
             audit_db,
             claim_db,
             sample,
+            table_suffix,
         } => {
             let audit = audit_db.map(|p| p.to_path_buf()).unwrap_or_else(|| {
                 root.join("04-现代研究文献")
@@ -161,6 +165,7 @@ fn run(cli: Cli) -> Result<()> {
                 claim_db: claim,
                 apply: cli.apply,
                 sample,
+                table_suffix: table_suffix.unwrap_or_else(|| group.to_string()),
             };
             judge::run(&cfg)
         }

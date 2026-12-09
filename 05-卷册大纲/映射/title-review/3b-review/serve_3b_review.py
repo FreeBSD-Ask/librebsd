@@ -57,8 +57,8 @@ MERGE_TARGETS = ("prev", "next", "parent")
 EXPECTED_TOTALS = {
     "chapters": 539,
     "sections": 3918,
-    "subsections": 19265,
-    "units": 23722,
+    "subsections": 19363,
+    "units": 23820,
 }
 MAX_BODY = 64 * 1024 * 1024
 
@@ -1504,6 +1504,7 @@ class Handler(BaseHTTPRequestHandler):
     def _handle(self):
         try:
             self._read_body()
+            self._check_request_origin()
             self._dispatch()
         except ApiError as exc:
             self._send_error_json(exc.status, exc.error, exc.detail, exc.extra)
@@ -1511,6 +1512,36 @@ class Handler(BaseHTTPRequestHandler):
             pass
         except Exception as exc:  # noqa: BLE001 - 本地服务需给出可诊断信息
             self._send_error_json(500, "internal_error", f"{type(exc).__name__}: {exc}")
+
+    # ---------- 来源校验（CSRF／DNS rebinding） ----------
+
+    def _allowed_hosts(self):
+        """允许的 Host：本机回环；--lan 时另含各局域网地址。端口可省。"""
+        port = self.server.server_address[1]
+        hosts = {
+            f"127.0.0.1:{port}", "127.0.0.1",
+            f"localhost:{port}", "localhost",
+        }
+        if getattr(self.server, "lan_mode", False):
+            for ip in lan_ipv4_addresses():
+                hosts.update({f"{ip}:{port}", ip})
+        return hosts
+
+    def _check_request_origin(self):
+        """Host 必须命中允许列表（防 DNS rebinding）；带 Origin 时必须同源（防 CSRF）。
+
+        非浏览器客户端（urllib／curl）不带 Origin，放行；浏览器跨站请求必带
+        Origin，因此跨站写请求一律被拒。
+        """
+        allowed = self._allowed_hosts()
+        host = (self.headers.get("Host") or "").strip().lower()
+        if host not in allowed:
+            raise ApiError(403, "forbidden_host", "Host 不在允许列表")
+        origin = self.headers.get("Origin")
+        if origin is not None:
+            parsed = urlsplit(origin)
+            if parsed.scheme != "http" or parsed.netloc.lower() not in allowed:
+                raise ApiError(403, "forbidden_origin", "Origin 不在允许列表")
 
     def _read_body(self) -> None:
         self._body_raw = b""
@@ -1781,6 +1812,11 @@ def main(argv=None) -> int:
     parser.add_argument("--port", type=int, default=8899, help="监听端口，默认 8899；0 表示随机端口")
     parser.add_argument("--root", default=None, help="仓库根目录，默认自动定位")
     parser.add_argument("--data-dir", default=None, help="数据目录，默认工具目录下 data/")
+    parser.add_argument(
+        "--lan",
+        action="store_true",
+        help="监听 0.0.0.0 供手机／局域网接入（默认仅 127.0.0.1）；无鉴权，勿在公共网络使用",
+    )
     args = parser.parse_args(argv)
 
     global DATA_DIR, ANSWERS_DIR, SNAPSHOTS_DIR, CONFIG_DIR, CANDIDATES_DIR, EXPORTS_DIR, SUGGEST_DIR
@@ -1805,12 +1841,14 @@ def main(argv=None) -> int:
         print(str(exc), file=sys.stderr)
         return 1
 
+    bind = "0.0.0.0" if args.lan else "127.0.0.1"
     try:
-        httpd = ThreadingHTTPServer(("0.0.0.0", args.port), Handler)
+        httpd = ThreadingHTTPServer((bind, args.port), Handler)
     except OSError as exc:
         print(f"无法绑定端口 {args.port}：{exc}", file=sys.stderr)
         return 1
     httpd.app = app  # type: ignore[attr-defined]
+    httpd.lan_mode = args.lan  # type: ignore[attr-defined]
     port = httpd.server_address[1]
 
     print("3B 逐卷人工审定 · 本地审阅服务")
@@ -1822,9 +1860,10 @@ def main(argv=None) -> int:
         )
     )
     print(f"  源指纹：{app.source_hash[:16]}…")
-    print(f"  监听：0.0.0.0:{port}")
-    for ip in lan_ipv4_addresses():
-        print(f"  局域网：http://{ip}:{port}/")
+    print(f"  监听：{bind}:{port}")
+    if args.lan:
+        for ip in lan_ipv4_addresses():
+            print(f"  局域网：http://{ip}:{port}/")
     print(f"  本机：http://127.0.0.1:{port}/")
     print("按 Ctrl+C 停止。")
 
