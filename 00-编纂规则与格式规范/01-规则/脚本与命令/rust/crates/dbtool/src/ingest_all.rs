@@ -204,7 +204,8 @@ pub fn run(root: &Path, argv: &[String]) -> Result<ExitCode> {
         };
         let size = fs::metadata(fp).map(|m| m.len()).unwrap_or(0);
         let refs_sql = format!(
-            "INSERT INTO \"references\" (id, title, author, year, format, file_path, filename, sha256, file_size, source_tier, created_at, updated_at, ocr_status) VALUES ({}, {}, {}, NULL, {}, {}, {}, {}, {}, {}, {}, {}, {});",
+            // `references` 是 `reference` 的只读视图，DuckDB 拒绝对视图 INSERT；登记须写基表。
+            "INSERT INTO reference (id, title, author, year, format, file_path, filename, sha256, file_size, source_tier, created_at, updated_at, ocr_status) VALUES ({}, {}, {}, NULL, {}, {}, {}, {}, {}, {}, {}, {}, {});",
             quote_literal(&rid),
             quote_literal(&title),
             quote_literal("unknown"),
@@ -308,7 +309,8 @@ fn parse(root: &Path, argv: &[String]) -> Result<Args> {
             db = rr.join(DB_REL);
         }
         if !base_dir.is_absolute() {
-            base_dir = rr.join(BASE_DIR_REL);
+            // 显式给出的相对 --base-dir 应相对沙箱根解析；只有缺省值才回落到下载根。
+            base_dir = rr.join(&base_dir);
         }
     }
     Ok(Args {
