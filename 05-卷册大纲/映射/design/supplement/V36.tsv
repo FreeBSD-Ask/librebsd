@@ -330,3 +330,5 @@ V36.14.2.1	corpus_gap	11502	CL-RM-499754	academic_work	primary	D1/L3	supp-V36-b0
 V36.14.2.1	corpus_gap	11502	CL-RM-499755	academic_work	primary	D1/L3	supp-V36-b047	supplemented	14.2.1B：CPU 亲和性调用容忍更小集合，便利 MAXCPU 增大
 V36.14.6.2	corpus_gap	11502	CL-RM-499757	academic_work	primary	D1/L3	supp-V36-b048	supplemented	14.6.2A：OPIE 移出基本系统，转 security/opie 端口并清理 PAM 策略
 V36.14.6.2	corpus_gap	11502	CL-RM-499758	academic_work	primary	D1/L3	supp-V36-b048	supplemented	14.6.2B：iscsi_initiator(4) 移除，替代 iscsi(4) 已存在多年
+V36.14.4.3	corpus_gap	11502	CL-RM-499764	academic_work	primary	D1/L3	supp-V36-b049	supplemented	14.4.3A：OpenSSL 3.0.12 升级，基本系统先用兼容 API、稍后再迁移
+V36.14.4.3	corpus_gap	11502	CL-RM-499765	academic_work	primary	D1/L3	supp-V36-b049	supplemented	14.4.3B：OCF 移除非对称操作，因现代 OpenSSL 版本不使用
