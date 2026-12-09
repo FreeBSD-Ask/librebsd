@@ -324,3 +324,5 @@ V36.12.7.2	corpus_gap	11499	CL-RM-499741	academic_work	primary	D1/L3	supp-V36-b0
 V36.12.7.2	corpus_gap	11499	CL-RM-499742	academic_work	primary	D1/L3	supp-V36-b043	supplemented	12.7.2B：xlint 与 lint 构建能力移除
 V36.12.4.1	corpus_gap	11499	CL-RM-499744	academic_work	primary	D1/L3	supp-V36-b045	supplemented	12.4.1A：默认 libstand 解释器改为 Lua（r338050）
 V36.12.4.1	corpus_gap	11499	CL-RM-499745	academic_work	primary	D1/L3	supp-V36-b045	supplemented	12.4.1B：lua loader 支持模块黑名单、kernels_autodetect 默认 YES
+V36.14.8.1	corpus_gap	11502	CL-RM-499749	academic_work	primary	D1/L3	supp-V36-b046	supplemented	14.8.1A：bhyve 可选 TPM 直通（命令转发至物理 TPM，67c26eb2a57c）
+V36.14.8.1	corpus_gap	11502	CL-RM-499750	academic_work	primary	D1/L3	supp-V36-b046	supplemented	14.8.1B：bhyve 改进 AMD／Intel GPU 直通，仍为进行中、配置未文档化
