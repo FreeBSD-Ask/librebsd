@@ -382,6 +382,42 @@ fn main_flow(root: &Path) -> i32 {
     0
 }
 
-pub fn run(root: &Path, _args: &[String]) -> Result<ExitCode> {
+fn selftest() -> Result<ExitCode> {
+    let mut fails = 0usize;
+    let mut check = |name: &str, cond: bool| {
+        if cond {
+            println!("  [PASS] {name}");
+        } else {
+            fails += 1;
+            println!("  [FAIL] {name}");
+        }
+    };
+    check("cn_idx 基本", cn_idx("七") == Some(7));
+    check("cn_idx 未命中", cn_idx("甲").is_none());
+    check("cn2i 单字", cn2i("三") == 3);
+    check("cn2i 十", cn2i("十") == 10);
+    check("cn2i 十二", cn2i("十二") == 12);
+    check("cn2i 二十三", cn2i("二十三") == 23);
+    check("cslice 字符口径", cslice("abcde", 1, 4) == "bcd");
+    check("cslice 越界饱和", cslice("ab", 1, 9) == "b");
+    check("py_str 单引号内容用双引号包裹", py_str("a'b") == "\"a'b\"");
+    check("py_str 换行转义", py_str("a\nb") == "'a\\nb'");
+    check(
+        "py_tuple3",
+        py_tuple3("a", "b'", "c") == "('a', \"b'\", 'c')",
+    );
+    if fails == 0 {
+        println!("[PASS] outline-selfcheck selftest 全过");
+        Ok(ExitCode::from(0))
+    } else {
+        println!("[FAIL] outline-selfcheck selftest 失败 {fails} 项");
+        Ok(ExitCode::from(1))
+    }
+}
+
+pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
+    if args.iter().any(|a| a == "--selftest") {
+        return selftest();
+    }
     Ok(ExitCode::from(main_flow(root) as u8))
 }

@@ -203,7 +203,7 @@ const REGISTRY: &[Entry] = &[
         kind: "门禁（重构静默丢失守卫，独立计数）",
         object: "T1（2026-09-19 index.html.prebak）↔T3（现行 outline）三时点比对：曾为章、现行零承接且未豁免即 FAIL；豁免 35 条带去向北键防腐烂",
         trigger: "任一批次改 outline 章结构后（88 号文三时点比对法固化，C-12 批 T1.3 残余，2026-10-09 立）",
-        selftest: None,
+        selftest: Some("--selftest"),
         in_tests_readme: false,
     },
     Entry {
@@ -230,7 +230,7 @@ const REGISTRY: &[Entry] = &[
         kind: "自检（目录收口复核）",
         object: "目录结构独立复核（A–J：卷序 7 锚／口径四源／章节号／迁移留痕；锚点失效逐项自报不中断）",
         trigger: "目录批次收口后（另：改卷题后抽查；只读、秒级）",
-        selftest: None,
+        selftest: Some("--selftest"),
         in_tests_readme: true,
     },
     Entry {
@@ -649,12 +649,10 @@ const REGISTRY: &[Entry] = &[
     },
 ];
 
-const SELFTEST_DEBT: [&str; 8] = [
+const SELFTEST_DEBT: [&str; 6] = [
     "visual_regression.mjs",
     "audit_index_structure.rs",
     "tri_structure_negtest.rs",
-    "silent_loss_guard.rs",
-    "outline_selfcheck.rs",
     "audit_folder_db_integrity.rs",
     "font_subset_rebuild.py",
     "serve_refactor2026.py",
@@ -1194,7 +1192,7 @@ mod tests {
     #[test]
     fn tables_registered() {
         assert!(REGISTRY.len() >= 60);
-        assert_eq!(SELFTEST_DEBT.len(), 8);
+        assert_eq!(SELFTEST_DEBT.len(), 6);
         assert!(STAGE_MAP.len() >= REGISTRY.len());
     }
 }
