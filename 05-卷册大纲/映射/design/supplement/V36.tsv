@@ -328,3 +328,5 @@ V36.14.8.1	corpus_gap	11502	CL-RM-499749	academic_work	primary	D1/L3	supp-V36-b0
 V36.14.8.1	corpus_gap	11502	CL-RM-499750	academic_work	primary	D1/L3	supp-V36-b046	supplemented	14.8.1B：bhyve 改进 AMD／Intel GPU 直通，仍为进行中、配置未文档化
 V36.14.2.1	corpus_gap	11502	CL-RM-499754	academic_work	primary	D1/L3	supp-V36-b047	supplemented	14.2.1A：amd64／arm64 支持至 1024 核，动态 CPU 集，cpuset ABI 更新
 V36.14.2.1	corpus_gap	11502	CL-RM-499755	academic_work	primary	D1/L3	supp-V36-b047	supplemented	14.2.1B：CPU 亲和性调用容忍更小集合，便利 MAXCPU 增大
+V36.14.6.2	corpus_gap	11502	CL-RM-499757	academic_work	primary	D1/L3	supp-V36-b048	supplemented	14.6.2A：OPIE 移出基本系统，转 security/opie 端口并清理 PAM 策略
+V36.14.6.2	corpus_gap	11502	CL-RM-499758	academic_work	primary	D1/L3	supp-V36-b048	supplemented	14.6.2B：iscsi_initiator(4) 移除，替代 iscsi(4) 已存在多年
