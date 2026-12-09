@@ -340,3 +340,7 @@ V36.12.1.3	corpus_gap	11515	CL-RM-499784	academic_work	primary	D1/L3	supp-V36-b0
 V36.12.1.3	corpus_gap	11513	CL-RM-499785	academic_work	primary	D1/L3	supp-V36-b052	supplemented	12.1.3B：mps(4) 改用 atomic_swap_64 后在 32 位 powerpc／mips 禁用
 V36.12.3.3	corpus_gap	11513	CL-RM-499789	academic_work	primary	D1/L3	supp-V36-b053	supplemented	12.3.3A：ctm／timed 弃用并已在 13.0 移除（r340444／r343940）
 V36.12.3.3	corpus_gap	11514	CL-RM-499790	academic_work	primary	D1/L3	supp-V36-b053	supplemented	12.3.3B：ubsec／ufm／apm 弃用、预告 13.0 移除（r361044／r364431／r365542）
+V36.14.1.1	corpus_gap	11502	CL-RM-499793	academic_work	primary	D1/L3	supp-V36-b054	supplemented	1A：平台集合的收敛上限
+V36.14.1.1	corpus_gap	11502	CL-RM-499794	academic_work	primary	D1/L3	supp-V36-b054	supplemented	1B：平台集合的收敛上限
+V36.14.1.2	corpus_gap	11502	CL-RM-499795	academic_work	primary	D1/L3	supp-V36-b054	supplemented	2A：收敛后的支持档位
+V36.14.1.2	corpus_gap	11502	CL-RM-499796	academic_work	primary	D1/L3	supp-V36-b054	supplemented	2B：收敛后的支持档位
