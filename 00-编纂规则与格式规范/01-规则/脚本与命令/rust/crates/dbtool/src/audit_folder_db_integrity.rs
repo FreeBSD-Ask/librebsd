@@ -559,7 +559,57 @@ fn main_flow(root: &Path, o: &Opts) -> i32 {
     0
 }
 
+fn selftest() -> Result<ExitCode> {
+    let mut fails = 0usize;
+    let mut check = |name: &str, cond: bool| {
+        if cond {
+            println!("  [PASS] {name}");
+        } else {
+            fails += 1;
+            println!("  [FAIL] {name}");
+        }
+    };
+    check("skip 前缀命中", is_in_skip_subfolder("a/b/c", &["a"]));
+    check("skip 尾斜杠归一", is_in_skip_subfolder("a/b", &["a/"]));
+    check("skip 非前缀不误判", !is_in_skip_subfolder("ab/c", &["a"]));
+    let t0 = parse_iso("2026-12-09T10:00:00");
+    check("ISO 解析合法", t0.is_some());
+    check("ISO 解析非法", parse_iso("2026/12/09").is_none());
+    let t1 = parse_iso("2026-12-09T11:00:00");
+    check(
+        "skip 规则优先",
+        infer_unindexed_reason("a/x", &["a"], t1, t0) == "skipped_by_rules",
+    );
+    check(
+        "新文件判定",
+        infer_unindexed_reason("b/x", &[], t1, t0) == "newly_added",
+    );
+    check(
+        "其余归 others",
+        infer_unindexed_reason("b/x", &[], t0, t1) == "others",
+    );
+    let root = Path::new("D:\\root");
+    check(
+        "相对路径转 POSIX",
+        to_rel_posix(root, &root.join("a").join("b")).as_deref() == Some("a/b"),
+    );
+    check(
+        "非根下返回 None",
+        to_rel_posix(root, Path::new("D:\\other\\x")).is_none(),
+    );
+    if fails == 0 {
+        println!("[PASS] audit-folder-db-integrity selftest 全过");
+        Ok(ExitCode::from(0))
+    } else {
+        println!("[FAIL] audit-folder-db-integrity selftest 失败 {fails} 项");
+        Ok(ExitCode::from(1))
+    }
+}
+
 pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
+    if args.iter().any(|a| a == "--selftest") {
+        return selftest();
+    }
     match parse(args) {
         Ok(o) => Ok(ExitCode::from(main_flow(root, &o) as u8)),
         Err(msg) if msg.is_empty() => Ok(ExitCode::SUCCESS),
