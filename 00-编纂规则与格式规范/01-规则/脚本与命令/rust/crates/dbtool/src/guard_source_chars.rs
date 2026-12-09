@@ -5,7 +5,7 @@
 //! 不得带 UTF-8 BOM；CRLF 仅提示不判失败（`core.autocrlf` 所致）。`--fix` 只把直角引号
 //! 归一为中文弯引号，其余项只报不改。
 //!
-//! 用法：`[--fix]`。退出码 0 全部合规／1 存在问题。
+//! 用法：`[--fix] [--selftest]`。退出码 0 全部合规／1 存在问题。
 
 use anyhow::Result;
 use std::fs;
@@ -72,7 +72,63 @@ fn split_lines(s: &str) -> Vec<&str> {
     out
 }
 
+/// 单件判据（从 `run` 抽出以便 `--selftest` 机验）：返回（问题，提示）。
+fn scan_bytes(raw: &[u8]) -> (Vec<String>, Vec<String>) {
+    let s = String::from_utf8_lossy(raw);
+    let mut issues: Vec<String> = Vec::new();
+    let mut notes: Vec<String> = Vec::new();
+    if raw.len() >= 3 && &raw[..3] == b"\xef\xbb\xbf" {
+        issues.push("UTF-8 BOM".to_string());
+    }
+    let crlf = raw.windows(2).filter(|w| *w == b"\r\n").count();
+    if crlf > 0 {
+        notes.push(format!(
+            "CRLF 换行 ×{crlf}（本地 autocrlf 所致，装配产物为 LF，无功能影响）"
+        ));
+    }
+    for (ch, name) in BAD {
+        let n = s.matches(ch).count();
+        if n > 0 {
+            issues.push(format!("{name} ×{n}"));
+        }
+    }
+    (issues, notes)
+}
+
+fn selftest() -> Result<ExitCode> {
+    let mut fails = 0usize;
+    let mut check = |name: &str, cond: bool| {
+        if cond {
+            println!("  [PASS] {name}");
+        } else {
+            fails += 1;
+            println!("  [FAIL] {name}");
+        }
+    };
+    let (i, n) = scan_bytes("合规文本\n".as_bytes());
+    check("正例无问题", i.is_empty() && n.is_empty());
+    for (ch, name) in BAD {
+        let text = format!("a{ch}b");
+        let (i, _) = scan_bytes(text.as_bytes());
+        check(&format!("检出 {name}"), !i.is_empty());
+    }
+    let (i, _) = scan_bytes(b"\xef\xbb\xbfok");
+    check("检出 UTF-8 BOM", !i.is_empty());
+    let (i, n) = scan_bytes(b"a\r\nb");
+    check("CRLF 仅提示不判失败", i.is_empty() && !n.is_empty());
+    if fails == 0 {
+        println!("[PASS] guard-source-chars selftest 全过");
+        Ok(ExitCode::from(0))
+    } else {
+        println!("[FAIL] guard-source-chars selftest 失败 {fails} 项");
+        Ok(ExitCode::from(1))
+    }
+}
+
 pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
+    if args.iter().any(|a| a == "--selftest") {
+        return selftest();
+    }
     let fix = args.iter().any(|a| a == "--fix");
     let base: PathBuf = root.join("05-卷册大纲").join("目录");
 
@@ -106,23 +162,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
             }
         };
         let s = String::from_utf8_lossy(&raw).into_owned();
-        let mut issues: Vec<String> = Vec::new();
-        let mut notes: Vec<String> = Vec::new();
-        if raw.len() >= 3 && &raw[..3] == b"\xef\xbb\xbf" {
-            issues.push("UTF-8 BOM".to_string());
-        }
-        let crlf = raw.windows(2).filter(|w| *w == b"\r\n").count();
-        if crlf > 0 {
-            notes.push(format!(
-                "CRLF 换行 ×{crlf}（本地 autocrlf 所致，装配产物为 LF，无功能影响）"
-            ));
-        }
-        for (ch, name) in BAD {
-            let n = s.matches(ch).count();
-            if n > 0 {
-                issues.push(format!("{name} ×{n}"));
-            }
-        }
+        let (issues, notes) = scan_bytes(&raw);
         if !issues.is_empty() {
             bad_total += 1;
             println!("  🔴 {:<26} {}", rel, issues.join(" ｜ "));

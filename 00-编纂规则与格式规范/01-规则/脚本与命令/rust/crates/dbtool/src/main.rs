@@ -914,6 +914,9 @@ enum Cmd {
         /// 把直角引号归一为中文弯引号（唯一写操作）
         #[arg(long)]
         fix: bool,
+        /// 跑内置自检夹具（正负例）
+        #[arg(long)]
+        selftest: bool,
     },
     /// 长线任务总表：派生／校验／刷新登记表机读块（替代 _longline_status.py）
     LonglineStatus {
@@ -1797,10 +1800,13 @@ fn run(cli: Cli) -> Result<ExitCode> {
             }
             audit_outline_landing::run(&root, &passthrough)
         }
-        Cmd::GuardSourceChars { fix } => {
+        Cmd::GuardSourceChars { fix, selftest } => {
             let mut a: Vec<String> = Vec::new();
             if fix {
                 a.push("--fix".to_string());
+            }
+            if selftest {
+                a.push("--selftest".to_string());
             }
             guard_source_chars::run(&root, &a)
         }

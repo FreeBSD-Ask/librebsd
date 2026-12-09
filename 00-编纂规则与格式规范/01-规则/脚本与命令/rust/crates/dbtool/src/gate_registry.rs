@@ -649,7 +649,7 @@ const REGISTRY: &[Entry] = &[
     },
 ];
 
-const SELFTEST_DEBT: [&str; 11] = [
+const SELFTEST_DEBT: [&str; 10] = [
     "audit_data_integrity.rs",
     "sequence_continuity.rs",
     "visual_regression.mjs",
@@ -660,7 +660,6 @@ const SELFTEST_DEBT: [&str; 11] = [
     "audit_folder_db_integrity.rs",
     "font_subset_rebuild.py",
     "serve_refactor2026.py",
-    "guard_source_chars.rs",
 ];
 
 const STAGE_MAP: &[(&str, &str)] = &[
@@ -1197,7 +1196,7 @@ mod tests {
     #[test]
     fn tables_registered() {
         assert!(REGISTRY.len() >= 60);
-        assert_eq!(SELFTEST_DEBT.len(), 11);
+        assert_eq!(SELFTEST_DEBT.len(), 10);
         assert!(STAGE_MAP.len() >= REGISTRY.len());
     }
 }
