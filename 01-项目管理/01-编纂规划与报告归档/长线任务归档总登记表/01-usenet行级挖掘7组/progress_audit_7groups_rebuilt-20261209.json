@@ -1,0 +1,16 @@
+{
+ "11": {"total": 14197, "read": 14197, "remaining": 0, "segs_rem": 0},
+ "20": {"total": 26409, "read": 26409, "remaining": 0, "segs_rem": 0},
+ "23": {"total": 38195, "read": 38195, "remaining": 0, "segs_rem": 0},
+ "38": {"total": 9998, "read": 9998, "remaining": 0, "segs_rem": 0},
+ "40": {"total": 18735, "read": 18735, "remaining": 0, "segs_rem": 0},
+ "41": {"total": 12801, "read": 12801, "remaining": 0, "segs_rem": 0},
+ "44": {"total": 48720, "read": 48720, "remaining": 0, "segs_rem": 0},
+ "_meta": {
+  "rebuilt": "rebuilt",
+  "rebuilt_on": "2026-12-09",
+  "source": "03-原始史料库/11-邮件列表史料/07-usenet/duckdb/usenet_mail.duckdb",
+  "method": "lists.message_count 与 messages 实存行数逐组对账一致（7/7），合计 169,055；read=total、remaining=0、segs_rem=0 依归档快照“七组 169,055/169,055（100.00%）｜剩余段 0”",
+  "original_carrier": "script/_db_row_mining/_PROGRESS_AUDIT_7GROUPS_20260915.json（临时目录已清理，见 TD-033）"
+ }
+}

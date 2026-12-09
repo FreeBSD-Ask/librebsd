@@ -38,6 +38,7 @@ $RECYCLE.BIN/
 *.pyc
 *.json
 !00-编纂规则与格式规范/01-规则/脚本与命令/contracts/*.json
+!01-项目管理/01-编纂规划与报告归档/长线任务归档总登记表/01-usenet行级挖掘7组/progress_audit_7groups_rebuilt-20261209.json
 /script
 *.db-wal
 *.db-shm

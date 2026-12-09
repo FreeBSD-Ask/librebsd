@@ -33,3 +33,12 @@
   - 🔴 **分治进度口径**：分界 pk ＝ **`225804`**（s98 上界）；`_progress_audit_7groups.py` 与 `_plan_sync_dbtruth.py`
     已改为**双向前沿**（两处同源同值，**勿只改一处**）。E 线未开工时口径与旧值逐值一致（已验）。
   - ⚠️ **该驱动是“人在场触发”的批处理脚本，不是定时任务**（本项目禁自动化，见本表头部裁定）。
+
+## 三、权威源重建（2026-12-09，TD-033 之 usenet7 子项）
+
+原机读源 `script/_db_row_mining/_PROGRESS_AUDIT_7GROUPS_20260915.json` 与 `long_task_state.json` 已随临时目录清理丢失。2026-12-09 从 `03-原始史料库/11-邮件列表史料/07-usenet/duckdb/usenet_mail.duckdb` 逐组对账重建：
+
+- **对账结果**：7 组 `lists.message_count` 与 `messages` 实存行数全部一致（11: 14 197／20: 26 409／23: 38 195／38: 9 998／40: 18 735／41: 12 801／44: 48 720），合计 **169 055**，与上方归档快照逐字相同。
+- **取值**：`read=total`、`remaining=0`、`segs_rem=0`，依据归档快照“七组 169,055/169,055（100.00%）｜剩余段 0”。
+- **重建件**：[progress_audit_7groups_rebuilt-20261209.json](progress_audit_7groups_rebuilt-20261209.json)（1 000 字节，SHA-256 `0d5425597b86984408f7c2d5a274578a5ebfe90fc683a06cf6a4cb4290e018eb`，标 `rebuilt`）。
+- **探针接线**：`dbtool longline-status` 的 usenet7 探针在原路径缺失时回退读取本件；`--check` PASS、`--progress` exit 0。`long_task_state.json` 的 by_list 细账仍缺，TD-033 其余子项（mail2d／H1／H5 等）未变。
