@@ -336,5 +336,3 @@ V36.14.4.2	corpus_gap	11502	CL-RM-499772	academic_work	primary	D1/L3	supp-V36-b0
 V36.14.4.2	corpus_gap	11502	CL-RM-499773	academic_work	primary	D1/L3	supp-V36-b050	supplemented	14.4.2B：KTLS 接收卸载扩至 TLS 1.3，收发版本区间不同
 V36.11.4.2	corpus_gap	11498	CL-RM-499778	academic_work	primary	D1/L3	supp-V36-b051	supplemented	11.4.2A：VT 配置移除、vt(4) 进 GENERIC，经 loader 启用
 V36.11.4.2	corpus_gap	11498	CL-RM-499779	academic_work	primary	D1/L3	supp-V36-b051	supplemented	11.4.2B：spclkeys 位图改为逐键 kern.vt.kbd_* 变量
-V36.12.1.3	corpus_gap	11515	CL-RM-499784	academic_work	primary	D1/L3	supp-V36-b052	supplemented	12.1.3A：32 位测试靠 64 位硬件＋lib32／COMPAT_FREEBSD32，i386 CPUTYPE 最后上调
-V36.12.1.3	corpus_gap	11513	CL-RM-499785	academic_work	primary	D1/L3	supp-V36-b052	supplemented	12.1.3B：mps(4) 改用 atomic_swap_64 后在 32 位 powerpc／mips 禁用
