@@ -68,7 +68,7 @@ const REGISTRY: &[Entry] = &[
         kind: "浏览器套件",
         object: "目录页视觉几何与功能（21 项）",
         trigger: "改装配源后",
-        selftest: None,
+        selftest: Some("--selftest"),
         in_tests_readme: true,
     },
     Entry {
@@ -649,8 +649,7 @@ const REGISTRY: &[Entry] = &[
     },
 ];
 
-const SELFTEST_DEBT: [&str; 2] = [
-    "visual_regression.mjs",
+const SELFTEST_DEBT: [&str; 1] = [
     "serve_refactor2026.py",
 ];
 
@@ -1188,7 +1187,7 @@ mod tests {
     #[test]
     fn tables_registered() {
         assert!(REGISTRY.len() >= 60);
-        assert_eq!(SELFTEST_DEBT.len(), 2);
+        assert_eq!(SELFTEST_DEBT.len(), 1);
         assert!(STAGE_MAP.len() >= REGISTRY.len());
     }
 }

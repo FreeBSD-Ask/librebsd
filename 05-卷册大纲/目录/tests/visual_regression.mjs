@@ -84,6 +84,21 @@ function readOutlineTitles() {
 }
 const OUTLINE = readOutlineTitles();
 
+/* 自检夹具（TD-030）：只验口径函数，不跑视觉断言。用法：bun tests/visual_regression.mjs --selftest */
+if (process.argv.includes('--selftest')) {
+  const fails = [];
+  const check = (n, c) => {
+    console.log((c ? 'PASS' : 'FAIL') + ' | selftest | ' + n);
+    if (!c) fails.push(n);
+  };
+  check('stripLang 整段标记', stripLang('⟦en:Hello⟧') === 'Hello');
+  check('stripLang 行内标记', stripLang('前⟦zh-Hans:中⟧后') === '前中后');
+  check('stripLang 无标记原样', stripLang('无标记') === '无标记');
+  check('readOutlineTitles 卷章非空', OUTLINE.vols.length > 0 && OUTLINE.chapters.length > 0);
+  await browser.close();
+  process.exit(fails.length ? 1 : 0);
+}
+
 function firstDiff(got, want) {
   const n = Math.min(got.length, want.length);
   for (let i = 0; i < n; i++) if (got[i] !== want[i]) return '#' + (i + 1) + ' 基准=[' + want[i] + '] 导出=[' + got[i] + ']';
