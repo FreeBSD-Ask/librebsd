@@ -308,3 +308,6 @@ V36.15.7.2	corpus_gap	3912	CL-RM-499706	academic_work	secondary	D1/L3	supp-V36-b
 V36.15.9.1	corpus_gap	3917	CL-RM-499707	academic_work	secondary	D1/L3	supp-V36-b037	supplemented	15.9.1A：fdisk(8) 弃用甚久未移除，运行仅提示迁移 gpart(8)
 V36.15.9.1	corpus_gap	3917	CL-RM-499708	academic_work	secondary	D1/L3	supp-V36-b037	supplemented	15.9.1B：syscons(4) 弃用无时间表，时程挂在 Giant 锁退役（预计一两个大版本周期）
 V36.15.9.1	corpus_gap	3917	CL-RM-499709	academic_work	secondary	D1/L3	supp-V36-b037	supplemented	15.9.1C：shar 已移除，以 sysutils/freebsd-shar 端口续存
+V36.10.7.2	corpus_gap	3910	CL-RM-499711	academic_work	secondary	D1/L3	supp-V36-b038	supplemented	10.7.2A：clang 默认平台不再默认构建 GCC 与 GNU libstdc
+V36.10.7.2	corpus_gap	3910	CL-RM-499712	academic_work	secondary	D1/L3	supp-V36-b038	supplemented	10.7.2B：pc98 等 clang 非默认平台仍默认构建 GCC 4.2.1 与 libstdc++
+V36.10.7.2	corpus_gap	3910	CL-RM-499713	academic_work	secondary	D1/L3	supp-V36-b038	supplemented	10.7.2C：六个旧 pkg_* 工具移除，二进制包安装须用 pkg(7)
