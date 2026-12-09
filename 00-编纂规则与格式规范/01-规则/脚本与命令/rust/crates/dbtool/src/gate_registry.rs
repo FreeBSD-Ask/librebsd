@@ -59,7 +59,7 @@ const REGISTRY: &[Entry] = &[
         kind: "门禁",
         object: "节号／章号连续性 + 述评恒末",
         trigger: "结构变动后",
-        selftest: None,
+        selftest: Some("--selftest"),
         in_tests_readme: false,
     },
     Entry {
@@ -559,7 +559,7 @@ const REGISTRY: &[Entry] = &[
     },
     Entry {
         no: "—",
-        script: "00-编纂规则与格式规范/01-规则/脚本与命令/verify_tuhs_wiki.py",
+        script: "00-编纂规则与格式规范/01-规则/脚本与命令/rust/crates/dbtool/src/verify_tuhs_wiki.rs",
         kind: "验证器（语料完整性，独立计数）",
         object: "03-原始史料库/16-TUHS-Wiki史料/tuhs_wiki.duckdb 的 V1–V12 完整性与保真判据",
         trigger: "TUHS Wiki 抓取或重抓后、交付前",
@@ -649,9 +649,8 @@ const REGISTRY: &[Entry] = &[
     },
 ];
 
-const SELFTEST_DEBT: [&str; 10] = [
+const SELFTEST_DEBT: [&str; 9] = [
     "audit_data_integrity.rs",
-    "sequence_continuity.rs",
     "visual_regression.mjs",
     "audit_index_structure.rs",
     "tri_structure_negtest.rs",
@@ -725,7 +724,7 @@ const STAGE_MAP: &[(&str, &str)] = &[
     ("font_subset_rebuild.py", "G3"),
     ("serve_refactor2026.py", "G4"),
     ("build_theme_index.rs", "G3"),
-    ("verify_tuhs_wiki.py", "G4"),
+    ("verify_tuhs_wiki.rs", "G4"),
     ("verify_tuhs_wiki_sql.rs", "G4"),
     ("tool_registry.rs", "G5"),
     ("spec_pairing.rs", "G1,G5"),
@@ -1196,7 +1195,7 @@ mod tests {
     #[test]
     fn tables_registered() {
         assert!(REGISTRY.len() >= 60);
-        assert_eq!(SELFTEST_DEBT.len(), 10);
+        assert_eq!(SELFTEST_DEBT.len(), 9);
         assert!(STAGE_MAP.len() >= REGISTRY.len());
     }
 }

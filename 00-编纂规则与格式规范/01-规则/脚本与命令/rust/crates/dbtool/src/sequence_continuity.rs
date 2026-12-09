@@ -8,7 +8,7 @@
 //!   4. 「本章书目述评」恒居章末（ykla 规则 2026-09-10）。
 //!
 //! 退出码：0＝0 问题；1＝有问题（列清单）。默认对象
-//! `05-卷册大纲/目录/index.html`；`--file` 可指定。
+//! `05-卷册大纲/目录/index.html`；`--file` 可指定；`--selftest` 跑内置正负例夹具。
 
 use anyhow::{Context, Result, bail};
 use regex::Regex;
@@ -152,11 +152,54 @@ fn run_gate(root: &Path, file: Option<&str>) -> Result<ExitCode> {
     Ok(ExitCode::from(if issues.is_empty() { 0 } else { 1 }))
 }
 
+fn selftest() -> Result<ExitCode> {
+    let ok = r#"<h2>第一卷</h2>
+<h3 class="chapter">第 1 章 甲</h3>
+<span class="sec-num">1.1</span>概述
+<span class="sec-num">1.2</span>本章书目述评
+<h3 class="chapter">第 2 章 乙</h3>
+<span class="sec-num">2.1</span>本章书目述评"#;
+    let bad = r#"<h2>第一卷</h2>
+<h3 class="chapter">第 1 章 甲</h3>
+<span class="sec-num">2.1</span>本章书目述评
+<span class="sec-num">1.3</span>正文"#;
+    let gap = r#"<h2>第一卷</h2>
+<h3 class="chapter">第 1 章 甲</h3>
+<span class="sec-num">1.1</span>x
+<h3 class="chapter">第 3 章 丙</h3>
+<span class="sec-num">3.1</span>x"#;
+    let mut fails = 0usize;
+    let mut check = |name: &str, cond: bool| {
+        if cond {
+            println!("  [PASS] {name}");
+        } else {
+            fails += 1;
+            println!("  [FAIL] {name}");
+        }
+    };
+    check("正例无问题", audit(ok).is_empty());
+    let issues = audit(bad);
+    check("检出章号错位", issues.iter().any(|x| x.contains("章号错位")));
+    check("检出述评非章末", issues.iter().any(|x| x.contains("非章末")));
+    check(
+        "检出章号不连续",
+        audit(gap).iter().any(|x| x.contains("非连续")),
+    );
+    if fails == 0 {
+        println!("[PASS] sequence-continuity selftest 全过");
+        Ok(ExitCode::from(0))
+    } else {
+        println!("[FAIL] sequence-continuity selftest 失败 {fails} 项");
+        Ok(ExitCode::from(1))
+    }
+}
+
 pub fn run(root: &Path, argv: &[String]) -> Result<ExitCode> {
     let mut file: Option<String> = None;
     let mut i = 0;
     while i < argv.len() {
         match argv[i].as_str() {
+            "--selftest" => return selftest(),
             "--file" => {
                 i += 1;
                 file = Some(argv.get(i).context("--file 缺参数值")?.clone());

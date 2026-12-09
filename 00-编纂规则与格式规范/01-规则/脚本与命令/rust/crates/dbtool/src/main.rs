@@ -625,6 +625,9 @@ enum Cmd {
         /// index.html 路径；缺省 05-卷册大纲/目录/index.html
         #[arg(long)]
         file: Option<String>,
+        /// 跑内置自检夹具（正负例）
+        #[arg(long)]
+        selftest: bool,
     },
     /// 第十八件门禁：页面版本号递增兜底（替代 audit_page_version_bump.py；只读）
     AuditPageVersionBump {
@@ -1589,11 +1592,14 @@ fn run(cli: Cli) -> Result<ExitCode> {
             }
             silent_loss_guard::run(&root, &a)
         }
-        Cmd::AuditSequenceContinuity { file } => {
+        Cmd::AuditSequenceContinuity { file, selftest } => {
             let mut a: Vec<String> = Vec::new();
             if let Some(f) = file {
                 a.push("--file".to_string());
                 a.push(f);
+            }
+            if selftest {
+                a.push("--selftest".to_string());
             }
             sequence_continuity::run(&root, &a)
         }
