@@ -95,7 +95,7 @@ const REGISTRY: &[Entry] = &[
         kind: "门禁",
         object: "目录页结构静态自检 A/A2/B–O",
         trigger: "目录页结构变动后",
-        selftest: None,
+        selftest: Some("--selftest"),
         in_tests_readme: true,
     },
     Entry {
@@ -649,9 +649,8 @@ const REGISTRY: &[Entry] = &[
     },
 ];
 
-const SELFTEST_DEBT: [&str; 4] = [
+const SELFTEST_DEBT: [&str; 3] = [
     "visual_regression.mjs",
-    "audit_index_structure.rs",
     "font_subset_rebuild.py",
     "serve_refactor2026.py",
 ];
@@ -1190,7 +1189,7 @@ mod tests {
     #[test]
     fn tables_registered() {
         assert!(REGISTRY.len() >= 60);
-        assert_eq!(SELFTEST_DEBT.len(), 4);
+        assert_eq!(SELFTEST_DEBT.len(), 3);
         assert!(STAGE_MAP.len() >= REGISTRY.len());
     }
 }

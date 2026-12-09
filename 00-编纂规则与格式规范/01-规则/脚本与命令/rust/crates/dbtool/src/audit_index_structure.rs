@@ -488,7 +488,37 @@ enum ChBad {
     Text(String),
 }
 
+fn selftest() -> Result<ExitCode> {
+    let mut fails = 0usize;
+    let mut check = |name: &str, cond: bool| {
+        if cond {
+            println!("  [PASS] {name}");
+        } else {
+            fails += 1;
+            println!("  [FAIL] {name}");
+        }
+    };
+    check("cn2int 单字", cn2int("三") == 3);
+    check("cn2int 十", cn2int("十") == 10);
+    check("cn2int 十二", cn2int("十二") == 12);
+    check("cn2int 二十三", cn2int("二十三") == 23);
+    check("title_len 纯拉丁词按 1 计", title_len("UNIX") == 1);
+    check("title_len 中文逐字", title_len("中文") == 2);
+    check("py_str 单引号内容用双引号包裹", py_str("a'b") == "\"a'b\"");
+    check("py_str 换行转义", py_str("a\nb") == "'a\\nb'");
+    if fails == 0 {
+        println!("[PASS] audit-index-structure selftest 全过");
+        Ok(ExitCode::from(0))
+    } else {
+        println!("[FAIL] audit-index-structure selftest 失败 {fails} 项");
+        Ok(ExitCode::from(1))
+    }
+}
+
 pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
+    if args.iter().any(|a| a == "--selftest") {
+        return selftest();
+    }
     let mut path: Option<PathBuf> = None;
     let mut i = 0;
     while i < args.len() {
