@@ -316,3 +316,5 @@ V36.10.5.2	corpus_gap	3910	CL-RM-499715	academic_work	secondary	D1/L3	supp-V36-b
 V36.10.5.2	corpus_gap	3910	CL-RM-499716	academic_work	secondary	D1/L3	supp-V36-b039	supplemented	10.5.2C：nslookup／dig 移出基本系统，改用 host／drill 或 dns/bind-tools 端口
 V36.11.1.2	corpus_gap	11498	CL-RM-499728	academic_work	primary	D1/L3	supp-V36-b040	supplemented	11.1.2A：ARM AArch64 初步支持加入（r280259）
 V36.11.1.2	corpus_gap	11498	CL-RM-499729	academic_work	primary	D1/L3	supp-V36-b040	supplemented	11.1.2B：release engineering 支持构建 arm64 虚拟机与存储棒镜像（r281802）
+V36.11.5.1	corpus_gap	11498	CL-RM-499732	academic_work	primary	D1/L3	supp-V36-b041	supplemented	11.5.1A：iwm(4) 自 OpenBSD 导入，支持 Intel 3160／7260／7265（r286441）
+V36.11.5.1	corpus_gap	11498	CL-RM-499733	academic_work	primary	D1/L3	supp-V36-b041	supplemented	11.5.1B：无线栈默认隐藏物理设备，改由 net.wlan.devices 查询（r287197）
