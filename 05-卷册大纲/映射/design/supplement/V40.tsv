@@ -4,3 +4,4 @@ V40.1.1.4	corpus_gap	11504;11505;6197;11506;11507	CL-RM-499748	official_doc	prim
 V40.1.1.5	corpus_gap	10944;11494	CL-RM-499756	official_doc	primary	D1	008-9-fill-b003	supplemented	386BSD 1.0 发行信（库内全文 ref10944）＋0.1 公告（ref11494）；两来源互证发行间隔与维护节奏
 V40.1.1.6	corpus_gap	1579;11508	CL-RM-499762	official_doc	primary	D1	008-9-fill-b004	supplemented	FreeBSD 手册史（库内全文 ref1579）＋NetBSD 0.8 安装说明；基线依赖与起点工作量分布
 V40.1.2.1	corpus_gap	11496;1579	CL-RM-499781	official_doc	primary	D2	008-9-fill-b005	supplemented	386bsd FAQ（ref11496）＋FreeBSD 手册史（ref1579）；补丁入口与审阅集中
+V40.1.2.2	corpus_gap	11508;1579	CL-RM-499787	official_doc	primary	D2	008-9-fill-b006	supplemented	NetBSD 0.8 说明（ref11508）＋FreeBSD 手册史（ref1579）；信任断裂先于组织分裂
