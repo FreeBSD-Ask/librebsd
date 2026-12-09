@@ -16,7 +16,6 @@
 
 ```sh
 cd 05-卷册大纲/目录/zola
-bun install --frozen-lockfile
 
 bun run build.ts \
   --out ../../../_tmp/zola-site \
@@ -24,10 +23,10 @@ bun run build.ts \
   --base-url https://docs.bsdcn.org/librebsd
 ```
 
-构建时把本目录的 Pagefind 加进 `PATH`：
+构建前装一次 Pagefind：
 
 ```sh
-export PATH="$PWD/node_modules/.bin:$PATH"
+bun add -g pagefind@1.6.0
 cd ../../../_tmp/zola-site
 sh build.sh
 ```
@@ -53,14 +52,13 @@ sh build.sh
 ## 构建
 
 ```sh
-export PATH="$PWD/node_modules/.bin:$PATH"
 cd ../../../_tmp/zola-site
 sh build.sh
 ```
 
 `build.sh` 依次执行 `zola build`、把 `public/feed.xml` 复制为 `public/feed.rss`、运行
-`pagefind --site public` 生成搜索索引。Zola 版本 0.23.6，Pagefind 由本目录
-`package.json` 锁定为 1.6.0。
+`pagefind --site public` 生成搜索索引。Zola 版本 0.23.6，Pagefind 用 `bun add -g pagefind@1.6.0`
+安装固定的 1.6.0，仓库内不保存 npm 依赖清单。
 
 ## 部署
 

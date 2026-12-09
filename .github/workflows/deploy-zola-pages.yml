@@ -58,9 +58,10 @@ jobs:
         with:
           bun-version: '1.4.5'
 
-      - name: 安装 Pagefind（锁定锁文件）
-        working-directory: 05-卷册大纲/目录/zola
-        run: bun install --frozen-lockfile
+      - name: 安装 Pagefind
+        run: |
+          bun add -g pagefind@1.6.0
+          echo "$HOME/.bun/bin" >> "$GITHUB_PATH"
 
       - name: 配置 Pages
         id: pages
@@ -97,7 +98,6 @@ jobs:
         env:
           SITE_DIR: ${{ runner.temp }}/site
         run: |
-          export PATH="$GITHUB_WORKSPACE/05-卷册大纲/目录/zola/node_modules/.bin:$PATH"
           cd "$SITE_DIR"
           sh build.sh
           test -f public/index.html

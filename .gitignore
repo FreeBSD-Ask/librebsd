@@ -229,10 +229,6 @@ state/inuse.6428.lock
 # 目录页站点配置例外（2026-11-19）：VitePress 站点 package.json 是构建入口与依赖钉定载体，
 # 不入库则全新克隆无法 bun install 与构建（与 data/catalog.json 例外同口径）。
 !05-卷册大纲/目录/vitepress/package.json
-
-# Zola 生成器依赖例外（2026-12-09 ADR-0030）：Pagefind 版本由 package.json＋bun.lock 钉定，
-# 不入库则 CI 无法 --frozen-lockfile 安装索引器。
-!05-卷册大纲/目录/zola/package.json
 /_tmp_ci
 
 # SBOM 产物（2026-12-03 ADR-0027：CI artifact 不入库；本地生成目录同样不入库）
