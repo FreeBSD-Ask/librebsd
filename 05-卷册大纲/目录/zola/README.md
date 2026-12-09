@@ -64,12 +64,14 @@ sh build.sh
 
 ## 部署
 
-`.github/workflows/deploy-zola-pages.yml` 在以下路径变动时触发：
+`.github/workflows/deploy-zola-pages.yml` 在以下情况下触发：
 
-- `05-卷册大纲/目录/**`
-- `05-卷册大纲/SUMMARY.md`
-- `05-卷册大纲/第*卷*/**`
-- 工作流文件本身
+- `05-卷册大纲/目录/**`、`05-卷册大纲/SUMMARY.md` 或工作流文件本身发生变动；
+- 每日 18:00 UTC（北京时间次日 02:00）定时构建，收取卷树正文改动；
+- 手动 `workflow_dispatch`。
+
+不在每次卷树提交时部署：全书 19 363 页、产物约 588 MB，逐次提交会连续触发全量重建与
+重复上传。目录结构变动时立即部署，正文改动由每日定时任务收口；需要即时发布时手动触发。
 
 流程：检出书稿与主题仓库 → 安装 Zola 0.23.6 与 bun → 安装 Pagefind →
 生成站点 → `sh build.sh` → 上传 `public/` → 部署 GitHub Pages。
@@ -94,3 +96,6 @@ sh build.sh
 - 浏览器验证：首页、卷页、章页、小节页、搜索、暗色模式、移动端抽屉与横向溢出检查全部通过。
 - 主题兼容：以 zola-vitepress-theme `main`（`git archive` 导出的干净副本）构建通过，
   `zola check` 与站内链接由构建期解析保障。
+- 线上：2026-12-09 部署到 `https://docs.bsdcn.org/librebsd/` 成功，首页、卷页、章页、
+  小节页、`feed.rss` 与 Pagefind 索引均返回 200；站点经 Cloudflare 前置，自动化浏览器
+  访问会被挑战页阻断，线上以状态码与产物哈希核对，交互行为用本机构建验证。

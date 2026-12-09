@@ -10,8 +10,11 @@ on:
     paths:
       - '05-卷册大纲/目录/**'
       - '05-卷册大纲/SUMMARY.md'
-      - '05-卷册大纲/第*卷*/**'
       - '.github/workflows/deploy-zola-pages.yml'
+  schedule:
+    # 每日 18:00 UTC（北京时间次日 02:00）收一次正文改动，避免逐次提交
+    # 触发 19 363 页全量重建与约 588 MB 产物重复上传。
+    - cron: '0 18 * * *'
   workflow_dispatch:
 
 permissions:

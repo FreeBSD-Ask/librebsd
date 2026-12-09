@@ -11,7 +11,7 @@
 
 - 形式：在 `05-卷册大纲/目录/zola/` 建生成器 `build.ts`，把 `data/outline.txt`（显示真值）与 `05-卷册大纲/第NN卷-…/` 卷树（正文真值）直接转换为 Zola 站点。输出 `content/`（首页、卷页、章页、小节页）、`toc.json` 与 `toc.doc.*` 侧栏数据、`zola.toml`、`build.sh`、`static/`，并复制 zola-vitepress-theme 的运行期文件到 `themes/`。
 - 主题：CI 检出 `FreeBSD-Ask/zola-vitepress-theme` 的 `main` 到 `theme/`，生成器以 `--theme theme` 引用；不修改主题仓库。
-- 部署：`.github/workflows/deploy-zola-pages.yml` 负责检出书稿与主题、安装 Zola 0.23.6 与 bun、安装 Pagefind 1.6.0、生成、构建、上传、部署。触发路径为 `05-卷册大纲/目录/**`、`05-卷册大纲/SUMMARY.md`、`05-卷册大纲/第*卷*/**` 与本工作流文件；`workflow_dispatch` 可手动触发。
+- 部署：`.github/workflows/deploy-zola-pages.yml` 负责检出书稿与主题、安装 Zola 0.23.6 与 bun、安装 Pagefind 1.6.0、生成、构建、上传、部署。触发条件为 `05-卷册大纲/目录/**`、`05-卷册大纲/SUMMARY.md`、工作流文件变动，外加每日 18:00 UTC 定时与 `workflow_dispatch`。卷树正文改动不逐次触发：全书 19 363 页、产物约 588 MB，逐次提交会导致全量重建与重复上传连续排队；正文改动由每日定时收口，需要即时发布时手动触发。
 - 基址：`base_url` 取 `configure-pages` 输出并归一化为 HTTPS；输出缺失时回退 `https://docs.bsdcn.org/librebsd`。站点路由保持 `/vNN/`、`/vNN/cMM/`、`/vNN/cMM/A-B-C/`，章页保留旧锚 `{#vol-<卷>-ch-<章>-sec-<节>}`。
 - 边界：卷树与 `outline.txt` 只读，站点不回写源树；旧 VitePress 站源 `05-卷册大纲/目录/vitepress/` 保留但不再部署，其工作流 `deploy-vitepress-pages.yml` 删除，避免两条部署链争用同一 Pages 环境。
 - 已知取舍：主题 `main` 当前没有按章取侧栏的实现，小节页侧栏显示本卷章目（约 10 项），章内连续阅读由页尾上一页／下一页承担。生成器已同时写出章级与节级 `toc.doc.*` 数据，主题后续支持按章／按节取侧栏时无需改动生成器。
@@ -78,3 +78,4 @@
 - 页面：首页卷目表、卷页章目、章页节锚与小节链接、小节页正文与翻页、GitHub 编辑链接均通过检查。
 - 交互：Pagefind 搜索返回结果；暗色模式切换生效；移动端无横向溢出，抽屉可打开；无控制台错误与失败请求。
 - 主题：以 `git archive HEAD` 导出的主题主线副本构建通过，未依赖主题工作树中的未提交改动。
+- 线上：2026-12-09 GitHub Pages 部署成功；`/librebsd/`、`/v01/`、`/v01/c01/`、`/v01/c01/1-1-1/`、`feed.rss`、`pagefind/pagefind.js` 均返回 200，首页标题与主题样式为 Zola 版本。站点经 Cloudflare 前置，自动化浏览器访问受挑战页阻断，线上以 HTTP 状态与产物哈希核对，交互行为以本机构建的全量浏览器检查为准。
