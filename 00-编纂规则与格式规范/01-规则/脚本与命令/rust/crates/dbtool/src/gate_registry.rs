@@ -140,7 +140,7 @@ const REGISTRY: &[Entry] = &[
         kind: "负向自检",
         object: "第七件结构判据的有效性（九种缺陷副本）",
         trigger: "改第七件判据后",
-        selftest: None,
+        selftest: Some("--selftest"),
         in_tests_readme: true,
     },
     Entry {
@@ -649,10 +649,9 @@ const REGISTRY: &[Entry] = &[
     },
 ];
 
-const SELFTEST_DEBT: [&str; 6] = [
+const SELFTEST_DEBT: [&str; 5] = [
     "visual_regression.mjs",
     "audit_index_structure.rs",
-    "tri_structure_negtest.rs",
     "audit_folder_db_integrity.rs",
     "font_subset_rebuild.py",
     "serve_refactor2026.py",
@@ -1192,7 +1191,7 @@ mod tests {
     #[test]
     fn tables_registered() {
         assert!(REGISTRY.len() >= 60);
-        assert_eq!(SELFTEST_DEBT.len(), 6);
+        assert_eq!(SELFTEST_DEBT.len(), 5);
         assert!(STAGE_MAP.len() >= REGISTRY.len());
     }
 }

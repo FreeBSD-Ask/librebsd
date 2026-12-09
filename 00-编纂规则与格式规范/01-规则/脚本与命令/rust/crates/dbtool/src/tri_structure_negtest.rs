@@ -794,6 +794,40 @@ fn main_flow(root: &Path) -> i32 {
     if ok && precise { 0 } else { 1 }
 }
 
-pub fn run(root: &Path, _args: &[String]) -> Result<ExitCode> {
+fn selftest() -> Result<ExitCode> {
+    let mut fails = 0usize;
+    let mut check = |name: &str, cond: bool| {
+        if cond {
+            println!("  [PASS] {name}");
+        } else {
+            fails += 1;
+            println!("  [FAIL] {name}");
+        }
+    };
+    let nested_ul = "<ul><li>a</li><ul><li>b</li></ul></ul>tail";
+    check("match_ul 嵌套配对", match_ul(nested_ul, 0) == 38);
+    let flat_ul = "<ul><li>x</li></ul>rest";
+    check("match_ul 单层", match_ul(flat_ul, 0) == 19);
+    let nested_li = "<li>a<li>b</li>c</li>tail";
+    let (frag, end) = extract_li(nested_li, 0);
+    check(
+        "extract_li 嵌套配对",
+        frag == "<li>a<li>b</li>c</li>" && end == 21,
+    );
+    let (f2, e2) = extract_li("<li>x</li>z", 0);
+    check("extract_li 单层", f2 == "<li>x</li>" && e2 == 10);
+    if fails == 0 {
+        println!("[PASS] tri-structure-negtest selftest 全过");
+        Ok(ExitCode::from(0))
+    } else {
+        println!("[FAIL] tri-structure-negtest selftest 失败 {fails} 项");
+        Ok(ExitCode::from(1))
+    }
+}
+
+pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
+    if args.iter().any(|a| a == "--selftest") {
+        return selftest();
+    }
     Ok(ExitCode::from(main_flow(root) as u8))
 }
