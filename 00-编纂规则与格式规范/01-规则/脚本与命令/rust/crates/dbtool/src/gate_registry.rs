@@ -1197,7 +1197,7 @@ mod tests {
     #[test]
     fn tables_registered() {
         assert!(REGISTRY.len() >= 60);
-        assert_eq!(SELFTEST_DEBT.len(), 12);
+        assert_eq!(SELFTEST_DEBT.len(), 11);
         assert!(STAGE_MAP.len() >= REGISTRY.len());
     }
 }

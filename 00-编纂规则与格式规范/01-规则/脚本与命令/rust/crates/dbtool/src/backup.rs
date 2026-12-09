@@ -357,19 +357,27 @@ fn make_load_relocatable(out_dir: &Path) -> Result<()> {
     Ok(())
 }
 
+/// 以归档文件所在目录为 cwd、只传文件名给 `-f`：Git Bash 的 GNU tar 会把含盘符冒号的
+/// 绝对路径当作远程主机（`Cannot connect to D:`，TD-034）。
+fn tar_cmd(gz_path: &Path, flag: &str) -> Result<Command> {
+    let parent = gz_path
+        .parent()
+        .ok_or_else(|| anyhow::anyhow!("归档路径无父目录：{}", gz_path.display()))?;
+    let name = gz_path
+        .file_name()
+        .ok_or_else(|| anyhow::anyhow!("归档路径无文件名：{}", gz_path.display()))?;
+    let mut cmd = Command::new(exe_resolve::resolve("tar"));
+    cmd.current_dir(parent).arg(flag).arg(name);
+    Ok(cmd)
+}
+
 fn make_archive(out_dir: &Path, gz_path: &Path) -> Result<()> {
     if gz_path.exists() {
         bail!("目标归档已存在：{}", gz_path.display());
     }
-    run_checked(
-        Command::new(exe_resolve::resolve("tar"))
-            .arg("-czf")
-            .arg(gz_path)
-            .arg("-C")
-            .arg(out_dir)
-            .arg("."),
-        "tar -czf",
-    )
+    let mut cmd = tar_cmd(gz_path, "-czf")?;
+    cmd.arg("-C").arg(out_dir).arg(".");
+    run_checked(&mut cmd, "tar -czf")
 }
 
 /// 归档成员名校验：只允许平铺的普通文件名（可带 `./` 前缀）。
@@ -391,9 +399,7 @@ fn validate_archive_members(members: &[String]) -> Result<()> {
 }
 
 fn archive_members(gz_path: &Path) -> Result<Vec<String>> {
-    let out = Command::new(exe_resolve::resolve("tar"))
-        .arg("-tzf")
-        .arg(gz_path)
+    let out = tar_cmd(gz_path, "-tzf")?
         .output()
         .context("无法执行 tar -tzf")?;
     if !out.status.success() {
@@ -413,14 +419,9 @@ fn verify_archive(gz_path: &Path, expect_tables: i64) -> (bool, String) {
     let result = (|| -> Result<(bool, String)> {
         fs::create_dir_all(&dir)?;
         validate_archive_members(&archive_members(gz_path)?)?;
-        run_checked(
-            Command::new(exe_resolve::resolve("tar"))
-                .arg("-xzf")
-                .arg(gz_path)
-                .arg("-C")
-                .arg(&dir),
-            "tar -xzf",
-        )?;
+        let mut cmd = tar_cmd(gz_path, "-xzf")?;
+        cmd.arg("-C").arg(&dir);
+        run_checked(&mut cmd, "tar -xzf")?;
         let pq = parquet_files(&dir);
         if (pq.len() as i64) < expect_tables {
             return Ok((
