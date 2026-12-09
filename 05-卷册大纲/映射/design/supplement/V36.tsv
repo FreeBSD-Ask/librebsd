@@ -318,3 +318,9 @@ V36.11.1.2	corpus_gap	11498	CL-RM-499728	academic_work	primary	D1/L3	supp-V36-b0
 V36.11.1.2	corpus_gap	11498	CL-RM-499729	academic_work	primary	D1/L3	supp-V36-b040	supplemented	11.1.2B：release engineering 支持构建 arm64 虚拟机与存储棒镜像（r281802）
 V36.11.5.1	corpus_gap	11498	CL-RM-499732	academic_work	primary	D1/L3	supp-V36-b041	supplemented	11.5.1A：iwm(4) 自 OpenBSD 导入，支持 Intel 3160／7260／7265（r286441）
 V36.11.5.1	corpus_gap	11498	CL-RM-499733	academic_work	primary	D1/L3	supp-V36-b041	supplemented	11.5.1B：无线栈默认隐藏物理设备，改由 net.wlan.devices 查询（r287197）
+V36.12.5.1	corpus_gap	11499	CL-RM-499739	academic_work	primary	D1/L3	supp-V36-b042	supplemented	12.5.1A：bsdinstall／zfsboot 提供 UEFI+GELI 安装选项（r338282）
+V36.12.5.1	corpus_gap	11499	CL-RM-499740	academic_work	primary	D1/L3	supp-V36-b042	supplemented	12.5.1B：loader 支持 geli，覆盖全架构与类磁盘设备（r336252）
+V36.12.7.2	corpus_gap	11499	CL-RM-499741	academic_work	primary	D1/L3	supp-V36-b043	supplemented	12.7.2A：15 个网络驱动 12.0 弃用、13.0 移除（r339735）
+V36.12.7.2	corpus_gap	11499	CL-RM-499742	academic_work	primary	D1/L3	supp-V36-b043	supplemented	12.7.2B：xlint 与 lint 构建能力移除
+V36.12.4.1	corpus_gap	11499	CL-RM-499744	academic_work	primary	D1/L3	supp-V36-b045	supplemented	12.4.1A：默认 libstand 解释器改为 Lua（r338050）
+V36.12.4.1	corpus_gap	11499	CL-RM-499745	academic_work	primary	D1/L3	supp-V36-b045	supplemented	12.4.1B：lua loader 支持模块黑名单、kernels_autodetect 默认 YES
