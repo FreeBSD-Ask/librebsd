@@ -314,3 +314,5 @@ V36.10.7.2	corpus_gap	3910	CL-RM-499713	academic_work	secondary	D1/L3	supp-V36-b
 V36.10.5.2	corpus_gap	3910	CL-RM-499714	academic_work	secondary	D1/L3	supp-V36-b039	supplemented	10.5.2A：BIND 移出基本系统，unbound 接入作本地 DNS 解析（含 DNSSEC）
 V36.10.5.2	corpus_gap	3910	CL-RM-499715	academic_work	secondary	D1/L3	supp-V36-b039	supplemented	10.5.2B：unbound 非 BIND 替代品，最新 BIND 仍在 Ports
 V36.10.5.2	corpus_gap	3910	CL-RM-499716	academic_work	secondary	D1/L3	supp-V36-b039	supplemented	10.5.2C：nslookup／dig 移出基本系统，改用 host／drill 或 dns/bind-tools 端口
+V36.11.1.2	corpus_gap	11498	CL-RM-499728	academic_work	primary	D1/L3	supp-V36-b040	supplemented	11.1.2A：ARM AArch64 初步支持加入（r280259）
+V36.11.1.2	corpus_gap	11498	CL-RM-499729	academic_work	primary	D1/L3	supp-V36-b040	supplemented	11.1.2B：release engineering 支持构建 arm64 虚拟机与存储棒镜像（r281802）
