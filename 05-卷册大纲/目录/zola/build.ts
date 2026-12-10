@@ -585,6 +585,12 @@ ${volBody.join("\n").trimEnd()}
     const chSubCount = ch.secs.reduce((a, s) => a + s.subs.length, 0);
     const chBody: string[] = [`# ${escapeMdInline(chTitle)} {#vol-${vol.no}-ch-${ch.no}}`, ""];
     const chTocItems: Array<Record<string, unknown>> = [{
+      title: "本卷目录",
+      path: `@/${vSeg}/_index.md`,
+      key: vSeg,
+      keys: [vSeg],
+      children: []
+    }, {
       title: "本章目录",
       path: `@/${cSeg}/_index.md`,
       key: cSeg,
@@ -641,35 +647,6 @@ ${chBody.join("\n").trimEnd()}
     }, null, 2)}\n`);
 
     for (const sec of ch.secs) {
-      const secSlug = sec.num.replace(/\./g, "-");
-      const secTocKey = `${cSeg}.${secSlug}`;
-      const secTocItems: Array<Record<string, unknown>> = [{
-        title: "本章目录",
-        path: `@/${cSeg}/_index.md`,
-        key: cSeg,
-        keys: [cSeg],
-        children: []
-      }];
-      const secTocKeys: string[] = [];
-      for (const sub of sec.subs) {
-        const slug = sub.num.replace(/\./g, "-");
-        secTocKeys.push(`${cSeg}/${slug}`);
-        secTocItems.push({
-          title: `${sub.num} ${plainTitle(sub.title)}`,
-          path: `@/${cSeg}/${slug}.md`,
-          key: `${cSeg}/${slug}`,
-          keys: [`${cSeg}/${slug}`],
-          children: []
-        });
-      }
-      write(`toc.doc.${secTocKey}.json`, `${JSON.stringify({
-        groups: [{
-          title: `${sec.num} ${plainTitle(sec.title)}`,
-          keys: secTocKeys,
-          items: secTocItems
-        }]
-      }, null, 2)}\n`);
-
       for (const sub of sec.subs) {
         pageWeight++;
         const slug = sub.num.replace(/\./g, "-");
@@ -687,7 +664,6 @@ ${chBody.join("\n").trimEnd()}
         const prev = selfIdx !== undefined && selfIdx > 0 ? pageOrder[selfIdx - 1] : null;
         const next = selfIdx !== undefined && selfIdx < pageOrder.length - 1 ? pageOrder[selfIdx + 1] : null;
         const extraLines = [
-          `sidebar_toc = ${tomlString(secTocKey)}`,
           `edit_path = ${tomlString(editPath)}`
         ];
         if (prev) extraLines.push(`prev = { title = ${tomlString(prev.title)}, path = ${tomlString(prev.path)} }`);
