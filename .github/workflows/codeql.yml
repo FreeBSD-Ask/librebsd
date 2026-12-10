@@ -89,13 +89,13 @@ jobs:
 
       # 初始化 CodeQL：三语言均为解释型／清单型，无需 build-mode 与手工构建步骤。
       - name: 初始化 CodeQL
-        uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934  # v4.39.5
+        uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3  # v4.39.6
         with:
           languages: ${{ matrix.language }}
           queries: security-extended
 
       - name: 执行 CodeQL 分析
-        uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934  # v4.39.5
+        uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3  # v4.39.6
         with:
           category: "/language:${{matrix.language}}"
 
@@ -118,7 +118,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1（与 ci.yml 同钉）
 
       - name: 初始化 CodeQL（Rust）
-        uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934  # v4.39.5
+        uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3  # v4.39.6
         with:
           languages: rust
           # Rust 不支持 autobuild／manual（官方 build mode 表），只接受 none。
@@ -126,6 +126,6 @@ jobs:
           queries: security-extended
 
       - name: 执行 CodeQL 分析（Rust）
-        uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934  # v4.39.5
+        uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3  # v4.39.6
         with:
           category: "/language:rust"
