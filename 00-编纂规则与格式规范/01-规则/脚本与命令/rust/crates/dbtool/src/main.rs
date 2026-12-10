@@ -84,6 +84,7 @@ mod silent_loss_guard;
 mod spec_pairing;
 mod subsection_design;
 mod sync_baseline;
+mod sync_chapter_keywords;
 mod sync_outline_mirror;
 mod tag_ledger;
 mod task_spec_binding;
@@ -620,6 +621,9 @@ enum Cmd {
         /// T3 现行内容源；缺省 05-卷册大纲/目录/data/outline.txt
         #[arg(long)]
         outline: Option<String>,
+        /// 跑内置自检夹具（正负例）
+        #[arg(long)]
+        selftest: bool,
     },
     /// 第三件门禁：目录页节号／章号连续性＋述评恒末（替代 audit_sequence_continuity.py；只读）
     AuditSequenceContinuity {
@@ -893,6 +897,12 @@ enum Cmd {
     },
     /// TUHS Wiki 史料库 V1–V12 验证器（替代 verify_tuhs_wiki.py；--db／--root／--round／--sample／--skip-network／--selftest）
     VerifyTuhsWiki {
+        /// 参数（原样透传）
+        #[arg(allow_hyphen_values = true, num_args = 0..)]
+        args: Vec<String>,
+    },
+    /// 章节关键词库同步器（替代 sync_chapter_keywords.py；--check／--write／--list／--selftest）
+    SyncChapterKeywords {
         /// 参数（原样透传）
         #[arg(allow_hyphen_values = true, num_args = 0..)]
         args: Vec<String>,
@@ -1587,7 +1597,11 @@ fn run(cli: Cli) -> Result<ExitCode> {
             }
             outline_dup::run(&root, &a)
         }
-        Cmd::AuditSilentLossGuard { early, outline } => {
+        Cmd::AuditSilentLossGuard {
+            early,
+            outline,
+            selftest,
+        } => {
             let mut a: Vec<String> = Vec::new();
             if let Some(e) = early {
                 a.push("--early".to_string());
@@ -1596,6 +1610,9 @@ fn run(cli: Cli) -> Result<ExitCode> {
             if let Some(o) = outline {
                 a.push("--outline".to_string());
                 a.push(o);
+            }
+            if selftest {
+                a.push("--selftest".to_string());
             }
             silent_loss_guard::run(&root, &a)
         }
@@ -1799,6 +1816,7 @@ fn run(cli: Cli) -> Result<ExitCode> {
         Cmd::MergeSubsections { args } => merge_subsections::run(&root, &args),
         Cmd::OutlineSelfcheck { args } => outline_selfcheck::run(&root, &args),
         Cmd::TriStructureNegtest { args } => tri_structure_negtest::run(&root, &args),
+        Cmd::SyncChapterKeywords { args } => sync_chapter_keywords::run(&root, &args),
         Cmd::VerifyTuhsWikiSql { args } => verify_tuhs_wiki_sql::run(&root, &args),
         Cmd::VerifyTuhsWiki { args } => verify_tuhs_wiki::run(&root, &args),
         Cmd::OutlineRegistry { args } => outline_registry::run(&root, &args),

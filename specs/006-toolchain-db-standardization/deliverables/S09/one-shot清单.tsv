@@ -1,359 +1,369 @@
 path	ext	bytes	as_of	date_asof	date_source	age_days	ttl	tracked	purpose
-script/008_build_audit_db.sql	.sql	7452	2026-12-09	2026-12-06	content	3	fresh	false	
-script/008_g10_init_group_db.sql	.sql	3803	2026-12-09	2026-12-06	content	3	fresh	false	
-script/008_g3_full_load.sql	.sql	2881	2026-12-09	2026-12-06	content	3	fresh	false	
-script/008_g3_land_v21c1.py	.py	1948	2026-12-09	2026-12-07	content	2	fresh	false	008-3 T311 落账：V21 第1章 12 小节替换新题（ykla 2026-12-07 批准样本）。
-script/008_g3_land_v21c2.py	.py	1483	2026-12-09	2026-12-07	mtime-suspect	-1	unknown	false	008-3 T311 落账：V21 第2章 48 小节从候选 TSV 选中题替换 V21.tsv title 列。
-script/008_g3_land_v21c3.py	.py	2282	2026-12-09	2026-12-07	mtime-suspect	-1	unknown	false	008-3 T311：V21 第3章从候选选中题替换 V21.tsv，含避旧题同形校验。
-script/008_g3_land_v21c45.py	.py	1295	2026-12-09	2026-12-07	mtime-suspect	-1	unknown	false	008-3 T311：V21 第4章＋第5章从候选选中题替换 V21.tsv（幂等）。
-script/008_g3_land_v22.py	.py	1742	2026-12-09	2026-12-07	content	2	fresh	false	008-3 T311：按候选选中题落 V22 指定章到 V22.tsv，并重签 title.ok／追 approvals。
-script/008_g3_land_vol.py	.py	1916	2026-12-09	2026-12-07	content	2	fresh	false	008-3 T311 通用落账：候选选中题落到 VOL.tsv title，重签 VOL.title.ok，追 approvals。
-script/008_g3_migrate_to_g3db.sql	.sql	3448	2026-12-09	2026-12-06	content	3	fresh	false	
-script/008_g3_pilot_export.sql	.sql	2456	2026-12-09	2026-12-06	content	3	fresh	false	
-script/008_g3_pilot_export_full.sql	.sql	1122	2026-12-09	2026-12-06	content	3	fresh	false	
-script/008_g3_pilot_load.sql	.sql	740	2026-12-09	2026-12-06	content	3	fresh	false	
-script/008_g3_pilot_reviews.sql	.sql	7667	2026-12-09	2026-12-06	content	3	fresh	false	
-script/008_g3_pool_load.sql	.sql	4060	2026-12-09	2026-12-06	content	3	fresh	false	
-script/008_g3_t121_status_pre008.py	.py	1990	2026-12-09	2026-12-08	content	1	fresh	false	008-3 T121 补齐：为七卷标题台账追加 status_pre008 列（存原 status），重签 title.ok，追 approvals 更正行。
-script/008_g3_t303_gen.py	.py	3837	2026-12-09	2026-12-06	content	3	fresh	false	008-4 T303：为 db_text 邮件源批量生成 source_reconciliation 差异 SQL。
-script/008_g3_t303_misc.sql	.sql	4293	2026-12-09	2026-12-06	content	3	fresh	false	
-script/008_g3_t303_usenet.sql	.sql	1430	2026-12-09	2026-12-06	content	3	fresh	false	
-script/008_g4_b002_export.sql	.sql	5013	2026-12-09	2026-12-07	content	2	fresh	false	
-script/008_g4_doubt_export.sql	.sql	1404	2026-12-09	2026-12-07	mtime-suspect	-1	unknown	false	
-script/008_g4_doubt_map2.sql	.sql	1398	2026-12-09	2026-12-07	mtime-suspect	-1	unknown	false	
-script/008_g4_doubt_map_diag.sql	.sql	1155	2026-12-09	2026-12-07	mtime-suspect	-1	unknown	false	
-script/008_g4_group_tables.sql	.sql	2677	2026-12-09	2026-12-06	content	3	fresh	false	
-script/008_g4_init_group_db.sql	.sql	3777	2026-12-09	2026-12-06	content	3	fresh	false	
-script/008_g4_insert_b002.sql	.sql	47109	2026-12-09	2026-12-07	content	2	fresh	false	
-script/008_g4_insert_doubt.sql	.sql	66293	2026-12-09	2026-12-07	content	2	fresh	false	
-script/008_g4_insert_pilot.sql	.sql	9711	2026-12-09	2026-12-06	content	3	fresh	false	
-script/008_g4_pilot_export.sql	.sql	4928	2026-12-09	2026-12-06	content	3	fresh	false	
-script/008_g8_init_group_db.sql	.sql	3912	2026-12-09	2026-12-06	content	3	fresh	false	
-script/008_g8_pilot_export.sql	.sql	3283	2026-12-09	2026-12-06	content	3	fresh	false	
-script/008_identity_criteria.sql	.sql	1753	2026-12-09	2026-12-06	content	3	fresh	false	
-script/008_import_target_set.sql	.sql	579	2026-12-09	2026-12-06	mtime-suspect	-1	unknown	false	
-script/008_judge_load.sql	.sql	2661	2026-12-09	2026-12-06	content	3	fresh	false	
-script/008_judge_probe.sql	.sql	1682	2026-12-09	2026-12-06	mtime-suspect	-1	unknown	false	
-script/008_register.py	.py	1365	2026-12-09	2026-12-06	content	3	fresh	false	T106 登记：将 historical_claims_audit 追加/更新到 folder_db_registry.csv（临时脚本，不入库）。
-script/008_schema_meta.sql	.sql	907	2026-12-09	2026-12-06	content	3	fresh	false	
-script/_008_7_init_g7.sql	.sql	4378	2026-12-09	2026-12-06	mtime-suspect	-1	unknown	false	
-script/_008_7_queue.py	.py	2553	2026-12-09	2026-12-06	mtime-suspect	-1	unknown	false	008-7 卷域综合组：卷/章队列与基线清点（只读临时脚本，不入库）。
-script/_008_7_retrieval_proto.py	.py	6484	2026-12-09	2026-12-06	mtime-suspect	-1	unknown	false	T301 候选检索原型 v3（只读临时脚本，不入库）。
-script/_008_alloy_summary.py	.py	2634	2026-12-09	2026-12-02	mtime-suspect	-1	unknown	false	一次性汇总 Alloy 收据（008 公理化计算）。临时工具：script/ 不入库。
-script/_008_g10_adjudicate.py	.py	3597	2026-12-09	2026-12-06	mtime-suspect	-1	unknown	false	008-10 T301 试点批裁决辅助（临时脚本，不入库）。
-script/_008_g10_doubt_link.py	.py	4081	2026-12-09	2026-12-07	content	2	fresh	false	008-10 T320 双库互指：疑点（29 CLOSE）→ claim 的 keyword 关联。
-script/_008_g10_reconcile.py	.py	4831	2026-12-09	2026-12-06	mtime-suspect	-1	unknown	false	008-10 T303 对账：对 slot_assignment_g10 已判 claims 逐 evidence 重取原文对账。
-script/_008_g2_changelog.sql	.sql	1759	2026-12-09	2026-12-06	content	3	fresh	false	
-script/_008_g2_patch_c1r2.py	.py	1710	2026-12-09	2026-12-07	mtime-suspect	-1	unknown	false	
-script/_008_g2_patch_c1r2b.py	.py	1028	2026-12-09	2026-12-07	mtime-suspect	-1	unknown	false	
-script/_008_g2_recon_changelog.sql	.sql	1869	2026-12-09	2026-12-07	content	2	fresh	false	
-script/_008_g2_t121_t311_v15.py	.py	2301	2026-12-09	2026-12-07	mtime-suspect	-1	unknown	false	
-script/_008_g2_t311_changelog.sql	.sql	1272	2026-12-09	2026-12-07	content	2	fresh	false	
-script/_008_g2_t311_v15c2.py	.py	2214	2026-12-09	2026-12-07	content	2	fresh	false	
-script/_008_g2_t311_v15c2_fix.py	.py	2312	2026-12-09	2026-12-07	content	2	fresh	false	
-script/_008_g2_t311_v15c3.py	.py	2070	2026-12-09	2026-12-07	content	2	fresh	false	
-script/_008_g2_t311_v15c4.py	.py	2398	2026-12-09	2026-12-07	content	2	fresh	false	
-script/_008_g2_t311_v18c1.py	.py	2248	2026-12-09	2026-12-07	content	2	fresh	false	
-script/_008_g2_t311_v18c1_fix.py	.py	2080	2026-12-09	2026-12-07	content	2	fresh	false	
-script/_008_g2_t311_v18c1ar3.py	.py	1780	2026-12-09	2026-12-08	content	1	fresh	false	
-script/_008_g2_t311_v18c1br3.py	.py	1783	2026-12-09	2026-12-08	content	1	fresh	false	
-script/_008_g2_t311_v18c1cr3.py	.py	1783	2026-12-09	2026-12-08	content	1	fresh	false	
-script/_008_g2_t311_v18c1dr3.py	.py	1795	2026-12-09	2026-12-08	content	1	fresh	false	
-script/_008_g2_t311_v18c1r2.py	.py	1674	2026-12-09	2026-12-07	content	2	fresh	false	
-script/_008_g2_t311_v18c2.py	.py	1898	2026-12-09	2026-12-07	content	2	fresh	false	
-script/_008_g2_t311_v18c2r2.py	.py	1625	2026-12-09	2026-12-07	content	2	fresh	false	
-script/_008_g2_t311_v18c2r3.py	.py	1715	2026-12-09	2026-12-08	content	1	fresh	false	
-script/_008_g2_t311_v18c3.py	.py	1647	2026-12-09	2026-12-07	content	2	fresh	false	
-script/_008_g2_t311_v18c3ar3.py	.py	1780	2026-12-09	2026-12-08	content	1	fresh	false	
-script/_008_g2_t311_v18c3br3.py	.py	1783	2026-12-09	2026-12-08	content	1	fresh	false	
-script/_008_g2_t311_v18c3cr3.py	.py	1783	2026-12-09	2026-12-08	content	1	fresh	false	
-script/_008_g2_t311_v18c3dr3.py	.py	1783	2026-12-09	2026-12-08	content	1	fresh	false	
-script/_008_g2_t311_v18c3er3.py	.py	1812	2026-12-09	2026-12-08	content	1	fresh	false	
-script/_008_g2_t311_v18c3r2.py	.py	1708	2026-12-09	2026-12-07	content	2	fresh	false	
-script/_008_g2_t311_v18c4a.py	.py	1728	2026-12-09	2026-12-07	content	2	fresh	false	
-script/_008_g2_t311_v18c4ar2.py	.py	1705	2026-12-09	2026-12-07	content	2	fresh	false	
-script/_008_g2_t311_v18c4ar3.py	.py	1780	2026-12-09	2026-12-08	content	1	fresh	false	
-script/_008_g2_t311_v18c4b.py	.py	1734	2026-12-09	2026-12-07	content	2	fresh	false	
-script/_008_g2_t311_v18c4br2.py	.py	1711	2026-12-09	2026-12-08	content	1	fresh	false	
-script/_008_g2_t311_v18c4br3.py	.py	1783	2026-12-09	2026-12-08	content	1	fresh	false	
-script/_008_g2_t311_v18c4c.py	.py	1733	2026-12-09	2026-12-07	content	2	fresh	false	
-script/_008_g2_t311_v18c4cr2.py	.py	1737	2026-12-09	2026-12-08	content	1	fresh	false	
-script/_008_g2_t311_v18c4cr3.py	.py	1783	2026-12-09	2026-12-08	content	1	fresh	false	
-script/_008_g2_t311_v18c4dr3.py	.py	1783	2026-12-09	2026-12-08	content	1	fresh	false	
-script/_008_g2_t311_v18c4er3.py	.py	1786	2026-12-09	2026-12-08	content	1	fresh	false	
-script/_008_g2_t311_v18c4fr3.py	.py	1789	2026-12-09	2026-12-08	content	1	fresh	false	
-script/_008_g2_t311_v18c4gr3.py	.py	1789	2026-12-09	2026-12-08	content	1	fresh	false	
-script/_008_g2_t311_v18c4hir3.py	.py	1882	2026-12-09	2026-12-08	content	1	fresh	false	
-script/_008_g2_t311_v18c5a.py	.py	1728	2026-12-09	2026-12-07	content	2	fresh	false	
-script/_008_g2_t311_v18c5ar2.py	.py	1705	2026-12-09	2026-12-08	content	1	fresh	false	
-script/_008_g2_t311_v18c5ar3.py	.py	1780	2026-12-09	2026-12-08	content	1	fresh	false	
-script/_008_g2_t311_v18c5b.py	.py	1734	2026-12-09	2026-12-07	content	2	fresh	false	
-script/_008_g2_t311_v18c5br2.py	.py	1711	2026-12-09	2026-12-08	content	1	fresh	false	
-script/_008_g2_t311_v18c5br3.py	.py	1783	2026-12-09	2026-12-08	content	1	fresh	false	
-script/_008_g2_t311_v18c5cr2.py	.py	1714	2026-12-09	2026-12-08	content	1	fresh	false	
-script/_008_g2_t311_v18c5cr3.py	.py	1783	2026-12-09	2026-12-08	content	1	fresh	false	
-script/_008_g2_t311_v18c5dr2.py	.py	1731	2026-12-09	2026-12-08	content	1	fresh	false	
-script/_008_g2_t311_v18c5dr3.py	.py	1783	2026-12-09	2026-12-08	content	1	fresh	false	
-script/_008_g2_t311_v18c5er3.py	.py	1786	2026-12-09	2026-12-08	content	1	fresh	false	
-script/_008_g2_t311_v18c5fr3.py	.py	1789	2026-12-09	2026-12-08	content	1	fresh	false	
-script/_008_g2_t311_v18c5gr3.py	.py	1789	2026-12-09	2026-12-08	content	1	fresh	false	
-script/_008_g2_t311_v18c5hr3.py	.py	1812	2026-12-09	2026-12-08	content	1	fresh	false	
-script/_008_g2_t311_v18c6ar2.py	.py	1705	2026-12-09	2026-12-08	content	1	fresh	false	
-script/_008_g2_t311_v18c6ar3.py	.py	1780	2026-12-09	2026-12-08	content	1	fresh	false	
-script/_008_g2_t311_v18c6br2.py	.py	1708	2026-12-09	2026-12-08	content	1	fresh	false	
-script/_008_g2_t311_v18c6br3.py	.py	1783	2026-12-09	2026-12-08	content	1	fresh	false	
-script/_008_g2_t311_v18c6cr2.py	.py	1708	2026-12-09	2026-12-08	content	1	fresh	false	
-script/_008_g2_t311_v18c6cr3.py	.py	1783	2026-12-09	2026-12-08	content	1	fresh	false	
-script/_008_g2_t311_v18c6dr2.py	.py	1731	2026-12-09	2026-12-08	content	1	fresh	false	
-script/_008_g2_t311_v18c6dr3.py	.py	1713	2026-12-09	2026-12-08	content	1	fresh	false	
-script/_008_g2_t311_v18c6er3.py	.py	1786	2026-12-09	2026-12-08	content	1	fresh	false	
-script/_008_g2_t311_v18c6fr3.py	.py	1789	2026-12-09	2026-12-08	content	1	fresh	false	
-script/_008_g2_t311_v18c6gr3.py	.py	1789	2026-12-09	2026-12-08	content	1	fresh	false	
-script/_008_g2_t311_v18c6hr3.py	.py	1812	2026-12-09	2026-12-08	content	1	fresh	false	
-script/_008_g2_t311_v18c7ar2.py	.py	1705	2026-12-09	2026-12-08	content	1	fresh	false	
-script/_008_g2_t311_v18c7ar3.py	.py	1780	2026-12-09	2026-12-08	content	1	fresh	false	
-script/_008_g2_t311_v18c7br2.py	.py	1702	2026-12-09	2026-12-08	content	1	fresh	false	
-script/_008_g2_t311_v18c7br3.py	.py	1783	2026-12-09	2026-12-08	content	1	fresh	false	
-script/_008_g2_t311_v18c7cr2.py	.py	1705	2026-12-09	2026-12-08	content	1	fresh	false	
-script/_008_g2_t311_v18c7cr3.py	.py	1713	2026-12-09	2026-12-09	content	0	fresh	false	
-script/_008_g2_t311_v18c7dr2.py	.py	1708	2026-12-09	2026-12-08	content	1	fresh	false	
-script/_008_g2_t311_v18c7dr3.py	.py	1716	2026-12-09	2026-12-09	content	0	fresh	false	
-script/_008_g2_t311_v18c7er3.py	.py	1719	2026-12-09	2026-12-09	content	0	fresh	false	
-script/_008_g2_t311_v18c7fr3.py	.py	1719	2026-12-09	2026-12-09	content	0	fresh	false	
-script/_008_g2_t311_v18c7gr3.py	.py	1742	2026-12-09	2026-12-09	content	0	fresh	false	
-script/_008_g2_t311_v18c8r3.py	.py	1671	2026-12-09	2026-12-09	content	0	fresh	false	
-script/_008_g2_t311_v27c1r3.py	.py	1711	2026-12-09	2026-12-09	content	0	fresh	false	
-script/_008_g2_t311_v27c2r3.py	.py	1773	2026-12-09	2026-12-09	content	0	fresh	false	
-script/_008_g2_t311c2_changelog.sql	.sql	1285	2026-12-09	2026-12-07	content	2	fresh	false	
-script/_008_g2_t311c3_changelog.sql	.sql	1157	2026-12-09	2026-12-07	content	2	fresh	false	
-script/_008_g2_t311c4_changelog.sql	.sql	1288	2026-12-09	2026-12-07	content	2	fresh	false	
-script/_008_g2_t312_changelog.sql	.sql	1842	2026-12-09	2026-12-07	content	2	fresh	false	
-script/_008_g2_t312_outline.py	.py	1061	2026-12-09	2026-12-09	mtime-suspect	-1	unknown	false	
-script/_008_g2_t312_rename.py	.py	1371	2026-12-09	2026-12-09	mtime-suspect	-1	unknown	false	
-script/_008_g2_t312_sync.py	.py	2482	2026-12-09	2026-12-09	mtime-suspect	-1	unknown	false	
-script/_008_g2_t312_v15_A.py	.py	3985	2026-12-09	2026-12-07	mtime-suspect	-1	unknown	false	
-script/_008_g2_t312_v15_final.py	.py	2573	2026-12-09	2026-12-07	content	2	fresh	false	
-script/_008_g2_t312_v15_fixyi.py	.py	1553	2026-12-09	2026-12-07	content	2	fresh	false	
-script/_008_g2_t317_changelog.sql	.sql	1679	2026-12-09	2026-12-07	content	2	fresh	false	
-script/_008_g2_t317_v15c2.py	.py	9865	2026-12-09	2026-12-07	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v15c3.py	.py	14768	2026-12-09	2026-12-07	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v15c4.py	.py	16205	2026-12-09	2026-12-07	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c1.py	.py	15606	2026-12-09	2026-12-07	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c1ar3.py	.py	4260	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c1br3.py	.py	4145	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c1cr3.py	.py	4161	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c1dr3.py	.py	3124	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c1r2.py	.py	9132	2026-12-09	2026-12-07	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c2.py	.py	5860	2026-12-09	2026-12-07	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c2r2.py	.py	4056	2026-12-09	2026-12-07	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c2r3.py	.py	4216	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c3.py	.py	20112	2026-12-09	2026-12-07	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c3ar2.py	.py	6951	2026-12-09	2026-12-07	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c3ar3.py	.py	4186	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c3br2.py	.py	6839	2026-12-09	2026-12-07	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c3br3.py	.py	4163	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c3cr3.py	.py	4161	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c3dr3.py	.py	4120	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c3er3.py	.py	4132	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c4a.py	.py	12926	2026-12-09	2026-12-07	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c4ar2.py	.py	8124	2026-12-09	2026-12-07	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c4ar3.py	.py	4180	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c4b.py	.py	15274	2026-12-09	2026-12-07	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c4br2.py	.py	8118	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c4br3.py	.py	4323	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c4c.py	.py	12992	2026-12-09	2026-12-07	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c4cr2.py	.py	7927	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c4cr3.py	.py	4305	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c4dr3.py	.py	4205	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c4er3.py	.py	4465	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c4fr3.py	.py	4139	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c4gr3.py	.py	4342	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c4hr3.py	.py	4154	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c4ir3.py	.py	4118	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c5a.py	.py	11503	2026-12-09	2026-12-07	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c5ar2.py	.py	7165	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c5ar3.py	.py	4284	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c5b.py	.py	10933	2026-12-09	2026-12-07	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c5br2.py	.py	6739	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c5br3.py	.py	4134	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c5c.py	.py	13740	2026-12-09	2026-12-07	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c5cr2.py	.py	8591	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c5cr3.py	.py	4297	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c5dr2.py	.py	6553	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c5dr3.py	.py	4074	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c5er3.py	.py	4117	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c5fr3.py	.py	4186	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c5gr3.py	.py	4785	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c5hr3.py	.py	6636	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c6ar2.py	.py	5926	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c6ar3.py	.py	4153	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c6br2.py	.py	6809	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c6br3.py	.py	4095	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c6cr2.py	.py	7019	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c6cr3.py	.py	4053	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c6dr2.py	.py	5876	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c6dr3.py	.py	4065	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c6er3.py	.py	4088	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c6fr3.py	.py	4264	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c6gr3.py	.py	4103	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c6hr3.py	.py	5968	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c7ar2.py	.py	5256	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c7ar3.py	.py	4243	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c7br2.py	.py	5915	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c7br3.py	.py	4246	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c7cr2.py	.py	6021	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c7cr3.py	.py	5038	2026-12-09	2026-12-09	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c7dr2.py	.py	6062	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c7dr3.py	.py	6092	2026-12-09	2026-12-09	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c7er2.py	.py	6161	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c7er3.py	.py	5197	2026-12-09	2026-12-09	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c7fr3.py	.py	5483	2026-12-09	2026-12-09	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c7gr3.py	.py	3928	2026-12-09	2026-12-09	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v18c8r3.py	.py	5641	2026-12-09	2026-12-09	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v27c1r3.py	.py	3845	2026-12-09	2026-12-09	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v27c2r3.py	.py	3778	2026-12-09	2026-12-09	mtime-suspect	-1	unknown	false	
-script/_008_g2_t317_v27c3r3.py	.py	3738	2026-12-09	2026-12-09	mtime-suspect	-1	unknown	false	
-script/_008_g2_tail_cleanup1.py	.py	3261	2026-12-09	2026-12-09	mtime-suspect	-1	unknown	false	
-script/_008_g2_tail_cleanup2.py	.py	2147	2026-12-09	2026-12-09	mtime-suspect	-1	unknown	false	
-script/_008_g2_tail_cleanup3.py	.py	1852	2026-12-09	2026-12-09	mtime-suspect	-1	unknown	false	
-script/_008_g2_tail_cleanup4.py	.py	1830	2026-12-09	2026-12-09	mtime-suspect	-1	unknown	false	
-script/_008_g2_tail_cleanup5.py	.py	3083	2026-12-09	2026-12-09	mtime-suspect	-1	unknown	false	
-script/_008_g2_v18c1_changelog.sql	.sql	1025	2026-12-09	2026-12-07	content	2	fresh	false	
-script/_008_g2_v18c2_changelog.sql	.sql	849	2026-12-09	2026-12-07	content	2	fresh	false	
-script/_008_g2_v18c3_changelog.sql	.sql	777	2026-12-09	2026-12-07	content	2	fresh	false	
-script/_e6_inspect2.py	.py	1229	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	E6 只读检查 2：fields 内容、当前 3 列样例命中、约束。
-script/_e6_inspect3.py	.py	1157	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	诊断 FTS 字段限定语义（当前 3 列）。
-script/_e6_rebuild_fts.py	.py	4666	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	E6 重建 linux_mail_core FTS 为四列（补 body）。
-script/_e6_wait.py	.py	641	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	等待重建进程结束；打印墙钟耗时与 DB 大小。
-script/_fill_worklist.py	.py	2366	2026-12-09	2026-12-09	mtime-suspect	-1	unknown	false	补全工程工作单生成（008-10）：把八卷 skeleton 与 claim 库按二元组重叠匹配。
-script/_g4_apply_v75.py	.py	3474	2026-12-09	2026-12-07	content	2	fresh	false	008-4 T311 落账（通用章）：V75 指定章标题 final＋候选台账＋批准件重签。
-script/_g4_apply_v75_ch1.py	.py	3164	2026-12-09	2026-12-07	content	2	fresh	false	008-4 T311 落账：V75 第 1 章 35 题改题 final＋status_pre008＋候选台账＋批准件。
-script/_g4_apply_vol.py	.py	3320	2026-12-09	2026-12-07	content	2	fresh	false	008-4 T311 通用落账（任意 dg4 卷）：指定章标题 final＋status_pre008＋候选台账＋批准件重签。
-script/_g4_build_review_sheet.py	.py	4864	2026-12-09	2026-12-06	mtime-suspect	-1	unknown	false	008-4 T301 试点：候选物色与复核单生成（v2 路由版，只读）。
-script/_g4_changelog_backfill.py	.py	5284	2026-12-09	2026-12-08	content	1	fresh	false	008-4 本轮批次补记 changelog（T315 台账面）。id／entry_order 动态取 max+1。
-script/_g4_doubt_review.py	.py	3533	2026-12-09	2026-12-07	content	2	fresh	false	008-4 T302 疑库四态草稿：归卷映射到本组七卷的 302 条 doubt。
-script/_g4_land.py	.py	5998	2026-12-09	2026-12-08	content	1	fresh	false	008-4 T307 通用落库（S2＋S3）：config JSON 驱动，两段事务，动态取号。
-script/_g4_land_block.py	.py	903	2026-12-09	2026-12-09	mtime-suspect	-1	unknown	false	008-4 T307 S4 通用：向宿主写 DOC_MINE 块（has_block 幂等＋原子写）。config: host,anchor,block[{fi
-script/_g4_land_claim.py	.py	2390	2026-12-09	2026-12-09	mtime-suspect	-1	unknown	false	008-4 T307 落库 S3-lite：对已存在的 raw_source 新增 evidence＋claim＋claim_evidence。
-script/_g4_land_s2s3.py	.py	6193	2026-12-09	2026-12-08	content	1	fresh	false	008-4 T307 落库 S2+S3（两段事务）：先 REF_DB（references/fulltext/blocks），后 hc（raw_source/e
-script/_g4_land_s4.py	.py	1914	2026-12-09	2026-12-09	content	0	fresh	false	008-4 T307 S4：向 V75.10.11.1 宿主写 DOC_MINE 块（has_block 幂等＋原子写），并置 YAML filled。
-script/_g4_make_insert.py	.py	1800	2026-12-09	2026-12-06	content	3	fresh	false	008-4 T301 试点：把 review_pass1.tsv 转为 slot_assignment_g4 插入 SQL。
-script/_g4_make_insert_b002.py	.py	1637	2026-12-09	2026-12-07	content	2	fresh	false	008-4 T301 批2：review_g4_b002.tsv → slot_assignment_g4 插入 SQL。
-script/_g4_prebackup.py	.py	2307	2026-12-09	2026-12-09	mtime-suspect	-1	unknown	false	008-4 T307 落库前专项正式备份：EXPORT DATABASE (PARQUET) → tar → gzip ＋ json 清单。
-script/_g4_score_b002.py	.py	9941	2026-12-09	2026-12-07	content	2	fresh	false	008-4 T301 批2：机器预核（VOL_KW 路由＋子节匹配算 L）＋主会话签署。
-script/_g4_score_pilot.py	.py	6355	2026-12-09	2026-12-06	mtime-suspect	-1	unknown	false	008-4 T301 试点：主会话第一遍评分（T/L 人工定，E/P/F/A 按 v2.1 机判代理）。
-script/_g4_t302_final.py	.py	2384	2026-12-09	2026-12-07	content	2	fresh	false	008-4 T302 细判落库：302 条四态（RETAIN 按 A/B/C basis 分记；CLOSE 16；REJECT 8）。
-script/_g4_v75_candidates.py	.py	8812	2026-12-09	2026-12-06	mtime-suspect	-1	unknown	false	008-4 V75 第 1 章五候选样本：数据与评分生成（v2，按 C8d／C8e 校正选型）。
-script/_g4_v75_ch2_candidates.py	.py	9318	2026-12-09	2026-12-07	mtime-suspect	-1	unknown	false	008-4 V75 第 2 章五候选：数据与评分生成（同第 1 章程序）。
-script/_g4_v75_ch3_candidates.py	.py	18177	2026-12-09	2026-12-07	mtime-suspect	-1	unknown	false	008-4 V75 第 3 章五候选：生成＋预检（尾簇对注册上限／卷内查重／B 系列／C8a/C8c／D3）。
-script/_g4_v75_ch_exports.py	.py	829	2026-12-09	2026-12-07	mtime-suspect	-1	unknown	false	导出 V75 指定章小节 ID 与现题（旧题，作五候选基线）。
-script/_g4_v75_gen.py	.py	2646	2026-12-09	2026-12-07	mtime-suspect	-1	unknown	false	008-4 V75 通用五候选生成器：读 JSON（sid→5 题），复用 ch3 预检，出候选 tsv。
-script/_g4_v75_gen2.py	.py	2811	2026-12-09	2026-12-07	mtime-suspect	-1	unknown	false	008-4 V75 通用生成器 v2：读紧凑 JSON（sid→拟选标题），合成其余 4 候选，复用 ch3 预检。
-script/_g4_vol_gen.py	.py	7736	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	008-4 通用五候选生成器（任意 dg4 卷）：紧凑 JSON（sid→拟选标题）→候选 tsv＋预检。
-script/_register_rfc1094.py	.py	3072	2026-12-09	2026-12-09	content	0	fresh	false	008-3 T306/T307 登记：RFC 1094（ref2704）入 claim 库并建 evidence/claim/link。
-script/_register_v56_2_4_4.py	.py	2214	2026-12-09	2026-12-09	content	0	fresh	false	008-3 T306/T307：V56.2.4.4 登记（BBN 产出 4.2BSD 网络实现直接祖本）。
-script/_review_core.py	.py	3041	2026-12-09	2026-12-06	mtime-suspect	-1	unknown	false	007 已完成部分全量复核｜七族 core（只读、串行低内存）。只跑传入 argv 的库。临时脚本不入库。
-script/_review_fts.py	.py	2467	2026-12-09	2026-12-06	mtime-suspect	-1	unknown	false	007 复核｜FTS 存在性 + §9.5 关键列类型（只读）。小库跑样例命中，linux 只查 metadata。临时脚本不入库。
-script/_review_ra.py	.py	2669	2026-12-09	2026-12-06	mtime-suspect	-1	unknown	false	007 已完成部分全量复核｜registry + 归档（只读）。临时脚本，不入库。
-script/_review_t17.py	.py	3535	2026-12-09	2026-09-24	content	76	stale	false	007 已完成部分全量复核｜数据库重构 T1-T17 产物（只读、串行低内存）。临时脚本不入库。
-script/_t311_g10_candidates.py	.py	4998	2026-12-09	2026-12-07	mtime-suspect	-1	unknown	false	T311 候选表落盘（008-10）：8 卷第 1 章 338 节×5 候选 → title-design/title_candidate/V{NN}-ch1.
-script/_t311_g10_candidates_all.py	.py	4843	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	T311 候选表批量落盘（008-10）：为所有尚未建候选表的章节生成
-script/_t311_g10_candidates_ch2.py	.py	5004	2026-12-09	2026-12-07	mtime-suspect	-1	unknown	false	T311 候选表落盘（008-10）：8 卷第 2 章 252 节×5 候选 → title-design/title_candidate/V{NN}-ch1.
-script/_t311_g10_fix_v73_255.py	.py	2158	2026-12-09	2026-12-07	content	2	fresh	false	V73.2.5.5 B3 订正：承认建构的书写底线 → 建构自认的伦理要求（tsv＋树件＋H1＋title.ok＋样本）。
-script/_t311_g10_land.py	.py	7780	2026-12-09	2026-12-07	content	2	fresh	false	T311 落账（008-10）：8 卷第 1 章 307 题 → title-design/V{NN}.tsv + 树件改名 + title.ok 重签。
-script/_t311_g10_land_all.py	.py	6768	2026-12-09	2026-12-08	content	1	fresh	false	T311 批量落账（008-10）：把各卷所有呈审件的拟选题落到 title-design/V{NN}.tsv。
-script/_t311_g10_land_ch2.py	.py	6585	2026-12-09	2026-12-07	content	2	fresh	false	T311 第 2 章批落账（008-10）：八卷第 2 章 252 题 → tsv + 树件改名 + title.ok 重签。
-script/_t311_g10_precheck.py	.py	3714	2026-12-09	2026-12-07	mtime-suspect	-1	unknown	false	T311 落账预检（008-10）：把样本拟选题代入 title-design 副本，算 C8b 尾簇/C8c/C8d/C8e。
-script/_t311_g10_records.py	.py	2510	2026-12-09	2026-12-07	content	2	fresh	false	T311 落账后给 8 份呈审件追加“落账记录”节（数据取自 _t311_g10_land_report.json）。
-script/_t311_g10_records_ch2.py	.py	2087	2026-12-09	2026-12-07	content	2	fresh	false	第 2 章批落账后给 10 份样本追加“落账记录”节。
-script/_tmp_0085_v01_t121_t311.py	.py	3622	2026-12-09	2026-12-06	content	3	fresh	false	
-script/_tmp_check_v01c1.py	.py	1296	2026-12-09	2026-12-06	mtime-suspect	-1	unknown	false	
-script/_tmp_fix_sel_v01c1.py	.py	1533	2026-12-09	2026-12-06	mtime-suspect	-1	unknown	false	
-script/_v39ch10_gen.py	.py	6612	2026-12-09	2026-12-08	content	1	fresh	false	生成 V39 第 10 章五候选呈审件（008-10 T317）。
-script/_v39ch12_gen.py	.py	8162	2026-12-09	2026-12-08	content	1	fresh	false	生成 V39 第 12 章五候选呈审件（008-10 T317）。
-script/_v39ch8_gen.py	.py	9135	2026-12-09	2026-12-08	content	1	fresh	false	生成 V39 第 8 章五候选呈审件（008-10 T317）。数据驱动，避免长表格输出截断。
-script/_v39ch9_gen.py	.py	7753	2026-12-09	2026-12-08	content	1	fresh	false	生成 V39 第 9 章五候选呈审件（008-10 T317）。
-script/_v61ch4a_gen.py	.py	7429	2026-12-09	2026-12-08	content	1	fresh	false	生成 V61 第 4 章（4.1—4.7）五候选呈审件前半（008-10 T317）。
-script/_v61ch4b_gen.py	.py	7666	2026-12-09	2026-12-08	content	1	fresh	false	生成 V61 第 4 章（4.8—4.14）五候选呈审件前半（008-10 T317）。
-script/_v61ch5a_gen.py	.py	6771	2026-12-09	2026-12-08	content	1	fresh	false	生成 V61 第 5 章（5.1—5.6）五候选呈审件首段（008-10 T317）。
-script/_v61ch5b_gen.py	.py	6824	2026-12-09	2026-12-08	content	1	fresh	false	生成 V61 第 5 章（5.7—5.12）五候选呈审件首段（008-10 T317）。
-script/_v61ch5c_gen.py	.py	6866	2026-12-09	2026-12-08	content	1	fresh	false	生成 V61 第 5 章（5.13—5.18）五候选呈审件首段（008-10 T317）。
-script/_v61ch6a_gen.py	.py	7519	2026-12-09	2026-12-08	content	1	fresh	false	生成 V61 第 6 章（6.1—6.7）五候选呈审件前半（008-10 T317）。
-script/_v61ch6b_gen.py	.py	7573	2026-12-09	2026-12-08	content	1	fresh	false	生成 V61 第 6 章（6.8—6.14）五候选呈审件前半（008-10 T317）。
-script/_v61ch7a_gen.py	.py	6761	2026-12-09	2026-12-08	content	1	fresh	false	生成 V61 第 7 章（7.1—7.6）五候选呈审件前半（008-10 T317）。
-script/_v61ch7b_gen.py	.py	6056	2026-12-09	2026-12-08	content	1	fresh	false	生成 V61 第 7 章（7.7—7.11）五候选呈审件前半（008-10 T317）。
-script/backup_cleanup_20261202.py	.py	3480	2026-12-09	2026-12-02	filename	7	fresh	false	12-数据库备份 标准档清理（2026-12-02，ykla 明示）。
-script/changelog_3752.sql	.sql	1686	2026-12-09	2026-12-02	content	7	fresh	false	
-script/changelog_3753.sql	.sql	1405	2026-12-09	2026-12-02	content	7	fresh	false	
-script/commit_v05_land.py	.py	2057	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	008-11 V05 落账提交：临时索引隔离 approvals 的他线暂存改动。
-script/commit_v05_land2.py	.py	1792	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	008-11 V05 3.1-3.2 落账提交：临时索引隔离 approvals 的他线暂存改动。
-script/db_inventory_rescan_20261202.py	.py	3585	2026-12-09	2026-12-02	filename	7	fresh	false	E-1 W1-1：Python DB 入口重扫（2026-12-02）。
-script/e2_archive_register_20261202.py	.py	2247	2026-12-09	2026-12-02	filename	7	fresh	false	E-2 归档登记：FreeBSD 140 + NetBSD 114 分片写 archived_shards.tsv。
-script/e3_backup.py	.py	2328	2026-12-09	2026-12-02	content	7	fresh	false	E-3 专项备份：四合并库 gzip 正式槽（2026-12-02）。
-script/e3_bool.py	.py	4536	2026-12-09	2026-12-05	mtime-suspect	-1	unknown	false	E-3 收尾：lists.active 转 BOOLEAN（依赖 FK 需先重建 messages）。
-script/e3_pay_boolean.py	.py	5261	2026-12-09	2026-12-05	mtime-suspect	-1	unknown	false	E-3 技术债偿还：四库 lists.active 转 BOOLEAN（EXPORT/IMPORT 路径）。
-script/e3_probe.py	.py	2060	2026-12-09	2026-12-02	content	7	fresh	false	E-3 只读基线：四合并库 schema 对比（2026-12-02）。
-script/e3_upgrade.py	.py	4351	2026-12-09	2026-12-02	mtime-suspect	-1	unknown	false	E-3 四合并库升级：重建 messages（补 FK、date/date_local 类型化）＋FTS 重建。
-script/e3_verify.py	.py	2015	2026-12-09	2026-12-02	content	7	fresh	false	E-3 四库验收：视图列集、FTS 命中、存储版本、约束（2026-12-02）。
-script/e5_inventory_update.py	.py	2256	2026-12-09	2026-11-30	content	9	fresh	false	
-script/e6b41_docs.py	.py	2197	2026-12-09	2026-12-05	mtime-suspect	-1	unknown	false	批 41：把 AGENTS/流程规则中指向已删 8 个 .py 的操作性引用改为 dbtool 子命令。断言每处命中。
-script/e6b41_retire_8.py	.py	3141	2026-12-09	2026-12-05	content	4	fresh	false	007-E-6B 批 41 机械替换器：8 件已 wired 门禁 Python→Rust 退役的规则化部分。
-script/fix_fffd_00811.py	.py	1899	2026-12-09	2026-12-08	content	1	fresh	false	修复 008-11 两件文档中的 U+FFFD 编码损坏（可确证缺字者恢复原字母）。
-script/fix_v05ch1_batch.py	.py	569	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	订正 V05-ch1.tsv 中 1.2-1.3 批的 batch 标签：g11-b011 -> g11-b012（第 27 行起）。
-script/freebsd_build_mail_core.py	.py	7907	2026-12-09	2026-12-05	mtime-suspect	-1	unknown	false	FreeBSD 邮件分片 → Parquet 只读归档 + mail_core 合并库（方案 C，007 §4.3）。
-script/freebsd_inner_dup_check.py	.py	1030	2026-12-09	2026-12-02	mtime-suspect	-1	unknown	false	检查每个 FreeBSD 分片内部 message_id 重复（重映射后 UNIQUE 的前置）。
-script/freebsd_key_check.py	.py	2195	2026-12-09	2026-12-02	mtime-suspect	-1	unknown	false	FreeBSD 邮件分片合并可行性只读核验。
-script/freebsd_shard_stats.py	.py	2066	2026-12-09	2026-12-02	mtime-suspect	-1	unknown	false	FreeBSD 邮件分片只读统计：行数、lists 行数、messages 列集一致性。
-script/freebsd_verify_mail_core.py	.py	3610	2026-12-09	2026-12-02	mtime-suspect	-1	unknown	false	FreeBSD mail_core 验收（只读）。
-script/gen_v08c1.py	.py	4011	2026-12-09	2026-12-07	content	2	fresh	false	
-script/gen_v08c10.py	.py	3885	2026-12-09	2026-12-07	content	2	fresh	false	
-script/gen_v08c11.py	.py	3800	2026-12-09	2026-12-07	content	2	fresh	false	
-script/gen_v08c2.py	.py	3839	2026-12-09	2026-12-07	content	2	fresh	false	
-script/gen_v08c3.py	.py	3829	2026-12-09	2026-12-07	content	2	fresh	false	
-script/gen_v08c4.py	.py	4377	2026-12-09	2026-12-07	content	2	fresh	false	
-script/gen_v08c5.py	.py	1766	2026-12-09	2026-12-07	content	2	fresh	false	
-script/gen_v08c6.py	.py	3923	2026-12-09	2026-12-07	content	2	fresh	false	
-script/gen_v08c7.py	.py	3964	2026-12-09	2026-12-07	content	2	fresh	false	
-script/gen_v08c8.py	.py	6322	2026-12-09	2026-12-07	content	2	fresh	false	
-script/gen_v08c9.py	.py	3845	2026-12-09	2026-12-07	content	2	fresh	false	
-script/gen_v10c1.py	.py	5415	2026-12-09	2026-12-07	content	2	fresh	false	
-script/gen_v10c2.py	.py	6257	2026-12-09	2026-12-07	content	2	fresh	false	
-script/gen_v10c3.py	.py	6390	2026-12-09	2026-12-07	content	2	fresh	false	
-script/gen_v10c4.py	.py	6836	2026-12-09	2026-12-07	content	2	fresh	false	
-script/gen_v10c5.py	.py	5035	2026-12-09	2026-12-07	content	2	fresh	false	
-script/gen_v10c6.py	.py	4773	2026-12-09	2026-12-07	content	2	fresh	false	
-script/gen_v16c1.py	.py	5895	2026-12-09	2026-12-07	content	2	fresh	false	
-script/gen_v16c2.py	.py	7844	2026-12-09	2026-12-07	mtime-suspect	-1	unknown	false	
-script/gen_v16c3.py	.py	8405	2026-12-09	2026-12-07	mtime-suspect	-1	unknown	false	
-script/gen_v16c45.py	.py	5345	2026-12-09	2026-12-07	content	2	fresh	false	
-script/gen_v16c6.py	.py	4016	2026-12-09	2026-12-07	content	2	fresh	false	
-script/gen_v56c1.py	.py	5902	2026-12-09	2026-12-07	content	2	fresh	false	
-script/gen_v56c2.py	.py	6208	2026-12-09	2026-12-07	content	2	fresh	false	
-script/gen_v56c3.py	.py	5832	2026-12-09	2026-12-07	content	2	fresh	false	
-script/gen_v56c45.py	.py	9656	2026-12-09	2026-12-07	mtime-suspect	-1	unknown	false	
-script/gen_v64c1.py	.py	8234	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	
-script/gen_v64c2.py	.py	7984	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	
-script/gen_v64c3.py	.py	6848	2026-12-09	2026-12-07	content	2	fresh	false	
-script/gen_v64c4.py	.py	2546	2026-12-09	2026-12-07	content	2	fresh	false	
-script/gen_v64c5.py	.py	2364	2026-12-09	2026-12-07	content	2	fresh	false	
-script/gen_v64c6.py	.py	2558	2026-12-09	2026-12-07	content	2	fresh	false	
-script/gen_v64c7.py	.py	4489	2026-12-09	2026-12-07	content	2	fresh	false	
-script/gen_v64c8.py	.py	4330	2026-12-09	2026-12-07	content	2	fresh	false	
-script/gen_v64c9.py	.py	4183	2026-12-09	2026-12-07	content	2	fresh	false	
-script/linux_verify_core_20261202.py	.py	4823	2026-12-09	2026-12-02	filename	7	fresh	false	E-4 验收：linux_mail_core 全项校验（2026-12-02）。
-script/mail_shard_census_20261202.py	.py	4721	2026-12-09	2026-12-02	filename	7	fresh	false	E-1 W1-2：邮件族全量清点（2026-12-02）。
-script/regenerate_cert_008.py	.py	6339	2026-12-09	2026-12-05	mtime-suspect	-1	unknown	false	临时：008 合并域（v2.0）重跑公理化后，重算模型/语料哈希并再生 certificate.json 与 verification_output.txt。
-script/t321_apply_titles.py	.py	2005	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	008-3 T321：把七卷 title-design 台账新题同步进 outline.txt。
-script/t321_outline_compare.py	.py	2669	2026-12-09	2026-12-08	content	1	fresh	false	008-3 T321 只读审计：outline.txt 与七卷 title-design 台账逐小节比对。
-script/v05_c8e_fix.py	.py	1763	2026-12-09	2026-12-08	mtime-suspect	-1	unknown	false	008-11 C8e 预算订正：8 题换带外候选（不改批准指纹，仅落盘供门禁预验）。
-script/v05_c8e_fix2.py	.py	1178	2026-12-09	2026-12-09	mtime-suspect	-1	unknown	false	008-11 C8e 终订正：V05.1.6.5 换同分带外候选。
-script/v05_land_31_32.py	.py	1571	2026-12-09	2026-12-08	content	1	fresh	false	008-11 T311：V05 3.1-3.2 已批准 10 题落账并重签 title.ok／approvals。
-script/v05_land_33_34.py	.py	1571	2026-12-09	2026-12-08	content	1	fresh	false	008-11 T311：V05 3.3-3.4 已批准 10 题落账并重签 title.ok／approvals。
-script/v05_t311.py	.py	2511	2026-12-09	2026-12-08	content	1	fresh	false	008-11 T311 通用落账：按小节前缀落账 V05 题名，重签 title.ok，并以临时索引提交。
-script/v05_t311_fix.py	.py	2446	2026-12-09	2026-12-08	content	1	fresh	false	008-11 第三十九件订正：V05 三题行内换候选并重签 title.ok／approvals。
-script/v05_t311_land.py	.py	1779	2026-12-09	2026-12-08	content	1	fresh	false	008-11 T121＋T311：V05 第 1-2 章 115 题落账并重签 title.ok／approvals。
-script/v34_b001_fix.py	.py	658	2026-12-09	2026-12-09	mtime-suspect	-1	unknown	false	V34 首批候选表清理：修复 U+FFFD、补齐 batch 列。
-script/v34_b001_fix2.py	.py	1012	2026-12-09	2026-12-09	mtime-suspect	-1	unknown	false	V34 首批：补齐 batch 列并按 C8e 预算换 2 题带外候选。
-script/verify_alloy_008.py	.py	2488	2026-12-09	2026-12-02	mtime-suspect	-1	unknown	false	临时：解析 Alloy exec 的 receipt.json，按命令类型判定 hold/violation/reachable/unreachable。
-script/vol_t311.py	.py	2691	2026-12-09	2026-12-09	content	0	fresh	false	008-11 T311 按卷落账：加 status_pre008（整卷）、按小节前缀落账、重签并以临时索引提交。
-script/write_changelog_20261204.py	.py	3312	2026-12-09	2026-12-04	filename	5	fresh	false	一次性：为 2026-12-04 本会话已提交的三笔 007-E 批次写 changelog.duckdb。
+script/008_build_audit_db.sql	.sql	7452	2026-12-10	2026-12-06	content	4	fresh	false	
+script/008_g10_init_group_db.sql	.sql	3803	2026-12-10	2026-12-06	content	4	fresh	false	
+script/008_g3_full_load.sql	.sql	2881	2026-12-10	2026-12-06	content	4	fresh	false	
+script/008_g3_land_v21c1.py	.py	1948	2026-12-10	2026-12-07	content	3	fresh	false	008-3 T311 落账：V21 第1章 12 小节替换新题（ykla 2026-12-07 批准样本）。
+script/008_g3_land_v21c2.py	.py	1483	2026-12-10	2026-12-07	mtime-suspect	-1	unknown	false	008-3 T311 落账：V21 第2章 48 小节从候选 TSV 选中题替换 V21.tsv title 列。
+script/008_g3_land_v21c3.py	.py	2282	2026-12-10	2026-12-07	mtime-suspect	-1	unknown	false	008-3 T311：V21 第3章从候选选中题替换 V21.tsv，含避旧题同形校验。
+script/008_g3_land_v21c45.py	.py	1295	2026-12-10	2026-12-07	mtime-suspect	-1	unknown	false	008-3 T311：V21 第4章＋第5章从候选选中题替换 V21.tsv（幂等）。
+script/008_g3_land_v22.py	.py	1742	2026-12-10	2026-12-07	content	3	fresh	false	008-3 T311：按候选选中题落 V22 指定章到 V22.tsv，并重签 title.ok／追 approvals。
+script/008_g3_land_vol.py	.py	1916	2026-12-10	2026-12-07	content	3	fresh	false	008-3 T311 通用落账：候选选中题落到 VOL.tsv title，重签 VOL.title.ok，追 approvals。
+script/008_g3_migrate_to_g3db.sql	.sql	3448	2026-12-10	2026-12-06	content	4	fresh	false	
+script/008_g3_pilot_export.sql	.sql	2456	2026-12-10	2026-12-06	content	4	fresh	false	
+script/008_g3_pilot_export_full.sql	.sql	1122	2026-12-10	2026-12-06	content	4	fresh	false	
+script/008_g3_pilot_load.sql	.sql	740	2026-12-10	2026-12-06	content	4	fresh	false	
+script/008_g3_pilot_reviews.sql	.sql	7667	2026-12-10	2026-12-06	content	4	fresh	false	
+script/008_g3_pool_load.sql	.sql	4060	2026-12-10	2026-12-06	content	4	fresh	false	
+script/008_g3_t121_status_pre008.py	.py	1990	2026-12-10	2026-12-08	content	2	fresh	false	008-3 T121 补齐：为七卷标题台账追加 status_pre008 列（存原 status），重签 title.ok，追 approvals 更正行。
+script/008_g3_t303_gen.py	.py	3837	2026-12-10	2026-12-06	content	4	fresh	false	008-4 T303：为 db_text 邮件源批量生成 source_reconciliation 差异 SQL。
+script/008_g3_t303_misc.sql	.sql	4293	2026-12-10	2026-12-06	content	4	fresh	false	
+script/008_g3_t303_usenet.sql	.sql	1430	2026-12-10	2026-12-06	content	4	fresh	false	
+script/008_g4_b002_export.sql	.sql	5013	2026-12-10	2026-12-07	content	3	fresh	false	
+script/008_g4_doubt_export.sql	.sql	1404	2026-12-10	2026-12-07	mtime-suspect	-1	unknown	false	
+script/008_g4_doubt_map2.sql	.sql	1398	2026-12-10	2026-12-07	mtime-suspect	-1	unknown	false	
+script/008_g4_doubt_map_diag.sql	.sql	1155	2026-12-10	2026-12-07	mtime-suspect	-1	unknown	false	
+script/008_g4_group_tables.sql	.sql	2677	2026-12-10	2026-12-06	content	4	fresh	false	
+script/008_g4_init_group_db.sql	.sql	3777	2026-12-10	2026-12-06	content	4	fresh	false	
+script/008_g4_insert_b002.sql	.sql	47109	2026-12-10	2026-12-07	content	3	fresh	false	
+script/008_g4_insert_doubt.sql	.sql	66293	2026-12-10	2026-12-07	content	3	fresh	false	
+script/008_g4_insert_pilot.sql	.sql	9711	2026-12-10	2026-12-06	content	4	fresh	false	
+script/008_g4_pilot_export.sql	.sql	4928	2026-12-10	2026-12-06	content	4	fresh	false	
+script/008_g8_init_group_db.sql	.sql	3912	2026-12-10	2026-12-06	content	4	fresh	false	
+script/008_g8_pilot_export.sql	.sql	3283	2026-12-10	2026-12-06	content	4	fresh	false	
+script/008_identity_criteria.sql	.sql	1753	2026-12-10	2026-12-06	content	4	fresh	false	
+script/008_import_target_set.sql	.sql	579	2026-12-10	2026-12-06	mtime-suspect	-1	unknown	false	
+script/008_judge_load.sql	.sql	2661	2026-12-10	2026-12-06	content	4	fresh	false	
+script/008_judge_probe.sql	.sql	1682	2026-12-10	2026-12-06	mtime-suspect	-1	unknown	false	
+script/008_register.py	.py	1365	2026-12-10	2026-12-06	content	4	fresh	false	T106 登记：将 historical_claims_audit 追加/更新到 folder_db_registry.csv（临时脚本，不入库）。
+script/008_schema_meta.sql	.sql	907	2026-12-10	2026-12-06	content	4	fresh	false	
+script/_008_7_init_g7.sql	.sql	4378	2026-12-10	2026-12-06	mtime-suspect	-1	unknown	false	
+script/_008_7_queue.py	.py	2553	2026-12-10	2026-12-06	mtime-suspect	-1	unknown	false	008-7 卷域综合组：卷/章队列与基线清点（只读临时脚本，不入库）。
+script/_008_7_retrieval_proto.py	.py	6484	2026-12-10	2026-12-06	mtime-suspect	-1	unknown	false	T301 候选检索原型 v3（只读临时脚本，不入库）。
+script/_008_alloy_summary.py	.py	2634	2026-12-10	2026-12-02	mtime-suspect	-1	unknown	false	一次性汇总 Alloy 收据（008 公理化计算）。临时工具：script/ 不入库。
+script/_008_g10_adjudicate.py	.py	3597	2026-12-10	2026-12-06	mtime-suspect	-1	unknown	false	008-10 T301 试点批裁决辅助（临时脚本，不入库）。
+script/_008_g10_doubt_link.py	.py	4081	2026-12-10	2026-12-07	content	3	fresh	false	008-10 T320 双库互指：疑点（29 CLOSE）→ claim 的 keyword 关联。
+script/_008_g10_reconcile.py	.py	4831	2026-12-10	2026-12-06	mtime-suspect	-1	unknown	false	008-10 T303 对账：对 slot_assignment_g10 已判 claims 逐 evidence 重取原文对账。
+script/_008_g2_changelog.sql	.sql	1759	2026-12-10	2026-12-06	content	4	fresh	false	
+script/_008_g2_patch_c1r2.py	.py	1710	2026-12-10	2026-12-07	mtime-suspect	-1	unknown	false	
+script/_008_g2_patch_c1r2b.py	.py	1028	2026-12-10	2026-12-07	mtime-suspect	-1	unknown	false	
+script/_008_g2_recon_changelog.sql	.sql	1869	2026-12-10	2026-12-07	content	3	fresh	false	
+script/_008_g2_t121_t311_v15.py	.py	2301	2026-12-10	2026-12-07	mtime-suspect	-1	unknown	false	
+script/_008_g2_t311_changelog.sql	.sql	1272	2026-12-10	2026-12-07	content	3	fresh	false	
+script/_008_g2_t311_v15c2.py	.py	2214	2026-12-10	2026-12-07	content	3	fresh	false	
+script/_008_g2_t311_v15c2_fix.py	.py	2312	2026-12-10	2026-12-07	content	3	fresh	false	
+script/_008_g2_t311_v15c3.py	.py	2070	2026-12-10	2026-12-07	content	3	fresh	false	
+script/_008_g2_t311_v15c4.py	.py	2398	2026-12-10	2026-12-07	content	3	fresh	false	
+script/_008_g2_t311_v18c1.py	.py	2248	2026-12-10	2026-12-07	content	3	fresh	false	
+script/_008_g2_t311_v18c1_fix.py	.py	2080	2026-12-10	2026-12-07	content	3	fresh	false	
+script/_008_g2_t311_v18c1ar3.py	.py	1780	2026-12-10	2026-12-08	content	2	fresh	false	
+script/_008_g2_t311_v18c1br3.py	.py	1783	2026-12-10	2026-12-08	content	2	fresh	false	
+script/_008_g2_t311_v18c1cr3.py	.py	1783	2026-12-10	2026-12-08	content	2	fresh	false	
+script/_008_g2_t311_v18c1dr3.py	.py	1795	2026-12-10	2026-12-08	content	2	fresh	false	
+script/_008_g2_t311_v18c1r2.py	.py	1674	2026-12-10	2026-12-07	content	3	fresh	false	
+script/_008_g2_t311_v18c2.py	.py	1898	2026-12-10	2026-12-07	content	3	fresh	false	
+script/_008_g2_t311_v18c2r2.py	.py	1625	2026-12-10	2026-12-07	content	3	fresh	false	
+script/_008_g2_t311_v18c2r3.py	.py	1715	2026-12-10	2026-12-08	content	2	fresh	false	
+script/_008_g2_t311_v18c3.py	.py	1647	2026-12-10	2026-12-07	content	3	fresh	false	
+script/_008_g2_t311_v18c3ar3.py	.py	1780	2026-12-10	2026-12-08	content	2	fresh	false	
+script/_008_g2_t311_v18c3br3.py	.py	1783	2026-12-10	2026-12-08	content	2	fresh	false	
+script/_008_g2_t311_v18c3cr3.py	.py	1783	2026-12-10	2026-12-08	content	2	fresh	false	
+script/_008_g2_t311_v18c3dr3.py	.py	1783	2026-12-10	2026-12-08	content	2	fresh	false	
+script/_008_g2_t311_v18c3er3.py	.py	1812	2026-12-10	2026-12-08	content	2	fresh	false	
+script/_008_g2_t311_v18c3r2.py	.py	1708	2026-12-10	2026-12-07	content	3	fresh	false	
+script/_008_g2_t311_v18c4a.py	.py	1728	2026-12-10	2026-12-07	content	3	fresh	false	
+script/_008_g2_t311_v18c4ar2.py	.py	1705	2026-12-10	2026-12-07	content	3	fresh	false	
+script/_008_g2_t311_v18c4ar3.py	.py	1780	2026-12-10	2026-12-08	content	2	fresh	false	
+script/_008_g2_t311_v18c4b.py	.py	1734	2026-12-10	2026-12-07	content	3	fresh	false	
+script/_008_g2_t311_v18c4br2.py	.py	1711	2026-12-10	2026-12-08	content	2	fresh	false	
+script/_008_g2_t311_v18c4br3.py	.py	1783	2026-12-10	2026-12-08	content	2	fresh	false	
+script/_008_g2_t311_v18c4c.py	.py	1733	2026-12-10	2026-12-07	content	3	fresh	false	
+script/_008_g2_t311_v18c4cr2.py	.py	1737	2026-12-10	2026-12-08	content	2	fresh	false	
+script/_008_g2_t311_v18c4cr3.py	.py	1783	2026-12-10	2026-12-08	content	2	fresh	false	
+script/_008_g2_t311_v18c4dr3.py	.py	1783	2026-12-10	2026-12-08	content	2	fresh	false	
+script/_008_g2_t311_v18c4er3.py	.py	1786	2026-12-10	2026-12-08	content	2	fresh	false	
+script/_008_g2_t311_v18c4fr3.py	.py	1789	2026-12-10	2026-12-08	content	2	fresh	false	
+script/_008_g2_t311_v18c4gr3.py	.py	1789	2026-12-10	2026-12-08	content	2	fresh	false	
+script/_008_g2_t311_v18c4hir3.py	.py	1882	2026-12-10	2026-12-08	content	2	fresh	false	
+script/_008_g2_t311_v18c5a.py	.py	1728	2026-12-10	2026-12-07	content	3	fresh	false	
+script/_008_g2_t311_v18c5ar2.py	.py	1705	2026-12-10	2026-12-08	content	2	fresh	false	
+script/_008_g2_t311_v18c5ar3.py	.py	1780	2026-12-10	2026-12-08	content	2	fresh	false	
+script/_008_g2_t311_v18c5b.py	.py	1734	2026-12-10	2026-12-07	content	3	fresh	false	
+script/_008_g2_t311_v18c5br2.py	.py	1711	2026-12-10	2026-12-08	content	2	fresh	false	
+script/_008_g2_t311_v18c5br3.py	.py	1783	2026-12-10	2026-12-08	content	2	fresh	false	
+script/_008_g2_t311_v18c5cr2.py	.py	1714	2026-12-10	2026-12-08	content	2	fresh	false	
+script/_008_g2_t311_v18c5cr3.py	.py	1783	2026-12-10	2026-12-08	content	2	fresh	false	
+script/_008_g2_t311_v18c5dr2.py	.py	1731	2026-12-10	2026-12-08	content	2	fresh	false	
+script/_008_g2_t311_v18c5dr3.py	.py	1783	2026-12-10	2026-12-08	content	2	fresh	false	
+script/_008_g2_t311_v18c5er3.py	.py	1786	2026-12-10	2026-12-08	content	2	fresh	false	
+script/_008_g2_t311_v18c5fr3.py	.py	1789	2026-12-10	2026-12-08	content	2	fresh	false	
+script/_008_g2_t311_v18c5gr3.py	.py	1789	2026-12-10	2026-12-08	content	2	fresh	false	
+script/_008_g2_t311_v18c5hr3.py	.py	1812	2026-12-10	2026-12-08	content	2	fresh	false	
+script/_008_g2_t311_v18c6ar2.py	.py	1705	2026-12-10	2026-12-08	content	2	fresh	false	
+script/_008_g2_t311_v18c6ar3.py	.py	1780	2026-12-10	2026-12-08	content	2	fresh	false	
+script/_008_g2_t311_v18c6br2.py	.py	1708	2026-12-10	2026-12-08	content	2	fresh	false	
+script/_008_g2_t311_v18c6br3.py	.py	1783	2026-12-10	2026-12-08	content	2	fresh	false	
+script/_008_g2_t311_v18c6cr2.py	.py	1708	2026-12-10	2026-12-08	content	2	fresh	false	
+script/_008_g2_t311_v18c6cr3.py	.py	1783	2026-12-10	2026-12-08	content	2	fresh	false	
+script/_008_g2_t311_v18c6dr2.py	.py	1731	2026-12-10	2026-12-08	content	2	fresh	false	
+script/_008_g2_t311_v18c6dr3.py	.py	1713	2026-12-10	2026-12-08	content	2	fresh	false	
+script/_008_g2_t311_v18c6er3.py	.py	1786	2026-12-10	2026-12-08	content	2	fresh	false	
+script/_008_g2_t311_v18c6fr3.py	.py	1789	2026-12-10	2026-12-08	content	2	fresh	false	
+script/_008_g2_t311_v18c6gr3.py	.py	1789	2026-12-10	2026-12-08	content	2	fresh	false	
+script/_008_g2_t311_v18c6hr3.py	.py	1812	2026-12-10	2026-12-08	content	2	fresh	false	
+script/_008_g2_t311_v18c7ar2.py	.py	1705	2026-12-10	2026-12-08	content	2	fresh	false	
+script/_008_g2_t311_v18c7ar3.py	.py	1780	2026-12-10	2026-12-08	content	2	fresh	false	
+script/_008_g2_t311_v18c7br2.py	.py	1702	2026-12-10	2026-12-08	content	2	fresh	false	
+script/_008_g2_t311_v18c7br3.py	.py	1783	2026-12-10	2026-12-08	content	2	fresh	false	
+script/_008_g2_t311_v18c7cr2.py	.py	1705	2026-12-10	2026-12-08	content	2	fresh	false	
+script/_008_g2_t311_v18c7cr3.py	.py	1713	2026-12-10	2026-12-09	content	1	fresh	false	
+script/_008_g2_t311_v18c7dr2.py	.py	1708	2026-12-10	2026-12-08	content	2	fresh	false	
+script/_008_g2_t311_v18c7dr3.py	.py	1716	2026-12-10	2026-12-09	content	1	fresh	false	
+script/_008_g2_t311_v18c7er3.py	.py	1719	2026-12-10	2026-12-09	content	1	fresh	false	
+script/_008_g2_t311_v18c7fr3.py	.py	1719	2026-12-10	2026-12-09	content	1	fresh	false	
+script/_008_g2_t311_v18c7gr3.py	.py	1742	2026-12-10	2026-12-09	content	1	fresh	false	
+script/_008_g2_t311_v18c8r3.py	.py	1671	2026-12-10	2026-12-09	content	1	fresh	false	
+script/_008_g2_t311_v27c1r3.py	.py	1711	2026-12-10	2026-12-09	content	1	fresh	false	
+script/_008_g2_t311_v27c2r3.py	.py	1773	2026-12-10	2026-12-09	content	1	fresh	false	
+script/_008_g2_t311_v27c3r3.py	.py	1753	2026-12-10	2026-12-09	content	1	fresh	false	
+script/_008_g2_t311_v27c4r3.py	.py	1753	2026-12-10	2026-12-09	content	1	fresh	false	
+script/_008_g2_t311c2_changelog.sql	.sql	1285	2026-12-10	2026-12-07	content	3	fresh	false	
+script/_008_g2_t311c3_changelog.sql	.sql	1157	2026-12-10	2026-12-07	content	3	fresh	false	
+script/_008_g2_t311c4_changelog.sql	.sql	1288	2026-12-10	2026-12-07	content	3	fresh	false	
+script/_008_g2_t312_changelog.sql	.sql	1842	2026-12-10	2026-12-07	content	3	fresh	false	
+script/_008_g2_t312_outline.py	.py	1061	2026-12-10	2026-12-09	mtime-suspect	-1	unknown	false	
+script/_008_g2_t312_rename.py	.py	1371	2026-12-10	2026-12-09	mtime-suspect	-1	unknown	false	
+script/_008_g2_t312_sync.py	.py	2482	2026-12-10	2026-12-09	mtime-suspect	-1	unknown	false	
+script/_008_g2_t312_v15_A.py	.py	3985	2026-12-10	2026-12-07	mtime-suspect	-1	unknown	false	
+script/_008_g2_t312_v15_final.py	.py	2573	2026-12-10	2026-12-07	content	3	fresh	false	
+script/_008_g2_t312_v15_fixyi.py	.py	1553	2026-12-10	2026-12-07	content	3	fresh	false	
+script/_008_g2_t317_changelog.sql	.sql	1679	2026-12-10	2026-12-07	content	3	fresh	false	
+script/_008_g2_t317_v15c2.py	.py	9865	2026-12-10	2026-12-07	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v15c3.py	.py	14768	2026-12-10	2026-12-07	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v15c4.py	.py	16205	2026-12-10	2026-12-07	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c1.py	.py	15606	2026-12-10	2026-12-07	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c1ar3.py	.py	4260	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c1br3.py	.py	4145	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c1cr3.py	.py	4161	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c1dr3.py	.py	3124	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c1r2.py	.py	9132	2026-12-10	2026-12-07	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c2.py	.py	5860	2026-12-10	2026-12-07	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c2r2.py	.py	4056	2026-12-10	2026-12-07	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c2r3.py	.py	4216	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c3.py	.py	20112	2026-12-10	2026-12-07	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c3ar2.py	.py	6951	2026-12-10	2026-12-07	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c3ar3.py	.py	4186	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c3br2.py	.py	6839	2026-12-10	2026-12-07	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c3br3.py	.py	4163	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c3cr3.py	.py	4161	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c3dr3.py	.py	4120	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c3er3.py	.py	4132	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c4a.py	.py	12926	2026-12-10	2026-12-07	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c4ar2.py	.py	8124	2026-12-10	2026-12-07	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c4ar3.py	.py	4180	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c4b.py	.py	15274	2026-12-10	2026-12-07	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c4br2.py	.py	8118	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c4br3.py	.py	4323	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c4c.py	.py	12992	2026-12-10	2026-12-07	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c4cr2.py	.py	7927	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c4cr3.py	.py	4305	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c4dr3.py	.py	4205	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c4er3.py	.py	4465	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c4fr3.py	.py	4139	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c4gr3.py	.py	4342	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c4hr3.py	.py	4154	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c4ir3.py	.py	4118	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c5a.py	.py	11503	2026-12-10	2026-12-07	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c5ar2.py	.py	7165	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c5ar3.py	.py	4284	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c5b.py	.py	10933	2026-12-10	2026-12-07	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c5br2.py	.py	6739	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c5br3.py	.py	4134	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c5c.py	.py	13740	2026-12-10	2026-12-07	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c5cr2.py	.py	8591	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c5cr3.py	.py	4297	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c5dr2.py	.py	6553	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c5dr3.py	.py	4074	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c5er3.py	.py	4117	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c5fr3.py	.py	4186	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c5gr3.py	.py	4785	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c5hr3.py	.py	6636	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c6ar2.py	.py	5926	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c6ar3.py	.py	4153	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c6br2.py	.py	6809	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c6br3.py	.py	4095	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c6cr2.py	.py	7019	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c6cr3.py	.py	4053	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c6dr2.py	.py	5876	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c6dr3.py	.py	4065	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c6er3.py	.py	4088	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c6fr3.py	.py	4264	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c6gr3.py	.py	4103	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c6hr3.py	.py	5968	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c7ar2.py	.py	5256	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c7ar3.py	.py	4243	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c7br2.py	.py	5915	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c7br3.py	.py	4246	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c7cr2.py	.py	6021	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c7cr3.py	.py	5038	2026-12-10	2026-12-09	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c7dr2.py	.py	6062	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c7dr3.py	.py	6092	2026-12-10	2026-12-09	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c7er2.py	.py	6161	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c7er3.py	.py	5197	2026-12-10	2026-12-09	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c7fr3.py	.py	5483	2026-12-10	2026-12-09	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c7gr3.py	.py	3928	2026-12-10	2026-12-09	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v18c8r3.py	.py	5641	2026-12-10	2026-12-09	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v27c10r3.py	.py	3671	2026-12-10	2026-12-09	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v27c11r3.py	.py	3710	2026-12-10	2026-12-10	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v27c1r3.py	.py	3845	2026-12-10	2026-12-09	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v27c2r3.py	.py	3778	2026-12-10	2026-12-09	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v27c3r3.py	.py	3738	2026-12-10	2026-12-09	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v27c4r3.py	.py	3765	2026-12-10	2026-12-09	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v27c5r3.py	.py	3729	2026-12-10	2026-12-09	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v27c6r3.py	.py	3683	2026-12-10	2026-12-09	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v27c7r3.py	.py	3734	2026-12-10	2026-12-09	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v27c8r3.py	.py	3710	2026-12-10	2026-12-09	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v27c9r3.py	.py	3683	2026-12-10	2026-12-09	mtime-suspect	-1	unknown	false	
+script/_008_g2_tail_cleanup1.py	.py	3261	2026-12-10	2026-12-09	mtime-suspect	-1	unknown	false	
+script/_008_g2_tail_cleanup2.py	.py	2147	2026-12-10	2026-12-09	mtime-suspect	-1	unknown	false	
+script/_008_g2_tail_cleanup3.py	.py	1852	2026-12-10	2026-12-09	mtime-suspect	-1	unknown	false	
+script/_008_g2_tail_cleanup4.py	.py	1830	2026-12-10	2026-12-09	mtime-suspect	-1	unknown	false	
+script/_008_g2_tail_cleanup5.py	.py	3083	2026-12-10	2026-12-09	mtime-suspect	-1	unknown	false	
+script/_008_g2_v18c1_changelog.sql	.sql	1025	2026-12-10	2026-12-07	content	3	fresh	false	
+script/_008_g2_v18c2_changelog.sql	.sql	849	2026-12-10	2026-12-07	content	3	fresh	false	
+script/_008_g2_v18c3_changelog.sql	.sql	777	2026-12-10	2026-12-07	content	3	fresh	false	
+script/_e6_inspect2.py	.py	1229	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	E6 只读检查 2：fields 内容、当前 3 列样例命中、约束。
+script/_e6_inspect3.py	.py	1157	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	诊断 FTS 字段限定语义（当前 3 列）。
+script/_e6_rebuild_fts.py	.py	4666	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	E6 重建 linux_mail_core FTS 为四列（补 body）。
+script/_e6_wait.py	.py	641	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	等待重建进程结束；打印墙钟耗时与 DB 大小。
+script/_fill_worklist.py	.py	2366	2026-12-10	2026-12-09	mtime-suspect	-1	unknown	false	补全工程工作单生成（008-10）：把八卷 skeleton 与 claim 库按二元组重叠匹配。
+script/_g4_apply_v75.py	.py	3474	2026-12-10	2026-12-07	content	3	fresh	false	008-4 T311 落账（通用章）：V75 指定章标题 final＋候选台账＋批准件重签。
+script/_g4_apply_v75_ch1.py	.py	3164	2026-12-10	2026-12-07	content	3	fresh	false	008-4 T311 落账：V75 第 1 章 35 题改题 final＋status_pre008＋候选台账＋批准件。
+script/_g4_apply_vol.py	.py	3320	2026-12-10	2026-12-07	content	3	fresh	false	008-4 T311 通用落账（任意 dg4 卷）：指定章标题 final＋status_pre008＋候选台账＋批准件重签。
+script/_g4_build_review_sheet.py	.py	4864	2026-12-10	2026-12-06	mtime-suspect	-1	unknown	false	008-4 T301 试点：候选物色与复核单生成（v2 路由版，只读）。
+script/_g4_changelog_backfill.py	.py	5284	2026-12-10	2026-12-08	content	2	fresh	false	008-4 本轮批次补记 changelog（T315 台账面）。id／entry_order 动态取 max+1。
+script/_g4_doubt_review.py	.py	3533	2026-12-10	2026-12-07	content	3	fresh	false	008-4 T302 疑库四态草稿：归卷映射到本组七卷的 302 条 doubt。
+script/_g4_land.py	.py	6024	2026-12-10	2026-12-08	content	2	fresh	false	008-4 T307 通用落库（S2＋S3）：config JSON 驱动，两段事务，动态取号。
+script/_g4_land_block.py	.py	903	2026-12-10	2026-12-09	mtime-suspect	-1	unknown	false	008-4 T307 S4 通用：向宿主写 DOC_MINE 块（has_block 幂等＋原子写）。config: host,anchor,block[{fi
+script/_g4_land_claim.py	.py	2390	2026-12-10	2026-12-09	mtime-suspect	-1	unknown	false	008-4 T307 落库 S3-lite：对已存在的 raw_source 新增 evidence＋claim＋claim_evidence。
+script/_g4_land_s2s3.py	.py	6193	2026-12-10	2026-12-08	content	2	fresh	false	008-4 T307 落库 S2+S3（两段事务）：先 REF_DB（references/fulltext/blocks），后 hc（raw_source/e
+script/_g4_land_s4.py	.py	1914	2026-12-10	2026-12-09	content	1	fresh	false	008-4 T307 S4：向 V75.10.11.1 宿主写 DOC_MINE 块（has_block 幂等＋原子写），并置 YAML filled。
+script/_g4_make_insert.py	.py	1800	2026-12-10	2026-12-06	content	4	fresh	false	008-4 T301 试点：把 review_pass1.tsv 转为 slot_assignment_g4 插入 SQL。
+script/_g4_make_insert_b002.py	.py	1637	2026-12-10	2026-12-07	content	3	fresh	false	008-4 T301 批2：review_g4_b002.tsv → slot_assignment_g4 插入 SQL。
+script/_g4_prebackup.py	.py	2307	2026-12-10	2026-12-09	mtime-suspect	-1	unknown	false	008-4 T307 落库前专项正式备份：EXPORT DATABASE (PARQUET) → tar → gzip ＋ json 清单。
+script/_g4_score_b002.py	.py	9941	2026-12-10	2026-12-07	content	3	fresh	false	008-4 T301 批2：机器预核（VOL_KW 路由＋子节匹配算 L）＋主会话签署。
+script/_g4_score_pilot.py	.py	6355	2026-12-10	2026-12-06	mtime-suspect	-1	unknown	false	008-4 T301 试点：主会话第一遍评分（T/L 人工定，E/P/F/A 按 v2.1 机判代理）。
+script/_g4_t302_final.py	.py	2384	2026-12-10	2026-12-07	content	3	fresh	false	008-4 T302 细判落库：302 条四态（RETAIN 按 A/B/C basis 分记；CLOSE 16；REJECT 8）。
+script/_g4_v75_candidates.py	.py	8812	2026-12-10	2026-12-06	mtime-suspect	-1	unknown	false	008-4 V75 第 1 章五候选样本：数据与评分生成（v2，按 C8d／C8e 校正选型）。
+script/_g4_v75_ch2_candidates.py	.py	9318	2026-12-10	2026-12-07	mtime-suspect	-1	unknown	false	008-4 V75 第 2 章五候选：数据与评分生成（同第 1 章程序）。
+script/_g4_v75_ch3_candidates.py	.py	18177	2026-12-10	2026-12-07	mtime-suspect	-1	unknown	false	008-4 V75 第 3 章五候选：生成＋预检（尾簇对注册上限／卷内查重／B 系列／C8a/C8c／D3）。
+script/_g4_v75_ch_exports.py	.py	829	2026-12-10	2026-12-07	mtime-suspect	-1	unknown	false	导出 V75 指定章小节 ID 与现题（旧题，作五候选基线）。
+script/_g4_v75_gen.py	.py	2646	2026-12-10	2026-12-07	mtime-suspect	-1	unknown	false	008-4 V75 通用五候选生成器：读 JSON（sid→5 题），复用 ch3 预检，出候选 tsv。
+script/_g4_v75_gen2.py	.py	2811	2026-12-10	2026-12-07	mtime-suspect	-1	unknown	false	008-4 V75 通用生成器 v2：读紧凑 JSON（sid→拟选标题），合成其余 4 候选，复用 ch3 预检。
+script/_g4_vol_gen.py	.py	7736	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	008-4 通用五候选生成器（任意 dg4 卷）：紧凑 JSON（sid→拟选标题）→候选 tsv＋预检。
+script/_register_rfc1094.py	.py	3072	2026-12-10	2026-12-09	content	1	fresh	false	008-3 T306/T307 登记：RFC 1094（ref2704）入 claim 库并建 evidence/claim/link。
+script/_register_v56_2_4_4.py	.py	2214	2026-12-10	2026-12-09	content	1	fresh	false	008-3 T306/T307：V56.2.4.4 登记（BBN 产出 4.2BSD 网络实现直接祖本）。
+script/_review_core.py	.py	3041	2026-12-10	2026-12-06	mtime-suspect	-1	unknown	false	007 已完成部分全量复核｜七族 core（只读、串行低内存）。只跑传入 argv 的库。临时脚本不入库。
+script/_review_fts.py	.py	2467	2026-12-10	2026-12-06	mtime-suspect	-1	unknown	false	007 复核｜FTS 存在性 + §9.5 关键列类型（只读）。小库跑样例命中，linux 只查 metadata。临时脚本不入库。
+script/_review_ra.py	.py	2669	2026-12-10	2026-12-06	mtime-suspect	-1	unknown	false	007 已完成部分全量复核｜registry + 归档（只读）。临时脚本，不入库。
+script/_review_t17.py	.py	3535	2026-12-10	2026-09-24	content	77	stale	false	007 已完成部分全量复核｜数据库重构 T1-T17 产物（只读、串行低内存）。临时脚本不入库。
+script/_t311_g10_candidates.py	.py	4998	2026-12-10	2026-12-07	mtime-suspect	-1	unknown	false	T311 候选表落盘（008-10）：8 卷第 1 章 338 节×5 候选 → title-design/title_candidate/V{NN}-ch1.
+script/_t311_g10_candidates_all.py	.py	4843	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	T311 候选表批量落盘（008-10）：为所有尚未建候选表的章节生成
+script/_t311_g10_candidates_ch2.py	.py	5004	2026-12-10	2026-12-07	mtime-suspect	-1	unknown	false	T311 候选表落盘（008-10）：8 卷第 2 章 252 节×5 候选 → title-design/title_candidate/V{NN}-ch1.
+script/_t311_g10_fix_v73_255.py	.py	2158	2026-12-10	2026-12-07	content	3	fresh	false	V73.2.5.5 B3 订正：承认建构的书写底线 → 建构自认的伦理要求（tsv＋树件＋H1＋title.ok＋样本）。
+script/_t311_g10_land.py	.py	7780	2026-12-10	2026-12-07	content	3	fresh	false	T311 落账（008-10）：8 卷第 1 章 307 题 → title-design/V{NN}.tsv + 树件改名 + title.ok 重签。
+script/_t311_g10_land_all.py	.py	6768	2026-12-10	2026-12-08	content	2	fresh	false	T311 批量落账（008-10）：把各卷所有呈审件的拟选题落到 title-design/V{NN}.tsv。
+script/_t311_g10_land_ch2.py	.py	6585	2026-12-10	2026-12-07	content	3	fresh	false	T311 第 2 章批落账（008-10）：八卷第 2 章 252 题 → tsv + 树件改名 + title.ok 重签。
+script/_t311_g10_precheck.py	.py	3714	2026-12-10	2026-12-07	mtime-suspect	-1	unknown	false	T311 落账预检（008-10）：把样本拟选题代入 title-design 副本，算 C8b 尾簇/C8c/C8d/C8e。
+script/_t311_g10_records.py	.py	2510	2026-12-10	2026-12-07	content	3	fresh	false	T311 落账后给 8 份呈审件追加“落账记录”节（数据取自 _t311_g10_land_report.json）。
+script/_t311_g10_records_ch2.py	.py	2087	2026-12-10	2026-12-07	content	3	fresh	false	第 2 章批落账后给 10 份样本追加“落账记录”节。
+script/_tmp_0085_v01_t121_t311.py	.py	3622	2026-12-10	2026-12-06	content	4	fresh	false	
+script/_tmp_check_v01c1.py	.py	1296	2026-12-10	2026-12-06	mtime-suspect	-1	unknown	false	
+script/_tmp_fix_sel_v01c1.py	.py	1533	2026-12-10	2026-12-06	mtime-suspect	-1	unknown	false	
+script/_v39ch10_gen.py	.py	6612	2026-12-10	2026-12-08	content	2	fresh	false	生成 V39 第 10 章五候选呈审件（008-10 T317）。
+script/_v39ch12_gen.py	.py	8162	2026-12-10	2026-12-08	content	2	fresh	false	生成 V39 第 12 章五候选呈审件（008-10 T317）。
+script/_v39ch8_gen.py	.py	9135	2026-12-10	2026-12-08	content	2	fresh	false	生成 V39 第 8 章五候选呈审件（008-10 T317）。数据驱动，避免长表格输出截断。
+script/_v39ch9_gen.py	.py	7753	2026-12-10	2026-12-08	content	2	fresh	false	生成 V39 第 9 章五候选呈审件（008-10 T317）。
+script/_v61ch4a_gen.py	.py	7429	2026-12-10	2026-12-08	content	2	fresh	false	生成 V61 第 4 章（4.1—4.7）五候选呈审件前半（008-10 T317）。
+script/_v61ch4b_gen.py	.py	7666	2026-12-10	2026-12-08	content	2	fresh	false	生成 V61 第 4 章（4.8—4.14）五候选呈审件前半（008-10 T317）。
+script/_v61ch5a_gen.py	.py	6771	2026-12-10	2026-12-08	content	2	fresh	false	生成 V61 第 5 章（5.1—5.6）五候选呈审件首段（008-10 T317）。
+script/_v61ch5b_gen.py	.py	6824	2026-12-10	2026-12-08	content	2	fresh	false	生成 V61 第 5 章（5.7—5.12）五候选呈审件首段（008-10 T317）。
+script/_v61ch5c_gen.py	.py	6866	2026-12-10	2026-12-08	content	2	fresh	false	生成 V61 第 5 章（5.13—5.18）五候选呈审件首段（008-10 T317）。
+script/_v61ch6a_gen.py	.py	7519	2026-12-10	2026-12-08	content	2	fresh	false	生成 V61 第 6 章（6.1—6.7）五候选呈审件前半（008-10 T317）。
+script/_v61ch6b_gen.py	.py	7573	2026-12-10	2026-12-08	content	2	fresh	false	生成 V61 第 6 章（6.8—6.14）五候选呈审件前半（008-10 T317）。
+script/_v61ch7a_gen.py	.py	6761	2026-12-10	2026-12-08	content	2	fresh	false	生成 V61 第 7 章（7.1—7.6）五候选呈审件前半（008-10 T317）。
+script/_v61ch7b_gen.py	.py	6056	2026-12-10	2026-12-08	content	2	fresh	false	生成 V61 第 7 章（7.7—7.11）五候选呈审件前半（008-10 T317）。
+script/backup_cleanup_20261202.py	.py	3480	2026-12-10	2026-12-02	filename	8	fresh	false	12-数据库备份 标准档清理（2026-12-02，ykla 明示）。
+script/changelog_3752.sql	.sql	1686	2026-12-10	2026-12-02	content	8	fresh	false	
+script/changelog_3753.sql	.sql	1405	2026-12-10	2026-12-02	content	8	fresh	false	
+script/commit_v05_land.py	.py	2057	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	008-11 V05 落账提交：临时索引隔离 approvals 的他线暂存改动。
+script/commit_v05_land2.py	.py	1792	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	008-11 V05 3.1-3.2 落账提交：临时索引隔离 approvals 的他线暂存改动。
+script/db_inventory_rescan_20261202.py	.py	3585	2026-12-10	2026-12-02	filename	8	fresh	false	E-1 W1-1：Python DB 入口重扫（2026-12-02）。
+script/e2_archive_register_20261202.py	.py	2247	2026-12-10	2026-12-02	filename	8	fresh	false	E-2 归档登记：FreeBSD 140 + NetBSD 114 分片写 archived_shards.tsv。
+script/e3_backup.py	.py	2328	2026-12-10	2026-12-02	content	8	fresh	false	E-3 专项备份：四合并库 gzip 正式槽（2026-12-02）。
+script/e3_bool.py	.py	4536	2026-12-10	2026-12-05	mtime-suspect	-1	unknown	false	E-3 收尾：lists.active 转 BOOLEAN（依赖 FK 需先重建 messages）。
+script/e3_pay_boolean.py	.py	5261	2026-12-10	2026-12-05	mtime-suspect	-1	unknown	false	E-3 技术债偿还：四库 lists.active 转 BOOLEAN（EXPORT/IMPORT 路径）。
+script/e3_probe.py	.py	2060	2026-12-10	2026-12-02	content	8	fresh	false	E-3 只读基线：四合并库 schema 对比（2026-12-02）。
+script/e3_upgrade.py	.py	4351	2026-12-10	2026-12-02	mtime-suspect	-1	unknown	false	E-3 四合并库升级：重建 messages（补 FK、date/date_local 类型化）＋FTS 重建。
+script/e3_verify.py	.py	2015	2026-12-10	2026-12-02	content	8	fresh	false	E-3 四库验收：视图列集、FTS 命中、存储版本、约束（2026-12-02）。
+script/e5_inventory_update.py	.py	2256	2026-12-10	2026-11-30	content	10	fresh	false	
+script/e6b41_docs.py	.py	2197	2026-12-10	2026-12-05	mtime-suspect	-1	unknown	false	批 41：把 AGENTS/流程规则中指向已删 8 个 .py 的操作性引用改为 dbtool 子命令。断言每处命中。
+script/e6b41_retire_8.py	.py	3141	2026-12-10	2026-12-05	content	5	fresh	false	007-E-6B 批 41 机械替换器：8 件已 wired 门禁 Python→Rust 退役的规则化部分。
+script/fix_fffd_00811.py	.py	1899	2026-12-10	2026-12-08	content	2	fresh	false	修复 008-11 两件文档中的 U+FFFD 编码损坏（可确证缺字者恢复原字母）。
+script/fix_v05ch1_batch.py	.py	569	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	订正 V05-ch1.tsv 中 1.2-1.3 批的 batch 标签：g11-b011 -> g11-b012（第 27 行起）。
+script/freebsd_build_mail_core.py	.py	7907	2026-12-10	2026-12-05	mtime-suspect	-1	unknown	false	FreeBSD 邮件分片 → Parquet 只读归档 + mail_core 合并库（方案 C，007 §4.3）。
+script/freebsd_inner_dup_check.py	.py	1030	2026-12-10	2026-12-02	mtime-suspect	-1	unknown	false	检查每个 FreeBSD 分片内部 message_id 重复（重映射后 UNIQUE 的前置）。
+script/freebsd_key_check.py	.py	2195	2026-12-10	2026-12-02	mtime-suspect	-1	unknown	false	FreeBSD 邮件分片合并可行性只读核验。
+script/freebsd_shard_stats.py	.py	2066	2026-12-10	2026-12-02	mtime-suspect	-1	unknown	false	FreeBSD 邮件分片只读统计：行数、lists 行数、messages 列集一致性。
+script/freebsd_verify_mail_core.py	.py	3610	2026-12-10	2026-12-02	mtime-suspect	-1	unknown	false	FreeBSD mail_core 验收（只读）。
+script/gen_v08c1.py	.py	4011	2026-12-10	2026-12-07	content	3	fresh	false	
+script/gen_v08c10.py	.py	3885	2026-12-10	2026-12-07	content	3	fresh	false	
+script/gen_v08c11.py	.py	3800	2026-12-10	2026-12-07	content	3	fresh	false	
+script/gen_v08c2.py	.py	3839	2026-12-10	2026-12-07	content	3	fresh	false	
+script/gen_v08c3.py	.py	3829	2026-12-10	2026-12-07	content	3	fresh	false	
+script/gen_v08c4.py	.py	4377	2026-12-10	2026-12-07	content	3	fresh	false	
+script/gen_v08c5.py	.py	1766	2026-12-10	2026-12-07	content	3	fresh	false	
+script/gen_v08c6.py	.py	3923	2026-12-10	2026-12-07	content	3	fresh	false	
+script/gen_v08c7.py	.py	3964	2026-12-10	2026-12-07	content	3	fresh	false	
+script/gen_v08c8.py	.py	6322	2026-12-10	2026-12-07	content	3	fresh	false	
+script/gen_v08c9.py	.py	3845	2026-12-10	2026-12-07	content	3	fresh	false	
+script/gen_v10c1.py	.py	5415	2026-12-10	2026-12-07	content	3	fresh	false	
+script/gen_v10c2.py	.py	6257	2026-12-10	2026-12-07	content	3	fresh	false	
+script/gen_v10c3.py	.py	6390	2026-12-10	2026-12-07	content	3	fresh	false	
+script/gen_v10c4.py	.py	6836	2026-12-10	2026-12-07	content	3	fresh	false	
+script/gen_v10c5.py	.py	5035	2026-12-10	2026-12-07	content	3	fresh	false	
+script/gen_v10c6.py	.py	4773	2026-12-10	2026-12-07	content	3	fresh	false	
+script/gen_v16c1.py	.py	5895	2026-12-10	2026-12-07	content	3	fresh	false	
+script/gen_v16c2.py	.py	7844	2026-12-10	2026-12-07	mtime-suspect	-1	unknown	false	
+script/gen_v16c3.py	.py	8405	2026-12-10	2026-12-07	mtime-suspect	-1	unknown	false	
+script/gen_v16c45.py	.py	5345	2026-12-10	2026-12-07	content	3	fresh	false	
+script/gen_v16c6.py	.py	4016	2026-12-10	2026-12-07	content	3	fresh	false	
+script/gen_v56c1.py	.py	5902	2026-12-10	2026-12-07	content	3	fresh	false	
+script/gen_v56c2.py	.py	6208	2026-12-10	2026-12-07	content	3	fresh	false	
+script/gen_v56c3.py	.py	5832	2026-12-10	2026-12-07	content	3	fresh	false	
+script/gen_v56c45.py	.py	9656	2026-12-10	2026-12-07	mtime-suspect	-1	unknown	false	
+script/gen_v64c1.py	.py	8234	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	
+script/gen_v64c2.py	.py	7984	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	
+script/gen_v64c3.py	.py	6848	2026-12-10	2026-12-07	content	3	fresh	false	
+script/gen_v64c4.py	.py	2546	2026-12-10	2026-12-07	content	3	fresh	false	
+script/gen_v64c5.py	.py	2364	2026-12-10	2026-12-07	content	3	fresh	false	
+script/gen_v64c6.py	.py	2558	2026-12-10	2026-12-07	content	3	fresh	false	
+script/gen_v64c7.py	.py	4489	2026-12-10	2026-12-07	content	3	fresh	false	
+script/gen_v64c8.py	.py	4330	2026-12-10	2026-12-07	content	3	fresh	false	
+script/gen_v64c9.py	.py	4183	2026-12-10	2026-12-07	content	3	fresh	false	
+script/linux_verify_core_20261202.py	.py	4823	2026-12-10	2026-12-02	filename	8	fresh	false	E-4 验收：linux_mail_core 全项校验（2026-12-02）。
+script/mail_shard_census_20261202.py	.py	4721	2026-12-10	2026-12-02	filename	8	fresh	false	E-1 W1-2：邮件族全量清点（2026-12-02）。
+script/regenerate_cert_008.py	.py	6339	2026-12-10	2026-12-05	mtime-suspect	-1	unknown	false	临时：008 合并域（v2.0）重跑公理化后，重算模型/语料哈希并再生 certificate.json 与 verification_output.txt。
+script/t321_apply_titles.py	.py	2005	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	008-3 T321：把七卷 title-design 台账新题同步进 outline.txt。
+script/t321_outline_compare.py	.py	2669	2026-12-10	2026-12-08	content	2	fresh	false	008-3 T321 只读审计：outline.txt 与七卷 title-design 台账逐小节比对。
+script/v05_c8e_fix.py	.py	1763	2026-12-10	2026-12-08	mtime-suspect	-1	unknown	false	008-11 C8e 预算订正：8 题换带外候选（不改批准指纹，仅落盘供门禁预验）。
+script/v05_c8e_fix2.py	.py	1178	2026-12-10	2026-12-09	mtime-suspect	-1	unknown	false	008-11 C8e 终订正：V05.1.6.5 换同分带外候选。
+script/v05_land_31_32.py	.py	1571	2026-12-10	2026-12-08	content	2	fresh	false	008-11 T311：V05 3.1-3.2 已批准 10 题落账并重签 title.ok／approvals。
+script/v05_land_33_34.py	.py	1571	2026-12-10	2026-12-08	content	2	fresh	false	008-11 T311：V05 3.3-3.4 已批准 10 题落账并重签 title.ok／approvals。
+script/v05_t311.py	.py	2511	2026-12-10	2026-12-08	content	2	fresh	false	008-11 T311 通用落账：按小节前缀落账 V05 题名，重签 title.ok，并以临时索引提交。
+script/v05_t311_fix.py	.py	2446	2026-12-10	2026-12-08	content	2	fresh	false	008-11 第三十九件订正：V05 三题行内换候选并重签 title.ok／approvals。
+script/v05_t311_land.py	.py	1779	2026-12-10	2026-12-08	content	2	fresh	false	008-11 T121＋T311：V05 第 1-2 章 115 题落账并重签 title.ok／approvals。
+script/v34_b001_fix.py	.py	658	2026-12-10	2026-12-09	mtime-suspect	-1	unknown	false	V34 首批候选表清理：修复 U+FFFD、补齐 batch 列。
+script/v34_b001_fix2.py	.py	1012	2026-12-10	2026-12-09	mtime-suspect	-1	unknown	false	V34 首批：补齐 batch 列并按 C8e 预算换 2 题带外候选。
+script/verify_alloy_008.py	.py	2488	2026-12-10	2026-12-02	mtime-suspect	-1	unknown	false	临时：解析 Alloy exec 的 receipt.json，按命令类型判定 hold/violation/reachable/unreachable。
+script/vol_t311.py	.py	2691	2026-12-10	2026-12-09	content	1	fresh	false	008-11 T311 按卷落账：加 status_pre008（整卷）、按小节前缀落账、重签并以临时索引提交。
+script/write_changelog_20261204.py	.py	3312	2026-12-10	2026-12-04	filename	6	fresh	false	一次性：为 2026-12-04 本会话已提交的三笔 007-E 批次写 changelog.duckdb。
