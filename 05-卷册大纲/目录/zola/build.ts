@@ -368,6 +368,17 @@ write("static/css/librebsd.css", `/* 首页卷目表：卷题左对齐，章／�
   text-align: center;
 }
 
+/* 全书书名较长：桌面端顶栏标题按内容宽度展开，不按侧栏列宽截断。 */
+@media (min-width: 60rem) {
+  .VPNavBar.has-sidebar > .wrapper > .container > .title {
+    min-width: 0;
+    max-width: none;
+  }
+  .VPNavBarTitle.has-sidebar {
+    max-width: none;
+  }
+}
+
 /* 左栏对齐 book.bsdcn.org：滚动条隐藏，桌面端从顶栏下沿开始。 */
 .VPSidebar {
   scrollbar-width: none;
@@ -431,7 +442,7 @@ add_color_scheme = false
 internal_level = "error"
 
 [extra]
-site_title = "给我自由"
+site_title = "给我自由——一部 BSD 的历史"
 show_site_title = true
 logo = "logo.svg"
 logo_dark = ""
@@ -522,10 +533,20 @@ for (const vol of selected) {
   for (const ch of vol.chs) {
     const cSeg = `${vSeg}/c${pad2(ch.no)}`;
     const chTitle = `第 ${ch.no} 章 ${plainTitle(ch.title)}`;
+    // 卷页一次列全本章的节与子节，读者不必逐章点进去再找条目。
     volBody.push(`### [${escapeMdInline(chTitle)}](@/${cSeg}/_index.md) {#vol-${vol.no}-ch-${ch.no}}`, "");
-    volBody.push(`${ch.secs.length} 节／${ch.secs.reduce((a, s) => a + s.subs.length, 0)} 小节`, "");
     const chKeys = [cSeg];
-    for (const sec of ch.secs) for (const sub of sec.subs) chKeys.push(`${cSeg}/${sub.num.replace(/\./g, "-")}`);
+    for (const sec of ch.secs) {
+      const secSlug = sec.num.replace(/\./g, "-");
+      const secAnchor = `vol-${vol.no}-ch-${ch.no}-sec-${secSlug}`;
+      volBody.push(`- **[${escapeMdInline(`${sec.num} ${plainTitle(sec.title)}`)}](@/${cSeg}/_index.md#${secAnchor})**`);
+      for (const sub of sec.subs) {
+        const slug = sub.num.replace(/\./g, "-");
+        volBody.push(`  - [${escapeMdInline(`${sub.num} ${plainTitle(sub.title)}`)}](@/${cSeg}/${slug}.md)`);
+        chKeys.push(`${cSeg}/${slug}`);
+      }
+    }
+    if (ch.secs.length) volBody.push("");
     volKeys.push(...chKeys);
     volChapterItems.push({
       title: chTitle,
@@ -702,14 +723,14 @@ const homeBody = `# ${homeTitle}
 
 《给我自由——一部 BSD 的历史》的卷章节目录与小节正文。全书现为 **${selected.length} 卷／${totalChs} 章／${totalSecs} 节／${totalSubs} 小节**；站点由卷册大纲的树件直接生成，按卷、章、小节三级浏览。
 
-- 卷页：卷导言、卷级定位注与章目
+- 卷页：卷导言、卷级定位注与本卷全部章／节／小节目录
 - 章页：节标题（保留装配页锚点，如 \`#vol-1-ch-1-sec-1-1\`）与小节链接
 - 小节页：树件正文原样呈现，页脚可直达 GitHub 源文件
 
 ## 卷目
 
 | 卷 | 章 | 节 | 小节 |
-| --: | --: | --: | --: |
+| :-- | :--: | :--: | :--: |
 ${volumeRows.join("\n")}
 `;
 write("content/_index.md", `+++
