@@ -59,6 +59,7 @@ mod merge_subsections;
 mod migrate;
 mod mirror_ingest;
 mod note_xref;
+mod oaa_register;
 mod oaa_remap_claims;
 mod outline_dup;
 mod outline_registry;
@@ -903,6 +904,12 @@ enum Cmd {
     },
     /// 章节关键词库同步器（替代 sync_chapter_keywords.py；--check／--write／--list／--selftest）
     SyncChapterKeywords {
+        /// 参数（原样透传）
+        #[arg(allow_hyphen_values = true, num_args = 0..)]
+        args: Vec<String>,
+    },
+    /// 判定 JSONL 批量登记进 processed.jsonl（替代 oaa_register.py；<judgement.jsonl>... [--ledger 台账名] [--dry-run] [--selftest]）
+    OaaRegister {
         /// 参数（原样透传）
         #[arg(allow_hyphen_values = true, num_args = 0..)]
         args: Vec<String>,
@@ -1821,6 +1828,7 @@ fn run(cli: Cli) -> Result<ExitCode> {
         Cmd::VerifyTuhsWiki { args } => verify_tuhs_wiki::run(&root, &args),
         Cmd::OutlineRegistry { args } => outline_registry::run(&root, &args),
         Cmd::OaaRemapClaims { args } => oaa_remap_claims::run(&root, &args),
+        Cmd::OaaRegister { args } => oaa_register::run(&root, &args),
         Cmd::OutlineWriter { args } => outline_writer::run(&root, &args),
         Cmd::AuditFolderDbIntegrity { args } => audit_folder_db_integrity::run(&root, &args),
         Cmd::AuditOaaBatch { args } => audit_oaa_batch::run(&root, &args),

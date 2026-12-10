@@ -131,8 +131,11 @@ script/_008_g2_t311c3_changelog.sql	.sql	1157	2026-12-10	2026-12-07	content	3	fr
 script/_008_g2_t311c4_changelog.sql	.sql	1288	2026-12-10	2026-12-07	content	3	fresh	false	
 script/_008_g2_t312_changelog.sql	.sql	1842	2026-12-10	2026-12-07	content	3	fresh	false	
 script/_008_g2_t312_outline.py	.py	1061	2026-12-10	2026-12-09	mtime-suspect	-1	unknown	false	
+script/_008_g2_t312_outline_v27.py	.py	1059	2026-12-10	2026-12-10	mtime-suspect	-1	unknown	false	
 script/_008_g2_t312_rename.py	.py	1371	2026-12-10	2026-12-09	mtime-suspect	-1	unknown	false	
+script/_008_g2_t312_rename_v.py	.py	1428	2026-12-10	2026-12-10	mtime-suspect	-1	unknown	false	
 script/_008_g2_t312_sync.py	.py	2482	2026-12-10	2026-12-09	mtime-suspect	-1	unknown	false	
+script/_008_g2_t312_sync_v27.py	.py	2140	2026-12-10	2026-12-10	mtime-suspect	-1	unknown	false	
 script/_008_g2_t312_v15_A.py	.py	3985	2026-12-10	2026-12-07	mtime-suspect	-1	unknown	false	
 script/_008_g2_t312_v15_final.py	.py	2573	2026-12-10	2026-12-07	content	3	fresh	false	
 script/_008_g2_t312_v15_fixyi.py	.py	1553	2026-12-10	2026-12-07	content	3	fresh	false	
@@ -214,6 +217,8 @@ script/_008_g2_t317_v18c7gr3.py	.py	3928	2026-12-10	2026-12-09	mtime-suspect	-1	
 script/_008_g2_t317_v18c8r3.py	.py	5641	2026-12-10	2026-12-09	mtime-suspect	-1	unknown	false	
 script/_008_g2_t317_v27c10r3.py	.py	3671	2026-12-10	2026-12-09	mtime-suspect	-1	unknown	false	
 script/_008_g2_t317_v27c11r3.py	.py	3710	2026-12-10	2026-12-10	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v27c12r3.py	.py	3706	2026-12-10	2026-12-10	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v27c13r3.py	.py	2971	2026-12-10	2026-12-10	mtime-suspect	-1	unknown	false	
 script/_008_g2_t317_v27c1r3.py	.py	3845	2026-12-10	2026-12-09	mtime-suspect	-1	unknown	false	
 script/_008_g2_t317_v27c2r3.py	.py	3778	2026-12-10	2026-12-09	mtime-suspect	-1	unknown	false	
 script/_008_g2_t317_v27c3r3.py	.py	3738	2026-12-10	2026-12-09	mtime-suspect	-1	unknown	false	
@@ -223,6 +228,11 @@ script/_008_g2_t317_v27c6r3.py	.py	3683	2026-12-10	2026-12-09	mtime-suspect	-1	u
 script/_008_g2_t317_v27c7r3.py	.py	3734	2026-12-10	2026-12-09	mtime-suspect	-1	unknown	false	
 script/_008_g2_t317_v27c8r3.py	.py	3710	2026-12-10	2026-12-09	mtime-suspect	-1	unknown	false	
 script/_008_g2_t317_v27c9r3.py	.py	3683	2026-12-10	2026-12-09	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v28c1r3.py	.py	3714	2026-12-10	2026-12-10	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v28c2r3.py	.py	3747	2026-12-10	2026-12-10	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v28c3r3.py	.py	3729	2026-12-10	2026-12-10	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v28c4r3.py	.py	3699	2026-12-10	2026-12-10	mtime-suspect	-1	unknown	false	
+script/_008_g2_t317_v28c5r3.py	.py	3711	2026-12-10	2026-12-10	mtime-suspect	-1	unknown	false	
 script/_008_g2_tail_cleanup1.py	.py	3261	2026-12-10	2026-12-09	mtime-suspect	-1	unknown	false	
 script/_008_g2_tail_cleanup2.py	.py	2147	2026-12-10	2026-12-09	mtime-suspect	-1	unknown	false	
 script/_008_g2_tail_cleanup3.py	.py	1852	2026-12-10	2026-12-09	mtime-suspect	-1	unknown	false	
