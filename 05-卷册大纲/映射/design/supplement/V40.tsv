@@ -7,3 +7,4 @@ V40.1.2.1	corpus_gap	11496;1579	CL-RM-499781	official_doc	primary	D2	008-9-fill-
 V40.1.2.2	corpus_gap	11508;1579	CL-RM-499787	official_doc	primary	D2	008-9-fill-b006	supplemented	NetBSD 0.8 说明（ref11508）＋FreeBSD 手册史（ref1579）；信任断裂先于组织分裂
 V40.1.2.3	corpus_gap	11493;1579;11508	CL-RM-499811	official_doc	primary	D2	008-9-fill-b007	supplemented	TUHS 公告索引（ref11493）＋FreeBSD 手册史（ref1579）＋NetBSD 0.8 说明（ref11508）；分流为过程
 V40.1.2.4	corpus_gap	11508;11496	CL-RM-499871	official_doc	primary	D2	008-9-fill-b008	supplemented	NetBSD 0.8 说明（ref11508）＋386bsd FAQ（ref11496）；技术论据：兼容与稳定性
+V40.1.2.5	corpus_gap	11496;1579	CL-RM-499920	official_doc	primary	D2	008-9-fill-b009	supplemented	386bsd FAQ（ref11496）＋FreeBSD 手册史（ref1579）；公开争执文本
