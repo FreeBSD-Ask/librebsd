@@ -1,3 +1,14 @@
+---
+spec_id: "007-annex-008"
+title: 历史编纂的公理化证明 验收检查点（原 008，007 附录 C）
+recommendation: 01-项目管理/01-编纂规划与报告归档/007-项目结构标准化建议书-20261129.md
+version: 1.8.0
+status: in-progress
+owner: ykla
+created: 2026-11-30
+updated: 2026-12-12
+---
+
 # 验收检查点：历史编纂的公理化证明（原 008，并入 007）
 
 **规格**：`specs/007-project-structure-standardization/annex-008-axiomatic-proof/spec.md`
@@ -6,7 +17,7 @@
 **日期**：2026-11-30
 
 语义：每项二值判定；`[x]` 表示经复核通过；生成时一律 `[ ]`。
-**编号纪律**：Check 001—062 编号不变；本次修订只改判据内容，不新增、不删除、不重排。
+**编号纪律**：Check 001—062 编号不变；本次修订只改判据内容，不新增、不删除、不重排。实存 53 条（跳号 019／029／037—039／049／057—059 共 9 个，为节间预留，不补号、不复用）。
 
 ## 1. 本批完整性（P0）
 
@@ -17,19 +28,21 @@
 - [x] Check 005：`tasks.md` 存在，P0—P5 有 FR 引用与退出判据（来源：FR-002）
 - [x] Check 006：`checklist.md` 存在，本件即证据（来源：FR-002）
 - [x] Check 007：四件套均为非空文件，位于 `specs/007-project-structure-standardization/annex-008-axiomatic-proof/`（来源：FR-002）
-- [x] Check 008：本批未创建 `formal/` 证明文件（来源：任务书 §八；证据：目录清单）
+- [x] Check 008：P0 批未创建 `formal/` 证明文件（时点判据：P0 立项批成立；P1—P4 批已按计划创建 `formal/`，见 §3—§6 与 `formal/README.md`）（来源：任务书 §八；证据：目录清单）
 - [x] Check 009：本批未写库、未搬迁、未删除、未改 05（来源：FR-013；证据：`git status`）
 - [x] Check 010：本批未改 006／007（006 的 S09 三件属前序 007 批，007 目录为未跟踪新增；008 未改其内容）；008 编号未变（来源：FR-013；证据：`git status`、diff）
 
 ## 2. 编号与配对
 
-- [x] Check 011：`specs/` 编号 001—008 连续，无缺口（来源：FR-013；证据：第四十九件 N1）
-- [x] Check 012：`specs/008` 目录名匹配 `^\d{3}-[a-z0-9][a-z0-9-]*$`（来源：FR-013）
-- [x] Check 013：`spec.md` frontmatter 含 `recommendation:` 并指向 008 任务书（来源：FR-013）
-- [x] Check 014：任务书头部“配对规格”指向 `specs/007-project-structure-standardization/annex-008-axiomatic-proof/`（来源：FR-013）
-- [x] Check 015：任务书文件名以 `008-` 开头，日期 `YYYYMMDD`（来源：FR-013）
-- [x] Check 016：`specs/README.md` 覆盖 001—008，每号恰一行（来源：FR-013）
-- [x] Check 017：001—007 历史豁免保持；008 任务书形态登记（来源：FR-013）
+> **2026-12-12 改判说明**：本组判据原按“独立 008 包”编写；2026-11-30 并入 007 附录 C 后，annex 不再占顶级三位号位，原判据对象已失效。以下判据按并入后口径重写，判定依据同批复核；原判据文字见 `checklist.md` 修订前版本（Git 历史）。
+
+- [x] Check 011：`specs/` 编号 001—008 连续，无缺口；annex 不占顶级号位（来源：FR-013；证据：`dbtool audit-spec-pairing --check` 2026-12-12 exit 0）
+- [x] Check 012：annex 目录名 `annex-008-axiomatic-proof` 为合法 slug，不占 `^\d{3}-` 顶级号位（来源：FR-013）
+- [x] Check 013：annex `spec.md` frontmatter 含 `recommendation:` 并指向 007 建议书（来源：FR-013；原判据“指向 008 任务书”已随并入失效）
+- [x] Check 014：007 建议书附录 C 头部“配对规格”指向 `specs/007-project-structure-standardization/annex-008-axiomatic-proof/`（来源：FR-013）
+- [x] Check 015：建议书文件名以 `007-` 开头、日期 `YYYYMMDD`；annex 作为附录 C 不单独占文件名（来源：FR-013）
+- [x] Check 016：`specs/README.md` 覆盖 001—008 每号恰一行，annex 在 007 行备注登记（来源：FR-013）
+- [x] Check 017：001—006 历史豁免保持；007 与建议书配对；008 为新立项 `claim-doubt-evidence-base`，不复用原 008 内容（来源：FR-013）
 - [x] Check 018：索引无 009 行或无目录行（来源：FR-013）
 
 ## 3. 形式系统（P1）
@@ -81,3 +94,23 @@
 - [x] Check 060：本批每项通过有可复现命令或产物路径（来源：Check 001—018）
 - [x] Check 061：未取得证据项明确标注，未伪造（来源：本件 §3—§6 未勾选项）
 - [x] Check 062：任务书与 spec 状态一致：任务书 `in-progress`，spec `in-progress`（来源：FR-013）
+
+## 附录 A-01—A-13 映射（2026-12-12 补建）
+
+> 任务书附录 C §1.4 的 A-01—A-13 原在四件套中零引用，无法机械核对。本表补建一一对应关系；判定用语：对应／近似对应／分散对应。
+
+| 判据 | 内容 | annex 落点 | 判定 |
+| ---- | ---- | ---------- | ---- |
+| A-01 | 任务书含六字段、对象域、形式系统、证明义务、工具链、交付物、风险、决策点 | Check 001—002 | 对应 |
+| A-02 | 对象域 O1—O4 显式有穷 | FR-001；Check 020 | 对应 |
+| A-03 | A01—A30 全为历史编纂公理，编号不变 | Check 021—022 | 对应 |
+| A-04 | 一致性：有模型、无矛盾、反例有解释 | FR-009；Check 030—031；证书 A04 为 partial | 近似对应（强度阶梯库内无 confirmed／probable） |
+| A-05 | 充分性：G1—G10 全覆盖、无孤儿 | FR-010；Check 025；证书 A05 为 vacuous | 近似对应（空真，已披露） |
+| A-06 | 完备性：O1—O4 相对闭合 | FR-011；Check 047 | 对应 |
+| A-07 | 史料溯源：Source→Archive／Document 闭合 | FR-003；Check 040 | 对应 |
+| A-08 | 证据—claim：无证据不 claim、状态与强度相称 | FR-004；Check 041；Check 046 未勾（`[待验证]`） | 对应（A08 逐字保真未回读） |
+| A-09 | 机检：Alloy／TLC／Lean 各至少一层 | FR-012；Check 030—034 | 对应（annex 扩为四层，含 Python） |
+| A-10 | 负向夹具六类均被检出 | FR-013；Check 035；fixtures 7 件 | 对应（实为 7 类，第 7 件为 A06 单视角） |
+| A-11 | 证书绑定快照、可复现 | FR-013；Check 050—052 | 对应 |
+| A-12 | 限制文件四要素 | FR-013；Check 053 | 对应 |
+| A-13 | 不越界：不声称真值、不写库、不搬迁、不改 05、编号未变 | Check 009—010、028、048、056 | 分散对应（无单条判据，按四条分列） |

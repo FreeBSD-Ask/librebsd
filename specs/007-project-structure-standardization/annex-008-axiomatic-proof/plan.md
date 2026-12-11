@@ -1,3 +1,14 @@
+---
+spec_id: "007-annex-008"
+title: 历史编纂的公理化证明 实施计划（原 008，007 附录 C）
+recommendation: 01-项目管理/01-编纂规划与报告归档/007-项目结构标准化建议书-20261129.md
+version: 1.8.0
+status: in-progress
+owner: ykla
+created: 2026-11-30
+updated: 2026-12-12
+---
+
 # 实施计划：历史编纂的公理化证明（原 008，并入 007）
 
 **规格**：`specs/007-project-structure-standardization/annex-008-axiomatic-proof/spec.md`
