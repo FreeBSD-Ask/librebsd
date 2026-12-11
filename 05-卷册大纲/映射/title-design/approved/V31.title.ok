@@ -1,6 +1,7 @@
 kind=title
 vol=V31
 title_count=204
-ledger_sha256=5231d835e017e73caf0400bf4eed3de99245b9a23eddffa77e206387f0df2227
+ledger_sha256=86c4e6e4c56502660622545b32858e8951ffed8cea40499c9acd6131ec3a73ca
 approved_by=ykla
-approved_at=2026-11-04
+approved_at=2026-12-12
+supersedes=5231d835
