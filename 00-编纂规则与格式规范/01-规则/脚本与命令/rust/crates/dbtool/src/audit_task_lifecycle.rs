@@ -542,7 +542,7 @@ fn run_checks(root: &Path) -> Vec<Check> {
         let miss: Vec<&str> = need
             .iter()
             .copied()
-            .filter(|k| is_placeholder(&r.get(*k)))
+            .filter(|k| is_placeholder(&r.get(k)))
             .collect();
         if !miss.is_empty() {
             field_bad.push(format!("{} 缺 {}", tid, miss.join("、")));
@@ -757,7 +757,7 @@ fn run_checks(root: &Path) -> Vec<Check> {
         let miss: Vec<&str> = ["输入版本", "判据", "结论", "证据"]
             .iter()
             .copied()
-            .filter(|k| is_placeholder(&r.get(*k)))
+            .filter(|k| is_placeholder(&r.get(k)))
             .collect();
         if !miss.is_empty() {
             ref_bad.push(format!("{} 缺 {}", rid, miss.join("、")));
@@ -948,6 +948,7 @@ fn run_checks(root: &Path) -> Vec<Check> {
         .map(|r| (r.get("编号").trim().to_string(), r.clone()))
         .collect();
     let mut tg_bad: Vec<String> = Vec::new();
+    let tg_re = Regex::new(r"TG-\d{3}").unwrap();
     for r in &audit {
         let tid = r.get("任务 ID");
         let theory = r.get("理论适用性").trim().to_string();
@@ -955,8 +956,7 @@ fn run_checks(root: &Path) -> Vec<Check> {
             tg_bad.push(format!("{} 理论适用性为空", tid));
             continue;
         }
-        let refs: Vec<String> = Regex::new(r"TG-\d{3}")
-            .unwrap()
+        let refs: Vec<String> = tg_re
             .find_iter(&theory)
             .map(|m| m.as_str().to_string())
             .collect();

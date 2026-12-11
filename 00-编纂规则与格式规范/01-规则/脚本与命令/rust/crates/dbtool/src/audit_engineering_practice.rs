@@ -281,8 +281,8 @@ fn h2_section(text: &str, needle: &str) -> String {
         None => return String::new(),
     };
     let mut end = lines.len();
-    for j in (start + 1)..lines.len() {
-        if is_h2_line(&lines[j]) {
+    for (j, line) in lines.iter().enumerate().skip(start + 1) {
+        if is_h2_line(line) {
             end = j;
             break;
         }
@@ -355,7 +355,7 @@ fn flow_index_check(text: &str, flow_dir: &Path) -> (bool, String) {
         .iter()
         .filter(|(n, hs)| {
             hs.iter()
-                .any(|h| !covered.get(*n).map_or(false, |s| s.contains(h)))
+                .any(|h| !covered.get(*n).is_some_and(|s| s.contains(h)))
         })
         .map(|(n, hs)| format!("{}：{}", n, hs.join("、")))
         .collect();
@@ -363,25 +363,14 @@ fn flow_index_check(text: &str, flow_dir: &Path) -> (bool, String) {
         let bad_s = if bad.is_empty() {
             String::new()
         } else {
-            format!(
-                "（{}）",
-                bad[..3.min(bad.len())]
-                    .iter()
-                    .cloned()
-                    .collect::<Vec<_>>()
-                    .join("、")
-            )
+            format!("（{}）", bad[..3.min(bad.len())].to_vec().join("、"))
         };
         let miss_s = if missing.is_empty() {
             String::new()
         } else {
             format!(
                 "（{}）",
-                missing[..3.min(missing.len())]
-                    .iter()
-                    .cloned()
-                    .collect::<Vec<_>>()
-                    .join("、")
+                missing[..3.min(missing.len())].to_vec().join("、")
             )
         };
         return (
@@ -466,7 +455,7 @@ fn flow_index00_check(flow_dir: &Path) -> (bool, String) {
         for t in titles {
             if cseen.contains(&t) {
                 bad.push(format!("{} 行内重复“{}”", name, t));
-            } else if !h2map.get(&name).map_or(false, |hs| hs.contains(&t)) {
+            } else if !h2map.get(&name).is_some_and(|hs| hs.contains(&t)) {
                 bad.push(format!("{} 无 H2“{}”", name, t));
             }
             cseen.insert(t);
@@ -487,7 +476,7 @@ fn flow_index00_check(flow_dir: &Path) -> (bool, String) {
         .iter()
         .filter(|(n, hs)| {
             hs.iter()
-                .any(|h| !covered.get(*n).map_or(false, |s| s.contains(h)))
+                .any(|h| !covered.get(*n).is_some_and(|s| s.contains(h)))
         })
         .map(|(n, hs)| format!("{}：{}", n, hs.join("、")))
         .collect();
@@ -664,7 +653,7 @@ fn run_checks(root: &Path) -> (Vec<Check>, Option<String>) {
                     e2_bad.push(format!("{} 缺日期", name));
                 }
                 if !index_text.contains(&name)
-                    && !index_text.contains(&adr.file_stem().and_then(|s| s.to_str()).unwrap_or(""))
+                    && !index_text.contains(adr.file_stem().and_then(|s| s.to_str()).unwrap_or(""))
                 {
                     e2_bad.push(format!("{} 未入 index.md", name));
                 }
@@ -1382,6 +1371,8 @@ fn failed_codes(root: &Path) -> Vec<String> {
     v
 }
 
+type SelftestCase = (&'static str, Box<dyn FnOnce(&Path)>);
+
 fn run_selftest() -> i32 {
     let nanos = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
@@ -1397,7 +1388,7 @@ fn run_selftest() -> i32 {
         failures.push(format!("正样本应 0 FAIL，实际 {:?}", got));
     }
 
-    let cases: Vec<(&str, Box<dyn FnOnce(&Path)>)> = vec![
+    let cases: Vec<SelftestCase> = vec![
         (
             "E1",
             Box::new(|r: &Path| {

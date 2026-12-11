@@ -80,6 +80,8 @@ macro_rules! say {
     }};
 }
 
+type SelfcheckCase<'a> = (&'static str, Box<dyn Fn() -> Option<bool> + 'a>);
+
 fn main_flow(root: &Path) -> i32 {
     let doc = root.join("05-卷册大纲").join("目录");
     let o = doc.join("data").join("outline.txt");
@@ -141,7 +143,7 @@ fn main_flow(root: &Path) -> i32 {
         .enumerate()
         .map(|(k, (_, n))| (*n, k + 1))
         .collect();
-    let chk: Vec<(&str, Box<dyn Fn() -> Option<bool>>)> = vec![
+    let chk: Vec<SelfcheckCase<'_>> = vec![
         (
             "C1 UNIX 战争 < BSD UNIX 大分裂",
             Box::new(|| Some(pos.get(&find("UNIX 战争")?) < pos.get(&find("BSD UNIX 大分裂")?))),

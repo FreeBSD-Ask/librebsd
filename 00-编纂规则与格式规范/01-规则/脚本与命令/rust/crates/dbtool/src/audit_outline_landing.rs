@@ -397,7 +397,7 @@ fn cn2int(s: &str) -> Option<i32> {
         return Some(10);
     }
     if let Some(rest) = s.strip_prefix('十') {
-        return Some(10 + idx(rest.chars().next()?)?.clone());
+        return Some(10 + idx(rest.chars().next()?)?);
     }
     if s.contains('十') {
         let parts: Vec<&str> = s.splitn(2, '十').collect();
@@ -425,6 +425,8 @@ fn cn2int(s: &str) -> Option<i32> {
 fn outline_sub_keys(path: &Path) -> BTreeSet<(i32, i32, i32, i32)> {
     let mut keys = BTreeSet::new();
     let mut v: Option<i32> = None;
+    let mv = Regex::new(r"^#\s*第\s*([一二三四五六七八九十]+)卷").unwrap();
+    let ms = Regex::new(r"^  -\s+(\d{1,3})\.(\d{1,3})\.(\d{1,4})\s").unwrap();
     for raw in read_lossy(path).split('\n') {
         let line = raw.trim_end_matches('\r').trim_end().to_string();
         if line.trim().is_empty() {
@@ -434,13 +436,11 @@ fn outline_sub_keys(path: &Path) -> BTreeSet<(i32, i32, i32, i32)> {
             continue;
         }
         if line.starts_with("# ") {
-            let mv = Regex::new(r"^#\s*第\s*([一二三四五六七八九十]+)卷").unwrap();
             v = mv
                 .captures(&line)
                 .and_then(|c| cn2int(c.get(1).unwrap().as_str()));
             continue;
         }
-        let ms = Regex::new(r"^  -\s+(\d{1,3})\.(\d{1,3})\.(\d{1,4})\s").unwrap();
         if let Some(c) = ms.captures(&line) {
             if let Some(v) = v {
                 keys.insert((
@@ -458,6 +458,8 @@ fn outline_sub_keys(path: &Path) -> BTreeSet<(i32, i32, i32, i32)> {
 fn summary_sub_keys(path: &Path) -> BTreeSet<(i32, i32, i32, i32)> {
     let mut keys = BTreeSet::new();
     let mut v: Option<i32> = None;
+    let mv = Regex::new(r"^第(\d{1,3})卷").unwrap();
+    let ms = Regex::new(r"^(\d+)\.(\d+)\.(\d+)-").unwrap();
     for raw in read_lossy(path).split('\n') {
         let line = raw.trim_end_matches('\r');
         if line.trim().is_empty() {
@@ -469,12 +471,10 @@ fn summary_sub_keys(path: &Path) -> BTreeSet<(i32, i32, i32, i32)> {
             s = rest;
         }
         if indent == 0 {
-            let mv = Regex::new(r"^第(\d{1,3})卷").unwrap();
             v = mv
                 .captures(s)
                 .and_then(|c| c.get(1).unwrap().as_str().parse().ok());
         } else if indent >= 12 {
-            let ms = Regex::new(r"^(\d+)\.(\d+)\.(\d+)-").unwrap();
             if let Some(c) = ms.captures(s) {
                 if let Some(v) = v {
                     keys.insert((
@@ -537,8 +537,6 @@ fn run_gate(root: &Path, mapdir: &Path) -> GR {
         return Err(FatalErr);
     }
     norm_status(&mut mapping);
-    let mapping = mapping;
-    let layout = layout;
     if mapping.is_none() != layout.is_none() {
         println!(
             "FATAL 映射台账半损：mapping.tsv={}、layout.tsv={}（两件须同存同缺，防半损被判绿）",
@@ -633,8 +631,9 @@ fn run_gate(root: &Path, mapdir: &Path) -> GR {
     let mut dsign: BTreeSet<(i32, i32, i32, i32)> = BTreeSet::new();
     let ddir = mapdir.join("design");
     if ddir.is_dir() {
+        let mv = Regex::new(r"^V(\d{1,3})\.tsv$").unwrap();
+        let mm = Regex::new(r"^V\d+\.(\d{1,3})\.(\d{1,3})\.(\d{1,4})$").unwrap();
         for fnm in listdir_sorted(&ddir) {
-            let mv = Regex::new(r"^V(\d{1,3})\.tsv$").unwrap();
             let vn = match mv.captures(&fnm) {
                 Some(c) => c.get(1).unwrap().as_str().parse::<i32>().unwrap(),
                 None => continue,
@@ -656,7 +655,6 @@ fn run_gate(root: &Path, mapdir: &Path) -> GR {
                 if ix >= cells.len() {
                     continue;
                 }
-                let mm = Regex::new(r"^V\d+\.(\d{1,3})\.(\d{1,3})\.(\d{1,4})$").unwrap();
                 if let Some(c) = mm.captures(cells[ix].trim()) {
                     dsign.insert((
                         vn,
@@ -734,11 +732,8 @@ fn run_gate(root: &Path, mapdir: &Path) -> GR {
         }
         let mut start = 0;
         if !lines.is_empty() && lines[0].trim() == "---" {
-            for i in 1..lines.len() {
-                if lines[i].trim() == "---" {
-                    start = i + 1;
-                    break;
-                }
+            if let Some(off) = lines.iter().skip(1).position(|ln| ln.trim() == "---") {
+                start = off + 2;
             }
         }
         let h1 = lines[start..]
@@ -1169,9 +1164,9 @@ fn run_gate(root: &Path, mapdir: &Path) -> GR {
             .filter_map(|r| r.get("node_id").cloned().map(|k| (k, r.clone())))
             .collect();
         let mut bad_succ = 0;
-        for (_sid, row) in &remap_ledger {
-            let ids: Vec<String> = Regex::new(r"[,;\s]+")
-                .unwrap()
+        let sep_re = Regex::new(r"[,;\s]+").unwrap();
+        for row in remap_ledger.values() {
+            let ids: Vec<String> = sep_re
                 .split(row.get("successor_ids").cloned().unwrap_or_default().trim())
                 .filter(|x| !x.is_empty())
                 .map(|x| x.to_string())
@@ -1259,7 +1254,7 @@ fn run_gate(root: &Path, mapdir: &Path) -> GR {
             overname.push((nb, norm(&relpath(entry.path(), root))));
         }
     }
-    overname.sort_by(|a, b| b.0.cmp(&a.0));
+    overname.sort_by_key(|x| std::cmp::Reverse(x.0));
     let l18_detail = if overname.is_empty() {
         format!("md={} over255=0", n_md)
     } else {
@@ -2179,7 +2174,7 @@ fn selftest_impl() -> i32 {
         })
         .collect();
     write_tsv(&mpath, &m2_ref, &m2_rows);
-    let fatal2 = matches!(run_gate(&root, &mp), Err(_));
+    let fatal2 = run_gate(&root, &mp).is_err();
     chk!("表头契约 缺 status 致命", fatal2, "");
     write_tsv(&mpath, &mc_ref, &mrow_all);
 
