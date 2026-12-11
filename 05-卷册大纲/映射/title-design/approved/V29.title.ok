@@ -1,6 +1,7 @@
 kind=title
 vol=V29
 title_count=275
-ledger_sha256=ecc4c8e987f4b6d431d4d5c3b4eb54a9707cdf30f84787ad9019d899f8adb4a3
+ledger_sha256=1e3f87ba043411dc41d823c86293c213a898a2c7148a5dc34238a1aeff138784
 approved_by=ykla
-approved_at=2026-11-04
+approved_at=2026-12-11
+supersedes=56d15ed7
