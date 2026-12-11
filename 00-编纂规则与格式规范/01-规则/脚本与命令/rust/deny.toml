@@ -16,6 +16,10 @@ ignore = [
     # 归另一批（本批只写 deny.toml／ADR）。该链（wasm-bindgen→futures-util）仅在对 wasm target
     # 解析时出现，不进 Windows 本机构建产物；到期随 Cargo.lock 升级一并解除。
     { crate = "pin-project-lite@0.2.18", reason = "上游已 yank，0.2.19 可升；升级 Cargo.lock 归另一批；该链仅 wasm target 解析" },
+    # ttf-parser 0.25.1 被 RUSTSEC-2026-0192 标为 unmaintained（作者声明停止维护，INFO 级，无修复版本）。
+    # 用途仅 audit_page_assets B2 的 woff2 字体表解析单点；替代 skrifa 属依赖替换＋代码改动，归后续批。
+    # 到期（2027-03-03，与 ADR-0027 季度复审同日）后重新评估：或完成 skrifa 迁移，或再续期并入 ADR。
+    { id = "RUSTSEC-2026-0192", reason = "ttf-parser unmaintained（INFO）；仅页面资产门禁单点使用；迁移 skrifa 归后续批；到期复审", expiry = "2027-03-03" },
 ]
 yanked = "deny"
 
