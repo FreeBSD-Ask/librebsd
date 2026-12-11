@@ -53,6 +53,7 @@ mod js_blockscope;
 mod json_text;
 mod lock;
 mod longline_status;
+mod mail2d_build_read_ledger;
 mod md_bold_spacing;
 mod md_quote_glyphs;
 mod merge_subsections;
@@ -61,6 +62,7 @@ mod mirror_ingest;
 mod note_xref;
 mod oaa_register;
 mod oaa_remap_claims;
+mod oaa_verify;
 mod outline_dup;
 mod outline_registry;
 mod outline_selfcheck;
@@ -910,6 +912,18 @@ enum Cmd {
     },
     /// 判定 JSONL 批量登记进 processed.jsonl（替代 oaa_register.py；<judgement.jsonl>... [--ledger 台账名] [--dry-run] [--selftest]）
     OaaRegister {
+        /// 参数（原样透传）
+        #[arg(allow_hyphen_values = true, num_args = 0..)]
+        args: Vec<String>,
+    },
+    /// 大纲邮件素材审计·后验门禁（替代 oaa_verify.py；G1–G6／--selftest）
+    OaaVerify {
+        /// 参数（原样透传）
+        #[arg(allow_hyphen_values = true, num_args = 0..)]
+        args: Vec<String>,
+    },
+    /// mail2d 已读区间台账生成器（替代 mail2d_build_read_ledger.py；--append／--ledger／--catalog／--maildir／--selftest）
+    BuildReadLedger {
         /// 参数（原样透传）
         #[arg(allow_hyphen_values = true, num_args = 0..)]
         args: Vec<String>,
@@ -1829,6 +1843,8 @@ fn run(cli: Cli) -> Result<ExitCode> {
         Cmd::OutlineRegistry { args } => outline_registry::run(&root, &args),
         Cmd::OaaRemapClaims { args } => oaa_remap_claims::run(&root, &args),
         Cmd::OaaRegister { args } => oaa_register::run(&root, &args),
+        Cmd::OaaVerify { args } => oaa_verify::run(&root, &args),
+        Cmd::BuildReadLedger { args } => mail2d_build_read_ledger::run(&root, &args),
         Cmd::OutlineWriter { args } => outline_writer::run(&root, &args),
         Cmd::AuditFolderDbIntegrity { args } => audit_folder_db_integrity::run(&root, &args),
         Cmd::AuditOaaBatch { args } => audit_oaa_batch::run(&root, &args),
