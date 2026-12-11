@@ -1,7 +1,7 @@
 kind=title
 vol=V33
 title_count=90
-ledger_sha256=6d3f1922b65c8ae706a991c125983eb39b11280095a429a4c146bfa8b2dc334c
+ledger_sha256=c0d5acfcf015caac7e244af5bf499d512efaf240602e084825fca9da4ee63d8d
 approved_by=ykla
-approved_at=2026-12-08
-note=J1 连接号统一一字线（ykla 2026-11-14 裁定）：台账仅连接号形变，ledger_sha256 随之重算，审批内容未变；重算校验为逐行去连接号后等同（2026-11-15）
+approved_at=2026-12-12
+note=长化补拟落账（R1b0088V33 系列＋zfix1 两题）：2 改／88 维持；的题 57.8%、8-12 字 58.9% 双达标；ykla 2026-11-19 拟定面免批授权
