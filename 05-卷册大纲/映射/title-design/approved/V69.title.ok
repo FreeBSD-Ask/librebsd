@@ -1,7 +1,7 @@
 kind=title
 vol=V69
 title_count=526
-ledger_sha256=bc79e66b9588c56d158433f93fe8f5115b56587f9b56e9edeb26e4c109f0e83c
+ledger_sha256=3b01560cf2556ecd365ac689c38bde52aae5276485a01a5a42bc70f660fc78e5
 approved_by=ykla
-approved_at=2026-12-09
-note=候选全覆盖后首批落账（R1b0088V69 系列）：13 改／513 维持；当前 的题 96.6%、8-12 字 95.6%，距 ≤60% 目标收敛余量大（后续另轮）；ykla 2026-11-19 拟定面免批授权
+approved_at=2026-12-11
+note=收敛后整卷落账（R1b0088V69 系列 ch+conv+len 全部候选）：442 改／84 维持；的题 44.5%、8-12 字 59.9% 双达标；尾簇 0 超限；六题形判修正（B1/B2/B3/B5/C6/C7）、七题补源（F2：五题联网、一题联网、一题史料）；ykla 2026-11-19 拟定面免批授权
