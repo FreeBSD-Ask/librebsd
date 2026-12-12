@@ -344,3 +344,8 @@ V68.7.5.2	corpus_gap	11584	CL-RM-500117	official_doc	primary	D1	supp-V68-b115-20
 V68.7.5.3	corpus_gap	11584	CL-RM-500117	official_doc	primary	D1	supp-V68-b115-20261212	supplemented	经费两源：实习“the Foundation hired”vs GSoC“on behalf of GSoC initiative”；经费第一证
 V68.7.5.4	corpus_gap	11584	CL-RM-500117	official_doc	primary	D1	supp-V68-b115-20261212	supplemented	年份断点：2020—2026 间无 GSoC 项目但 2023 有实习工作；须记“无 GSoC 非无工作”
 V68.7.5.5	corpus_gap	11584	CL-RM-500117	official_doc	primary	D1	supp-V68-b115-20261212	supplemented	编例：序列交叉须在 subsection_note+台账逐条留痕（A4 存疑 ㉒）
+V68.7.6.1	corpus_gap	11587	CL-RM-500127	official_doc	primary	D1	supp-V68-b116-20261212	supplemented	改写目标：fts(3) fd-relative（_openat/_fstatfs/新增 FTSENT.fts_dirfd），为 fts_openat 铺路、能力模式内遍历
+V68.7.6.2	corpus_gap	11588	CL-RM-500128	official_doc	primary	D1	supp-V68-b116-20261212	supplemented	承担者：Jitendra Bhati + 导师 Alan Somers（Reviewed by: asomers）；11 项之一；末届（本卷所见）
+V68.7.6.3	corpus_gap	11587	CL-RM-500127	official_doc	primary	D1	supp-V68-b116-20261212	supplemented	资助标注：提交 e03ed9daeb49/4bd01d6ae016 明标 Sponsored by: Google LLC (GSoC 2026)；三证链第三证
+V68.7.6.4	corpus_gap	11587	CL-RM-500127	official_doc	primary	D1	supp-V68-b116-20261212	supplemented	遍历限制：path-based operations 在能力模式失败；fd-relative 亦解 TOCTOU
+V68.7.6.5	corpus_gap	11587	CL-RM-500127	official_doc	primary	D1	supp-V68-b116-20261212	supplemented	十五年延续：2011 应用→2026 fts(3) 库；对象下探、难点深入；空格间歇持续
