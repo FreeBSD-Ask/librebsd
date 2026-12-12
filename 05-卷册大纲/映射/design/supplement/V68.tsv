@@ -316,3 +316,8 @@ V68.6.2.2	corpus_gap	11563	CL-RM-500057	official_doc	primary	D1	supp-V68-b109-20
 V68.6.2.3	corpus_gap	11563	CL-RM-500057	official_doc	primary	D1	supp-V68-b109-20261212	supplemented	项目页五栏：项目/学生/导师/摘要/未决；缺产出与评审；自述非验收
 V68.6.2.4	corpus_gap	11563	CL-RM-500057	official_doc	primary	D1	supp-V68-b109-20261212	supplemented	覆盖面受探针支持面限：DTK 命令少数可用；只落 system/uname.d，sar-c.d 未成
 V68.6.2.5	corpus_gap	11563	CL-RM-500057	official_doc	primary	D1	supp-V68-b109-20261212	supplemented	首年参与定位：GSoC 内首届（工具集层），内核层先行（6.1）；2008—2022 章题首端
+V68.6.3.1	corpus_gap	11564	CL-RM-500063	official_doc	primary	D1	supp-V68-b110-20261212	supplemented	实现路径：探针 kinst:<module>:<function>:<offset>，offset 取自 kgdb 反汇编；断点+指令副本（不模拟）
+V68.6.3.2	corpus_gap	11564	CL-RM-500063	official_doc	primary	D1	supp-V68-b110-20261212	supplemented	命名来由：provider 名即探针前缀，以追踪对象命名、与 FBT 并列；kernel instruction 展开标编纂判断
+V68.6.3.3	corpus_gap	11564	CL-RM-500063	official_doc	primary	D1	supp-V68-b110-20261212	supplemented	十四年接续：2008 工具集（脚本层）→2022 kinst（provider 层），Sponsor: Google (GSOC 2022)
+V68.6.3.4	corpus_gap	11564	CL-RM-500063	official_doc	primary	D1	supp-V68-b110-20261212	supplemented	学生导师：Christos Margiolis + Mark Johnston（markj@）；公告“Me and markj@ implemented”共同实现
+V68.6.3.5	corpus_gap	11564	CL-RM-500063	official_doc	primary	D1	supp-V68-b110-20261212	supplemented	未完成：仅 amd64，计划 arm64/riscv；inline 函数追踪工具待开发；缺系统级评估
