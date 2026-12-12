@@ -10,7 +10,7 @@
 | fonttools | 4.69.1 | pip（--proxy "" -i 清华源） | 用户 site（Roaming/Python/Python315） | 第九件 audit_page_assets（woff2 解析）；font_subset_rebuild |
 | brotli | 1.2.1 | pip（同上） | 用户 site | 第九件 B2（woff2 解压前置；缺则 ImportError） |
 | requests | 2.34.2 | pip（同上） | 用户 site | TUHS 抓取器 `tuhs_wiki_crawl.py`（V9 幂等二跑依赖；缺则 exit 2） |
-| PyMuPDF | 1.28.2 | pip（同上） | 用户 site | auto_ingest_new_pdfs / dbtool ingest-all（PDF 文本层；缺则计“待 OCR”） |
+| PyMuPDF | 1.28.2 | pip（同上） | 用户 site | `tuhs_wiki_crawl.py`（PDF 抓取）；`dbtool ingest-all`（PDF 文本层，缺则计“待 OCR”） |
 | ebooklib | 0.21 | pip（同上） | 用户 site | dbtool ingest-all（EPUB 文本层） |
 | numpy | 2.5.5 | pip（同上） | 用户 site | OCR／转写脚本的传递依赖 |
 | rapidocr-onnxruntime | 按需安装（当前未装） | pip（同上） | 用户 site | 扫描件 OCR；未装时相关脚本报缺依赖 |
