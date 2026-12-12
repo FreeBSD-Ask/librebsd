@@ -311,3 +311,8 @@ V68.5.8.2	corpus_gap	10165	CL-RM-494001	official_doc	primary	D1	supp-V68-b104-20
 V68.5.8.3	corpus_gap	11557	CL-RM-500042	official_doc	primary	D1	supp-V68-b104-20261212	supplemented	两线分离：技术线纵向分章、组织线横向分节；交点＝专章首节组织背景；不割裂
 V68.5.8.4	corpus_gap	10205	CL-RM-500029	official_doc	primary	D1	supp-V68-b104-20261212	supplemented	三证判据：提案/提交/评审；缺一不入专章只入总述或失败样本；旁证＝归档 completed＋状态报告；Perforce 时代提交不可追须注等级
 V68.5.8.5	corpus_gap	10162	CL-RM-493999	official_doc	primary	D1	supp-V68-b104-20261212	supplemented	接续：总述点名章节／专章首节回指／注文双向；防重复与孤立；章号漂移须同步订正
+V68.6.2.1	corpus_gap	11563	CL-RM-500057	official_doc	primary	D1	supp-V68-b109-20261212	supplemented	人员组合：学生 Liqun Li／导师 John Birrell（内核移植者本人带工具集移植）
+V68.6.2.2	corpus_gap	11563	CL-RM-500057	official_doc	primary	D1	supp-V68-b109-20261212	supplemented	工具集与内核分别：内核移植框架本体（探针/provider）是工具集前提；Summary 依赖逻辑逐字
+V68.6.2.3	corpus_gap	11563	CL-RM-500057	official_doc	primary	D1	supp-V68-b109-20261212	supplemented	项目页五栏：项目/学生/导师/摘要/未决；缺产出与评审；自述非验收
+V68.6.2.4	corpus_gap	11563	CL-RM-500057	official_doc	primary	D1	supp-V68-b109-20261212	supplemented	覆盖面受探针支持面限：DTK 命令少数可用；只落 system/uname.d，sar-c.d 未成
+V68.6.2.5	corpus_gap	11563	CL-RM-500057	official_doc	primary	D1	supp-V68-b109-20261212	supplemented	首年参与定位：GSoC 内首届（工具集层），内核层先行（6.1）；2008—2022 章题首端
