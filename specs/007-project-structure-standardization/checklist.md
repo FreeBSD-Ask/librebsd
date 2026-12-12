@@ -35,12 +35,12 @@
 
 - [x] Check 019：`工程实践规则.md` §13 登记配对、编号、状态、落点、门禁（来源：FR-001—FR-007）
 - [x] Check 020：`audit_spec_pairing.py` 存在，含 N1—N7 与 `--selftest`（来源：FR-007）
-- [x] Check 021：`audit_spec_pairing.py --selftest` 正向＋9 个负向夹具全过（来源：NFR-004）
-- [x] Check 022：`audit_spec_pairing.py --check` 在现行树 PASS（来源：FR-007）
-- [x] Check 023：`audit_gate_registry.py` REGISTRY 与 STAGE_MAP 已登记第四十九件（来源：FR-007）
+- [x] Check 021：`audit-spec-pairing --selftest` 正向＋10 个负向夹具全过（实测 **11/11**：缺 checklist／建议书他号／未回指／缺 status／目录未入索引／索引行无目录／编号缺号／游离目录／建议书无同号 spec／任务书无同号 spec）（来源：NFR-004）
+- [x] Check 022：`audit-spec-pairing --check` 在现行树 PASS（来源：FR-007）
+- [x] Check 023：`audit-gate-registry` REGISTRY 与 STAGE_MAP 已登记第四十九件（来源：FR-007）
 - [x] Check 024：`脚本与命令/README.md` 与 `AGENTS.md` 门禁表已登记第四十九件（来源：FR-007）
 - [x] Check 025：门禁只读，不写库、不删文件、不新建根目录（来源：NFR-005；证据：脚本无写操作）
-- [x] Check 026：门禁 `--check` 在 7 包规模下 <2 秒（来源：NFR-006）
+- [x] Check 026：门禁 `--check` 在 7 包规模下 <2 秒（实测 **0.078 秒**）（来源：NFR-006）
 
 ## 4. 回归与安全
 
@@ -73,7 +73,7 @@
 - [x] Check 059：回退演练通过；零未批准删除（来源：FR-016；锁文件回退 blob sha256 已复算，空目录 `mkdir` 可重建）
 - [x] Check 060：记录 `rust/target` 总／debug／release 与二进制基线（来源：FR-018）
 - [x] Check 061：Rust release／dev 构建配置统一，`target/` 未入库（来源：FR-018）
-- [x] Check 062：本批结束 `target/` ≤500 MB，release 二进制 ≤10 MB，`target/debug` 为 0 或登记例外（来源：FR-018）
+- [x] Check 062：本批结束 `target/` ≤500 MB，release 二进制 ≤10 MB，`target/debug` 为 0 或登记例外（实测 **161 MB／8.56 MB／0**；`cache check` PASS）（来源：FR-018）
 - [x] Check 063：`rust/README.md` 含构建／清理／预算与例外口径（来源：FR-018）
 
 ## 6. 证据
