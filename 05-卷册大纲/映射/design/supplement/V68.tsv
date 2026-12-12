@@ -325,3 +325,7 @@ V68.7.1.1	corpus_gap	11567	CL-RM-500074	official_doc	primary	D1	supp-V68-b111-20
 V68.7.1.2	corpus_gap	11567	CL-RM-500075	official_doc	primary	D1	supp-V68-b111-20261212	supplemented	奖项缺项：论文致谢 Google/Rothermere/NSERC，官网（停用）Google/Foundation/DARPA，两处不一致；Research Award 名未获一手
 V68.7.1.4	corpus_gap	11567	CL-RM-500076	official_doc	primary	D1	supp-V68-b111-20261212	supplemented	三证链：经费（基金会+Google OSPO 联合资助 Dawidek）、项目页（GSoC 名单）、提交标注（致谢）
 V68.7.1.5	corpus_gap	11567	CL-RM-500077	official_doc	primary	D1	supp-V68-b111-20261212	supplemented	误并后果：虚增 GSoC 贡献、模糊学生/资深开发者分工、误置论文→基本系统谱系
+V68.7.2.2	corpus_gap	11579	CL-RM-500091	official_doc	primary	D1	supp-V68-b112-20261212	supplemented	应用对象：application adaptation and core libraries（用户态应用+核心库，非内核）
+V68.7.2.3	corpus_gap	11579	CL-RM-500091	official_doc	primary	D1	supp-V68-b112-20261212	supplemented	框架先于项目：2010 研究→FreeBSD 9→2011 应用适配；导师 Ben Laurie 即论文合著者
+V68.7.2.4	corpus_gap	11579	CL-RM-500091	official_doc	primary	D1	supp-V68-b112-20261212	supplemented	产出通道：常规评审进基本系统；学生 Bakulin 为当年项目页编辑者（参与痕迹）
+V68.7.2.5	corpus_gap	11579	CL-RM-500091	official_doc	primary	D1	supp-V68-b112-20261212	supplemented	首年定位：17 项之一，Capsicum 线 GSoC 首年（2010 研究非 GSoC），启 2013/2020/2026 续接
