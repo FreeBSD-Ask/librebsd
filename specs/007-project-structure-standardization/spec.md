@@ -249,7 +249,7 @@ goals: [1, 2, 3, 4, 5, 6, 7]
 
 - **来源**：ykla 2026-12-01 令“想办法减少，及时清理，统一 rust 的构建体积，缓存等”。
 - **描述**：统一 Rust workspace 的 release／dev 构建配置（strip、LTO、codegen-units、debug、incremental）；规定 `target/` 体积预算；每批结束清理 dev target 与可再生缓存；清理前后测量并留记录；不删除源文件、不删除 `12-数据库备份/`、不以旁路副本替代 Git。
-- **验收判据**：release 二进制 ≤10 MB；本批结束 `target/` ≤500 MB；`target/debug` 为 0 或已登记例外；`target/` 未入库；清理命令与前后体积记录可复现。
+- **验收判据**：release 二进制 ≤10 MB；本批结束 `target/` ≤500 MB（**常态预算**见 `rust/cache-budget.txt`，2026-12-01 Phase 2c 收紧为 400 MB；`dbtool cache check` 按常态预算判）；`target/debug` 为 0 或已登记例外；`target/` 未入库；清理命令与前后体积记录可复现。
 - **验证方法**：递归体积测量＋`cargo build --release`＋`cargo clean --profile dev`＋`git status`。
 - **证据位置**：`00-编纂规则与格式规范/01-规则/脚本与命令/rust/Cargo.toml`、`rust/README.md`、007 任务书 §十二。
 - **归属**：007。
@@ -309,7 +309,7 @@ goals: [1, 2, 3, 4, 5, 6, 7]
 
 ### NFR-007 资源效率（性能效率）
 
-- **目标值**：本批结束 Rust `target/` ≤500 MB；release 二进制 ≤10 MB；`target/debug` 为 0 或登记例外；`target/` 不入库。
+- **目标值**：本批结束 Rust `target/` ≤500 MB（常态预算 `rust/cache-budget.txt`＝400 MB）；release 二进制 ≤10 MB；`target/debug` 为 0 或登记例外；`target/` 不入库。
 - **测量条件**：递归统计 `00-编纂规则与格式规范/01-规则/脚本与命令/rust/target` 的 `debug`／`release`；`cargo build --release -p dbtool` 后测量二进制。
 - **承担者**：主代理。
 - **失效条件**：`target/` 被 Git 跟踪；单批结束 `target/` >1 GB；以旁路副本替代清理记录。
