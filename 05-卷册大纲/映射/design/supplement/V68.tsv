@@ -334,3 +334,8 @@ V68.7.3.2	corpus_gap	11581	CL-RM-500097	official_doc	primary	D1	supp-V68-b113-20
 V68.7.3.3	corpus_gap	11581	CL-RM-500097	official_doc	primary	D1	supp-V68-b113-20261212	supplemented	技术难点：权限拆分、文件描述符传递、沙箱边界；非接口重写（Capsicum 扩展 POSIX）
 V68.7.3.4	corpus_gap	11581	CL-RM-500097	official_doc	primary	D1	supp-V68-b113-20261212	supplemented	规模记载：项目页仅名单无改动文件数/行数；规模须提交反推；逐年口径不同
 V68.7.3.5	corpus_gap	11581	CL-RM-500097	official_doc	primary	D1	supp-V68-b113-20261212	supplemented	方法差异：2011 单应用适配→2013 新特性+服务移植（两项目）；对象/分工/层次三层更工程化
+V68.7.4.1	corpus_gap	11582	CL-RM-500098	official_doc	primary	D1	supp-V68-b114-20261212	supplemented	动因：安全敏感基础工具（处理不可信输入/高权限）纳入能力模式；边界从外部应用移到系统自带工具
+V68.7.4.2	corpus_gap	11582	CL-RM-500098	official_doc	primary	D1	supp-V68-b114-20261212	supplemented	人员：Shubh Gupta + 双导师 Mariusz Zaborski（2013 学生→2020 导师）+ Mark Johnston；代际接续
+V68.7.4.3	corpus_gap	11582	CL-RM-500098	official_doc	primary	D1	supp-V68-b114-20261212	supplemented	周报形态：soc-status 逐周“[GSoC '20 weekly update] Capsicumization of the base system”，较 2011/2013 名单更细
+V68.7.4.4	corpus_gap	11582	CL-RM-500098	official_doc	primary	D1	supp-V68-b114-20261212	supplemented	改造对象：traceroute6/fsck_ffs/fsdb/syslogd/file；freebsd-update/portsnap 属 2016 报告通盘愿景
+V68.7.4.5	corpus_gap	11582	CL-RM-500098	official_doc	primary	D1	supp-V68-b114-20261212	supplemented	两线分工：工具改造（GSoC）vs libcasper 服务扩展（cap_netdb，Ryan Moeller，D24832，非 GSoC）；互补
