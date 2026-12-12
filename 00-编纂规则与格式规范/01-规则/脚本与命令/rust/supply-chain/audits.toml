@@ -2,3 +2,56 @@
 # cargo-vet audits file
 
 [audits]
+
+# 2026-12-12：dtolnay（crates.io user-id 3618）经 isrg／mozilla／bytecode-alliance
+# 三家公开审计源信任；本仓库仅用其 serde／thiserror／paste 族。逐 crate 写 trust，
+# 覆盖 2024-01-01 至 2027-01-01 发布的版本（实测 serde 1.0.230 发布于 2026-12-08）。
+[[trusted.serde]]
+criteria = "safe-to-deploy"
+user-id = 3618
+start = "2024-01-01"
+end = "2027-01-01"
+
+[[trusted.serde_core]]
+criteria = "safe-to-deploy"
+user-id = 3618
+start = "2024-01-01"
+end = "2027-01-01"
+
+[[trusted.serde_derive]]
+criteria = "safe-to-deploy"
+user-id = 3618
+start = "2024-01-01"
+end = "2027-01-01"
+
+[[trusted.serde_json]]
+criteria = "safe-to-deploy"
+user-id = 3618
+start = "2024-01-01"
+end = "2027-01-01"
+
+[[trusted.thiserror]]
+criteria = "safe-to-deploy"
+user-id = 3618
+start = "2024-01-01"
+end = "2027-01-01"
+
+[[trusted.thiserror-impl]]
+criteria = "safe-to-deploy"
+user-id = 3618
+start = "2024-01-01"
+end = "2027-01-01"
+
+[[trusted.paste]]
+criteria = "safe-to-deploy"
+user-id = 3618
+start = "2024-01-01"
+end = "2027-01-01"
+
+# 2026-12-12：Darksonn（Alice Ryhl，crates.io user-id 6741）经 mozilla／
+# bytecode-alliance 信任；bytes 1.12.2 发布于 2026-11-17，在信任期内。
+[[trusted.bytes]]
+criteria = "safe-to-deploy"
+user-id = 6741
+start = "2024-01-01"
+end = "2027-01-01"
