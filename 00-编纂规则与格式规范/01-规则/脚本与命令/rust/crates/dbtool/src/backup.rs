@@ -107,6 +107,18 @@ pub(crate) const SCOPE: &[(&str, &str)] = &[
         "linux-kernel",
         r"03-原始史料库\01-代码仓库史料\10-LinuxKernel\db\duckdb\linux-kernel.duckdb",
     ),
+    (
+        "freebsd_mail_core",
+        r"03-原始史料库\11-邮件列表史料\01-freebsd\freebsd_mail_core.duckdb",
+    ),
+    (
+        "netbsd_mail_core",
+        r"03-原始史料库\11-邮件列表史料\02-netbsd\netbsd_mail_core.duckdb",
+    ),
+    (
+        "linux_mail_core",
+        r"03-原始史料库\11-邮件列表史料\05-linux-kernel\linux_mail_core.duckdb",
+    ),
 ];
 
 const ALL_SKIP: &[&str] = &["historical_claims"];
@@ -125,6 +137,9 @@ const LIGHT_SLOT: &[&str] = &[
     "darwin",
     "linux-kernel",
     "login-zazhi",
+    "freebsd_mail_core",
+    "netbsd_mail_core",
+    "linux_mail_core",
 ];
 
 pub struct BackupArgs {
