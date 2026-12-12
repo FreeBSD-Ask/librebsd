@@ -180,3 +180,4 @@ V07.12.3.5	corpus_gap	1636	CL-4-262	academic_work	secondary_authoritative	D1	008
 V07.12.4.1	corpus_gap	902	CL-4-263	academic_work	secondary_authoritative	D1	008-7-fill-v07c12-b087-20261212	supplemented	ref902#1 D1（版本管理仓库；缺口见 block 41）
 V07.12.4.2	corpus_gap	1636	CL-4-264	academic_work	secondary_authoritative	D1	008-7-fill-v07c12-b088-20261212	supplemented	ref1636#15 D1（OCR 工序；machine-readable 见 #16）
 V07.12.4.3	corpus_gap	902	CL-4-265	academic_work	secondary_authoritative	D1	008-7-fill-v07c12-b089-20261212	supplemented	ref902#1 D1（Git 存储；旧档案工具见 #49）
+V07.12.4.5	corpus_gap	902	CL-4-266	academic_work	secondary_authoritative	D1	008-7-fill-v07c12-b090-20261212	supplemented	ref902#51 D1（关系字段；核验见 #66）
