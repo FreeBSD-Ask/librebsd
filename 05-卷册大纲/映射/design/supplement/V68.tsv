@@ -329,3 +329,8 @@ V68.7.2.2	corpus_gap	11579	CL-RM-500091	official_doc	primary	D1	supp-V68-b112-20
 V68.7.2.3	corpus_gap	11579	CL-RM-500091	official_doc	primary	D1	supp-V68-b112-20261212	supplemented	框架先于项目：2010 研究→FreeBSD 9→2011 应用适配；导师 Ben Laurie 即论文合著者
 V68.7.2.4	corpus_gap	11579	CL-RM-500091	official_doc	primary	D1	supp-V68-b112-20261212	supplemented	产出通道：常规评审进基本系统；学生 Bakulin 为当年项目页编辑者（参与痕迹）
 V68.7.2.5	corpus_gap	11579	CL-RM-500091	official_doc	primary	D1	supp-V68-b112-20261212	supplemented	首年定位：17 项之一，Capsicum 线 GSoC 首年（2010 研究非 GSoC），启 2013/2020/2026 续接
+V68.7.3.1	corpus_gap	11581	CL-RM-500097	official_doc	primary	D1	supp-V68-b113-20261212	supplemented	选点清单：bzip2/xz/zip/libavcodec/fetch/rwhod/bsdgrep/wc；操作法“找出打开的文件并限制”；攻击面排序明文未见
+V68.7.3.2	corpus_gap	11581	CL-RM-500097	official_doc	primary	D1	supp-V68-b113-20261212	supplemented	订正：2013 真实对象为数据压缩+视频编解码，非“浏览器与编译工具链”；并置理由=处理不可信文件
+V68.7.3.3	corpus_gap	11581	CL-RM-500097	official_doc	primary	D1	supp-V68-b113-20261212	supplemented	技术难点：权限拆分、文件描述符传递、沙箱边界；非接口重写（Capsicum 扩展 POSIX）
+V68.7.3.4	corpus_gap	11581	CL-RM-500097	official_doc	primary	D1	supp-V68-b113-20261212	supplemented	规模记载：项目页仅名单无改动文件数/行数；规模须提交反推；逐年口径不同
+V68.7.3.5	corpus_gap	11581	CL-RM-500097	official_doc	primary	D1	supp-V68-b113-20261212	supplemented	方法差异：2011 单应用适配→2013 新特性+服务移植（两项目）；对象/分工/层次三层更工程化
