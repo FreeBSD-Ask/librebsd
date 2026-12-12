@@ -187,6 +187,13 @@ script/_008_g2_t311_v31c6r3.py	.py	3547	2026-12-12	2026-12-12	content	0	fresh	fa
 script/_008_g2_t311_v31c7r3.py	.py	3552	2026-12-12	2026-12-12	content	0	fresh	false	
 script/_008_g2_t311_v31c8r3.py	.py	3564	2026-12-12	2026-12-12	content	0	fresh	false	
 script/_008_g2_t311_v31c9r3.py	.py	3504	2026-12-12	2026-12-12	content	0	fresh	false	
+script/_008_g2_t311_v63c1r3.py	.py	3933	2026-12-12	2026-12-12	content	0	fresh	false	
+script/_008_g2_t311_v63c2r3.py	.py	3654	2026-12-12	2026-12-12	content	0	fresh	false	
+script/_008_g2_t311_v63c3r3.py	.py	3380	2026-12-12	2026-12-12	content	0	fresh	false	
+script/_008_g2_t311_v63c4r3.py	.py	3259	2026-12-12	2026-12-12	content	0	fresh	false	
+script/_008_g2_t311_v63c5r3.py	.py	3258	2026-12-12	2026-12-12	content	0	fresh	false	
+script/_008_g2_t311_v63c6r3.py	.py	3269	2026-12-12	2026-12-12	content	0	fresh	false	
+script/_008_g2_t311_v63c7r3.py	.py	3240	2026-12-12	2026-12-12	content	0	fresh	false	
 script/_008_g2_t311c2_changelog.sql	.sql	1285	2026-12-12	2026-12-07	content	5	fresh	false	
 script/_008_g2_t311c3_changelog.sql	.sql	1157	2026-12-12	2026-12-07	content	5	fresh	false	
 script/_008_g2_t311c4_changelog.sql	.sql	1288	2026-12-12	2026-12-07	content	5	fresh	false	
@@ -194,6 +201,7 @@ script/_008_g2_t312_changelog.sql	.sql	1842	2026-12-12	2026-12-07	content	5	fres
 script/_008_g2_t312_outline.py	.py	1061	2026-12-12	2026-12-09	mtime-suspect	-1	unknown	false	
 script/_008_g2_t312_outline_v27.py	.py	1059	2026-12-12	2026-12-10	mtime-suspect	-1	unknown	false	
 script/_008_g2_t312_outline_v29.py	.py	1067	2026-12-12	2026-12-12	mtime-suspect	-1	unknown	false	
+script/_008_g2_t312_outline_v31.py	.py	1067	2026-12-12	2026-12-12	mtime-suspect	-1	unknown	false	
 script/_008_g2_t312_rename.py	.py	1371	2026-12-12	2026-12-09	mtime-suspect	-1	unknown	false	
 script/_008_g2_t312_rename_v.py	.py	1428	2026-12-12	2026-12-10	mtime-suspect	-1	unknown	false	
 script/_008_g2_t312_rename_v29.py	.py	1372	2026-12-12	2026-12-12	mtime-suspect	-1	unknown	false	
@@ -201,6 +209,7 @@ script/_008_g2_t312_sync.py	.py	2482	2026-12-12	2026-12-09	mtime-suspect	-1	unkn
 script/_008_g2_t312_sync_v27.py	.py	2140	2026-12-12	2026-12-10	mtime-suspect	-1	unknown	false	
 script/_008_g2_t312_sync_v28.py	.py	1905	2026-12-12	2026-12-10	mtime-suspect	-1	unknown	false	
 script/_008_g2_t312_sync_v29.py	.py	1905	2026-12-12	2026-12-12	mtime-suspect	-1	unknown	false	
+script/_008_g2_t312_sync_v31.py	.py	1905	2026-12-12	2026-12-12	mtime-suspect	-1	unknown	false	
 script/_008_g2_t312_v15_A.py	.py	3985	2026-12-12	2026-12-07	mtime-suspect	-1	unknown	false	
 script/_008_g2_t312_v15_final.py	.py	2573	2026-12-12	2026-12-07	content	5	fresh	false	
 script/_008_g2_t312_v15_fixyi.py	.py	1553	2026-12-12	2026-12-07	content	5	fresh	false	
@@ -342,6 +351,7 @@ script/_008_g3_v08c10_b009.py	.py	6861	2026-12-12	2026-12-12	content	0	fresh	fal
 script/_008_g3_v08c10_b010.py	.py	4615	2026-12-12	2026-12-12	content	0	fresh	false	008-3 V08 第10章补证批 b010：V08.10.4.3/10.4.4/10.6.3（ref10264 复用，D2）。
 script/_008_g3_v08c10_s4.py	.py	4180	2026-12-12	2026-12-11	content	1	fresh	false	008-3 V08 ch10.1 S4：10.1.2—10.1.5 落树＋两台账（claim 号由注册脚本输出后填）。
 script/_008_g3_v08c10_s4b.py	.py	3606	2026-12-12	2026-12-12	content	0	fresh	false	008-3 V08 ch10.5 S4：10.5.1/10.5.2/10.5.4/10.5.5 落树（b008，ref10264，D2）。
+script/_008_g3_v56c1_b016.py	.py	4062	2026-12-12	2026-12-12	content	0	fresh	false	008-3 V56 补证批 b016：V56.1.4.1 / 1.4.3（BSD 许可文本，复用 ref2525/2549，D1）。
 script/_e6_inspect2.py	.py	1229	2026-12-12	2026-12-08	mtime-suspect	-1	unknown	false	E6 只读检查 2：fields 内容、当前 3 列样例命中、约束。
 script/_e6_inspect3.py	.py	1157	2026-12-12	2026-12-08	mtime-suspect	-1	unknown	false	诊断 FTS 字段限定语义（当前 3 列）。
 script/_e6_rebuild_fts.py	.py	4666	2026-12-12	2026-12-08	mtime-suspect	-1	unknown	false	E6 重建 linux_mail_core FTS 为四列（补 body）。
@@ -377,6 +387,9 @@ script/_g10_b167_docmine_d2.py	.py	2865	2026-12-12	2026-12-12	content	0	fresh	fa
 script/_g10_b168_docmine_batch.py	.py	3944	2026-12-12	2026-12-12	content	0	fresh	false	008-10 g10-b168：V14 两题 DOC_MINE D1 落块（ref1575#6 换登、#7 发行组成）＋台账回填。
 script/_g10_b169_docmine_batch.py	.py	4171	2026-12-12	2026-12-12	content	0	fresh	false	008-10 g10-b169：V14 两题 DOC_MINE D1 落块（ref1575#5 2.11BSD、#16 厂商选择）＋台账回填。
 script/_g10_b170_docmine_batch.py	.py	4058	2026-12-12	2026-12-12	content	0	fresh	false	008-10 g10-b170：V14 三题 DOC_MINE D1 落块（ref1575#9/#19/#25）＋台账回填。
+script/_g10_b171_docmine_batch.py	.py	3829	2026-12-12	2026-12-12	content	0	fresh	false	008-10 g10-b171：V14 两题 DOC_MINE D1 落块（ref1575#10 4BSD 时点、#20 Net/1 契机）＋台账回填。
+script/_g10_b172_docmine_batch.py	.py	3716	2026-12-12	2026-12-12	content	0	fresh	false	008-10 g10-b172：V14 两题 DOC_MINE D1 落块（ref1575#10 4BSD 时点、#20 Net/1 契机）＋台账回填。
+script/_g10_b173_docmine_batch.py	.py	3870	2026-12-12	2026-12-12	content	0	fresh	false	008-10 g10-b173：V14 两题 DOC_MINE D1 落块（ref1575#10 4BSD 时点、#20 Net/1 契机）＋台账回填。
 script/_g10_match_v14_ref1575.py	.py	2152	2026-12-12	2026-12-12	mtime-suspect	-1	unknown	false	008-10：V14 skeleton 与 ref1575 claim 的二元组相似度分诊（临时，不入库）。
 script/_g4_apply_v75.py	.py	3474	2026-12-12	2026-12-07	content	5	fresh	false	008-4 T311 落账（通用章）：V75 指定章标题 final＋候选台账＋批准件重签。
 script/_g4_apply_v75_ch1.py	.py	3164	2026-12-12	2026-12-07	content	5	fresh	false	008-4 T311 落账：V75 第 1 章 35 题改题 final＋status_pre008＋候选台账＋批准件。
@@ -431,6 +444,12 @@ script/_g7_b076_changelog.py	.py	1646	2026-12-12	2026-12-12	content	0	fresh	fals
 script/_g7_b076_fill.py	.py	2901	2026-12-12	2026-12-12	content	0	fresh	false	008-7 g7-b075：12.1.2 填充落库（源＝Toomey ref1636）
 script/_g7_b077_changelog.py	.py	1812	2026-12-12	2026-12-12	content	0	fresh	false	008-7 g7-b077 changelog 写入（一次性脚本，script/ 不入库）
 script/_g7_b077_fill.py	.py	3028	2026-12-12	2026-12-12	content	0	fresh	false	008-7 g7-b075：12.1.2 填充落库（源＝Toomey ref1636）
+script/_g7_b078_changelog.py	.py	1639	2026-12-12	2026-12-12	content	0	fresh	false	008-7 g7-b078 changelog 写入（一次性脚本，script/ 不入库）
+script/_g7_b078_fill.py	.py	2943	2026-12-12	2026-12-12	content	0	fresh	false	008-7 g7-b075：12.1.2 填充落库（源＝Toomey ref1636）
+script/_g7_b079_changelog.py	.py	1577	2026-12-12	2026-12-12	content	0	fresh	false	008-7 g7-b079 changelog 写入（一次性脚本，script/ 不入库）
+script/_g7_b079_fill.py	.py	3024	2026-12-12	2026-12-12	content	0	fresh	false	008-7 g7-b075：12.1.2 填充落库（源＝Toomey ref1636）
+script/_g7_b080_changelog.py	.py	1570	2026-12-12	2026-12-12	content	0	fresh	false	008-7 g7-b080 changelog 写入（一次性脚本，script/ 不入库）
+script/_g7_b080_fill.py	.py	3194	2026-12-12	2026-12-12	content	0	fresh	false	008-7 g7-b075：12.1.2 填充落库（源＝Toomey ref1636）
 script/_register_rfc1094.py	.py	3072	2026-12-12	2026-12-09	content	3	fresh	false	008-3 T306/T307 登记：RFC 1094（ref2704）入 claim 库并建 evidence/claim/link。
 script/_register_v56_2_4_4.py	.py	2214	2026-12-12	2026-12-09	content	3	fresh	false	008-3 T306/T307：V56.2.4.4 登记（BBN 产出 4.2BSD 网络实现直接祖本）。
 script/_review_core.py	.py	3041	2026-12-12	2026-12-06	mtime-suspect	-1	unknown	false	007 已完成部分全量复核｜七族 core（只读、串行低内存）。只跑传入 argv 的库。临时脚本不入库。
@@ -578,6 +597,12 @@ script/g11_b091_append.py	.py	5579	2026-12-12	2026-12-12	mtime-suspect	-1	unknow
 script/g11_b091_check.py	.py	2318	2026-12-12	2026-12-12	mtime-suspect	-1	unknown	false	g11-dg1-b091 自检：V43 1.3-1.4 选中题 vs 累计 20 题（含 C8d/C8e 天花板）。
 script/g11_b092_append.py	.py	3320	2026-12-12	2026-12-12	mtime-suspect	-1	unknown	false	g11-dg1-b092：V43 1.5 五小节×5 候选，追加到 V43-ch1.tsv。第 1 章收官。
 script/g11_b092_check.py	.py	1995	2026-12-12	2026-12-12	mtime-suspect	-1	unknown	false	g11-dg1-b092 自检：V43 1.5 选中题 vs 累计 25 题（第 1 章收官）。
+script/g11_b093_append.py	.py	3430	2026-12-12	2026-12-12	mtime-suspect	-1	unknown	false	g11-dg1-b093：V43 2.1 五小节×5 候选，追加到 V43-ch1.tsv。
+script/g11_b093_check.py	.py	1994	2026-12-12	2026-12-12	mtime-suspect	-1	unknown	false	g11-dg1-b093 自检：V43 2.1 选中题 vs 累计 30 题（含 C8d/C8e 天花板）。
+script/g11_b094_append.py	.py	5650	2026-12-12	2026-12-12	mtime-suspect	-1	unknown	false	g11-dg1-b094：V43 2.2-2.3 十小节×5 候选，追加到 V43-ch1.tsv。
+script/g11_b094_check.py	.py	2299	2026-12-12	2026-12-12	mtime-suspect	-1	unknown	false	g11-dg1-b094 自检：V43 2.2-2.3 选中题 vs 累计 40 题（含 C8d/C8e 天花板）。
+script/g11_b095_append.py	.py	5564	2026-12-12	2026-12-12	mtime-suspect	-1	unknown	false	g11-dg1-b095：V43 2.4-2.5 十小节×5 候选，追加到 V43-ch1.tsv。第 2 章收官。
+script/g11_b095_check.py	.py	2296	2026-12-12	2026-12-12	mtime-suspect	-1	unknown	false	g11-dg1-b095 自检：V43 2.4-2.5 选中题 vs 累计 50 题（第 2 章收官）。
 script/gen_v08c1.py	.py	4011	2026-12-12	2026-12-07	content	5	fresh	false	
 script/gen_v08c10.py	.py	3885	2026-12-12	2026-12-07	content	5	fresh	false	
 script/gen_v08c11.py	.py	3800	2026-12-12	2026-12-07	content	5	fresh	false	
