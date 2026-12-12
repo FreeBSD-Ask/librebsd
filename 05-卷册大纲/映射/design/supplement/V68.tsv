@@ -339,3 +339,8 @@ V68.7.4.2	corpus_gap	11582	CL-RM-500098	official_doc	primary	D1	supp-V68-b114-20
 V68.7.4.3	corpus_gap	11582	CL-RM-500098	official_doc	primary	D1	supp-V68-b114-20261212	supplemented	周报形态：soc-status 逐周“[GSoC '20 weekly update] Capsicumization of the base system”，较 2011/2013 名单更细
 V68.7.4.4	corpus_gap	11582	CL-RM-500098	official_doc	primary	D1	supp-V68-b114-20261212	supplemented	改造对象：traceroute6/fsck_ffs/fsdb/syslogd/file；freebsd-update/portsnap 属 2016 报告通盘愿景
 V68.7.4.5	corpus_gap	11582	CL-RM-500098	official_doc	primary	D1	supp-V68-b114-20261212	supplemented	两线分工：工具改造（GSoC）vs libcasper 服务扩展（cap_netdb，Ryan Moeller，D24832，非 GSoC）；互补
+V68.7.5.1	corpus_gap	11584	CL-RM-500117	official_doc	primary	D1	supp-V68-b115-20261212	supplemented	归属：Jake 2023 系基金会夏季实习（前 GSoC 学生），ktrace 扩展+syslogd 沙箱化；非 GSoC
+V68.7.5.2	corpus_gap	11584	CL-RM-500117	official_doc	primary	D1	supp-V68-b115-20261212	supplemented	误并风险：并入 GSoC 序列将错置经费/年份/身份三项
+V68.7.5.3	corpus_gap	11584	CL-RM-500117	official_doc	primary	D1	supp-V68-b115-20261212	supplemented	经费两源：实习“the Foundation hired”vs GSoC“on behalf of GSoC initiative”；经费第一证
+V68.7.5.4	corpus_gap	11584	CL-RM-500117	official_doc	primary	D1	supp-V68-b115-20261212	supplemented	年份断点：2020—2026 间无 GSoC 项目但 2023 有实习工作；须记“无 GSoC 非无工作”
+V68.7.5.5	corpus_gap	11584	CL-RM-500117	official_doc	primary	D1	supp-V68-b115-20261212	supplemented	编例：序列交叉须在 subsection_note+台账逐条留痕（A4 存疑 ㉒）
