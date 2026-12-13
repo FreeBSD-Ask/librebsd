@@ -1,330 +1,330 @@
 vol	chapter	sec_no	sub_no	title	status	evidence
-63	1	1.1	1.1.1	SSH 实现的移植与维护	filled	
-63	1	1.1	1.1.2	抓包工具的流通路径	skeleton	
-63	1	1.1	1.1.3	守护进程的可移植性改造	skeleton	
-63	1	1.1	1.1.4	许可条款对移植的约束	skeleton	
-63	1	1.1	1.1.5	寄存器偏移的勘正凭据	filled	lkml.messages.2321591
-63	1	1.1	1.1.6	SCSI 工具链的跨系移植	filled	lkml.messages.2408836
-63	1	1.1	1.1.7	权利模型的移植尝试	filled	lkml.messages.2613781
-63	1	1.1	1.1.8	监狱机制的沙箱语义	filled	lkml.messages.5825116
-63	1	1.1	1.1.9	特权工具的 BSD 起点	filled	sparclinux.messages.9343774
+63	1	1.1	1.1.1	OpenSSH 的移植与维护	filled	
+63	1	1.1	1.1.2	抓包工具的跨系流通	skeleton	
+63	1	1.1	1.1.3	守护进程的依赖剥离	skeleton	
+63	1	1.1	1.1.4	移植前的许可障碍	skeleton	
+63	1	1.1	1.1.5	寄存器偏移的勘正	filled	lkml.messages.2321591
+63	1	1.1	1.1.6	SCSI 工具链的跨系传承	filled	lkml.messages.2408836
+63	1	1.1	1.1.7	权利模型的搬移尝试	filled	lkml.messages.2613781
+63	1	1.1	1.1.8	操作集合的收缩	filled	lkml.messages.5825116
+63	1	1.1	1.1.9	BSD 源流的亲历记载	filled	sparclinux.messages.9343774
 63	1	1.2	1.2.1	抓包库的接口抽象	filled	
 63	1	1.2	1.2.2	过滤器语法的共用规范	skeleton	
-63	1	1.2	1.2.3	网络诊断工具的跨系统部署	skeleton	
-63	1	1.2	1.2.4	内核特性差异的适配层	skeleton	
-63	1	1.2	1.2.5	netmap 的 FreeBSD 渊源	filled	lkml.messages.2050123
-63	1	1.2	1.2.6	随机源的 fork 感知借鉴	filled	lkml.messages.5822881
-63	1	1.2	1.2.7	高速收发的内核交换	filled	ob-193967
-63	1	1.3	1.3.1	双重许可文件的并存形态	skeleton	
-63	1	1.3	1.3.2	宽松许可代码的并入限度	skeleton	
-63	1	1.3	1.3.3	许可兼容的判定依据	skeleton	
-63	1	1.3	1.3.4	发行版对许可条款的取舍	filled	
-63	1	1.3	1.3.5	数值转换的跨库重写	filled	rust-for-linux.messages.9268951
+63	1	1.2	1.2.3	诊断工具的跨系统部署	skeleton	
+63	1	1.2	1.2.4	内核差异的适配层	skeleton	
+63	1	1.2	1.2.5	netmap 的跨系采纳	filled	lkml.messages.2050123
+63	1	1.2	1.2.6	fork 感知的随机源	filled	lkml.messages.5822881
+63	1	1.2	1.2.7	内核态二层交换	filled	ob-193967
+63	1	1.3	1.3.1	双许可并存的 BSD 条款	skeleton	
+63	1	1.3	1.3.2	并入的相容判据	skeleton	
+63	1	1.3	1.3.3	许可文本而非项目名	skeleton	
+63	1	1.3	1.3.4	发行版的合规权衡	filled	
+63	1	1.3	1.3.5	转换接口的自建	filled	rust-for-linux.messages.9268951
 63	1	1.4	1.4.1	编译器套件的引入时序	filled	
-63	1	1.4	1.4.2	binutils 的移植面与用途	skeleton	
-63	1	1.4	1.4.3	基本系统与第三方件的分界	skeleton	
-63	1	1.4	1.4.4	替换工具的逐项清单	skeleton	
-63	1	1.5	1.5.1	早期工具链的三件组成	skeleton	
+63	1	1.4	1.4.2	binutils 的移植面	skeleton	
+63	1	1.4	1.4.3	两层供给的分野	skeleton	
+63	1	1.4	1.4.4	工具替换的逐项记录	skeleton	
+63	1	1.5	1.5.1	三件工具的同源供给	skeleton	
 63	1	1.5	1.5.2	常见表述的史实校核	skeleton	
-63	1	1.5	1.5.3	调试器在基本系统中的位置	skeleton	
-63	1	1.5	1.5.4	工具链沿用的起点争议	skeleton	
-63	1	1.6	1.6.1	构建流程中的编译器角色	skeleton	
+63	1	1.5	1.5.3	调试器的位置变动	skeleton	
+63	1	1.5	1.5.4	起点年份的记载不一	skeleton	
+63	1	1.6	1.6.1	编译器的构建角色	skeleton	
 63	1	1.6	1.6.2	链接器与汇编器的配合	skeleton	
-63	1	1.6	1.6.3	自举构建的循环依赖	skeleton	
-63	1	1.6	1.6.4	二进制工具的替代次序	skeleton	
-63	1	1.7	1.7.1	迁移的动因与许可因素	skeleton	
+63	1	1.6	1.6.3	自举的循环依赖	skeleton	
+63	1	1.6	1.6.4	二进制工具的替代顺序	skeleton	
+63	1	1.7	1.7.1	迁移动因的复合	skeleton	
 63	1	1.7	1.7.2	默认编译器的切换节点	skeleton	
-63	1	1.7	1.7.3	链接器替换的技术门槛	skeleton	
+63	1	1.7	1.7.3	链接器替换的功能覆盖	skeleton	
 63	1	1.7	1.7.4	架构支持不均的残留	skeleton	
-63	1	1.8	1.8.1	双项目提交者的身份叠合	filled	
+63	1	1.8	1.8.1	身份叠合的跨项目维护	filled	
 63	1	1.8	1.8.2	维护职责的跨系交接	filled	
-63	1	1.8	1.8.3	上游与下游的补丁往返	skeleton	
-63	1	1.8	1.8.4	志愿与受薪工作的交织	filled	
+63	1	1.8	1.8.3	补丁的双向往返	skeleton	
+63	1	1.8	1.8.4	志愿与受薪的交织	filled	
 63	1	1.8	1.8.5	驱动移植的文档缺口	filled	lkml.messages.5590345
 63	1	1.8	1.8.6	集体维护的模式参证	filled	rust-for-linux.messages.9267987
 63	1	1.8	1.8.7	设备树的跨项目共建	filled	ob-235104
-63	1	1.8	1.8.8	署名惯例的源流考镜	filled	rust-for-linux.messages.9268507
+63	1	1.8	1.8.8	署名惯例的源流	filled	rust-for-linux.messages.9268507
 63	1	1.9	1.9.1	协议实现的多源参照	filled	
-63	1	1.9	1.9.2	系统接口的边界约定	filled	
-63	1	1.9	1.9.3	工具行为的兼容约定	filled	
+63	1	1.9	1.9.2	接口边界的许可效力	filled	
+63	1	1.9	1.9.3	工具行为的兼容面	filled	
 63	1	1.9	1.9.4	共同实现的边界与共享	filled	
 63	1	1.9	1.9.5	系统调用的 BSD 底色	filled	lkml.messages.6412275
-63	1	1.9	1.9.6	路径解析的 Capsicum 渊源	filled	lkml.messages.5429709
-63	1	1.9	1.9.7	信号投递语义的两系差异	filled	lkml.messages.1782605
-63	1	1.9	1.9.8	强制访问的框架脉络	filled	lkml.messages.1693799
+63	1	1.9	1.9.6	受限路径解析的源流	filled	lkml.messages.5429709
+63	1	1.9	1.9.7	信号投递的文档并陈	filled	lkml.messages.1782605
+63	1	1.9	1.9.8	强制访问的统一挂钩	filled	lkml.messages.1693799
 63	1	1.9	1.9.9	随机化实现的保守对标	filled	lkml.messages.3766149
-63	1	1.9	1.9.10	映射基址的随机化口径	filled	rust-for-linux.messages.9270985
-63	1	1.10	1.10.1	同一功能的两种实现路径	filled	
-63	1	1.10	1.10.2	代码同源的技术判据	skeleton	
-63	1	1.10	1.10.3	接口相似与代码同源的辨析	filled	
-63	1	1.10	1.10.4	共享代码的登记体例	filled	
+63	1	1.9	1.9.10	随机化范围的实现细节	filled	rust-for-linux.messages.9270985
+63	1	1.10	1.10.1	两种实现的成本分道	filled	
+63	1	1.10	1.10.2	代码同源的技术凭据	skeleton	
+63	1	1.10	1.10.3	接口相似与代码同源	filled	
+63	1	1.10	1.10.4	共享代码的登记做法	filled	
 63	1	1.10	1.10.5	进程描述符的功能比照	filled	rust-for-linux.messages.9278159
-63	1	1.10	1.10.6	提权约束的机制源头	filled	lkml.messages.2107675
+63	1	1.10	1.10.6	提权约束的源头	filled	lkml.messages.2107675
 63	1	1.10	1.10.7	最小授权的设计范式	filled	fb-1102840
-63	1	1.10	1.10.8	兼容基准的定调实践	filled	rust-for-linux.messages.9286619
-63	1	1.10	1.10.9	页回收算法的对比缺口	filled	lkml.messages.1752340
+63	1	1.10	1.10.8	兼容基准的定调	filled	rust-for-linux.messages.9286619
+63	1	1.10	1.10.9	页回收的对照未命中	filled	lkml.messages.1752340
 63	1	1.10	1.10.10	隐藏标志的归属争辩	filled	rust-for-linux.messages.9304786
 63	1	1.10	1.10.11	兼容规则的先例纳入	filled	lkml.messages.1763181
-63	1	1.11	1.11.1	交流事实与源流叙事的分离	skeleton	
-63	1	1.11	1.11.2	影响一词的证据要求	skeleton	
+63	1	1.11	1.11.1	可证事实与事后归因	skeleton	
+63	1	1.11	1.11.2	影响命题的具体化	skeleton	
 63	1	1.11	1.11.3	借鉴与挪用的界线	filled	
-63	1	1.11	1.11.4	来源叙述的层级划分	skeleton	
+63	1	1.11	1.11.4	来源叙述的三层	skeleton	
 63	1	1.11	1.11.5	返回约定的 SunOS 遗产	filled	lkml.messages.7254720
 63	1	1.11	1.11.6	固定映射的先例援引	filled	lkml.messages.1871378
-63	1	1.11	1.11.7	内存封禁的同类参照	filled	lkml.messages.1831079
-63	1	1.11	1.11.8	接口文档的 BSD 底本	filled	lkml.messages.2033405
+63	1	1.11	1.11.7	密封接口的参照声明	filled	lkml.messages.1831079
+63	1	1.11	1.11.8	手册页的 BSD 底本	filled	lkml.messages.2033405
 63	1	1.12	1.12.1	长期交汇的三条线索	skeleton	
-63	1	1.12	1.12.2	交汇点的制度条件	skeleton	
-63	1	1.12	1.12.3	反向流动的个案清单	filled	
+63	1	1.12	1.12.2	交汇的制度前提	skeleton	
+63	1	1.12	1.12.3	反向流动的个案	filled	
 63	1	1.12	1.12.4	关系史的叙述收束	skeleton	
-63	1	1.12	1.12.5	close_range 的双向协同	filled	lkml.messages.1983190
-63	1	1.12	1.12.6	非特权沙箱的承袭落地	filled	sparclinux.messages.9339973
+63	1	1.12	1.12.5	双向同步的罕见记录	filled	lkml.messages.1983190
+63	1	1.12	1.12.6	承袭从尝试到落地	filled	sparclinux.messages.9339973
 63	1	1.12	1.12.7	Jail 补丁的接口争议	filled	sparclinux.messages.9343463
 63	1	1.12	1.12.8	ZFS 调试的交叉验证	filled	rust-for-linux.messages.9271703
 63	1	1.12	1.12.9	范围同步的 NetBSD 蓝本	filled	lkml.messages.2008275
-63	1	1.12	1.12.10	网络命名空间与 jail 的隔离分界	filled	lkml.messages.2188147
-63	1	1.12	1.12.11	安全工程的差距对话	filled	lkml.messages.1649285
-63	2	2.1	2.1.1	内核与用户空间的分层	skeleton	
-63	2	2.1	2.1.2	组件边界的历史形成	skeleton	
-63	2	2.1	2.1.3	分层假设的适用范围	skeleton	
-63	2	2.1	2.1.4	分层叙事的替代说法	skeleton	
-63	2	2.2	2.2.1	kFreeBSD 名称的语义界定	skeleton	
-63	2	2.2	2.2.2	移植目标的选取理由	skeleton	
-63	2	2.2	2.2.3	GNU 用户空间与 FreeBSD 内核的拼接	filled	
-63	2	2.2	2.2.4	技术预览版的发布位置	skeleton	
-63	2	2.3	2.3.1	内核与用户空间的异源拼接	filled	
-63	2	2.3	2.3.2	基本系统组件的替换范围	skeleton	
-63	2	2.3	2.3.3	组合系统的启动链条	skeleton	
-63	2	2.3	2.3.4	组合形态的稳定性代价	filled	
-63	2	2.3	2.3.5	Linux 二进制的免虚拟化兼容	filled	rust-for-linux.messages.9293027
-63	2	2.4	2.4.1	官方移植的准入门槛	filled	
-63	2	2.4	2.4.2	架构名的登记方式	skeleton	
-63	2	2.4	2.4.3	构建农场的覆盖程度	skeleton	
+63	1	1.12	1.12.10	隔离语义的移植讨论	filled	lkml.messages.2188147
+63	1	1.12	1.12.11	两系安全议程的对话	filled	lkml.messages.1649285
+63	2	2.1	2.1.1	内核与 C 库的两层	skeleton	
+63	2	2.1	2.1.2	组件边界的逐层次序	skeleton	
+63	2	2.1	2.1.3	分层假设的放宽	skeleton	
+63	2	2.1	2.1.4	以供给方为叙述单位	skeleton	
+63	2	2.2	2.2.1	kFreeBSD 命名的组合含义	skeleton	
+63	2	2.2	2.2.2	选取内核的成熟度考量	skeleton	
+63	2	2.2	2.2.3	GNU 用户空间与内核的拼接	filled	
+63	2	2.2	2.2.4	技术预览的发布阶段	skeleton	
+63	2	2.3	2.3.1	以系统调用为接缝	filled	
+63	2	2.3	2.3.2	基本系统组件的替换	skeleton	
+63	2	2.3	2.3.3	启动过程的逐环对接	skeleton	
+63	2	2.3	2.3.4	稳定性代价的承担	filled	
+63	2	2.3	2.3.5	免虚拟化的二进制兼容	filled	rust-for-linux.messages.9293027
+63	2	2.4	2.4.1	官方架构的达成要件	filled	
+63	2	2.4	2.4.2	架构标识的命名	skeleton	
+63	2	2.4	2.4.3	构建农场的覆盖率	skeleton	
 63	2	2.4	2.4.4	官方地位的实际含金量	skeleton	
-63	2	2.5	2.5.1	维护团队的构成与分工	skeleton	
-63	2	2.5	2.5.2	内核版本跟随的节奏	skeleton	
-63	2	2.5	2.5.3	补丁回流的协作渠道	skeleton	
-63	2	2.5	2.5.4	维护人力的接续方式	skeleton	
+63	2	2.5	2.5.1	少数固定维护者	skeleton	
+63	2	2.5	2.5.2	内核跟随的节拍	skeleton	
+63	2	2.5	2.5.3	补丁回流与组合存续	skeleton	
+63	2	2.5	2.5.4	维护人力的接续	skeleton	
 63	2	2.6	2.6.1	移植退场的时间次序	filled	
 63	2	2.6	2.6.2	存档与快照的保留	skeleton	
-63	2	2.6	2.6.3	终止原因的多种解释	skeleton	
+63	2	2.6	2.6.3	终止原因的多说	skeleton	
 63	2	2.6	2.6.4	终止事件的历史分量	skeleton	
-63	2	2.7	2.7.1	Portage 与 BSD 内核的耦合	skeleton	
-63	2	2.7	2.7.2	构建体系的跨平台移植	filled	
-63	2	2.7	2.7.3	衍生项目的存续状态	skeleton	
-63	2	2.7	2.7.4	包管理器的系统假设	filled	
-63	2	2.8	2.8.1	非 GNU 用户空间的组合尝试	skeleton	
+63	2	2.7	2.7.1	Portage 与内核的耦合	skeleton	
+63	2	2.7	2.7.2	平台判定的改写	filled	
+63	2	2.7	2.7.3	存续状态的判定	skeleton	
+63	2	2.7	2.7.4	包管理器的系统预设	filled	
+63	2	2.8	2.8.1	非 GNU 用户空间的组合	skeleton	
 63	2	2.8	2.8.2	内核与工具集的错配	skeleton	
-63	2	2.8	2.8.3	内核驱动语义的移植障碍	skeleton	
-63	2	2.8	2.8.4	组合路线的支持边界	skeleton	
-63	2	2.9	2.9.1	FreeBSD 核心工具在 Linux 上的复用	filled	
-63	2	2.9	2.9.2	自研构建工具的配套	skeleton	
-63	2	2.9	2.9.3	发行版自述的技术定位	skeleton	
-63	2	2.9	2.9.4	跨系组件清单的取舍	filled	
-63	2	2.10	2.10.1	工具链与 C 库的替换组合	skeleton	
-63	2	2.10	2.10.2	musl 的接口假设	skeleton	
-63	2	2.10	2.10.3	组件兼容的验证方式	skeleton	
-63	2	2.10	2.10.4	替代组合的成熟度差异	skeleton	
-63	2	2.11	2.11.1	可组合性的三层前提	skeleton	
-63	2	2.11	2.11.2	接口约定与实现自由	skeleton	
-63	2	2.11	2.11.3	组合失效的技术成因	filled	
-63	2	2.11	2.11.4	可组合性的实践界线	filled	
-63	2	2.12	2.12.1	操作系统定义的收缩	skeleton	
-63	2	2.12	2.12.2	发行版作为边界载体	skeleton	
-63	2	2.12	2.12.3	命名的归属与争议	skeleton	
-63	2	2.12	2.12.4	边界重划的三条判据	skeleton	
+63	2	2.8	2.8.3	中断上下文的访问禁令	skeleton	
+63	2	2.8	2.8.4	厂商支持的止点	skeleton	
+63	2	2.9	2.9.1	核心工具的跨系复用	filled	
+63	2	2.9	2.9.2	自研构建系统的配套	skeleton	
+63	2	2.9	2.9.3	自述语句的史料价值	skeleton	
+63	2	2.9	2.9.4	工具选择的偏向	filled	
+63	2	2.10	2.10.1	接口而非品牌的组合	skeleton	
+63	2	2.10	2.10.2	musl 的调用基座	skeleton	
+63	2	2.10	2.10.3	构建与自举的验证	skeleton	
+63	2	2.10	2.10.4	组合成熟度的悬殊	skeleton	
+63	2	2.11	2.11.1	三层前提的叠加	skeleton	
+63	2	2.11	2.11.2	实现替换的自由	skeleton	
+63	2	2.11	2.11.3	布局、初始化与符号版本	filled	
+63	2	2.11	2.11.4	技术可行与工程可维护	filled	
+63	2	2.12	2.12.1	操作系统定义的收窄	skeleton	
+63	2	2.12	2.12.2	发行版作为配套单位	skeleton	
+63	2	2.12	2.12.3	命名的归属之争	skeleton	
+63	2	2.12	2.12.4	多判据并用方能定界	skeleton	
 63	2	2.13	2.13.1	三条判准的设定缘由	skeleton	
-63	2	2.13	2.13.2	个案数量的开放性	skeleton	
-63	2	2.13	2.13.3	生态内与跨传统的分界	skeleton	
+63	2	2.13	2.13.2	个案清单的开放性	skeleton	
+63	2	2.13	2.13.3	生态内与跨传统之分	skeleton	
 63	2	2.13	2.13.4	归类主体的明确性	skeleton	
-63	3	3.1	3.1.1	两社群在新闻组中的相遇	filled	
-63	3	3.1	3.1.2	邮件列表的分流过程	filled	
+63	3	3.1	3.1.1	新闻组的正面相遇	filled	
+63	3	3.1	3.1.2	邮件列表的分流	filled	
 63	3	3.1	3.1.3	早期成员的身份重叠	filled	
 63	3	3.1	3.1.4	社群气质的初始分别	filled	
-63	3	3.2	3.2.1	论战发起的时间与场合	skeleton	
-63	3	3.2	3.2.2	整体内核的判断之争	skeleton	
-63	3	3.2	3.2.3	可移植性论据的两造	skeleton	
-63	3	3.2	3.2.4	论战文本的存档形态	skeleton	
-63	3	3.3	3.3.1	微内核主张的论据	skeleton	
-63	3	3.3	3.3.2	整体内核的回应要点	skeleton	
+63	3	3.2	3.2.1	论战起点的头信息	skeleton	
+63	3	3.2	3.2.2	技术倒退说的交锋	skeleton	
+63	3	3.2	3.2.3	可移植性的两种论据	skeleton	
+63	3	3.2	3.2.4	原帖存档的史料意义	skeleton	
+63	3	3.3	3.3.1	设计者共识与性能证据	skeleton	
+63	3	3.3	3.3.2	可用性与实现质量的立论	skeleton	
 63	3	3.3	3.3.3	性能与可移植的权重	skeleton	
-63	3	3.3	3.3.4	设计争论的学术背景	skeleton	
+63	3	3.3	3.3.4	学术议程的分裂	skeleton	
 63	3	3.4	3.4.1	论战后的话语延续	filled	
 63	3	3.4	3.4.2	内核架构的实际演化	skeleton	
 63	3	3.4	3.4.3	争论与工程选择的脱节	filled	
 63	3	3.4	3.4.4	旧争论的重新引用	skeleton	
 63	3	3.5	3.5.1	广告条款的历史负担	filled	
-63	3	3.5	3.5.2	条款删除的协商过程	skeleton	
+63	3	3.5	3.5.2	条款删除的多年协商	skeleton	
 63	3	3.5	3.5.3	著佐权与宽松许可的对立	filled	
 63	3	3.5	3.5.4	许可争论的长期余波	filled	
-63	3	3.5	3.5.5	挪用指控的辨析实录	filled	rust-for-linux.messages.9270903
-63	3	3.6	3.6.1	命名的两种主张之争	skeleton	
-63	3	3.6	3.6.2	代码占比的统计论据	skeleton	
-63	3	3.6	3.6.3	发行版命名的实际用法	filled	
-63	3	3.6	3.6.4	命名争议的处置惯例	skeleton	
-63	3	3.7	3.7.1	独立发展说的立论文本	filled	
-63	3	3.7	3.7.2	承袭说的证据要求	filled	
-63	3	3.7	3.7.3	两系互用组件的实际情形	filled	
-63	3	3.7	3.7.4	来源争论的判定层级	skeleton	
-63	3	3.7	3.7.5	历史评断的中立改写	filled	rust-for-linux.messages.9298170
-63	3	3.8	3.8.1	中文论坛的论战体例	skeleton	
+63	3	3.5	3.5.5	挪用指控的实录	filled	rust-for-linux.messages.9270903
+63	3	3.6	3.6.1	整合与内核的命名主张	skeleton	
+63	3	3.6	3.6.2	占比统计的可争性	skeleton	
+63	3	3.6	3.6.3	命名的实际用法	filled	
+63	3	3.6	3.6.4	并存处置的立场	skeleton	
+63	3	3.7	3.7.1	独立发展说的根基	filled	
+63	3	3.7	3.7.2	承袭说的代码证据	filled	
+63	3	3.7	3.7.3	互用组件的具体层面	filled	
+63	3	3.7	3.7.4	判定层级的依次推进	skeleton	
+63	3	3.7	3.7.5	评断中立化的保存	filled	rust-for-linux.messages.9298170
+63	3	3.8	3.8.1	转贴与评论的混同	skeleton	
 63	3	3.8	3.8.2	译名与术语的歧异	skeleton	
 63	3	3.8	3.8.3	论战帖的存档与留存	skeleton	
 63	3	3.8	3.8.4	跨语言传播的失真	skeleton	
 63	3	3.9	3.9.1	新闻组档案的可检索性	skeleton	
 63	3	3.9	3.9.2	邮件列表的归档格式	skeleton	
-63	3	3.9	3.9.3	论坛帖的引用规范	skeleton	
-63	3	3.9	3.9.4	档案缺环的补救办法	skeleton	
-63	3	3.10	3.10.1	个人言论的归属边界	filled	
-63	3	3.10	3.10.2	项目声明的效力范围	skeleton	
+63	3	3.9	3.9.3	论坛帖的引用要素	skeleton	
+63	3	3.9	3.9.4	档案缺环的补救	skeleton	
+63	3	3.10	3.10.1	个人言论与项目立场	filled	
+63	3	3.10	3.10.2	项目声明的分层引用	skeleton	
 63	3	3.10	3.10.3	口述材料的立场偏移	skeleton	
-63	3	3.10	3.10.4	立场归属的判定方法	skeleton	
-63	3	3.10	3.10.5	创始人的实证立场	filled	lkml.messages.1672577
-63	3	3.10	3.10.6	领域人物的出场侧写	filled	lkml.messages.6448850
-63	3	3.11	3.11.1	当时语境的重建步骤	skeleton	
+63	3	3.10	3.10.4	立场归属的判定	skeleton	
+63	3	3.10	3.10.5	创始人的实证论辩	filled	lkml.messages.1672577
+63	3	3.10	3.10.6	领域人物的侧写	filled	lkml.messages.6448850
+63	3	3.11	3.11.1	当时语境的重建	skeleton	
 63	3	3.11	3.11.2	事后叙述的选择性	filled	
 63	3	3.11	3.11.3	纪念文本的叙事倾向	skeleton	
-63	3	3.11	3.11.4	叙述与档案的对照	skeleton	
-63	3	3.11	3.11.5	治理论战的旧例援引	filled	systemd-devel.messages.10040
-63	3	3.12	3.12.1	技术立场与身份认同	skeleton	
+63	3	3.11	3.11.4	档案对叙述的校验	skeleton	
+63	3	3.11	3.11.5	治理论战的修辞	filled	systemd-devel.messages.10040
+63	3	3.12	3.12.1	技术立场的身份意味	skeleton	
 63	3	3.12	3.12.2	历史记忆的世代更替	skeleton	
 63	3	3.12	3.12.3	争论遗产的双向评价	skeleton	
 63	3	3.12	3.12.4	关系史记忆的写法	skeleton	
-63	4	4.1	4.1.1	软件市场的位置比较	filled	
-63	4	4.1	4.1.2	传播渠道的两系分别	filled	
+63	4	4.1	4.1.1	发行版为单位的市场	filled	
+63	4	4.1	4.1.2	传播渠道的两系之别	filled	
 63	4	4.1	4.1.3	商业 UNIX 的收缩窗口	filled	
-63	4	4.1	4.1.4	发行介质的成本结构	filled	
-63	4	4.2	4.2.1	发行版制度的成型	filled	
+63	4	4.1	4.1.4	介质转向与分发规模	filled	
+63	4	4.2	4.2.1	三件合成的发行版制度	filled	
 63	4	4.2	4.2.2	包管理与传播速度	filled	
-63	4	4.2	4.2.3	商业模式的嵌入层次	skeleton	
-63	4	4.2	4.2.4	发行版竞争的结果	filled	
+63	4	4.2	4.2.3	商业模式的嵌入	skeleton	
+63	4	4.2	4.2.4	竞争结果与市场基线	filled	
 63	4	4.3	4.3.1	三件套的成分比例	skeleton	
 63	4	4.3	4.3.2	文化差异的可见处	skeleton	
 63	4	4.3	4.3.3	发行版品牌的营销语	filled	
-63	4	4.3	4.3.4	共同体惯例的形成	skeleton	
-63	4	4.4	4.4.1	基本系统的一体交付	filled	
-63	4	4.4	4.4.2	打包模式的权责分布	skeleton	
-63	4	4.4	4.4.3	两种模式的分工比较	filled	
-63	4	4.4	4.4.4	模式选择的制度后果	skeleton	
+63	4	4.3	4.3.4	惯例成型的反身性	skeleton	
+63	4	4.4	4.4.1	一体交付的制度特征	filled	
+63	4	4.4	4.4.2	打包权责的集中与分散	skeleton	
+63	4	4.4	4.4.3	分工差异的实测	filled	
+63	4	4.4	4.4.4	模式后果的生态位	skeleton	
 63	4	4.5	4.5.1	商业部署的行业分布	filled	
 63	4	4.5	4.5.2	开发者网络的密度	filled	
-63	4	4.5	4.5.3	项目规模的衡量口径	filled	
+63	4	4.5	4.5.3	项目规模的衡量	filled	
 63	4	4.5	4.5.4	规模与治理的匹配	filled	
-63	4	4.6	4.6.1	代码托管平台的迁移	skeleton	
-63	4	4.6	4.6.2	平台工具对提交习惯的重塑	skeleton	
+63	4	4.6	4.6.1	版本控制的迁移	skeleton	
+63	4	4.6	4.6.2	提交习惯的重塑	skeleton	
 63	4	4.6	4.6.3	镜像仓与主仓的位次	filled	
 63	4	4.6	4.6.4	平台依赖的风险与对冲	filled	
 63	4	4.7	4.7.1	提交权限的分域授予	filled	
-63	4	4.7	4.7.2	审查先于提交的惯例	filled	
-63	4	4.7	4.7.3	补丁邮件的格式要求	filled	
-63	4	4.7	4.7.4	外部贡献的接入流程	filled	
-63	5	5.1	5.1.1	首个内核版本的发布说明	skeleton	
-63	5	5.1	5.1.2	Minix 背景与内核起点	skeleton	
-63	5	5.1	5.1.3	内核与 Minix 的代码关系	filled	
-63	5	5.1	5.1.4	早期硬件的运行条件	filled	
-63	5	5.2	5.2.1	386 平台的时间窗口	filled	
-63	5	5.2	5.2.2	自由 UNIX 软件的空窗期	filled	
-63	5	5.2	5.2.3	PC 兼容机的普及前提	skeleton	
+63	4	4.7	4.7.2	跨域改动的先审	filled	
+63	4	4.7	4.7.3	补丁邮件的格式	filled	
+63	4	4.7	4.7.4	外部贡献的接入	filled	
+63	5	5.1	5.1.1	发布说明的措辞	skeleton	
+63	5	5.1	5.1.2	Minix 的参照关系	skeleton	
+63	5	5.1	5.1.3	独立实现的主张	filled	
+63	5	5.1	5.1.4	386 机器与固定配置	filled	
+63	5	5.2	5.2.1	平台绑定的双重效应	filled	
+63	5	5.2	5.2.2	自由 UNIX 的空窗期	filled	
+63	5	5.2	5.2.3	硬件门槛的降低	skeleton	
 63	5	5.2	5.2.4	价格与技术的时间差	skeleton	
-63	5	5.3	5.3.1	开发者聚合的早期形态	filled	
-63	5	5.3	5.3.2	发行版的首次成型	filled	
-63	5	5.3	5.3.3	邮件列表与协作节奏	skeleton	
-63	5	5.3	5.3.4	版本节奏的逐年加速	skeleton	
-63	5	5.4	5.4.1	商业 UNIX 的市场收缩	skeleton	
-63	5	5.4	5.4.2	厂商产品线的调整	skeleton	
-63	5	5.4	5.4.3	Linux 进入市场的时点	skeleton	
-63	5	5.4	5.4.4	价格与许可的比较	filled	
-63	5	5.5	5.5.1	GPL 的传播边界	skeleton	
-63	5	5.5	5.5.2	发行版与商业模式的结合	filled	
-63	5	5.5	5.5.3	源码义务的履行细则	skeleton	
-63	5	5.5	5.5.4	商业软件的分层供给	skeleton	
-63	5	5.6	5.6.1	企业 Linux 的成形过程	skeleton	
-63	5	5.6	5.6.2	支持服务的商品化	skeleton	
-63	5	5.6	5.6.3	认证与兼容的准入清单	skeleton	
-63	5	5.6	5.6.4	企业采用的实际门槛	skeleton	
-63	5	5.7	5.7.1	三条发展路径的对照	skeleton	
-63	5	5.7	5.7.2	资源前提的三种差别	skeleton	
+63	5	5.3	5.3.1	数十人规模的聚合	filled	
+63	5	5.3	5.3.2	编号与月份的标记	filled	
+63	5	5.3	5.3.3	邮件列表的往复	skeleton	
+63	5	5.3	5.3.4	版本间隔的缩短	skeleton	
+63	5	5.4	5.4.1	市场收缩与共享流失	skeleton	
+63	5	5.4	5.4.2	产品线的合并与标准化	skeleton	
+63	5	5.4	5.4.3	进入时点的界定	skeleton	
+63	5	5.4	5.4.4	报价与许可文本	filled	
+63	5	5.5	5.5.1	附带义务的扩散	skeleton	
+63	5	5.5	5.5.2	附盘与预装的结合	filled	
+63	5	5.5	5.5.3	源码义务的履行	skeleton	
+63	5	5.5	5.5.4	商业软件的分层	skeleton	
+63	5	5.6	5.6.1	企业版的独立产品线	skeleton	
+63	5	5.6	5.6.2	年度订阅的商品化	skeleton	
+63	5	5.6	5.6.3	认证的准入作用	skeleton	
+63	5	5.6	5.6.4	采用门槛的非技术面	skeleton	
+63	5	5.7	5.7.1	三项指标的并列	skeleton	
+63	5	5.7	5.7.2	资源前提的三种来源	skeleton	
 63	5	5.7	5.7.3	路径选择的历史后果	skeleton	
 63	5	5.7	5.7.4	路径叙述的简化风险	skeleton	
-63	6	6.1	6.1.1	共同体位置的自我描述	skeleton	
-63	6	6.1	6.1.2	基金会与项目的分工	filled	
-63	6	6.1	6.1.3	项目规模与活跃度	filled	
-63	6	6.1	6.1.4	生态位的比较框架	filled	
-63	6	6.2	6.2.1	隔离机制的技术渊源	skeleton	
+63	6	6.1	6.1.1	自述文件的位置界定	skeleton	
+63	6	6.1	6.1.2	基金会与项目的职责	filled	
+63	6	6.1	6.1.3	规模与活跃度的指标	filled	
+63	6	6.1	6.1.4	生态位比较的三项	filled	
+63	6	6.2	6.2.1	隔离机制的前史	skeleton	
 63	6	6.2	6.2.2	云基础设施的组件选择	skeleton	
-63	6	6.2	6.2.3	容器浪潮的库选择	skeleton	
-63	6	6.2	6.2.4	基础设施层的责任分配	filled	
+63	6	6.2	6.2.3	静态链接的登场	skeleton	
+63	6	6.2	6.2.4	三方的责任分配	filled	
 63	6	6.3	6.3.1	网络栈的持续沿用	skeleton	
-63	6	6.3	6.3.2	文件系统与存储的贡献	filled	
-63	6	6.3	6.3.3	系统软件中的可见痕迹	filled	
-63	6	6.3	6.3.4	持续存在的衡量指标	skeleton	
-63	6	6.4	6.4.1	非 GNU 组合的当代案例	skeleton	
-63	6	6.4	6.4.2	自建用户空间的取舍	skeleton	
+63	6	6.3	6.3.2	存储整合的贡献	filled	
+63	6	6.3	6.3.3	可见痕迹的证据力	filled	
+63	6	6.3	6.3.4	三项衡量指标	skeleton	
+63	6	6.4	6.4.1	说法的周延性检验	skeleton	
+63	6	6.4	6.4.2	一致性与可控性的代价	skeleton	
 63	6	6.4	6.4.3	工具链来源的多样化	skeleton	
 63	6	6.4	6.4.4	小众系统的存续根基	skeleton	
-63	6	6.5	6.5.1	评价词的早期用例	filled	
-63	6	6.5	6.5.2	通行版本称谓的相对性	filled	
-63	6	6.5	6.5.3	言说位置的实际差异	filled	
-63	6	6.5	6.5.4	评价词与统计口径	filled	
-63	6	6.6	6.6.1	评判标准的认定分歧	skeleton	
-63	6	6.6	6.6.2	事后评价的语境依赖	skeleton	
-63	6	6.6	6.6.3	退场叙事的构成要素	filled	
-63	6	6.6	6.6.4	解释框架的适用限度	skeleton	
-63	6	6.7	6.7.1	内核来源的公开说明	skeleton	
-63	6	6.7	6.7.2	BSD 成分在 Darwin 中的位置	filled	
+63	6	6.5	6.5.1	评价词的世代层累	filled	
+63	6	6.5	6.5.2	称谓随范围而变	filled	
+63	6	6.5	6.5.3	言说位置与用词	filled	
+63	6	6.5	6.5.4	评价词与统计的绑定	filled	
+63	6	6.6	6.6.1	评判尺度的两套	skeleton	
+63	6	6.6	6.6.2	事后评价的条件依赖	skeleton	
+63	6	6.6	6.6.3	退场叙事的要素	filled	
+63	6	6.6	6.6.4	框架适用的留白	skeleton	
+63	6	6.7	6.7.1	厂商文档的自述	skeleton	
+63	6	6.7	6.7.2	BSD 层与 Mach 层的分列	filled	
 63	6	6.7	6.7.3	开源发布的双向用途	filled	
 63	6	6.7	6.7.4	交汇的限度与误读	skeleton	
-63	7	7.1	7.1.1	源代码作为一手证据	filled	
-63	7	7.1	7.1.2	发行包的版本定位	skeleton	
-63	7	7.1	7.1.3	版权声明的证据效力	skeleton	
-63	7	7.1	7.1.4	版本档案的编年用途	skeleton	
-63	7	7.2	7.2.1	邮件列表的讨论链条	skeleton	
-63	7	7.2	7.2.2	新闻组帖的定位方法	skeleton	
+63	7	7.1	7.1.1	源码文件头的一手性	filled	
+63	7	7.1	7.1.2	版本号与发布日期的对齐	skeleton	
+63	7	7.1	7.1.3	版权声明的效力	skeleton	
+63	7	7.1	7.1.4	版本档案的编年	skeleton	
+63	7	7.2	7.2.1	回帖串联的讨论	skeleton	
+63	7	7.2	7.2.2	发信人、组名与时间	skeleton	
 63	7	7.2	7.2.3	版本树的提交时序	skeleton	
-63	7	7.2	7.2.4	发言记录与代码的对照	skeleton	
-63	7	7.3	7.3.1	项目史页的书写体例	skeleton	
-63	7	7.3	7.3.2	共同体叙事的流传渠道	skeleton	
+63	7	7.2	7.2.4	记录与代码的核验	skeleton	
+63	7	7.3	7.3.1	自述体的身份宣示	skeleton	
+63	7	7.3	7.3.2	叙事的三种流传	skeleton	
 63	7	7.3	7.3.3	技术事实的独立核验	skeleton	
-63	7	7.3	7.3.4	三者矛盾的处置次序	skeleton	
-63	7	7.4	7.4.1	回忆材料的采集程序	skeleton	
-63	7	7.4	7.4.2	事后回忆的时间距离	skeleton	
-63	7	7.4	7.4.3	口述与档案的对照法	skeleton	
+63	7	7.3	7.3.4	矛盾处置的优先序	skeleton	
+63	7	7.4	7.4.1	访谈与书信的采集	skeleton	
+63	7	7.4	7.4.2	回忆的时间距离	skeleton	
+63	7	7.4	7.4.3	合者采信与不合者并陈	skeleton	
 63	7	7.4	7.4.4	不可核陈述的标注	skeleton	
-63	7	7.5	7.5.1	来源一词的技术含义	skeleton	
+63	7	7.5	7.5.1	来源即派生关系	skeleton	
 63	7	7.5	7.5.2	影响与借鉴的分野	skeleton	
-63	7	7.5	7.5.3	兼容一词的两种用法	skeleton	
-63	7	7.5	7.5.4	概念层级的举证规则	skeleton	
-63	7	7.5	7.5.5	队列底本的导入辨析	filled	sparclinux.messages.9319759
-63	7	7.6	7.6.1	派生声明的判定作用	skeleton	
-63	7	7.6	7.6.2	归名的三种通行惯例	skeleton	
-63	7	7.6	7.6.3	传播路径的复原方法	skeleton	
+63	7	7.5	7.5.3	兼容一词的双义	skeleton	
+63	7	7.5	7.5.4	概念层级的举证	skeleton	
+63	7	7.5	7.5.5	队列底本的导入	filled	sparclinux.messages.9319759
+63	7	7.6	7.6.1	派生声明的证据地位	skeleton	
+63	7	7.6	7.6.2	归名的三条准则	skeleton	
+63	7	7.6	7.6.3	三线互证的复原	skeleton	
 63	7	7.6	7.6.4	归名错误的更正程序	skeleton	
-63	7	7.7	7.7.1	命题边界的设定准则	skeleton	
-63	7	7.7	7.7.2	可证范围的划定依据	skeleton	
-63	7	7.7	7.7.3	不可证部分的处置	skeleton	
-63	7	7.7	7.7.4	命题陈述的谨慎写法	skeleton	
-63	7	7.8	7.8.1	同源分化的分支结构	skeleton	
-63	7	7.8	7.8.2	独立生态的并存条件	skeleton	
-63	7	7.8	7.8.3	网络节点的互证链条	skeleton	
-63	7	7.8	7.8.4	二元对立的叙事限度	skeleton	
+63	7	7.7	7.7.1	命题边界的先设	skeleton	
+63	7	7.7	7.7.2	可证范围的划界	skeleton	
+63	7	7.7	7.7.3	不可证部分的留白	skeleton	
+63	7	7.7	7.7.4	限定句的优势	skeleton	
+63	7	7.8	7.8.1	同源多分支的格局	skeleton	
+63	7	7.8	7.8.2	独立生态的并存	skeleton	
+63	7	7.8	7.8.3	官网自述与域名互访	skeleton	
+63	7	7.8	7.8.4	对立框架的遮蔽	skeleton	
 63	7	7.8	7.8.5	血统技术的采用总表	filled	lkml.messages.1625369
-63	8	8.1	8.1.1	实验性内核的自述	skeleton	
-63	8	8.1	8.1.2	PID 1 的职责界定	skeleton	
-63	8	8.1	8.1.3	启动速度的问题意识	skeleton	
-63	8	8.1	8.1.4	与先行方案的关系	filled	
-63	8	8.1	8.1.5	时间线的可核节点	skeleton	
-63	8	8.2	8.2.1	技术委员会的裁决文本	filled	
-63	8	8.2	8.2.2	默认实现的切换时点	skeleton	
+63	8	8.1	8.1.1	实验性方案的自述	skeleton	
+63	8	8.1	8.1.2	职责界定的立论	skeleton	
+63	8	8.1	8.1.3	启动迟缓的问题化	skeleton	
+63	8	8.1	8.1.4	先行替代方案的背景	filled	
+63	8	8.1	8.1.5	一手文本构成的年表	skeleton	
+63	8	8.2	8.2.1	裁决文本的凭据性	filled	
+63	8	8.2	8.2.2	发行说明为准的判定	skeleton	
 63	8	8.2	8.2.3	替代实现的支持承诺	skeleton	
-63	8	8.2	8.2.4	分叉项目的成立理由	filled	
-63	8	8.2	8.2.5	发行版立场的分化	filled	
-63	8	8.3	8.3.1	单体脚本的早期体制	filled	
-63	8	8.3	8.3.2	rc.d 框架的设计要点	filled	
-63	8	8.3	8.3.3	框架来源的归名依据	filled	
-63	8	8.3	8.3.4	未采纳统一方案的缘由	skeleton	
-63	8	8.3	8.3.5	延续中的兼容负担	filled	
-63	8	8.4	8.4.1	并行启动的前提假设	skeleton	
-63	8	8.4	8.4.2	依赖求解的两种路径	skeleton	
-63	8	8.4	8.4.3	配置方式的可读性差别	skeleton	
-63	8	8.4	8.4.4	服务声明的耦合程度	skeleton	
-63	8	8.4	8.4.5	设计前提的历史成因	skeleton	
+63	8	8.2	8.2.4	分叉的组织凭据	filled	
+63	8	8.2	8.2.5	立场分化的两处表现	filled	
+63	8	8.3	8.3.1	单一脚本的启动体制	filled	
+63	8	8.3	8.3.2	细粒度模块化与复用	filled	
+63	8	8.3	8.3.3	归名与引入两段	filled	
+63	8	8.3	8.3.4	未整体转向的三因	skeleton	
+63	8	8.3	8.3.5	持续维护的代价	filled	
+63	8	8.4	8.4.1	并行化启动的依赖基础	skeleton	
+63	8	8.4	8.4.2	脚本关键字与单元声明	skeleton	
+63	8	8.4	8.4.3	可读性与改动量	skeleton	
+63	8	8.4	8.4.4	迁移成本的估算	skeleton	
+63	8	8.4	8.4.5	两种设计前提的历史	skeleton	
