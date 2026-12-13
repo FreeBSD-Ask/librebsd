@@ -138,7 +138,7 @@ const BANNED_AI: [&str; 8] = [
     "样态",
 ];
 const C8D_DE_RATIO_CAP: f64 = 0.60;
-const C8E_BAND_RATIO_CAP: f64 = 0.60;
+const C8E_BAND_RATIO_CAP: f64 = 0.80;
 const RETITLE_REG: &str = "retitle-progress.tsv";
 const RETITLE_HDR: [&str; 5] = ["vol", "status", "batch_tag", "updated", "note"];
 const RETITLE_ENFORCE: [&str; 3] = ["drafted", "approved", "landed"];
@@ -313,8 +313,39 @@ fn rows_of(p: &Path) -> std::result::Result<RowsT, String> {
     Ok(Some((hdr, body)))
 }
 
+// 2026-12-13 ykla 口径：每个英语单词算 1 字；空格、标点、数字不计；CJK 等表意字符每字 1。
 fn title_len(t: &str) -> usize {
-    t.chars().filter(|c| !c.is_whitespace()).count()
+    fn flush(word: &mut String, n: &mut usize) {
+        if !word.is_empty() {
+            if word.chars().any(|c| c.is_ascii_alphabetic()) {
+                *n += 1;
+            }
+            word.clear();
+        }
+    }
+    let mut n = 0usize;
+    let mut word = String::new();
+    for c in t.chars() {
+        if c.is_ascii_alphanumeric() || matches!(c, '.' | '-' | '_' | '/' | '+' | '&' | '#' | '@') {
+            word.push(c);
+        } else if c.is_whitespace() || c.is_ascii_punctuation() || is_cjk_punct(c) {
+            flush(&mut word, &mut n);
+        } else {
+            flush(&mut word, &mut n);
+            n += 1;
+        }
+    }
+    flush(&mut word, &mut n);
+    n
+}
+
+fn is_cjk_punct(c: char) -> bool {
+    matches!(
+        c,
+        '，' | '。' | '、' | '；' | '：' | '！' | '？' | '（' | '）' | '【' | '】' | '「' | '」'
+            | '『' | '』' | '“' | '”' | '‘' | '’' | '《' | '》' | '〈' | '〉' | '—' | '…'
+            | '·' | '～' | '．'
+    )
 }
 
 fn sha_file(p: &Path) -> std::result::Result<String, String> {
@@ -1643,14 +1674,14 @@ fn run_gate(
     if !bad_c8e.is_empty() {
         ctx.f(
             "C8e",
-            "C8e 去公式化：同卷 8—12 字题占比 ≤60%（重拟卷硬拦）",
+            "C8e 去公式化：同卷 8—12 字题占比 ≤80%（重拟卷硬拦；2026-12-13 ykla 调高）",
             bad_c8e.clone(),
             format!("超限卷 {}：{}", bad_c8e.len(), join_cn(&head(&bad_c8e, 6))),
         );
     } else {
         ctx.rec(
             "C8e",
-            "C8e 去公式化：同卷 8—12 字题占比 ≤60%",
+            "C8e 去公式化：同卷 8—12 字题占比 ≤80%",
             Tri::Pass,
             format!(
                 "达标或仅待重拟卷披露 {}：{}",
@@ -3492,6 +3523,12 @@ fn selftest_impl() -> i32 {
         "B6 下限 6 字放行（七字短题不判越界）".into(),
         !got(&r_b7, "B6"),
         "期望 B6 零 FAIL".into(),
+    ));
+    let len_sample = "4.3BSD-Reno 作为 4.4BSD 中场测试发行的定位";
+    cases.push((
+        "长度口径：英文单词算 1、空格标点数字不计（2026-12-13 令）".into(),
+        title_len(len_sample) == 13,
+        format!("got {}", title_len(len_sample)),
     ));
     let t_b5 = build(BuildArgs::new(
         "13",
