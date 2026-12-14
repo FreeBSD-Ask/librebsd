@@ -36,26 +36,23 @@ jobs:
         with:
           fetch-depth: 1
 
-      - name: 安装 Python 3.14
+      - name: 安装 Python 3.15
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
           python-version: "3.15"
 
-      # 第九件（页面资产层）解析 woff2 子集需 fontTools；woff2 编解码另需 brotli。
-      # 版本钉定＝第九件本机验证通过的组合（4.62.1／1.2.0）：woff2 解析对版本敏感，
-      # 浮动装新易让资产门禁在 CI 侧与本地判定漂移；升级须本地复跑第九件后再改此行。
-      - name: 安装页面资产门禁依赖（fontTools==4.62.1＋brotli==1.2.0）
-        run: "python -m pip install --disable-pip-version-check --only-binary=:all: fonttools==4.62.1 brotli==1.2.0"
+      # 第九件（页面资产层）自 2026-12-07 起为纯 Rust 解码（woff2-patched＋ttf-parser，ADR-0029），
+      # 不再需要 fontTools／brotli；原安装步骤已删除（2026-12-15，Python 3.15 下无可用 wheel 亦不再相关）。
 
       # 备份归档自检需要 duckdb 库（不连本地库文件，仅内存库与临时 parquet）。
       # 版本取仓库运行时基线 2.0.1（唯一声明源 01-规则/脚本与命令/duckdb-version-baseline.txt）；
-      # 实测本机安装的 2.0.1 wheel 为 cp312-abi3，Python 3.14 runner 可装。
+      # 实测本机安装的 2.0.1 wheel 为 cp312-abi3，Python 3.15 runner 可装。
       - name: 安装备份自检依赖（duckdb==2.0.1）
         # --only-binary=:all: 满足 S8541；整行加引号，避免 YAML 把 “: ” 当映射分隔。
         run: "python -m pip install --disable-pip-version-check --only-binary=:all: duckdb==2.0.1"
 
       # Node 只服务于末步“Node 语法冒烟”（node --check），不承担包管理（包管理一律 bun）。
-      - name: 安装 Node 24
+      - name: 安装 Node 26
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
         with:
           node-version: "26"
@@ -215,7 +212,7 @@ jobs:
           fetch-depth: 1
 
       # 第五十件为 Python 门禁，作业内需有解释器；版本与 gates 作业一致。
-      - name: 安装 Python 3.14（供 unsafe 门禁）
+      - name: 安装 Python 3.15（供 unsafe 门禁）
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
           python-version: "3.15"
