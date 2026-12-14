@@ -1249,8 +1249,6 @@ fn check_d4(
             surname(r.get("author").map(|s| s.as_str()).unwrap_or("")),
             r.get("year").map(|s| s.as_str()).unwrap_or("").trim()
         );
-        let strong_dup = by_hash.get(&sha).map(|v| v.len() > 1).unwrap_or(false)
-            || by_tri.get(&tri_key).map(|v| v.len() > 1).unwrap_or(false);
         let doi = doi_norm(r.get("doi").map(|s| s.as_str()).unwrap_or(""));
         let url = norm_url(r.get("url").map(|s| s.as_str()).unwrap_or(""));
         let checks: Vec<(&str, Vec<String>, bool)> = vec![
@@ -1289,30 +1287,39 @@ fn check_d4(
             {
                 continue;
             }
-            if key == "source_url" && !strong_dup {
-                add(
-                    "D4",
-                    "WARN",
-                    format!(
-                        "ref{} source_url 与 {} 重合但 sha256／三元组不重合（系列丛书共享集合页 URL？须人工判读）",
-                        rid,
-                        others.iter().take(5).cloned().collect::<Vec<_>>().join(",")
-                    ),
-                    f,
-                );
-            } else {
-                add(
-                    "D4",
-                    "FAIL",
-                    format!(
-                        "ref{} 四键 {} 与 {} 重合且未在 reference_duplicates 登记",
-                        rid,
-                        key,
-                        others.iter().take(5).cloned().collect::<Vec<_>>().join(",")
-                    ),
-                    f,
-                );
+            if key == "source_url" {
+                // source_url 是弱键：同一集合页／发行页下常有多篇不同文献。
+                // 仅当与共享 URL 的对方也共享 sha256 或三元组（即确属同一作品）才判 FAIL，
+                // 否则只 WARN 待人工判读。避免「已登记的强重复对」连坐无关的 URL 共享。
+                let any_strong = others.iter().any(|o| {
+                    by_hash.get(&sha).map(|v| v.contains(o)).unwrap_or(false)
+                        || by_tri.get(&tri_key).map(|v| v.contains(o)).unwrap_or(false)
+                });
+                if !any_strong {
+                    add(
+                        "D4",
+                        "WARN",
+                        format!(
+                            "ref{} source_url 与 {} 重合但同一对不共享 sha256／三元组（集合页 URL？须人工判读）",
+                            rid,
+                            others.iter().take(5).cloned().collect::<Vec<_>>().join(",")
+                        ),
+                        f,
+                    );
+                    continue;
+                }
             }
+            add(
+                "D4",
+                "FAIL",
+                format!(
+                    "ref{} 四键 {} 与 {} 重合且未在 reference_duplicates 登记",
+                    rid,
+                    key,
+                    others.iter().take(5).cloned().collect::<Vec<_>>().join(",")
+                ),
+                f,
+            );
             let _ = is_strong;
         }
     }
