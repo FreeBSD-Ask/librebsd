@@ -1,0 +1,20 @@
+= FreeBSD Summer of Code 2013 Projects =
+
+FreeBSD is pleased to participate in [[SummerOfCode2013|Summer of Code 2013]]. This year, we had 15 student proposals accepted:
+
+||'''Student''' ||'''Proposal''' ||'''Mentor''' ||
+||BeiGuan (bguan@)||[[SummerOfCode2013/XENHVMGuest|XEN HVM Guest Support]]||JustinGibbs||
+||VsevolodStakhov (vsevolod@)||[[SummerOfCode2013/pkgSolver|PkgNG pluggable solver framework]]||BaptisteDaroussin||
+||NeerajRawat (neerajrawat@)||[[SummerOfCode2013/UpdatingFuse|FreeBSD FUSE]]||PedroGiffuni||
+||IoriYoneji (iori@)||[[SummerOfCode2013/bhyveSuspendResume|BHyVe suspend/resume feature]]||NeelNatu||
+||TakuyaAsada (syuu@)||[[SummerOfCode2013/bhyveUSBPassthrough|USB device passthrough support on BHyVe]]||EdwardTomaszNapierala||
+||JustinMuniz (jmuniz@)||[[SummerOfCode2013/pkgQtGtk|Qt and GTK+ Front Ends for PKGNG]]||EitanAdler||
+||ZhixiangYu (zcore@)||[[SummerOfCode2013/bhyveAHCI|AHCI device model in userspace for bhyve]]||AlexanderMotin||
+||OleksandrDudinskyi (oleksandr@)||[[SummerOfCode2013/VirtualBoxSharedFolders|VirtualBox shared folder support for FreeBSD guests]]||BernhardFroehlich||
+||MikeMa (mikema@)||[[SummerOfCode2013/GlusterFSport|Port GlusterFS to FreeBSD]]||SeanBruno||
+||[[Ambarisha]] (ambarisha@)||[[SummerOfCode2013/IntellegentDownloadManager|Intelligent Download manager service for the Ports Collection]]||XinLi||
+||MariuszZaborski (oshogbo@)||[[SummerOfCode2013/CapsicumFeatures|Write new features for Capsicum]]||PawelJakubDawidek||
+||MattWindsor (mattbw@)||[[SummerOfCode2013/pkgPackagekit|packagekit backend for pkgng]]||JulienLaffaye||
+||DanielPeyrolon (dpl@)||[[SummerOfCode2013/CapsicumVideoCodecs|Port data compression services and video codecs to Capsicum]]||BrooksDavis||
+||ChenchongQin (ccqin@)||[[SummerOfCode2013/80211RateControl80211nExtensions|net80211 rate control API - 802.11n extensions]]||AdrianChadd||
+||KonradWitaszczyk (def@)||[[SummerOfCode2013/UnattendedEncryptedCrashDumps|Unattended encrypted kernel crash dumps]]||GlebKurtsou||

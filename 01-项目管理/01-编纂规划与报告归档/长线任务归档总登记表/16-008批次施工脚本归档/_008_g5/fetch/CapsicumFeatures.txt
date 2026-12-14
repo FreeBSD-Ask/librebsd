@@ -1,0 +1,85 @@
+== New capsicum features ==
+
+ * Student: [[MariuszZaborski|Mariusz Zaborski]] (<<MailTo(oshogbo AT freebsd DOT org)>>)
+ * Mentor: [[PawelJakubDawidek|Pawel Dawidek]] (<<MailTo(pjd AT freebsd DOT org)>>)
+
+{{{#!wiki caution
+'''Work in progress'''
+
+This Wiki page is a work in progress and has yet to be reviewed and validated for accuracy.
+}}}
+
+<<TableOfContents(3)>>
+
+== Project Description: ==
+
+During this project I will write new features for Capsicum and I will also port ''fetch'' services to use Capsicum. New features in Capsicum will be:
+ * two new capability rights (CAP_SEND_RIGHTS and CAP_RECV_RIGHTS) for control sending and receive descriptors by Unix domain sockets.
+ * Implement new services for Casper daemon:
+      * system.unix - service provides connect and listen on Unix domain socket.
+      * system.udp  - service enabling connect, listen, sending and           receive UDP packages.
+ * close fetch(1) in capability mode.
+
+
+== Current Status ==
+
+||'''Item''' ||'''Status''' || '''SOURCE''' || '''Notes''' ||
+||<bgcolor="#ceffd6">Write two new capability rights ||<bgcolor="#ceffd6">COMPLETED - NOT COMMITED || [[http://p4web.freebsd.org/@md=d&cd=//depot/user/oshogbo/&c=SW5@//depot/user/oshogbo/capsicum_rights/?ac=83|//depot/user/oshogbo/capsicum_rights/...]] || [[http://lists.freebsd.org/pipermail/freebsd-net/2013-July/036050.html|Reason]], We also need discussion do we need so much change for such little thing ||
+||<bgcolor="#ff8080">Write system.unix ||<bgcolor="#ff8080">INCOMPLETE ||  || ||
+||<bgcolor="#ff8080">Write system.udp ||<bgcolor="#ff8080">INCOMPLETE ||  || ||
+||<bgcolor="#ff8080">Port fetch(1) application ||<bgcolor="#ff8080">INCOMPLETE ||  || ||
+||<bgcolor="#80ff80">Port rwhod(8) ||<bgcolor="#80ff80">COMPLETED - COMMITED || [[http://lists.freebsd.org/pipermail/svn-src-head/2013-July/049110.html|r252596]] [[http://lists.freebsd.org/pipermail/svn-src-head/2013-July/049112.html|r252598]] [[http://lists.freebsd.org/pipermail/svn-src-head/2013-July/049114.html|r252602]] [[http://lists.freebsd.org/pipermail/svn-src-head/2013-July/049115.html|r252603]] [[http://lists.freebsd.org/pipermail/svn-src-head/2013-July/049116.html|r252605]] [[http://lists.freebsd.org/pipermail/svn-src-head/2013-August/050567.html|r254480]] [[http://lists.freebsd.org/pipermail/svn-src-head/2013-August/050573.html|r254486]] [[http://lists.freebsd.org/pipermail/svn-src-head/2013-September/051274.html|r255227]] || ||
+||<bgcolor="#ffff80">Port bsdgrep(1) ||<bgcolor="#ffff80">PARTIAL COMPLETE ||[[http://p4web.freebsd.org/@md=d&cd=//depot/user/oshogbo/capsicum_rights2/usr.bin/&c=7yi@//depot/user/oshogbo/capsicum_rights2/usr.bin/grepc/?ac=83|//depot/user/oshogbo/capsicum_rights2/usr.bin/grepc/...]][[http://p4web.freebsd.org/@md=d&cd=//depot/user/oshogbo/capsicum_rights2/usr.bin/&c=7yi@//depot/user/oshogbo/capsicum_rights2/usr.bin/grepf/?ac=83 | //depot/user/oshogbo/capsicum_rights2/usr.bin/grepf/...]] || grepf - bsdgrep using fork technique. grepc - bsdgrep with casper. We still have problem with recursive open file with casper. We don't have service which provides such methods. ||
+||<bgcolor="#ceffd6">Make fts(3) capability friendly ||<bgcolor="#ceffd6">COMPLETED - NOT COMMITED || [[http://p4web.freebsd.org/@md=d&cd=//depot/user/oshogbo/capsicum/lib/libc/gen/&cdf=//depot/user/oshogbo/capsicum/lib/libc/gen/fts.c&c=z9x@//depot/user/oshogbo/capsicum/lib/libc/gen/fts.c?ac=64&rev1=13|/depot/user/oshogbo/capsicum/lib/libc/gen/fts.c]] || ||
+||<bgcolor="#ceffd6">Port wc(1) ||<bgcolor="#ceffd6">COMPLETED - NOT COMMITED ||[[http://p4web.freebsd.org/@md=d&cd=//depot/user/oshogbo/capsicum_rights2/usr.bin/wcc/&cdf=//depot/user/oshogbo/capsicum_rights2/usr.bin/wcc/wc.c&c=Z6s@//depot/user/oshogbo/capsicum_rights2/usr.bin/wcc/wc.c?ac=64&rev1=1|//depot/user/oshogbo/capsicum_rights2/usr.bin/wcc/wc.c]] || wcc (wc with casper) ||
+||<bgcolor="#ceffd6"> New function fdclose ||<bgcolor="#ceffd6">COMPLETED - NOT COMMITED || [[http://p4web.freebsd.org/@md=d&cd=//depot/user/oshogbo/&cdf=//depot/user/oshogbo/capsicum/lib/libc/stdio/fclose.c&c=Vfr@//depot/user/oshogbo/capsicum/lib/libc/stdio/fclose.c?ac=64&rev1=2|//depot/user/oshogbo/capsicum/lib/libc/stdio/fclose.c]]   [[http://p4web.freebsd.org/@md=d&cd=//depot/user/oshogbo/&cdf=//depot/user/oshogbo/capsicum/lib/libc/stdio/fclose.3&c=K8F@//depot/user/oshogbo/capsicum/lib/libc/stdio/fclose.3?ac=64&rev1=2|//depot/user/oshogbo/capsicum/lib/libc/stdio/fclose.3]] || Reson: code freeze ||
+||<bgcolor="#80ff80"> New function fdclosedir ||<bgcolor="#80ff80">COMPLETED || [[http://lists.freebsd.org/pipermail/svn-src-head/2013-August/050587.html|r254499]] || [[http://lists.freebsd.org/pipermail/freebsd-arch/2013-August/014688.html|Discussion]]||
+
+"COMPLETED - NOT COMMITED" - mens that these change was not commited to deadline (which was for this project 16 Sep 2013).
+
+== Deliverables ==
+
+ * First 3 weeks: Write two new capability rights
+ * Next 3 weeks: Write system.unix
+ * Next 3 weeks: Write system.udp 
+ * Next 2 weeks: Port fetch(1) application
+ * Next 1 weeks: Write documentation for new features and write recommendations how write extensions for Capsicum.
+
+== Repository ==
+ * [[http://p4web.freebsd.org/@md=d&cd=//depot/user/oshogbo/&c=6Kp@//depot/user/oshogbo/capsicum/?ac=83|//depot/user/oshogbo/capsicum/...]]
+ * [[http://p4web.freebsd.org/@md=d&cd=//depot/user/oshogbo/&c=SW5@//depot/user/oshogbo/capsicum_rights/?ac=83|//depot/user/oshogbo/capsicum_rights/...]]
+ * [[http://p4web.freebsd.org/@md=d&cd=//depot/user/oshogbo/&c=ZqV@//depot/user/oshogbo/capsicum_rights2/?ac=83|//depot/user/oshogbo/capsicum_rights2/...]]
+
+== Problems Encountered ==
+=== Capsicum relative and absolute path ===
+During porting the ''bsdgrep(1)'' I encountered some problems.
+First assumption of porting the ''bsdgrep(1)'' was that all file processing will be done in sandbox. Second assumption was that there will be two process. One will open files descriptor and send it using Unix domain socket to the second process. The second process will process the file and print result. This method is a little more safer because if somebody will give to ''bsdgrep(1)'' some prepared file that will be a exploit for the ''bsdgrep(1)'' he still don't have access to full root directory and know nothing about rest of files. Of course there is still some risks about that untrusted process but the threat is more smaller. Also the first assumption implies that the ''-f'' or ''--file'' will be also processed in the sandbox. The problem is that if we ''fork(2)'' before parsing arguments program must serve a lot of data using Unix domain sockets (all patterns and flags) which will very complicate the program, so we decided to not processing the given arguments using two process. Those assumption also force us to enter the capability mode as fast as we can (even before the argument parsing step). In the capability mode you can't make any ''open(2)'', you can only make ''openat(2)''. This force us to open root directory before enter capability mode. Here start the problems. In capability mode we can't give absolute path even if our given file descriptor is pointing to the root. This isn't big problem we even was able to solve it simply skip the first char of absolute path '/'. Then we enter the second problem which are relative path. We only opened the root directory so we have two options:
+ 1. Open also current working directory (CWD)
+ 2. Try to translate all of given relative path to absolute path
+I decided to try the second way. In C library is very useful function called ''realpath(3)''. The problem with it was that she use ''getcwd(3)'' and ''lstat(2)'' (yes, as you predict those function are forbidden in capability mode). So I change a little of it to be a more sandbox friendly (the result you can see here: [[http://p4web.freebsd.org/@md=d&cd=//depot/user/oshogbo/capsicum/usr.bin/grep/&cdf=//depot/user/oshogbo/capsicum/usr.bin/grep/file.c&c=DGw@//depot/user/oshogbo/capsicum/usr.bin/grep/file.c?ac=64&rev1=4|safe_realpath function]]. The problem was resolved by add the root file descriptor and the cwd we simply use the cwd instead of the ''getcwd(3)'' and we do ''fstatat(2)'' with the root file descriptor as argument. With the ''fts_openat'' its looks to work fine. Unfortunate this isn't true. Firstly we break a API all of ours path are printed as absolute paths. In original ''bsdgrep(3)'' we got path depended of the given argument, here we got always absolute path. This we could solve for example using structure with current name and flag which describe is the path was relative or absolute and write another function which will translate absolute path to the relative path using given cwd. The second and the bigger problem are the symlinks. We can open only symlinks that show to the files in the current or sub directory we can't open the are upon (start with ..) or are the shows to absolute path (start with /). 
+This is also on this day (06 Aug 2013) problem also with my version of ''fts(3)''. We could try to do ''readlink'' and then translate it to the absolute path and then open it with the root directory. As you can see all those thinks start be a little bit complicate. For now we decided to suspend the full ''bsdrep(3)'' and sandbox only the parsing part. It is the chance we will go one step further and create ''fts(3)'' which will do all those thinks.
+
+== Links ==
+=== Perforce ===
+ * [[http://www.freebsd.org/doc/en/articles/p4-primer/|Perforce documentation in FreeBSD]]
+
+=== Capsicum ===
+ * [[http://www.cl.cam.ac.uk/research/security/capsicum/|Capsicum official webpage]]
+ * [[http://www.cl.cam.ac.uk/~jra40/publications/2010/USENIXSEC-capsicum.pdf|Very good paper about Capsicum]]
+ * [[http://www.youtube.com/watch?v=raNx9L4VH2k|[Video] Basic lecture about Capsicum]]
+ * [[http://www.youtube.com/watch?v=EGX2I31OhBE|[Video] Object Capabilities for Security]]
+
+=== Weekly status report ===
+ * [[http://lists.freebsd.org/pipermail/soc-status/2013-July/000649.html|Weekly Status #1]]
+ * [[http://lists.freebsd.org/pipermail/soc-status/2013-July/000655.html|Weekly Status #2]]
+ * [[http://lists.freebsd.org/pipermail/soc-status/2013-July/000667.html|Weekly Status #3]]
+ * [[http://lists.freebsd.org/pipermail/soc-status/2013-July/000680.html|Weekly Status #4]]
+ * [[http://lists.freebsd.org/pipermail/soc-status/2013-July/000691.html|Weekly Status #5]]
+ * [[http://lists.freebsd.org/pipermail/soc-status/2013-August/000701.html|Weekly Status #6]]
+ * [[http://lists.freebsd.org/pipermail/soc-status/2013-August/000708.html|Weekly Status #7]]
+ * [[http://lists.freebsd.org/pipermail/soc-status/2013-August/000715.html|Weekly Status #8]]
+ * [[http://lists.freebsd.org/pipermail/soc-status/2013-September/000730.html|Weekly Status #9 and #10]]
+ * [[http://lists.freebsd.org/pipermail/soc-status/2013-September/000739.html|Weekly Status #11]]
+
+=== My blog post related to GSoC ===
+ * [[http://oshogbo.vexillium.org/news/28/|FreeBSD diskless on VirtualBox]]

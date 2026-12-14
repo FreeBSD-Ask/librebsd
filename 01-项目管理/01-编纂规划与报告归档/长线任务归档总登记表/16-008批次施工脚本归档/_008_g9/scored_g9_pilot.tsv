@@ -1,0 +1,41 @@
+claim_id	stratum	vol	target_uid	match_score	t	e	a	f	p	l	q20	verdict	reason_code	best_subsec	evidence_level	claim_status	claim_text
+CL-15-119	pool	67	V-067	0.8	5	2	2	2	3	4	61	NEEDS_EVIDENCE	REPAIR_PROVENANCE		L1	rejected	据〔USENIX Security 密码学小组讨论〕讲者口述：三人开场各亮观点。Dan Bernstein 以攻击者口吻反讽：现状是“密码学偶尔还能给攻击者添点麻烦，这是个问题”，真正要争取的是“保证密码学永远碍不了事”〔02:01〕；手法之一是把有天分的学生引去做 indistinguishability obfuscation、全同态加密、leakage resilience 这类与真实用户安全无关的“高级”方向〔03:29〕；手法之二是怂恿圈内卷攻击性能——“你花一小时 CPU 破了它？能不能优化到半小时？”——能发论文、能养活密码学家，却不会让系统更安全〔05:11〕；手法之三是算法敏捷这类 35 层旋钮，把系统复杂到必然有人配错。Matt Blaze 接着自嘲 1990 年代：他所能想到的唯一巨型政府阴谋，是让整个安全社区把精力耗在为 PGP 出口管制而战，“1999 年我们赢了，但已经无所谓——所有人都精疲力尽，没力气再造任何东西”〔08:49〕，甚至说“要得到安全保证，最好的办法就是把台上这几位全部开除”〔10:55〕。Tanja Lange 给出建设性回应：标准正是挡住好东西的最后手段〔11:21〕；她与 Bernstein、Peter Schwabe 合写的 NaCl 库走极简路线——crypto_box 对外只有一个调用，内部完成 DH 交换、前向保密、对称加密与认证〔12:57〕，所有函数对密钥与消息保持常量时间以抵御时序侧信道〔14:57〕——“密码学能帮你，但要以干净的盒子帮你，而不是一堆令人困惑的选项”。
+CL-15-129	pool	67	SS-0016265	0.8	5	2	2	2	3	5	63	NEEDS_EVIDENCE	REPAIR_PROVENANCE	SS-0016265	L1	rejected	据〔USENIX ATC 邀请报告〕讲者口述：对付 SQL 注入的思路是把问题反过来：注入源于查询对不可信输入的数据流依赖，那么只要保证被执行的查询纯粹由“应用可控字符串——程序里的字面量与常量——拼接而成”，注入在定义上就不可能发生；实现简单得出奇：一个包着字符串、只暴露 append 方法的 builder，文档约定只准传编译期常量表达式；但经验是“开发者不读文档”，几个月内必然出现违约调用——他自嘲这类轶事一大把，于是团队把约束做进编译链——基于 error-prone 框架写了一个极简静态检查器，内置于标准工具链、每次编译 Java 都会运行，违约代码直接编译报错；迁移示例取自照片分享应用里按评分筛选相册的动态查询：刻意保留“按条件拼接子句”这类控制流依赖的常见模式，让旧代码几乎原样把加号拼接换成 append，而那行拼接外部输入的语句从此编不过，等于把“始终用绑定参数”的最佳实践变成了强制〔10:03〕〔11:37〕〔12:36〕。
+CL-15-235	V-040	40	V-040	0.9	5	2	4	2	3	3	65	UNDECIDED	SPLIT_TARGET		L1	supported	据〔会议不详〕讲者口述：讲者开场提到 NetBSD since 1993 这一历史脉络，并预告随后一小时内的议程安排。
+CL-15-2659	V-040	40	V-040	0.9	5	2	4	2	3	3	65	UNDECIDED	SPLIT_TARGET		L1	supported	据〔Maciej Grochowski〕讲者口述：NetBSD 社区的质量保证工作始于数年前安全研究者接连报出多个 bug，其中约 8080 个 netbsd 的 bug 被很快修掉，但社区由此开始思考这样的小社区要如何让质量可扩展。
+CL-15-2819	V-040	40	V-040	0.9	5	2	4	2	3	3	65	UNDECIDED	SPLIT_TARGET		L1	supported	据〔Porting Valgrind to NetBSD and OpenBSD（Masao Uebayashi，EuroBSDCon 2014）讲者口述：讲者自述来自日本、自营公司（转写作 ESD，疑为 BSD 一类）做开发。
+CL-15-3239	V-040	40	V-040	0.9	5	2	4	2	3	4	67	NEEDS_EVIDENCE	REPAIR_PROVENANCE		L1	supported	据〔P06B: Maintain the NetBSD Base System Using pkg Tools - Yuuki Enomoto 讲者口述：转写音作 compulsory packages 的空包及同类条目，实为 set 文件中对已不属于系统的遗留文件的标记，供 postinstall 清理安装之用，并非真正意义上的包。
+CL-2-00139	pool	67	V-067	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	1994年底;login:书评指出，当时互联网入门书大量涌现且质量参差，其中USENET历史书写普遍失准（将Ellis误作'Elliott'、遗漏Bellovin及B News开发者群体），USENIX一手刊物以当事人身份予以纠正，并确认Lesk创UUCP、UUNET或源称SEISMO等细节。
+CL-21-00999	pool	72	SS-0018083	0.7	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0018083	L1	supported	Plauger 决定在 Standard C 专栏停止显示版权声明，同时声明代码的版权法律状态不变。
+CL-21-01279	pool	9	V-009	0.8	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L2	supported	加州伯克利学生JoshuaCoates等人在1.18秒内完成Datamation百万记录排序，打破世界纪录。
+CL-RM-004001	V-040	40	V-040	0.9	5	3	4	2	5	3	74	UNDECIDED	SPLIT_TARGET		L5	supported	OpenBSD src 仓库可溯的最早 commit 为 1995-10-18 08:37:01Z（deraadt，df930be708d50e9715f173caa26ffe1b7599b157），为 OpenBSD 从 NetBSD 分叉后 CVS 历史的数据库可溯起点（bsd_commits.db 查询一手核验）
+CL-RM-016115	V-040	40	SS-0008731	0.9	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0008731	L3	supported	David Young 在 pktqueue 讨论中支持 Mindaugas 的信息隐藏做法：认为开发者在能力、守规与对抽象层次的敏感度上并不齐一，把结构置于实现文件内以防随意穿透抽象是务实之举而非对同侪的侮辱，并附「在 NetBSD 我们都高于平均水平」的调侃脚注
+CL-RM-018149	pool	67	V-067	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	3rd USENIX Graphics Workshop 修订通知（Lou Katz）：Monterey 86 日程补全（新增 Sun NeWS 演示等）——1990 图形工作坊定稿路径
+CL-RM-023769	pool	72	V-072	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Ellison 斥保领先论为掩饰（忆公司由盛转衰与 IP 诉讼潮）
+CL-RM-027179	pool	9	V-009	0.8	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L3	supported	指 UNiPLUS 实为 System III 加移植的伯克利用户程序
+CL-RM-028649	pool	19	SS-0003984	0.6	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0003984	L3	supported	Simon Patience 指出对方把 ps 选项写错并称 OSF/1 可同时支持两种写法
+CL-RM-055347	V-040	40	SS-0008629	0.9	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0008629	L3	supported	Chris Demetriou 发布 960913 NetBSD/Alpha 发行镜像，取自 1.2 发行分支，AlphaStation 500 已能启动
+CL-RM-069259	pool	19	SS-0003984	0.6	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0003984	L3	supported	Ross Harvey 澄清 Multia 可用 OSF/1 或 OpenVMS 固件而非仅 NT，但 OSF/1 固件表现不佳
+CL-RM-092259	pool	67	V-067	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Eirik Seim 补充 altq 学习资料链接，包括索尼与 UCL 的 CBQ 论文及 USENIX 文章
+CL-RM-100479	pool	72	V-072	0.7	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	作者引 AT&T 受版权约束的 subr_rmap.c 说明零值仅用于标记表项结束而非针对交换区，并给出 rminit 从 1 起算再减 1 的惯用法
+CL-RM-126609	pool	72	V-072	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Kris Kennaway 回应软件专利抗议提议，反问由谁出资，表明项目无力承担此类宣传开支
+CL-RM-144899	V-040	40	SS-0008286	0.9	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0008286	L3	supported	Jason Thorpe 给出 NetBSD 包路径：设备中断、协议输入队列、软中断、ip_input，再经 PFIL_HOOKS 到 fr_check
+CL-RM-190600	V-040	40	V-040	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	peter eisch 自述该网卡补丁在 netbsd-5-0 上应用不佳，主要因缺少 cevents.h，他打算拉起 current 重打并测试
+CL-RM-191594	V-040	40	SS-0008286	0.9	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0008286	L4	supported	bsh 报告在 NetBSD/amd64 上华硕 P6T 固件 RAID 被 ataraid(4) 识别为 Intel MatrixRAID，访问卷致内核挂起
+CL-RM-237239	pool	19	V-019	0.6	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	Jewell 报告 250GB Maxtor USB 与 Firewire 磁盘预装 FAT32，挂载返回 EINVAL，并引 msdosfs 源码
+CL-RM-253207	V-040	40	V-040	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	netbsd-6 i386 构建 lang/llvm 报 undefined reference to free
+CL-RM-265756	V-040	40	SS-0008286	0.9	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0008286	L3	supported	uwe 就 Xorg 在 NetBSD 10.0 配串口控制台失败的原因与补丁方案作出回应
+CL-RM-267172	V-040	40	V-040	0.9	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	Manuel Bouyer 报告 NetBSD 镜像机因 lockmgr 释放未加锁锁 panic，回栈自 layer_unlock 上溯至 namei
+CL-RM-280684	V-040	40	V-040	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Christos Zoulas 追问若改用单进程多 LWP 模型，NetBSD 的调度器能否正确运行，以及会引发哪些问题
+CL-RM-300106	V-040	40	SS-0008286	0.9	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0008286	L4	supported	Matt Thomas 指出 OMAP 具备 FCSE 但对 NetBSD 无用,因其把每个进程限制在 64MB 即 25 位地址空间
+CL-RM-313673	V-040	40	V-040	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Matthew Mondor自我更正关于netbsd-5 modload只支持LKM的发言并讨论引导加载器加载kmod模块情况
+CL-RM-350679	pool	72	V-072	0.7	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	发帖人指出Windows一词在计算机语境下已被微软注册商标，因此官方文档与手册中刻意回避该说法
+CL-RM-356302	V-040	40	SS-0008286	0.9	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0008286	L4	supported	发帖人调试biossmap发现调用v86int后eax不等于SMAP标记导致循环退出，且NetBSD 3.1 amd64同机可正常启动
+CL-RM-367479	pool	72	SS-0018066	0.7	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0018066	L4	supported	Guido Falsi 补充说明他已在 XFCE 4.16 加上补丁后工作正常，并找到组合键列表在 /usr/local/lib/X11/locale/en_US.UTF-8/Compose，其中 <compose> o c 等版权符号可用
+CL-RM-381899	pool	19	V-019	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0004002	L3	supported	正开发 msdosfs 替代，含 VFAT12/16 暂不含 VFAT32，称将随 RSN 发布
+CL-RM-476529	pool	19	V-019	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Brad Tilley 提交 pfctl_osfp.c 拼写修正补丁，将 ouf 改为 out
+CL-RM-493759	pool	72	SS-0018084	0.7	4	2	4	2	4	5	66	NEEDS_EVIDENCE	COMPLETE_CITATION	SS-0018084	L2	supported	早期贝尔专利到期后独立电话公司迅速涌现（互济型为著）——专利丛到期即垄断松动，为后续受管制垄断的论证提供反例面。
+CL-RM-493868	V-040	40	V-040	0.9	5	2	4	2	4	3	67	UNDECIDED	SPLIT_TARGET		L2	supported	全职工作使 Jolitz 无法跟进缺陷修复，数月内 NetBSD 组形成，更新中断的时点由此标定。
+CL-RM-497509	pool	72	V-072	0.7	4	2	4	2	3	4	62	NEEDS_EVIDENCE	REPAIR_PROVENANCE		L3	supported	XigmaNAS 官方 wiki 载更名链条：项目 2005 年以 FreeNAS 之名开发、2011 年因 iXsystems 取得 FreeNAS 商标而避让改称 NAS4Free、2018 年获法定注册名 XigmaNAS——承接旧代的分支来历为官方自述。
+CL-RM-497642	V-040	40	V-040	0.9	5	2	4	2	4	4	69	NEEDS_EVIDENCE	COMPLETE_CITATION		L3	supported	TNF 页载董事会成员由 NetBSD 开发者社群依董事会选举程序选出。
+CL-RM-497751	V-040	40	V-040	0.9	5	2	4	2	3	3	65	UNDECIDED	SPLIT_TARGET		L2	supported	APNIC 回顾载 OpenBSD 分叉自 NetBSD 代码库（1995-10）。

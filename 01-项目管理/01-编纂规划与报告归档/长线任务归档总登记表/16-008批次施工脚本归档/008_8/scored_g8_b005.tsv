@@ -1,0 +1,1054 @@
+claim_id	stratum	vol	target_uid	match_score	t	e	a	f	p	l	q20	verdict	reason_code	best_subsec	evidence_level	claim_status	claim_text
+CL-1-00128	pool	6	V-006	0.8	5	4	4	2	5	3	79	UNDECIDED	SPLIT_TARGET		L3	supported	该记录为1987年3月;login:目录页（形态toc），正文为OCR噪声，无实质内容。但页面尾部附带'WEIRDNIX Competition'栏目片段，记录Paul Gootherts（HP）与Michael Gersten对POSIX标准中sleep()/read()/write()定义缺陷的批评。此为USENIX社区对早期标准化进程（POSIX 1003.1）技术异议的一手当事人文本，具R8经验价值与R4多方声音，可作标准化争议脉络的边缘证据，但本条主体为目录噪声，单独不入。
+CL-1-00218	pool	33	V-033	0.7	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	1992 年初，POSIX.13 实时 profile 工作组主张将 POSIX.1 进一步选项化（文件系统、进程控制等可分别调用），遭 POSIX.1 成员以'POSIX.1 是最小集、不可子集化'及'POSIX'命名神圣性为由强烈反对；当事人指出标准无法约束营销部门对'POSIX'一词的市场滥用，且各 profile 工作组（超算、事务处理、实时、多处理等）正持续冲击 POSIX.1 的完整性。
+CL-1-00278	pool	6	V-006	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	1994 年 UniForum 会议首次提供由 USENIX 协会与 SAGE（系统管理员公会）联合赞助的研讨班，其中安全研讨班聚焦 X Window 系统的风险、认证机制（xhost、MIT magic cookies、Secure RPC、Kerberos）及厂商安全增强方案。
+CL-1-00378	pool	6	SS-0000925	0.8	5	4	4	2	5	5	83	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0000925	L4	supported	1977年11月，USENIX编辑Mel Ferentz宣布组织运作分散于多机构：编辑事务迁至洛克菲勒大学（该校并出任财务代理，统一接收磁带、订阅等款项），邮件列表保留于布鲁克林学院，排版与软件磁带分发仍在CUNY ACC进行。
+CL-1-00398	pool	6	V-006	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	1996年USENIX会议上，斯坦福法学院Carey Heckman警告：政府官僚监管、大公司以规模设定难以逆转的事实标准（如1980年代某公司操作系统设计决策长期制约PC软件发展），以及社区碎片化（'Mad Max'式场景）正威胁网络的开放发展，呼吁建立公平的网络治理规则与程序。
+CL-14-018	pool	58	V-058	0.85	5	3	4	2	4	4	74	NEEDS_EVIDENCE	COMPLETE_CITATION	SS-0013186	L2	supported	参考文献全文数据库收录《1983 Apple v Franklin 714F2d1240》（unknown，1983），作为本章主题的候选史料。
+CL-15-138	pool	6	V-006	0.8	5	2	2	2	3	4	61	NEEDS_EVIDENCE	REPAIR_PROVENANCE		L1	rejected	据〔USENIX LISA 大会演讲·监控指标设计〕讲者口述：同一套标签方法接着用于 CPU 与网络 IO：追踪“主机 12 上 CPU 3 消耗的用户态时间”本身就是一个有意义的指标，多数时候按整机汇总所有核心即可，除非要排查特定异常〔42:50〕。他举例说明细粒度维度的价值：一台 12 核机器整体利用率 33% 看似健康，但若其上钉死着一台 4 个 vCPU 全部跑满 100% 的虚拟机、外加两台空闲虚拟机，不按核心拆分数据就无从判断这算不算故障〔43:24〕。网络 IO 则需引入物理/虚拟接口标签：虚拟网卡利用率仅 10% 却丢包严重，而其背后承载它的裸金属接口可能已被同主机其他虚拟接口推到 100%〔44:26〕。难点在存储层：“very few storage layers can handle arbitrary labels on your time series”，好消息是 OpenTSDB 做到了；在大机队上做运维响应必须 “delay as long as possible the time that you're finally sshing in”，目标是从仪表盘直接定位到具体轴脊、网卡或交换机端口，而不是“在数据中心里走来走去闻烟味”〔45:12〕。他再区分两类受众：云管理员关心整机余量以便迁移与 shed load；应用管理员则给指标挂上进程名与 PID——同一名字的四十多个线程里只有一个跑满 CPU，便可推断有个 “wonky thread”、问题大概出在查询分发上〔49:11〕。方法论总结为 “aggressively label your individual time series to the maximum granular detail”，并按“故障方式清单”反向设计指标；他还提醒主机健康与应用健康所需的指标未必相同，甚至分属两个团队〔52:04〕。
+CL-15-148	pool	6	V-006	0.8	5	2	2	2	3	3	59	UNDECIDED	SPLIT_TARGET		L1	rejected	据〔USENIX Security 安全研讨会演讲〕讲者口述：第三优先级“持续监控”有双重含义：一是随时度量自身安全水位——多少漏洞未修补、多少系统配置偏离标准基线〔14:23〕；二是激励，常被忽略：做得最好的机构把仪表盘与“成绩单”一路下发到系统管理员层级，让他清晨进办公室就知道最该打的正是那个已被在野利用的漏洞补丁〔14:45〕；系统所有者之间用计分卡制造友好竞争，掉队者会先收到信函、然后是电话、再到管理层“越来越不愉快的动作”〔15:56〕。国际参与方面，美中在约半年前开始日益公开地交涉，并在战略与经济对话下组建网络工作组、于 7 月首次举行〔20:09〕；美方力推的核心准则是区分经济间谍与传统间谍——政府窃取他国政府军事机密属古老行当，而政府替本国企业窃取他国企业商业秘密“绝大多数国家都认为不可接受”〔20:26〕；对俄刚谈成一组信任建立措施，包括网络安全事件热线“red phone”〔21:27〕。事件响应上，去年首次国家级网络演习检验了政府、私营部门与州地政府协同，虽被吐槽场景不真实，但演习就是要发现坏消息，随后花了一年整改；金融业承受近一年的持续 DDoS 也提供了实战练兵：起初清洗数千个攻击 IP 交给 ISP 要花两周、IP 早已失效〔24:47〕，如今压缩到分钟或小时级〔25:16〕；最后的“塑造未来”押注 DNSSEC 等协议、安全人才与天生更难被攻破的系统研究〔26:32〕。
+CL-15-1718	pool	57	V-057	0.6	4	2	4	2	3	4	62	NEEDS_EVIDENCE	REPAIR_PROVENANCE		L1	supported	据〔Rob Norris 在“Why fsync() on OpenZFS can't fail”报告〕讲者口述：各分支在页缓存标志上的差异根源于同一份祖先代码——他说这很有意思，因为这允许他在各台同源地只查一次：行为定义在那个释放页函数里。
+CL-15-208	pool	71	V-071	0.8	5	2	2	2	3	4	61	NEEDS_EVIDENCE	REPAIR_PROVENANCE		L1	rejected	据〔会议不详〕讲者口述：覆盖路由、移动性与多租户：在交换机与 hypervisor 上运行 OSPF 并按 POD 划分路由区域，链路状态库规模合理，ECMP 可基于 VM 地址负载均衡，广播被视为 legacy 需显式申请可广播前缀；移动性借用 Proxy Mobile IP 的 MAG/LMA 机制并以 GRE 隧道支持跨数据中心；多租户以 hypervisor 侧防火墙防 IP 欺骗并校验租户标签；末尾附 IPv6 地址管理地址层次性等现场问答。
+CL-15-3068	pool	33	V-033	0.8	5	2	4	2	3	4	67	NEEDS_EVIDENCE	REPAIR_PROVENANCE		L1	supported	据〔Storage Configurator（Steven Umbehocker，OpenZFS 开发者峰会）〕讲者口述：讲者计划将该工具开源并放到 GitHub；当时尚未发布，因自认代码不够整洁，正在重构后再公开。
+CL-15-3278	pool	33	V-033	0.8	5	2	4	2	3	4	67	NEEDS_EVIDENCE	REPAIR_PROVENANCE		L1	supported	据〔会议不详〕讲者口述：NetSurf 是一个小而简单的网页浏览器，主要以 C89（转写作 C eighty nine）写成——这一点适合 Plan 9——另用少量 C99 特性与若干处 GCC 扩展；它开源、GPLv2，自带渲染引擎。
+CL-15-3348	pool	57	V-057	0.6	4	2	4	2	3	3	60	UNDECIDED	SPLIT_TARGET		L1	supported	据〔会议不详〕讲者口述：讲者称该问题曾被禁运约六个月；其分析表明要缓解 Inception，需在特权级提升时刷新整个分支预测器状态，但代价极高。
+CL-15-728	pool	33	V-033	0.7	4	2	4	2	3	4	62	NEEDS_EVIDENCE	REPAIR_PROVENANCE		L1	supported	据〔来源不详〕讲者口述：决定不实现 POSIX ACL，改以 NFSv4（转述称其与 Windows ACL 高度相似）以及 ZFS 等保持一致。
+CL-16-00058	pool	33	V-033	0.7	4	4	4	2	5	3	74	UNDECIDED	SPLIT_TARGET		L4	supported	1995年4月PASC投票将Sponsor Executive Committee规模减半，影响所有存续的POSIX工作组；1995年7月Nashua会议上POSIX.2b draft 11完成仅变更项的再投票并送交ISO，POSIX.4工作组因PASC重组而解散重组，且POSIX.2长期缺乏I18N专家，拟提出新PAR。
+CL-16-00078	pool	6	V-006	0.8	5	4	4	2	5	4	81	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	1986年11月，IEEE P1003 委员会经 USENIX ;login: 发起'POSIX 试用标准误读竞赛'，征集完全符合 P1003.1 试用标准文本却违背其直觉意图的实现描述，以'破坏性测试'方式发现并修正标准缺陷，获奖者载入最终版标准致谢，奖品含 HP 捐赠的计算器，结果于1986年1月 USENIX/UniForum 公布。
+CL-17-008	pool	58	V-058	0.85	5	3	4	2	4	4	74	NEEDS_EVIDENCE	COMPLETE_CITATION	SS-0013186	L2	supported	参考文献全文数据库收录《1983 Apple v Franklin 714F2d1240》（unknown，1983），作为本章主题的候选史料。
+CL-2-00068	pool	33	V-033	0.7	4	4	4	2	5	4	76	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0005987	L4	supported	1989 年 10 月布鲁塞尔 IEEE 1003.0 会议上，POSIX Guide 草案获一致同意重组；工作组面临人力向新标准（如窗口标准 1201）分流导致的'努力稀释'，网络、图形、窗口领域一度无人负责；OSF 虽为 X/Open 成员仍刻意保持距离以维持自身身份。
+CL-2-00078	pool	11	V-011	0.9	5	4	4	2	5	3	79	UNDECIDED	SPLIT_TARGET		L4	supported	1991 年 11 月 USENIX 于 Monterey 举办首届扩大的 Mach Symposium；此时 Mach 已由 DARPA 资助开发，Encore、NeXT、BBN、mt Xinu 商业发行，OSF 选定 Mach 作为 OSF/1 基础，Mach 3.0（纯微内核加多服务器）性能开始接近或超过 Mach 2.5，CMU 之外的研究者已将其用作项目基础。
+CL-2-00088	pool	11	SS-0001996	0.8	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0001996	L4	supported	1992年前后，NIST 以 FIPS 151-1 强制采纳 POSIX.1 以服务美国政府采购，X/Open 则在 XPG 中逐步以 POSIX 接口取代 SVID 定义；作者指出 POSIX、ISO 与厂商资助的行业联盟并行推进标准，导致混乱加剧，并将行业联盟定性为'隔了一层的厂商'。
+CL-2-00108	pool	33	V-033	0.7	4	4	4	2	5	4	76	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0006044	L4	supported	1992 年 10 月乌得勒支会议上，POSIX.0 选票回收率 85%，其中 30 张反对票、约 1127 条意见，争议集中于 profiles、参考模型与公开规范；工作组以'利益相关方'身份吸纳非选票组成员意见，并计划 1993 年 1 月后 7-10 天内完成选票解决。
+CL-2-00128	pool	33	V-033	0.7	4	4	4	2	5	4	76	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	1994 年 4 月，POSIX 'Fault Management Study Group'（后更名 SRASS）在 Lake Tahoe 会议上提交的 PAR 因范围被过度压缩未获发起委员会通过，组内容错派占多数并要求与可服务性议题平衡，IBM AIX 文档被定为可服务性部分的基线文档，修订版 PAR 拟于 7 月重提。
+CL-2-00158	pool	6	V-006	0.8	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	1994年USENIX SAGE栏目讨论系统管理员的组织支持模式：集中支持负责一致性与深度专业问题，本地支持负责本地适配与用户服务；核心争议在于本地系统管理员应隶属中央组织还是所支持的本地团队，两种安排各有管理与政治代价。
+CL-2-00168	pool	6	V-006	0.8	5	4	4	2	5	4	81	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	1995 年 USENIX 会议报道显示：AFS 部署者以每年约 50GB 速度扩容并借 Multi-resident AFS 实现'近似无限配额'；Miller 与 Katz 提出 RAMA，用伪随机哈希将文件块分配到大规模并行处理机各处理器的本地磁盘以平衡 I/O 负载；Schneier 在受邀报告中主张'隐蔽无安全'，推荐选用经公开审查的算法（DES、RC2、RC4、IDEA 等）。
+CL-2-00178	pool	33	V-033	0.7	4	4	4	2	5	4	76	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	1995年前后，OSF的ANDF技术（含由POSIX 1003.1文本直接生成的TICL一致性测试技术）接近整体进入公有领域，业界曾讨论将其定为X/Open或IEEE标准，但面临'用户受益最大却不主动要求'的先有鸡还是先有蛋采纳困境；同期IEEE SCC33、ANSI IISP、CSPP与XIWT等组织构成NII/GII信息基础设施标准化的多方格局。
+CL-2-00198	pool	6	V-006	0.8	5	4	4	2	5	4	81	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	1995 年 7 月 USENIX 举办首届电子商务研讨会（94 名受邀者，主席 Dan Geer），主题演讲人 Citibank 的 Daniel Schutzer 指出电子商务将重塑生产者—消费者价值链，并强调支付系统互操作性、隐私与知识产权保护是商业化基础设施的关键议题，反映 1990 年代中期 USENIX 社区对互联网商业化的紧迫感。
+CL-2-00218	pool	6	V-006	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	1995 年 Pentium FDIV 缺陷事件中，Intel 在 1994 年夏发现浮点除法缺陷后选择隐瞒并继续出货约 200-400 万枚缺陷芯片；Intel 与 IBM 对普通用户遭遇该缺陷频率的估计相差约 40 万倍（每 27000 年 vs 每 24 天）。USENIX 主席 Steve Johnson 当时指出，静默发生且厂商隐瞒是引发舆论风暴的关键，此类错误对最终程序的影响无法泛化、可能是灾难性的。
+CL-2-00238	pool	6	SS-0000885	0.8	5	4	4	2	5	5	83	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0000885	L4	supported	1995 年 SAGE（USENIX 系统管理专业组）已形成独立社群建制：举办 LISA '95 会议并设厂商展示，颁发第三届杰出成就奖，此前获奖者包括 LISA 会议早期组织者 Max Vasilatos、Rob Kolstad（1993）及 Perl 作者 Larry Wall（1994）。
+CL-2-00268	pool	6	V-006	0.8	5	4	4	2	5	4	81	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	1996年USENIX SAGE专栏记录：在无预算、无法启用C2审计的约束下，系统管理员以公开软件tcp_wrappers（tcpd，配合/etc/hosts.allow与/etc/hosts.deny）实现telnet/rlogin/rsh/finger等服务的访问控制、连接监测与root权限收紧，反映公开安全工具在1990年代中期生产系统中的实际部署方式。
+CL-2-00328	pool	33	V-033	0.7	4	4	4	2	5	3	74	UNDECIDED	SPLIT_TARGET		L4	supported	1996年POSIX标准化流程由志愿者个人（而非公司）驱动，要求展示既有实践（'standardization by invention'被排除）、经开放投票并达75%赞成率方可通过；其参与成本（约1万美元/年）远低于X/Open（约100万美元/年），低投入导致公司投入不足、标准产出缓慢。
+CL-2-00408	pool	33	V-033	0.7	4	4	4	2	5	4	76	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	1998年4月，负责POSIX标准的ISO/IEC JTC1/SC22/WG15庆祝成立十周年；该文指出若POSIX无国际标准地位，其效力与'开放系统'一词的分量将大打折扣，操作系统接口标准主要由Open Group、IEEE PASC与WG15三处制定。
+CL-2-00438	pool	6	V-006	0.8	5	4	4	2	5	4	81	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	1999年8月;login:刊载的SAGE专栏显示，USENIX系统管理员社群公开讨论网络管制立法可能使sysadmin承担法律责任的风险，并就SAGE是否应扩展倡导职能、资源来源与组织变革展开内部辩论，反映一线从业者社群在1990年代末主动介入公共政策议题的意识。
+CL-2-00468	pool	6	V-006	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	1999 年初，USENIX 旗下 SAGE 组织公开提出从培养个体系统管理员转向为整个行业设定目标：提高站点安全基线使'随意入侵'失去吸引力、建立可信赖的求助机构、制定'最低执业标准'准则，并警惕以利润为中心的外部组织对系统管理职业化的主导。
+CL-2-00518	pool	6	V-006	0.8	5	4	4	2	5	4	81	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	2000年前后，USENIX 下属 SAGE 组织开展了系统管理员职业分析项目，由认证子委员会主持，1999年完成基础调查并计划每一至两年更新，Microsoft Research、O'Reilly 等多家公司参与，成员通过 sage-cert@usenix.org 等渠道参与评议。
+CL-2-00548	pool	6	V-006	0.8	5	4	4	2	5	4	81	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	2000 年 USENIX 年会'数字经济'专题组集中讨论了知识产权法在数字环境中的扩张：域名抢注立法、数据库内容保护、UCITA 许可法与商业方法专利等新立法被指出将对计算机、自由与隐私产生实质影响，与会者呼吁立法应回应技术现实而非沿用旧规则。
+CL-2-00558	pool	6	V-006	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	2000 年前后国际化标准制定中，欧洲 ISO 开放标准路线（基于 POSIX 的 locale 与文化登记标准 ISO 15897、i18n API 标准 ISO 15435）与美国 Unicode 联盟路线存在明显利益冲突；DKUUG、EurOpen 与 USENIX 等协会的施压被认为是 POSIX 国际化支持与 8-bit ESMTP 得以实现的关键推动力。
+CL-2-00578	pool	6	V-006	0.8	5	4	4	2	5	4	81	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	2000年，Bell Labs的Baratloo、Singh与Reliable Software Technologies的Tsai在USENIX会议提出libsafe与libverify：前者运行时拦截不安全函数并以栈缓冲上界约束溢出，后者通过二进制重写校验返回地址，均可经LD_PRELOAD加载于已编译二进制而无需重编译。
+CL-2-00598	pool	6	V-006	0.8	5	4	4	2	5	4	81	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	2002年11月，USENIX 前主席、@stake CTO Dan Geer 向 CIPB 提交对《国家网络空间安全战略》草案的正式回应，主张以市场式风险管理取代军事式安全学说，强调共享定量风险信息以避免市场失灵；该文2003年4月发表于 ;login:，同期 CIPB 解散。
+CL-21-00278	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Math::Calculus::Expression 用二叉树结构表示数学表达式，二元运算符占两支、单参数函数占一支、变量与常数无分支。
+CL-21-00438	pool	58	SS-0013027	0.85	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013027	L2	supported	作者以nadsat俚语回顾2004年IT界事件，包括Apple与Pixar的CEO登上福布斯每月头条，以及IBM向中国出售整个服务器业务。
+CL-21-00518	pool	57	V-057	0.6	4	4	4	4	5	4	82	NEEDS_COMPLETION	COMPLETE_FIELDS		L1	supported	作者采用将环境初始化命令集中于 /etc/profile 与 /etc/.kshrc、并以 ENVFILE 数组按 -o interactive 判定选择分支的做法，取代 skeleton 目录方案来统一管理员登录脚本。
+CL-21-00718	pool	33	V-033	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L2	supported	2006 年前后出版的两卷本 Solaris 内核与性能著作以 Solaris 8 为界接续 2001 年旧版，并以链接 OpenSolaris 公开源码为核心增值点，却因截稿未覆盖 ZFS
+CL-21-00948	pool	33	V-033	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L2	supported	洛斯阿拉莫斯国家实验室与 Eclipse 基金会联合宣布并行工具平台项目，目标是打造更好的并行计算机开源软件工具。
+CL-21-02328	pool	33	V-033	0.8	5	4	4	4	5	4	87	NEEDS_COMPLETION	COMPLETE_FIELDS		L2	supported	Nisley 以 LTSP 与 SmoothWall 为样本论证开源免费代码与商业变现之间的结构性冲突，得出无利润即无生意的结论。
+CL-21-02468	pool	59	SS-0013492	0.75	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013492	L2	supported	索尼自 2004 年 4 月起在音乐 CD 中秘密加入 XCP 数字版权管理方案，在 Windows 上会安装难以安全卸载的根kit。
+CL-21-02498	pool	57	V-057	0.6	4	4	4	4	5	4	82	NEEDS_COMPLETION	COMPLETE_FIELDS		L2	supported	开发层级是私有分支的自然延伸，它让变更逐级向上合并，从而为团队提供多次检查点而非仅主干一个回退位。
+CL-21-02838	pool	58	SS-0012987	0.85	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012987	L2	supported	Ray Borrill曾直接从Steve Jobs手中购得最早的Apple 1之一，是早期个人计算机零售史的重要证据
+CL-21-03308	pool	59	V-059	0.65	4	4	4	4	5	4	82	NEEDS_COMPLETION	COMPLETE_FIELDS		L2	supported	Elm 由 Dave Taylor 于 1980 年代中期在惠普任职期间编写，并于 1987 年经惠普许可释出给 USENET 社区
+CL-21-03338	pool	6	SS-0000940	0.75	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0000940	L2	supported	该文在 1993 年初以教科书式表述明确 IP 提供无连接不可靠的尽力交付服务，TCP 提供可靠端到端全双工虚电路，二者职责对比构成协议栈教学基石。
+CL-21-03528	pool	59	V-059	0.75	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L1	supported	foo 与 foobar 源自美军俚语 FUBAR 并经 MIT 进入编程社区；Plauger 同时表态版权仅覆盖独特表达。
+CL-3-058	pool	33	V-033	0.8	5	4	4	2	4	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Mockus、Fielding 与 Herbsleb 2002 年通过 Apache 与 Mozilla 两个开源项目的数据，量化开发者参与、核心团队规模、代码所有权、生产力、缺陷密度与问题解决间隔。
+CL-7-038	pool	58	SS-0013026	0.85	5	3	4	2	4	5	76	NEEDS_EVIDENCE	COMPLETE_CITATION	SS-0013026	L2	supported	参考文献全文数据库收录《entry08427 apple oss distributions xnu》（unknown，年份不详），作为本章主题的候选史料。
+CL-RM-010978	pool	57	SS-0012906	0.6	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012906	L4	supported	2020-12-03 快照公告中开发分支首次以 main 命名并以 Git hash f659bf1d31c 标识（见主题列），标志 Subversion 迁移 Git 后版本标识体系变更
+CL-RM-012158	pool	33	V-033	0.7	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	1003.1 技术编辑发布 posixheads.mm 标题宏：披露 PCD 一致性文档强制要求、标准不提供机器可读版的两大理由、Draft 13 定于 8 月 15 日为最终文本
+CL-RM-012458	pool	57	V-057	0.8	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	Terry 释 qfork 本源：目的同 vfork 而详讨后无任何安全中间操作故名改，又指 1003.5 的 start_process 系 spawn 式先例
+CL-RM-012508	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Robbins 惊问 POSIX.1-1991：将要求头文件独立且每函数至多含一头文件，版主叹又是一年一标准
+CL-RM-012518	pool	33	V-033	0.7	4	3	4	3	5	4	74	NEEDS_EVIDENCE	COMPLETE_CITATION		L2	supported	Atkinson 自述因时限弃权 Ada 与 Threads 投票：Draft 11 逾 900 页仅 30 天，请 SEC 增 POSIX 投票最低期限
+CL-RM-012708	pool	59	SS-0013451	0.6	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013451	L4	supported	Jim Jagielski（后 Apache 联合创始人）批评 FSF 接收修复后控制权——GPL 协作模式早期争议
+CL-RM-012948	pool	59	V-059	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	ISC 员工 Dick Dunn 解释 AT&T 按 1-2 用户/无限用户分层的许可费是 386/ix 定价分层的直接根源
+CL-RM-013268	pool	59	V-059	0.75	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Mouse 发现 EK-DEQNA-UG-001 扫描件内部矛盾：p.4-9 称 bit 12 DISCARD 涉及 SHORT(bit 03)，下页却称 bits 07:03 reserved；if_qereg.h 的 QE_SHORT 语义带 DEC 版权注记被认为更可信
+CL-RM-013358	pool	11	SS-0002115	0.8	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0002115	L4	supported	基金会资助 Swinburne CAIA 开发 DIFFUSE（IPFW 流量统计扩展）
+CL-RM-013368	pool	11	V-011	0.6	4	4	4	2	5	4	76	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	基金会 2011 年终通讯发布
+CL-RM-013508	pool	59	V-059	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	ALTQ 1.1.1：并入 Julian 的 -current 移植；Sun 放宽 CBQ 许可
+CL-RM-013718	pool	59	V-059	0.8	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	Lions 书经 Bell Labs 以每许可证一本 15 美元向 V6 被许可方发售（联系 Murray Hill 的 Irma Biren）
+CL-RM-013778	pool	6	V-006	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	1982 冬季 USENIX 会议（Santa Monica）预公告与征稿 circulating
+CL-RM-013848	pool	6	V-006	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	cpio 曾是某期 USENIX 磁带的归档格式，另有改写成大容量的 bcpio
+CL-RM-013998	pool	59	V-059	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Hal Perkins 辨商标 TM 与注册 R 之别：后者须经联邦检索登记
+CL-RM-015388	pool	33	V-033	0.7	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	Dillon 回应 POSIX 锁断言 panic：该断言只有在机器真的耗尽交换空间时才可能触发，并说明 1.6 发布前的已知缺陷可致此 panic。
+CL-RM-016518	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Alistair Crooks 回应 joerg 的 PostgreSQL 8.3 导入与 8.0 移除提议：表示赞成照既有惯例办（8.3 打包后移除 8.0），并顺势提议增设 pkgsrc-announce 邮件列表，用于发布这种高关注度变更、分支公告及高危漏洞通告，为 pkgsrc 升级治理的公告机制添了一笔。
+CL-RM-016698	pool	71	V-071	0.8	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L3	supported	Jimmy Olgeni 交底自己早年做的 8 个 ES 旧插件 port（elasticsearch-plugin-head/hq/migration/sql、river-rabbitmq、elasticsearch2-plugin-hq/migration/sql）：问能否移交 elastic@ 认领，还是因只适配旧版 ES 而该清理——elastic@ 团队成立后第一笔遗产继承洽谈。
+CL-RM-017318	pool	59	V-059	0.75	4	3	4	3	5	4	74	NEEDS_EVIDENCE	COMPLETE_CITATION		L2	supported	Terry Lambert 详论 LessTif 版权边界（以 OSF/Motif API 兼容实现是否侵权为核心）
+CL-RM-017548	pool	11	V-011	0.7	4	3	4	3	5	4	74	NEEDS_EVIDENCE	COMPLETE_CITATION		L2	supported	ARPAnet 主机 RFNM 丢失问题及修复（if_imp.h；仅适用于装有 Chris Kent 3-21 修改的站点）
+CL-RM-017578	pool	11	V-011	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Guy Harris（Sun）：4.2 TCP 代码中『BBN vax TCP only』的 SEQ_LEQ 特例在 4.3beta 已消除且注释已删；并顺手指出 netinet/tcp_var.h 引 RFC783（实为 TFTP RFC）而非 RFC793 的文档错误（1986-02-23；BBN/伯克利双 TCP 实现差异的直接证据，呼应 2603 DARPA 强制换版事件）
+CL-RM-018038	pool	6	V-006	0.8	5	3	4	3	5	4	79	NEEDS_EVIDENCE	COMPLETE_CITATION		L2	supported	Spencer 质疑 OSF 在 USENIX/UniForum 的所谓 BOF 实为有讲者与幻灯的讲座而非沙龙，并称"我的间谍告诉我很可能如此"——OSF 宣传手法争议
+CL-RM-018118	pool	6	V-006	0.8	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L3	supported	1985 年丹佛会议教程演讲者征集（HCR Mike Tilson）：USENIX 教程体制建设早期记录
+CL-RM-018188	pool	6	SS-0000885	0.8	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0000885	L3	supported	1988 达拉斯：USENIX 与 UniForum 同城办会（商贸展时间）体验长文：两会协同的商业空间与经济机制分析，并主张保留冬季会议同城制度
+CL-RM-018198	pool	6	V-006	0.8	5	3	4	3	5	4	79	NEEDS_EVIDENCE	COMPLETE_CITATION		L2	supported	1988 春询问下届 USENIX 排期（RIT）：信息获取渠道——社区咨询
+CL-RM-018218	pool	6	V-006	0.8	5	3	4	3	5	4	79	NEEDS_EVIDENCE	COMPLETE_CITATION	SS-0000919	L2	supported	Donn Seeley 征集会后的放松/锻炼路线（post-Usenix 加州山区露营）
+CL-RM-019758	pool	6	V-006	0.8	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L3	supported	Pat Wilson 公告 Women's BOF 与周四女性午餐安排——USENIX 女性社群活动常态化记录
+CL-RM-019778	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	IEEE 计算机学会操作系统技术委员会标准执行委员会 1989-07-13 批准在 POSIX 框架内组建多处理器非正式研究组，10 月布鲁塞尔首会并拟升格正式工作组，列出并行模型、内核多线程、线程安全库、实时与事务处理等十项议题——POSIX 标准化首次正面接纳并行体系
+CL-RM-019938	pool	6	V-006	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Dunn 追问 include 文件专利细节：USENIX 会员问卷首次把反对软件专利列为可能的经费方向，编程自由联盟经 Dr. Dobb's 长文进入社区视野——协会涉足专利政治的前兆
+CL-RM-020008	pool	6	V-006	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Mark Seiden 自述 UUNET 转网至 PSI 遭遇服务中断与销户拉锯，公开 Rick Adams 私人回复原文，并指其身兼 USENIX 董事与 UUNET 负责人存在利益冲突（1991-03-26）
+CL-RM-020018	pool	6	V-006	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Summer'91 Nashville 最终修订版技术议程：WINDOW PAINS 窗口系统辩论组（Gosling/Hinckley/Linton/Pike）、软件知识产权辩论组、附 USENIX 官方自我简介（1975 年创立、;login: 双月刊、Computing Systems 季刊、拟拓书系）（1991-05-21）
+CL-RM-020148	pool	57	V-057	0.8	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	Jayachandran 宣 pmap SMP fork/exec 优化
+CL-RM-020208	pool	33	V-033	0.7	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	Gwyn 公布 X3J11 致 IEEE P1003 公函全文（1987-12-14）：点破 limits/signal/stdio 头文件 POSIX 扩展将破 ANSI 名字空间保证，建议以 _POSIX_VERSION 作开关实现双标准同时符合并附头文件条件编译范本——两大标准组织冲突的一手公文
+CL-RM-020608	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	POSIX 1003.4 草案 volatile 限定符争论波及本组
+CL-RM-020808	pool	59	V-059	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Gwyn 披露首例正式解释之裁定：1991 年三月会就赋值表达式之宽松求值许可与函数值抄出之序，X3J11 终裁前者不得压倒后者，并以之为先例推及逗号序点之争
+CL-RM-021868	pool	11	V-011	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Eugene Miya 论工作站集群作大型机之梦自 1960 年代 ARPANET 始、本质是软件问题并述分布式调试之苦
+CL-RM-022238	pool	57	V-057	0.8	5	4	4	2	5	4	81	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	pthread_fork 静态链接之断
+CL-RM-022628	pool	59	V-059	0.8	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L3	supported	Jeff Siegal 确认 4.3 许可证持有者可获取其 /etc/priorities 优先级代码
+CL-RM-023198	pool	69	SS-0017628	0.75	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0017628	L3	supported	Kurt Zeilenga 引用 4.2 daemon 源码中 daemon 词义自述
+CL-RM-023838	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Torek 断言信号不排队（POSIX 1003.4 队列信号是灾难）
+CL-RM-024658	pool	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013242	L3	supported	Sun 接入 AppleTalk 的 TOPS 与 CAP 与 KIP 实测方案
+CL-RM-024688	pool	59	V-059	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	UKUUCP作者Lee McLoughlin自述源出V7 uucp、非公共领域、需V7源码许可，历四十至五十人贡献而Unisoft供机时
+CL-RM-024808	pool	6	V-006	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	一九八四年盐湖城 USENIX 与软件工具组大会议程
+CL-RM-024888	pool	59	SS-0013446	0.65	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013446	L4	supported	引述 AT&T System V R2 许可对用户数的定义与条款
+CL-RM-025128	pool	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Peter da Silva 评论 Apple 少文档且随意破坏兼容性的政策会妨碍第三方软件
+CL-RM-025528	pool	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013199	L4	supported	Randy Appleton 提出工作站群组大型机构想（login server 按负载分流、十台 SPARC 合 100 MIPS 三万美元）
+CL-RM-026128	pool	59	V-059	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	pfsyncd 之辩（VRRP/HSRP 专利与 ISC 许可）
+CL-RM-026538	pool	33	V-033	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	指出头文件存在与否无关紧要而关键在可执行文件离开源码无法重建
+CL-RM-026682	V-058	58	SS-0013038	0.9	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013038	L3	supported	Glen Bradley 在 Mac OS X 最终版发布当日预告 Mach 与 BSD 后端将带来大量 MacOSX 用户涌入 BSD 各组
+CL-RM-026848	pool	58	V-058	0.75	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	1989 年 2 月 NeXT 与 Sun 升级之争 NeXT 大学价 6500 美元捆绑 NextStep 与 Mathematica 等 Sun 交货 90 至 120 天
+CL-RM-027308	pool	33	V-033	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Sun 宣布开源 Java 当日 dave 在本组以 Java 已官方开源为前提询问其 AMD64 4.0 软件包前景，为该事件在本组的第一手即时回响
+CL-RM-028688	pool	6	V-006	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	W. Richard Stevens 澄清 socket 调用被译为 TPI 而非 TLI，并引 1990 年冬季 USENIX 论文为据，指出 Wollongong 的实现确曾把 socket 译为 TLI
+CL-RM-029278	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Charles L Ditzel 批评 Apple 的分销方案荒谬，质疑 Apple 是否真心推进 A/UX，认为其只希望用户留在 MacOS。
+CL-RM-029308	pool	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Apple 的 Jackie Macapanpan 亲述 telnet 登录提示硬编码于 in.telnetd，地址 0x400e3c，可用 adb 改且须保持等长。
+CL-RM-029325	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	UniSoft 的 Paul Campbell 解释 Unix 以 GMT 存时间、MacOS 以本地时间存，故夏令时需在 SASH 调 GMT 偏差。
+CL-RM-029348	pool	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Hugh Daniel 亲述 Apple 以太网卡无法承受 Sun 连发的 8 个包，改用 wsize=1024 后解决，认为卡本身过慢。
+CL-RM-029408	pool	58	SS-0013029	0.85	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013029	L4	supported	Apple 的 Phil Ronzone 亲述 Apple 通过 APDA 发布赶不上正式版本、又不愿让用户久等的项目。
+CL-RM-029418	pool	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Marc T. Kaufman 亲述分析 cu 只用 DIR/ACU 与 dialcode 信息，且 /dev 下无 hayes 与 apple modem 拨号模块，故拨号信息未被正确使用。
+CL-RM-029428	pool	58	V-058	0.85	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	Apple 的 Jackie Macapanpan 亲述解决 loop bad value 应先检查 /etc/hosts 中的回环条目 127.0.0.1 loop loo lo Software_Loopback。
+CL-RM-029488	pool	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Piet Beertema 讽刺 Apple 对 -ms 宏包不提供但公开建议你自行拷贝的做法。
+CL-RM-030818	pool	6	V-006	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0000932	L4	supported	说明已向 USENIX 提交支持 RCS 的改版 make
+CL-RM-030848	pool	69	V-069	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	通报 Microsystems 杂志将停刊并列出十月号目录
+CL-RM-031058	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Larry McVoy 建议查阅 SunOS 的 man 7 posix 与 lint 库以查移植性问题
+CL-RM-031278	pool	69	V-069	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Jesus Monroy 公告 SVNET 会议改期至八月十七日并附 DDJ 致订户信全文，称光盘预计九月初发货
+CL-RM-031308	pool	6	V-006	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Paul Vixie 称在波士顿 Usenix 见到 O'Reilly 展出该光盘并将捐给 gatekeeper
+CL-RM-031368	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	W. Richard Stevens追问POSIX.1 rationale第543页内存对象初值为零一句的依据。
+CL-RM-031428	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Andrew Josey发布POSIX FAQ 1.10（2004-10-28更新）。
+CL-RM-031568	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Mike Convey引POSIX.2 rationale的cd示例，说明exec内置命令时功能有限。
+CL-RM-031578	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Jeffrey Haemer认为POSIX.2在此与Sun一致，且对VMS与MVS与MP/E与CTOS等其他POSIX.2系统亦然。
+CL-RM-031588	pool	6	V-006	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Nick Stoughton发布USENIX标准报告POSIX.1系统接口：Shravan Pargal报告1994年10月西雅图会议。
+CL-RM-031598	pool	6	V-006	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Nick Stoughton发布USENIX标准报告POSIX一致性测试：Kathy Liburdy报告1995年1月劳德代尔堡会议。
+CL-RM-031628	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Ross Ridge称POSIX-certified无意义，POSIX委员会与IEEE不做认证，标明认证机构或X/Open XPG4品牌才有意义。
+CL-RM-031808	pool	59	V-059	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	说明受限 shell 需把 PATH 指向仅含许可命令的 ~/bin，并提醒 vi 可用 :!/bin/sh 逃逸
+CL-RM-032058	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Andy Pryor 建议用 co 命令的 -j 选项，把对分发软件的本地改动放在 RCS 分支上再合并到新版本。
+CL-RM-032488	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Heiko Blume 自述为让 bash-1.05 支持 POSIX 作业控制而试验 sigpending 与 sigsuspend，发现进程仍被阻塞。
+CL-RM-032498	pool	57	V-057	0.8	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L3	supported	Geoff Clare 给出 POSIX 保证信号处理器中可安全调用的接口，如 _exit、access、alarm、close、fork、write。
+CL-RM-033068	pool	59	V-059	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	Elliott 论源码许可之值（含 install/printf 事故）
+CL-RM-033688	pool	57	V-057	0.8	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L3	supported	Arnar Nesset 汇总其 socket 编程提问所得答复并确认不必 fork 子进程
+CL-RM-033698	pool	69	V-069	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Paul Dokas 求 4.4-lite 光盘的订购地址与电话
+CL-RM-033718	pool	69	SS-0017628	0.75	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0017628	L3	supported	Rick Adams 称据 Dennis Ritchie 所言 daemon 一词来自 Multics 而 Multics 得自 CTSS
+CL-RM-033778	pool	59	V-059	0.75	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Holger Veit 论国际版只要不落美国站点即可行，并指出上传后连版权人本人也受禁令
+CL-RM-033858	pool	69	SS-0017628	0.75	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0017628	L3	supported	Darren McKee 再次询问 daemon 一词的历史由来
+CL-RM-034048	pool	69	V-069	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Rob Janssen 转述 Lynne Jolitz 邮件确认光盘可直接引导且兼容 Adaptec 1540 系列或 Mitsumi 光驱且无需软盘
+CL-RM-034958	pool	6	V-006	0.75	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Bell Labs的Bill Rankin建议用哑终端并把主机锁起来，或教学生用cpio备份个人文件，并指出单用户重启同样能取得root。
+CL-RM-035168	pool	58	V-058	0.9	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	Apple架构师指出拿不同编译器做机器对比是苹果比橘子，他本人用LSC在Mac OS下编两千行C只要22秒，A/UX下1分23秒。
+CL-RM-035898	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Stephen Walli自述曾任海岸警卫队工作站采购案辩方POSIX专家证人，详述GSBCA驳回抗议：NT持FIPS 151-2证书即属合规。
+CL-RM-035908	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0006035	L3	supported	标准报告转述Helmut Roth：POSIX.1h即SRASS正细化日志与通知与核心转储控制与配置空间管理三组接口，已识别35项跟踪需求。
+CL-RM-035918	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Fred Zlotnick答称POSIX.2规定ls -l同时写出属主与属组，-g由X/Open XPG4规定为扩展而-l与-g组合未规定。
+CL-RM-035958	pool	71	V-071	0.75	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Dave Decot论kill(pid,0)无可靠可移植用途：进程可能在清理后即刻退出且安全扩展可使其不可见，建议改用同步机制。
+CL-RM-035968	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	标准报告转述Randall Simons：POSIX.22拟制定分布式安全框架并与X/Open同名文档同步，涵盖认证与访问控制与审计与密码服务。
+CL-RM-036028	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Jason Zions以SICC成员身份指出POSIX.8已更名POSIX.1f，称SICC预期自1994年4月起每季度批准一项1003.1修正案。
+CL-RM-036058	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	William Jones引POSIX 1003.1-1988称下标值须唯一但VMIN与VTIME可与VEOF及VEOL同值，故标准允许切换时重置eof。
+CL-RM-036078	pool	6	V-006	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	USENIX标准报告刊出Kevin Lewis关于1993年7月POSIX.0会议的亲述：因文档交制作编辑Hal Jespersen处理而日程松散。
+CL-RM-036108	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Stephen van den Berg指出POSIX 1003.1规定有效uid为零时setgid会连保存组ID一并改动，使程序无法在两组之间来回切换。
+CL-RM-036118	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Stephen Walli向Andrew Hume提问其规范规模与语言绑定情况，并以POSIX.4为例批评测试方法要求会令有用标准被扣压。
+CL-RM-037498	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	描述他们目前维护修复版的做法，按标签取出旧版、把修改提交到分支，再用 rcs 改标签指向分支末端，并承认手法粗糙。
+CL-RM-037778	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	指出ISC 2.2.1确有rename系统调用并通过NIST的POSIX一致性测试，但不确定mv是否使用它，并认同报错信息存在缺陷。
+CL-RM-037908	pool	6	V-006	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	介绍athena-dist.mit.edu关于Kerberos IV的Usenix论文与文档，并提醒高层介绍多基于Kerberos IV而非正在设计的第五版。
+CL-RM-038218	pool	58	SS-0013034	0.85	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013034	L4	supported	Apple 的 A/UX Toolbox 工程师称 1.1 支持打印管理器与 Chooser，但不支持串行与 SCSI 管理器。
+CL-RM-038268	pool	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	作者批评 Apple 市场人员不懂 A/UX，认为其营销只面向政府与大学等大装机量客户，忽略单机市场。
+CL-RM-038288	pool	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Apple 的 Ron Flax 说明 A/UX 1.1 不再随盘附赠 1.0 中的公共领域源码，并称愿提供 emacs-18.52 的移植补丁。
+CL-RM-038318	pool	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	作者总结 A/UX 打印须经串口输出 PostScript，Mac 应用要打印需借助 SuperMac 等智能通信卡提供 AppleTalk。
+CL-RM-038328	pool	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	作者质疑 Apple 把广告费投给销量好的 Mac 而非 A/UX，认为这是自我实现的预言，并称自己从未见过一次 A/UX 广告。
+CL-RM-038358	pool	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	作者称 Apple Commercial Credit 租赁服务良好，但提醒第三方厂商对租赁付款流程说法不一，签约前应先与对方会计沟通。
+CL-RM-038458	pool	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013208	L4	supported	作者给出 Apple 40SC 磁带备份用法：经 tcb 写设备，或用 tar 指定 16 块与 76700 个 512 字节块。
+CL-RM-038488	pool	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Apple 热线的 Stacey Irvine 称未给分区关联 slice 号就 fsck 会重现该错误，建议核对 /etc/ptab 与 fstab。
+CL-RM-038558	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Dan Brockman以图灵机有限与无限模型之争说明其与POSIX或测试标准无涉
+CL-RM-038568	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	PASC SEC SD11发布1993年4月POSIX各项目投票日期与草案编号的状态一览表
+CL-RM-038638	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Sun用户组发布1992年12月7日圣何塞POSIX编程教程与会议通知
+CL-RM-038648	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0006058	L3	supported	Chuck Karish引用POSIX.1表5-2注释与表2-6说明pathconf对目录返回相对路径最大长度
+CL-RM-038708	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	IBM的Pete Meier发布1992年10月乌得勒支IEEE P1003 POSIX会议公告
+CL-RM-038778	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Stephen Walli转发Kevin Lewis关于POSIX.0指南进入正式投票的报告
+CL-RM-038798	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Bob Robillard代表POSIX 1003.7征集用户与组管理的既有实践与产品
+CL-RM-038848	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Peter Collinson转发Del Swanson关于POSIX.5与POSIX.20 Ada绑定会议的报告
+CL-RM-039188	pool	59	V-059	0.75	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	从法律角度列举：传统信件版权归发件人而信件归收件人，电子通信隐私法保护邮件但事先告知即可合法调阅，并引述教师隐私判例。
+CL-RM-039528	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0006063	L4	supported	Unisoft 的 Charles Anderson 指出 A/UX 的文档与代码属 SVR2，含大部分但非全部 Streams，符合 POSIX 草案十三。
+CL-RM-039538	pool	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Apple 的 Steve Lemke 自述大四时在 Mac II 上跑 A/UX，Bnews、elm、rn、Cnews 几乎不用改即可移植。
+CL-RM-039598	pool	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Apple 的 Dave Wells 说自己在 A/UX 1.1 上用 MacDraw II 1.1 v2 一切正常，建议对方用 hfx 传份新副本。
+CL-RM-039618	pool	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Panix 的 David HM Spector 自述 Panix.UUCP 是跑 A/UX 1.1 的 Mac IIx，按 Apple 指南重配内核必挂死。
+CL-RM-039647	V-058	58	V-058	0.9	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	Dusty Rhodes 自述用 dp 检查刚格式化的 Microtech R45 盒式盘时报错，dp 拒不承认该盘可用于 A/UX 甚至 MacOS。
+CL-RM-039658	pool	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Apple 的 Dave Wells 说 MassMicro 的可换盘未能在 A/UX 下工作，已有基于 SyQuest 的 45MB 可换盘做到兼容。
+CL-RM-039694	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Jason Levitt 说 MacMinix 在 MacOS 下作为一个任务运行，带完整的 Unix 第七版编程环境，售价不足一百美元。
+CL-RM-040018	pool	57	SS-0012884	0.6	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012884	L4	supported	自述在约 650 KLOC 项目上用 RCS 分支加 .0 伪签入统一版本结构，配 fcmcollect 等 FCMtools 管理多版本
+CL-RM-040308	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0006058	L4	supported	Jan-Mark 引 POSIX 1003.1-1988 第 104 页 utime 失败时 EACCES 与 EPERM 之设，论无效路径前缀与所有权。
+CL-RM-040328	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Peter Collinson 转 Mark Hazzard 对 POSIX.17 目录服务 API 的会议报告，称第 2 版草稿如期推进并走向更完整草案。
+CL-RM-040348	pool	33	V-033	0.7	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	Dan Bernstein 回顾 POSIX 之所以拟标准化可开网络连接的 open，缘于许多成员误以为文件系统即万能命名空间。
+CL-RM-040378	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Stephen Walli 撰 1991 年 7 月 IEEE POSIX 会议报告，述 POSIX 自 1985 年 IEEE 立项以来拼凑式成长。
+CL-RM-040508	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Geoff Clare 答问，就 Stephen van den Berg 所列头文件与标识符是否皆符 POSIX 标准逐一辨析。
+CL-RM-040518	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Peter Collinson 转 Mark Hazzard 之 POSIX.17 名字空间与目录服务报告，谓该组产出面向目录服务之 API。
+CL-RM-040548	pool	33	V-033	0.7	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	Dave Decot 指 POSIX.2 经 getconf CS_PATH 提供标准工具路径，应用可改 PATH 以确保得其标准版本，无须预知实际路径名。
+CL-RM-040748	pool	59	V-059	0.75	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	主张发件人对邮件同样享有权利且持有版权，故仅需一方同意即可调取，并建议把备份磁带连同日志封存以便日后向法庭证明其真实性。
+CL-RM-041348	pool	33	V-033	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	称本以为该基金会强制公开源码的前提是为鼓励对其产品作改进 遂以其许可如封装软件般具约束力作比 强调其核心是自有代码与使用条件的设定
+CL-RM-041398	pool	57	V-057	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Doug Gwyn指出IEEE P1003当初故意不纳入vfork并质疑其重回1003.1a
+CL-RM-041488	pool	6	V-006	0.8	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	USENIX报告编辑Jeffrey Haemer发布IEEE 1003.3测试方法报告
+CL-RM-041578	pool	6	V-006	0.8	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	USENIX报告编辑Jeffrey Haemer发布IEEE 1003.0的POSIX指南报告
+CL-RM-041658	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	David A Willcox再论POSIX工具清单并回应ld问题
+CL-RM-042768	pool	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Daniel J. Oberst 评论 A/UX 2.0 早期测试版：MacLeak 曾报道它将支持虚拟内存，并称 GUI 桌面之争中苹果凭应用生态占优。
+CL-RM-042818	pool	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Paul Campbell 说第三方盘多能用，厂商分区软件若不支持 A/UX 可用 dp 绕过，磁带只有苹果的能认。
+CL-RM-042858	pool	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Charles Anderson 转述 MacGeek：2.0 含 32 位 QuickDraw、AppleTalk 2.0 与 AppleShare 客户端。
+CL-RM-042938	pool	58	V-058	0.85	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L3	supported	Amanda Walker 反驳指责：苹果投在 A/UX 的时间与金钱必须回收，开发者本可选别的平台，不必非挑 A/UX。
+CL-RM-043128	pool	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Christopher Corke 询问 Apple 当前随 A/UX 发售的 X Windows 版本
+CL-RM-043148	pool	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013015	L3	supported	Cory Kempf 寻找为 Teac CT-600N 磁带机修改过的 Apple 磁带驱动
+CL-RM-043188	pool	58	SS-0013027	0.85	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013027	L4	supported	Apple 的 Kevin Brooks 公告第三方产品清单已放到 A/UX 信息更新服务器
+CL-RM-043218	pool	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	John Coolidge 报告自建的共享 liberr 包含 perror 并与 Apple 的实现兼容
+CL-RM-043268	pool	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Steve Green 转述 Apple 答复：跨 NFS 链接时 ld 写入零块源于多进程竞态，短期可停用 biod
+CL-RM-043306	V-058	58	SS-0013145	0.9	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013145	L4	supported	Apple 的 Justin Walker 说明使用 Apple 光驱需把 CD ROM INIT 装在 MacOS 引导系统文件夹
+CL-RM-043368	pool	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	James Talley 询问 Apple 数据访问语言 DAL 与 A/UX 上 SQL 数据库的关系
+CL-RM-044008	pool	59	SS-0013458	0.75	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013458	L3	supported	Haemer更正compress算法是专利而非版权，转述Howard称LZW由Welch取得专利且Unisys收费
+CL-RM-044038	pool	6	V-006	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	OSF发布1990技术研讨会系列通知，介绍基于Mach内核的OSF/1与OSF/Motif课程
+CL-RM-044148	pool	33	V-033	0.7	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	Karl Heuer询问POSIX是否如ANSI C般仅在包含头文件时保留符号，并问不使用sys/types.h时自定义下划线t结尾类型名是否安全
+CL-RM-044538	pool	69	V-069	0.8	5	4	2	3	5	4	78	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	rejected	Ken Lam 称可从光盘上把误删的引导文件拷回 并认为 ISP 应当能提供帮助
+CL-RM-045188	pool	59	V-059	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Ralph Hyre主张可对标准文件发放许可或收会员费，但担忧小企业被排挤与大企业操纵程序
+CL-RM-045228	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0006058	L3	supported	Andy Glew询问POSIX对非常规文件系统实现的约束，设想以整路径哈希表替代目录且拒绝硬链接是否可行
+CL-RM-045408	pool	58	V-058	0.85	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	Apple 的 Ron Flax 把 tcsh 5.19 的 A/UX 2.0 二进制版放到 afsg.apple.com 的匿名 FTP 目录，并附新手册页。
+CL-RM-046868	pool	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	HP DeskWriter 经 AppleTalk 以 lpr 连 A/UX 的说明与打印设定。
+CL-RM-047128	pool	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	AppleTalk 远程 A/UX 网络共享。
+CL-RM-047288	pool	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013092	L4	supported	Mac OS 盘挂载备份：HFS 与只读问题。
+CL-RM-047548	pool	58	V-058	0.85	5	4	4	2	5	4	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013015	L4	supported	AppleTalk 路由：需独立地址。
+CL-RM-047918	pool	58	V-058	0.85	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	cu 程序故障与 Apple 支持响应不足的抱怨。
+CL-RM-048008	pool	69	V-069	0.85	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	NEC CDR-35 CD-ROM 无法用于 A/UX 安装。
+CL-RM-048058	pool	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Apple 员工回答 AppleTalk 打印机与磁盘空间问题。
+CL-RM-048178	pool	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	afsg.apple.com 上的 A/UX 软件清单。
+CL-RM-048238	pool	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Apple 发布修复 -o 选项与符号链接上限的 tar。
+CL-RM-048278	pool	58	V-058	0.85	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	反驳 Apple 分区方案不支持多 Mac 分区之说。
+CL-RM-048488	pool	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	无以太网硬件的 Mac 用 NCSA telnet 走 AppleTalk 实现 TCP/IP 的机制与 ipencap 探讨。
+CL-RM-048498	pool	59	SS-0013519	0.65	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013519	L4	supported	A/UX 官方 gcc 与社区维护版 gcc 的分配与 Free 许可区别。
+CL-RM-048538	pool	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	A/UX 2.0 以太网卡推荐：要求寄存器级兼容 Apple 驱动，避免第三偏高维护。
+CL-RM-048798	pool	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013189	L4	supported	A/UX lpr 与 QMS 的 PS 打印经 AppleTalk 的 atprint 直接试述 （Flamm）。
+CL-RM-049008	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Brian Bechtel 转发新闻稿，宣布 A/UX 成为首个获 NIST POSIX 认证的个人计算机系统。
+CL-RM-049568	pool	33	V-033	0.7	4	4	2	3	5	4	73	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	rejected	Compaq ProSigna 讨论续，Terry Lambert 长文辨析芯片组与 BIOS 支持
+CL-RM-049808	pool	33	V-033	0.8	5	4	2	3	5	4	78	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	rejected	批评 DNEWS 演示版安装脚本质量差，路径硬编码且重复，疑因其为收费软件故不公开源码
+CL-RM-050308	pool	59	V-059	0.6	4	4	2	3	5	4	73	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	rejected	争论 GPL 要求贡献者无偿公开成果是否阻碍改进桌面计算
+CL-RM-050908	pool	59	V-059	0.65	4	4	2	3	5	3	71	UNDECIDED	SPLIT_TARGET		L4	rejected	以书籍与软件的所有权差异类比，讨论许可协议与反向工程
+CL-RM-051218	pool	57	V-057	0.8	5	4	2	3	5	3	76	UNDECIDED	SPLIT_TARGET		L4	rejected	质疑派生 nnrpd 为何使用 fork 而非 vfork
+CL-RM-052628	pool	59	V-059	0.75	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Richard Caley 论专利授予的是对他人独立完成之工作的权利，与版权的自然权基础不同
+CL-RM-053188	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0006006	L3	supported	解释 setuid 返回值条件，指出这是符合 POSIX 的行为
+CL-RM-054228	pool	59	V-059	0.6	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	Leslie Mikesell 论 GPL 声称使用限制却未真正设定，合同须先于取得复制件
+CL-RM-054248	pool	59	V-059	0.75	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	Peter Rice 指 GPL 一经授出不可由版权人撤销
+CL-RM-054268	pool	59	V-059	0.6	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	当事人 Theo 提议批量编写二十行程序以显 GPL 被曲解，并提已有两个 readline 克隆
+CL-RM-054418	pool	33	V-033	0.85	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L3	supported	Przemek Klosowski 举 free speech 与 free love 等反例，论 GPL 为 Open Source 铺路
+CL-RM-054458	pool	59	V-059	0.6	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	Peter da Silva 述其与 Craig Burley 长谈所得，谓 RMS 视与 GPL 库链接者即为 GPL
+CL-RM-054548	pool	59	V-059	0.6	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	Paul D. Smith 辨 GPL 码与 X 码并用无须改动其中任何一行代码
+CL-RM-054598	pool	59	V-059	0.6	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	Peter da Silva 举 gdbm 迫使代码转 GPL 与 Ousterhout 之 Tcl 含 GPL glob 码两实例
+CL-RM-054678	pool	57	SS-0012860	0.7	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012860	L3	supported	Leslie Mikesell 引 GPL 第 2B 与 3B 原文，辨衍生作品与聚合作品之别
+CL-RM-054758	pool	57	V-057	0.7	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	Leslie Mikesell 指 GPL 码难以与其它自由作品结合，较宽之许可虽不保证衍生仍自由，却容其存在。
+CL-RM-055028	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	George Liaskos 回复 Jan Beich 称相关补丁已删，下次大更新会清理补丁并修好 clang 构建，代码放在 github 分支
+CL-RM-056538	pool	11	V-011	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	grarpamp 认为文件标志不构成安全机制，root 总能绕过
+CL-RM-056598	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0006006	L4	supported	Alan Somers 解释 posix_fallocate 的 ENOSPC 保证与 ZFS 写时复制相冲突
+CL-RM-056698	pool	69	V-069	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	光盘汇总：Delta Microsystems 与 High Sierra 驱动在 3/160 可用，Sun 咨询组已有驱动，十月将随系统发接口
+CL-RM-056858	pool	57	SS-0012855	0.6	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012855	L3	supported	Nate Lawson 建议改用 CURRENT 内核，说明其中已有挂起时关闭设备的代码，但过于实验性暂不合并到稳定分支
+CL-RM-058798	pool	69	V-069	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	询问可读写光盘在 Sun 3/60 上替代硬盘的可行性与跨厂商盘片互换性
+CL-RM-059368	pool	69	V-069	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	列出光盘驱动器各机型订货号与所需系统版本，并质疑四三九零被排除在支持之外
+CL-RM-059428	pool	59	V-059	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	DEC 的 Frank Wortner 指 4.1 主要变更是加入 PrestoServe 软件支持，其为 Legato 商标
+CL-RM-060068	pool	69	V-069	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	判定 Optimem 二千四百光盘机 SCSI 协议不合规，scsi_slave 的 Inquiry 长度不可控，呼吁通用驱动
+CL-RM-060698	pool	69	V-069	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	4.1.1 光盘含 sun3、sun3x、sun4、sun4c 四套内核，SPARCserver 的 1/2 英寸带却只有 sun4 一套。
+CL-RM-060798	pool	58	SS-0013027	0.85	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013027	L4	supported	TOPS for Sun 实测：站许可约一千美元，Sun 可作 Mac 文件服务器并向 AppleTalk 打印机出图，反向不行
+CL-RM-061538	pool	59	V-059	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	我的计算机供应商把已格式化的在线手册页从发行版里撤下，理由是 AT&T 许可禁止在线分发 SVR3 手册页，我想知道还有哪些供应商在这么做
+CL-RM-063598	pool	59	V-059	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	就 pcvt 驱动改名涉商标稀释问题发表见解，评 PC-VT 命名之争
+CL-RM-066898	pool	57	SS-0012840	0.8	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012840	L4	supported	Andrew Doran 提交 aarch64 pmap 优化供评审，称可降低内存占用并加快 fork 与 exec，附内核构建耗时对比
+CL-RM-068628	pool	59	V-059	0.6	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	Michael K. Sanders 转发 Iprobe 通告，这是 Phillip Ezolt 写的 GPL 授权 Alpha 处理器性能监测工具
+CL-RM-068708	pool	69	V-069	0.85	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	Ken Wellsch 报告应用对方给出的补丁后 CD-ROM 的底层问题似已解决，但用 CD-R 时又出现新的加载问题
+CL-RM-069898	pool	59	V-059	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	Richard Stallman 亲述 FSF 从未起诉违反 GPL 者，澄清诉讼传闻一手
+CL-RM-069938	pool	69	V-069	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Nelson 询 Hubbard CDROM 无利润如何宣传
+CL-RM-071198	pool	6	V-006	0.8	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	4.2 ACL讨论,Dallas USENIX Dan Klein能力机制
+CL-RM-074248	pool	69	SS-0017458	0.85	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0017458	L4	supported	David Greenman 自述 cdrom.com 并未使用 Ellipse，而是运行其自制的 FTP 服务实现
+CL-RM-074918	pool	57	V-057	0.8	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	无限 fork 的程序触发 fork 丢信号问题，作者叹缺乏通用解法
+CL-RM-075088	pool	57	V-057	0.8	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	认定fork不传递pending信号是缺陷，提出复制信号或延迟投递两种修法
+CL-RM-076538	pool	6	V-006	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Doug Gwyn 转述 USENIX 的 AT&T BOF：region 机制已被 VM 全面取代，SVR4 移植对 MMU 的要求提高。
+CL-RM-077758	pool	69	V-069	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Greg Noel 依据 dmr 在贝尔实验室技术杂志的流文章，讨论把协议挂到文件上以实现特殊类型文件。
+CL-RM-077968	pool	57	V-057	0.8	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L3	supported	Leslie Mikesell 追问在支持写时复制 fork 的系统上，ksh 用 ENV 文件省环境变量的做法是否仍划算。
+CL-RM-080328	pool	69	SS-0017628	0.75	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0017628	L3	supported	Henry Spencer 指出原版 V7 的 cron 以 daemon 身份运行，几乎每个源码被许可方都把它改成以 root 运行。
+CL-RM-080778	pool	59	SS-0013533	0.65	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013533	L3	supported	说明 AIM 基准并非公开域产品，其许可协议带有若干限制，因此不能随意取得源码。
+CL-RM-080958	pool	59	V-059	0.75	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Timothy Chow 报告 /usr/dict/web2 词典文件受版权保护，提示该文件的再分发存在法律限制。
+CL-RM-081588	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0006030	L4	supported	Bob Devine 以 DEC 员工身份说明公司支持 POSIX 标准，并强调 VMS 是专有系统，两者定位并不相同。
+CL-RM-081738	pool	69	SS-0017468	0.7	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0017468	L3	supported	Michael J. Chinni 报告 root 杂志仍在出版，并列出其新的出版方与联系方式。
+CL-RM-081798	pool	59	SS-0013389	0.65	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013389	L3	supported	Rahul Dhesi 就可加载驱动话题表态，认为 shrink-wrap 许可协议的可执行性从未得到证实。
+CL-RM-082178	pool	59	V-059	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	报告 MIT 为取得 Mach 源码与 AT&T 就第三版许可条件谈判数月之久。
+CL-RM-082578	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Henry Spencer 说明 POSIX 1003.2 将纳入正则表达式标准化，并介绍当时草案的推进状况。
+CL-RM-082688	pool	57	V-057	0.8	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L3	supported	Terry 回顾曾设想为 grep 增加 -n# 上下文选项，用 fork 让父进程缓存最后若干行。
+CL-RM-082818	pool	57	V-057	0.8	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	Tony O'Hagan 指出 Bourne shell 深层嵌套循环被 fork，导致内层变量赋值无法外传。
+CL-RM-083198	pool	59	SS-0013354	0.65	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013354	L4	supported	报告 SunOS 已移植到 370 架构等非 Sun 硬件并说明许可方式
+CL-RM-083218	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	引 Ken Olsen 的话称 VMS 已近乎完全符合 POSIX 标准并即将完全符合
+CL-RM-083328	pool	57	V-057	0.8	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	Jonathan Kamens 说明 fork 之后子进程继承父进程打开文件描述符的规则。
+CL-RM-083388	pool	33	V-033	0.7	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	说明 SVID 与 POSIX 标准文本多数不提供匿名 ftp 获取，介绍可行的获取途径。
+CL-RM-084218	pool	57	V-057	0.8	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	Doug Gwyn 回答如何避免子进程变成僵尸，说明通过忽略 SIGCHLD 或双重 fork 等方式让子进程由 init 回收的具体做法。
+CL-RM-084288	pool	57	V-057	0.8	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L3	supported	用户报告 kill 之后进程无法清除的现象，说明主程序 fork 并 exec 出子进程后未能回收的问题。
+CL-RM-084488	pool	69	SS-0017628	0.75	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0017628	L4	supported	指出若系统上 at 作业以 daemon 身份执行而非用户身份，这本身就是应当修复的缺陷。
+CL-RM-084998	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	评论 POSIX 正则表达式中新增的方括号字符类写法，认为其语法设计颇为奇怪。
+CL-RM-085608	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	讨论 POSIX 对前导双斜杠的例外规定，并说明连续三个以上斜杠应如何处理。
+CL-RM-086158	pool	59	SS-0013257	0.75	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013257	L4	supported	说明 System V 的 true 程序内含版权声明而非空文件，因此空文件是否侵权的推论并不成立。
+CL-RM-086268	pool	59	V-059	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	作者宣布 RCS 第 4 版可从 Purdue 匿名 FTP 取得，并按 FSF 的许可政策分发，支持多种平台。
+CL-RM-087048	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	建议 tty 驱动设计需能支持 POSIX.1 第七章关于终端接口的规定
+CL-RM-088958	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Donn Terry 纠正对 POSIX 的误解，强调它只是接口规范而非实现，并列举相关论证中的若干缺陷。
+CL-RM-089168	pool	6	V-006	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	转述 Usenix 论文的结论，称专用硬件密码机可在十五天内解出全小写口令。
+CL-RM-090348	pool	69	V-069	0.75	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	某管理员自述用DAEMON_OPTIONS设sendmail在24端口监听，该端口通告STARTTLS但微软客户端无法建立安全连接
+CL-RM-090658	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	bards 反映 3.4 补丁分支的 CVS 一夜之间拉入整批 OpenSSH 文件，询问是否已把 OpenSSH 3.8 并入稳定分支。
+CL-RM-091188	pool	57	V-057	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Fabian Wenk 称从 php82 升 php84 时启用新 NOASLR 构建选项后，mpm_prefork 加 OPcache 不再崩溃
+CL-RM-091598	pool	11	V-011	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	帖中议论 djb 与 Theo 的恩怨，称 djb 曾在 Theo 困顿时资助他，并借此评述开源社群的人际张力。
+CL-RM-092438	pool	69	SS-0017623	0.8	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0017623	L4	supported	Anthony Schlemmer 实测 3.2 配 2940UW：链上 SCSI ID 0 会令访问安装光盘时崩溃，改 1 后 fsck 可跑完
+CL-RM-092478	pool	69	SS-0017611	0.8	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0017611	L3	supported	Miod Vallat 答复 3.2 第四张光盘镜像因故再推迟数日发布
+CL-RM-092658	pool	71	SS-0017881	0.8	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0017881	L3	supported	mike tancsa 指出 ZFS 的 vfs.zfs.arc_max 已更名为 vfs.zfs.arc.max，旧名标记为 LEGACY
+CL-RM-093078	pool	33	V-033	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	David Wolfskill 转发 ACM TechNews 对 Sam Leffler 的访谈，Leffler 称开源与闭源的差别在于参与者
+CL-RM-093088	pool	57	SS-0012906	0.6	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012906	L4	supported	Jason C. Wells 自述误把九个月前发布的 5.2.1 开发预览版当成最新非 beta 版本，并称新的分支标注方式令他困惑
+CL-RM-094618	pool	59	V-059	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Pedro Giffuni 更正机型为 Proliant 2500，配 32M 内存与 2.1G SCSI 硬盘，并质疑厂商标称的 200MHz PPro
+CL-RM-094968	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012894	L3	supported	Ted U 说明 SMP 分支大致跟随 -current，但更新之间常落后数周
+CL-RM-095778	pool	69	V-069	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Matthew Seaman 指出 ports 的 CVS 树中没有 RELENG_5_1 标签，可用 RELENG_5_1_0 取得 5.1 光盘内容
+CL-RM-095968	pool	69	SS-0017623	0.8	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0017623	L3	supported	Kurt B. Kaiser 问 FAQ 为何不在光盘上，称安装前必读该 FAQ 却未在光盘 README 里提及
+CL-RM-097928	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Bruce A. Mah 说明 5.0 只有开发者预览版使用 Perforce，正式发布仍在 CVS 上建立分支
+CL-RM-098346	V-058	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Robert Watson 指出 Open Darwin 网站有网页版 CVS 浏览器，但 Apple Darwin 与 Open Darwin 的源码有差异
+CL-RM-099678	pool	57	V-057	0.8	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	nikolay 发布 pppoed 防 fork 洪泛补丁，需定义 CONN_LIMIT 重编并用 -c 设连接间隔，已在 4.10 与 5.3 实测
+CL-RM-100028	pool	33	V-033	0.7	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	gwr 指出该 sigaction 模型与 POSIX 1003.1b 实时信号扩展一致 Solaris 亦如此 主张采纳
+CL-RM-101928	pool	33	V-033	0.7	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	John Birrell 提议命名 nanopoll 以与 POSIX 1003.1b 的 nanosleep 一致
+CL-RM-102086	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Allen Briggs 自述其 mac68k 驱动实现，称改动已尽量小但仍为正确与响应性作调整，指出 MacOS 驱动仍快约四倍，并强调框架须兼容两套钩子
+CL-RM-102758	pool	59	SS-0013500	0.65	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013500	L3	supported	Jim Reid 讨论 Lion 书源代码仅限教育用途的 SCO 许可限制
+CL-RM-102986	V-058	58	SS-0013015	0.9	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013015	L4	supported	Paul Goyette 详述 NuBus 卡 ROM 内 MacOS 驱动接口与整合设想
+CL-RM-103468	pool	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Bill Studenmund 讨论 AppleTalk phase1 三字节头与 phase2 八字节 LLC 头之间的报文路由与起始对齐问题
+CL-RM-103778	pool	69	V-069	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Ross Harvey 以 EDN 杂志 Galileo 双口网卡评测电路为例，证实存在外置可插拔 mii 总线
+CL-RM-104078	pool	33	V-033	0.7	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	matthew green 质疑 getsid 的 POSIX 定义与 X/Open 说法冲突，指出一个会话可有多个进程组
+CL-RM-104348	pool	57	V-057	0.8	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	Jason Thorpe 说明安装新 vfork 必须改动 pmap.c，其可行性来自共享 struct vmspace 而非 USPACE 分配
+CL-RM-104358	pool	57	V-057	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Jason Thorpe说明旧系统调用为vfork而新调用为__vfork14(),并用符号重命名保持兼容
+CL-RM-104378	pool	57	V-057	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012844	L4	supported	cgd指出vfork既未被POSIX要求也未被禁止,故POSIX合规与本题无关
+CL-RM-104388	pool	57	V-057	0.8	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L3	supported	Jim Howard称幸有XPG4.2规定vfork共享地址空间
+CL-RM-104928	pool	59	V-059	0.7	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	Alexander Leidinger 在 LZW 专利到期讨论中主张，专利即便不合法，使用者仍可能被起诉并承担律师费
+CL-RM-105078	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Pedro Giffuni 认为分支会拖慢提交且 Debian 式管理不如 ports，但乐见提交前有人复核其 port
+CL-RM-105088	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012894	L4	supported	Kris Kennaway 回应分设 ports-FRESH/TESTED 分支的提议，称单一无分支的树每天平均仍有若干 port 损坏
+CL-RM-105338	pool	57	V-057	0.8	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	Peter Edwards 追查 Nagios 问题，称主线程 fork 出孙进程后卡在 liblthread 的 __pthread_acquire 里不返回
+CL-RM-107398	pool	59	V-059	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	有帖主张 ipf 可作第三方软件分发，反对自由系统因许可而分裂出各自的过滤机制
+CL-RM-107818	pool	69	V-069	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	帖中论以 CD 作家用备份的限制，指出 amanda 依赖磁带接口而难以用于光盘
+CL-RM-109008	pool	69	V-069	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Norikatsu Shigemura 转述 Shibata 关于 kern/60163 的 CD-EXTRA 多会话光盘无法挂载之说 并质疑该 PR 关闭理由
+CL-RM-109178	pool	11	V-011	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0001990	L4	supported	Jan Grant 反驳用 setjmp/longjmp 实现内核异常处理的想法，指出并非所有内核资源都能用 RAII 管理，栈展开后仍有遗留
+CL-RM-110848	pool	71	V-071	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	drochner 询问全程以 legacy 模式访问控制台是否会干扰中断驱动 I/O
+CL-RM-111268	pool	59	SS-0013257	0.75	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013257	L3	supported	Hubert Feyrer 在 LM78 驱动线程中询问 LM78 是什么，并转述该驱动版权声明需确认的问题
+CL-RM-111448	pool	59	V-059	0.75	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Greg A. Woods 在 LM78 版权线程中继续陈述其立场
+CL-RM-111458	pool	59	SS-0013354	0.75	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013354	L4	supported	Ross Harvey 澄清其评论并非贬低 Eric 或 Greg 的工作，并继续说明该驱动版权的问题
+CL-RM-111468	pool	59	V-059	0.75	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	Ignatios Souvatzis 追问 Paul Kranenburg 是否确知本国版权法允许版权转让，并提到有人称德国法律并不允许
+CL-RM-111708	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Perry Metzger 强烈反对在 1.4 静默期开始前几天提交大 inode，主张改到分支之后，因 1.5 已定在秋季
+CL-RM-111709	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Bill Studenmund 解释不透明数据的魔数同时保留正反字节序以便跨端机器识别，并称不打算做完整的 MacOS 资源管理器
+CL-RM-111718	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	cgd 同意推迟，指出距 1.4 分支仅数日，不该塞入新文件系统接口，且私有数据部分尤需公开设计评审
+CL-RM-111828	pool	69	V-069	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Jason Thorpe 质疑 eject 改用 CDIOCEJECT 的提交，主张让 CD-ROM 驱动同等对待两个 ioctl
+CL-RM-111848	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Bill Studenmund 以资源管理器复杂度与双端序魔数两点反驳加长度字段，并提议用空闲字段指向另一 inode 存放资源分支
+CL-RM-113498	pool	59	V-059	0.75	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	matthew green 认为作者有权主张版权，但不应反过来抱怨他人不使用其代码
+CL-RM-113528	pool	59	SS-0013257	0.75	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013257	L3	supported	Greg A. Woods 提到可用从代码抽取文档的脚本与模糊匹配算法来归并版权声明
+CL-RM-114618	pool	69	V-069	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	某用户自述把 DVD 改为主盘、CD-RW 改为从盘并挪到 IDE 线末端后，光盘识别时有时无的问题解决
+CL-RM-114628	pool	69	V-069	0.75	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	submonkey.net 的 Ceri Davies 读 Daemon 书发现 st_birthtime 罕被工具暴露 遂提交 find(1) 补丁
+CL-RM-114828	pool	33	V-033	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Tim Kientzle 称当前正推动用基于 libz 的开源 gzip 替换 GPL gzip，并问 libz 实现者是否也有类似汇编优化可用
+CL-RM-118038	pool	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Jaromir Dolecek 告知 AppleTalk DDP 缺陷已由 Manuel Bouyer 修复，需 if.c 1.62
+CL-RM-119278	pool	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Bill Studenmund 反对把 disklabel 写入移入内核，因 Apple 分区图跨磁盘前 20 块，主张仿 Ultrix 在高级别保护其所在块
+CL-RM-119348	pool	57	V-057	0.8	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L3	supported	Manuel Bouyer 就 fork 非 curproc 进程的可能性提问
+CL-RM-119738	pool	57	V-057	0.8	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	Lennart Augustsson 自述查证结果，称多数实现 SIGIO 的驱动都有缺陷，因进程 fork 并退出后驱动仍持有原进程引用
+CL-RM-119828	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Matthew Orgass 称尾斜杠之争已由 Greg Woods 引 POSIX 草案原文并获他人确认最终标准同样措辞而解决
+CL-RM-121148	pool	59	V-059	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Yvan VANHULLEBUS 说明 ipsec-tools 对有专利风险的特性采取做成可选、交由用户自行决定的策略
+CL-RM-121968	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	AOKI 主张用 KV4ADDR 宏保留跨版本兼容，指出 kva_layout 字段版本相关且旧分支不存在
+CL-RM-122818	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Michael Osipov 反馈该补丁对其无效，从 graid3 改用 ZFS raidz 后一切正常，判断问题出在其 geom class
+CL-RM-123748	pool	59	V-059	0.75	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Paul Argentoff 发现 Acer Aspire 5102WLMi 升到 BIOS 2.60 后内核在版权信息前即挂起
+CL-RM-124538	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Niclas Zeising 称已把 libepoll-shim 等一批输入设备相关更新放进开发分支 feature/input，请社区测试
+CL-RM-124608	pool	71	V-071	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Steve Kargl 称原承诺是 sys/drm2 退役后 drm-legacy-kmod 可作直接替代，但已证明并非如此
+CL-RM-125918	pool	71	V-071	0.75	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0017864	L3	supported	Tatsuki Makino 指出 jpeg2ktopam.c 里 _XOPEN_SOURCE 500 会降级 POSIX 宏致 max_align_t 不可见
+CL-RM-127668	pool	57	V-057	0.8	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	Jilles Tjoelker 自述其补丁只对首行做 readahead 并附 sh-forkiftrapped.patch 修复 EV_EXIT 缺陷
+CL-RM-127758	pool	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Gary Jennejohn 指出当前 xterm 条目与 Apple Terminal.app 不兼容 并自述观察到 Erase Line 会沿用终端属性
+CL-RM-128078	pool	58	V-058	0.85	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	Sam Leffler 给出把 ifconfig 改用 getifaddrs 的补丁，特别关注其能否正确处理 IPv6、AppleTalk、IPX 与点对点配置
+CL-RM-128688	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Alexander Leidinger 告知该项目开发都在 -CURRENT 分支进行 需要检出对应源码
+CL-RM-128868	pool	58	V-058	0.9	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	Konrad Heuer 补充该 NFS 缓存不一致见于 6.4-R 与 7.0-R 的 nfsv3，服务端为 Mac OS X 10.5，并已更细观察失败过程
+CL-RM-129058	pool	57	V-057	0.6	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	Bruce M Simpson 提议合入 RFC3678 高级多播 API 以接近 IGMPv3 与 SSM，并已开始把基础定义合入 p4 分支
+CL-RM-129878	pool	57	V-057	0.6	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	Jung-uk Kim 指出运行期判断 ACPI 是否在用应调用 power_pm_get_type() 并按其返回值分支
+CL-RM-131338	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Bruce M. Simpson 评 if_var.h 中出队宏的改动：可少弄脏一条 L2 缓存行，代价是多一个条件分支，但按常见用法影响很可能可忽略
+CL-RM-131388	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Bjoern Zeeb 发布为 inet6 补上源端口随机化的补丁，指出该功能自引入以来一直只有 inet 分支具备
+CL-RM-132348	pool	57	V-057	0.8	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	Bruce Albrecht 说明 SMP 下共享内存 fork 限制源于 3.1 时代的内存系统改动
+CL-RM-132368	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0006030	L3	supported	Dave Boers 定位 SMP 死机由 licq 与 cdrecord 触发 二者共用 POSIX 调度
+CL-RM-133838	pool	57	V-057	0.6	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	Björn König 指出 ports 无开发分支，勿用 RELENG_5_3 标签应改用点号
+CL-RM-133868	pool	57	V-057	0.6	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	Vladimir Kotal 确认 5.3 补丁分支存在 GEOM 问题
+CL-RM-135118	pool	57	V-057	0.6	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	Qing Li 说明他暂停 RADIX_MPATH 工作以优先修 IPv6，称各分支的 IPv6 实现都未通过 IPv6-Ready 认证
+CL-RM-135918	pool	57	V-057	0.6	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	Gleb Smirnoff 回复 Mark Martinec 称已在 stable/10 修好 IPv6-only 内核构建失败，并预计合并到发布分支
+CL-RM-136168	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Garance A Drosihn 报告 Ultra 10 单用户启动在 Mounting root 之后挂起
+CL-RM-136178	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0005989	L4	supported	Garance A Drosihn 提醒自二月内核升级需按 32 位到 64 位 time_t 流程迁移
+CL-RM-138188	pool	69	V-069	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Yoshihiko Iwama 自述 Ultra30 从 10.2 升 10.3 及多个版本光盘均在启动时 panic
+CL-RM-138218	pool	59	SS-0013500	0.65	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013500	L4	supported	Mark Linimon 说明基座 gcc 4.2.1 受许可限制无法升级，多数 port 需另装 4.9
+CL-RM-139728	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0006051	L4	supported	Garance Drosihn 记录 Mac mini 上 ntpd 找不到 drift 文件，并疑 locate 失效源于 char 被当作有符号
+CL-RM-140508	pool	58	V-058	0.85	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	Andreas Tobler 在 iMac DV 上测试 aoa 驱动无声音，贴出 davbus 与 Apple Screamer 编解码器识别日志
+CL-RM-140818	pool	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013129	L4	supported	Nathan Whitehorn 判 Apple ATA DMA 仅限 ATAPI：控制器对长度非 16 整除的 ATAPI 命令会死，给对齐补丁改走 PIO
+CL-RM-140988	pool	69	V-069	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Paul Mather 报 8.1-RC1 光盘在 iBook G4 上停在 OF 并报 Decrementer exception
+CL-RM-141208	pool	69	SS-0017623	0.8	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0017623	L4	supported	Milan Obuch 报告在廉价 G4 Mac mini 上用 9.0-CURRENT 快照光盘安装的过程
+CL-RM-141358	pool	69	V-069	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Mike Cochran 报告 PowerBook G3 Pismo 上 9.0-RELEASE 光盘启动停在 gem0 之后
+CL-RM-141587	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013192	L4	supported	Justin Hibbits 判断 G5 随机死机或源于中断控制器，指 MacOSX 将非 IPI 中断路由到 0 号核
+CL-RM-141668	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0006030	L3	supported	Konstantin Belousov 建议加 print_sig_disposition 函数并在多处与信号处理函数内调用，以定位其被重置处
+CL-RM-141938	pool	71	SS-0017881	0.8	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0017881	L4	supported	Jack Vogel 说明 IXGBE_LEGACY_TX 不只因 ALTQ，而是为在 8 以前旧版系统中使用该驱动的 Intel 重要客户保留
+CL-RM-142568	pool	71	V-071	0.75	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Gabor PALI 自述移植语言运行时时发现函数原型因特性测试宏被隐藏而不可见
+CL-RM-142688	pool	58	V-058	0.85	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	开发者 mdf 自述改用苹果笔记本后无法把源码目录共享给虚拟机，挂载报凭据错误
+CL-RM-142768	pool	58	V-058	0.85	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	Andreas Tobler 自述为老款苹果机写了温度与模数转换驱动，征求有同款芯片者测试
+CL-RM-144038	pool	57	V-057	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Todd Vierling 说明编译期选项即可实现分叉 FFS 的效果
+CL-RM-146218	pool	59	V-059	0.75	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	Lennart Augustsson 就内核驱动内嵌 GPL 微码给出意见：受版权保护的是代码而非信息，重写结构体使其相似但不相同即可
+CL-RM-146768	pool	57	V-057	0.8	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L3	supported	Jason Thorpe 承认 vfork 共享整个 uvmspace 使引用计数方案失效，表示需再想
+CL-RM-147378	pool	57	V-057	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Gregory McGarry 报告 nathanw_sa 下 proc 标志未在 cpu_fork 中初始化，在 hp300 上致页表损坏
+CL-RM-147518	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Frank van der Linden 自述已提交 spl 重排补丁并采纳 Earnshaw 建议，Sommerfeld 亦提交到 i386 mp 分支
+CL-RM-148948	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Andrey V. Elsukov 发布 projects/ipsec 分支，重构锁并加速安全策略库查找
+CL-RM-149248	pool	57	V-057	0.6	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	Gordon Freeman 指出 Promise SATA150 TX4 在 4.10 无驱动，SATA 支持基本只在 5.x 分支
+CL-RM-149868	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Kurt Lidl 自述已把该 crunchide 补丁打到 9 稳定分支并给出其结果
+CL-RM-150128	pool	59	V-059	0.75	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Mark Millard 定位版权前挂起发生在 quiesce 之后第一次 peer 调用，并列出各 ofwcall 的顺序
+CL-RM-150308	pool	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Mark Millard 附上一张跨度约六分钟的 Mac OS X 核心温度曲线图，并把先前估计的 5 到 7 修正为 3 到 12
+CL-RM-150588	pool	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Rudi 报告 iBook Dual USB 即 G3 上 11.0 RC1 走到 firewire 相关输出后即响苹果开机音并退回 Open Firmware
+CL-RM-150868	pool	69	SS-0017623	0.8	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0017623	L4	supported	Chris H 报告 PowerMac3,5 无法从安装光盘启动，9.3 与 11 的 CD 都会卡在 USB 或光驱轮询
+CL-RM-151208	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012894	L3	supported	Kevin Bowling 请人测试其 iflib-ixgbe-current 分支，称 HEAD 未处理 iommu 必然不通
+CL-RM-151378	pool	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Pusateri在G5 7,2上试12.0-RC3见i2c报错但风扇正常，Gentoo加windfarm后风扇正常，Apple显示器集线器会令键盘失灵
+CL-RM-151638	pool	58	V-058	0.85	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	Andreas Tobler 询问 usefdt 在苹果硬件上的问题，报告 7,2 卡在 timebase 之前、11,2 回溯停在总线挂接
+CL-RM-152578	pool	58	V-058	0.85	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L3	supported	Jason Bacon 列出自己在用的 Apple ATI DVI 卡实为 AGP 而非卖家标称的 PCI，并称未深究 640x480 上限
+CL-RM-152634	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Michael Chin-Yuan Wu 就 Darwin 源码提出四问：能否移植其代码、是否像 GPL 那样污染、是否要采用 APSL 代码
+CL-RM-152644	V-058	58	SS-0013100	0.85	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013100	L4	supported	Mark Peek 提议采用与 Apple Darwin 兼容的 ABI，以便共用工具链并有望实现二进制兼容
+CL-RM-152708	pool	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Benno Rice 自述移植主要面向苹果 iMac，并刚拿到一块摩托罗拉 LoPEC 板准备移植
+CL-RM-154018	pool	69	SS-0017383	0.85	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0017383	L3	supported	建议移植1.X find补丁解决cdrom递归问题
+CL-RM-154407	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Andrew Gallatin 称赞代码投掷之酷，感叹几个月毫无动静然后一记代码投掷就让 ppc 的功能与稳定性翻倍，并问磁盘引导与共存 MacOS 是否已搞定
+CL-RM-155818	pool	59	SS-0013312	0.8	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013312	L4	supported	David Holland 指出ruby-license文件存在自由软件许可证争议
+CL-RM-156098	pool	59	V-059	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Havard Eidnes 报告 tcl-scotty 缺 LICENSE 且未支持 DESTDIR
+CL-RM-156268	pool	33	SS-0006009	0.8	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0006009	L4	supported	Sonnenberger 建议 先请 trustedQSL 上游考虑改用标准开源许可证
+CL-RM-156589	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013166	L4	supported	托克斯尔报告 macos 上 bup 构建失败因 cwrappers 的 cpp 包装不合预期
+CL-RM-156808	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012894	L3	supported	Kamil Rytarowski 建议 分支后移除 gdb5 gdb6 与 gdb7 等旧包
+CL-RM-158088	pool	59	V-059	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Marc Fonvieille 读到 XFree86 商标尚在待注册状态，建议等注册生效后再处理手册中的商标标注
+CL-RM-158098	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Ceri Davies 把 ftpd -u 提示的改动提交到主分支，计划赶在 4.9-RELEASE 前完成 MFC 回移
+CL-RM-158148	pool	59	V-059	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Alex Dupre 定位到 TRADEMARKS 文件对应的 INSTALL_DOCS 安装命令缺失，因此该文件始终未被装到目标目录
+CL-RM-158796	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	汇总Darwin 17.3.0上构建pkgsrc的多处问题并附补丁,xsltproc的-nonet会阻止拉取文件
+CL-RM-158967	V-058	58	V-058	0.9	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	ocaml在旧macOS构建失败，应用补丁后仍因相对库路径报错，关闭PKG_DEVELOPER检查可过
+CL-RM-159367	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	cdrtools 在 macOS arm 链接失败，缺 libintl_bindtextdomain 等符号
+CL-RM-159388	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	说明 amd64 的 10.0 包是自己手工构建的，分支不常规产出二进制包
+CL-RM-159442	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013164	L4	supported	Brook: 依 HOWTO 在 Darwin 上交叉编译 misc/screen 至 earmv7hf 失败
+CL-RM-159460	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Adam: nawk 20230911 breaks mozilla-rootcerts on macOS, 20220122 works
+CL-RM-159497	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Greg: gfortran.mk should set POSSIBLE_GFORTRAN_VERSION on Darwin, default 10
+CL-RM-159788	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012894	L3	supported	Rob Whitlock 对慢版 pkgsrc 分支提议表示兴趣并提出若干问题
+CL-RM-159940	V-058	58	SS-0013216	0.9	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013216	L4	supported	根因是 macOS SDK 的 expat 缺 XML_SetReparseDeferralEnabled 符号
+CL-RM-159984	V-058	58	V-058	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	提议支持按平台条件引入补丁，以解决 gcc 在不同 Darwin 平台的冲突
+CL-RM-160218	pool	69	V-069	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Peter无2.1分支驱动已修大量2940问题建议抓-current跑make world否则寄2.0.5 CD-ROM
+CL-RM-160788	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Jordan Hubbard 说明该项改动只在开发分支做了尚未回移，当场合入稳定分支以解构建阻塞
+CL-RM-161328	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012894	L3	supported	Greg 认为临近分支不是做包替换的合适时机加压反而不好
+CL-RM-162808	pool	69	V-069	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Gary W. Swearingen 补充说明手册衍生作品分发需保留版权与免责条款，并可能与 CD 光盘销售有异
+CL-RM-163025	V-058	58	SS-0013165	0.65	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013165	L4	supported	Hiten Pandya 提醒加入 Darwin 时须处理版权或注册商标标识 如同 Sun Solaris 等商业系统
+CL-RM-163828	pool	57	V-057	0.6	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	Linimon 表示 HEAD 与 STABLE 分支机制早已搭好但似乎并未启用，是否公开存疑，有兴趣者可私下联系
+CL-RM-164458	pool	58	V-058	0.85	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	Kanda 提 bin-606 报 2.0-RELEASE 环境 tcpdump 不能正确显示 appletalk 数据包
+CL-RM-164728	pool	69	SS-0017137	0.85	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0017137	L4	supported	Harrigan报告2.0.5 CD安装菜单中CDROM忙灯常亮,系统不识别光驱
+CL-RM-166148	pool	69	V-069	0.85	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	Mike Lempriere 称有 CDROM 刻录机与快网，愿偶尔为测试做 3 到 4 张盘寄出，但不确定其机器能否刻可启动盘
+CL-RM-166628	pool	57	V-057	0.6	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	内核维护者Satoshi Asami确认ldconfig的-m标志问题在稳定分支已修复，后续快照均会生效
+CL-RM-166778	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0005989	L3	supported	Wollman指出POSIX未保证内核文件存在也无法可移植取得该信息
+CL-RM-166808	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Alan Judge提交kern/784报2.0.5上TCP连接卡CLOSING或LAST_ACK状态
+CL-RM-166968	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Mark Linimon说pointyhat集群的false positive假阳性分类显著下降且true positive小幅上升
+CL-RM-167538	pool	59	SS-0013508	0.65	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013508	L4	supported	史密斯说明 Fireport 不被 SRM 认是因厂商标识改了
+CL-RM-167948	pool	69	V-069	0.85	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	Wilko Bulte：RC1 CDROM在AS1000A和AS2100安装引导成功
+CL-RM-168738	pool	57	V-057	0.6	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	/etc/defaults/make.conf对PERL_THREADED的文档写true，实际默认为no，导致Makefile.inc的判断分支失效
+CL-RM-168748	pool	69	V-069	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	应用atapi-cd.c版本1.48.2.5的补丁后ATACDMA的CDROM恢复正常工作
+CL-RM-169038	pool	69	V-069	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	报告换插光盘后 /dev/iso9660 标签未更新，file -s 仍显示旧卷标
+CL-RM-169238	pool	57	V-057	0.85	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	ThinkPad R50e 运行 CURRENT i386 自定义内核 iwi 一直正常 升级路径为 7 分叉后渐进
+CL-RM-169338	pool	71	V-071	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	thompsa 提交 USB2 迁移到 sys/legacy/dev/usb 需保留旧 USB 到 8.0 分支用 -I 编译器技巧减少 #include 变更
+CL-RM-169548	pool	57	V-057	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012855	L4	supported	Guzik 指出 fork1 到 do_fork 的消费者拿到新 proc 指针无稳定性保证，子进程可能已退出被 wait 造成 use after free
+CL-RM-169598	pool	69	SS-0017628	0.75	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0017628	L4	supported	bryanv 报告 400GB RAM 上 uma_mtx 阻塞 page daemon 引发超时
+CL-RM-171108	pool	69	V-069	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Mike Smith 建议在 load_elf.c 打点并重建 cdloader、re-master 光盘排查
+CL-RM-172578	pool	57	V-057	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Matt White 报告 4.7-RELEASE-p1 上 gdb 调 PHP 时 set follow-fork-mode 崩溃
+CL-RM-173118	pool	71	V-071	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Alex Zbyslaw: NVIDIA Legacy drivers for RIVA TNT2 fail to exist on NVIDIA site
+CL-RM-173588	pool	69	V-069	0.85	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	hansen证实自己IDE CDROM在次控制器可正常工作，dmesg显示wdc1挂Toshiba XM-5302TA
+CL-RM-174608	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	James Snyder报NVIDIA下compositing可用Compiz基本可用GL屏保挂起
+CL-RM-174858	pool	33	V-033	0.7	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	Bruce Evans 转述 kern 679 讨论 按 POSIX 根用户行为属实现定义即可收场
+CL-RM-176958	pool	59	V-059	0.6	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	Dmitry Marakasov 认为不必刻意回避手册规则，直接安装 GPL 文件即可
+CL-RM-177278	pool	71	V-071	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Sergej Matveychuk 决策不移植 GRUB2，自述上次尝试耗时过长，GRUB Legacy 已支持 UFS 与 UFS2 可用
+CL-RM-178818	pool	71	SS-0017997	0.8	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0017997	L4	supported	Mark Millard 说明 lib/clang 反复重建因 legacy usr/sbin 二进制比目标新，靠改 src.sys.obj.mk 解决
+CL-RM-181448	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0006044	L3	supported	Wadhwani 询问 POSIX 实时扩展中信号量功能是否已合入 current 及计划发布时间
+CL-RM-182058	pool	57	V-057	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Emmanuel Dreyfus 依内核惯例提议命名为 sys_swapctl1，并列举 sigpending1、exit1、fork1 等先例
+CL-RM-182198	pool	59	V-059	0.6	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	Andrew Nesbit 决定放弃以 LKM 引入 GPL 的 ALSA 改走用户层胶水库，并给出 low latency 调度补丁网址称其未并入内核
+CL-RM-182298	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012894	L4	supported	David Laight 建议将 mstohz 阈值改为 0x10000u 并按需分支以避溢出,指出 fixed_delay 相加易漏括号
+CL-RM-182558	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Greg A. Woods 转贴 Izumi 引 POSIX 说法
+CL-RM-182568	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Izumi Tsutsui 转贴关于 POSIX 兼容策略之争
+CL-RM-182748	pool	57	V-057	0.6	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	Manuel Bouyer 明确指出 ultra133 不在 1.5 分支支持而仅在 current 支持
+CL-RM-182808	pool	57	V-057	0.6	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	Manuel Bouyer 简短表示按自己所知 Promise Ultra133Tx2 单通道多磁盘的问题仍未修复，该芯片 1.5 分支不受支持
+CL-RM-182938	pool	57	V-057	0.6	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	Thorpe 回答 simple_lock 与中断级屏蔽嵌套语义，称 newlock 分支已实现中断闭锁的 adaptive mutexes
+CL-RM-184058	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0006063	L3	supported	提交者 jbeich 在 r1507 回退 POSIX_FADV_WILLNEED 部分，理由是其不像 readahead() 那样阻塞
+CL-RM-185428	pool	71	V-071	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	指出 whirlpool 需加 -provider legacy 而 shake128 与 shake256 需加 -xof
+CL-RM-185538	pool	71	V-071	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Graham Perrin 认为 256 MiB 仅够 root-on-UFS 最小安装且用 legacy 文件而非包
+CL-RM-185678	pool	57	SS-0012944	0.6	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012944	L4	supported	建议将 -fno-strength-reduce 加入 -O2 优化注释以在发布前合入 stable 分支
+CL-RM-186238	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Andrew Doran 提交 rwlock 补丁，改用原子操作并优化缓存与分支提示，修复 rw_downgrade 未释放 turnstile 锁
+CL-RM-186878	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Perry E. Metzger 回复 POSIX 一致性讨论，建议改发到用户态相关列表
+CL-RM-186918	pool	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Matthias Scheler认为大小写不敏感FFS还需服务Mac OS X NFS客户端并主张先只支持ASCII文件名
+CL-RM-187228	pool	57	V-057	0.6	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	Manuel Bouyer 称驱动确在编译期按 sizeof(bus_addr_t) 分支，运行时判断的代价超过省下几个 32 位写入的收益
+CL-RM-187468	pool	59	V-059	0.6	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	Thor 主张 spdmem 纳入 amd64 与 i386 的 GENERIC，因嵌入式设备不宜搭载 GPL 的 dmidecode 却需发现内存条变动
+CL-RM-187528	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	rsmith 在 Bug 202165 评论称关闭 offmainthreadcomposition 后仅崩一次且 firefox 更快
+CL-RM-187628	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	trsantos1 报告 firefox 41.0.2 未进 quarterly 分支致默认 pkg 库用户错过安全修复
+CL-RM-187998	pool	69	V-069	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	James Raynard报告2.2-CURRENT卸载CDROM触发panic vrele负引用计数
+CL-RM-188928	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012894	L4	supported	Doran 确认 nfs 计时器分析成立，指出已有分支在推进 nfs 客户端 MPSAFE 化，确认 callout 可阻塞，并称现状未崩多半靠运气
+CL-RM-189038	pool	33	V-033	0.7	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	Mindaugas Rasiukevicius 指出 openat 系列调用似乎已被 POSIX 1003.1-2008 采纳
+CL-RM-189238	pool	33	V-033	0.7	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	就为何在内核实现 POSIX 共享内存对象作答,称内核仍需提供创建与删除对象的钩子,拆分到用户态与内核两处没有意义
+CL-RM-192478	pool	57	V-057	0.6	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	Masao Uebayashi 就 uebayasi-xip 分支回帖，正文为引用 Chuck Silvers 关于被管理页概念的审阅意见
+CL-RM-193058	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	David Holland确认disklabel相关代码已移除, 表示仍将向上拉请求合入五系分支
+CL-RM-193068	pool	57	V-057	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Joerg Sonnenberger反对vfork子进程更新父进程lwpctl区, 认为vfork后调用malloc错误
+CL-RM-193398	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Jan Beich 在 Bug 267123 评论中指出 posix_fallocate(2) 被滥用难以根治，因 glibc 依赖仿真
+CL-RM-193458	pool	58	V-058	0.75	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Gleb Popov 在 Bug 244978 评论中说 Firefox 113 下 webglsamples.org aquarium.html 不再崩溃
+CL-RM-195158	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0006024	L4	supported	反馈 handbook install-choosing 称 ports 系统磁盘空间 440MB，与实际占用差异较大需核实
+CL-RM-195538	pool	69	V-069	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Fred Gilham 报先装 CD-ROM release 版再 sup -stable 会失败，install 新增旧版不支持的 -C
+CL-RM-195638	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Randy Terbush 追问 mbuf 相关改动的版本号，称问题在 2.1.0 与 -stable 中均存在，并询问改动与回退各是何版本、修复进了哪个分支
+CL-RM-195918	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	补丁让 host.h_length 一直为 0 直到 else 分支才赋值，非零长度应答全被忽略，4.9.4 因 AAAA 支持而行为不同
+CL-RM-196068	pool	69	SS-0017628	0.75	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0017628	L4	supported	Chris Coleman 在 Daemon News 网站开了 advocacy 页面 请社区反馈改进
+CL-RM-196098	pool	33	V-033	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Bill Moran 为匹兹堡 Post Gazette 撰稿征集 TiVo 等开源软件例子
+CL-RM-196278	pool	58	SS-0013027	0.85	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013027	L4	supported	Anthony Atkielski用苹果与微软桌面就绪而服务器要调校反驳Olander的桌面论
+CL-RM-196298	pool	33	V-033	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Bruce M Simpson反驳Buelow称用户日益寻求开源作为Windows范式替代因此需要竞争桌面
+CL-RM-196598	pool	11	V-011	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Julian Stacey追问基金会是否真浪费钱在CoC上 批评CoC是合理与荒谬的混合
+CL-RM-196778	pool	33	V-033	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Brett Glass 反驳FSF理念称FSF反对开源软件观念
+CL-RM-197218	pool	33	V-033	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Mike Morgan 认为 Maxtor 弃开源是迎合微软，其股价 MXTR 6.69 跌 0.06 显示急需帮助
+CL-RM-197248	pool	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Ted Mittelstaedt 引 Even Leibowitz 原文称其抨击 Apple 未向 FreeType 澄清并拒绝为 QuickTime 开源
+CL-RM-197468	pool	69	V-069	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Will Andrews 表示自己在 Sony Vaio R505JL 上用 firewire 挂载光盘一切正常
+CL-RM-197628	pool	59	V-059	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	Dmitry Marakasov 称 ion3 因许可条款被移除但相关条款已删 已备好更新端口并征求异议
+CL-RM-198778	pool	57	V-057	0.6	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	Justin Gibbs 在 kern/1201 中称自己 SCSI 分支已有该 changer 驱动源码待集成
+CL-RM-199008	pool	59	SS-0013500	0.65	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013500	L4	supported	Greg Lehey建议不认证盗版软件称微软在IE中擅用了Java与Netscape代码违反了许可限制
+CL-RM-199068	pool	69	V-069	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Jordan Hubbard驳斥advocacy无能为力的说法并强调过去三年每次主要发布后他都公开说只要说何时何地将CD-ROM寄过去
+CL-RM-199338	pool	59	V-059	0.6	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	Jeroen Ruigrok 批评列表回复 BusinessWeek GPL 报道时用 obnoxious 等词攻击 GPL 属于不必要过激
+CL-RM-199388	pool	69	V-069	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Adrian Filipi-Martin称ftp.cdrom.com峰值5000连接连续72小时打满
+CL-RM-199568	pool	57	V-057	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Alex Zepeda 反对合并 advocacy 站，喻为不分叉的族谱
+CL-RM-199908	pool	69	SS-0017214	0.7	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0017214	L4	supported	Robert Watson 主张纸质杂志持久性强，十年后无法阅读当年电子文档，网页文章也早消失
+CL-RM-199928	pool	69	V-069	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Steve Kudlak说在Wheeling得去当地书店买非色情区的电子类杂志如electronica
+CL-RM-200018	pool	59	V-059	0.7	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	Jordan Hubbard 说 GIF 专利纠纷纯属杯弓蛇影不必担心
+CL-RM-200278	pool	71	V-071	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Shreyank Amartya 询问 iflib 里 pci_msi_count 返回 32 导致回退 legacy 中断而非 MSI 是否为有意设计
+CL-RM-200528	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012894	L4	supported	rmtodd 指 r192207 zio_data_buf_alloc 的 arc_large_memory_enabled 分支未用 M_WAITOK
+CL-RM-200858	pool	69	V-069	0.85	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	Goran Gajic 报告 8.0-RC1 下 mount /cdrom 报 g_vfs_done acd0 READ error=5
+CL-RM-201128	pool	59	V-059	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013440	L4	supported	报告 handbook 25.6.1 节 Alcatel license agreement 链接失效
+CL-RM-201978	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	判断用户手上其实是 3.0-current 版本的 wlconfig.c，并非 2.2 分支自身的构建错误
+CL-RM-202058	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	已把 2.2 分支最新 ahc 驱动回移植到 2.1 并说服 Justin 提交进树
+CL-RM-202238	pool	57	SS-0012958	0.6	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012958	L3	supported	主张以分支变化时的伪更新加丢弃旧值来避免文件无界增长,认为一日粒度是合理折中,并称 Nate 单方面抬高要求使自己此前的提交显得不可接受
+CL-RM-203038	pool	71	SS-0017864	0.75	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0017864	L3	supported	提交 boot -v 输出，给出 GEOM 管理磁盘设备列表与 Loader 变量供排查分区不可见
+CL-RM-203608	pool	57	V-057	0.6	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	6.3R errata 页面拼写错误 incldued，st41ker 指该错在分支创建后并入 6-STABLE
+CL-RM-203828	pool	57	V-057	0.6	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	补丁系针对 2.2.5-stable 而作（2.2.5-stable = 2.2.5-RELEASE + 补丁 + F0 补丁），故只需用 RELENG_2_2 分支检出即可
+CL-RM-207578	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	称新版本尚不准备分支，建议先把该修复作为补丁并入 port
+CL-RM-207998	pool	69	V-069	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0017456	L4	supported	Ryan Stone 指 jemalloc 的 magazine 分配器 arena_dalloc 疑似缺少 return
+CL-RM-209198	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Chuck Tuffli 调试 8-stable 上 FC initiator 与 fio POSIX aio 引擎队列深度大于 1 时的挂起
+CL-RM-211548	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Quentre Garnier 合并 cube-native-xorg 分支使 pkgsrc 可对接 MKXORG=yes 基系统
+CL-RM-211598	pool	57	SS-0012906	0.6	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012906	L4	supported	Thomas Klausner将intltool默认依赖从0.35.5提升到0.40.0称该版本已在两个发布分支pkgsrc中使用
+CL-RM-211608	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012894	L4	supported	Joerg Sonnenberger希望bind8在分支前就移除因存在缓存投毒攻击等已知重大问题
+CL-RM-211948	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	预告将为 2010Q3 分支进入较短的功能冻结，届时将包含 Ruby 1.9 升级与 PostgreSQL 9.0 支持
+CL-RM-212578	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	认为手写汇编比 gcc -O2 版本省至少一次 add 和一次 branch，若删掉条件分支更好
+CL-RM-213308	pool	57	V-057	0.6	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	Mindaugas Rasiukevicius 宣布将合并 rmind-uvmplock 分支，成果含重写 x86 TLB 处理例程及 pmap 额外串行化
+CL-RM-214638	pool	59	V-059	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	Emmanuel Dreyfus 反问为何不用 LKM 与 pkgsrc 承载 GPL 许可的 DADHI 驱动
+CL-RM-214738	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012894	L3	supported	Holland 在 LFS 模块兼容性讨论中就分支策略回应
+CL-RM-215058	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0005989	L4	supported	Manuel Bouyer 报告 posix_spawn 崩溃，-g 内核下 pmap_deactivate 致命页错误，附 KMGUARD 与堆栈
+CL-RM-215608	pool	57	V-057	0.6	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	David Laight 主张为大型 vfs 重构创建分支 否则与配额改动一样几乎无法审阅
+CL-RM-216208	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Emmanuel Dreyfus 发布 POSIX 扩展 API 集 2 补丁，实现 openat、mkdirat 等 at 接口与 fchmodat
+CL-RM-216348	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0006026	L3	supported	Laight 就 getdents 错误码讨论回帖，指出 POSIX 列举 errno 的惯例与函数可返回错误集合的关系
+CL-RM-216558	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Nicolas Joly 参与 POSIX 信号量模块化方案的讨论,正文以引述三种方案的原提议为主
+CL-RM-216648	pool	69	V-069	0.75	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	Richard Hansen 参与 pagedaemon 冻结与 vmem 分配的讨论,正文以引述他人分析为主
+CL-RM-216668	pool	69	V-069	0.75	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Lars Heidieker 指出补丁会让 pagedaemon 在首次 pool_drain 未释放任何东西时放弃，而该调用一次只清一个池，停得太早
+CL-RM-216698	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Dennis Ferguson 说明其接口是让应用自行分配库所需内存，并以 pthread 与 POSIX 库为例指出此类设计普遍
+CL-RM-217698	pool	69	V-069	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Brett J. Vickers 打 1.5 atapi 补丁后 2.2-CURRENT 仍不识别 Hitachi IDE CDROM，dmesg 只挂到
+CL-RM-217728	pool	69	V-069	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	建议由另一台机器经 ftp 或 nfs 提供光盘安装源，并认为安装问题源于软盘放在 distributions 的父目录导致找不到根文件系统
+CL-RM-218778	pool	57	SS-0012901	0.6	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012901	L4	supported	Patrick Lamaiziere 报告在稳定分支上搭建双防火墙时状态同步的批量更新失败，仅偶尔成功且说不清原因，并附上降级与恢复的日志
+CL-RM-219678	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	David Brownlee 就 POSIX 消息队列与多接收者一议回帖
+CL-RM-219798	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Emmanuel Dreyfus 报告 tls_maxphys 分支在 i386 上未成功 通过调试 bus_dmamap_load 定位问题
+CL-RM-220528	pool	33	V-033	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	某维护者回应他人指责其拒绝参与，自述经验意味着见过各种代码，从未有人以想不想改代码为由论证设计决策，尤其在开源项目中，强调此系常态
+CL-RM-222408	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Bouyer 就 osiop 与 53c700 驱动扩展回复 Matt Fredette 的原始提案
+CL-RM-223818	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	称WITH_NIS构建失败之修复已MFC回9.x与10.x分支
+CL-RM-224568	pool	59	V-059	0.75	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	答 SFS 并未并入 FFS，理由是该代码存在版权限制，并反问对方是否指的就是 SFS
+CL-RM-224648	pool	69	SS-0017458	0.85	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0017458	L3	supported	称 ext2fs 驱动以 LKM 形式存放于 CDROM 与 FTP 的 experimental 区
+CL-RM-226198	pool	69	V-069	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	询问不做 eBones 如何 make release；其 CVS 取自 ftp.cdrom.com 的 CTM cvs-cur 镜像且缺 eBones
+CL-RM-226658	pool	69	SS-0017419	0.8	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0017419	L3	supported	建议改用 mkhybrid 制作可启动光盘，它直接吃 make release 生成的磁盘镜像，还可用 Joliet 支持长文件名
+CL-RM-228528	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Alexander 指出 r345874 出自 stable/12 分支 请确认版本
+CL-RM-229138	pool	57	V-057	0.6	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	建议把 DPT 未记录错误分支改为继续而不是直接掉进 DDB
+CL-RM-229178	pool	69	V-069	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0017321	L4	supported	Toshiba CD-ROM 配 AHA2940 放盘即报 SCB 超时并附完整日志
+CL-RM-230258	pool	69	V-069	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Matti 继续尝试 ATAPI CDROM 主从号问题
+CL-RM-230948	pool	11	V-011	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	David Grant 称全双工协议非标准 可让不支持的网卡看到校验错包 建议关掉 28115 与网卡两端全双工
+CL-RM-233198	pool	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	称 8.1 升级与新快照光盘在苹果硬件上挂起 始于切换到新 PAT 布局 非苹果硬件未见
+CL-RM-233978	pool	57	V-057	0.8	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	Emmanuel Dreyfus 重做停止子进程补丁，把 stop on fork 与 stop on exec 拆为两个 sysctl 短整型开关
+CL-RM-234148	pool	59	V-059	0.75	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	Richard Earnshaw 指出修改者自动取得变更部分版权的条款等于禁止告知他人其对修改可能拥有的版权利益
+CL-RM-234278	pool	57	V-057	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	David Laight 提议让 fork1 在 uvm_fork 返回后再调 cpu_fork，以便把需访问用户区的进程初始化移入 fork1
+CL-RM-234438	pool	57	V-057	0.8	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L3	supported	kpneal 就 fork 炸弹防护补丁线程中 Woods 对休眠 0.5 秒设计不予认同的论述作出回应，正文以引用为主
+CL-RM-234448	pool	57	V-057	0.8	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	Lord Isildur 在 fork 炸弹防护线程论证仅拒绝 fork 即足以阻止 fork 炸弹，管理员可手工终止，延迟不带来新能力却增加复杂度
+CL-RM-234498	pool	57	V-057	0.8	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L3	supported	Greg A Woods 在 fork 炸弹防护线程就 Jaromir 关于 thttpd 行为的论证展开反驳，正文以长引用为主
+CL-RM-234608	pool	57	V-057	0.8	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L3	supported	David Laight 认为 fork1() 里的指针竞态正是必须保留 Giant Kernel Lock 的原因，但应逐条修好以便最终去掉全局锁
+CL-RM-234788	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012894	L3	supported	Manuel Bouyer 解释 syssrc 分支的 i386mp_plus16_stable 与 GENERIC 文件日期不一致的情况
+CL-RM-235188	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012894	L3	supported	Bang Jun-Young 就 1 比 1 线程模型提出问题，询问 nathan_sa 分支合并后的可行性
+CL-RM-235982	V-058	58	V-058	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	Emmanuel Dreyfus 说明 IOKit 仿真的目标是让 Darwin 二进制能访问本机设备，除磁盘与 tty 外 Darwin 不使用设备文件
+CL-RM-236048	pool	6	V-006	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	John Kohl 回应他人引用他论文的建议，点明该文发表于一九九三年冬季 USENIX、地点圣地亚哥，题为用日志结构化文件系统做三级存储管理
+CL-RM-236268	pool	58	SS-0013145	0.85	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013145	L3	supported	Edgar Fuss 在 mount_apfs 挂载支持的讨论中发帖提问，追问苹果是否已经把 APFS 文件系统的源代码开源出来
+CL-RM-237018	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Aditya Upadhyay 报告已克隆 posixtestsuite 并用 gmake 构建，询问方向是否正确及是否需另装测试套件
+CL-RM-237358	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	darren reed 指 diskerr() 用 %d 打印块号对超过 2 的 32 次方者不正确，追问为何不用 %qd 及 %I64d 是否属 Posix
+CL-RM-237478	pool	59	V-059	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	某开发者续列 Myricom 驱动引入的许可条件，要求许可条款合理，并附原文与两处微调以征求厂商同意，另要求有编程资料可获取
+CL-RM-238191	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	sshd 信号 6 仅在 macOS 10.7 与 10.8 客户端连接时出现
+CL-RM-239308	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Thomas Klausner 宣布 pkgsrc-2010Q4 已分支待正式发布公告
+CL-RM-239859	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	核实CoreText自MacOSX10.4已有故可作默认
+CL-RM-240258	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	宣布 pkgsrc-2012Q3 分支发布, 含 clang 兼容改进与弃包清理
+CL-RM-240498	pool	69	V-069	0.75	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	自建 transmission-daemon 多用户无值守运行方案附目录与权限
+CL-RM-240621	V-058	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	x11/openmotif在Darwin用Apple clang因不支持弱别名构建失败并附上游缺陷单
+CL-RM-240624	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	lang/guile在Darwin10.8.4上configure失败并贴出bmake install输出片段
+CL-RM-241058	pool	69	V-069	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	2.2-BETA 下加 worm0 光盘机后 wormcontrol 报 Device not configured，重启后持续存在
+CL-RM-241158	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	计划从 2.2 树分支加入 socket 哈希改动，拟以 #ifdef 内核选项日后并入 HEAD
+CL-RM-241888	pool	71	V-071	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	用 verbose dmesg 证实 legacy ata(4) 上同样出现 unknown 的 ATA_IDENTIFY 超时，并公开完整 dmesg
+CL-RM-242548	pool	57	V-057	0.6	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	说明 projects/entities 分支合并 developers.ent 入 authors.ent 以去除作者重复定义
+CL-RM-243618	pool	57	V-057	0.8	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	3.2-RELEASE 与 19990630-SNAP 以 GENERIC maxusers=512 反复 fork 可复现 double fault
+CL-RM-245038	pool	33	V-033	0.7	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	Greg Woods 就 POSIX 共享内存实现方式回应Hellwig 的意见
+CL-RM-246488	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0006051	L4	supported	Kamil Rytarowski 指出 /dev/random 不在 POSIX 中, 提议将其符号链接到 /dev/urandom
+CL-RM-246638	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Maya Rashish 审阅补丁要求补注说明该分支用途，称 segvguard 与 veriexec 仅以名称报错且已能处理 NULL
+CL-RM-248688	pool	69	V-069	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	pnp 资料见 Luigi 的个人页面，同样内容也在 2.2.5 cdrom 的 xperimnt 目录
+CL-RM-249128	pool	59	V-059	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	认为大学版权宣告优先于 MODULE_LICENSE，后者只用于避免内核模块被标为 tainted
+CL-RM-250298	pool	69	V-069	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0017185	L4	supported	承认 ftp.1 与 cdrom.t 目标下已有该循环但 release.8 目标漏掉，-current 同样存在并已修复
+CL-RM-251418	pool	59	V-059	0.6	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	DTB 作为引导器与内核接口故 GPL 污染仅局限于 DTB
+CL-RM-251948	pool	57	V-057	0.8	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	归纳A至G七条：仅fork后换出可复现，tcache使能与不超过14K分配皆必要，父子皆须换入
+CL-RM-252487	V-058	58	V-058	0.9	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L3	supported	提交 clang 3.5.0 更新补丁，仅测过 macOS 10.10
+CL-RM-252808	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	多支稳定分支下 vlc 在一台机器启动即崩 另一台播几秒后静默退出 同为 6.1.5 同版本包
+CL-RM-253106	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	gnupg21 2.1.10在Darwin 10.11 Xcode 7.1编dns-stuff.c失败已修
+CL-RM-253358	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	自述已把 pkg_tarup 从 destdir 分支删除，前提是 PKGSRC_KEEP_BIN_PKGS 默认改为 yes
+CL-RM-253818	pool	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	在 Mac OS X 上编通并跑过 wip/p5-Monitoring-Plugin 的测试
+CL-RM-254558	pool	57	V-057	0.6	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	切分支后 evdev-dump 可用，但仍收不到显示屏任何数据
+CL-RM-254633	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	澄清 Darwin 核心曾以 APSL 开源但引导程序与 SoC 文档不在其中，并问为何 iPhone 能装 Android
+CL-RM-256428	pool	59	V-059	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	已压缩 gpl 与 agpl 两包差异 并为 agpl 增补两项选项以缩小缺口
+CL-RM-257392	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	通知 pkgsrc-current 已含 Go 1.16 beta1 且仅 macOS arm 架构默认启用
+CL-RM-257440	V-058	58	V-058	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	报告 openblas 在 Darwin 构建成功但安装时 PLIST 的 so 转 dylib 失败 指出相关 awk 脚本与可参照的 lzmalib
+CL-RM-257668	pool	69	V-069	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0017480	L4	supported	Søren Schmidt：ISOFS CDROM status=51 error=30 判为 media error，多为划痕或脏盘，驱动不请求进一步诊断
+CL-RM-258208	pool	6	V-006	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0000919	L4	supported	Brian J. McGovern: 去年 Usenix 后发起 OS QA 志愿者征集 无人应募 遂放弃该计划
+CL-RM-258238	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Harlan Stenn：最新版 ntpd 先尝试 POSIX 调度，失败退回 rtprio，再退回 nice，并称未经代码核对
+CL-RM-258248	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	John Polstra：已获 Jordan 授权将路由表泄漏修复并入 -stable 分支，将随 3.4-RELEASE 发布
+CL-RM-258893	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	就qemu可创建多个控制台设备并需与管道或socket后端配对、以及macOS虚拟框架终端形态的疑问作回应
+CL-RM-259078	pool	33	V-033	0.7	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	Martin Husemann 就 Piyush Sachdeva 提交的正向扩展 posix_spawn 以支持 chdir 的 GSoC 提案草案作回应
+CL-RM-259568	pool	57	V-057	0.8	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	Greg Troxel 提出自己长期运行 sncthing 服务的独立观察，认为所报 AMD 上 fork 后内存损坏的问题可能与之无关
+CL-RM-260248	pool	57	V-057	0.6	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	Daniel Carosone 预告 cgd 存在两项长期已知问题需在 2.0 分支切出前以 flag day 方式一并修好以保兼容
+CL-RM-260658	pool	69	SS-0017623	0.8	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0017623	L4	supported	Richard Earnshaw报告自做2.0_BETA引导光盘无法安装,根因是出厂磁盘标签只有c分区缺a分区使sysinst默认失效
+CL-RM-261108	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Ian Zagorskih 就 POSIX 命名共享内存与 AF_LOCAL socket 共享内存页的做法作回应
+CL-RM-261778	pool	57	V-057	0.8	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L3	supported	Swindells 指出 fork 后关闭文件的真实需求可能来自 Firefox 一类应用
+CL-RM-262228	pool	33	V-033	0.7	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	Ian Zagorskih 就 sem_open 名称前导斜杠是否为 POSIX 要求一事作出回应
+CL-RM-262398	pool	69	SS-0017628	0.75	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0017628	L4	supported	Glenn Dawson：Address already in use 是 sshd 以 daemon 又经 inetd 启动，两者不能同时用
+CL-RM-262668	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012894	L4	supported	RELENG_7 tag 尚不存在，cvsup 的 tag 字段写单个点号即可拉到 HEAD 分支源码，不要写 RELENG_7
+CL-RM-262804	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Simon Burge nvi 在 MacOS 10.5.1 剥离后报 dyld 缺符号
+CL-RM-264131	V-058	58	V-058	0.9	5	4	2	3	5	3	76	UNDECIDED	SPLIT_TARGET		L4	rejected	Jonathan Perkin 转来 J. Lewis Muir 关于 MNX Cloud 的 macOS 二进制包为何没构建的疑问
+CL-RM-264818	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	RELENG_6 被指为 STABLE 即稳定开发分支 故 stable-supfile 默认 tag 有争议
+CL-RM-266278	pool	57	V-057	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Emmanuel Nyarko赞同保留多队列可插拔能力，认为应能接入netem或COBALT之类CoDel衍生而不被锁死在HFSC加fq-codel
+CL-RM-267658	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012894	L4	supported	Chuck Silvers 认为 yamt-km 分支已完成可合并,无需等待 3.0 分支创建
+CL-RM-267698	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012894	L4	supported	Chuck Silvers 认为 yamt-km 分支已完成可合并,无需等待 3.0 分支创建
+CL-RM-268488	pool	57	V-057	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	van Elst 指出各 FFS 变种互不兼容，一是细节分叉，二是校验例程不处理遗留默认值与先前未定义的值
+CL-RM-269338	pool	57	V-057	0.6	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	Kris Kennaway: 建议用 procmail 过滤掉非 RELENG_3 分支的内容，cvs-all 每天通常不到 200 封
+CL-RM-269418	pool	57	V-057	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Lawrence：答3.x版本族从3.0-RELEASE分叉出各RELEASE与STABLERELENG_3始终指向最新STABLE版本
+CL-RM-270078	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Peter Dufault：/usr/include/posix4/semaphore.h 在 -current 未实现
+CL-RM-270208	pool	57	V-057	0.8	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	James Halstead：sessionlimit 失效,maxproc 设 12 却登进 13 次,第 11 次登录后 bash 无法 fork
+CL-RM-270958	pool	57	V-057	0.6	4	4	2	3	5	4	73	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012894	L4	rejected	Pawel Jakub Dawidek 答复称计划在接下来几天内把 HAST 合并进 stable/8 分支
+CL-RM-271508	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Jesper 用 evadot 的 drm 分支编译内核后，pinebook pro 识别出 panfrost0 的 Mali 860，但随后大量虚假作业中断
+CL-RM-271598	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Andriy Gapon 以个人分支提交为 Olivier 提供 20x4 LCD 的驱动修复，并说明该模块可让 I2C 上的 HD44780 工作
+CL-RM-271656	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Alex Samorukov 确认 macOS arm64 QEMU 上在 boot loader.conf 设 kern.hz 后明显改善
+CL-RM-272068	pool	57	V-057	0.6	4	4	2	3	5	3	71	UNDECIDED	SPLIT_TARGET		L4	rejected	Sulev-Madis Silber 建议所有人基于 current 而非 stable 分支开发，以 h618 为例说明碎片化
+CL-RM-272338	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0006044	L4	supported	回复者在机器上删除 libgirespository 后重建 gobject-introspection 跑完 pkg_rr，另一台反复扩充排除清单
+CL-RM-272738	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	pkgsrc-2023Q2 分支为第 79 个季度版本，含 27000 余包跨 23 个操作系统，自 Q1 起新增 287 移除 55
+CL-RM-272758	pool	57	V-057	0.8	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	Grigory Kirillov 指出 gumbo-parser 上游自 2016 起停更后被归档弃养，在 Codeberg 建 fork 发布 0.11.0
+CL-RM-272849	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Benny Siegert 在 macOS Sonoma 编 x11/xkeyboard-config 失败，报 gettext-tools 相关错误
+CL-RM-273648	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Gary Palmer：质疑 /tmp 与 /var/run 改挂 TMPFS 的收益，顾虑低内存系统，主张发布分支保留默认
+CL-RM-277468	pool	11	V-011	0.7	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	发件人 grarpamp 确认他人也见到某种形式的显示损坏，并对照同一台机器上 2012年7月4日正常、2012年9月19日损坏的 xorg/intel/drm 包版本，认为问题并非 xorg/intel/drm 的普遍缺陷。
+CL-RM-278118	pool	57	V-057	0.6	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	Jason Thorpe 自述在 newlock 分支已实现 Solaris 锁接口模型并纠正 IPL 即可创建锁无需 IRQ
+CL-RM-278248	pool	59	V-059	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Luke 在 ARC 与 CAR 压缩算法专利受限、不宜引入代码树的讨论中作回应
+CL-RM-278528	pool	33	V-033	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Scott Long 表示开源驱动是所能获得的全部来源, 且不打算就 Adaptec 此举的含义展开辩论, 但乐于答疑
+CL-RM-278838	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	某使用者报告在近期 2.0 稳定分支上仍遇到 kern/28952 所述问题，可提供带调试符号的核心转储
+CL-RM-278862	V-058	58	V-058	0.9	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L3	supported	某开发者以 macOS 拖入废纸篓与 Windows 右键安全移除为例，指出多数人懂得先停用设备再拔除
+CL-RM-279348	pool	57	V-057	0.8	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	某核心组成员主张把 ACL 存储介质称为 named forks 而非 subfiles, 并坚持讨论限于 ACL 本身
+CL-RM-279638	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	山口拓史认为引入新操作接口带来的锁开销与复杂度并不划算，并提出先建分支再入主干的做法
+CL-RM-280058	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	某开发者提到曾有人建议在 -current 上保留 DIAGNOSTIC 而在发布分支前关闭它，借此补充 GENERIC 配置之争的第三种意见
+CL-RM-280158	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	某开发者列出 splraiseipl 移植状态，alpha、amd64、i386 与 xen 已完成并附补丁，多个平台仅有 newlock 分支代码
+CL-RM-280368	pool	57	V-057	0.6	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	YAMAMOTO Takashi 在 yamt-readahead 分支讨论中就预读状态应存放在何处作回应
+CL-RM-280378	pool	57	SS-0012944	0.6	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012944	L4	supported	Peter Bex 报告使用开发分支一周后偶发 NFS 客户端崩溃，认为应在 3.0 发布前修复但无法复现
+CL-RM-281078	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012894	L3	supported	Ty Sarna 就 yamt-uio_vmspace 分支的设计意图作出回应
+CL-RM-281528	pool	6	V-006	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Travis H. 回忆在 Usenix Security 上 Crispin 演讲 StackGuard 时提问，追问为何不用处理器机制保护栈帧
+CL-RM-282128	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	YAMAMOTO Takashi 指出 3.0 分支上根本没有 BUFQ_FCFS 这个选项,故 domU 内核无法以该选项构建
+CL-RM-282448	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Henrich 对比各分支 mail.local.c 版本并发现 Lite2 与 sendmail 版在 close 失败时漏恢复 euid
+CL-RM-283608	pool	69	V-069	0.8	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	他在 MSI RX480 Neo2 上 6.2 套装光盘首张无法引导 遇 USB 控制器 ps2 鼠标 md0 sci0 相关 panic 禁用 USB 后好转
+CL-RM-283748	pool	69	SS-0017623	0.8	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0017623	L4	supported	发件人工作处 Gateway 主机无法从 6.x 或 7.x 安装光盘启动，遂从 USB 启动盘装入并运行 dd 作克隆
+CL-RM-284208	pool	69	V-069	0.75	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	用户在11.2裸机igb桥接环境实测发现桥接成员接口收不到组播包 经avahi-daemon触发
+CL-RM-285918	pool	69	SS-0017383	0.85	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0017383	L4	supported	Jordan Hubbard 称缺版本号则报告无用且 IDE CDROM 支持到 2.2 分支才稳定
+CL-RM-285978	pool	69	V-069	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Joerg 关闭 ATAPI CDROM 安装找不到 PR 称 2.1.x 支持高度实验性需升级
+CL-RM-287298	pool	69	V-069	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	bin/5134 NEC CDROM 未卸载重挂导致系统重启
+CL-RM-287428	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012894	L3	supported	evanc登记kern/5670请求把DPT驱动自3.0当前分支合入
+CL-RM-287558	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	lpt.c 修改已提交 -current 等待稳定后再进入稳定分支
+CL-RM-288258	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	指出 9.2 及 stable/10 上 composite 能装 0.17.5 无需另启模块
+CL-RM-288288	pool	33	V-033	0.7	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	从 7.14.1 升级到 sqlite3 3.8.1 构建失败,cc 报 posix_fallocate 未声明
+CL-RM-289998	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	YAMAMOTO Takashi 发布 yamt-pdpolicy 分支的 postgres pgbench 基准结果，因该负载下 LIRS 在论文中占优
+CL-RM-290158	pool	57	V-057	0.6	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	Elad Efrat 称分支稳定并说明 API 不会被重做至多移除未用部分
+CL-RM-290678	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012894	L3	supported	Ignatios Souvatzis 表示不了解该分支预测相关的基准测试结果
+CL-RM-291048	pool	58	V-058	0.85	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	Jason Thorpe 说明 Apple 另有更紧凑且解析更快的二进制属性列表格式但不可用文本工具编辑，倾向同时保留文本形式
+CL-RM-292808	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Dennis den Brok 就移植分支化提案的取舍与反对意见作出回应
+CL-RM-293468	pool	59	V-059	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	Jason Thorpe 表示 GPL 工具在树内已被视为可接受，这类工具不算许可问题
+CL-RM-294938	pool	69	V-069	0.75	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	Lev Serebryakov 报告 transmission-daemon 无法 kill 致重启中断被迫强制断电
+CL-RM-296018	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0005991	L4	supported	Rick Macklem 说明 NFSv4.1 服务器可选抓取底层 POSIX 咨询锁供 Samba 可见，但不处理 Opens，希望有 Samba 背景者接手
+CL-RM-296548	pool	59	V-059	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	设 LICENSE= GPLv3 后 share/licenses 下装了三个文件，含catalog.mk，疑问与手册12.20节的关系
+CL-RM-296638	pool	33	V-033	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Puchar 现用 xpdf 看普通 PDF，想要能填表单又不吃满 CPU 的开源工具
+CL-RM-297878	pool	57	SS-0012979	0.6	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012979	L4	supported	PCP 按流的套接字选项已并入主分支，另外 ping 的 -C pcp 选项补丁仍待评审
+CL-RM-298688	pool	6	V-006	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Kenjiro Cho 把 ALTQ 移植到用户态 ppp, 发 0.1 快照供 USENIX 讨论
+CL-RM-299008	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Itoh 指出 Pluto 最初由 Angelos Keromytis 编写，多家各自维护重度改动的分支
+CL-RM-299888	pool	59	V-059	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	David Chisnall：Itanium 风格异常需堆分配才能抛出，多数内核因此禁用；Windows SEH 全状态入栈可行，相关专利已过期十余年
+CL-RM-300628	pool	57	V-057	0.6	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	Edgar Fuß 观察到 ohci_softintr 在 cc 赋值行后执行 else 分支，附 ugenioctl 与 usbd_transfer 输出
+CL-RM-301048	pool	33	V-033	0.7	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	Mindaugas R.宣布完成POSIX异步I/O内核支持，用用户态LWP承载并通过POSIX Test-Suite大部分测试
+CL-RM-301768	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Geert Hendrickx 表示多数人支持把 UFS 配额空指针修复纳入全部分支，将执行向上回合并提升各分支内核版本号末位
+CL-RM-301998	pool	33	V-033	0.7	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	Wolfgang Rupprecht 认为 POSIX 禁止 Bernstein 的内核纯单调秒方案,同时质疑该 POSIX 章节自身曾规定不存在的闰年
+CL-RM-302218	pool	59	V-059	0.6	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	David Laight 就重编码 GPL 算法的合法性提出法律风险判断，认为绕开 GPL 无法绕开算法本身的著作权
+CL-RM-302248	pool	33	V-033	0.7	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	Nathan Williams 回应 pthread_spin_lock 死锁检测的意见，指出追踪锁所有者开销违背 POSIX 追求快速的初衷
+CL-RM-302798	pool	57	V-057	0.8	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L3	supported	Kamal R Prasad 澄清自己原先误以为线程进程的 fork 会继承子进程线程，现按 POSIX 理解为受限行为
+CL-RM-303158	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	R. Silvers 援引 RFC 指出包括 NFSv4 在内的所有 NFS 版本都不符合 POSIX 规范
+CL-RM-303232	V-058	58	V-058	0.9	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	Emmanuel Dreyfus 说明 COMPAT_MACH 已仿真多数 Mach 线程服务，多线程程序可运行，并举 macOS X 下 gdb 为例
+CL-RM-303398	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Christos Zoulas 感谢 Jaromir 的 reaper 补丁，认为应及早提交，但当初排定的 5 日分支现在不现实，建议分支前留安静期
+CL-RM-303406	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Emmanuel Dreyfus 做 Darwin 的 PT_THUPDATE 发现须放进 issignal
+CL-RM-303648	pool	58	SS-0013163	0.85	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013163	L3	supported	Richy Kim 询问 makefs 保留 ISO9660 苹果扩展的动机是否与 mac 系列可启动光盘有关
+CL-RM-303658	pool	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	David Young 主张无需复制 mkisofs 全部 Apple 选项，只需为 makefs 加写出开关并扩展 mtree metalog 支持厂商键
+CL-RM-303958	pool	33	V-033	0.7	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	Andrew Doran 评审 POSIX 消息队列实现，建议在头文件说明各锁保护范围，认为低频项不值得建 pool，描述符计数无锁改动须先修正
+CL-RM-304738	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0006024	L4	supported	vermaden：bectl(8) 与 beadm(8) 差异已不大，主要在 beadm 用 POSIX sh 与 awk 写而 bectl 用 C
+CL-RM-304798	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Rick Macklem：无一步原子带 ACL 建文件的 API，POSIX open(2) 无 ACL 参数，创建时只能靠继承
+CL-RM-305622	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	theunusualmatt 在查 Darwin OS X 的 mount_smbfs 与 smbfs 代码 盼能移植给 BSD
+CL-RM-307068	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	报告自己在 main 分支的机器正从该池启动，旧 SSD 故障迁移后发现问题，上游已建 issue 11762
+CL-RM-307318	pool	69	V-069	0.75	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0017330	L4	supported	Mark 分析 pagedaemon 等 arc_evict 线程，后者卡在 vm_wait_domain，UMA 跨 NUMA 域拒绝过严
+CL-RM-307428	pool	57	V-057	0.6	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	ShengYi Hung 更新分支新增 AMD RAPL 驱动经 sysctls 暴露能耗数据以便 A/B 测试 CPPC 的实际能耗影响
+CL-RM-308028	pool	71	V-071	0.85	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	Dewayne Geraghty 认为 PREFIX=/usr 端口打包时 tar stat 失败是 Mk 的隐性约束，他给 rsync、openssl、monit 提过 PR，指出唯一解法是同时加 MANPREFIX=/usr
+CL-RM-308068	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Matthias Andree说release分支自10.0-RC4就已修好，r260122列出的MFC r259951内核栈修复已进入10.0分支
+CL-RM-309238	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Bosko Milekic 支持 LIBMBUF 选项但坚持它只是临时的,等到转换足够的代码后应移除,否则将面临大量条件编译分支;并称把 M_TRYWAIT 定义为 M_WAIT 不对,因 M_WAIT 已不再用于 mbuf 代码,建议 if 判断初始化失败
+CL-RM-309278	pool	33	V-033	0.7	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	Alfred Perlstein 为 2.2.x 提交 shutdown(2) 补丁，在 socket.h 加按 Posix.1g 定义的 SHUT_RD、SHUT_WR、SHUT_RDWR 宏并改注释，征求异议
+CL-RM-309618	pool	33	V-033	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	某开发者就 wpi 驱动开源性讨论作回应
+CL-RM-309688	pool	58	V-058	0.85	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	Jachym Holecek 为 proplib 实现二进制 plist 支持，声称格式基于 Apple bplist 但基准显示二进制快于 XML
+CL-RM-309948	pool	59	V-059	0.75	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Iain Hibbert 确认检查 Copyright Notice 后将 insque/remque 提交到 netiso 代码
+CL-RM-310138	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0006058	L4	supported	Roland Illig 报告 POSIX_FADV 系列常量均未实现即建议路径当前不可用
+CL-RM-310148	pool	71	V-071	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Christos Zoulas 就 ACPI 用于定位 legacy ISA 设备一事作出回应
+CL-RM-310851	V-058	58	SS-0013070	0.9	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013070	L3	supported	Greg Troxel 追问 ugen(4) 异步读具体系统调用及 Linux macOS 行为细节
+CL-RM-310978	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Stephan 补充 destroyer 例程在无 waiter 情形下调用 kport_delete_physical 分支的代码片段
+CL-RM-311188	pool	57	V-057	0.8	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L3	supported	Lord Isildur 补充 fork 炸弹只需处理表剩一槽即可被杀，最后一击通常是 exec top
+CL-RM-311848	pool	57	V-057	0.6	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	宣布已剔除 yamt-lazymbuf 分支中大部分有争议或未完整部分，更新 doc/BRANCHES，无异议即一周后合入
+CL-RM-312208	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Andrew Doran 发布 ad-audiomp 分支音频多处理器化进展说明延迟敏感原因
+CL-RM-312248	pool	33	V-033	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	新手询问在 Xen DomU 环境下完成 print 相关开源项目的方法
+CL-RM-313338	pool	33	V-033	0.7	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	简短表示无计划使 ACL 实现 POSIX 兼容但代码已就绪任何有兴趣者可自行实现移植该功能到 ZFS
+CL-RM-313348	pool	59	V-059	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	转引 Yorick Hardy 关于 uticom(4) 移植与 tusb3410 固件 GPL 许可的讨论
+CL-RM-313908	pool	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013129	L4	supported	Frank Wille指Ctrl-Alt已被wscons用作命令修饰键故建议Fn-Alt替代AltGr仅Apple
+CL-RM-314548	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Mateusz Guzik 在 cgit 提交 d653aaec7a31 加入 routine 建议在 else 分支调用
+CL-RM-315398	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Seigo Tanimura 测试 OpenZFS 上游 PR 15511 应用于其分支对 dnode 大小无显著影响
+CL-RM-315498	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012894	L4	supported	Seigo Tanimura 把 stable/13 fix 分支 rebase 到 e1341e5318 解决 mount_nullfs(8) 手册页冲突
+CL-RM-316298	pool	58	SS-0013145	0.75	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013145	L4	supported	Thomas Wolfram 解释 NEXTSTEP ufs 分区以大写端序存储 superblock 与 inode 使同一文件系统可跨架构挂载
+CL-RM-316528	pool	59	V-059	0.75	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Terry Lambert 称 VxFS 目录代码近乎逐字取自 AT and T UFS 且处处带 AT and T 版权
+CL-RM-316988	pool	57	V-057	0.8	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	Klemen指当前端口基于废弃ghost++ fork落后上游v6.25
+CL-RM-316998	pool	71	SS-0017917	0.8	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0017917	L4	supported	Eischen在current上libexosip2-legacy因timercmp宏构建失败
+CL-RM-319098	pool	57	V-057	0.8	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	Rob 把 login.conf 的 maxproc 由 unlimited 改为 200 后重放该递归命令，只见无法 fork、ps 列不全进程，中断后恢复
+CL-RM-319288	pool	69	V-069	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Frank Durda：征集 matcd 驱动用户在用 CDROM 的品牌型号与主机接口型号，请回复邮件
+CL-RM-319538	pool	11	V-011	0.7	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	Grant Peel的Dell 1850上加载ipmi模块看似成功却没建出设备，日志还提示ACPI加载失败
+CL-RM-319938	pool	59	V-059	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Terry Lambert 认为 softupdates 许可属 Whistle 问题 建议找 Julian 敦促 Doug Brent
+CL-RM-320488	pool	69	SS-0017628	0.75	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0017628	L4	supported	Paul A Vixie: DEC screend 重新实现工作量大难以改进，计划重写内核部分并期望 DEC 因内疚授予 daemon 再分发权
+CL-RM-320908	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	J. Hannken-Illjes提交vnd(4)支持稀疏文件补丁，用VNF_USE_VN_RDWR标志并以POSIX_FADV_NOREUSE关闭预读
+CL-RM-321208	pool	57	V-057	0.8	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	承认不知 vfork 不暂停多线程程序全部线程，并追问避免线程程序用 fork 是否才是原动机
+CL-RM-321218	pool	57	V-057	0.8	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	Mouse 质疑 posix_spawn 对 fork 与 exec 间子进程行为的理解过于简化，漏掉 flock、sigaction 与共享内存写入
+CL-RM-321818	pool	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Brian Buhrow 自述 ugen(4) 已与 libimobiledevice 工具及 Apple 产品稳定配合，称新障碍已比此前更易把握
+CL-RM-322118	pool	6	V-006	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Robert Watson 推荐 Seltzer 等在 USENIX 2000 论文 对比日志化与软更新语义及性能
+CL-RM-322138	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Terry Lambert 推荐用 NIST PCTS POSIX 一致性测试套件 其中含少量锁测试代码
+CL-RM-322168	pool	6	V-006	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Erez Zadok 提醒 USENIX FreeNIX 2002 投稿截止日期为 11 月 12 日，可提交完整论文或 2 至 5 页扩展摘要
+CL-RM-322788	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Frewin 请求把 r369764 合并到新的 2014Q4 分支，该补丁针对 misc/getopt，清理 tarball 内的对象文件，源自 ports/194074；理由是他当前已无法在 i386 上构建 getopt，并提示若此事已有人在办则请忽略
+CL-RM-323670	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	cpet 通报 www/hiawatha 于 2015-02-12 发布 9.12 版，打算回家就更新该端口；上游说明提到把 PolarSSL 1.3.9 升级为 mbed TLS 1.3.10、移除 MacOS X 的 PreferencePane 并修掉 SSL 库内存泄漏
+CL-RM-324278	pool	57	V-057	0.6	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	Brian Somers 说明 cvs 的 NETGRAPH 分支可以配置节点链，把节点串起来需要时可发 ascii 消息，节点是任意的，不过他承认有些时间没测试过
+CL-RM-324478	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Hajimu UMEMOTO 指出 sys/net/if.c 提交日志声称一条 route add -inet6 default ::1 -ifp gif0 即可，实际不工作，因 INET6 分支排除 AF_INET6 使判断只对点对点接口生效
+CL-RM-324598	pool	57	V-057	0.6	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	M. Warner Losh 提议把 IF_HANDOFF 与 IF_HANDOFF_ADJ 两个宏 MFC 到稳定版，以使两分支 API 一致，并给出宏定义
+CL-RM-325178	pool	69	SS-0017167	0.75	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0017167	L4	supported	Ari Suutari 作为 natd 原作者表示很高兴看到 natd 得到维护，也怀念除 -d 之外的 --daemon 一类长选项；他指出新代码似乎总是用 select 与 recvfrom 组合取数据，有人就旧 natd 用该方式时的性能抱怨过，但他自己不确定影响多大
+CL-RM-326438	pool	57	V-057	0.8	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	Ondra Holecek 说明 Apache 必须以 root 启动以绑定 80 端口，之后 fork 的子进程将 uid 改为 www 用于服务客户端
+CL-RM-328258	pool	69	V-069	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Jordan K. Hubbard: mkisofs 生成可经 VN driver 挂载的镜像并用于检查 2.0.5R CDROM 镜像
+CL-RM-328678	pool	57	V-057	0.6	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	David Greenman 供 NFS 异步写入试用补丁 2.1 分支，kernel config 加 NFS_ASYNC，改 nfs_serv.c
+CL-RM-329488	pool	59	V-059	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013405	L4	supported	Fabian Keil 答复如何从 ports 与 package 提取 license 信息：不下载 tarball 无法枚举；Makefile 中的 license 信息经常误导；bug 195807 的上报被视作徒劳，短期内难以改善
+CL-RM-329858	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	他给出 perl 24 秒、python27 44 秒、ruby 125 秒为重装最慢者，并转引 Baptiste 说明 10.3-RELEASE 与 HEAD 上 pkg 解包慢约十倍属回退，r297626 已在 head 修复、正移植进 10 分支
+CL-RM-330648	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012894	L3	supported	发帖人报告该变更已作为 r237567 合入 vendor 分支并作为 r237568 合并到 HEAD
+CL-RM-331648	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Herbert在stable与head两条分支上运行patch -v，报告版本分别为u10与u11
+CL-RM-332668	pool	59	V-059	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	发帖人引ITAR条文称加密可无许可证出口至加拿大供加籍公民在加使用或回流美国或自加拿大用于美国境内用途
+CL-RM-333218	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	JKH：wait_t非POSIX标准扩展可能源自AIX或HP/UX或Solaris而2.0.5版本没有该调用
+CL-RM-333398	pool	57	SS-0012906	0.6	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012906	L3	supported	David Greenman：称该问题已近期修复 该修复已并入稳定分支因而将随对应发布版本发布
+CL-RM-334158	pool	57	V-057	0.8	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	Ron Minnich说明plan9 rfork实现可支持共享数据区并愿意配合调整
+CL-RM-335078	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Jason Unovitch 回复 Matthias Fechner 宣告 roundcube 安全更新已提交并合并至 quarterly 分支，未附其他说明
+CL-RM-335108	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Jason Unovitch 建议在客户支持场景下，若所部署未受安全问题影响可停留旧 quarterly，用 Poudriere 内部构建并按自己节奏切换，quarterly 类似 src 中的 releng 分支是为了获取 SA
+CL-RM-337008	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Warner Losh报告2.1分支尚无补丁提交，且该补丁无法直接用于2.1稳定版
+CL-RM-337438	pool	57	V-057	0.8	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	发帖人描述自己在修改kern.maxprocperuid后运行fork循环程序进行fork炸弹测试，机器负载超过150后手动终止，系统基本冻结
+CL-RM-338468	pool	57	V-057	0.6	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	他在CURRENT上测试过unionfs且没有崩溃因此可以放心在稳定分支上做进一步测试并把结果反馈给开发者
+CL-RM-338758	pool	69	V-069	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0017480	L4	supported	Neil Clark：ATAPI CD-ROM 可用 Toshiba 5302TB 已装好但驱动尚不稳
+CL-RM-338838	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Bruce Evans:slattach 手册称收到 SIGHUP 即中止 根因是 posix 合规改造破坏了旧行为
+CL-RM-340878	pool	59	V-059	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Michael Grimm 因 audio/squeezeboxserver 下架要迁到 audio/logitechmediaserver，poudriere 报 License SDL needs confirmation, but BATCH is defined
+CL-RM-341198	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Dave Cottlehuber 回 Kurt Jaeger 说 unifi5 的补丁暂时落不了地，因为 archivers/snappy-java 升到 1.1.3 后构建失败，他改了几处也没想清怎么并入该需求，代码已推到 skunkwerks 分支，这几周只能停在此处
+CL-RM-341898	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	L.Bartoletti 公开 x11-toolkits/qwt6 的 flavors 工作副本 gitlab 分支，qt5 侧仍因 USE_QT4 与 USE_QT5 版本冲突报 different Qt versions specified 而无法安装
+CL-RM-341978	pool	57	V-057	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012846	L4	supported	Johan Hendriks 指出 mod_php 不能与 MPM_EVENT 或 MPM_WORKER 搭配，要使用 mod_php 就必须改用 MPM_PREFORK
+CL-RM-341988	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Julian Elischer 说明 pkgs 没有按发行版细分的活动分支，整条分支只有一条，因要维持二进制兼容而按最老受支持分支编译，故 lsof 报警告；他建议放宽该测试但 lsof 违规太多或仍值得保留
+CL-RM-343328	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012894	L4	supported	发帖人称自己仍有一台 3.5-STABLE 机器在运行，认为 3.4 与 3.5 不应被视为已废弃分支
+CL-RM-343348	pool	57	V-057	0.6	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	发帖人认同该看法，指出这次改动在 -current 仅停留两周就被推入稳定分支
+CL-RM-343358	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012894	L4	supported	发帖人强烈反对只推bugfix到stable，认为否则分支会停滞，还迫使更多人赶在点零版抢新功能
+CL-RM-343428	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Kris Kennaway 回应 Robert Watson 关于发布分支用途的澄清，表示开始觉得该方案行得通，但对其对 CVS 的影响不清楚并征询 Peter
+CL-RM-343978	pool	57	V-057	0.6	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	发帖人认为该变更并非过于激进，而是留待暴露所有潜在问题后再纳入稳定分支
+CL-RM-344348	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0005984	L4	supported	发帖人建议采用简单补丁让pam_kerberosIV沿用ssh自有做法，并给出klogin.c的改动
+CL-RM-344728	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	发帖人转达 darrenr 已向 HEAD 提交修复但尚未向下合并到稳定分支
+CL-RM-345058	pool	59	SS-0013624	0.65	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013624	L4	supported	发帖人质疑为何所有安全级别都允许重挂载，认为在锁定的系统里为升级或运行 rootkit 而强制重启都可接受，重挂载不该被许可
+CL-RM-345288	pool	59	SS-0013428	0.6	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013428	L4	supported	无X11环境更新端口时portupgrade在ghostscript-gpl上因Makefile破损崩溃
+CL-RM-345598	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Matthew Seaman回复Andrew Hotlab指出ports当前最早支持的版本是10.3-RELEASE，该问题对其场景已自动解决，一般可用OSVERSION在Makefile中判版本并标记端口broken，但建议按主版本号级别判定以免阻塞整主分支二进制包
+CL-RM-346078	pool	71	V-071	0.75	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Grzegorz Junka 转述 forum 问题, Firefox 控件无边框, radios 与 checkboxes 可选但不可见, 选中文本不高亮但选中仍可复制, 其他 GTK3 应用同样如此, 切回 GTK2 后消失但 gMTP 与 Firefox 无 GTK2 选项, pkg install 与 upgrade -f 都只重装 Firefox 本体, 241 个依赖手工重装困难
+CL-RM-346418	pool	33	V-033	0.75	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Thomas Mueller 查 www/xombrero 发现 opensource.conformal.com 网址已 NXDOMAIN，Wikipedia 指向的 github conformal/xombrero 却写着项目已退役且不再开发支持，该端口何去何从
+CL-RM-346448	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	scratch65535 反问 Baptiste 人力论 说业界人力不足时是削减发布节奏而非增加分支 一年做不了 4 次就砍到 2 次再砍到 1 次 否则只会让开发者燃尽离职 质量下滑或两者兼有
+CL-RM-346508	pool	57	SS-0012884	0.6	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012884	L4	supported	认为既然维护者已经在最新季度分支上打补丁，若再增设 OS 版本分支就意味着维护者要在现有工作之外额外把选定补丁套到那些 OS 版本分支上，并追问若同时存在所谓三条最新版本分支该如何应付
+CL-RM-346538	pool	11	V-011	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	对 Kurt Jaeger 关于掏钱给基金会的设想给出另一种方案：不妨先增加志愿者、为任何有用的工作提供更多免费资源，只要项目领导得当就能做得很好
+CL-RM-346998	pool	57	V-057	0.6	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	The Doctor 自行找到用 pkg delete -f devel/llvm36 强制移除该旧包的方法，回复他此前询问如何用 pkg 从分支删除这个老程序的问题
+CL-RM-347548	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	澄清版本同步主要关乎 packages 因需二进制兼容，对 ports 并不适用，除 head 外没有其他 svn 分支，端口应与所有当前受支持源码分支配合工作，个别对某分支 BROKEN 的情况会在 Makefile 中明示并附原因
+CL-RM-347618	pool	69	SS-0017458	0.85	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0017458	L4	supported	Terry Lambert：ext2fs驱动在CDROM或FTP站的实验区，是可加载内核模块LKM
+CL-RM-347638	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Michael Smith称稳定版问句的答案就是-stable分支但不完全够用建议取一次发布自行修补
+CL-RM-347848	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Jake Hamby：澄清 NT 的 POSIX 子系统并非完全建于 Win32 API 之上
+CL-RM-350508	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	发帖人说明自己曾尝试向 RELENG_4_4 提交非安全 bugfix 被拒，理由是分支只收安全修复
+CL-RM-352238	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	php -v 段错误，Suhosin-Patch 0.9.6.2，backtrace 指 simplexml.so _fini，lorder 无效
+CL-RM-352818	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012894	L4	supported	Kim Culhan：Current 分支编译 mkisofs 失败，rock.c 第 531 行报空字符解析错误，Exit 码 1
+CL-RM-352828	pool	69	SS-0017628	0.75	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0017628	L4	supported	J Wunsch：Eric Allman 的 READ_ME 明确把以 daemon 读 .forward 定为安全特性而非缺陷并给出改 0711 等选项
+CL-RM-353128	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	René Ladan 宣告 2017Q4 分支已建，季度包下一轮更新将落在该分支；列举 pkg 1.10.1、移除 USES execinfo 与 twisted、GCC 默认版本切到 6、Firefox 56.0、gcc 6.4.0、ghc 8.0.2
+CL-RM-353458	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Dan Mahoney 问 poudriere 能否自动跟随最新季度分支而不用手动切换，它只会 portsnap 最新的 ports/head 不管季度，眼下因 xerces-c3-3.2.0 在 HEAD 失败一片端口建不动，一年四次要手动切仓库并重指 pkg 位置
+CL-RM-353898	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012894	L4	supported	Maxim V Filimonov 报告一批 11.2 机器设为取最新包，但 pkg 分支自八月一日起未再更新，询问缘由
+CL-RM-354378	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012894	L3	supported	René Ladan 宣布 2018Q1 分支建立，pkg 升至 1.10.3_1，USES 移除 fmake，Ruby 默认 2.4、Samba 4.6、Fortran 默认 gfortran，Firefox 57.0.3 与 firefox-esr 52.5.3
+CL-RM-355038	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Doug Hardie 反对移除 SSLv3 调用的做法，认为这让仍支持旧协议的 10.x 用户失去禁用已损坏协议的选择权，自称没有资源做跨分支兼容开发，且无运行 10.x 的硬件可测
+CL-RM-355758	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	发帖人称自己每周构建gcc十到二十次覆盖4.1分支与trunk，configure会自动识别架构，并建议改用gfortran而非g95
+CL-RM-356398	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	发帖人公告 k8temp 驱动已进 HEAD，一个月后合入分支，并感谢他人测试
+CL-RM-356558	pool	71	V-071	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0017985	L4	supported	发帖人报告ohci_add_done panic，禁用legacy并拔掉所有USB后安装成功但X仍无法识别
+CL-RM-356738	pool	71	SS-0017857	0.75	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0017857	L4	supported	发帖人指出 amd64 自 7.0 起通用内核已移除 atpic 导致盘符不可见并建议手动安装
+CL-RM-357418	pool	57	V-057	0.6	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	René Ladan 宣告 2018Q4 分支已建，本季变更含 pkg 1.10.5_3、新增 USES gl、GCC 与 PHP 默认切至 7 与 7.1、Samba 默认切 4.7，以及 Firefox 62.0.2 与 Qt5 5.11.2
+CL-RM-357448	pool	59	V-059	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	LICENSE_DISTFILES 只管 /usr/ports/distfiles，不管工作目录的文件，最多能说某个 tar.gz 是 PD 或 GPL；要表达的是 LICENSE 设 PD OTHER 配 LICENSE_COMB 为 multi，另一许可未定义则需自行补
+CL-RM-358018	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Wolfgang Zenker 说明 quarterly 只收安全修复不收功能更新，故生产环境每季只需应对一次破坏性变更；5.6.40 仅在 2019Q1 分支提交，因 HEAD 那时已无 php56 端口
+CL-RM-358058	pool	58	V-058	0.85	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	Mark Millard 分析 xscreensaver 中 bin2c 生成 apple_png.h 的依赖竞态，重跑 poudriere 后 xscreensaver-5.42 构建成功耗时 3 分 49 秒
+CL-RM-358268	pool	71	V-071	0.8	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	Steve Kargl 定位到 r343567，kib 将 PAE 与 NO PAE 的 pmap.h 合并后移除了缺失的宏定义，导致 drm-legacy-kmod 构建失败
+CL-RM-358278	pool	59	V-059	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Kurt Jaeger 承认自己搜索方式有误，确认 Yasuhiro KIMURA 举出的 audio/playgsf 用例显示其 LICENSE= 包含 GPLv2+ LGPL21 NONE
+CL-RM-358598	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Jan Beich 在 ffmpeg 端口维护上指 PORTREVISION 主要随 ABI 变化而 bump，为非默认选项 bump 属 Porter Handbook 既定政策，建议改用二进制包或构建季度分支
+CL-RM-358668	pool	59	V-059	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Gleb Popov 为 math/hs-Agda 2.6.0.1 编写 LICENSE 块求助，已知需 LICENSE_COMB=multi 但其余不确定，请人帮忙写好
+CL-RM-358753	V-058	58	V-058	0.85	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	Jan Beich 说 cc -dM -E 读 /dev/null 即可列出 GCC 与 Clang 预设的宏；Clang 还能当交叉编译器，用 -target x86_64-apple-darwin18.2.0 可见 __APPLE_CC__ 与 __APPLE__
+CL-RM-358998	pool	57	V-057	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Leonid Bobrov 补传 warsow diff，提醒改用 2.1.2-source 标签以免 warsow 与 warsow-data 的 tarball 命名冲突；其 OrangeGrayCyan 分叉把 AngelScript 2.29.2 改为静态链接
+CL-RM-359068	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Kocak 认为 238088 更合适的处置是 Not Accepted 即 WONTFIX；他读关联的 bug 215036 判断 0.x 分支尤其安全上已不再支持、不会再有投入，端口标注废弃与过期即是该决定的证据
+CL-RM-359507	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Chuck指出macOSX驱动用C加C加C与IOKit实现 源自CMU Mach与NeXT 大改覆盖Rhapsody到10.1时段
+CL-RM-360068	pool	69	SS-0017628	0.75	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0017628	L4	supported	Julian Elischer：IP 转换用 archie 的新 ppp daemon，或 sos 在 -currnet 的内核补丁，本人选前者
+CL-RM-361968	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	提交者说明 Suhosin 补丁与扩展可单用或混用 建议开 debug 编译并贴回溯
+CL-RM-362088	pool	57	SS-0012840	0.8	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012840	L4	supported	发帖人提交 amd64 PR 报告 fork 之后调用 execvp 时出错
+CL-RM-362498	pool	71	V-071	0.8	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	报告者在BIOS中关闭legacy USB后dev cpu freq sysctl重新出现，并上传详细启动日志
+CL-RM-362608	pool	69	SS-0017623	0.8	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0017623	L4	supported	发帖人报告 IBM x3650M4 从 9.0 amd64 安装光盘启动时 mpt0 软复位失败并进入调试器
+CL-RM-364518	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Kurt Jaeger 在 nepustil 仓库上 pkg update 遇到 cannot open sqlite3 db 与 Unable to create repository 等加载错误说明包构建行为也很奇怪
+CL-RM-365928	pool	57	V-057	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Gilles 勾选 THREADS 编译 Apache22 但 pkg_info 仍报 prefork MPM 求助 worker 编译法
+CL-RM-366168	pool	57	SS-0012906	0.6	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012906	L3	supported	Jeremy Chadwick 说明分支与预发布标签等同并无对应发布标签，主张改用构建日期命名发布版本
+CL-RM-366578	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Bruce Evans：ASYNC tty 的 SIGIO 只发往 tty 进程组 而 POSIX 限制下进程组不能改
+CL-RM-367248	pool	57	V-057	0.85	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	Francois ten Krooden 称曾在早期 libressl 上跑通 strongSwan，libressl 起初是 OpenSSL 的替换品，分叉后 OpenSSL 新特性叠加让替换越来越难，编译报错多与 ED25519 与 ED448 曲线相关
+CL-RM-367468	pool	57	SS-0012951	0.6	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012951	L4	supported	Chris 澄清他的 12.1-STABLE 系统当年是由 stable/12 分支构建，觉得 uname(1) 报 12.1-STABLE 但不追踪 -STABLE 令人困惑，并怀疑自己已忘 STABLE 追踪语义
+CL-RM-367638	pool	59	V-059	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	Chris Rees 指 pdflib-lite readme 声明 open-source edition for basic PDF generation free for personal use 然 不等于 Free 要求出示 PHP 许可出处
+CL-RM-368178	pool	59	V-059	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	Mark Hittinger 自装 majordomo-1.92 成功，后发现 greatcircle 上有 majordomo-1.93 版本，但此版本附带非商用使用许可，特此提醒
+CL-RM-368198	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012894	L4	supported	Gary Palmer 建议 2.1 分支先做 tag 与 branch，随后再设法批量测端口而非一人逐个走查整棵端口树
+CL-RM-368688	pool	69	V-069	0.85	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	布赖恩·陶列举 ls -l 输出批驳静态 Motif：mgdiff 53248 与静态版 1110016、nedit 192512 与 1241088、yrolo 94208 与 1150976，差二十倍；赞 2.0 库修好老 Motif 段错误，问是否仍打包上 cdrom
+CL-RM-368958	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Rodney W. Grimes 主张遇到非 POSIX Makefile 时应把 diff 回提给端口维护者去修，而不是本地硬改，反对把整个 make 中止这种做法
+CL-RM-369408	pool	69	V-069	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	说更希望 make 不因某个已不需要的 distfile 消失就整片崩溃，比如 2.0.5 cd-rom 里被移除或为省两百多兆被誊到磁带，称自己有约 850M 已编译端口足够用，不该强制再留 200 到 250M distfiles
+CL-RM-369518	pool	59	SS-0013498	0.75	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013498	L4	supported	Paul Richards 承认自己编译安装的用户九成九点九无版权，认为原作者不觉得必要我们也不必装，若原始源码确实装了则做端口和包的人应照做，但不应为装版权自扰
+CL-RM-369528	pool	59	V-059	0.75	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	Rodney W. Grimes 就版权文件法律意义争论，称 GPL 要求随二进制产出版权，写软件却不放版权进二进制说明不懂版权法，认为把版权文件装随二进制的做法可笑，版权若不直接附着作品在美国法下无效，且 GPL 是许可不是版权
+CL-RM-370518	pool	69	SS-0017137	0.85	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0017137	L4	supported	Steve Passe 确认自己能在 Asus P2L97-DS 配老旧 Plextor SCSI CD-ROM 上完成 3.1R 系统安装
+CL-RM-370988	pool	69	V-069	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	发帖人报告雅马哈CRW6416sz接NCR815卡开机时若盘内无光盘则系统可正常启动，并附启动日志
+CL-RM-372428	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Julian Elischer：从 2.2 分支检出后构建 fetch 报 ftpget 函数 ftpLogin 参数过少
+CL-RM-373038	pool	57	V-057	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	李就本串问题提交端口缺陷单 133501 未获回复，他自己的解决办法是禁用 pthread_atfork 支持，并怀疑与线程库更换有关
+CL-RM-373068	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Bruce Cran称ADB键盘支持仅入当前分支未合并稳定分支，G4需在固件提示符设动态频率最高档，镜像站只到当年十二月快照
+CL-RM-373818	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	发帖人说明未升级固件，问题出现在4.3稳定分支某次world构建之后且晚于4.3正式版，因被另一个缺陷掩盖而迟迟未发现
+CL-RM-374408	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	发帖人在 Prosignia VS 配 Adaptec 1542CP 阵列卡上跑 2.2.2，间歇报 Bus dropped 与 sd0 timed out
+CL-RM-374518	pool	69	V-069	0.85	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	发帖人称把 IDE CD-ROM 从第二通道从盘移到主盘后即被检出，但探测耗时仍较长，此前在华硕 sp97-v 主板上只探测到 wdc0
+CL-RM-375098	pool	69	V-069	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	发帖人报告 NEC 260 CDROM 在 3.4 下可被 BIOS 与系统识别，升级 4.0 并换 ASUS TXP4 主板后不再识别
+CL-RM-375528	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	发帖人报告 Promise TX2 与 FastTrack100 TX2 两张卡在两台机器上装 4.4 正式版与稳定分支都无法识别硬盘，与发布说明矛盾
+CL-RM-375938	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	J Wunsch: 2.1.6 是固定版本非分支，2.1.x 分支已停，3.0-current 是开发头
+CL-RM-376048	pool	57	V-057	0.6	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	J Wunsch: 同意 dump 与 restore 变更可入 2.1.7 与 -current 并授权一并进入 RELENG_2_2 分支
+CL-RM-377588	pool	69	SS-0017361	0.8	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0017361	L3	supported	David Southwell称近期发现amd64光盘镜像下载文件损坏，建议对方核对校验确认所下载的镜像完整性
+CL-RM-377688	pool	57	V-057	0.6	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	Chuck Swiger 认为自行更新并构建软件镜像者应先做一定限度验证再上生产，选择跟 STABLE 还是安全分支取决于缩小更新范围与获取新功能的偏好
+CL-RM-378168	pool	57	V-057	0.8	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L3	supported	Philip Guenther 就 fork 前创建的 socket 在多线程中报错，建议子进程以 fcntl 翻转 O_NONBLOCK 同步 libpthread 状态，父进程 exit 前设 fd 需另取 sockfd 更侵入
+CL-RM-378948	pool	69	V-069	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Gary Palmer 答 ZMAGIC 版 ld.so 取自 2.0.5 CDROM，并已 uuencode 后另发邮件寄给 Jordan，以免对方懒得去找一张 205 光盘
+CL-RM-379558	pool	69	V-069	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Gary Jennejohn 报告 http 取补丁行不通，只能用 Netscape 手动抓，且 ftp.cdrom.com 当时满载 600 用户；pgcc 服务器上有 1 月 31 日的补丁可能是 gcc 2.8.0 前最后一版，自己用它编 -current 内核失败
+CL-RM-380708	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Soren Dayton 说明自己运行 sendmail 8.7.5 版本不同于 Don Yuniskis 的 8.6.12，并指出 case T 分支后还有大段代码，因此版本差异确实重要
+CL-RM-380868	pool	69	V-069	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Warner Losh 上传首个移植 xv 3.10a 到 freefall 目录，因 shareware 且作者不允作商用考虑不能入 CD-ROM，在 Makefile 加 NO_CDROM 并请指出违规
+CL-RM-383688	pool	69	SS-0017164	0.8	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0017164	L4	supported	Doug Denault 清空全部软件包后以包安装方式重建图形环境，得到黑屏且键盘锁死，只能从安装光盘安装才恢复正常
+CL-RM-384018	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012894	L4	supported	securelevel 大于 1 不阻止访问 VGA 内存，它限制的是非 VGA 内存和 current 分支上的 I/O 端口
+CL-RM-384138	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	称自己原以为该改动已回溯移植到 2.1.7.1 并反问是否要放入 2.1 稳定分支
+CL-RM-384768	pool	69	V-069	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Amancio 主张在决定是否单独发行 CDrom 之前应先试用 Thot 判断它是否真有用，自陈还需更多使用才能判断
+CL-RM-385528	pool	59	SS-0013521	0.65	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013521	L4	supported	Mark Murray 建议参考 ports/www/wwwcount 的做法，那把 cgi 二进制装到 cgi-bin 目录下，或许可以采用同样的路径
+CL-RM-385708	pool	57	V-057	0.6	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	Pedro Giffuni 建议暂缓设立该分类，并提议另设 Motif 分支收纳 Lesstif 与静态链接的 Motif 二进制
+CL-RM-386368	pool	59	SS-0013521	0.8	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013521	L4	supported	Andreas Klemm 提议保留所有 gs 版本并把 gs3 gs4 二进制改名为 gs3 和 gs4，gs2 因许可证宽松可叫 gs
+CL-RM-386478	pool	69	V-069	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Yukihiro Nakai 紧接 2024 又为 ports/2025 提 xmascot 位置迁移，内容与前一封一致：已公告未并入树，包仍在 in.coming/nani/xmascot.tgz
+CL-RM-386818	pool	59	V-059	0.6	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	Tor Egge 提交 ports/2171 新建 ftpsearch 端口：他移植了 FTP search 的 19961208 快照，它用于索引和检索 ftp 服务器上的文件名、源码以 GPL 发行，装完可看 /usr/local/ftpsearch/INSTALL 做配置
+CL-RM-387408	pool	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Joel Sutton 提交 ports/2515 新端口 Apple IIGS 模拟器承认是首个端口求反馈说明 ROM 文件不能分发但模拟器本体无分发问题
+CL-RM-387578	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012894	L4	supported	Werner Griessl 报告 fetch 自 2 月 3 日在 current 分支上每次执行均报 Segmentation fault 段错误无法继续
+CL-RM-387678	pool	6	V-006	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0000932	L4	supported	Jordan K. Hubbard 在 USENIX Tcl/Tk BOF 听 Brent Welch 谈 Tcl 8.0 认为这不是又一次修订而是与 Tcl 与 Tk 交互的起跳点 建议等 8.0 成熟后替代源树 Tcl 7.5
+CL-RM-389178	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Joerg Wunsch：认为不能直接提供 environ 声明，因会破坏用户命名空间，建议以 _POSIX_SOURCE 条件块保护
+CL-RM-389228	pool	69	V-069	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Thomas David Rivers：CDROM 因尺寸差异并非等同于 floppy，应区别对待可启动 CDROM 处理路径
+CL-RM-389838	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Wes Santee：补充说明他 cvsup 的分支版本是 2.2.2-STABLE，之前没有写出来
+CL-RM-390188	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	6.2-RELEASE 缺少 KPOSIX_PRIORITY_SCHEDULING 时 jdk14 可执行文件挂起
+CL-RM-390288	pool	57	V-057	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	反馈该 hack 有效，并给出部分回退 kern_fork.c 版本 1.286 的替代补丁
+CL-RM-391218	pool	58	V-058	0.85	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	Barbara报告openjdk6启用WEB后关闭运行applet的标签会使firefox崩溃
+CL-RM-391358	pool	58	V-058	0.85	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	提交将 diablo-jdk16 与 jre16 的 pkg-plist 改为 dirrmtry 处理 applet
+CL-RM-392378	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Mosipov称Java 8与11均为LTS建议不轻易放弃8
+CL-RM-393088	pool	58	V-058	0.85	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	1.3.0插件忽略jvm.cfg配置无法从浏览器加载Swing applet
+CL-RM-393538	pool	57	V-057	0.8	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L3	supported	插件由共享库与 java_vm 两段组成，经 fork 与 exec 另起进程故可用 green threads
+CL-RM-393808	pool	69	V-069	0.75	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Ernst de Haan 提交 daemonctl.c 修复并集成 PORTREVISION 补丁
+CL-RM-393878	pool	59	V-059	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013636	L4	supported	Ernst de Haan 指出 Sun J2SE 1.4 SDK license 允许自动安装更新
+CL-RM-394368	pool	59	V-059	0.6	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	Satoshi Asami 说明 IRC 的受限重分发针对 ircd/res.c 文件，与其他部分无关，与 GPL 条款并无冲突
+CL-RM-394458	pool	69	V-069	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	J Wunsch 认为端口本身并不构成再分发，但仍需标记 NO_CDROM 变量，并建议 Walnut Creek 与 Sun 协商许可条款，以便该端口能合法进入端口树，以确保合法合规
+CL-RM-395558	pool	57	V-057	0.6	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	给出 cvs 日志记录作为说明，文件现已全部位于 Attic 之中，因为该文件早已从 current 主分支中删除移走并归档处理完毕了事
+CL-RM-395728	pool	69	V-069	0.85	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	asami 指出 ytalk 的源文件在 cdrom 光盘以及主 ftp 站点的 distfiles 目录等多处都可以取到，对方不必重复下载源文件
+CL-RM-396248	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	本人开发分支机器用标签工具划分分区后，通用内核可引导而自编译内核引导失败
+CL-RM-396298	pool	69	V-069	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Warren 尝试用光盘刻录工具写入镜像时报设备控制调用不适用
+CL-RM-397838	pool	69	V-069	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	以 2.2.2 配置重编 2.2-970825 的 ssys 后 SCSI cdrom 挂载报 invalid argument，IPFW divert 亦失效
+CL-RM-398088	pool	69	V-069	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0017429	L4	supported	PIIX3 IDE 控制器不见于 430TX 与 440LX 主板，CD-ROM 无法工作，wdc1 未识别而 wcd0 可找到，DOS 无此问题
+CL-RM-399808	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	MITRE ACET Lab 在 2.2.1 用 ADAX APC 卡实现 hdlc 上的 X.25，并支持 clnp tp4 cltp 等 OSI 协议
+CL-RM-399868	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	John Dyson：回忆称 POSIX 对此有建议或要求
+CL-RM-399898	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012894	L4	supported	Tad Hunt：指出 -lc_r 的 setjmp 调用 _thread_sys_setjmp 存在符号与 _THREAD_SAFE 分支问题
+CL-RM-399938	pool	69	V-069	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Terry：追问若想 CDROM 不挂载 允许用户挂载但不许弹出该如何处理
+CL-RM-400008	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Wolfgang Helbig：POSIX与ANSI仅允许EOF与0到255，char为负时ctype调用非法，因负号扩展，可先用isascii判断或改造程序
+CL-RM-400158	pool	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Julian Elischer：ddp_route 属 Appletalk 路由，不该被 mroute 调用，无 MAC 就移除内核 Appletalk
+CL-RM-400418	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Philipp 实测 ghostscript8 升级在稳定分支失败在开发分支可用
+CL-RM-401298	pool	57	V-057	0.6	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	roberto 贴出自用的 news.sh 与 ssh.sh 两个脚本，靠 Xstart 与 Xstop 两个分支分别区分 INN 与 sshd 的启停，一个走 su 执行 rc.news 与 ctlinnd，另一个按 pid 文件收 sshd
+CL-RM-401478	pool	6	V-006	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Doehner 以课程服务器为例，说明以教师 UID 运行并把 apache 目录设为 700 的部署，主张支持 Scott 的方案，好让特殊场景仍保留必要的灵活性
+CL-RM-401558	pool	69	SS-0017144	0.85	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0017144	L4	supported	Gary 提议折衷方案，大于 5MB 的 binary 与 distfile 放进 CDROM，更小的让 port 自己构建即可，好让打包的人不必再为超体积的件费神，也能保住小端口的构建习惯
+CL-RM-402678	pool	33	V-033	0.7	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	Gilles Chehade 回应 NFSen 在 4.6-stable 上 httpd 段错误议题，正文引用 Stuart Henderson 关于 PHP Suhosin 补丁集不兼容导致 segfault 与 canary mismatch 的判断
+CL-RM-403328	pool	69	V-069	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Artis 给出 buildworld 造带 sshd 的救援光盘烧录步骤
+CL-RM-404028	pool	58	V-058	0.75	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	Timothy J Luoma：建议检查 Adaptec 终端电阻设置，称其在 NeXTStep 下由 AUTOTERM 改 DISABLED 后解决
+CL-RM-405298	pool	69	V-069	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Simon改从ftp.mozilla.org拉取源码，报告ftp.cdrom.com当日故障全天异常，并在邮件末尾附个人签名与voice号码，同时保留签名后的空白分隔行
+CL-RM-405718	pool	59	SS-0013397	0.7	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013397	L4	supported	Hubbard 更正 asami 的说法，指出 RSAREF 限制主要与 RSA 软件专利相关，而非 ITAR 出口管制，与出口管制关系不大
+CL-RM-406418	pool	69	V-069	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	cmascott 定位 jove 的显示损坏问题，判定起因是鼠标高亮，给出取消 XTERMBUG 定义的补丁，并附上详细说明
+CL-RM-407198	pool	57	V-057	0.8	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	Duncan在Acer 800Cli调试5.1，定位到init_main执行start_init后卡在fork循环
+CL-RM-408418	pool	6	V-006	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Jason Evans笑称等自己交得上学费之前不希望课程被报满
+CL-RM-408568	pool	59	SS-0013354	0.75	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013354	L3	supported	Joel Ray Holveck: 说明在 .emacs 里加 copyright-update hook 可提示版权年份过期
+CL-RM-409148	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Mike Smith：boot2 偏大是因 Makefile 启用了 BAD144 支持，该分支可安全移除无用且占位
+CL-RM-409158	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012894	L4	supported	Joel Ray Holveck指syscons.c set_mode在M_VGA_MODEX分支4055行对special_modetable两次赋值
+CL-RM-409658	pool	69	SS-0017623	0.8	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0017623	L4	supported	Jason 用 PPC 7.2 安装光盘引导 G4 Tower 时加载 bmac 阶段失败后机器冻结
+CL-RM-409838	pool	69	SS-0017623	0.8	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0017623	L4	supported	Graham 插回 7.1 硬盘时英镑符号可正常显示，7.2 光盘最小安装并设英国布局后按键只剩蜂鸣无字符
+CL-RM-410348	pool	69	V-069	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0017250	L4	supported	asami 澄清 CDROM 已包含全部 distfiles，回应关于 pine4 distfile 取不到的担忧，故该端口不会因此损坏，可正常构建
+CL-RM-411028	pool	59	V-059	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Dima Ruban 通读 ssh 许可后感叹条款不佳，同时说明他一直以为 1.26 版本已经修掉插入攻击，只是当时没确认过，所以一直存疑
+CL-RM-412338	pool	59	V-059	0.75	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Aspire 5102 把 BIOS 升到 2.60 之后开机卡在版权信息之前，装回 2.00 版本才重新启动，怀疑 BIOS 引导缺陷
+CL-RM-414228	pool	58	V-058	0.85	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L3	supported	Dan Janowski: 更认可类似 Apple 打印机用 arp 绑定网卡地址与 IP 的做法，认为不必依赖网络嗅探与魔术 DNS
+CL-RM-416408	pool	69	V-069	0.85	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L3	supported	David Greenman：ftp.cdrom.com 上 context switches 约 2500 每秒 随用户数与互联网状况波动
+CL-RM-417058	pool	59	V-059	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Nate Williams: 警告把 Java 加回 Mozilla 会被 Sun 起诉 因当前 license 仅限教学 还会吊销 CVS 权限
+CL-RM-417718	pool	69	V-069	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	imp@village.org，实测自述，older Panasonic SCSI? CD-Rom
+CL-RM-418568	pool	69	V-069	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Yukihiro Nakai 建议不要动 cdplayer.c，而是直接 ln -s /dev/rcd0c /dev/cdrom 来绕过这个问题，理由很简单，CD player 未必都用 /dev/rcd0c，也有落到 /dev/wcd0a 的可能
+CL-RM-420558	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Niall Smart：sigaddset 等需按 POSIX 校验信号号 以宏实现难单次求值 征询修法
+CL-RM-420648	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Bruce Evans：STABLE 分支名为 RELENG_2_2，1.182.2 提交 syscons.c 尚可但会弄坏日志的 Branch 字段
+CL-RM-422518	pool	69	V-069	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Theo de Raadt 回应询问 2.4 何时上线 ftp 站点的来信，说明光盘大约十二月一日开始发货，ftp 站点会在光盘发货之后大约十天上线，即十二月中旬前后，两个渠道错开约一周以便同步铺开
+CL-RM-422618	pool	69	V-069	0.85	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L3	supported	Jason Downs 针对总线上 SCSI 光驱输出的异常消息作出解释：该设备不支持 LUN 寻址，他已把它加入设备 quirk 表，并给出可直接应用到源码树的小补丁；diff 显示 scsiconf.c 从 1.40 升到 1.41，新增一条把 SONY CD-ROM CDU-561 标为 SDEV_NOLUNS 的条目
+CL-RM-422638	pool	69	V-069	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	julian 报告启动探测 cdrom 时硬盘访问指示灯持续常亮约 15 秒，该状态持续到重启、访问光盘或开合光驱后才熄灭，开合后活动灯闪数次并亮约 2 秒再与硬盘灯同时熄灭，此现象在 2.3 与刚出的 current 上同样存在
+CL-RM-423308	pool	6	V-006	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	rodrigc at crodrigues.org (Craig Rodrigues)|实测自述，[RFC] Teaching mount(8) to use nmount()
+CL-RM-426008	pool	33	V-033	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Chris Cappuccio 回应硬件 RAID 可行性询问建议用普通 Ultra-Wide SCSI 卡如 Adaptec Qlogic 或 Advansys 再配一块对主机呈现为普通硬盘的透明 RAID 附加卡以避开驱动问题并提 Advansys 支持开源驱动
+CL-RM-426498	pool	57	SS-0012964	0.6	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012964	L4	supported	Sheldon Hearn反驳Dirk Froemberg的主张，认为为了维持2.2.x遗留分支的支持而让端口打包细节损坏，违背ports树的维护策略，应优先为ELF系统打包
+CL-RM-428418	pool	69	SS-0017628	0.75	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0017628	L4	supported	nsouch at free.fr (Nicolas Souchu)|实测自述，dancing with the daemon
+CL-RM-428938	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Brad 就 Expect 5.30 端口在 2.6 端口树上抓取到 5.31 版本导致构建失败向提问者建议改用 -current 分支已修复
+CL-RM-429548	pool	69	V-069	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Colin A DeCastro 跟进 CD-ROM 故障，自述已把光驱设为主 IDE 从设备，该盘在 Windows NT 下工作正常
+CL-RM-429738	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Rick Pettit 报告 anoncvs 更新后构建 kerberosIV 在 lib 阶段失败，附 make depend 通过而 make 报错的日志
+CL-RM-429858	pool	59	V-059	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Andre Lucas 指出 VRRP 面临 Cisco 的专利主张且 IBM 也可能主张，认为 Cisco 一方证据较强
+CL-RM-430598	pool	33	V-033	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	phk 报告 graphwiz 1.5 改换开源授权且原 distfile 已下架不可取
+CL-RM-430728	pool	59	SS-0013451	0.6	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013451	L3	supported	Tim Vanderhoek 回应 GPL 文件争议建议改在 base 里放一份 COPYING 而不建符号链接
+CL-RM-430948	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0006024	L3	supported	cpiazza 无法复现 fetchmail 编译失败，怀疑差异来自 kerberosIV 引入的 DHESIOD 选项
+CL-RM-431488	pool	69	V-069	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	asami 转发 Kim Marshall 来信，因 tgd.1.2.tar.Z 请求过多致 cdrom.com 流量过载，请求改换 master site
+CL-RM-432388	pool	69	SS-0017628	0.75	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0017628	L4	supported	Jamie Howard 说自己在 Netscape 下看到 Daemon News 左栏被裁问题,但只在少数几页出现
+CL-RM-434288	pool	69	SS-0017628	0.75	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0017628	L4	supported	User Phryk 实测 audio/jack 的 jackd 脚本以 -o 调 daemon 不被识别，删去该参数后日志仍正常写入
+CL-RM-435018	pool	59	V-059	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	Bill Fenner 询问是否适宜为 shareware mtv 做端口,称其 GUI 属 crippleware,应标 RESTRICTED 并列入许可表。
+CL-RM-435688	pool	59	V-059	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Chris Faulhaber向ports提交新端口misc/gplbp提案，为飞行员记录飞行信息的GTK程序
+CL-RM-435958	pool	57	V-057	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Juergen Lock 提交 ports/14652 升级 wine 到 991031，并附两个内核补丁解释 rfork 与 sigtrap 缺陷。
+CL-RM-436078	pool	59	SS-0013368	0.65	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013368	L3	supported	Jay Krell 报 14743，称 tcl 目录 e 包在 sysinstall 中无限要求确认许可
+CL-RM-436758	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	马耳向富默罗拉催促把pkg_version移入稳定分支并称可能已过3.4代码冻结截止
+CL-RM-438878	pool	69	V-069	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Brodbeck 从 7.2-RELEASE 升 7.3-RELEASE 后 samba 报 PT_PHDR 无效，改用 7.3 光盘启动替换动态链接器才修好
+CL-RM-438888	pool	69	V-069	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Rich 用 8.0 救援光盘开详细输出切第二控制台，日志显示数十个设备节点尝试后仅一个光驱节点成功，同机 Windows 与还原光盘可引导，后者还能列出分区
+CL-RM-439178	pool	69	V-069	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	steve 关闭 editors/staroffice5 USE_CDROM 构建失败 PR 15622,标注为 15623 重复
+CL-RM-439958	pool	11	V-011	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0002104	L3	supported	Michael Grant 询问是否已有人把 ports 集合移植到 Solaris
+CL-RM-441468	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012894	L4	supported	Satoshi Asami 指出 ports 树并无 RELENG_4 分支，cvsup 用 tag=RELENG_4 会删掉整个树
+CL-RM-441478	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Yu-Shun Wang 提交新端口 p5-Net-SSLeay，含 rsaref 参数顺序补丁与 USA_RESIDENT 条件分支
+CL-RM-441948	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Jason Wright 自述 sendmail 修复已提交，curses 安全补丁最迟 12 小时内合入 2.7 分支
+CL-RM-442248	pool	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013090	L3	supported	Horacio 就 Apple G4 机型是否在西班牙语 powerpc 页面收录的议题作回应
+CL-RM-442918	pool	59	V-059	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	George Dodd 提供 smapd 中继控制改进补丁 但因许可证限制不可再分发 并表示 smtpd 正则过滤更灵活
+CL-RM-443508	pool	59	V-059	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Asami：要求DjVu的REQ在预解包前调用并附含许可询问脚本示例
+CL-RM-444438	pool	59	V-059	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	David Bader提供PBS许可联系人jjones@pbs.mrj.com并陈UNM集群项目需求
+CL-RM-446338	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Luigi Rizzo自述发布snd980123修复SBPro和SB16严重缺陷并对ESS芯片部分支持仅有一张ESS1868求反馈
+CL-RM-447238	pool	11	V-011	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0002103	L3	supported	Luigi Rizzo 澄清 4.2 所用的 newpcm 驱动并非他本人编写，与 3.x 代码不同，作者是 Cameron Grant
+CL-RM-447528	pool	57	V-057	0.6	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	克鲁托夫在较新的稳定分支上导出磁盘池后无法重新导入
+CL-RM-448478	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Li-Wen Hsu 主张即使 python35 距终止支持仅三天，仍应更新以修复安全问题并合入季度分支
+CL-RM-448568	pool	59	V-059	0.8	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	pete 自述 13-CURRENT 上运行 X-Plane 11 时该问题仍存在，DRM 无法对许可证服务器完成认证
+CL-RM-448698	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	groenveld确认在releng 14.0分支回退同一提交后14.0-RC2的USB透传亦恢复
+CL-RM-449198	pool	69	V-069	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Andy Sparrow 自述 vnconfig CD-ROM 补丁在 4.6-STABLE 到 4.7-RC2 均完美可用
+CL-RM-449288	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Jason Murray 报告 2.8 补丁分支 make build 失败曾按 upgrade-minifaq 并自建 build-noclean 目标
+CL-RM-449428	pool	69	V-069	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Bohdan Tashchuk 自述从 softpro 订购 2.7 光盘次日即发货，提示运费随投递方式不同而变
+CL-RM-449928	pool	69	V-069	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Jens Andersson指出内核编译指南在afterboot(8)手册页，从cdrom编译需先获取源码
+CL-RM-450178	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0006029	L3	supported	Roelof Osinga 说明列表处理延迟致其邮件未及时收到随后重新安装成功
+CL-RM-451038	pool	59	V-059	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Andrews回复 PR ports/18906，说明 KDE 1.1.2 应用无法显示 gif 的原因是 Unisys 的 GIF 专利。
+CL-RM-451468	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Adrian Filipi-Martin认为postgres7仅发布六周不能算postgres-6.x分支过时，表示会继续使用6.x直到7版更成熟。
+CL-RM-452148	pool	59	SS-0013339	0.65	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013339	L3	supported	Will Andrews接下核对各受限端口许可并邮件联系作者的任务，询问是否该抄送-ports好让所有人看到回复
+CL-RM-453018	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012894	L3	supported	b. f. 指出 ftp 上多个 ports 分支确有 gcc45 与 qt4-corelib 的二进制包，反问对方 ports 树是否过旧
+CL-RM-454238	pool	59	V-059	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Wolfieee 提交 PR 21011 报告 libjtoolbar 头文件路径错误及安装不存在的许可证文件
+CL-RM-455018	pool	59	V-059	0.6	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	Will Andrews 提醒 ports/audio/lame 改回 GPL 并移除受限标记时别忘同步更新 ports 里的 LEGAL 文件
+CL-RM-457358	pool	59	V-059	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Ade Lovett 回复称已查阅 open-motif 许可证并确认 lesstif 已无使用价值
+CL-RM-457548	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Donald J Maddox回复ports/23777请求committer应用Timidity++端口在current开发分支上无法编译问题的补丁因为他已经手工修补数月时间恳请committer提交修复进树
+CL-RM-458058	pool	69	V-069	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	alex 回复 PR 24386 解释 xcdroast 依赖 cdrecord 仅支持 SCSI CDROM
+CL-RM-458198	pool	69	V-069	0.85	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L3	supported	Marc van Woerkom 说明 StarOffice 5.2 从 CD 安装需先导出 CD_MOUNTPT 再 make -DWITH_CDROM
+CL-RM-459978	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Jeff Bachtel 自建 -stable 分支源码快照在 TAMU FTP 路径 2.9-stable/i386，声明非官方背书
+CL-RM-460508	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Roelof Osinga 报告 mod php4 在 gd 库上构建失败
+CL-RM-462478	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Michael Harnois 报告 ggv 与 ghex 校验和错误并指出 gnome 1.4 除小问题外能在当前分支构建成功
+CL-RM-463108	pool	59	V-059	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Seamus Venasse提交p5TreeNary新端口实现N元搜索树附Makefile与distinfo与pkgplist与pkgdescr说明
+CL-RM-463118	pool	59	V-059	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Dominik Brettnacher发布查找孤儿文件的perl脚本用途包括清理loca目录和补全pkgplist文件正文未附脚本源码
+CL-RM-463128	pool	33	V-033	0.7	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	提交新端口net/everybuddy-devel版本0.2.1beta3含定义MSG_NOSIGNAL及改用pthread的补丁
+CL-RM-463628	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012894	L4	supported	说明Mesa pthread链接错误与分支无关，新版Mesa默认带pthreads需加-pthreads
+CL-RM-463838	pool	69	SS-0017623	0.8	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0017623	L4	supported	Scott Thomas反馈按建议合并运行后仍提示挂载StarOffice光盘无法继续安装
+CL-RM-464508	pool	69	V-069	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Sea-River-news 再次投递钓鱼杂志邮件列表推广广告，内容与前一封完全相同
+CL-RM-467298	pool	69	V-069	0.75	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	报告 3.3-current 邮件服务器触发 uvm_pdaemon.c 第 581 行 uvmexp.swpgonly 断言 panic，附大量 ps 输出
+CL-RM-467518	pool	71	V-071	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Ed White询问Geode SC1100无电池BIOS不用CMOS RAM时内核会不会有隐性损坏并附dmesg错误
+CL-RM-467648	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Philipp Buehler 提交补丁在 pf_table.c 空分支后补分号修复 sparc64 下 gcc3 编译
+CL-RM-468878	pool	59	V-059	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Eric询问mime++库许可证类型是否属GPL以及能否免费商用
+CL-RM-469238	pool	69	V-069	0.75	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Scot Hetzel 就 daemontools 与 serialmail 端口一致性 PR 继续与 Tom Hukins 沟通
+CL-RM-469318	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	马克西姆提交路径修正补丁使strace端口能在当前开发分支正常构建
+CL-RM-470978	pool	71	V-071	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Jolan 说 NFS v3 写入加速补丁不在当前发布合入时间，但没遗忘
+CL-RM-472638	pool	69	V-069	0.85	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	David O'Brien 指出 4.4-RELEASE disc1 完全没有非 GNOME 非 KDE 套件并建议在边缘 GNOME KDE 端口上设置 NO_CDROM
+CL-RM-473138	pool	11	V-011	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Jan Grant 询问 kdebase-2.2.2 是否已掉出自动构建队列
+CL-RM-473648	pool	69	V-069	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Alan Eldridge 审查 33818，建议因镜像是 45MB 的纯数据文件而给端口标记 NO_CDROM，以免挤占发行光盘空间
+CL-RM-474158	pool	57	SS-0012884	0.6	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012884	L4	supported	他反对让库版本可被忽略的做法，主张维护者既然手动升 PORTREVISION 就应同步标注 shlib 版本，并提出 IGNORE_SHLIB_VER 开关与 Makefile 分支写法
+CL-RM-475678	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Andrew Gallatin 用 kernel.config iosize npx0 由 loader 加载 userconfig_script 发现已损坏
+CL-RM-476218	pool	57	SS-0012968	0.6	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012968	L4	supported	Alexander Hall 提交 install.sub 补丁，安装 current 分支且从已知服务器列表选主机时自动建议快照目录
+CL-RM-476758	pool	6	V-006	0.75	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	回复讨论源概览内容，引用孔子名言阐述教学目标观点
+CL-RM-477148	pool	57	SS-0012884	0.6	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012884	L4	supported	作为资深维护者评审 maxdsiz 补丁，指出 vax 分支上 invadeheap 参数失效的问题
+CL-RM-477878	pool	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Alan Eldridge 报告 kdenetwork3 pkg-plist 含多余缺失文件并附含 ktalkd kpfapplet 等条目 diff
+CL-RM-480158	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Todd Miller就touch -d子秒与POSIX 2008支持补丁回复OK millert
+CL-RM-481758	pool	33	V-033	0.8	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Alex 提交新端口 TAO 1.2.1，称其为基于 ACE 框架组件与模式实现的开源 CORBA 对象请求代理
+CL-RM-482948	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	xev 输出显示 keycode 13 keysym 0x20ac EuroSign 且 XLookupString 给出 a4，证明按键映射本身正确
+CL-RM-483508	pool	59	V-059	0.6	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	Jason Thorpe：含 GPL 代码的可执行对象须提供整个对象完整源码而不仅限 GPL 部分
+CL-RM-483538	pool	59	V-059	0.6	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	Terry Lambert：GPL 版 XFS 的改动无法回灌 IRIX，否则 IRIX 将受 GPL 约束
+CL-RM-484103	V-058	58	V-058	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	nork 接手 DarwinStreamingServer PR 状态改为已分析并称由本人处理
+CL-RM-485588	pool	59	V-059	0.7	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	Lars Hecking 以 UniSYS LZW 许可页回应 gd2 gif 专利范围覆盖日本法国德国等国
+CL-RM-486658	pool	57	V-057	0.8	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L3	supported	ramesh 询问两个进程间能否共享文件描述符以实现主备接管，指出主进程运行时频繁增删 socket 连接，此高频创建删除下 fork 扩展性不佳
+CL-RM-486908	pool	33	V-033	0.7	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	pedro 说明 mawk 与 gawk 在 ports 树中且为 GPL 许可，nawk 不是 GPL，虽不完全 POSIX 兼容却是 Kernighan 书上所说的 new awk，三者中 mawk 最快
+CL-RM-488296	V-058	58	V-058	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	Darwin 回帖表示会尽快测试 Ian 更新的 ehci 挂起与恢复补丁，该补丁在恢复情形加入了 reset enable
+CL-RM-488718	pool	59	SS-0013257	0.75	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013257	L4	supported	就 if_ugl 版权声明询问做法并提交仿 if_axe 加入自己版权头的补丁
+CL-RM-490248	pool	69	V-069	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	phk 将 Mitsumi CD-ROM 驱动超时问题条目转为反馈，询问在 current 与 2.2.6 下的表现
+CL-RM-490318	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	David Malone 同意为 current 分支重做 mount 选项补丁，但称自己不在本地，完成时间将有所推迟
+CL-RM-490678	pool	69	SS-0017628	0.75	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0017628	L3	supported	Polytropon 称另发现可脱离控制终端的 daemon 工具，考虑设置 30 分钟空闲超时
+CL-RM-491258	pool	58	V-058	0.9	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L3	supported	Thomas Dickey推测中键粘贴失效或为窗口管理器抢占焦点所致，并举Mac OS X同类困扰
+CL-RM-491828	pool	57	SS-0012855	0.6	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012855	L4	supported	Sherwin 复测称稳定分支仍复现 SCSI 报错 开启内核选项 FAILSAFE 后消失 但 buildworld 慢约 15 分钟
+CL-RM-492038	pool	69	V-069	0.85	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	cagney 请求重开 conf 5307，称 sysinstall 装包退出后 cdrom 仍挂在 dist，再挂 cdrom 报设备忙
+CL-RM-492489	V-058	58	V-058	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	Darwin 在 Dell Studio 上实测 Cappuccio 的 ahci BSY 重试补丁，恢复挂起后无需切回 legacy 模式
+CL-RM-492778	pool	33	V-033	0.7	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	Theo de Raadt 说明 LibReSSL-portable 需 POSIX 构建框架及 arc4random 等可移植层
+CL-RM-493288	pool	59	SS-0013557	0.6	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013557	L4	supported	Jan Klemkow 按评审意见修 libowfat 移植，补 PLIST mandir 与 GPL 版本，改用 FAKE_FLAGS 免打补丁
+CL-RM-493648	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Theo Buehler 提交补丁在 kill(1) 手册补充 pid=0 特殊情形说明,按 POSIX 该 pid 表示发送者的进程组
+CL-RM-493718	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Claudio Jeker 删除 netstat if.c 中已失效七年的两块 #if 0 死代码，位于 AF_INET 与 AF_INET6 分支
+CL-RM-493758	pool	59	V-059	0.7	4	2	4	3	4	4	67	NEEDS_EVIDENCE	COMPLETE_CITATION		L2	supported	贝尔电话以第 174,465 号专利状登记，名义为“电报的改进”——电话垄断的法律起点以电报专利形态出现。
+CL-RM-493848	pool	11	V-011	0.8	5	2	4	2	3	3	65	UNDECIDED	SPLIT_TARGET		L3	supported	CSNET 以 ARPANET、Telenet 与 PhoneNet 三层结构及网关互联，国家科学委员会批准五年 500 万美元资助。
+CL-RM-493858	pool	11	V-011	0.9	5	2	4	2	3	4	67	NEEDS_EVIDENCE	REPAIR_PROVENANCE		L3	supported	1968 年 8 月，DARPA 以公开征询方式为 ARPANET 的接口消息处理机征集分包，立项采用联邦合同方式。
+CL-RM-493878	pool	11	SS-0001995	0.7	4	2	4	2	3	5	64	NEEDS_EVIDENCE	REPAIR_PROVENANCE	SS-0001995	L4	supported	项目文档以合同与季度序列编号：BBN 的 ARPANET 运行维护工作按季度技术报告连续编号，每期注明合同号与报告期。
+CL-RM-493968	pool	11	SS-0002113	0.8	5	2	4	2	3	5	69	NEEDS_EVIDENCE	REPAIR_PROVENANCE	SS-0002113	L3	supported	RG 371 记录日程把该网络范围界定为连接 ARPA 资助研究中心与其他国防部单位的运营性资源共享计算机网络，范围表述比手册更严。
+CL-RM-494028	pool	59	SS-0013413	0.75	4	2	4	2	4	5	66	NEEDS_EVIDENCE	COMPLETE_CITATION	SS-0013413	L5	supported	3 月 3 日裁定以版权效力与商业秘密证明两点驳回初步禁令，明文认定原告就两诉因均未达胜诉可能性，故禁令不发。
+CL-RM-494188	pool	59	V-059	0.75	4	2	4	2	5	3	64	UNDECIDED	SPLIT_TARGET		L3	supported	Kegler 据 1992-07-20 ComputerWorld 报道转述：起诉未涉版权与专利，所列事由为商标侵权、虚假广告与不正当竞争，商标说由此成为社区对案件的另一种表述。
+CL-RM-494308	pool	11	V-011	0.8	5	2	4	2	3	3	65	UNDECIDED	SPLIT_TARGET		L3	supported	联邦资助与产业投入是互补而非替代关系，故资助只可表述为必要条件：该报告以 complement, rather than preempt 与 often contributed substantially 的分寸用语，避免写成充分条件。
+CL-RM-494398	pool	11	SS-0002060	0.8	5	2	4	2	3	5	69	NEEDS_EVIDENCE	REPAIR_PROVENANCE	SS-0002060	L3	supported	核心节点为少数研究型大学：MIT／斯坦福／伯克利／卡内基梅隆等校逾半研究生受联邦资助，且多为研究助理形式。
+CL-RM-494468	pool	11	SS-0002060	0.8	5	4	4	2	3	5	79	NEEDS_EVIDENCE	REPAIR_PROVENANCE	SS-0002060	L3	supported	卡内基梅隆的资助面可由核心节点见：该校与 MIT、斯坦福、伯克利并列，逾半研究生受联邦资助，系统研究沿数个计划展开、人才与计划互撑。
+CL-RM-494668	pool	11	V-011	0.6	4	2	4	2	3	4	62	NEEDS_EVIDENCE	REPAIR_PROVENANCE		L3	supported	基金会案例研究记 NetApp 近年向上游提交近三百项改动，商业实体的贡献以绝对条数计规模有限，且分散在整个仓库的改动总量之中。
+CL-RM-494698	pool	11	SS-0002086	0.9	5	2	4	2	4	5	71	NEEDS_EVIDENCE	COMPLETE_CITATION	SS-0002086	L3	supported	课题组以合同交付接入承包网络：合同明确加的是 DARPA 承包商所需功能，交付义务由合同条款界定而非由校方规定。
+CL-RM-494758	pool	11	SS-0001971	0.8	5	2	4	2	3	5	69	NEEDS_EVIDENCE	REPAIR_PROVENANCE	SS-0001971	L3	supported	受助大学对联邦资助高度依赖：按该报告，自 1973 年起联邦机构提供了计算机科学大学研究经费的约七成。
+CL-RM-494958	pool	59	SS-0013635	0.65	4	2	4	2	5	5	68	NEEDS_EVIDENCE	COMPLETE_CITATION	SS-0013635	L4	supported	许可的约束条件可查：第 2.01 条限“for educational and academic purposes only”，第 4.05 条要求持证人不向为授权目的所必需的雇员与学生之外者披露软件及“其中所用的方法与概念”——校园使用的合法边界由条款划定。
+CL-RM-494998	pool	69	V-069	0.8	5	2	4	2	3	4	67	NEEDS_EVIDENCE	REPAIR_PROVENANCE		L4	supported	光盘镜像由 Internet Archive 保存（2011-11-09 入藏）并提供 ISO 下载——文本证据的可用性依赖第三方保存状态。
+CL-RM-495028	pool	6	V-006	0.75	4	2	4	2	4	4	64	NEEDS_EVIDENCE	COMPLETE_CITATION		L3	supported	新机的优先序：11/70 装就后首项系统工作即由 Thompson 与 Schriebman、Kridle 装起当时最新的 Version 6——研究性装调先于教学排程见载。
+CL-RM-495178	pool	11	SS-0002073	0.7	4	2	4	2	3	5	64	NEEDS_EVIDENCE	REPAIR_PROVENANCE	SS-0002073	L3	supported	ARPA 记录在政府档案的归属有官方表述：回函记 RG 330（国防部长办公室档案组）藏有 ARPA 记录，并逐系列列所查范围（局长日志档、研究文件与周报、国会往来档）。
+CL-RM-495248	pool	59	V-059	0.65	4	2	4	2	3	4	62	NEEDS_EVIDENCE	REPAIR_PROVENANCE		L3	supported	OSD 条款 1：许可不得限制出售/赠送，不得要求版税。
+CL-RM-495268	pool	33	V-033	0.7	4	2	4	2	3	4	62	NEEDS_EVIDENCE	REPAIR_PROVENANCE	SS-0005984	L3	supported	OSI 官方历史：由 Eric Raymond 与 Bruce Perens 于 1998 年 2 月底联合创立，Raymond 任首任主席、Perens 任副主席，首届董事会含 Behlendorf、Murdock、Nelson、Salzenberg。
+CL-RM-495308	pool	33	V-033	0.8	5	2	4	2	3	4	67	NEEDS_EVIDENCE	REPAIR_PROVENANCE		L3	supported	TODO 会前预告：五家企业的开源项目管理者将于 2016-05-18/19 在奥斯汀 OSCON 同场座谈。
+CL-RM-495368	pool	33	SS-0006045	0.8	5	2	4	2	3	5	69	NEEDS_EVIDENCE	REPAIR_PROVENANCE	SS-0006045	L3	supported	OSD 页注：开源定义最初源自 Debian 自由软件指导方针（DFSG）。
+CL-RM-495418	pool	59	V-059	0.65	4	2	4	2	3	4	62	NEEDS_EVIDENCE	REPAIR_PROVENANCE		L3	supported	GPLv3 第 2 条：可制作、运行与传播不予传递的受覆盖作品，且不附条件，只要其许可仍然有效。
+CL-RM-495448	pool	33	SS-0006045	0.8	5	2	4	2	3	5	69	NEEDS_EVIDENCE	REPAIR_PROVENANCE	SS-0006045	L3	supported	OSI 许可清单页首段：开源许可是符合开源定义的许可——简言之，允许软件被自由使用、修改与分享；要被 OSI 批准，还须走 OSI 的许可审查流程。
+CL-RM-495458	pool	33	SS-0006045	0.8	5	2	4	2	3	5	69	NEEDS_EVIDENCE	REPAIR_PROVENANCE	SS-0006045	L3	supported	OSI 历史页：OSI 最早的几项任务之一是起草开源定义（OSD），并用它开始编制获批许可清单。
+CL-RM-495518	pool	33	V-033	0.7	4	2	4	2	3	3	60	UNDECIDED	SPLIT_TARGET		L3	supported	POSIX 的 socket() 规范：系统支持哪些地址族，由各实现自行定义（implementation-defined）。
+CL-RM-495538	pool	11	V-011	0.6	4	2	4	2	3	3	60	UNDECIDED	SPLIT_TARGET		L4	supported	Halloween I 备忘录在追溯 OSS 来历时，把“现代、有组织的 OSS”的首例归于 MIT 的 Richard Stallman，并记下他于 1983 年末创立自由软件基金会（FSF）。
+CL-RM-495608	pool	58	V-058	0.85	5	2	4	2	3	4	67	NEEDS_EVIDENCE	REPAIR_PROVENANCE		L3	supported	同一新闻稿：行动者展示戏仿苹果营销广告的海报，画面为被白色耳塞线捆住的 iPod 用户剪影（原文作 ubiquitous white earbud cord）。
+CL-RM-495928	pool	33	V-033	0.8	5	2	4	2	3	4	67	NEEDS_EVIDENCE	REPAIR_PROVENANCE		L3	supported	同一史页：改名后的 Postgres95 上网自立门户，作为柏克莱原 POSTGRES 代码的开源后裔。
+CL-RM-495988	pool	58	V-058	0.85	5	2	4	2	4	4	69	NEEDS_EVIDENCE	COMPLETE_CITATION		L3	supported	首页 Featured 段称许多 Apple 产品与服务建立在开源软件之上，并列举其主导与参与的项目。
+CL-RM-496588	pool	11	V-011	0.9	5	2	4	2	3	4	67	NEEDS_EVIDENCE	REPAIR_PROVENANCE		L3	supported	NRC 报告记：DARPA 1962 年设信息处理技术办公室（IPTO）后两年内即成计算机研究主导资助源，超过其他联邦机构总和——军方项目制资助的建制支点。
+CL-RM-496758	pool	59	SS-0013413	0.65	4	2	4	2	3	5	64	NEEDS_EVIDENCE	REPAIR_PROVENANCE	SS-0013413	L3	supported	第二巡回判决书原文记：司法部 1969 年 1 月 17 日对 IBM 提起谢尔曼法第二条垄断诉讼，约十三年后 1982 年 1 月 8 日以撤案协议收束、原告认定案件 without merit——反垄断诉讼对主机市场结构边界条件的十三年悬置。
+CL-RM-496838	pool	6	V-006	0.7	4	2	4	2	4	4	64	NEEDS_EVIDENCE	COMPLETE_CITATION		L2	supported	uucp 修订按目录、拨号器、安全三线分头推进又合流发布，共同体分工形态见当事叙述。
+CL-RM-496898	pool	11	SS-0001964	0.9	5	2	4	2	3	5	69	NEEDS_EVIDENCE	REPAIR_PROVENANCE	SS-0001964	L3	supported	SEI 官方沿革页记：Morris 蠕虫事件后 DARPA 授权 SEI 设立计算机应急响应小组（即 CERT/CC）——事件后的制度需求落到常设机构的组织安排。
+CL-RM-496908	pool	33	V-033	0.8	5	4	4	2	5	4	81	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	导师指南记项目管理员为谷歌开源项目办公室雇员，职责含年度组织遴选、评估、邮件列表管理与确保参与者受领津贴。
+CL-RM-497428	pool	6	V-006	0.7	4	2	4	2	4	4	64	NEEDS_EVIDENCE	COMPLETE_CITATION		L4	supported	气候面之一：用户共同体容忍开发期的反复重启——宽松环境为伦理底色的注脚。
+CL-RM-497558	pool	57	SS-0012902	0.85	5	2	4	2	3	5	69	NEEDS_EVIDENCE	REPAIR_PROVENANCE	SS-0012902	L3	supported	OPNsense fork 史页自述：2014 年在长期赞助 pfSense 之后感到除分叉之外别无选择，以延续原 m0n0wall 系分叉的精神——分叉动机的官方第一手陈述。
+CL-RM-497688	pool	59	SS-0013377	0.65	4	2	4	2	3	5	64	NEEDS_EVIDENCE	REPAIR_PROVENANCE	SS-0013377	L3	supported	OPNsense 主描述页明载项目由 Deciso B.V. 创立——OPNsense 侧商标与公司主体的对应（同页第四引文）。
+CL-RM-498088	pool	11	V-011	0.6	4	2	4	2	4	4	64	NEEDS_EVIDENCE	COMPLETE_CITATION		L2	supported	Coleman 学术研究前后帧：1998 年前无运动而有基金会与众多项目人件，认知改变的学术对照在案。
+CL-RM-498108	pool	57	V-057	0.85	5	2	4	2	4	3	67	UNDECIDED	SPLIT_TARGET		L3	supported	技术重心多次断裂，如 5.6 分叉 OpenSSL 为 LibreSSL、5.9 集成 pledge(2)
+CL-RM-498118	pool	59	V-059	0.65	4	2	4	2	4	4	64	NEEDS_EVIDENCE	COMPLETE_CITATION		L3	supported	1986 年 AT&T—Regents 许可协议第 7 条允许受许可人向第三方再许可，并要求再许可协议载入或援引第 8、9、10 条的限制，条件沿再许可链条逐层下传。
+CL-RM-498198	pool	11	V-011	0.75	4	2	4	2	3	4	62	NEEDS_EVIDENCE	REPAIR_PROVENANCE		L4	supported	Kurtz 记载：Dartmouth 购得的机器系 GE 教育折扣与两项 NSF 拨款（1964 年 1 月）共同促成，1964 年 2 月到货；GE 凤凰城工程部人员在 1964 年春夏跟进进度，提供 FORTRAN 编译器与追加磁带机等物质协助——厂商供给机器与工程支持，学界负责系统设计。
+CL-RM-498268	pool	11	SS-0002027	0.8	5	2	4	2	3	5	69	NEEDS_EVIDENCE	REPAIR_PROVENANCE	SS-0002027	L2	supported	官方报告把联邦资助与产业投入描述为互补而非替代，资助到扩散的链条须分为互补环节考察。
+CL-RM-498778	pool	33	V-033	0.7	4	2	4	2	3	4	62	NEEDS_EVIDENCE	REPAIR_PROVENANCE		L3	supported	Porter's Handbook 要求每个 port 声明其许可，非 OSI 认可许可还须声明再分发限制，组件集由此受限。
+CL-RM-498808	pool	59	SS-0013312	0.65	4	2	4	2	3	5	64	NEEDS_EVIDENCE	REPAIR_PROVENANCE	SS-0013312	L4	supported	McKusick 1993 年宣誓书称其与 Bostic 自诉讼开始以数百小时逐文件比对 Net2 与 32V。
+CL-RM-498988	pool	71	V-071	0.7	4	2	4	3	3	4	65	NEEDS_EVIDENCE	REPAIR_PROVENANCE	SS-0017955	L3	supported	Nora 指出记忆之场的根本目的在于阻止遗忘、把非物质的记忆物质化，并以最少的符号承载最多的意义。
+CL-RM-499398	pool	6	V-006	0.75	4	2	4	2	3	4	62	NEEDS_EVIDENCE	REPAIR_PROVENANCE		L3	supported	Woodhull 教学指南收 Alvarez Llorente 等人西语课程文《用 Minix 学习对称多处理》——教学影响地域分布的可考条目（西语区）。；引文按 L3 纪律：以上为公开文献记载（官方文档或同时代报道），非当事人直接证词，具体结论仍须回核原文与同期一手材料，不应单独引为定论。
+CL-RM-499428	pool	6	V-006	0.6	4	2	4	2	3	4	62	NEEDS_EVIDENCE	REPAIR_PROVENANCE		L3	supported	课程骨架的法定来源：创设大学的立法明文规定 mechanic arts、mining 与 civil engineering 教授职列首批聘任。
+CL-RM-499448	pool	11	V-011	0.6	4	2	4	2	3	4	62	NEEDS_EVIDENCE	REPAIR_PROVENANCE		L3	supported	人员页分群陈列开发者、核心组、基金会等——名录边界之外的长尾在群组结构中无位。
+CL-RM-499528	pool	11	SS-0002024	0.8	5	2	4	2	3	5	69	NEEDS_EVIDENCE	REPAIR_PROVENANCE	SS-0002024	L3	supported	巨型化的资助之限：总体规划划定州资助的活动边界，以抑制各系统的使命蠕变。

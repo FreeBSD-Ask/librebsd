@@ -1,0 +1,7 @@
+simplified and brought up
+to date our use of Motif and Lesstif libraries and packages, added
+support for sane "make -k" builds, added automatic manual page
+handling so that package maintainers no longer have to specify manual
+pages in package Makefiles (this information is retrieved from the
+package's PLIST), and modifications to update a package's README.html
+(when doing a "make readme") only when necessary.

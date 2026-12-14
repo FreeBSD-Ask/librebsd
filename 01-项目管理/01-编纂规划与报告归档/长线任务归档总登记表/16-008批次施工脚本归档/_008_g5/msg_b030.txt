@@ -1,0 +1,7 @@
+008-5 b030：V68 11.6.5 T318 填充——声明的效力条文所本（11.6 章五节收口）
+
+11.6.5 声明的效力条文所本 skeleton→filled（1213 CJK，1 引文，1 DOC_MINE，复用 claim 不写库）。
+复用 claim CL-RM-494048（ref 10147 GSoC 2026 Program Rules）。
+订正 thesis：2026 rules native_text 可取 30 229 字（非不可取），仅 2014 历史版不可取；
+2014 声明无 contract/binding 效力表述；效力条文在 Google 规则不在 OpenBSD 声明。
+门禁：V68.11.6.5 零 FAIL、subsection-design PASS 3、md-bold/outline-dup 清。V68 skeleton 367→366；11.6 章收口。

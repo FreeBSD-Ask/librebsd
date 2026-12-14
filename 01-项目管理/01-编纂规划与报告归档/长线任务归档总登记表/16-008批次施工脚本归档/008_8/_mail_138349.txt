@@ -1,0 +1,202 @@
+Submitted-by: nick@usenix.org (Nicholas M. Stoughton)
+
+               USENIX Standards Report Editor
+
+   Nicholas M. Stoughton <nick@usenix.org>, Report Editor
+
+
+POSIX Conformance Testing
+
+
+Kathy Liburdy <kliburdy@eng.clemson.edu> reports on the
+January 16-20, 1995 meeting in Ft Lauderdale, FL:
+
+Should Test Methods Be Standardized?
+
+A point of contention which arose during the rebellion
+against required test methods reappeared in the January
+POSIX meeting: Should test methods be standardized at all?
+Although working groups are no longer required to develop
+test methods, the proper dress for test methods has yet to
+be established.
+
+In the midst of concerns focused on testing (e.g.,  2003.5
+conformance to 2003), members of the POSIX.5 Ada working
+group reconsidered the role of testing in the Big Picture of
+open systems standards.  While the POSIX.5 working group
+unanimously agreed that a testing capability was needed for
+the POSIX Ada Language Interfaces, there were concerns about
+the standardization of test methods.  The following points
+were raised by members of the group:
+
+1.  Standardization of the test methods invites problems
+    with interpretations in the event the base standard
+    disagrees with the test method standard.
+
+2.  Standardization of the test methods prior to actual use
+    violates the conventional wisdom of standardizing based
+    on ``existing practice''.
+
+3.  The benefits of test method standardization are unclear,
+    while the disadvantages (e.g., the time and labor
+    involved) are painfully obvious.
+
+A meeting with representatives of the POSIX testing
+community was requested in hopes of resolving, or at least
+understanding, these issues. Both Roger Martin, chair of
+2003 and the Sub Committee on Conformance Testing (SCCT) and
+Lowell Johnson, chair of the IEEE Portable Applications
+Standards Committee (PASC), attended this meeting.  During
+the discussion which circled these issues, the idea of
+publishing 2003.5 as a Recommended Practice was proposed as
+a sort of multi-purpose compromise which would:
+
+  o+ keep the test methods in the official PASC process,
+
+
+
+
+
+
+
+
+
+
+
+
+
+- 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002 -
+
+
+
+  o+ remove any doubt about ``who wins'' in a disagreement
+    with the base standard,
+
+  o+ remove concern about conformance with 2003 (since the
+    scope of 2003 is test methods ``standards''), and
+
+  o+ serve as an experiment to help determine the appropriate
+    role of test methods in IEEE POSIX.
+
+This suggestion was met with general favor, and the POSIX.5
+working group agreed to submit a request to the Sponsor
+Executive Committee (SEC) to modify the status of 2003.5
+from that of a Standard to a Recommended Practice.
+
+What are Test Methods?
+
+In order for the POSIX community to reach consensus on the
+appropriate niche for test methods (e.g., standard,
+recommended practice, guide, or none of the above),
+attention must be given to uncloaking the meaning of this
+much used and ill defined term.
+
+According to the January draft of 2003, test methods are
+``software, procedures, or other means to measure
+conformance.  Test methods may include a PCTS, PCTP or an
+audit of PCD''.  (for the non conformance tester, PCTS is
+the POSIX Conformance Test Suite, PCTP is the POSIX
+Conformance Test Plan, and PCD is the POSIX Conformance
+Document).  In practice, the use of test methods may refer
+to the actual implementation of test methods or the
+specification of test methods.   While the stated scope of
+2003r is test methods, the emphasis is almost entirely on
+the development of assertions about required behavior of a
+conforming implementation.  However, the definition of test
+methods makes no explicit mention of assertions.
+
+Ballot objections to 2003r reflect this confusion and
+concern: what exactly are test methods?   Many of the ballot
+objections submitted against 2003r address fundamental
+definitions such as test methods and assertions, and
+question the intuitiveness of recently crafted definitions.
+As an example, an assertion is defined to be a test
+specification. The terminology ``assertion test'' is then
+introduced to mean the executable form of the assertion,
+requiring the reader of the document to comprehend a ``test
+specification test''.  The wobbly state of the terminology
+reflects the immaturity of the area of conformance testing,
+which should send a bright, loud, blinking warning to anyone
+considering the merits of standardizing test methods.
+
+
+
+
+
+
+
+
+
+
+
+
+
+- 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003 -
+
+
+
+Study Group Formation for Automated Testing
+
+The initial concern in the development of automated test
+methods for the Ada Language Interfaces was for achieving
+conformance to 2003r.  This concern was well-founded, since
+2003r embraces a manual approach to test development.  As
+the interest in automated testing increased, the question of
+conformance to 2003  began to be replaced by the question
+``Is there an approach for developing test specifications
+based on this experience which could be useful to others
+embarking on a similar effort?''.
+
+This question, with an affirmative answer,  was brought
+before the SCCT/2003 group for discussion.  Two possible
+alternatives were identified:
+
+1.  include an automated testing methodology in 2003r, or
+
+2.  submit a PAR for a separate document to address
+    automated testing
+
+Since 2003r ballot resolution had not been completed, and
+the issues related to the requirements of an automated
+testing methodology would benefit from an open review, the
+group approved the idea of requesting a study group for the
+April meeting.  The purpose of the study group is  to
+determine the requirements of automated testing, and to
+evaluate 2003r with respect to these requirements.  The
+request for an Automated Testing Study Group was brought
+before the SEC and approved.
+
+Documents to be considered by the study group include 2003r,
+the current draft of 2003.5, the Clemson Automated Testing
+System Language Reference Manual and the Assertion
+Definition Language (ADL) Reference Manual. Members of Sun
+Microsystems Laboratories are scheduled to present recent
+updates and experiences with ADL.  Because of the
+relationship between automated testing and formal
+specification languages, a representative of the X3J21
+Committee on Formal Description Techniques is scheduled to
+provide an overview of ongoing work in formal methods.
+Suggestions for additional topics are invited.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Volume-Number: Volume 35, Number 27
+
+
+

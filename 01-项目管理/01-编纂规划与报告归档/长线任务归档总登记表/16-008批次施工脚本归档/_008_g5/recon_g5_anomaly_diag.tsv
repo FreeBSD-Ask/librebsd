@@ -1,0 +1,16 @@
+claim_id	evidence_id	source_id	quote_len	anchor_ratio	class	quote_head	has_baseline
+CL-RM-496535	EV-SUP-002592	SRC-ref:55	77	0.26	HEAD_ONLY	这类工作既有趣又能带来成就感，而我善于将想法转化为可工作的代码，却完全不擅长算法，所以我逐渐涉足其他阵地：文档编制软件、	true
+CL-RM-494915	EV-SUP-001120	SRC-ref:810	262	0.498	HEAD_ONLY	As Kirk McKusick tells the story, Ken Thompson had been invo	true
+CL-RM-497312	EV-SUP-003127	SRC-ref:1575	143	0.497	HEAD_ONLY	After nearly twenty years of piloting the BSD ship, we felt 	true
+CL-RM-494695	EV-SUP-000930	SRC-ref:2007	367	0.0	UNANCHORED	Bob Fabry was able to get an 18-month contract with DARPA be	true
+CL-RM-495912	EV-SUP-002073	SRC-ref:2512	128	0.0	UNANCHORED	Kevin Dunlap, a Digital Equipment Corporation (DEC) employee	true
+CL-RM-496000	EV-SUP-002159	SRC-ref:2714	196	0.0	UNANCHORED	Release 4.9.5 Releases from 4.9 Paul Vixie [1] <paul@vix.com	true
+CL-RM-499583	EV-SUP-005549	SRC-ref:3778	374	0.5	MID_DIFF	In October 1986, Keith Bostic joined the CSRG. One condition	true
+CL-RM-494961	EV-SUP-001120	SRC-ref:810	262	0.498	HEAD_ONLY	As Kirk McKusick tells the story, Ken Thompson had been invo	true
+CL-RM-497023	EV-SUP-003089	SRC-ref:1575	141	0.894	MID_DIFF	In June 1983, Bob Fabry turned over administrative control o	true
+CL-RM-494701	EV-SUP-000933	SRC-ref:2007	179	0.0	UNANCHORED	Unfortunately, the architecture died when the company decide	true
+CL-RM-497021	EV-SUP-003087	SRC-ref:1575	185	0.249	HEAD_ONLY	Bob Fabry was able to get an 18-month contract with DARPA be	true
+CL-RM-494696	EV-SUP-000930	SRC-ref:2007	367	0.0	UNANCHORED	Bob Fabry was able to get an 18-month contract with DARPA be	true
+CL-RM-494703	EV-SUP-000933	SRC-ref:2007	179	0.0	UNANCHORED	Unfortunately, the architecture died when the company decide	true
+CL-RM-494698	EV-SUP-000930	SRC-ref:2007	367	0.0	UNANCHORED	Bob Fabry was able to get an 18-month contract with DARPA be	true
+CL-RM-494645	EV-SUP-000880	SRC-ref:2007	115	0.0	UNANCHORED	all the BSD groups that were doing releases at that time, BS	true

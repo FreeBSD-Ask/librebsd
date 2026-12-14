@@ -1,0 +1,6 @@
+008-5 b018：V68 11.4.3 T318 填充——单一人证的局限（人证＋activities 双端参看，存疑不推定）
+
+11.4.3 单一人证的局限所在 skeleton→filled（1207 CJK，2 引文，1 DOC_MINE）。
+人证端：新建 ref 11501（openbsd-tech 2014-03-13 Capsicum GSoC 提案串，claim CL-RM-499743＋EV-SUP-005701）；
+官方端：复用 ref 10063 activities 2014 段 5 participating students 不列项目（D1 块 ref10063#0 学术记载 L4）。
+论证仅有人证无项目页时归属只能标存疑，不作推定。

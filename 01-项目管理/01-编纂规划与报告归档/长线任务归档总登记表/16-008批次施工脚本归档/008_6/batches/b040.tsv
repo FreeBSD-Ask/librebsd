@@ -1,0 +1,2 @@
+seq	claim_id	vol	ch	verdict	judge_e	n_ent	n_hit	hit_rate	claim_len	quote_len	claim_text	first_quote
+17508	CL-RM-083323	V53	0	NEEDS_COMPLETION	4	3	1	0.333	48	358	Michael Lodman再次征集io调用耗时数据，呼吁各站点运行测试并回报结果以便横向比较。	{ As my good buddy Jan Stubbs at NCR hasn't had time to handle this lately, (what with them fighting off Ma Bell and all) and I am extremely interested  in the results, I am posting a request for people to run and report the times  for the iocall benchmarks for various systems. I will compile and post the  results. Thanks in advance for the help. } - Mike 

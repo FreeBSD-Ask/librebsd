@@ -1,0 +1,6 @@
+008-5 b024：V68 11.5.4 T318 填充——退出后组织页的取回（三处入口实测，复用 claim 避锁）
+
+11.5.4 退出后组织页的取回 skeleton→filled（1277 CJK，1 引文，1 DOC_MINE，复用 claim 不写库）。
+三处入口实测：melange 原链重定向失效／summerofcode 新站归档只列 2016-2025（不含 2015）／唯 Wayback 快照可读。
+DOC_MINE 复用 claim CL-RM-499186＋EV-SUP-005155（ref 10191，归档不覆盖 2015）。
+门禁：V68.11.5.4 零 FAIL、subsection-design PASS 3、md-bold/outline-dup 清。V68 skeleton 373→372。

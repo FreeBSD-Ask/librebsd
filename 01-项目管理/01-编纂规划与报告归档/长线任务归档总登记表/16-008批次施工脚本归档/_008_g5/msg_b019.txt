@@ -1,0 +1,6 @@
+008-5 b019：V68 11.4.4 T318 填充——档案拾遗的操作次序（Melange 归档逐年逐项目）
+
+11.4.4 档案拾遗的操作次序 skeleton→filled（1255 CJK，2 引文，1 DOC_MINE）。
+复用 ref 10123（Melange 2015 OpenBSD 项目页 kristaba，Leo Grange Cirrus KMS，claim CL-RM-499723）
+作拾遗范例，证 Melange 归档是项目明细主源；次序三步：锁年份→组织页→逐项目页登记。
+门禁：11.4.4 零 FAIL、subsection-design PASS 3、md-bold/outline-dup 清。

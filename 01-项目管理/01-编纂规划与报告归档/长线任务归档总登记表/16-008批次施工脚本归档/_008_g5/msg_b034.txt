@@ -1,0 +1,8 @@
+008-5 g5-b034：V68 11.7.4 T318 填充——退出机制的有无之别
+
+11.7.4“退出机制的有无之别”skeleton→filled（复用 claim CL-RM-496931 免写库，
+DOC_MINE ref10147#0 官方文档 L3）。规则全文 withdraw 仅 1 次且主语为组织管理员个人，
+无组织退出手续；参与为逐年申请制，退出＝不申请即离场。三家机制同一、说出不同：
+OpenBSD 应问而说（回帖），FreeBSD／NetBSD 文本无 withdraw 类表述（负结果坐实）。
+
+changelog 4069；台账 R129。V68 skeleton 364→363。

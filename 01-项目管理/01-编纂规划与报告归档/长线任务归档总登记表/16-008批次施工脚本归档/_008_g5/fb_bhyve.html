@@ -1,0 +1,432 @@
+<!doctype html>
+<html dir="ltr" lang="en-US" prefix="og: https://ogp.me/ns#">
+  <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="profile" href="https://gmpg.org/xfn/11">
+  <title>Bhyve Improvements | FreeBSD Foundation</title>
+
+		<!-- All in One SEO 4.9.8 - aioseo.com -->
+	<meta name="description" content="Various Improvements to the FreeBSD hypervisor Contact: Chris Moerz , I/O Performance Measurements Recent discussions among Bhyve production users highlighted the need for formal I/O performance analysis. In response, the team began testing various configurations using a set of shell scripts with the benchmarks/fio package. The focus is evaluating different storage backends, memory settings, CPU" />
+	<meta name="robots" content="max-image-preview:large" />
+	<link rel="canonical" href="https://freebsdfoundation.org/project/bhyve-improvements/" />
+	<meta name="generator" content="All in One SEO (AIOSEO) 4.9.8" />
+		<meta property="og:locale" content="en_US" />
+		<meta property="og:site_name" content="FreeBSD Foundation | A non-profit organization dedicated to supporting and building the FreeBSD Project" />
+		<meta property="og:type" content="article" />
+		<meta property="og:title" content="Bhyve Improvements | FreeBSD Foundation" />
+		<meta property="og:description" content="Various Improvements to the FreeBSD hypervisor Contact: Chris Moerz , I/O Performance Measurements Recent discussions among Bhyve production users highlighted the need for formal I/O performance analysis. In response, the team began testing various configurations using a set of shell scripts with the benchmarks/fio package. The focus is evaluating different storage backends, memory settings, CPU" />
+		<meta property="og:url" content="https://freebsdfoundation.org/project/bhyve-improvements/" />
+		<meta property="article:published_time" content="2024-09-10T13:38:48+00:00" />
+		<meta property="article:modified_time" content="2024-09-10T13:38:48+00:00" />
+		<meta name="twitter:card" content="summary" />
+		<meta name="twitter:title" content="Bhyve Improvements | FreeBSD Foundation" />
+		<meta name="twitter:description" content="Various Improvements to the FreeBSD hypervisor Contact: Chris Moerz , I/O Performance Measurements Recent discussions among Bhyve production users highlighted the need for formal I/O performance analysis. In response, the team began testing various configurations using a set of shell scripts with the benchmarks/fio package. The focus is evaluating different storage backends, memory settings, CPU" />
+		<script type="application/ld+json" class="aioseo-schema">
+			{"@context":"https:\/\/schema.org","@graph":[{"@type":"BreadcrumbList","@id":"https:\/\/freebsdfoundation.org\/project\/bhyve-improvements\/#breadcrumblist","itemListElement":[{"@type":"ListItem","@id":"https:\/\/freebsdfoundation.org#listItem","position":1,"name":"Home","item":"https:\/\/freebsdfoundation.org","nextItem":{"@type":"ListItem","@id":"https:\/\/freebsdfoundation.org\/project-status\/ongoing\/#listItem","name":"Ongoing"}},{"@type":"ListItem","@id":"https:\/\/freebsdfoundation.org\/project-status\/ongoing\/#listItem","position":2,"name":"Ongoing","item":"https:\/\/freebsdfoundation.org\/project-status\/ongoing\/","nextItem":{"@type":"ListItem","@id":"https:\/\/freebsdfoundation.org\/project-status\/complete-and-ongoing\/#listItem","name":"Complete and Ongoing"},"previousItem":{"@type":"ListItem","@id":"https:\/\/freebsdfoundation.org#listItem","name":"Home"}},{"@type":"ListItem","@id":"https:\/\/freebsdfoundation.org\/project-status\/complete-and-ongoing\/#listItem","position":3,"name":"Complete and Ongoing","item":"https:\/\/freebsdfoundation.org\/project-status\/complete-and-ongoing\/","nextItem":{"@type":"ListItem","@id":"https:\/\/freebsdfoundation.org\/project\/bhyve-improvements\/#listItem","name":"Bhyve Improvements"},"previousItem":{"@type":"ListItem","@id":"https:\/\/freebsdfoundation.org\/project-status\/ongoing\/#listItem","name":"Ongoing"}},{"@type":"ListItem","@id":"https:\/\/freebsdfoundation.org\/project\/bhyve-improvements\/#listItem","position":4,"name":"Bhyve Improvements","previousItem":{"@type":"ListItem","@id":"https:\/\/freebsdfoundation.org\/project-status\/complete-and-ongoing\/#listItem","name":"Complete and Ongoing"}}]},{"@type":"Organization","@id":"https:\/\/freebsdfoundation.org\/#organization","name":"FreeBSD Foundation","description":"A non-profit organization dedicated to supporting and building the FreeBSD Project","url":"https:\/\/freebsdfoundation.org\/"},{"@type":"WebPage","@id":"https:\/\/freebsdfoundation.org\/project\/bhyve-improvements\/#webpage","url":"https:\/\/freebsdfoundation.org\/project\/bhyve-improvements\/","name":"Bhyve Improvements | FreeBSD Foundation","description":"Various Improvements to the FreeBSD hypervisor Contact: Chris Moerz , I\/O Performance Measurements Recent discussions among Bhyve production users highlighted the need for formal I\/O performance analysis. In response, the team began testing various configurations using a set of shell scripts with the benchmarks\/fio package. The focus is evaluating different storage backends, memory settings, CPU","inLanguage":"en-US","isPartOf":{"@id":"https:\/\/freebsdfoundation.org\/#website"},"breadcrumb":{"@id":"https:\/\/freebsdfoundation.org\/project\/bhyve-improvements\/#breadcrumblist"},"datePublished":"2024-09-10T07:38:48-06:00","dateModified":"2024-09-10T07:38:48-06:00"},{"@type":"WebSite","@id":"https:\/\/freebsdfoundation.org\/#website","url":"https:\/\/freebsdfoundation.org\/","name":"FreeBSD Foundation","description":"A non-profit organization dedicated to supporting and building the FreeBSD Project","inLanguage":"en-US","publisher":{"@id":"https:\/\/freebsdfoundation.org\/#organization"}}]}
+		</script>
+		<!-- All in One SEO -->
+
+<link rel='dns-prefetch' href='//plausible.io' />
+<link rel='dns-prefetch' href='//www.google.com' />
+<link rel='dns-prefetch' href='//fonts.googleapis.com' />
+<link rel="alternate" type="application/rss+xml" title="FreeBSD Foundation &raquo; Feed" href="https://freebsdfoundation.org/feed/" />
+<link rel="alternate" type="application/rss+xml" title="FreeBSD Foundation &raquo; Comments Feed" href="https://freebsdfoundation.org/comments/feed/" />
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://freebsdfoundation.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Ffreebsdfoundation.org%2Fproject%2Fbhyve-improvements%2F" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://freebsdfoundation.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Ffreebsdfoundation.org%2Fproject%2Fbhyve-improvements%2F&#038;format=xml" />
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<style id="wp-emoji-styles-inline-css">
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+/*# sourceURL=wp-emoji-styles-inline-css */
+</style>
+<link rel='stylesheet' id='wp-block-library-css' href='https://freebsdfoundation.org/wp-includes/css/dist/block-library/style.min.css?ver=e1ae639f15aff65ba599f8ce0cbf2b6d' media='all' />
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+<link rel='stylesheet' id='aioseo/css/src/vue/standalone/blocks/table-of-contents/global.scss-css' href='https://freebsdfoundation.org/wp-content/plugins/all-in-one-seo-pack/dist/Lite/assets/css/table-of-contents/global.e90f6d47.css?ver=4.9.8' media='all' />
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+:root :where(.wp-block-icon svg){width: 24px;}
+:where(.wp-block-post-template.is-layout-flex){gap: 1.25em;}:where(.wp-block-post-template.is-layout-grid){gap: 1.25em;}
+:where(.wp-block-term-template.is-layout-flex){gap: 1.25em;}:where(.wp-block-term-template.is-layout-grid){gap: 1.25em;}
+:where(.wp-block-columns.is-layout-flex){gap: 2em;}:where(.wp-block-columns.is-layout-grid){gap: 2em;}
+:root :where(.wp-block-pullquote){font-size: 1.5em;line-height: 1.6;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+<link rel='stylesheet' id='contact-form-7-css' href='https://freebsdfoundation.org/wp-content/plugins/contact-form-7/includes/css/styles.css?ver=6.1.4' media='all' />
+<link rel='stylesheet' id='bsearch-style-css' href='https://freebsdfoundation.org/wp-content/plugins/better-search/includes/css/bsearch-styles.min.css?ver=4.2.4' media='all' />
+<style id="bsearch-custom-style-inline-css">
+#bsearchform { margin: 20px; padding: 20px; }
+#heatmap { margin: 20px; padding: 20px; border: 1px dashed #ccc }
+.bsearch_results_page { max-width:90%; margin: 20px; padding: 20px; }
+.bsearch_footer { text-align: center; }
+.bsearch_highlight { background:#ffc; }
+	
+/*# sourceURL=bsearch-custom-style-inline-css */
+</style>
+<link rel='stylesheet' id='search-filter-plugin-styles-css' href='https://freebsdfoundation.org/wp-content/plugins/search-filter-pro/public/assets/css/search-filter.min.css?ver=2.5.21' media='all' />
+<link rel='stylesheet' id='slicknav-styles-css' href='https://freebsdfoundation.org/wp-content/themes/daemon/js/slicknav/dist/slicknav.min.css?ver=e1ae639f15aff65ba599f8ce0cbf2b6d' media='all' />
+<link rel='stylesheet' id='daemon-styles-css' href='https://freebsdfoundation.org/wp-content/themes/daemon/css/style.css?ver=1743012651' media='all' />
+<link rel='stylesheet' id='custom-google-fonts-css' href='https://fonts.googleapis.com/css?family=Heebo%3A400%2C500%2C700%2C800%7CMontserrat%3A400%2C500%2C500i%2C700%2C700i%2C800%7CREM%3A400%2C500%2C600%2C700%2C800%2C900%7CTeko&#038;display=swap&#038;ver=e1ae639f15aff65ba599f8ce0cbf2b6d' media='all' />
+<script id="jquery-core-js" src="https://freebsdfoundation.org/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>
+<script id="jquery-migrate-js" src="https://freebsdfoundation.org/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1"></script>
+<script id="wonderplugin-lightbox-script-js" src="https://freebsdfoundation.org/wp-content/plugins/wonderplugin-lightbox/engine/wonderpluginlightbox.js?ver=10.7"></script>
+<script id="plausible-analytics-js" defer data-domain='freebsdfoundation.org' data-api='https://plausible.io/api/event' data-cfasync='false' src="https://plausible.io/js/plausible.outbound-links.file-downloads.tagged-events.pageview-props.js?ver=2.3.1"></script>
+<script id="plausible-analytics-js-after">
+window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }
+//# sourceURL=plausible-analytics-js-after
+</script>
+<script id="slicknav-js" src="https://freebsdfoundation.org/wp-content/themes/daemon/js/slicknav/dist/jquery.slicknav.min.js?ver=1.0.10"></script>
+<script id="daemon-script-js" src="https://freebsdfoundation.org/wp-content/themes/daemon/js/script.js?ver=e1ae639f15aff65ba599f8ce0cbf2b6d"></script>
+<script id="google-recaptcha-v2-js" src="https://www.google.com/recaptcha/api.js?ver=e1ae639f15aff65ba599f8ce0cbf2b6d"></script>
+<script id="minimum-donation-amount-js" src="https://freebsdfoundation.org/wp-content/themes/daemon/js/donationAmount.js?ver=e1ae639f15aff65ba599f8ce0cbf2b6d"></script>
+<link rel="https://api.w.org/" href="https://freebsdfoundation.org/wp-json/" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://freebsdfoundation.org/xmlrpc.php?rsd" />
+
+<link rel='shortlink' href='https://freebsdfoundation.org/?p=16862' />
+<meta name='plausible-analytics-version' content='2.3.1' />
+<meta name="generator" content="Elementor 4.2.0; features: additional_custom_breakpoints; settings: css_print_method-external, google_font-enabled, font_display-auto">
+			<style>
+				.e-con.e-parent:nth-of-type(n+4):not(.e-lazyloaded):not(.e-no-lazyload),
+				.e-con.e-parent:nth-of-type(n+4):not(.e-lazyloaded):not(.e-no-lazyload) * {
+					background-image: none !important;
+				}
+				@media screen and (max-height: 1024px) {
+					.e-con.e-parent:nth-of-type(n+3):not(.e-lazyloaded):not(.e-no-lazyload),
+					.e-con.e-parent:nth-of-type(n+3):not(.e-lazyloaded):not(.e-no-lazyload) * {
+						background-image: none !important;
+					}
+				}
+				@media screen and (max-height: 640px) {
+					.e-con.e-parent:nth-of-type(n+2):not(.e-lazyloaded):not(.e-no-lazyload),
+					.e-con.e-parent:nth-of-type(n+2):not(.e-lazyloaded):not(.e-no-lazyload) * {
+						background-image: none !important;
+					}
+				}
+			</style>
+			<noscript><style>.lazyload[data-src]{display:none !important;}</style></noscript><style>.lazyload{background-image:none !important;}.lazyload:before{background-image:none !important;}</style><style type="text/css">.blue-message {
+background: none repeat scroll 0 0 #3399ff;
+color: #ffffff;
+text-shadow: none;
+font-size: 14px;
+line-height: 24px;
+padding: 10px;
+}.green-message {
+background: none repeat scroll 0 0 #8cc14c;
+color: #ffffff;
+text-shadow: none;
+font-size: 14px;
+line-height: 24px;
+padding: 10px;
+}.orange-message {
+background: none repeat scroll 0 0 #faa732;
+color: #ffffff;
+text-shadow: none;
+font-size: 14px;
+line-height: 24px;
+padding: 10px;
+}.red-message {
+background: none repeat scroll 0 0 #da4d31;
+color: #ffffff;
+text-shadow: none;
+font-size: 14px;
+line-height: 24px;
+padding: 10px;
+}.grey-message {
+background: none repeat scroll 0 0 #53555c;
+color: #ffffff;
+text-shadow: none;
+font-size: 14px;
+line-height: 24px;
+padding: 10px;
+}.left-block {
+background: none repeat scroll 0 0px, radial-gradient(ellipse at center center, #ffffff 0%, #f2f2f2 100%) repeat scroll 0 0 rgba(0, 0, 0, 0);
+color: #8b8e97;
+padding: 10px;
+margin: 10px;
+float: left;
+}.right-block {
+background: none repeat scroll 0 0px, radial-gradient(ellipse at center center, #ffffff 0%, #f2f2f2 100%) repeat scroll 0 0 rgba(0, 0, 0, 0);
+color: #8b8e97;
+padding: 10px;
+margin: 10px;
+float: right;
+}.blockquotes {
+background: none;
+border-left: 5px solid #f1f1f1;
+color: #8B8E97;
+font-size: 14px;
+font-style: italic;
+line-height: 22px;
+padding-left: 15px;
+padding: 10px;
+width: 60%;
+float: left;
+}</style><link rel="icon" href="https://freebsdfoundation.org/wp-content/uploads/2015/12/favicon.png" sizes="32x32" />
+<link rel="icon" href="https://freebsdfoundation.org/wp-content/uploads/2015/12/favicon.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://freebsdfoundation.org/wp-content/uploads/2015/12/favicon.png" />
+<meta name="msapplication-TileImage" content="https://freebsdfoundation.org/wp-content/uploads/2015/12/favicon.png" />
+</head>
+  <body class="wp-singular project-template-default single single-project postid-16862 wp-theme-daemon elementor-default elementor-kit-7984">
+    <div id="page">
+      <header class="header">
+  <div class="sticky-navigation-wrapper">
+    <div class="navigation-wrapper">
+      <a href="https://freebsdfoundation.org" class="site-logo">
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAABlAQMAAADNk0wmAAAAA1BMVEUAAACnej3aAAAAAXRSTlMAQObYZgAAABpJREFUGBntwTEBAAAAwiD7p14JT2AAAADAQw9jAAF5dlerAAAAAElFTkSuQmCC" width="300" height="101" data-src="https://freebsdfoundation.org/wp-content/themes/daemon/images/logo-horizontal-2024.svg" decoding="async" class="lazyload" data-eio-rwidth="300" data-eio-rheight="101" /><noscript><img src="https://freebsdfoundation.org/wp-content/themes/daemon/images/logo-horizontal-2024.svg" width="300" height="101" data-eio="l" /></noscript>
+      </a>
+      <div class="navigation-menus-wrapper">
+        <span class="donate-button">
+          <a href="/donate">
+            <span>DONATE NOW</span>          </a>
+        </span>
+        <nav class="site-navigation">
+          <div class="menu-main-menu-container"><ul id="menu-main-menu" class="menu"><li id="menu-item-7946" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children current-menu-ancestor menu-item-7946"><a>Our Work</a>
+<ul class="sub-menu">
+	<li id="menu-item-16426" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-16426"><a href="https://freebsdfoundation.org/our-work/latest-updates/">Latest Updates</a></li>
+	<li id="menu-item-7985" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-7985"><a href="https://freebsdfoundation.org/our-work/events/">Events</a></li>
+	<li id="menu-item-7948" class="menu-item menu-item-type-post_type menu-item-object-page current-menu-item menu-item-7948"><a href="https://freebsdfoundation.org/our-work/projects/" aria-current="page">Projects</a></li>
+	<li id="menu-item-7949" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-7949"><a href="https://freebsdfoundation.org/our-work/grants/">Grants</a></li>
+	<li id="menu-item-7950" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-7950"><a href="https://freebsdfoundation.org/our-work/research/">Research</a></li>
+	<li id="menu-item-7951" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-7951"><a href="https://freebsdfoundation.org/our-work/education-advocacy/">Education &#038; Advocacy</a></li>
+	<li id="menu-item-7952" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-7952"><a href="https://freebsdfoundation.org/our-work/infrastructure-support/">Infrastructure Support</a></li>
+	<li id="menu-item-7954" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-7954"><a href="https://freebsdfoundation.org/our-work/journal/">FreeBSD Journal</a></li>
+	<li id="menu-item-8376" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-8376"><a href="/our-work/latest-updates/?filter=newsletter">Newsletter</a></li>
+</ul>
+</li>
+<li id="menu-item-7956" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-7956"><a>FreeBSD Project</a>
+<ul class="sub-menu">
+	<li id="menu-item-15662" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-15662"><a href="/freebsd-day/">FreeBSD Day</a></li>
+	<li id="menu-item-7959" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-7959"><a href="https://freebsdfoundation.org/freebsd-project/what-is-freebsd/">What is FreeBSD?</a></li>
+	<li id="menu-item-7960" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-7960"><a href="https://www.freebsd.org/">Get FreeBSD</a></li>
+	<li id="menu-item-11619" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-11619"><a href="https://freebsdfoundation.org/freebsd-project/resources/">FreeBSD Resources</a></li>
+	<li id="menu-item-44118" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-44118"><a href="https://freebsdfoundation.org/eu-cyber-resilience-act-cra/">EU Cyber Resilience Act (CRA)</a></li>
+	<li id="menu-item-7962" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-7962"><a href="https://papers.freebsd.org/">Presentation Library</a></li>
+	<li id="menu-item-14769" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-14769"><a href="https://freebsdfoundation.org/end-user-stories/">End User Stories</a></li>
+</ul>
+</li>
+<li id="menu-item-7963" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-7963"><a>Get Involved</a>
+<ul class="sub-menu">
+	<li id="menu-item-16424" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-16424"><a href="https://freebsdfoundation.org/our-donors/freebsd-foundation-partnership-program/">Partnership Program</a></li>
+	<li id="menu-item-16423" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-16423"><a href="https://freebsdfoundation.org/donate/">Donate</a></li>
+	<li id="menu-item-8311" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-8311"><a href="https://freebsdfoundation.org/our-work/events/">Attend an Event</a></li>
+	<li id="menu-item-7965" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-7965"><a href="https://freebsdfoundation.org/get-involved/project-proposal-overview/">Propose a Project</a></li>
+	<li id="menu-item-9199" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-9199"><a href="/our-work/grants/">Apply for a Grant</a></li>
+	<li id="menu-item-14363" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-14363"><a href="https://freebsd-foundation.myshopify.com/">FreeBSD Merch</a></li>
+	<li id="menu-item-7967" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-7967"><a href="https://freebsdfoundation.org/brand/">Use the Logo</a></li>
+	<li id="menu-item-7968" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-7968"><a href="https://freebsdfoundation.org/get-involved/join-the-community/">Volunteer</a></li>
+</ul>
+</li>
+<li id="menu-item-7969" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-7969"><a>About Us</a>
+<ul class="sub-menu">
+	<li id="menu-item-7971" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-7971"><a href="https://freebsdfoundation.org/about-us/about-the-foundation/">About the Foundation</a></li>
+	<li id="menu-item-7972" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-7972"><a href="https://freebsdfoundation.org/about-us/our-team/">Our Team</a></li>
+	<li id="menu-item-9045" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-9045"><a href="https://freebsdfoundation.org/open-positions/">Open Positions</a></li>
+	<li id="menu-item-7973" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-7973"><a href="https://freebsdfoundation.org/about-us/contact-us/">Contact Us</a></li>
+</ul>
+</li>
+<li id="menu-item-16425" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-16425"><a href="https://freebsdfoundation.org/our-donors/">Our Donors</a></li>
+<li id="menu-item-8570" class="main-menu-item-search menu-item menu-item-type-post_type menu-item-object-page menu-item-8570"><a href="https://freebsdfoundation.org/search/">Search</a></li>
+<li id="menu-item-29704" class="mobile-only donate-button menu-item menu-item-type-post_type menu-item-object-page menu-item-29704"><a href="https://freebsdfoundation.org/donate-to-freebsd-foundation/">Donate Now</a></li>
+</ul></div>        </nav><!-- #site-navigation -->
+      </div>
+    </div>
+  </div>
+</header><!-- #masthead -->
+          <div class="row post-16862 project type-project status-publish hentry project-status-complete-and-ongoing project-status-ongoing">
+            <div class="content-wrapper content-wrapper-single">
+              
+<article id="post-16862" class="post-16862 project type-project status-publish hentry project-status-complete-and-ongoing project-status-ongoing">
+  <header class="post-header">
+    <h1 class="post-title">Bhyve Improvements</h1>  </header><!-- .post-header -->
+
+  
+  <div class="post-content">
+    <section class="block block-classic-editor">
+<h4><span style="font-weight: 400;">Various Improvements to the FreeBSD hypervisor </span></h4>
+<p><b>Contact: </b><span style="font-weight: 400;">Chris Moerz &lt;</span><a href="mailto:freebsd@ny-central.org"><span style="font-weight: 400;">freebsd@ny-central.org</span></a><span style="font-weight: 400;">&gt;, </span></p>
+<p><b>I/O Performance Measurements</b></p>
+<p><span style="font-weight: 400;">Recent discussions among Bhyve production users highlighted the need for formal I/O performance analysis. In response, the team began testing various configurations using a set of shell scripts with the benchmarks/fio package. The focus is evaluating different storage backends, memory settings, CPU pinning options, and block sizes for both backing storage and virtual disks. The team also compares performance across CPU manufacturers and guest and host environments. </span></p>
+<p><b>Virtual Machine Tooling</b></p>
+<p><span style="font-weight: 400;">The FreeBSD Foundation’s Enterprise Working Group identified a need for Bhyve tooling, similar to jails. This led to the development of “vmstated,” a daemon and management utility built with base-only FreeBSD tools. Vmstated is configured via UCL, offering flexibility in managing virtual machines, with features like jail-like command sets and state transition hooks. The tool is available in the ports collection as sysutils/vmstated, with ongoing updates on GitHub. Contributions and feedback are encouraged.</span></p>
+<p><b>Documentation Updates</b></p>
+<p><span style="font-weight: 400;">Several updates have been made to the FreeBSD Handbook and Porter’s Handbook, focusing on virtualization, Bhyve configuration, and managing Bhyve guests. A review for an updated Bhyve man page structure is underway, with further content improvements planned. Feedback on these updates is welcome.</span></p>
+<p><b>Flattened Device Tree for arm64 Guests</b></p>
+<p><span style="font-weight: 400;">Mark Johnston and Andrew Turner collaborated to create essential routines for constructing a Flattened Device Tree (FDT) for arm64 bhyve guests. The FDT describes different hardware components, such as CPUs, memory, UART, PCIe controller, interrupt controller, and platform timer, which the guest OS should be aware of.</span></p>
+<p><b>More Information: </b><a href="https://github.com/Jehops/freebsd-doc/blob/2024q2_ff/website/content/en/status/report-2024-01-2024-03/bhyve.adoc"><b>Bhyve Updates (GitHub)</b></a></p>
+</section>
+<span class="nav-previous"><a href="https://freebsdfoundation.org/project/freebsd-on-azure-and-hyper-v/" rel="prev">Previous</a></span><span class="nav-next"><a href="https://freebsdfoundation.org/project/improving-openjdk-on-freebsd/" rel="next">Next</a></span>  </div><!-- .post-content -->
+
+</article><!-- #post-16862 -->
+            </div><!-- content -->
+          </div><!-- row -->
+        <footer class="footer" role="contentinfo">
+  <div class="footer-wrapper">
+    <div class="footer-col footer-col-left">
+      <div class="footer-address">
+        <a href="https://freebsdfoundation.org" class="footer-logo-link"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJEAAABVAQMAAABzb5TCAAAAA1BMVEUAAACnej3aAAAAAXRSTlMAQObYZgAAABVJREFUGBljGAWjYBSMglEwCgYpAAAGpAAB+0/4AQAAAABJRU5ErkJggg==" width="145" height="85" alt="FreeBSD Foundation Logo" data-src="https://freebsdfoundation.org/wp-content/themes/daemon/images/logo-vertical.svg" decoding="async" class="lazyload" data-eio-rwidth="145" data-eio-rheight="85" /><noscript><img src="https://freebsdfoundation.org/wp-content/themes/daemon/images/logo-vertical.svg" width="145" height="85" alt="FreeBSD Foundation Logo" data-eio="l" /></noscript></a>
+        <p>3980 Broadway Street<br />
+STE #103-107<br />
+Boulder CO 80304</p>
+<p>1-720-207-5142</p>
+<p><a title="info@freebsdfoundation.org" href="mailto:info@freebsdfoundation.org">info@freebsdfoundation.org</a></p>
+      </div>
+    </div>
+    <div class="footer-col footer-col-center">
+        <div class="footer-menu">
+          <div class="menu-footer-menu-container"><ul id="menu-footer-menu" class="menu menu-footer"><li id="menu-item-7982" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-7982"><a href="https://freebsdfoundation.org/forms/">Forms</a></li>
+<li id="menu-item-7977" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-7977"><a href="https://freebsdfoundation.org/about-us/about-the-foundation/financials/">Finances</a></li>
+<li id="menu-item-7978" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-7978"><a href="https://freebsdfoundation.org/legal/">Legal</a></li>
+<li id="menu-item-7979" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-7979"><a href="https://freebsdfoundation.org/privacy-policy/">Privacy Policy</a></li>
+<li id="menu-item-8748" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-8748"><a href="https://freebsdfoundation.org/our-work/education-advocacy/">Advocacy</a></li>
+</ul></div>        </div>
+        <div class="footer-social-icons">
+          <a href="https://www.instagram.com/freebsd_foundation" class="social-icon-instagram" target="_blank">Instagram</a>
+          <a href="https://www.facebook.com/FreeBSDFoundation" class="social-icon-facebook" target="_blank">Facebook</a>
+          <a href="https://twitter.com/freebsdfndation" class="social-icon-twitter" target="_blank">Twitter</a>
+          <a href="https://www.linkedin.com/company/freebsd-foundation/" class="social-icon-linkedin" target="_blank">LinkedIn</a>
+          <a href="https://www.youtube.com/c/FreeBSDProject" class="social-icon-youtube" target="_blank">YouTube</a>
+        </div>
+        <div class="footer-copyright">
+          &copy;2001-2026 The FreeBSD Foundation.<br />Website designed and built by <a href="https://giantrabbit.com" target="_blank">Giant Rabbit</a>.        </div>
+    </div>
+    <div class="footer-col footer-col-right">
+      <div class="footer-sign-up">
+        <div class="sign-up-label">Join Our Mailing List</div><div class="sign-up-form"><div id="mc_embed_shell">
+  <div id="mc_embed_signup">
+    <form action="https://freebsdfoundation.us19.list-manage.com/subscribe/post?u=7297ce8af83cb5a382e4cd961&amp;id=c6302c484d&amp;f_id=0004a9e4f0" method="post" id="mc-embedded-subscribe-form" name="mc-embedded-subscribe-form" class="validate" target="_blank">
+      <div id="mc_embed_signup_scroll">
+        <div class="mc-field-group"><label for="mce-EMAIL" class="screen-reader-text">Email Address <span class="asterisk">*</span></label><input type="email" name="EMAIL" class="required email" id="mce-EMAIL" required="" placeholder="Email" value=""></div>
+        <div hidden=""><input type="hidden" name="tags" value="6278127"></div>
+        <div id="mce-responses" class="clear">
+          <div class="response" id="mce-error-response" style="display: none;"></div>
+          <div class="response" id="mce-success-response" style="display: none;"></div>
+        </div>
+        <div aria-hidden="true" style="position: absolute; left: -5000px;"><input type="text" name="b_7297ce8af83cb5a382e4cd961_c6302c484d" tabindex="-1" value=""></div>
+        <div class="clear"><input type="submit" name="subscribe" id="mc-embedded-subscribe" class="button" value="Sign Up"></div>
+      </div>
+    </form>
+  </div>
+  <script type="text/javascript" src="//s3.amazonaws.com/downloads.mailchimp.com/js/mc-validate.js"></script>
+  <script type="text/javascript">
+    (function($) {
+      window.fnames = new Array();
+      window.ftypes = new Array();
+      fnames[0] = 'EMAIL';
+      ftypes[0] = 'email';
+      fnames[1] = 'FNAME';
+      ftypes[1] = 'text';
+      fnames[2] = 'LNAME';
+      ftypes[2] = 'text';
+      fnames[3] = 'ADDRESS';
+      ftypes[3] = 'address';
+      fnames[4] = 'PHONE';
+      ftypes[4] = 'phone';
+    }(jQuery));
+    var $mcj = jQuery.noConflict(true);
+  </script>
+</div></div>      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/daemon/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<div id="wonderpluginlightbox_options" data-skinsfoldername="skins/default/"  data-jsfolder="https://freebsdfoundation.org/wp-content/plugins/wonderplugin-lightbox/engine/" data-autoslide="false" data-showall="false" data-slideinterval="5000" data-showtimer="true" data-timerposition="bottom" data-timerheight="2" data-timercolor="#dc572e" data-timeropacity="1" data-navarrowspos="inside" data-closepos="outside" data-enteranimation="" data-exitanimation="" data-showplaybutton="false" data-alwaysshownavarrows="false" data-bordersize="8" data-showtitleprefix="false" data-responsive="true" data-fullscreenmode="false" data-fullscreentextoutside="true" data-closeonoverlay="true" data-videohidecontrols="false" data-mutevideo="false" data-nativehtml5controls="false" data-enableclick="false" data-enablespacekey="false" data-initvimeo="true" data-inityoutube="true" data-titlestyle="bottom" data-imagepercentage="75" data-enabletouchswipe="true" data-supportdynamiccontent="false" data-autoplay="true" data-html5player="true" data-overlaybgcolor="#000" data-overlayopacity="0.8" data-defaultvideovolume="1" data-bgcolor="#FFF" data-borderradius="0" data-thumbwidth="96" data-thumbheight="72" data-thumbtopmargin="12" data-thumbbottommargin="12" data-barheight="64" data-showtitle="true" data-titleprefix="%NUM / %TOTAL" data-titlebottomcss="color:#333; font-size:14px; font-family:Armata,sans-serif,Arial; overflow:hidden; text-align:left;" data-showdescription="true" data-descriptionbottomcss="color:#333; font-size:12px; font-family:Arial,Helvetica,sans-serif; overflow:hidden; text-align:left; margin:4px 0px 0px; padding: 0px;" data-titleinsidecss="color:#fff; font-size:16px; font-family:Arial,Helvetica,sans-serif; overflow:hidden; text-align:left;" data-descriptioninsidecss="color:#fff; font-size:12px; font-family:Arial,Helvetica,sans-serif; overflow:hidden; text-align:left; margin:4px 0px 0px; padding: 0px;" data-titleoutsidecss="color:#fff; font-size:18px; font-family:Arial,Helvetica,sans-serif; overflow:hidden; text-align:center; margin: 8px;" data-descriptionoutsidecss="color:#fff; font-size:14px; font-family:Arial,Helvetica,sans-serif; overflow:hidden; text-align:center; margin:8px; padding: 0px;" data-videobgcolor="#000" data-html5videoposter="" data-responsivebarheight="false" data-smallscreenheight="415" data-barheightonsmallheight="64" data-notkeepratioonsmallheight="false" data-showsocial="false" data-socialposition="position:absolute;top:100%;right:0;" data-socialpositionsmallscreen="position:absolute;top:100%;right:0;left:0;" data-socialdirection="horizontal" data-socialbuttonsize="32" data-socialbuttonfontsize="18" data-socialrotateeffect="true" data-showemail="false" data-showfacebook="true" data-showtwitter="true" data-showpinterest="true" data-showdownload="false" data-showcopylink="false" data-bordertopmargin="48" data-shownavigation="true" data-navbgcolor="rgba(0,0,0,0.2)" data-shownavcontrol="true" data-hidenavdefault="false" data-hidenavigationonmobile="false" data-hidenavigationonipad="false" data-ga4account="" data-googleanalyticsaccount="" style="display:none;"></div><div class="wonderplugin-engine"><a href="http://www.wonderplugin.com/wordpress-lightbox/" title="WordPress Lightbox">WordPress Lightbox</a></div>			<script>
+				( () => {
+					const lazyloadRunObserver = () => {
+						const lazyloadBackgrounds = document.querySelectorAll( `.e-con.e-parent:not(.e-lazyloaded)` );
+						const lazyloadBackgroundObserver = new IntersectionObserver( ( entries ) => {
+							entries.forEach( ( entry ) => {
+								if ( entry.isIntersecting ) {
+									let lazyloadBackground = entry.target;
+									if( lazyloadBackground ) {
+										lazyloadBackground.classList.add( 'e-lazyloaded' );
+									}
+									lazyloadBackgroundObserver.unobserve( entry.target );
+								}
+							});
+						}, { rootMargin: '200px 0px 200px 0px' } );
+						lazyloadBackgrounds.forEach( ( lazyloadBackground ) => {
+							lazyloadBackgroundObserver.observe( lazyloadBackground );
+						} );
+					};
+					const events = [
+						'DOMContentLoaded',
+						'elementor/lazyload/observe',
+					];
+					events.forEach( ( event ) => {
+						document.addEventListener( event, lazyloadRunObserver );
+					} );
+				} )();
+			</script>
+			<script id="eio-lazy-load-js-before">
+const eio_lazy_vars = {"bg_min_dpr":1.1000000000000001,"exactdn_domain":"","safe_paths":["\/wp-content\/plugins","\/wp-content\/themes","\/wp-includes\/"],"safe_domains":["freebsdfoundation.org","www.freebsdfoundation.org"],"skip_autoscale":0,"threshold":0,"use_dpr":1};Object.freeze(eio_lazy_vars);
+//# sourceURL=eio-lazy-load-js-before
+</script>
+<script async data-wp-strategy="async" id="eio-lazy-load-js" src="https://freebsdfoundation.org/wp-content/plugins/ewww-image-optimizer/includes/lazysizes.min.js?ver=892"></script>
+<script id="jquery-slick-js" src="https://freebsdfoundation.org/wp-content/plugins/freebsd-elementor/lib/slick/slick.min.js?ver=1.8.1"></script>
+<script id="freebsd-elementor-sliders-js" src="https://freebsdfoundation.org/wp-content/plugins/freebsd-elementor/js/freebsd-elementor-sliders.js?ver=e1ae639f15aff65ba599f8ce0cbf2b6d"></script>
+<script id="wp-hooks-js" src="https://freebsdfoundation.org/wp-includes/js/dist/hooks.min.js?ver=7496969728ca0f95732d"></script>
+<script id="wp-i18n-js" src="https://freebsdfoundation.org/wp-includes/js/dist/i18n.min.js?ver=781d11515ad3d91786ec"></script>
+<script id="wp-i18n-js-after">
+wp.i18n.setLocaleData( { 'text direction\u0004ltr': [ 'ltr' ] } );
+//# sourceURL=wp-i18n-js-after
+</script>
+<script id="swv-js" src="https://freebsdfoundation.org/wp-content/plugins/contact-form-7/includes/swv/js/index.js?ver=6.1.4"></script>
+<script id="contact-form-7-js-before">
+var wpcf7 = {
+    "api": {
+        "root": "https:\/\/freebsdfoundation.org\/wp-json\/",
+        "namespace": "contact-form-7\/v1"
+    }
+};
+//# sourceURL=contact-form-7-js-before
+</script>
+<script id="contact-form-7-js" src="https://freebsdfoundation.org/wp-content/plugins/contact-form-7/includes/js/index.js?ver=6.1.4"></script>
+<script id="wpcf7-field-group-script-js" src="https://freebsdfoundation.org/wp-content/plugins/cf7-repeatable-fields/dist/scripts.js?ver=2.0.2"></script>
+<script id="wpfront-scroll-top-js-extra">
+var wpfront_scroll_top_data = {"data":{"css":"#wpfront-scroll-top-container{display:none;position:fixed;cursor:pointer;z-index:9999;opacity:0}#wpfront-scroll-top-container div.text-holder{padding:3px 10px;border-radius:3px;-webkit-border-radius:3px;-webkit-box-shadow:4px 4px 5px 0 rgba(50,50,50,.5);-moz-box-shadow:4px 4px 5px 0 rgba(50,50,50,.5);box-shadow:4px 4px 5px 0 rgba(50,50,50,.5)}#wpfront-scroll-top-container a{outline-style:none;box-shadow:none;text-decoration:none}            @media screen and (max-width: 640px) {\n                #wpfront-scroll-top-container {\n                    visibility: hidden;\n                }\n            }\n                        @media screen and (max-device-width: 640px) {\n                #wpfront-scroll-top-container {\n                    visibility: hidden;\n                }\n            }\n            #wpfront-scroll-top-container {right: 20px;bottom: 20px;}        #wpfront-scroll-top-container img {\n            width: auto;\n            height: auto;\n        }\n        ","html":"\u003Cdiv id=\"wpfront-scroll-top-container\"\u003E\u003Cimg src=\"https://freebsdfoundation.org/wp-content/plugins/wpfront-scroll-top/images/icons/1.png\" alt=\"\" title=\"\" /\u003E\u003C/div\u003E","data":{"hide_iframe":true,"button_fade_duration":200,"auto_hide":true,"auto_hide_after":2,"scroll_offset":100,"button_opacity":0.80000000000000004,"button_action":"top","button_action_element_selector":"","button_action_container_selector":"html, body","button_action_element_offset":"0","scroll_duration":400}}};
+//# sourceURL=wpfront-scroll-top-js-extra
+</script>
+<script id="wpfront-scroll-top-js" src="https://freebsdfoundation.org/wp-content/plugins/wpfront-scroll-top/js/wpfront-scroll-top.min.js?ver=2.2.10081"></script>
+<script id="google-recaptcha-js" src="https://www.google.com/recaptcha/api.js?render=6LeilLkUAAAAAL2s75eiu-4PCM1bFyGqzGePZcgq&#038;ver=3.0"></script>
+<script id="wp-polyfill-js" src="https://freebsdfoundation.org/wp-includes/js/dist/vendor/wp-polyfill.min.js?ver=3.15.0"></script>
+<script id="wpcf7-recaptcha-js-before">
+var wpcf7_recaptcha = {
+    "sitekey": "6LeilLkUAAAAAL2s75eiu-4PCM1bFyGqzGePZcgq",
+    "actions": {
+        "homepage": "homepage",
+        "contactform": "contactform"
+    }
+};
+//# sourceURL=wpcf7-recaptcha-js-before
+</script>
+<script id="wpcf7-recaptcha-js" src="https://freebsdfoundation.org/wp-content/plugins/contact-form-7/modules/recaptcha/index.js?ver=6.1.4"></script>
+<script id="wp-emoji-settings" type="application/json">
+{"baseUrl":"https://s.w.org/images/core/emoji/17.0.2/72x72/","ext":".png","svgUrl":"https://s.w.org/images/core/emoji/17.0.2/svg/","svgExt":".svg","source":{"concatemoji":"https://freebsdfoundation.org/wp-includes/js/wp-emoji-release.min.js?ver=e1ae639f15aff65ba599f8ce0cbf2b6d"}}
+</script>
+<script type="module">
+/*! This file is auto-generated */
+const a=JSON.parse(document.getElementById("wp-emoji-settings").textContent),o=(window._wpemojiSettings=a,"wpEmojiSettingsSupports"),s=["flag","emoji"];function i(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(o,JSON.stringify(t))}catch(e){}}function c(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0);const a=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);return t.every((e,t)=>e===a[t])}function p(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var n=e.getImageData(16,16,1,1);for(let e=0;e<n.data.length;e++)if(0!==n.data[e])return!1;return!0}function u(e,t,n,a){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!a(e,"\ud83e\u1fac8")}return!1}function f(e,t,n,a){let r;const o=(r="undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):document.createElement("canvas")).getContext("2d",{willReadFrequently:!0}),s=(o.textBaseline="top",o.font="600 32px Arial",{});return e.forEach(e=>{s[e]=t(o,e,n,a)}),s}function r(e){var t=document.createElement("script");t.src=e,t.defer=!0,document.head.appendChild(t)}a.supports={everything:!0,everythingExceptFlag:!0},new Promise(t=>{let n=function(){try{var e=JSON.parse(sessionStorage.getItem(o));if("object"==typeof e&&"number"==typeof e.timestamp&&(new Date).valueOf()<e.timestamp+604800&&"object"==typeof e.supportTests)return e.supportTests}catch(e){}return null}();if(!n){if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&URL.createObjectURL&&"undefined"!=typeof Blob)try{var e="postMessage("+f.toString()+"("+[JSON.stringify(s),u.toString(),c.toString(),p.toString()].join(",")+"));",a=new Blob([e],{type:"text/javascript"});const r=new Worker(URL.createObjectURL(a),{name:"wpTestEmojiSupports"});return void(r.onmessage=e=>{i(n=e.data),r.terminate(),t(n)})}catch(e){}i(n=f(s,u,c,p))}t(n)}).then(e=>{for(const n in e)a.supports[n]=e[n],a.supports.everything=a.supports.everything&&a.supports[n],"flag"!==n&&(a.supports.everythingExceptFlag=a.supports.everythingExceptFlag&&a.supports[n]);var t;a.supports.everythingExceptFlag=a.supports.everythingExceptFlag&&!a.supports.flag,a.supports.everything||((t=a.source||{}).concatemoji?r(t.concatemoji):t.wpemoji&&t.twemoji&&(r(t.twemoji),r(t.wpemoji)))});
+//# sourceURL=https://freebsdfoundation.org/wp-includes/js/wp-emoji-loader.min.js
+</script>
+    </div><!-- #page -->
+  </body>
+</html><!-- WP Fastest Cache file was created in 0.218 seconds, on December 12, 2026 @ 12:40 am -->

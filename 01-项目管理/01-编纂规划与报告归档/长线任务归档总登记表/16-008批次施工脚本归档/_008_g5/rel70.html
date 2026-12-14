@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="  ">
+  <meta name="keywords" content="">
+  <meta name="copyright" content="1995-2026 The FreeBSD Project">
+  <link rel="canonical" href="https://www.freebsd.org/releases/7.0R/relnotes/">
+
+  <title>
+    FreeBSD 7.0-RELEASE Release Notes |
+    The FreeBSD Project
+  </title>
+
+  <meta name="theme-color" content="#790000">
+  <meta name="color-scheme" content="light dark">
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link rel="stylesheet" href="/styles/main.min.min.b647a07a0367cf873f0f0a2aca45a50679f686c5467831d3d7e408870882872f.css" integrity="sha256-tkegegNnz4c/DwoqykWlBnn2hsVGeDHT1&#43;QIhwiChy8=">
+  <link rel="stylesheet" href="/css/font-awesome-min.css">
+
+  <meta property="og:title" content=" FreeBSD 7.0-RELEASE Release Notes ">
+  <meta property="og:description" content="  ">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://www.freebsd.org/images/og-image.png">
+  <meta property="og:image:alt" content="FreeBSD Logo">
+  <meta property="og:locale" content="en">
+  <meta property="og:url" content="https://www.freebsd.org/releases/7.0R/relnotes/">
+  <meta property="og:site_name" content="The FreeBSD Project">
+  <script type="application/ld+json">
+    {
+      "@context": "http://schema.org",
+      "@type": "Article",
+      "url": "https:\/\/www.freebsd.org\/releases\/7.0R\/relnotes\/",
+      "name": "The FreeBSD Project",
+      "headline": "The FreeBSD Project",
+      "description": ""
+    }
+  </script>
+  
+  <script defer src="/js/theme-chooser.min.min.c7896fb003663599d8b18c0d279bf34eedb4b808d26b809d2ecc121ec830faec.js" integrity="sha256-x4lvsANmNZnYsYwNJ5vzTu20uAjSa4CdLswSHsgw&#43;uw="></script>
+    <script async src="https://plausible.io/js/pa-QLSHWxEIso-L-cKLRNOUO.js" ></script>
+    <script>
+      ((window.plausible =
+        window.plausible ||
+        function () {
+          (plausible.q = plausible.q || []).push(arguments);
+        }),
+        (plausible.init =
+          plausible.init ||
+          function (i) {
+            plausible.o = i || {};
+          }));
+      plausible.init();
+    </script></head>
+
+  <body>
+    <input type="checkbox" class="theme-switch" id="theme-switch">
+    <div id="page">
+      
+<header>
+  <div class="header-container">
+    <div class="logo-menu-bars-container">
+      <a href="/" class="logo">
+        <img src="/images/FreeBSD-monochromatic.svg" width="160" height="50" alt="FreeBSD logo">
+      </a>
+      <label class="menu-bars" for="menu-bars">
+        <span class="menu-bars-icon" aria-hidden="true"></span>
+      </label>
+    </div>
+    <input id="menu-bars" type="checkbox">
+    <nav>
+      <ul class="menu">
+        <li class="menu-item">
+          <input id="header-about-title" type="checkbox">
+          <label class="menu-item-description" for="header-about-title">
+            About
+            <i class="fa fa-angle-down fa-lg" aria-hidden="true"></i>
+          </label>
+          <ul class="sub-menu">
+            <li class="title">
+              <a href="/about">About</a>
+            </li>
+            <li>
+              <a href="/projects/newbies">Introduction</a>
+            </li>
+            <li>
+              <a href="/features">Features</a>
+            </li>
+            <li>
+              <a href="/privacy">Privacy Policy</a>
+            </li>
+            <li>
+              <a href="/projects">Projects</a>
+            </li>
+          </ul>
+        </li>
+        <li class="menu-item">
+          <input id="header-download-title" type="checkbox">
+          <label class="menu-item-description" for="header-download-title">
+            Get FreeBSD
+            <i class="fa fa-angle-down fa-lg" aria-hidden="true"></i>
+          </label>
+          <ul class="sub-menu">
+            <li class="title">
+              <a href="/where">Get FreeBSD</a>
+            </li>
+            <li>
+              <a href="/releases">Release Information</a>
+            </li>
+            <li>
+              <a href="/releng">Release Engineering</a>
+            </li>
+            <li>
+              <a href=/ports>Ported Applications</a>
+            </li>
+          </ul>
+        </li>
+        <li class="menu-item">
+          <input id="header-documentation-title" type="checkbox">
+          <label class="menu-item-description" for="header-documentation-title">
+            Documentation
+            <i class="fa fa-angle-down fa-lg" aria-hidden="true"></i>
+          </label>
+          <ul class="sub-menu">
+            <li class="title">
+              <a href="https://docs.FreeBSD.org/en/">Documentation</a>
+            </li>
+            <li>
+              <a href="https://docs.FreeBSD.org/en/books/handbook/">Handbook</a>
+            </li>
+            <li>
+              <a href="https://docs.FreeBSD.org/en/books/faq/">FAQ</a>
+            </li>
+            <li>
+              <a href="https://docs.FreeBSD.org/en/books/porters-handbook/">Porter&#39;s Handbook</a>
+            </li>
+            <li>
+              <a href="https://docs.FreeBSD.org/en/books/fdp-primer">Documentation Project Primer</a>
+            </li>
+            <li>
+              <a href="https://man.FreeBSD.org">Manual pages</a>
+            </li>
+            <li>
+              <a href="https://papers.FreeBSD.org">Presentations and papers</a>
+            </li>
+            <li>
+              <a href="https://docs.FreeBSD.org/en/books">Books</a>
+            </li>
+            <li>
+              <a href="https://docs.FreeBSD.org/en/articles">Articles</a>
+            </li>
+          </ul>
+        </li>
+        <li class="menu-item">
+          <input id="header-community-title" type="checkbox">
+          <label class="menu-item-description" for="header-community-title">
+            Community
+            <i class="fa fa-angle-down fa-lg" aria-hidden="true"></i>
+          </label>
+          <ul class="sub-menu">
+            <li class="title">
+              <a href="/community">Community</a>
+            </li>
+            <li>
+              <a href="/community/mailinglists">Mailing lists</a>
+            </li>
+            <li>
+              <a href="https://forums.FreeBSD.org">Forums</a>
+            </li>
+            <li>
+              <a href="/usergroups">User Groups</a>
+            </li>
+            <li>
+              <a href="/events">Events</a>
+            </li>
+            <li>
+              <a href="https://freebsdfoundation.org/our-work/journal/">FreeBSD Journal</a>
+            </li>
+          </ul>
+        </li>
+        <li class="menu-item">
+          <input id="header-developers-title" type="checkbox">
+          <label class="menu-item-description" for="header-developers-title">
+            Developers
+            <i class="fa fa-angle-down fa-lg" aria-hidden="true"></i>
+          </label>
+          <ul class="sub-menu">
+            <li class="title">
+              <a href="/projects">Developers</a>
+            </li>
+            <li>
+              <a href="https://wiki.FreeBSD.org/IdeasPage">Project Ideas</a>
+            </li>
+            <li>
+              <a href="https://cgit.FreeBSD.org">Git Repository</a>
+            </li>
+            <li>
+              <a href="https://github.com/freebsd">GitHub Mirror</a>
+            </li>
+            <li>
+              <a href="https://reviews.FreeBSD.org">Code Review (Phabricator)</a>
+            </li>
+            <li>
+              <a href="https://wiki.FreeBSD.org">Wiki</a>
+            </li>
+            <li>
+              <a href="https://ci.FreeBSD.org">Continuous Integration Service</a>
+            </li>
+          </ul>
+        </li>
+        <li class="menu-item">
+          <input id="header-support-title" type="checkbox">
+          <label class="menu-item-description" for="header-support-title">
+            Support
+            <i class="fa fa-angle-down fa-lg" aria-hidden="true"></i>
+          </label>
+          <ul class="sub-menu">
+            <li class="title">
+              <a href="/support">Support</a>
+            </li>
+            <li>
+              <a href="/commercial">Vendors</a>
+            </li>
+            <li>
+              <a href="/security">Security Information</a>
+            </li>
+            <li>
+              <a href="https://bugs.FreeBSD.org/search/">Bug Reports</a>
+            </li>
+            <li>
+              <a href="/support">Submitting Bug Reports</a>
+            </li>
+            <li>
+              <a href="/support/webresources">Web Resources</a>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+    <div class="search-donate-container">
+      
+      <form
+        class="search"
+        method="get"
+        id="search-header-form"
+        action="https://duckduckgo.com"
+        name="search-header-form"
+        onsubmit="document.getElementById('words').value+=' site:FreeBSD.org'">
+        <input type="hidden" name="DB" value="en">
+        <input type="hidden" name="ka" value="v">
+        <input type="hidden" name="kt" value="v">
+        <input type="hidden" name="kh" value="1">
+        <input type="hidden" name="kj" value="r2">
+        <input
+          id="words"
+          name="q"
+          type="text"
+          size="20"
+          maxlength="25"
+          onfocus="if( this.value==this.defaultValue ) this.value='';"
+          value=""
+          placeholder="">
+        <button>
+          <i class="fa fa-search" aria-hidden="true"></i>
+        </button>
+      </form>
+      <details class="i18n">
+        <summary class="lang-toggle">
+          <img src="/images/language.png" class="language-image" alt="">
+        </summary>
+        <ul class="lang-dropdown">
+          <li>
+            <a href="/" class="current-lang" aria-current="page">English</a>
+          </li>
+          
+        </ul>
+      </details>
+      <div class="donate">
+	<a href="/donations" class="column-element">
+          <span class="heart">❤️</span>
+          Donate
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+      <main>
+        
+<div id="content">
+  <aside id="sidewrap">
+    <div id="sidenav">
+      
+
+<ul>
+  <li><a href=/where></a></li>
+  <li>
+    <a href=/releases>Release Information</a>
+    <ul>
+      <li>Production Release: <a href=https://www.FreeBSD.org/releases/15.1R/announce/>15.1</a></li>
+      <li>Legacy Release: <a href=https://www.FreeBSD.org/releases/15.0R/announce/>15.0</a></li>
+      <li>Legacy Release: <a href=https://www.FreeBSD.org/releases/14.5R/announce/>14.5</a></li>
+      <li>Legacy Release: <a href=https://www.FreeBSD.org/releases/14.4R/announce/>14.4</a></li>
+    </ul>
+  </li>
+  <li>
+    <a href=/snapshots>Snapshot Releases</a>
+      <ul>
+        
+        
+        <li>Upcoming Release: <a href=https://www.FreeBSD.org/releases/14.6R/schedule/>14.6</a></li>
+        
+        
+        
+        <li>Upcoming Release: <a href=https://www.FreeBSD.org/releases/15.2R/schedule/>15.2</a></li>
+        
+        
+        
+      </ul>
+  </li>
+</ul>
+
+
+    </div>
+  </aside>
+
+  <div id="contentwrap">
+    <h1>FreeBSD 7.0-RELEASE Release Notes</h1>
+    <h3 class="CORPAUTHOR">The FreeBSD Project</h3>
+
+<p class="COPYRIGHT">Copyright © 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007,
+2008 The FreeBSD Documentation Project</p>
+
+<p class="PUBDATE">$FreeBSD: src/release/doc/en_US.ISO8859-1/relnotes/article.sgml,v
+1.1068.2.20.2.3 2008/02/16 16:03:48 bmah Exp $<br/>
+</p>
+
+<div class="LEGALNOTICE"><a id="TRADEMARKS" name="TRADEMARKS"></a>
+<p>FreeBSD is a registered trademark of the FreeBSD Foundation.</p>
+
+<p>IBM, AIX, EtherJet, Netfinity, OS/2, PowerPC, PS/2, S/390, and ThinkPad are trademarks
+of International Business Machines Corporation in the United States, other countries, or
+both.</p>
+
+<p>IEEE, POSIX, and 802 are registered trademarks of Institute of Electrical and
+Electronics Engineers, Inc. in the United States.</p>
+
+<p>Intel, Celeron, EtherExpress, i386, i486, Itanium, Pentium, and Xeon are trademarks or
+registered trademarks of Intel Corporation or its subsidiaries in the United States and
+other countries.</p>
+
+<p>Sparc, Sparc64, SPARCEngine, and UltraSPARC are trademarks of SPARC International, Inc
+in the United States and other countries. Products bearing SPARC trademarks are based
+upon architecture developed by Sun Microsystems, Inc.</p>
+
+<p>Many of the designations used by manufacturers and sellers to distinguish their
+products are claimed as trademarks. Where those designations appear in this document, and
+the FreeBSD Project was aware of the trademark claim, the designations have been followed
+by the “™” or the “®” symbol.</p>
+</div>
+
+<div>
+<div class="ABSTRACT"><a id="AEN26" name="AEN26"></a>
+<p>The release notes for FreeBSD 7.0-RELEASE contain a summary of the changes made to the
+FreeBSD base system on the 7-STABLE development line. This document lists applicable
+security advisories that were issued since the last release, as well as significant
+changes to the FreeBSD kernel and userland. Some brief remarks on upgrading are also
+presented.</p>
+</div>
+</div>
+
+<hr/>
+
+
+<div class="TOC">
+<dl>
+<dt><b>Table of Contents</b></dt>
+
+<dt>1 <a href="#INTRO">Introduction</a></dt>
+
+<dt>2 <a href="#NEW">What&#39;s New</a></dt>
+
+<dd>
+<dl>
+<dt>2.1 <a href="#SECURITY">Security Advisories</a></dt>
+
+<dt>2.2 <a href="#KERNEL">Kernel Changes</a></dt>
+
+<dd>
+<dl>
+<dt>2.2.1 <a href="#BOOT">Boot Loader Changes</a></dt>
+
+<dt>2.2.2 <a href="#PROC">Hardware Support</a></dt>
+
+<dt>2.2.3 <a href="#NET-PROTO">Network Protocols</a></dt>
+
+<dt>2.2.4 <a href="#DISKS">Disks and Storage</a></dt>
+
+<dt>2.2.5 <a href="#FS">File Systems</a></dt>
+</dl>
+</dd>
+
+<dt>2.3 <a href="#USERLAND">Userland Changes</a></dt>
+
+<dd>
+<dl>
+<dt>2.3.1 <a href="#RC-SCRIPTS"><tt class="FILENAME">/etc/rc.d</tt> Scripts</a></dt>
+</dl>
+</dd>
+
+<dt>2.4 <a href="#CONTRIB">Contributed Software</a></dt>
+
+<dt>2.5 <a href="#PORTS">Ports/Packages Collection Infrastructure</a></dt>
+
+<dt>2.6 <a href="#RELENG">Release Engineering and Integration</a></dt>
+
+<dt>2.7 <a href="#DOC">Documentation</a></dt>
+</dl>
+</dd>
+
+<dt>3 <a href="#UPGRADE">Upgrading from previous releases of FreeBSD</a></dt>
+</dl>
+</div>
+
+<div class="SECT1">
+<h2 class="SECT1"><a id="INTRO" name="INTRO">1 Introduction</a></h2>
+
+<p>This document contains the release notes for FreeBSD 7.0-RELEASE. It describes
+recently added, changed, or deleted features of FreeBSD. It also provides some notes on
+upgrading from previous versions of FreeBSD.</p>
+
+<p>This distribution of FreeBSD 7.0-RELEASE is a snapshot distribution. It can be found
+at <a href="http://www.FreeBSD.org/snapshots/" target="_top">http://www.FreeBSD.org/snapshots/</a> or any of its mirrors. More
+information on obtaining this (or other) snapshot distributions of FreeBSD can be found
+in the <a href="http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/mirrors.html" target="_top">“Obtaining FreeBSD” appendix</a> to the <a href="http://www.FreeBSD.org/doc/en_US.ISO8859-1/books/handbook/" target="_top">FreeBSD
+Handbook</a>.</p>
+
+<p>All users are encouraged to consult the release errata before installing FreeBSD. The
+errata document is updated with “late-breaking” information discovered late
+in the release cycle or after the release. Typically, it contains information on known
+bugs, security advisories, and corrections to documentation. An up-to-date copy of the
+errata for FreeBSD 7.0-RELEASE can be found on the FreeBSD Web site.</p>
+</div>
+
+<div class="SECT1">
+<hr/>
+<h2 class="SECT1"><a id="NEW" name="NEW">2 What&#39;s New</a></h2>
+
+<p>This section describes the most user-visible new or changed features in FreeBSD since
+6.0-RELEASE. In general, changes described here are unique to the 7-STABLE branch unless
+specifically marked as [MERGED] features.</p>
+
+<p>Typical release note items document recent security advisories issued after
+6.0-RELEASE, new drivers or hardware support, new commands or options, major bug fixes,
+or contributed software upgrades. They may also list changes to major ports/packages or
+release engineering practices. Clearly the release notes cannot list every single change
+made to FreeBSD between releases; this document focuses primarily on security advisories,
+user-visible changes, and major architectural improvements.</p>
+
+<div class="SECT2">
+<hr/>
+<h3 class="SECT2"><a id="SECURITY" name="SECURITY">2.1 Security Advisories</a></h3>
+
+<p>Two remote denials of service in BIND (one involving DNSSEC and one involving
+recursive DNS queries) have been fixed. For more information, see security advisory <a href="http://security.FreeBSD.org/advisories/FreeBSD-SA-07:02.bind.asc" target="_top">FreeBSD-SA-07:02.bind</a>. [MERGED]</p>
+
+<p>Processing of IPv6 type 0 Routing Headers is now controlled by the <code class="VARNAME">net.inet6.ip6.rthdr0_allowed</code> sysctl variable, which defaults to
+<tt class="LITERAL">0</tt> (off). For more information, see security advisory <a href="http://security.FreeBSD.org/advisories/FreeBSD-SA-07:03.ipv6.asc" target="_top">FreeBSD-SA-07:03.ipv6</a>. [MERGED]</p>
+
+<p>A potential heap overflow in the <a href="http://www.FreeBSD.org/cgi/man.cgi?query=file&amp;sektion=1&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">file</span>(1)</span></a> utility
+(and the <a href="http://www.FreeBSD.org/cgi/man.cgi?query=libmagic&amp;sektion=3&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">libmagic</span>(3)</span></a>
+library on which it relies) has been fixed. More details can be found in security
+advisory <a href="http://security.FreeBSD.org/advisories/FreeBSD-SA-07:04.file.asc" target="_top">FreeBSD-SA-07:04.file</a>. [MERGED]</p>
+
+<p>Problems with <a href="http://www.FreeBSD.org/cgi/man.cgi?query=libarchive&amp;sektion=3&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">libarchive</span>(3)</span></a>
+and <a href="http://www.FreeBSD.org/cgi/man.cgi?query=tar&amp;sektion=1&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">tar</span>(1)</span></a> handling
+corrupted <a href="http://www.FreeBSD.org/cgi/man.cgi?query=tar&amp;sektion=5&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">tar</span>(5)</span></a> archive
+files have been fixed. More details can be found in security advisory <a href="http://security.FreeBSD.org/advisories/FreeBSD-SA-07:05.libarchive.asc" target="_top">FreeBSD-SA-07:05.libarchive</a>. [MERGED]</p>
+
+<p>A buffer overflow in <a href="http://www.FreeBSD.org/cgi/man.cgi?query=tcpdump&amp;sektion=1&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">tcpdump</span>(1)</span></a> has
+been corrected. More information can be found in security advisory <a href="http://security.FreeBSD.org/advisories/FreeBSD-SA-07:06.tcpdump.asc" target="_top">FreeBSD-SA-07:06.tcpdump</a>. [MERGED]</p>
+
+<p>A bug in <a href="http://www.FreeBSD.org/cgi/man.cgi?query=named&amp;sektion=8&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">named</span>(8)</span></a>, which
+could result in an attacker being able to poison a resolver&#39;s DNS cache, has been fixed.
+More details are included in security advisory <a href="http://security.FreeBSD.org/advisories/FreeBSD-SA-07:07.bind.asc" target="_top">FreeBSD-SA-07:07.bind</a>. [MERGED]</p>
+
+<p>A buffer overflow in OpenSSL (fixed incorrectly in a previously security patch) has
+been corrected. More details can be found in security advisory <a href="http://security.FreeBSD.org/advisories/FreeBSD-SA-07:08.openssl.asc" target="_top">FreeBSD-SA-07:08.openssl</a>. [MERGED]</p>
+
+<p>An flaw that could lead to the disclosure of previously-generated <a href="http://www.FreeBSD.org/cgi/man.cgi?query=random&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">random</span>(4)</span></a> data
+has been corrected. Information regarding this issue can be found in security advisory <a href="http://security.FreeBSD.org/advisories/FreeBSD-SA-07:09.random.asc" target="_top">FreeBSD-SA-07:09.random</a>. [MERGED]</p>
+
+<p>Information disclosure issues found in <a href="http://www.FreeBSD.org/cgi/man.cgi?query=openpty&amp;sektion=3&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">openpty</span>(3)</span></a> and
+<a href="http://www.FreeBSD.org/cgi/man.cgi?query=ptsname&amp;sektion=3&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">ptsname</span>(3)</span></a> have
+been corrected. Information regarding this issue can be found in security advisory <a href="http://security.FreeBSD.org/advisories/FreeBSD-SA-08:01.pty.asc" target="_top">FreeBSD-SA-08:01.pty</a>. [MERGED]</p>
+
+<p>A programming error in the <a href="http://www.FreeBSD.org/cgi/man.cgi?query=inet_network&amp;sektion=3&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">inet_network</span>(3)</span></a>
+Internet address manipulation function that could lead to overwriting a region of memory
+with user defined data has been corrected. Information regarding this issue can be found
+in security advisory <a href="http://security.FreeBSD.org/advisories/FreeBSD-SA-08:02.libc.asc" target="_top">FreeBSD-SA-08:02.libc</a>. [MERGED]</p>
+
+<p>An error that could allow <a href="http://www.FreeBSD.org/cgi/man.cgi?query=sendfile&amp;sektion=2&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">sendfile</span>(2)</span></a> to
+inappropriately access the contents of a file has been fixed. For more information, see
+security advisory <a href="http://security.FreeBSD.org/advisories/FreeBSD-SA-08:03.sendfile.asc" target="_top">FreeBSD-SA-08:03.sendfile</a>. [MERGED]</p>
+
+<p>&#13;</p>
+</div>
+
+<div class="SECT2">
+<hr/>
+<h3 class="SECT2"><a id="KERNEL" name="KERNEL">2.2 Kernel Changes</a></h3>
+
+<p><a href="http://www.FreeBSD.org/cgi/man.cgi?query=acpi&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">acpi</span>(4)</span></a> now has
+support for the HPET time counter. [MERGED]</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=acpi_ibm&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">acpi_ibm</span>(4)</span></a>
+driver now supports setting the fan control mode to manual or automatic, and adjusting
+the fan speed if the fan control mode is manual. To enable manual control of the fan
+speed, the sysctl variable <code class="VARNAME">dev.acpi_ibm.<tt class="REPLACEABLE"><i>0</i></tt>.fan</code> needs to be set to zero (manual). This
+should only be used with extreme precaution, as disabling automatic fan control might
+overheat the hardware and lead to permanent damage.</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=apm&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">apm</span>(4)</span></a>
+suspend/resume support has been improved.</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=cpufreq&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">cpufreq</span>(4)</span></a> CPU
+frequency control framework is now enabled in the <tt class="FILENAME">GENERIC</tt>
+kernel.</p>
+
+<p>Support for the Camellia block cipher has been added to the FreeBSD kernel. It can now
+be specified as a cipher in <a href="http://www.FreeBSD.org/cgi/man.cgi?query=ipsec&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">ipsec</span>(4)</span></a> and <a href="http://www.FreeBSD.org/cgi/man.cgi?query=geli&amp;sektion=8&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">geli</span>(8)</span></a>. More
+information on Camellia can be found in RFC 4132.</p>
+
+<p>The <tt class="LITERAL">options COMPAT_43</tt> kernel configuration option has been
+deemed unnecessary and has been removed from <tt class="FILENAME">GENERIC</tt> and
+related kernel configurations. This change may result in a small performance increase for
+some workloads.</p>
+
+<p>The dumb console driver (<a href="http://www.FreeBSD.org/cgi/man.cgi?query=dcons&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">dcons</span>(4)</span></a>) is now
+enabled in the <tt class="FILENAME">GENERIC</tt> kernel.</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=ddb&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">ddb</span>(4)</span></a> debugger
+now provides the <tt class="LITERAL">show sleepq</tt> command. This takes a wait channel
+as an argument and looks for a sleep queue associated with that wait channel.</p>
+
+<p>A bug in file descriptor handling such that a simple <tt class="LITERAL">close(0);
+dup(fd)</tt> sequence does not return descriptor <tt class="LITERAL">0</tt> in some
+cases, has been fixed.</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=gdb&amp;sektion=1&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">gdb</span>(1)</span></a> remote
+debugging interface now supports copying console messages to a remote debugger instance.
+To enable this, set <tt class="LITERAL">debug.gdbcons=&#34;1&#34;</tt> in <tt class="FILENAME">loader.conf</tt>, enter <tt class="LITERAL">boot -d; gdb; step</tt> from
+the loader prompt, then attach <a href="http://www.FreeBSD.org/cgi/man.cgi?query=gdb&amp;sektion=1&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">gdb</span>(1)</span></a> from a
+remote machine. The sysctl variable <code class="VARNAME">debug.gdbcons</code> can be
+used to turn on/off this functionality.</p>
+
+<p><a href="http://www.FreeBSD.org/cgi/man.cgi?query=hwpmc&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">hwpmc</span>(4)</span></a> and <a href="http://www.FreeBSD.org/cgi/man.cgi?query=pmcstat&amp;sektion=8&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">pmcstat</span>(8)</span></a> now
+support profiling of dynamically loaded kernel modules and shared objects loaded with <a href="http://www.FreeBSD.org/cgi/man.cgi?query=dlopen&amp;sektion=3&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">dlopen</span>(3)</span></a>.</p>
+
+<p>A new <code class="VARNAME">kern.hostuuid</code> sysctl variable has been added to
+hold a host&#39;s Universally Unique Identifier (UUID). This UUID is computed or generated by
+a new <tt class="FILENAME">rc.d/hostid</tt> startup script and, where possible, is saved
+to disk to be persistent across reboots.</p>
+
+<p>The <code class="OPTION">INCLUDE_CONFIG_FILE</code> kernel configuration option has
+been improved. The full configuration of a running kernel can now be obtained via <tt class="COMMAND">sysctl -b kern.conftxt</tt>. It can also be extracted from a kernel file
+via <tt class="COMMAND">config -x kernelfile</tt>. To preserve the literal kernel
+configuration with all the comments included, the <code class="OPTION">-C</code> option
+of <a href="http://www.FreeBSD.org/cgi/man.cgi?query=config&amp;sektion=8&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">config</span>(8)</span></a> can be
+used.</p>
+
+<p>Support for Kernel Scheduled Entities (KSE) is now a kernel option (previously it was
+a mandatory feature in the kernel). It is enabled in the GENERIC kernel (thus there is no
+change in functionality) for all platforms except sun4v.</p>
+
+<p>The Linux ABI support was enhanced to support emulation of Linux 2.6.16. This is not
+enabled by default. To turn it on the <code class="VARNAME">compat.linux.osrelease</code>
+sysctl variable has to be set to <tt class="LITERAL">2.6.16</tt>. Note that this support
+is still experimental.</p>
+
+<p>Support for Message Signaled Interrupts (MSI) and Extended Message Signaled Interrupts
+(MSI-X) has been added to the kernel&#39;s PCI support code. [MERGED]</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=priv&amp;sektion=9&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">priv</span>(9)</span></a> kernel
+interface has been added. Its purpose is checking the availability of privilege for
+threads and credentials. Unlike the existing <a href="http://www.FreeBSD.org/cgi/man.cgi?query=suser&amp;sektion=9&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">suser</span>(9)</span></a>
+interface, <a href="http://www.FreeBSD.org/cgi/man.cgi?query=priv&amp;sektion=9&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">priv</span>(9)</span></a> exposes
+a named privilege identifier to the privilege checking code, allowing more complex
+policies regarding the granting of privilege to be expressed.</p>
+
+<p>FreeBSD now supports concurrent <a href="http://www.FreeBSD.org/cgi/man.cgi?query=read&amp;sektion=2&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">read</span>(2)</span></a>/<a href="http://www.FreeBSD.org/cgi/man.cgi?query=readv&amp;sektion=2&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">readv</span>(2)</span></a> access
+to a file.</p>
+
+<p>The kernel&#39;s <a href="http://www.FreeBSD.org/cgi/man.cgi?query=sx&amp;sektion=9&amp;manpath=FreeBSD+7.0-RELEASE"><span class="CITEREFENTRY"><span class="REFENTRYTITLE">sx</span>(9)</span></a> locks have been
+optimized to use simple atomic operations for the common cases of obtaining and releasing
+shared and exclusive locks. While this change is not generally user-visible, it is the
+basis for some substantial performance improvements.</p>
+
+<p>The ULE process scheduler has been revised to improve its behavior, in particular
+interactivity under load, for both uniprocessor and multiprocessor machines. This
+implementation has commonly been referred to as “ULE 3.0”. (ULE 3.0 was
+formerly known as SCHED_SMP, which in turn was based on version 2.0 of the ULE scheduler.
+ULE 2.0 was never a part of any FreeBSD release, however it was the subject of many
+development, testing, and benchmarking efforts.)</p>
+
+<p>The <tt class="LITERAL">SIGCHLD</tt> signal queuing has been added. For each child
+process whose status has been changed, a <tt class="LITERAL">SIGCHLD</tt> instance is
+queued. If the signal is still pending, and the process changed status several times, the
+signal information is updated to reflect the latest process status. There is a loader
+tunable <code class="VARNAME">kern.sigqueue.queue_sigchild</code> which can control the
+behavior, setting it to zero disables the <tt class="LITERAL">SIGCHLD</tt> queuing
+feature.</p>
+
+<p>A new sysctl variable <code class="VARNAME">kern.malloc_stats</code> has been added.
+This allows exporting of kernel malloc statistics via a binary structure stream.</p>
+
+<p>A new sysctl variable <code class="VARNAME">kern.forcesigexit</code> has been added.
+This forces a process to sigexit if a trap signal is being held by the current thread or
+ignored by the current process. It is enabled by default.</p>
+
+<p>The pcvt(4) driver, an alternative to <a href="http://www.FreeBSD.org/cgi/man.cgi?query=syscons&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">syscons</span>(4)</span></a>, has
+been removed, as it had fallen out of sync with the rest of the kernel.</p>
+
+<p>RedZone, a buffer corruption protection for the kernel <a href="http://www.FreeBSD.org/cgi/man.cgi?query=malloc&amp;sektion=9&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">malloc</span>(9)</span></a>
+facility has been implemented. This detects both buffer underflows and overflows at
+runtime on <a href="http://www.FreeBSD.org/cgi/man.cgi?query=free&amp;sektion=9&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">free</span>(9)</span></a> and <a href="http://www.FreeBSD.org/cgi/man.cgi?query=realloc&amp;sektion=9&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">realloc</span>(9)</span></a>, and
+prints backtraces from where memory was allocated and from where it was freed. For more
+details, see the <a href="http://www.FreeBSD.org/cgi/man.cgi?query=redzone&amp;sektion=9&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">redzone</span>(9)</span></a>
+manual page.</p>
+
+<p>A new loader tunable <code class="VARNAME">vm.kmem_size_min</code> has been added.
+This allows to specify a minimal size for <code class="VARNAME">vm.kmem_size</code>.</p>
+
+<p>A new sysctl variable <code class="VARNAME">vm.zone_stats</code> has been added. This
+allows to export <a href="http://www.FreeBSD.org/cgi/man.cgi?query=uma&amp;sektion=9&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">uma</span>(9)</span></a> allocator
+statistics via a binary structure stream.</p>
+
+<p>The sysctl variable <code class="VARNAME">hw.pci.do_powerstate</code> has been split
+into two sysctl variables <code class="VARNAME">hw.pci.do_powerstate_nodriver</code> and
+<code class="VARNAME">hw.pci.do_powerstate_resume</code>. Also, these variables have been
+changed from a boolean to a range. <tt class="LITERAL">0</tt> means no power management,
+<tt class="LITERAL">1</tt> means conservative power management which any device class
+that has caused problems is added to the watch list, <tt class="LITERAL">2</tt> means
+aggressive power management where any device class that is not fundamental to the system
+is added to the list, and <tt class="LITERAL">3</tt> means power them all down
+unconditionally. The default values are <tt class="LITERAL">0</tt> for <code class="VARNAME">hw.pci.do_powerstate_nodriver</code> and <tt class="LITERAL">1</tt> for
+<code class="VARNAME">hw.pci.do_powerstate_resume</code>.</p>
+
+<p>[ia64] The <tt class="FILENAME">GENERIC</tt> kernel now enables SMP support by
+default.</p>
+
+<p>Sample kernel configuration files <tt class="FILENAME">src/sys/<tt class="REPLACEABLE"><i>arch</i></tt>/conf/MAC</tt> for the Mandatory Access Control
+framework have been added.</p>
+
+<p><code class="VARNAME">POSIX_TIMERS</code> support has been updated to 200112L.</p>
+
+<p>An experimental support for POSIX message queue has been implemented.</p>
+
+<p>The locking strategy for UNIX domain sockets has been revised to improve concurrency;
+this change has yielded substantial performance improvements on various SMP workloads (in
+particular, MySQL on 8-way amd64 systems) with little or no measured overhead on UP
+systems.</p>
+
+<p>Several minor but widespread changes to the Newbus API have been made In order to
+support some on-going work with interrupt filtering. Because this change also breaks the
+kernel ABI, all third-party device drivers will need to be modified and recompiled.</p>
+
+<div class="SECT3">
+<hr/>
+<h4 class="SECT3"><a id="BOOT" name="BOOT">2.2.1 Boot Loader Changes</a></h4>
+
+<p>A new option <code class="OPTION">-S</code>, which allows setting the <tt class="FILENAME">boot2</tt> serial console speed in the <tt class="FILENAME">/boot.config</tt> file or on the <samp class="PROMPT">boot:</samp>
+prompt line, has been added.</p>
+
+<p>[amd64, i386] <a href="http://www.FreeBSD.org/cgi/man.cgi?query=firewire&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">firewire</span>(4)</span></a> and
+<a href="http://www.FreeBSD.org/cgi/man.cgi?query=dcons&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">dcons</span>(4)</span></a> support
+has been added to the boot loader. To enable it, <tt class="LITERAL">LOADER_FIREWIRE_SUPPORT=yes</tt> has to be added to <tt class="FILENAME">/etc/make.conf</tt> and the loader be rebuilt.</p>
+
+<p>[pc98] The <b class="APPLICATION">IPLware</b> support in boot0.5 has been enhanced to
+support version 3.33.</p>
+</div>
+
+<div class="SECT3">
+<hr/>
+<h4 class="SECT3"><a id="PROC" name="PROC">2.2.2 Hardware Support</a></h4>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=cardbus&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">cardbus</span>(4)</span></a>, <a href="http://www.FreeBSD.org/cgi/man.cgi?query=pccard&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">pccard</span>(4)</span></a>, <a href="http://www.FreeBSD.org/cgi/man.cgi?query=pccbb&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">pccbb</span>(4)</span></a>, and <a href="http://www.FreeBSD.org/cgi/man.cgi?query=ex&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE"><span class="CITEREFENTRY"><span class="REFENTRYTITLE">ex</span>(4)</span></a> drivers are now
+buildable as kernel modules.</p>
+
+<p>An <a href="http://www.FreeBSD.org/cgi/man.cgi?query=acpi_dock&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">acpi_dock</span>(4)</span></a>
+driver has been added to provide support for controlling laptop docking station functions
+via ACPI. [MERGED]</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=acpi_thermal&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">acpi_thermal</span>(4)</span></a>
+driver now supports overriding the <tt class="LITERAL">_PSV</tt>, <tt class="LITERAL">_HOT</tt>, and <tt class="LITERAL">_CRT</tt> temperature values.</p>
+
+<p>Support for the alpha architecture has been removed. Alpha support will remain on the
+RELENG_5 and RELENG_6 codelines.</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=cardbus&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">cardbus</span>(4)</span></a>
+driver now supports <tt class="FILENAME">/dev/cardbus<tt class="REPLACEABLE"><i>%d</i></tt>.cis</tt>.</p>
+
+<p>[i386, amd64] The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=coretemp&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">coretemp</span>(4)</span></a>
+driver has been added to provide temperature readings on <span class="TRADEMARK">Intel</span>® <span class="TRADEMARK">Core</span>™
+processors. [MERGED]</p>
+
+<p>The <tt class="LITERAL">est</tt> <a href="http://www.FreeBSD.org/cgi/man.cgi?query=cpufreq&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">cpufreq</span>(4)</span></a>
+driver now supports frequency control for the VIA C7-M family of processors.</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=firewire&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">firewire</span>(4)</span></a> code
+is now MPSAFE.</p>
+
+<p>icee(4), a generic I2C EEPROM driver, has been added.</p>
+
+<p>A bug which prevented the <a href="http://www.FreeBSD.org/cgi/man.cgi?query=ichsmb&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">ichsmb</span>(4)</span></a> kernel
+module from unloading has been fixed.</p>
+
+<p>[amd64, i386] Dual-core processors (such as the Intel Core Duo) now have both cores
+available for use by default in SMP-enabled kernels. [MERGED]</p>
+
+<p>[ia64, powerpc] The loader tunable <code class="VARNAME">debug.mpsafevfs</code> is set
+to <tt class="LITERAL">1</tt> by default.</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=sab&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">sab</span>(4)</span></a> driver
+has been removed (it has been superceded by the <a href="http://www.FreeBSD.org/cgi/man.cgi?query=scc&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">scc</span>(4)</span></a>
+driver).</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=scc&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">scc</span>(4)</span></a> driver
+has been added. This provides generic support for serial communications controllers and
+delegates the control over each channel and mode to a subordinate driver such as <a href="http://www.FreeBSD.org/cgi/man.cgi?query=uart&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">uart</span>(4)</span></a>.</p>
+
+<p>[amd64] The smbios(4) driver support for amd64 has been added.</p>
+
+<p>[sun4v] FreeBSD now has preliminary support for the Sun Microsystems UltraSPARC-T1
+architecture. FreeBSD/sun4v has been demonstrated to run on the Sun Fire T1000 and Sun
+Fire T2000 servers. More information can be found on the <a href="http://www.FreeBSD.org/platforms/sun4v.html" target="_top">sun4v Project</a>
+page.</p>
+
+<p>The tnt4882(4) driver, which supports the National Instruments PCI-GPIB card, has been
+added.</p>
+
+<p>[amd64, i386, ia64, sparc64] The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=uart&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">uart</span>(4)</span></a> driver
+has been included in the <tt class="FILENAME">GENERIC</tt> kernel by default. When both
+<a href="http://www.FreeBSD.org/cgi/man.cgi?query=sio&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">sio</span>(4)</span></a> and <a href="http://www.FreeBSD.org/cgi/man.cgi?query=uart&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">uart</span>(4)</span></a> can
+handle a given serial port, <a href="http://www.FreeBSD.org/cgi/man.cgi?query=sio&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">sio</span>(4)</span></a> will
+claim it.</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=uark&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">uark</span>(4)</span></a> driver,
+which supports the Arkmicro Technologies ARK3116-based USB serial adapter, has been
+added.</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=uart&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">uart</span>(4)</span></a> driver
+now supports LOM (Lights Out Management) and RSC (Remote System Control) devices as
+consoles.</p>
+
+<p>The zs driver has been removed. Its functionality has been superceded by that of the
+<a href="http://www.FreeBSD.org/cgi/man.cgi?query=uart&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">uart</span>(4)</span></a>
+driver.</p>
+
+<p>[i386] A new loader tunable <code class="VARNAME">hw.apic.enable_extint</code> has
+been added. This tunable can be used to disable masking of the ExtINT pin on the first
+I/O APIC. At least one chipset for the Intel Pentium III seems to need this, even though
+all of the pins in the 8259As are masked. The default is still to mask the ExtINT
+pin.</p>
+
+<div class="SECT4">
+<hr/>
+<h5 class="SECT4"><a id="MM" name="MM">2.2.2.1 Multimedia Support</a></h5>
+
+<p>The new midi(4) driver which is based on NetBSD&#39;s one has been added. This supports <a href="http://www.FreeBSD.org/cgi/man.cgi?query=snd_cmi&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">snd_cmi</span>(4)</span></a> and
+<a href="http://www.FreeBSD.org/cgi/man.cgi?query=snd_emu10k1&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">snd_emu10k1</span>(4)</span></a>
+drivers.</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=snd_cmi&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">snd_cmi</span>(4)</span></a>
+driver is now MPSAFE.</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=snd_emu10kx&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">snd_emu10kx</span>(4)</span></a>
+driver has been added. It supports Creative SoundBlaster Live! and Audigy series sound
+cards with optional pseudo-multichannel playback.</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=snd_envy24&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">snd_envy24</span>(4)</span></a>
+driver has been added to support the Envy24 series of audio chips. [MERGED]</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=snd_envy24ht&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">snd_envy24ht</span>(4)</span></a>
+driver has been added to support the VIA Envy24HT series of audio chips. [MERGED]</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=snd_hda&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">snd_hda</span>(4)</span></a>
+driver has been added. It supports devices that conform to revision 1.0 of the Intel High
+Definition Audio specification. [MERGED]</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=snd_solo&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">snd_solo</span>(4)</span></a>
+driver is now MPSAFE. [MERGED]</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=snd_spicds&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">snd_spicds</span>(4)</span></a>
+driver has been added to support I2S SPI audio codec chips. [MERGED]</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=uaudio&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">uaudio</span>(4)</span></a> driver
+now supports 24/32 bit audio formats and conversion.</p>
+</div>
+
+<div class="SECT4">
+<hr/>
+<h5 class="SECT4"><a id="NET-IF" name="NET-IF">2.2.2.2 Network Interface Support</a></h5>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=ath&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">ath</span>(4)</span></a> driver
+has been updated to HAL version 0.9.20.3. [MERGED]</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=axe&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">axe</span>(4)</span></a> driver
+now supports <a href="http://www.FreeBSD.org/cgi/man.cgi?query=altq&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">altq</span>(4)</span></a>.
+[MERGED]</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=bge&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">bge</span>(4)</span></a> driver&#39;s
+Jumbo frame support is now MPSAFE.</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=bge&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">bge</span>(4)</span></a> driver
+now supports big-endian architectures such as sparc64.</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=cm&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE"><span class="CITEREFENTRY"><span class="REFENTRYTITLE">cm</span>(4)</span></a> driver is now
+MPSAFE.</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=cxgb&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">cxgb</span>(4)</span></a> driver
+has been added. It provides support for 10 Gigabit Ethernet adapters based on the Chelsio
+T3 and T3B chipsets. [MERGED]</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=edsc&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">edsc</span>(4)</span></a> driver,
+which provides Ethernet discard network interfaces, has been added. [MERGED]</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=el&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE"><span class="CITEREFENTRY"><span class="REFENTRYTITLE">el</span>(4)</span></a> driver has been
+removed due to lack of use.</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=em&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE"><span class="CITEREFENTRY"><span class="REFENTRYTITLE">em</span>(4)</span></a> driver has been
+updated to version 6.7.3 from Intel. Among other changes, it now supports 80003, 82571,
+82571EB, 82572 and 82575 based adapters, as well as onboard-NICs on ICH8-based
+motherboards. [MERGED]</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=em&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE"><span class="CITEREFENTRY"><span class="REFENTRYTITLE">em</span>(4)</span></a> driver now
+includes initial support for suspend and resume features.</p>
+
+<p>The performance of the <a href="http://www.FreeBSD.org/cgi/man.cgi?query=em&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE"><span class="CITEREFENTRY"><span class="REFENTRYTITLE">em</span>(4)</span></a> driver has been
+improved by using a fast interrupt handler and taskqueue instead of ithread handler. This
+change can be disabled by defining <tt class="LITERAL">NO_EM_FASTINTR</tt> kernel option
+for debugging purpose.</p>
+
+<p>The IP over FireWire (<a href="http://www.FreeBSD.org/cgi/man.cgi?query=fwip&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">fwip</span>(4)</span></a>) driver
+is now enabled in the <tt class="FILENAME">GENERIC</tt> kernel.</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=gem&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">gem</span>(4)</span></a> driver
+now supports <a href="http://www.FreeBSD.org/cgi/man.cgi?query=altq&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">altq</span>(4)</span></a>.</p>
+
+<p>The firmware images needed by the <a href="http://www.FreeBSD.org/cgi/man.cgi?query=ipw&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">ipw</span>(4)</span></a> driver
+are now part of the FreeBSD base system. For the loaded firmware to work the license at
+<tt class="FILENAME">/usr/share/doc/legal/intel_ipw/LICENSE</tt> must be agreed to and
+<tt class="LITERAL">legal.intel_ipw.license_ack=1</tt> has to be added to <tt class="FILENAME">/boot/loader.conf</tt>. Prior versions of the driver used the firmware
+image in the <a href="http://www.FreeBSD.org/cgi/url.cgi?ports/net/ipw-firmware-kmod/pkg-descr"><tt class="FILENAME">net/ipw-firmware-kmod</tt></a> port/package or the <a href="http://www.FreeBSD.org/cgi/url.cgi?ports/net/ipw-firmware/pkg-descr"><tt class="FILENAME">net/ipw-firmware</tt></a> port/package.</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=iwi&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">iwi</span>(4)</span></a> driver
+now supports big-endian architectures such as sparc64.</p>
+
+<p>The firmware images needed by the <a href="http://www.FreeBSD.org/cgi/man.cgi?query=iwi&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">iwi</span>(4)</span></a> driver
+are now part of the FreeBSD base system. For the loaded firmware to work the license at
+<tt class="FILENAME">/usr/share/doc/legal/intel_iwi/LICENSE</tt> must be agreed to and
+<tt class="LITERAL">legal.intel_iwi.license_ack=1</tt> has to be added to <tt class="FILENAME">/boot/loader.conf</tt>. Prior versions of the driver used the firmware
+image in the <a href="http://www.FreeBSD.org/cgi/url.cgi?ports/net/iwi-firmware-kmod/pkg-descr"><tt class="FILENAME">net/iwi-firmware-kmod</tt></a> port/package or the <a href="http://www.FreeBSD.org/cgi/url.cgi?ports/net/iwi-firmware/pkg-descr"><tt class="FILENAME">net/iwi-firmware</tt></a> port/package.</p>
+
+<p>The ixgbe driver, which supports the Intel 10G PCI-Express adapter (82598), has been
+added.</p>
+
+<p>The lnc(4) driver has been removed. The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=le&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE"><span class="CITEREFENTRY"><span class="REFENTRYTITLE">le</span>(4)</span></a> and <a href="http://www.FreeBSD.org/cgi/man.cgi?query=pcn&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">pcn</span>(4)</span></a> drivers
+support all devices that were supported by lnc(4).</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=msk&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">msk</span>(4)</span></a> driver
+has been added. It supports network interfaces using the Marvell/SysKonnect Yukon II
+Gigabit Ethernet controller. [MERGED]</p>
+
+<p>[amd64, i386] The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=mxge&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">mxge</span>(4)</span></a> driver,
+which supports Myricom Myri10GE 10 Gigabit Ethernet adapters, has been added. For more
+details, see <a href="http://www.FreeBSD.org/cgi/man.cgi?query=mxge&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">mxge</span>(4)</span></a>.
+[MERGED]</p>
+
+<p>[amd64, i386] The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=nfe&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">nfe</span>(4)</span></a> driver,
+an open-source driver for nForce Ethernet devices, has been added, originally from
+OpenBSD. This driver has replaced the <a href="http://www.FreeBSD.org/cgi/man.cgi?query=nve&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">nve</span>(4)</span></a> driver in
+the <tt class="FILENAME">GENERIC</tt> kernel.</p>
+
+<p>[arm] The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=npe&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">npe</span>(4)</span></a> driver,
+which supports the Intel XScale Network Processing Engine, has been added. [MERGED]</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=nxge&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">nxge</span>(4)</span></a> driver,
+which supports the Neterion Xframe 10 Gigabit Ethernet adapter, has been added.</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=re&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE"><span class="CITEREFENTRY"><span class="REFENTRYTITLE">re</span>(4)</span></a> driver now
+supports the D-Link DGE-528(T) Gigabit Ethernet card.</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=rum&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">rum</span>(4)</span></a> driver
+has been added. It supports WLAN adapters based on the Ralink RT2501USB and RT2601USB
+chipsets.</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=ti&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE"><span class="CITEREFENTRY"><span class="REFENTRYTITLE">ti</span>(4)</span></a> driver now
+supports big-endian architectures such as sparc64.</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=ufoma&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">ufoma</span>(4)</span></a> driver
+for FOMA (third generation mobile phone system by NTT DoCoMo, Inc. in Japan) has been
+added. This should support other third generation mobile phones since the driver is based
+on USB Implementation Guideline from MCPC (Mobile Computing Promotion Consortium) in
+Japan.</p>
+
+<p>The vgapci(4) driver has been added. This is a stub device driver for VGA PCI devices
+and serves as a bus so that other drivers such as drm(4), <a href="http://www.FreeBSD.org/cgi/man.cgi?query=acpi_video&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">acpi_video</span>(4)</span></a>,
+and <a href="http://www.FreeBSD.org/cgi/man.cgi?query=agp&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">agp</span>(4)</span></a> can
+attach to it thus allowing multiple drivers for the same device.</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=vge&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">vge</span>(4)</span></a> driver
+now supports <a href="http://www.FreeBSD.org/cgi/man.cgi?query=altq&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">altq</span>(4)</span></a>.
+[MERGED]</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=wi&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE"><span class="CITEREFENTRY"><span class="REFENTRYTITLE">wi</span>(4)</span></a> driver is now
+buildable as a kernel module.</p>
+
+<p>[amd64, i386, pc98] The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=wlan_wep&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">wlan_wep</span>(4)</span></a>, <a href="http://www.FreeBSD.org/cgi/man.cgi?query=wlan_ccmp&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">wlan_ccmp</span>(4)</span></a>,
+and <a href="http://www.FreeBSD.org/cgi/man.cgi?query=wlan_tkip&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">wlan_tkip</span>(4)</span></a>
+drivers have been included in the <tt class="FILENAME">GENERIC</tt> kernel by
+default.</p>
+
+<p>[amd64, i386] The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=wpi&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">wpi</span>(4)</span></a> driver
+has been added to support the Intel 3945 Wireless LAN Controller.</p>
+
+<p>[amd64, i386] The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=zyd&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">zyd</span>(4)</span></a> driver
+has been added. It provides support for ZyDAS ZD1211/ZD1211B USB IEEE 802.11 b/g wireless
+network devices.</p>
+
+<p>The network interface groups feature has been imported from OpenBSD. This feature
+allows an administrator to, for example, apply firewall rules to an entire group of
+interfaces. More information can be found in <a href="http://www.FreeBSD.org/cgi/man.cgi?query=ifconfig&amp;sektion=8&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">ifconfig</span>(8)</span></a>.</p>
+
+<p>The 802.11 protocol stack has been significantly reworked. Among the new features are
+support for background scanning and roaming between APs, as well as support that will be
+required by 802.11n-capable devices.</p>
+
+<p>The 802.11 protocol stack now has support for 900 MHz cards, as well as quarter- and
+half-channel support for 802.11a. [MERGED]</p>
+
+<p>The FreeBSD network stack now runs entirely free of the Giant kernel lock, and relies
+solely on the kernel&#39;s fine-grained locking primitives to manage parallelism. This
+significantly improves the network stack&#39;s performance on multi-processor systems;
+uni-processor systems could also see performance gains. ISDN4BSD and netatm have been
+temporarily disconnected from the build. These modules all require the Giant kernel lock
+for their operation; disconnecting them allows the removal of the NET_NEEDS_GIANT
+compatability shim. It is planned to convert these modules to fine-grained kernel locking
+and re-connect them for FreeBSD 7.1-RELEASE.</p>
+</div>
+</div>
+
+<div class="SECT3">
+<hr/>
+<h4 class="SECT3"><a id="NET-PROTO" name="NET-PROTO">2.2.3 Network Protocols</a></h4>
+
+<p>[amd64, i386, pc98] An experimental BPF Just-In-Time compiler has been implemented for
+both <a href="http://www.FreeBSD.org/cgi/man.cgi?query=bpf&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">bpf</span>(4)</span></a> and <a href="http://www.FreeBSD.org/cgi/man.cgi?query=ng_bpf&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">ng_bpf</span>(4)</span></a>. To
+enable this, the <tt class="LITERAL">options BPF_JITTER</tt> kernel option is needed. The
+<code class="VARNAME">net.bpf_jitter.enable</code> can be used to disable this
+feature.</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=bpf&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">bpf</span>(4)</span></a> device
+now supports several new <a href="http://www.FreeBSD.org/cgi/man.cgi?query=ioctl&amp;sektion=2&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">ioctl</span>(2)</span></a> calls
+to allow examining inbound vs. outbound packets, as well as packets that have been
+injected onto the network.</p>
+
+<p>The bridge(4) driver has been removed from the tree. Its functionality has been
+completely replaced by <a href="http://www.FreeBSD.org/cgi/man.cgi?query=if_bridge&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">if_bridge</span>(4)</span></a>.</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=gre&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">gre</span>(4)</span></a> driver,
+which is for GRE encapsulation found in RFC 1701 and RFC 1702, now supports IPv6 over
+GRE.</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=if_bridge&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">if_bridge</span>(4)</span></a>
+driver now supports RSTP, the Rapid Spanning Tree Protocol (802.1w). [MERGED]</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=if_bridge&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">if_bridge</span>(4)</span></a>
+driver now supports a <tt class="LITERAL">private</tt> flag on bridge ports; no private
+port on a bridge can communicate with any other private port. This functionlity is useful
+in scenarios such as number of customers VLANs bridged with a server network; it might be
+desirable to prevent the customer VLANs from communicating with each other but allow all
+of them to access the server network. The private flag on a bridge port can be set or
+cleared via <a href="http://www.FreeBSD.org/cgi/man.cgi?query=ifconfig&amp;sektion=8&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">ifconfig</span>(8)</span></a>.</p>
+
+<p>A hard-coded limit on the number of IPv4 multicast group memberships (formerly 20) has
+been removed.</p>
+
+<p>IPv6 multicast forwarding is now dynamically loadable, via the <tt class="FILENAME">ip_mroute.ko</tt> module.</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=ipfw&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">ipfw</span>(4)</span></a> packet
+filter now supports filtering on Routing Header Type 0 and Mobile IPv6 Routing Header
+Type 2 in addition to filtering on the non-differentiated presence of any Routing
+Header.</p>
+
+<p>The ip6fw(8) packet filter has been removed. Since <a href="http://www.FreeBSD.org/cgi/man.cgi?query=ipfw&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">ipfw</span>(4)</span></a> has
+gained IPv6 support, it should be used instead. Please note that some rules might need to
+be adjusted.</p>
+
+<p>The KAME IPsec implementation has been removed. In its place, <tt class="LITERAL">FAST_IPSEC</tt> is now the only IPsec implementation supported by the
+FreeBSD kernel. The <tt class="LITERAL">IPSEC</tt> kernel configuration option, which
+formerly enabled KAME IPsec, now enables <tt class="LITERAL">FAST_IPSEC</tt>. <tt class="LITERAL">FAST_IPSEC</tt> now supports both IPv4 and IPv6, uses fine-grained kernel
+locking, and supports hardware cryptographic acceleration.</p>
+
+<p>Support for tunneling IPX over IP has been removed.</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=lagg&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">lagg</span>(4)</span></a> driver,
+ported from OpenBSD and NetBSD, has been added to support a variety of protocols and
+algorithms for link aggregation, failover, and fault tolerance. [MERGED]</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=natm&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">natm</span>(4)</span></a>, Native
+Mode ATM protocol layer is now MPSAFE.</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=ng_car&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">ng_car</span>(4)</span></a>
+Netgraph node has been added. It implements various traffic shaping and rate limiting
+algorithms.</p>
+
+<p>A new <a href="http://www.FreeBSD.org/cgi/man.cgi?query=ng_deflate&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">ng_deflate</span>(4)</span></a>
+Netgraph node type has been added. It implements Deflate PPP compression. [MERGED]</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=ng_h4&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">ng_h4</span>(4)</span></a>
+Netgraph node is now MPSAFE.</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=ng_ppp&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">ng_ppp</span>(4)</span></a>
+Netgraph node is now MPSAFE. [MERGED]</p>
+
+<p>A new <a href="http://www.FreeBSD.org/cgi/man.cgi?query=ng_pred1&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">ng_pred1</span>(4)</span></a>
+Netgraph node type has been added to implement Predictor-1 PPP compression. [MERGED]</p>
+
+<p>The default retransmit timer for NFS over TCP is now 60 seconds. This change prevents
+the unnecessary retransmission of non-idempotent NFS requests. The <code class="VARNAME">nfs_access_cache</code> variable in <a href="http://www.FreeBSD.org/cgi/man.cgi?query=rc.conf&amp;sektion=5&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">rc.conf</span>(5)</span></a> has
+also been changed to 60.</p>
+
+<p>The default minimum number of nfsiod kernel threads (<a href="http://www.FreeBSD.org/cgi/man.cgi?query=sysctl&amp;sektion=8&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">sysctl</span>(8)</span></a>
+variable <code class="VARNAME">vfs.nfs.iodmin</code>) has been changed from 4 to 0.</p>
+
+<p>A new sysctl variable <code class="VARNAME">net.inet.icmp.reply_from_interface</code>
+has been added. This allows the <a href="http://www.FreeBSD.org/cgi/man.cgi?query=icmp&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">icmp</span>(4)</span></a> reply to
+non-local packets to be generated with the IP address the packet came through in. This is
+useful for routers to show in <a href="http://www.FreeBSD.org/cgi/man.cgi?query=traceroute&amp;sektion=8&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">traceroute</span>(8)</span></a>
+the actual path a packet has taken instead of the possibly different return path.</p>
+
+<p>A new sysctl variable <code class="VARNAME">net.inet.icmp.quotelen</code> has been
+added. This allows to change length of the quotation of the original packet in an ICMP
+reply. The minimum of 8 bytes is internally enforced. The maximum quotation is the
+remaining space in the reply mbuf. This option is added in response to the issues raised
+in I-D <tt class="FILENAME">draft-gont-icmp-payload-00.txt</tt>.</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=icmp&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">icmp</span>(4)</span></a> now
+always quotes the entire TCP header when responding and allocate an mbuf cluster if
+needed. This change fixes the TCP issues raised in I-D <tt class="FILENAME">draft-gont-icmp-payload-00.txt</tt>.</p>
+
+<p>A new socket option <tt class="LITERAL">IP_MINTTL</tt> has been added. This may be
+used to set the minimum acceptable TTL a packet must have when received on a socket. All
+packets with a lower TTL are silently dropped. This works on already connected/connecting
+and listening sockets for RAW, UDP, and TCP. This option is only really useful when set
+to <tt class="LITERAL">255</tt>, preventing packets from outside the directly connected
+networks reaching local listeners on sockets. Also, this option allows userland
+implementation of “The Generalized TTL Security Mechanism (GTSM)” found in
+RFC 3682.</p>
+
+<p>The kernel <a href="http://www.FreeBSD.org/cgi/man.cgi?query=ppp&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">ppp</span>(4)</span></a> driver
+now supports IPv6.</p>
+
+<p>Stealth forwarding now supports IPv6 as well as IPv4. This behavior can be controlled
+by using a new sysctl variable <code class="VARNAME">net.inet6.ip6.stealth</code>.</p>
+
+<p>The <tt class="LITERAL">PIM</tt> kernel option has been removed. The corresponding
+code is now included in the <tt class="LITERAL">MROUTING</tt> kernel option.</p>
+
+<p>Support has been added for the RFC 3678 Source-Specific Multicast (SSM) socket API.
+More details can be found in the <a href="http://www.FreeBSD.org/cgi/man.cgi?query=sourcefilter&amp;sektion=3&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">sourcefilter</span>(3)</span></a>
+manual page.</p>
+
+<p>Support has been added for the Stream Control Transmission Protocol (SCTP). SCTP
+implements a reliable, message-oriented transport protocol, and is defined in RFC 4960.
+It is enabled in FreeBSD with the <tt class="LITERAL">SCTP</tt> kernel option and is part
+of the <tt class="FILENAME">GENERIC</tt> kernel. More information can be found in the <a href="http://www.FreeBSD.org/cgi/man.cgi?query=sctp&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">sctp</span>(4)</span></a> manual
+page.</p>
+
+<p>The <tt class="LITERAL">IPV6_V6ONLY</tt> socket option now works for UDP.</p>
+
+<p>The <tt class="LITERAL">TCP_DROP_SYNFIN</tt> kernel option is now included in the
+kernel by default. The <code class="VARNAME">net.inet.tcp.drop_synfin</code> sysctl
+variable still defaults to <tt class="LITERAL">0</tt>.</p>
+
+<p>The FreeBSD network stack now has support for TCP Segmentation Offload (TSO). TSO
+reduces the overhead of sending bulk TCP data by allowing a network interface to convert
+a large data transfer into multiple TCP segments to be sent on the network. This
+functionality can be enabled or disabled on a per-interface basis with the <tt class="LITERAL">tso</tt> and <tt class="LITERAL">-tso</tt> flags to <a href="http://www.FreeBSD.org/cgi/man.cgi?query=ifconfig&amp;sektion=8&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">ifconfig</span>(8)</span></a>.
+Network interfaces and drivers supporting TSO currently include <a href="http://www.FreeBSD.org/cgi/man.cgi?query=em&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE"><span class="CITEREFENTRY"><span class="REFENTRYTITLE">em</span>(4)</span></a>, <a href="http://www.FreeBSD.org/cgi/man.cgi?query=mxge&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">mxge</span>(4)</span></a> and <a href="http://www.FreeBSD.org/cgi/man.cgi?query=cxgb&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">cxgb</span>(4)</span></a>.</p>
+
+<p>FreeBSD now supports auto-sizing of TCP socket buffers. This allows the socket buffer
+sizes to adapt dynamically to network conditions, rather than being set statically. The
+behavior of this feature can be controlled using the <code class="VARNAME">net.inet.tcp.sendbuf_*</code> and <code class="VARNAME">net.inet.tcp.recvbuf_*</code> sysctl variables.</p>
+
+<p>The <code class="VARNAME">net.link.tap.up_on_open</code> sysctl variable has been
+added to the <a href="http://www.FreeBSD.org/cgi/man.cgi?query=tap&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">tap</span>(4)</span></a> driver.
+If enabled, new tap devices will marked <tt class="LITERAL">up</tt> upon creation.
+[MERGED]</p>
+</div>
+
+<div class="SECT3">
+<hr/>
+<h4 class="SECT3"><a id="DISKS" name="DISKS">2.2.4 Disks and Storage</a></h4>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=aac&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">aac</span>(4)</span></a> driver
+now supports the Adaptec 2610SA SATA-RAID controller in some Hewlett-Packard
+machines.</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=ahc&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">ahc</span>(4)</span></a> driver is
+now MPSAFE.</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=ahd&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">ahd</span>(4)</span></a> driver is
+now MPSAFE.</p>
+
+<p>The CAM subsystem is now MPSAFE.</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=ciss&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">ciss</span>(4)</span></a> driver
+is now MPSAFE.</p>
+
+<p>A new <tt class="LITERAL">GEOM_JOURNAL</tt> class has been added to the GEOM storage
+transformation system. It supports block-level journaling operations, which can be used
+by file system modules to perform file system journaling and to keep file systems in a
+consistent state. (Currently, only UFS file systems are supported.) Its operation can be
+controlled using the <a href="http://www.FreeBSD.org/cgi/man.cgi?query=gjournal&amp;sektion=8&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">gjournal</span>(8)</span></a>
+utility.</p>
+
+<p>A new GEOM_MULTIPATH class has been added to support multiple access paths to disk
+devices. The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=gmultipath&amp;sektion=8&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">gmultipath</span>(8)</span></a>
+utility has been added to control the behavior of disk devices using this feature.</p>
+
+<p>A new <tt class="LITERAL">GEOM_VIRSTOR</tt> class has been added to provide virtual
+storage devices of arbitrary size with physical devices as backing store. More
+information can be found in the manual page for its control utility, <a href="http://www.FreeBSD.org/cgi/man.cgi?query=gvirstor&amp;sektion=8&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">gvirstor</span>(8)</span></a>.</p>
+
+<p>The GEOM class kernel module <tt class="FILENAME">g_md.ko</tt> has been renamed to <tt class="FILENAME">geom_md.ko</tt> for consistency.</p>
+
+<p>[amd64, i386] The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=hptiop&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">hptiop</span>(4)</span></a> driver
+has been added. It supports the Highpoint RocketRAID 3xxx and 4xxx series of SAS and SATA
+RAID controllers.</p>
+
+<p>[amd64, i386] The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=hptrr&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">hptrr</span>(4)</span></a> driver
+has been added, to support several HighPoint RocketRAID controllers (more details can be
+found in the manual page). [MERGED]</p>
+
+<p>[amd64, i386] The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=hptmv&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">hptmv</span>(4)</span></a> driver
+has been updated and now supports amd64 as well as PAE.</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=isp&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">isp</span>(4)</span></a> driver is
+now MPSAFE.</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=mpt&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">mpt</span>(4)</span></a> driver
+has been updated to support various new features such as RAID volume and RAID member
+state/settings reporting, periodic volume re-synchronization status reporting, and sysctl
+variables for volume re-synchronization rate, volume member write cache status, and
+volume transaction queue depth. [MERGED]</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=mpt&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">mpt</span>(4)</span></a> driver
+now supports SAS HBA (partially), 64-bit PCI, and large data transfer. [MERGED]</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=mpt&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">mpt</span>(4)</span></a> driver is
+now MPSAFE.</p>
+
+<p>The rr232x(4) driver, which appeared in some older versions of FreeBSD, is no longer
+supported, and has been superceded by the <a href="http://www.FreeBSD.org/cgi/man.cgi?query=hptrr&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">hptrr</span>(4)</span></a> driver.
+At the request of Highpoint, the rr232x(4) driver has been removed. [MERGED]</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=twa&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">twa</span>(4)</span></a> driver
+has been updated to the 3.70.03.007 release on the 3ware Web site. It now supports AMCC&#39;s
+3ware 9650 series of SATA controllers. [MERGED]</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=iscsi_initiator&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">iscsi_initiator</span>(4)</span></a> driver, a kernel driver for
+the Internet SCSI (iSCSI) protocol, has been added. This driver allows access to remote
+SCSI devices over TCP/IP networks. The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=iscontrol&amp;sektion=8&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">iscontrol</span>(8)</span></a>
+userland utility is used to control the operation of the driver.</p>
+
+<p>The scsi_sg driver, which emulates a significant subset of the Linux SCSI SG
+passthrough device API, has been added. It is intended to allow programs running under
+Linux emulation (as well as native FreeBSD applications) to access the <tt class="FILENAME">/dev/sg<tt class="REPLACEABLE"><i>*</i></tt></tt> devices supported by
+Linux. [MERGED]</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=umass&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">umass</span>(4)</span></a> driver
+now supports <tt class="LITERAL">PLAY_MSF</tt>, <tt class="LITERAL">PLAY_TRACK</tt>, <tt class="LITERAL">PLAY_TRACK_REL</tt>, <tt class="LITERAL">PAUSE</tt>, <tt class="LITERAL">PLAY_12</tt> commands so that the <a href="http://www.FreeBSD.org/cgi/man.cgi?query=cdcontrol&amp;sektion=1&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">cdcontrol</span>(1)</span></a>
+utility can handle a USB CD drive.</p>
+</div>
+
+<div class="SECT3">
+<hr/>
+<h4 class="SECT3"><a id="FS" name="FS">2.2.5 File Systems</a></h4>
+
+<p>A part of the FreeBSD NFS subsystem (the interface with the protocol stack and
+callouts, the NFS client side) is now MPSAFE.</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=pseudofs&amp;sektion=9&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">pseudofs</span>(9)</span></a>
+pseudo file system construction kit and all of its consumers (<a href="http://www.FreeBSD.org/cgi/man.cgi?query=procfs&amp;sektion=5&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">procfs</span>(5)</span></a>, <a href="http://www.FreeBSD.org/cgi/man.cgi?query=linprocfs&amp;sektion=5&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">linprocfs</span>(5)</span></a> and
+<a href="http://www.FreeBSD.org/cgi/man.cgi?query=linsysfs&amp;sektion=5&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">linsysfs</span>(5)</span></a>),
+are now MPSAFE.</p>
+
+<p>[amd64, i386] Experimental support for the TMPFS file system has been added. TMPFS is
+an efficient memory file system originally developed for the NetBSD project during the
+Google Summer of Code. More information can be found in the <a href="http://www.FreeBSD.org/cgi/man.cgi?query=tmpfs&amp;sektion=5&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">tmpfs</span>(5)</span></a> manual
+page.</p>
+
+<p>The unionfs file system has been re-implemented. This version solves many crashing and
+locking issues compared to the previous implementation. It also adds new
+“transparent” and “masquerade” modes for automatically creating
+files in the upper file system layer of unions. More information can be found in the <a href="http://www.FreeBSD.org/cgi/man.cgi?query=mount_unionfs&amp;sektion=8&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">mount_unionfs</span>(8)</span></a>
+manual page. [MERGED]</p>
+
+<p>[amd64, i386, pc98] Support for Sun&#39;s ZFS has been added. More information about this
+file system can be found in the <a href="http://www.FreeBSD.org/cgi/man.cgi?query=zfs&amp;sektion=8&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">zfs</span>(8)</span></a> manual
+page or on the <a href="http://www.opensolaris.org/os/community/zfs/" target="_top">OpenSolaris ZFS page</a>.</p>
+
+<p>Initial (read-only) support for SGI&#39;s XFS file system has been added.</p>
+</div>
+</div>
+
+<div class="SECT2">
+<hr/>
+<h3 class="SECT2"><a id="USERLAND" name="USERLAND">2.3 Userland Changes</a></h3>
+
+<p>The addr2ascii() and ascii2addr() library calls, originally introduced by the INRIA
+IPv6 implementation, have been removed from <tt class="FILENAME">libc</tt>. They have no
+consumers in the FreeBSD base system. In a related change, support for <tt class="LITERAL">AF_LINK</tt> addresses has been added to <a href="http://www.FreeBSD.org/cgi/man.cgi?query=getnameinfo&amp;sektion=3&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">getnameinfo</span>(3)</span></a>.</p>
+
+<p>Padding of <code class="VARNAME">ai_addrlen</code> in <code class="VARNAME">struct
+addrinfo</code> has been removed, which was originally for the ABI compatibility. For
+example, this change breaks the ABI compatibility of the <a href="http://www.FreeBSD.org/cgi/man.cgi?query=getaddrinfo&amp;sektion=3&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">getaddrinfo</span>(3)</span></a>
+function on 64-bit architectures, including FreeBSD/amd64, FreeBSD/ia64, and
+FreeBSD/sparc64.</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=atrun&amp;sektion=8&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">atrun</span>(8)</span></a> utility
+has gained PAM support. Before running a job for a user account, it will check the
+account status with PAM and refuse to run the job if the account is unavailable. The
+default definition of an unavailable account includes those expired and administratively
+locked out with <a href="http://www.FreeBSD.org/cgi/man.cgi?query=pw&amp;sektion=8&amp;manpath=FreeBSD+7.0-RELEASE"><span class="CITEREFENTRY"><span class="REFENTRYTITLE">pw</span>(8)</span></a>.</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=camcontrol&amp;sektion=8&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">camcontrol</span>(8)</span></a>
+utility now supports a <tt class="COMMAND">readcap</tt> command to display the size of
+devices. [MERGED]</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=cron&amp;sektion=8&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">cron</span>(8)</span></a> daemon
+has gained PAM support. Before running a command from account&#39;s private <a href="http://www.FreeBSD.org/cgi/man.cgi?query=crontab&amp;sektion=5&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">crontab</span>(5)</span></a> file,
+it will check the account status with PAM and skip the command if the account is
+unavailable. The default definition of an unavailable account includes those expired and
+administratively locked out with <a href="http://www.FreeBSD.org/cgi/man.cgi?query=pw&amp;sektion=8&amp;manpath=FreeBSD+7.0-RELEASE"><span class="CITEREFENTRY"><span class="REFENTRYTITLE">pw</span>(8)</span></a>. In addition,
+<a href="http://www.FreeBSD.org/cgi/man.cgi?query=cron&amp;sektion=8&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">cron</span>(8)</span></a> will
+skip commands from private <a href="http://www.FreeBSD.org/cgi/man.cgi?query=crontab&amp;sektion=5&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">crontab</span>(5)</span></a> files
+if a <a href="http://www.FreeBSD.org/cgi/man.cgi?query=nologin&amp;sektion=5&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">nologin</span>(5)</span></a> file
+exists, unless the <a href="http://www.FreeBSD.org/cgi/man.cgi?query=crontab&amp;sektion=5&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">crontab</span>(5)</span></a>
+owner&#39;s login class is exempt from <a href="http://www.FreeBSD.org/cgi/man.cgi?query=nologin&amp;sektion=5&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">nologin</span>(5)</span></a>
+restriction. Commands from the system file <tt class="FILENAME">/etc/crontab</tt> are not
+subject to the PAM check.</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=dhclient&amp;sektion=8&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">dhclient</span>(8)</span></a>
+program now supports the Classless Static Route option as described in RFC 3442.</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=dump&amp;sektion=8&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">dump</span>(8)</span></a> and <a href="http://www.FreeBSD.org/cgi/man.cgi?query=restore&amp;sektion=8&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">restore</span>(8)</span></a>
+programs now attempt to save and restore extended attribute information on files.</p>
+
+<p>A <b class="APPLICATION">libelf</b> library implementing the SVR4 <a href="http://www.FreeBSD.org/cgi/man.cgi?query=elf&amp;sektion=3&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">elf</span>(3)</span></a> / <a href="http://www.FreeBSD.org/cgi/man.cgi?query=gelf&amp;sektion=3&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">gelf</span>(3)</span></a> API for
+manipulating ELF files has been added.</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=fdisk&amp;sektion=8&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">fdisk</span>(8)</span></a> program
+now supports a <code class="OPTION">-p</code> flag to print the slice table in fdisk
+configuration format. [MERGED]</p>
+
+<p>T/TCP support in <a href="http://www.FreeBSD.org/cgi/man.cgi?query=finger&amp;sektion=1&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">finger</span>(1)</span></a> (and
+the <code class="OPTION">-T</code> flag used to enable it) has been removed.</p>
+
+<p>A bug in the <a href="http://www.FreeBSD.org/cgi/man.cgi?query=find&amp;sektion=1&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">find</span>(1)</span></a> program
+which prevents numeric arguments for <code class="OPTION">-user</code> and <code class="OPTION">-group</code> from working as expected has been fixed.</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=freebsd-update&amp;sektion=8&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">freebsd-update</span>(8)</span></a> command now supports an <tt class="COMMAND">upgrade</tt> command to perform binary upgrades between different
+versions of FreeBSD. [MERGED]</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=ftpd&amp;sektion=8&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">ftpd</span>(8)</span></a> utility
+now has support for RFC2389 (FEAT) and rudimentary support for RFC2640 (UTF8). The
+RFC2640 support is optional and can be enabled using the new <code class="OPTION">-8</code> flag. More information can be found in the <a href="http://www.FreeBSD.org/cgi/man.cgi?query=ftpd&amp;sektion=8&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">ftpd</span>(8)</span></a> manual
+page. [MERGED]</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=gcc&amp;sektion=1&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">gcc</span>(1)</span></a> SSP
+(Stack-Smashing Protector) support is now enabled by default.</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=gbde&amp;sektion=8&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">gbde</span>(8)</span></a> utility
+now supports <code class="OPTION">-k</code> and <code class="OPTION">-K</code> options to
+specify a key file in addition to a passphrase.</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=gpt&amp;sektion=8&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">gpt</span>(8)</span></a> utility
+now supports setting GPT partition labels.</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=gvinum&amp;sektion=8&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">gvinum</span>(8)</span></a>
+utility now supports the <tt class="COMMAND">resetconfig</tt> sub-command.</p>
+
+<p>An implementation of Generic Security Service API (GSS-API) version 2 and its C
+binding described in RFC2743 and RFC2744 has been added. This is a new extensible GSS-API
+layer which can support GSS-API plugins, similar to the Solaris implementation, and the
+Kerberos 5 GSS mechanism has been rewritten as a plugin library for the new
+implementation.</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=hccontrol&amp;sektion=8&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">hccontrol</span>(8)</span></a>
+utility now supports HCI node autodetection.</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=id&amp;sektion=1&amp;manpath=FreeBSD+7.0-RELEASE"><span class="CITEREFENTRY"><span class="REFENTRYTITLE">id</span>(1)</span></a> utility now
+prints the effective user ID after the group ID.</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=ipfwpcap&amp;sektion=8&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">ipfwpcap</span>(8)</span></a>
+utility has been added; it captures packets on a <a href="http://www.FreeBSD.org/cgi/man.cgi?query=divert&amp;sektion=4&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">divert</span>(4)</span></a> socket
+and writes them as <a href="http://www.FreeBSD.org/cgi/man.cgi?query=pcap&amp;sektion=3&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">pcap</span>(3)</span></a> (also
+known as <a href="http://www.FreeBSD.org/cgi/man.cgi?query=tcpdump&amp;sektion=1&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">tcpdump</span>(1)</span></a>)
+format data to a file or pipe. [MERGED]</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=kdump&amp;sektion=1&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">kdump</span>(1)</span></a> program
+now supports printing flags in a system call argument by using symbol names.</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=kenv&amp;sektion=1&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">kenv</span>(1)</span></a> utility
+now supports a <code class="OPTION">-q</code> flag to suppress warnings.</p>
+
+<p><a href="http://www.FreeBSD.org/cgi/man.cgi?query=kgdb&amp;sektion=1&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">kgdb</span>(1)</span></a> now
+supports a <code class="OPTION">-w</code> option to open kmem-based targets in read-write
+mode. This allows one to use kgdb on <tt class="FILENAME">/dev/mem</tt> and be able to
+patch memory on a live system.</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=libarchive&amp;sektion=3&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">libarchive</span>(3)</span></a>
+library now supports POSIX.1e-style Extended Attributes.</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=libarchive&amp;sektion=3&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">libarchive</span>(3)</span></a>
+library now contains support for <a href="http://www.FreeBSD.org/cgi/man.cgi?query=ar&amp;sektion=1&amp;manpath=FreeBSD+7.0-RELEASE"><span class="CITEREFENTRY"><span class="REFENTRYTITLE">ar</span>(1)</span></a>-style
+archives.</p>
+
+<p>The <b class="APPLICATION">libc</b> library now includes initial implementation of
+symbol maps and symbol version definitions.</p>
+
+<p>The <b class="APPLICATION">libedit</b> library has been updated from the NetBSD source
+tree as of August 2005.</p>
+
+<p>The <b class="APPLICATION">libm</b> library now includes initial implementation of
+symbol maps and symbol version definitions.</p>
+
+<p>A new <a href="http://www.FreeBSD.org/cgi/man.cgi?query=malloc&amp;sektion=3&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">malloc</span>(3)</span></a>
+implementation has been introduced. This implementation, sometimes referred to as
+“jemalloc”, was designed to improve the performance of multi-threaded
+programs, particularly on SMP systems, while preserving the performance of
+single-threaded programs. Due to the use of different algorithms and data structures,
+jemalloc may expose some previously-unknown bugs in userland code, although most of the
+FreeBSD base system and common ports have been tested and/or fixed. Note that jemalloc
+uses <a href="http://www.FreeBSD.org/cgi/man.cgi?query=mmap&amp;sektion=2&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">mmap</span>(2)</span></a> to
+obtain memory and only uses <a href="http://www.FreeBSD.org/cgi/man.cgi?query=sbrk&amp;sektion=2&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">sbrk</span>(2)</span></a> under
+limited circumstances (and then only for 32-bit architectures). As a result, the <tt class="LITERAL">datasize</tt> resource limit has little practical effect for typical
+applications. The <tt class="LITERAL">vmemoryuse</tt> resource limit, however, can be
+used to bound the total virtual memory used by a process, as described in <a href="http://www.FreeBSD.org/cgi/man.cgi?query=limits&amp;sektion=1&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">limits</span>(1)</span></a>.</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=mdconfig&amp;sektion=8&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">mdconfig</span>(8)</span></a>
+utility now supports producing device listings formatted as XML. Currently, the <tt class="COMMAND">list</tt> and <tt class="COMMAND">query</tt> sub-commands support this
+feature.</p>
+
+<p>The <a href="http://www.FreeBSD.org/cgi/man.cgi?query=mdconfig&amp;sektion=8&amp;manpath=FreeBSD+7.0-RELEASE">
+<span class="CITEREFENTRY"><span class="REFENTRYTITLE">mdconfig</span>(8)</span></a>
+utility&#39;s <code class="OPTION">-u</code> option now supports specifying multiple devices
+separated by comma character.</p>
+
+<p>The <a href="http://w

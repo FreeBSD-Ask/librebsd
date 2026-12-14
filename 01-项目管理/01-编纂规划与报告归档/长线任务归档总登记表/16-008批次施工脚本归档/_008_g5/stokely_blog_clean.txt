@@ -1,0 +1,161 @@
+skip to main | skip to sidebar
+
+# Murray's FreeBSD Notes
+
+## Friday, February 29, 2008
+
+### Where are they now? (Summer of Code Alumni)
+
+The Fourth Annual Google Summer of Code will begin soon and it got me wondering about the 58 students that participated in FreeBSD Projects for Summer of Code in 2005, 2006, and 2007. I sent out an email to find out what they're currently up to and was pleasantly surprised by the breadth of the responses. From pursuing grad school and even post-docs to founding start-ups or working in established industry companies (Oracle, Cisco, Google) our summer of code students have pursued a variety of paths since completing their projects.  
+  
+Perhaps the largest number of summer of code alumni are currently in graduate school. Ivan Voras and Fabio Checconi continue to pursue Ph.D. studies and work with FreeBSD in areas related to their original summer of code work. Ru-Gang Xu is nearing completion of his Ph.D. in Computer Science from UCLA. Matus Harvan is pursuing a Ph.D. in Information Security at ETH Zurich. Zhouyi Zhou is a Ph.D student in Institute of Software, Chinese Academy of Sciences and has recently written a paper about static analysis on the MAC Framework with FreeBSD Core Team member Robert Watson. Alexey Tarasov is a Ph.D. student working part-time at the Computing Center at Far Eastern Branch of the Russian Academy of Sciences. Jesper Rosenkilde is studying for an M.Sc. in mathematics and computer science and working as a department system administrator. Constantine A. Murenin is pursuing an MMath at the University of Waterloo and is a full fledged OpenBSD committer that also continues to follow FreeBSD. Nanjun LI has moved to the UK for a postdoc in the University of Edinburgh and is awaiting his upcoming Ph.D. dissertation defense. His current research focuses on wireless sensor networks and a related application called "Firegrid", and he still prefers FreeBSD as a networking platform. Maxim Zhuravlev worked on the Generic Input Device Layer for Google Summer of Code 2007, but this has since moved to a more general Enhanced NewBus project.   
+  
+Emily Boyd from our 2005 summer of code has co-founded an online task management service, Remember The Milk. Roman Divacky successfully graduated after participating in both 2006 and 2007 Summer of Code and he is now employed in Unix development and still involved with FreeBSD. Christoph Mathys is working at Lucerne university. Victor Cruceru is currently a Software Engineer at Oracle's European Development Center doing UNIX porting and integration. Garrett Cooper is now working for Cisco and he credits his FreeBSD and Google Summer of Code experience in helping him land that job. Chris Jones worked on GVinum for Summer of Code 2005 and then Jail Resource Limits for Summer of Code 2006. After two successful summers, he went on to join Google's Site Reliability Engineering team in Mountain View, California.  
+  
+And finally, the following 8 students (I hope I didn't forget any?) were given full commit access to the FreeBSD source code repository to facilitate their continuing development work on FreeBSD after the Summer of Code ended :  
+Michael Bushkov, Ulf Lilleengen, Kai Wang, Rui Paulo, Attilio Rao, Gábor Kövesdán, Paolo Pisati, and Shteryana Shopova.
+
+ Posted by Murray at 6:40 PM
+
+ Labels: google, summer of code
+
+#### 4 comments:
+
+Murray said... 
+Roman Divacky has just become a full fledged src/ committer after spending two summers working on Linux 2.6 compatibility. That brings the count to at least 9 former Summer of Code students that are now committers.
+
+March 17, 2008 at 3:44 PM
+
+Murray said... 
+Another update: Ryan Beasley, who worked on sound support in FreeBSD for Summer of Code 2006 is now working at VMware in the Guest Components team, and is spending at least part of his time there working with FreeBSD 7.0R.
+
+March 30, 2008 at 5:19 PM
+
+Murray said... 
+An article based on this post was published in the March 2008 Open Source Business Resource. Thanks Dru!.
+
+March 30, 2008 at 5:26 PM
+
+Murray said... 
+Congratulations to Ivan Voras, our 10th former Summer of Code student to be granted a full commit bit.
+
+June 12, 2008 at 6:19 PM
+
+Post a Comment
+
+Newer PostOlder PostHome
+
+ Subscribe to: Post Comments (Atom)
+
+## Subscribe Now
+
+Subscribe in a reader
+
+## Links
+
+*   Personal Blog
+*   Professional Page
+*   FreeBSD
+*   FreeBSD Mall
+*   My FreeBSD.org site
+*   Personal Site / Photos
+
+## Blog Archive
+
+*   ►)2023(4)
+    *   ►)October(1)
+
+    *   ►)May(3)
+
+*   ►)2016(1)
+    *   ►)October(1)
+
+*   ►)2015(1)
+    *   ►)January(1)
+
+*   ►)2013(2)
+    *   ►)November(1)
+
+    *   ►)June(1)
+
+*   ►)2012(1)
+    *   ►)February(1)
+
+*   ►)2011(2)
+    *   ►)August(2)
+
+*   ►)2010(9)
+    *   ►)October(1)
+
+    *   ►)September(1)
+
+    *   ►)August(2)
+
+    *   ►)May(2)
+
+    *   ►)April(1)
+
+    *   ►)February(1)
+
+    *   ►)January(1)
+
+*   ►)2009(18)
+    *   ►)December(1)
+
+    *   ►)July(3)
+
+    *   ►)May(2)
+
+    *   ►)April(4)
+
+    *   ►)March(4)
+
+    *   ►)February(2)
+
+    *   ►)January(2)
+
+*   ▼)2008(29)
+    *   ►)December(4)
+
+    *   ►)November(1)
+
+    *   ►)October(3)
+
+    *   ►)September(1)
+
+    *   ►)July(1)
+
+    *   ►)June(3)
+
+    *   ►)May(3)
+
+    *   ►)April(6)
+
+    *   ►)March(3)
+
+    *   ▼)February(2)
+        *   Where are they now? (Summer of Code Alumni)
+        *   Now working in San Francisco
+
+    *   ►)January(2)
+
+*   ►)2007(2)
+    *   ►)December(1)
+
+    *   ►)October(1)
+
+## Murray's shared items in Google Reader
+
+Loading...
+
+## About Me
+
+MurrayView my complete profile
+
+## Followers
+
+## Subscribe via email
+
+Enter your email address:
+
+Delivered by FeedBurner

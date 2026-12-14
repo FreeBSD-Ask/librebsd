@@ -1,0 +1,7 @@
+008-5 b025：V68 11.5.5 T318 填充——退出声明的引用实例（负结果，复用 claim 避锁）
+
+11.5.5 退出声明的引用实例 skeleton→filled（1219 CJK，3 行引文，1 DOC_MINE，复用 claim 不写库）。
+负结果：全 openbsd 邮件库 0 命中该帖 Message-ID/引用（原帖未入本地库）、marc thread 无后续引用；
+未见被引作付费实习或项目自决讨论文本的实例（0 信任边界：未获转引≠绝无转引）。
+DOC_MINE 复用 CL-RM-499766（ref 10126）；> 引尾句逐字。
+门禁：V68.11.5.5 零 FAIL、subsection-design PASS 3、md-bold/outline-dup 清。V68 skeleton 372→371。

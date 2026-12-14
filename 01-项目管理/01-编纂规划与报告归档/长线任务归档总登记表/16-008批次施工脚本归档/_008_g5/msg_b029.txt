@@ -1,0 +1,7 @@
+008-5 b029：V68 11.6.4 T318 填充——经费条件的成文边界（负结果）
+
+11.6.4 经费条件的成文边界 skeleton→filled（1301 CJK，2 引文，1 DOC_MINE）。
+新登记 claim CL-RM-499810＋EV-SUP-005748（ref 10063 activities 2014 财务句）。
+负结果：activities 页账本式支出记载无治理成文条件、2014 公告只涉成果归属不及经费治理；
+经费为用途性无条件，不侵蚀项目自决；“不成文非疏漏”。
+门禁：V68.11.6.4 零 FAIL、subsection-design PASS 3、md-bold/outline-dup 清。V68 skeleton 368→367。

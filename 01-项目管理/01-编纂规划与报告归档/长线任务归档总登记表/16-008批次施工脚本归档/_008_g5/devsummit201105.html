@@ -1,0 +1,1550 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8">
+<meta name="robots" content="index,nofollow">
+
+<title>DevSummit/201105 - FreeBSD Wiki</title>
+<script type="text/javascript" src="/moin_static1911/common/js/common.js"></script>
+
+<script type="text/javascript">
+<!--
+var search_hint = "Search";
+//-->
+</script>
+
+
+<link rel="stylesheet" type="text/css" charset="utf-8" media="all" href="/moin_static1911/modern/css/common.css">
+<link rel="stylesheet" type="text/css" charset="utf-8" media="screen" href="/moin_static1911/modern/css/screen.css">
+<link rel="stylesheet" type="text/css" charset="utf-8" media="print" href="/moin_static1911/modern/css/print.css">
+<link rel="stylesheet" type="text/css" charset="utf-8" media="projection" href="/moin_static1911/modern/css/projection.css">
+
+<!-- css only for MS IE6/IE7 browsers -->
+<!--[if lt IE 8]>
+   <link rel="stylesheet" type="text/css" charset="utf-8" media="all" href="/moin_static1911/modern/css/msie.css">
+<![endif]-->
+
+
+<link rel="alternate" title="FreeBSD Wiki: DevSummit/201105" href="/action/rss_rc/DevSummit/201105?diffs=1&amp;show_att=1&amp;action=rss_rc&amp;unique=0&amp;page=DevSummit%2F201105&amp;ddiffs=1" type="application/rss+xml">
+
+
+<link rel="Start" href="/FrontPage">
+<link rel="Alternate" title="Wiki Markup" href="/action/raw/DevSummit/201105?action=raw">
+<link rel="Alternate" media="print" title="Print View" href="/action/print/DevSummit/201105?action=print">
+<link rel="Up" href="/DevSummit">
+<link rel="Appendix" title="ATA_CAM.pdf" href="/DevSummit/201105?action=AttachFile&amp;do=view&amp;target=ATA_CAM.pdf">
+<link rel="Appendix" title="BHyVe.pdf" href="/DevSummit/201105?action=AttachFile&amp;do=view&amp;target=BHyVe.pdf">
+<link rel="Appendix" title="Chromium.pdf" href="/DevSummit/201105?action=AttachFile&amp;do=view&amp;target=Chromium.pdf">
+<link rel="Appendix" title="InterruptQueues.pdf" href="/DevSummit/201105?action=AttachFile&amp;do=view&amp;target=InterruptQueues.pdf">
+<link rel="Appendix" title="NUMA.pdf" href="/DevSummit/201105?action=AttachFile&amp;do=view&amp;target=NUMA.pdf">
+<link rel="Appendix" title="ResourceMapping.pdf" href="/DevSummit/201105?action=AttachFile&amp;do=view&amp;target=ResourceMapping.pdf">
+<link rel="Appendix" title="Toolchain.pdf" href="/DevSummit/201105?action=AttachFile&amp;do=view&amp;target=Toolchain.pdf">
+<link rel="Appendix" title="pkgng.pdf" href="/DevSummit/201105?action=AttachFile&amp;do=view&amp;target=pkgng.pdf">
+<link rel="Search" href="/FindPage">
+<link rel="Index" href="/TitleIndex">
+<link rel="Glossary" href="/WordIndex">
+<link rel="Help" href="/HelpOnFormatting">
+</head>
+
+<body  lang="en" dir="ltr">
+
+<div id="header">
+<div id="logo"><a href="/FrontPage"><img src="/logo-full-thumb.png" alt="Logo"></a></div>
+
+<form id="searchform" method="get" action="/DevSummit/201105">
+<div>
+<input type="hidden" name="action" value="fullsearch">
+<input type="hidden" name="context" value="180">
+<label for="searchinput">Search:</label>
+<input id="searchinput" type="text" name="value" value="" size="20"
+    onfocus="searchFocus(this)" onblur="searchBlur(this)"
+    onkeyup="searchChange(this)" onchange="searchChange(this)" alt="Search">
+<input id="titlesearch" name="titlesearch" type="submit"
+    value="Titles" alt="Search Titles">
+<input id="fullsearch" name="fullsearch" type="submit"
+    value="Text" alt="Search Full Text">
+</div>
+</form>
+<script type="text/javascript">
+<!--// Initialize search form
+var f = document.getElementById('searchform');
+f.getElementsByTagName('label')[0].style.display = 'none';
+var e = document.getElementById('searchinput');
+searchChange(e);
+searchBlur(e);
+//-->
+</script>
+
+<ul id="username"><li><a href="/action/login/DevSummit/201105?action=login" id="login" rel="nofollow">Login</a></li></ul>
+<div id="locationline">
+
+
+<ul id="pagelocation">
+<li><a href="/DevSummit">DevSummit</a></li><li><a href="/DevSummit/201105">201105</a></li>
+</ul>
+
+</div>
+
+
+<ul id="navibar">
+<li class="wikilink"><a href="/RecentChanges">RecentChanges</a></li><li class="wikilink"><a href="/FindPage">FindPage</a></li><li class="wikilink"><a href="/HelpContents">HelpContents</a></li><li class="current"><a href="/DevSummit/201105">DevSummit/201105</a></li>
+</ul>
+
+<div id="pageline"><hr style="display:none;"></div>
+
+<ul class="editbar"><li><span class="disabled">Immutable Page</span></li><li class="toggleCommentsButton" style="display:none;"><a href="#" class="nbcomment" onClick="toggleComments();return false;">Comments</a></li><li><a class="nbinfo" href="/action/info/DevSummit/201105?action=info" rel="nofollow">Info</a></li><li><a class="nbattachments" href="/action/AttachFile/DevSummit/201105?action=AttachFile" rel="nofollow">Attachments</a></li><li>
+<form class="actionsmenu" method="GET" action="/DevSummit/201105">
+<div>
+    <label>More Actions:</label>
+    <select name="action"
+        onchange="if ((this.selectedIndex != 0) &&
+                      (this.options[this.selectedIndex].disabled == false)) {
+                this.form.submit();
+            }
+            this.selectedIndex = 0;">
+        <option value="raw">Raw Text</option>
+<option value="print">Print View</option>
+<option value="RenderAsDocbook">Render as Docbook</option>
+<option value="refresh">Delete Cache</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="SpellCheck">Check Spelling</option>
+<option value="LikePages">Like Pages</option>
+<option value="LocalSiteMap">Local Site Map</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="RenamePage" disabled class="disabled">Rename Page</option>
+<option value="DeletePage" disabled class="disabled">Delete Page</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="show" disabled class="disabled">Subscribe User</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="show" disabled class="disabled">Remove Spam</option>
+<option value="show" disabled class="disabled">Revert to this revision</option>
+<option value="PackagePages">Package Pages</option>
+<option value="SyncPages">Sync Pages</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="Load">Load</option>
+<option value="Save">Save</option>
+<option value="SlideShow">SlideShow</option>
+    </select>
+    <input type="submit" value="Do">
+    
+</div>
+<script type="text/javascript">
+<!--// Init menu
+actionsMenuInit('More Actions:');
+//-->
+</script>
+</form>
+</li></ul>
+
+</div>
+
+<div id="page" lang="en" dir="ltr">
+<div dir="ltr" id="content" lang="en"><span class="anchor" id="top"></span>
+<span class="anchor" id="line-1"></span><span class="anchor" id="line-2"></span><span class="anchor" id="line-3"></span><span class="anchor" id="line-4"></span><span class="anchor" id="line-5"></span><span class="anchor" id="line-6"></span><p class="line867">
+<h1 id="FreeBSD_Developer_Summit.2C_May.2C_2011">FreeBSD Developer Summit, May, 2011</h1>
+<span class="anchor" id="line-7"></span><p class="line874">This page describes the May 2011 FreeBSD Developer Summit, which was colocated with BSDCan 2011 taking place in Ottawa, Canada.  This was a by-invitation event.   FreeBSD committers were welcome to register themselves using this wiki; non-committers had to be sponsored by a committer to attend. <span class="anchor" id="line-8"></span>We highly encouraged attendees to also attend BSDCan 2011. <span class="anchor" id="line-9"></span><span class="anchor" id="line-10"></span><p class="line867"><strong>Registration is now closed.</strong> <span class="anchor" id="line-11"></span><span class="anchor" id="line-12"></span><p class="line867"><div class="table-of-contents"><p class="table-of-contents-heading">Contents<ol><li>
+<a href="#FreeBSD_Developer_Summit.2C_May.2C_2011">FreeBSD Developer Summit, May, 2011</a></li><li>
+<a href="#Sponsors">Sponsors</a></li><li>
+<a href="#Bug_List">Bug List</a></li><li>
+<a href="#Schedule">Schedule</a><ol><li>
+<a href="#Rough_Schedule">Rough Schedule</a></li><li>
+<a href="#Detailed_Schedule">Detailed Schedule</a></li><li>
+<a href="#Working_Groups">Working Groups</a></li><li>
+<a href="#Talk_Descriptions">Talk Descriptions</a></li></ol></li><li>
+<a href="#Attendees">Attendees</a><ol><li>
+<a href="#Developer_Attendees">Developer Attendees</a></li><li>
+<a href="#Guest_Attendees">Guest Attendees</a></li><li>
+<a href="#Meal_Requirements">Meal Requirements</a></li></ol></li><li>
+<a href="#Travel_Information">Travel Information</a></li><li>
+<a href="#Information_on_Prior_Developer_Summits">Information on Prior Developer Summits</a></li></ol></div> <span class="anchor" id="line-13"></span><span class="anchor" id="line-14"></span><p class="line867">
+<h1 id="Sponsors">Sponsors</h1>
+<span class="anchor" id="line-15"></span><p class="line874">Our annual BSDCan developer summit would not be possible without the generous support of sponsors. <span class="anchor" id="line-16"></span><span class="anchor" id="line-17"></span><p class="line867"><a class="http" href="http://www.bsdcan.org/">BSDCan</a> provides logistical support, including organizing rooms for the event and for developers to stay in.  BSDCan also covers board and travel for all BSDCan speakers.  FreeBSD developers can help support the summit by speaking at BSDCan!  You can also help support BSDCan and the developer summit by encouraging people to attend the conference, and especially to attend tutorials. <span class="anchor" id="line-18"></span><span class="anchor" id="line-19"></span><p class="line862">The <a class="http" href="http://www.isc.org/">Internet Systems Consortium</a> has sponsored the T-shirts given to attendees. <span class="anchor" id="line-20"></span><span class="anchor" id="line-21"></span><p class="line862">The <a class="http" href="http://www.FreeBSDFoundation.org/">FreeBSD Foundation</a> covers travel expenses for several attendees.  You can help support the FreeBSD Foundation by <a class="http" href="http://www.FreeBSDFoundation.org/donate/">donating</a>. <span class="anchor" id="line-22"></span><span class="anchor" id="line-23"></span><p class="line867">
+<h1 id="Bug_List">Bug List</h1>
+<span class="anchor" id="line-24"></span><p class="line862">A list of target PRs to work on during the devsummit can be found <a class="http" href="http://people.freebsd.org/~linimon/annotated_prs.devsummit.html">here</a>. <span class="anchor" id="line-25"></span><span class="anchor" id="line-26"></span><p class="line867">
+<h1 id="Schedule">Schedule</h1>
+<span class="anchor" id="line-27"></span><p class="line874">The FreeBSD developer summit takes place on the 11th and 12th of May, on the same days as the BSDCan tutorials (sorry!).  Many developers will arrive on the night of the 10th and meet for dinner and drinks before things kick off.  Most developers will stay on through BSDCan to give and attend talks.  It is an excellent conference--a good FreeBSD developer showing has countless benefits, not least the opportunity to tell the world what we're doing. <span class="anchor" id="line-28"></span><span class="anchor" id="line-29"></span><p class="line862">You may be interested in this helpful <a class="http" href="http://maps.google.ca/maps/ms?f=q&amp;hl=en&amp;geocode=&amp;ie=UTF8&amp;t=h&amp;msa=0&amp;msid=115376119403106089489.000447c98cb0a09982de5&amp;ll=45.422725,-75.680909&amp;spn=0.005188,0.014248&amp;z=17">map of UoO and its immediate vicinity</a> as well as this <a class="http" href="http://www.uottawa.ca/maps/maincampus.html">map of the UoO campus</a>. <span class="anchor" id="line-30"></span><span class="anchor" id="line-31"></span><p class="line867">
+<h2 id="Rough_Schedule">Rough Schedule</h2>
+<span class="anchor" id="line-32"></span><p class="line874">Here's the current general plan: <span class="anchor" id="line-33"></span><div><table><tbody><tr>  <td><p class="line891"><strong>Day</strong> </td>
+  <td><p class="line891"><strong>Morning</strong> </td>
+  <td><p class="line891"><strong>Lunch</strong> </td>
+  <td><p class="line891"><strong>Afternoon</strong> </td>
+  <td><p class="line891"><strong>Dinner</strong> </td>
+  <td><p class="line891"><strong>Evening</strong> </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-34"></span><p class="line862">Tue 10th </td>
+  <td colspan="2" style="background-color: #eeeeee"><p class="line862"> </td>
+  <td colspan="3" style="background-color: #ccffcc"><p class="line862"> Dinner and drinks at the Royal Oak </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-35"></span><p class="line862">Wed 11th </td>
+  <td style="background-color: #ccffcc"><p class="line862"> Working Groups </td>
+  <td><p class="line862"> SMD 422 </td>
+  <td style="background-color: #ccffcc"><p class="line862"> Working Groups </td>
+  <td style="background-color: #ccffcc"><p class="line862"> </td>
+  <td style="background-color: #ccffcc"><p class="line862"> FreeBSD Lounge </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-36"></span><p class="line862">Thu 12th </td>
+  <td style="background-color: #ccffcc"><p class="line862"> Presentations </td>
+  <td><p class="line862"> DMS 1160 </td>
+  <td style="background-color: #ccffcc"><p class="line862"> Presentations </td>
+  <td style="background-color: #ccffcc"><p class="line862">  </td>
+  <td style="background-color: #ccffcc"><p class="line862"> FreeBSD Lounge </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-37"></span><p class="line862">Fri 13th BSDCan </td>
+  <td colspan="4" style="background-color: #ffffcc"><p class="line862">BSDCan </td>
+  <td style="background-color: #ccffcc"><p class="line862"> FreeBSD Lounge </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-38"></span><p class="line862">Sat 14th BSDCan </td>
+  <td colspan="4" style="background-color: #ffffcc"><p class="line862">BSDCan </td>
+  <td style="background-color: #ccffcc"><p class="line862"> FreeBSD Lounge </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-39"></span><p class="line862">Sun 15th BSDCan </td>
+  <td style="background-color: #ffffcc"><p class="line862"> Breakfast </td>
+  <td colspan="5" style="background-color: #eeeeee"><p class="line862"> followed by tourist things </td>
+</tr>
+</tbody></table></div><span class="anchor" id="line-40"></span><span class="anchor" id="line-41"></span><p class="line867">
+<h2 id="Detailed_Schedule">Detailed Schedule</h2>
+<span class="anchor" id="line-42"></span><p class="line874">Working group sessions will be held in smaller rooms in Simard Hall (SMD).  All of Thursday, May 12th will be held in Desmarais (DMS).  Additional short talks will be given during a FreeBSD Developers' Summit track at BSDCan in DMS 1150 on Friday, May 13th.  The events in this track will be part of BSDCan and require a BSDCan registration. <span class="anchor" id="line-43"></span>All rooms will have AV equipment. <span class="anchor" id="line-44"></span><span class="anchor" id="line-45"></span><p class="line874">Simard Hall (SMD) is located at the northern end of the parking lot beside the Residence building.  The Desmarais (DMS) building is located northwest of Simard Hall on Laurier Avenue. <span class="anchor" id="line-46"></span><span class="anchor" id="line-47"></span><p class="line874">Please arrive by 8:45am for the morning sessions so that we can get started around 9:00am.  Attendees will be able to pick up badges and T-shirts from 8:00am to 9:00am each morning. <span class="anchor" id="line-48"></span><span class="anchor" id="line-49"></span><p class="line862">Note:  In order to attend a working group meeting on  Day 1 you <strong>MUST</strong> contact the working group organizer and <span class="anchor" id="line-50"></span>be approved to attend.  The goal is to keep each working group small and focused.  Lunch on May 11th will be served in SMD 422. <span class="anchor" id="line-51"></span><span class="anchor" id="line-52"></span><p class="line867"><strong>May 11th (Wednesday)</strong> <span class="anchor" id="line-53"></span><span class="anchor" id="line-54"></span><div><table><tbody><tr>  <td><p class="line862"> </td>
+  <td><p class="line862"> <strong>Track 1</strong> </td>
+  <td><p class="line862"> <strong>Track 2</strong> </td>
+  <td><p class="line862"> <strong>Track 3</strong> </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-55"></span><p class="line862"> Location   </td>
+  <td><p class="line862"> SMD 430 </td>
+  <td><p class="line862"> SMD 428 </td>
+  <td><p class="line862"> SMD 422 </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-56"></span><p class="line862"> 8:00-9:00  </td>
+  <td><p class="line862"> </td>
+  <td><p class="line862"> </td>
+  <td><p class="line862"> Setup / Badges </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-57"></span><p class="line862"> 9:00-12:00 </td>
+  <td><p class="line862"> Vendor Summit </td>
+  <td><p class="line862"> Documentation </td>
+  <td><p class="line862"> Ports </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-58"></span><p class="line862">12:00-13:00 </td>
+  <td><p class="line862"> </td>
+  <td><p class="line862"> </td>
+  <td><p class="line862"> Lunch </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-59"></span><p class="line862">13:00-14:30 </td>
+  <td><p class="line862"> Capsicum </td>
+  <td><p class="line862"> Ports Part 2 </td>
+  <td><p class="line862"> Virtualization </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-60"></span><p class="line862">14:30-15:00 </td>
+  <td colspan="3"><p class="line862"> Break </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-61"></span><p class="line862">15:00-16:30 </td>
+  <td><p class="line862"> Networking </td>
+  <td><p class="line862"> PCI </td>
+  <td><p class="line862"> File Systems </td>
+</tr>
+</tbody></table></div><span class="anchor" id="line-62"></span><span class="anchor" id="line-63"></span><p class="line867"><strong>May 12th (Thursday)</strong> <span class="anchor" id="line-64"></span><span class="anchor" id="line-65"></span><div><table><tbody><tr>  <td><p class="line862"> Location </td>
+  <td><p class="line862"> DMS 1160 </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-66"></span><p class="line862"> 8:00-9:00 </td>
+  <td><p class="line862"> Setup / Badges </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-67"></span><p class="line862"> 9:00-9:30 </td>
+  <td><p class="line862"> Opening </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-68"></span><p class="line862"> 9:30-11:30 </td>
+  <td><p class="line862"> Working Group Reports, 10 minute presentations with 5 minute Q&amp;A </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-69"></span><p class="line862">11:30-12:00 </td>
+  <td><p class="line862"> FreeBSD Foundation Presentation </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-70"></span><p class="line862">12:00-13:00 </td>
+  <td><p class="line862"> Lunch  </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-71"></span><p class="line862">13:00-14:30 </td>
+  <td><p class="line862"> 9.0 Finalization Planning (Landing the Airplane) </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-72"></span><p class="line862">14:30-15:00 </td>
+  <td><p class="line862"> Break </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-73"></span><p class="line862">15:00-16:30 </td>
+  <td><p class="line862"> 10.0 Discussion </td>
+</tr>
+</tbody></table></div><span class="anchor" id="line-74"></span><span class="anchor" id="line-75"></span><p class="line867"><strong>May 13th (Friday)</strong> <span class="anchor" id="line-76"></span><span class="anchor" id="line-77"></span><div><table><tbody><tr>  <td><p class="line862"> Location </td>
+  <td colspan="2"><p class="line862"> DMS 1150 </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-78"></span><p class="line862"> 10:00-11:00 </td>
+  <td><p class="line862"> Capsicum </td>
+  <td><p class="line862"> <a href="/RobertWatson">RobertWatson</a> </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-79"></span><p class="line862"> 11:00-11:30 </td>
+  <td colspan="2"><p class="line862"> Break </td>
+</tr>
+<tr>  <td colspan="1" rowspan="3" style="text-align: center"><span class="anchor" id="line-80"></span><p class="line862"> 11:30-12:30 </td>
+  <td><p class="line862"> <a class="attachment" href="/DevSummit/201105?action=AttachFile&amp;do=view&amp;target=ResourceMapping.pdf" title="Mapping new-bus Resources">Mapping new-bus Resources</a> </td>
+  <td><p class="line862"> <a href="/JohnBaldwin">JohnBaldwin</a> </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-81"></span><p class="line862"> <a class="attachment" href="/DevSummit/201105?action=AttachFile&amp;do=view&amp;target=NUMA.pdf" title="NUMA">NUMA</a> </td>
+  <td><p class="line862"> <a href="/MarcelMoolenaar">MarcelMoolenaar</a> </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-82"></span><p class="line862"> <a class="http" href="http://people.freebsd.org/~pjd/geomperf.pdf">GEOM Performance</a> </td>
+  <td><p class="line862"> <a href="/PawelJakubDawidek">PawelJakubDawidek</a> </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-83"></span><p class="line862"> 12:30-13:30 </td>
+  <td colspan="2"><p class="line862"> Lunch </td>
+</tr>
+<tr>  <td colspan="1" rowspan="2" style="text-align: center"><span class="anchor" id="line-84"></span><p class="line862"> 13:30-14:30 </td>
+  <td><p class="line862"> <a class="attachment" href="/DevSummit/201105?action=AttachFile&amp;do=view&amp;target=BHyVe.pdf" title="BSD Hypervisor">BSD Hypervisor</a> </td>
+  <td><p class="line862"> <a class="nonexistent" href="/PeterGrehan">PeterGrehan</a> and <a href="/NeelNatu">NeelNatu</a> </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-85"></span><p class="line862"> <a class="attachment" href="/DevSummit/201105?action=AttachFile&amp;do=view&amp;target=InterruptQueues.pdf" title="Interrupt Queues">Interrupt Queues</a> </td>
+  <td><p class="line862"> <a href="/JohnBaldwin">JohnBaldwin</a> </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-86"></span><p class="line862"> 14:30-15:00 </td>
+  <td colspan="2"><p class="line862"> Break </td>
+</tr>
+<tr>  <td colspan="1" rowspan="3" style="text-align: center"><span class="anchor" id="line-87"></span><p class="line862"> 15:00-16:00 </td>
+  <td><p class="line862"> IPMI in the Enterprise </td>
+  <td><p class="line862"> Sean Bruno </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-88"></span><p class="line862"> <a class="attachment" href="/DevSummit/201105?action=AttachFile&amp;do=view&amp;target=ATA_CAM.pdf" title="ATA_CAM">ATA_CAM</a> </td>
+  <td><p class="line862"> <a href="/AlexanderMotin">AlexanderMotin</a> </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-89"></span><p class="line862"> Complex Assertions </td>
+  <td><p class="line862"> <a href="/JonathanAnderson">JonathanAnderson</a> </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-90"></span><p class="line862"> 16:00-16:30 </td>
+  <td colspan="2"><p class="line862"> Break </td>
+</tr>
+<tr>  <td colspan="1" rowspan="3" style="text-align: center"><span class="anchor" id="line-91"></span><p class="line862"> 16:30-17:30 </td>
+  <td><p class="line862"> <a class="attachment" href="/DevSummit/201105?action=AttachFile&amp;do=view&amp;target=Toolchain.pdf" title="State of the Toolchain">State of the Toolchain</a> </td>
+  <td><p class="line862"> <a href="/BrooksDavis">BrooksDavis</a> </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-92"></span><p class="line862"> <a class="attachment" href="/DevSummit/201105?action=AttachFile&amp;do=view&amp;target=pkgng.pdf" title="pkgng">pkgng</a> </td>
+  <td><p class="line862"> <a href="/BaptisteDaroussin">BaptisteDaroussin</a> </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-93"></span><p class="line862"> <a class="attachment" href="/DevSummit/201105?action=AttachFile&amp;do=view&amp;target=Chromium.pdf" title="Chromium">Chromium</a> </td>
+  <td><p class="line862"> <a href="/ReneLadan">ReneLadan</a> </td>
+</tr>
+</tbody></table></div><span class="anchor" id="line-94"></span><span class="anchor" id="line-95"></span><p class="line867">
+<h2 id="Working_Groups">Working Groups</h2>
+<span class="anchor" id="line-96"></span><p class="line874">These sessions are intended to get developers with common areas of interest or specific projects in mind together for collaboration and hacking.  They might involve prepared presentations, structured code reading, or a notebook-assisted whiteboard session.  Advance preparation for such events is critical so everyone comes to the table with the right reading done so you can get to the meat of the matter. <span class="anchor" id="line-97"></span><div><table><tbody><tr>  <td><p class="line891"><strong>Topic Session</strong> </td>
+  <td><p class="line891"><strong>Session Leader</strong> </td>
+  <td><p class="line891"><strong>Description</strong> </td>
+  <td><p class="line891"><strong>Goal</strong> </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-98"></span><p class="line862"> Vendor Summit </td>
+  <td><p class="line862"> gnn@ </td>
+  <td><p class="line862"> A forum for FreeBSD consumers to meet with FreeBSD developers </td>
+  <td><p class="line862"> - </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-99"></span><p class="line862"> <a href="/DevSummit/201105/Ports">Ports</a> </td>
+  <td><p class="line862"> erwin@ </td>
+  <td><p class="line862"> Improving support for upgrading using pre-built packages </td>
+  <td><p class="line862"> - </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-100"></span><p class="line862"> <a href="/DevSummit/201105/Capsicum">Capsicum</a> </td>
+  <td><p class="line862"> rwatson@ </td>
+  <td><p class="line862"> Discuss the <a class="http" href="http://www.cl.cam.ac.uk/research/security/capsicum/">Capsicum</a> capability system for FreeBSD, including 9.x merge, Linux port, application adaptation, etc. </td>
+  <td><p class="line862"> - </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-101"></span><p class="line862"> <a href="/DevSummit/201105/Virtualization">Virtualization</a> </td>
+  <td><p class="line862"> gibbs@ </td>
+  <td><p class="line862"> Xen, <a href="/VirtualBox">VirtualBox</a>, BSD Hypervisor, Virtualized Installation Images </td>
+  <td><p class="line862"> Understand current state of FreeBSD virtualization, set policy for virtualized install image support </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-102"></span><p class="line862"> <a href="/DevSummit/201105/Networking">Networking</a> </td>
+  <td><p class="line862"> bz@ </td>
+  <td><p class="line862"> Figure out needs and future directions of the network stack </td>
+  <td><p class="line862"> - </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-103"></span><p class="line862"> <a href="/DevSummit/201105/PCI">PCI</a> </td>
+  <td><p class="line862"> jhb@ </td>
+  <td><p class="line862"> Planning implementation of Hotplug PCI and PCI Advanced Error Reporting </td>
+  <td><p class="line862"> - </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-104"></span><p class="line862"> <a href="/DevSummit/201105/FileSystems">File Systems</a> </td>
+  <td><p class="line862"> mckusick@ </td>
+  <td><p class="line862"> Figure out needs and future directions of file system support </td>
+  <td><p class="line862"> - </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-105"></span><p class="line862"> <a href="/DevSummit/201105/Documentation">Documentation</a> </td>
+  <td><p class="line862"> dru@, bcr@ </td>
+  <td><p class="line862"> Discuss improving toolchains and contents of our documentation set </td>
+  <td><p class="line862"> Brainstorming about a plan and time schedule for infrastructural changes; Discuss classification of our documentations and maintenance policy. Plus, discuss what toolchains/formats we can use for our goals; Review and discuss updating contents and submitted items in the <a href="/DocIdeaList">DocIdeaList</a>. </td>
+</tr>
+</tbody></table></div><span class="anchor" id="line-106"></span><span class="anchor" id="line-107"></span><p class="line867">
+<h2 id="Talk_Descriptions">Talk Descriptions</h2>
+<span class="anchor" id="line-108"></span><p class="line874">Just high level ideas for now.  Tell us about your latest project, brainstorm on solutions to a hard problem, train us to use a new tool, make observations about a FreeBSD development process and how to improve it, tell us how your company uses FreeBSD, or coordinate activities.  Please do not duplicate a talk that you are giving at BSDCan. <span class="anchor" id="line-109"></span><div><table><tbody><tr>  <td><p class="line891"><strong>Talk</strong> </td>
+  <td><p class="line891"><strong>Speaker</strong> </td>
+  <td style="text-align: center;"><p class="line891"><strong>Description</strong> </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-110"></span><p class="line891"><a class="attachment" href="/DevSummit/201105?action=AttachFile&amp;do=view&amp;target=Toolchain.pdf" title="State of the Toolchain">State of the Toolchain</a></td>
+  <td><p class="line891"><a href="/BrooksDavis">BrooksDavis</a></td>
+  <td><p class="line862">A quick overview of the current status of the Toolchain in FreeBSD including what's in the base system and what needs an owner.</td>
+</tr>
+<tr>  <td><span class="anchor" id="line-111"></span><p class="line891"><a class="attachment" href="/DevSummit/201105?action=AttachFile&amp;do=view&amp;target=pkgng.pdf" title="pkgng">pkgng</a> </td>
+  <td><p class="line862"> <a href="/BaptisteDaroussin">BaptisteDaroussin</a> </td>
+  <td><p class="line862">Replacing pkg_install: new design and new features, development status </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-112"></span><p class="line891"><a class="attachment" href="/DevSummit/201105?action=AttachFile&amp;do=view&amp;target=ResourceMapping.pdf" title="Mapping new-bus Resources">Mapping new-bus Resources</a> </td>
+  <td><p class="line862"> <a href="/JohnBaldwin">JohnBaldwin</a> </td>
+  <td><p class="line862">Problems due to overloading of bus_activate_resource() to map resources into bus space </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-113"></span><p class="line891"><a class="attachment" href="/DevSummit/201105?action=AttachFile&amp;do=view&amp;target=BHyVe.pdf" title="BSD Hypervisor">BSD Hypervisor</a> </td>
+  <td><p class="line862"> <a class="nonexistent" href="/PeterGrehan">PeterGrehan</a> and <a href="/NeelNatu">NeelNatu</a> </td>
+  <td><p class="line862">A FreeBSD-based hypervisor </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-114"></span><p class="line891"><a class="attachment" href="/DevSummit/201105?action=AttachFile&amp;do=view&amp;target=InterruptQueues.pdf" title="Interrupt Queues">Interrupt Queues</a> </td>
+  <td><p class="line862"> <a href="/JohnBaldwin">JohnBaldwin</a> </td>
+  <td><p class="line862">Reworking interrupt threads to properly support filters </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-115"></span><p class="line891"><a class="attachment" href="/DevSummit/201105?action=AttachFile&amp;do=view&amp;target=NUMA.pdf" title="NUMA">NUMA</a> </td>
+  <td><p class="line862"> <a class="nonexistent" href="/MarcelMoolenar">MarcelMoolenar</a> </td>
+  <td><p class="line862">SGI Altix NUMA experiences </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-116"></span><p class="line862">IPMI in the Enterprise </td>
+  <td><p class="line862"> <a href="/SeanBruno">SeanBruno</a> </td>
+  <td><p class="line862">Using IPMI to replace terminal servers and remote power controllers at Yahoo! </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-117"></span><p class="line891"><a class="attachment" href="/DevSummit/201105?action=AttachFile&amp;do=view&amp;target=ATA_CAM.pdf" title="ATA_CAM">ATA_CAM</a> </td>
+  <td><p class="line862"> <a href="/AlexanderMotin">AlexanderMotin</a> </td>
+  <td><p class="line862">An introduction to ahci(4), ATA_CAM, and geom_raid(4) </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-118"></span><p class="line891"><a class="attachment" href="/DevSummit/201105?action=AttachFile&amp;do=view&amp;target=Chromium.pdf" title="Chromium">Chromium</a> </td>
+  <td><p class="line862"> <a href="/ReneLadan">ReneLadan</a> </td>
+  <td><p class="line862">The current state of Chromium on FreeBSD </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-119"></span><p class="line891"><a class="http" href="http://people.freebsd.org/~pjd/geomperf.pdf">GEOM Performance</a> </td>
+  <td><p class="line862"> <a href="/PawelJakubDawidek">PawelJakubDawidek</a> </td>
+  <td><p class="line862"> </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-120"></span><p class="line862">Testing Complex Assertions in FreeBSD </td>
+  <td><p class="line862"> <a href="/JonathanAnderson">JonathanAnderson</a> </td>
+  <td><p class="line862"> </td>
+</tr>
+</tbody></table></div><span class="anchor" id="line-121"></span><span class="anchor" id="line-122"></span><p class="line867">
+<h1 id="Attendees">Attendees</h1>
+<span class="anchor" id="line-123"></span><p class="line874">In order to attend, you must register in advance; this allows us to size rooms, order food, provide beverages, and make dinner reservations.  We appreciate your cooperation in letting us know your plans well in advance of the event. Non-committers must be sponsored by a committer in order to attend.  Due to increased attendence in recent years, companies are limited to one non-committer unless permission is explicitly granted by the organizers. <span class="anchor" id="line-124"></span><span class="anchor" id="line-125"></span><p class="line867">
+<h2 id="Developer_Attendees">Developer Attendees</h2>
+<span class="anchor" id="line-126"></span><p class="line874">(Please keep sorted alphabetically by last name.) <span class="anchor" id="line-127"></span><div><table><tbody><tr>  <td><p class="line891"><strong>Developer</strong> </td>
+  <td><p class="line891"><strong>Username</strong> </td>
+  <td><p class="line891"><strong>10th</strong> </td>
+  <td><p class="line891"><strong>11th</strong> </td>
+  <td><p class="line891"><strong>12th</strong> </td>
+  <td><p class="line891"><strong>BSDCan 13th</strong> </td>
+  <td><p class="line891"><strong>BSDCan 14th</strong> </td>
+  <td><p class="line891"><strong>Notes</strong> </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-128"></span><p class="line891"><a href="/ThomasAbthorpe">ThomasAbthorpe</a> </td>
+  <td><p class="line862"> tabthorpe </td>
+  <td><p class="line862"> arrive </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> tbd </td>
+  <td><p class="line862"> travel TBD </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-129"></span><p class="line891"><a href="/JonathanAnderson">JonathanAnderson</a> </td>
+  <td><p class="line862"> jonathan </td>
+  <td><p class="line862"> arrive </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> ar YOW 10th UA7157 1830h; dp YOW 15th UA7156 1424h </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-130"></span><p class="line891"><a class="nonexistent" href="/WillAndrews">WillAndrews</a> </td>
+  <td><p class="line862"> will </td>
+  <td><p class="line862"> arrive </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> ar YOW 10th AC460 18:10; dp 15th DL3844 12:28 </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-131"></span><p class="line891"><a href="/JohnBaldwin">JohnBaldwin</a> </td>
+  <td><p class="line862"> jhb </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> travel TBD </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-132"></span><p class="line891"><a href="/ArtemBelevich">ArtemBelevich</a> </td>
+  <td><p class="line862"> art </td>
+  <td><p class="line862"> arrive </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> travel TBD </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-133"></span><p class="line891"><a href="/DianeBruce">DianeBruce</a> </td>
+  <td><p class="line862"> db </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> local  vegetarian </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-134"></span><p class="line891"><a href="/SeanBruno">SeanBruno</a> </td>
+  <td><p class="line862"> sbruno </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> ar YOW 10th Air Canada 8779 22:34, dp 15th Air Canada 457 15:00  </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-135"></span><p class="line891"><a href="/AlanCox">AlanCox</a> </td>
+  <td><p class="line862"> alc </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> travel TBD </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-136"></span><p class="line891"><a href="/BaptisteDaroussin">BaptisteDaroussin</a> </td>
+  <td><p class="line862"> bapt </td>
+  <td><p class="line862"> TBD </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> Travel TBD </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-137"></span><p class="line891"><a href="/BradDavis">BradDavis</a> </td>
+  <td><p class="line862"> brd </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> travel TBD </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-138"></span><p class="line891"><a href="/BrooksDavis">BrooksDavis</a> </td>
+  <td><p class="line862"> brooks </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> ar YOW 10th UA7581 19:37; dp 15th UA7158 11:34 </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-139"></span><p class="line891"><a href="/PawelJakubDawidek">PawelJakubDawidek</a> </td>
+  <td><p class="line862"> pjd </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> travel TBD </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-140"></span><p class="line891"><a href="/JulianElischer">JulianElischer</a> </td>
+  <td><p class="line862"> julian </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> ar YOW 10th UA7581 19:37; dp 15th CN2394 11:11 </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-141"></span><p class="line891"><a href="/MatthewFleming">MatthewFleming</a> </td>
+  <td><p class="line862"> mdf </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> maybe </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> ar YOW 10th AC166 17:17; dp 15th AC139 13:00 </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-142"></span><p class="line891"><a class="nonexistent" href="/JustinGibbs">JustinGibbs</a> </td>
+  <td><p class="line862"> gibbs </td>
+  <td><p class="line862"> arrive </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862">ar YOW 10th AC460 18:10; dp 15th DL3844 12:28</td>
+</tr>
+<tr>  <td><span class="anchor" id="line-143"></span><p class="line891"><a href="/DaichiGoto">DaichiGoto</a> </td>
+  <td><p class="line862"> daichi </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> ar 9th YOW AC462 19:10, dp 15th YOW AC449 11:00 </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-144"></span><p class="line891"><a class="nonexistent" href="/PeterGrehan">PeterGrehan</a> </td>
+  <td><p class="line862"> grehan </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> ar YOW 10th AC456 16:10; dp 15th AC447 10:00 </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-145"></span><p class="line891"><a class="nonexistent" href="/JamieGritton">JamieGritton</a> </td>
+  <td><p class="line862"> jamie </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td></td>
+</tr>
+<tr>  <td><span class="anchor" id="line-146"></span><p class="line891"><a class="nonexistent" href="/AlexanderKabaev">AlexanderKabaev</a> </td>
+  <td><p class="line862"> kan </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td></td>
+</tr>
+<tr>  <td><span class="anchor" id="line-147"></span><p class="line891"><a class="nonexistent" href="/ZackKirsch">ZackKirsch</a> </td>
+  <td><p class="line862"> zack </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> ar YOW 10th AC166 17:17; dp 15th AC139 13:00 </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-148"></span><p class="line891"><a href="/ReneLadan">ReneLadan</a> </td>
+  <td><p class="line862"> rene </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> ar YYZ 8th DL9401 19:30; dp YYZ 20th DL9398 17:30, combined with holiday </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-149"></span><p class="line891"><a href="/MaxLaier">MaxLaier</a> </td>
+  <td><p class="line862"> mlaier </td>
+  <td><p class="line862"> TBD </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> ar YOW 10th AC166 17:17; dp 15th AC139 13:00 </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-150"></span><p class="line891"><a href="/ErwinLansing">ErwinLansing</a> </td>
+  <td><p class="line862"> erwin </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> ar XDS 9th KL0301 20:10, dp XDS 15th KL0300 14:45 </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-151"></span><p class="line891"><a href="/BenLaurie">BenLaurie</a> </td>
+  <td><p class="line862"> benl </td>
+  <td><p class="line862"> arrive </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> ar YOW 10th AC8049 21:05 dp TBD </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-152"></span><p class="line891"><a class="nonexistent" href="/SamLeffler">SamLeffler</a> </td>
+  <td><p class="line862"> sam </td>
+  <td><p class="line862"> arrive </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> travel TBD </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-153"></span><p class="line891"><a href="/MarkLinimon">MarkLinimon</a> </td>
+  <td><p class="line862"> linimon </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> travel TBD </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-154"></span><p class="line891"><a href="/WarnerLosh">WarnerLosh</a> </td>
+  <td><p class="line862"> imp </td>
+  <td><p class="line862"> arrive </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> ar YOW 10th 16:10; dp 15th 11am </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-155"></span><p class="line891"><a href="/PeterLosher">PeterLosher</a> </td>
+  <td><p class="line862"> plosher </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> no </td>
+  <td><p class="line862"> travel TBD </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-156"></span><p class="line891"><a class="nonexistent" href="/ErmalLuci">ErmalLuci</a> </td>
+  <td><p class="line862"> eri </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> travel TBD </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-157"></span><p class="line891"><a class="nonexistent" href="/RickMacklem">RickMacklem</a> </td>
+  <td><p class="line862"> rmacklem </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> maybe </td>
+  <td><p class="line862"> maybe </td>
+  <td></td>
+</tr>
+<tr>  <td><span class="anchor" id="line-158"></span><p class="line891"><a href="/EdMaste">EdMaste</a> </td>
+  <td><p class="line862"> emaste </td>
+  <td><p class="line862"> likely </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> TBD </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-159"></span><p class="line891"><a href="/KirkMcKusick">KirkMcKusick</a> </td>
+  <td><p class="line862"> mckusick </td>
+  <td><p class="line862"> arrive </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> ar YOW 10th UA6954 19:40; dp YOW 15th UA6525 8:35 </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-160"></span><p class="line891"><a class="nonexistent" href="/KenMerry">KenMerry</a> </td>
+  <td><p class="line862"> ken </td>
+  <td><p class="line862"> arrive </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> arrive YOW 10th AC460 18:10; depart YOW 15th DL3844 12:28</td>
+</tr>
+<tr>  <td><span class="anchor" id="line-161"></span><p class="line891"><a href="/MarcelMoolenaar">MarcelMoolenaar</a> </td>
+  <td><p class="line862"> marcel </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> travel TBD </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-162"></span><p class="line891"><a href="/KrisMoore">KrisMoore</a> </td>
+  <td><p class="line862"> kmoore </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> ar YOW 10th DL4027 16:12; dp YOW 15th DL3844 12:28 </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-163"></span><p class="line891"><a href="/AlexanderMotin">AlexanderMotin</a> </td>
+  <td><p class="line862"> mav </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> ar YOW 10th LH5482 15:50; dp YOW 16th UA7138 6:25 </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-164"></span><p class="line891"><a href="/NeelNatu">NeelNatu</a> </td>
+  <td><p class="line862"> neel </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> ar YOW 10th UA7204 4:32; dp YOW 15th Delta 4318 6:00 am</td>
+</tr>
+<tr>  <td><span class="anchor" id="line-165"></span><p class="line891"><a href="/GeorgeNevilleNeil">GeorgeNevilleNeil</a> </td>
+  <td><p class="line862"> gnn </td>
+  <td><p class="line862"> arrive </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> travel TBD </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-166"></span><p class="line891"><a href="/SimonNielsen">SimonNielsen</a> </td>
+  <td><p class="line862"> simon </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> ar XDS 9th KL0301 20:10, dp XDS 15th KL0300 14:45 </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-167"></span><p class="line891"><a href="/DavidOBrien">DavidOBrien</a></td>
+  <td><p class="line862"> obrien </td>
+  <td><p class="line862"> arrive </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> travel TBD </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-168"></span><p class="line891"><a href="/PhilipPaeps">PhilipPaeps</a> </td>
+  <td><p class="line862"> philip </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> ar YOW 10th PD265 16:21, dp YOW 15th AC8988 17:30  </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-169"></span><p class="line891"><a href="/JoshPaetzel">JoshPaetzel</a> </td>
+  <td><p class="line862"> jpaetzel </td>
+  <td><p class="line862"> arrive </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> travel TBD </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-170"></span><p class="line891"><a class="nonexistent" href="/NavdeepParhar">NavdeepParhar</a> </td>
+  <td><p class="line862"> np </td>
+  <td><p class="line862"> arrive </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> travel TBD </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-171"></span><p class="line891"><a href="/RuiPaulo">RuiPaulo</a> </td>
+  <td><p class="line862"> rpaulo </td>
+  <td><p class="line862"> arrive </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> ar YOW 10th 21:48; dp YOW 15th 11:34 </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-172"></span><p class="line891"><a href="/ColinPercival">ColinPercival</a> </td>
+  <td><p class="line862"> cperciva </td>
+  <td><p class="line862"> arrive </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> ar YOW 10th WS564 17:55; dp YOW 14th AC189 18:15 </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-173"></span><p class="line891"><a class="nonexistent" href="/DougRabson">DougRabson</a> </td>
+  <td><p class="line862"> dfr </td>
+  <td><p class="line862"> arrive </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> travel TBD </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-174"></span><p class="line891"><a href="/AttilioRao">AttilioRao</a> </td>
+  <td><p class="line862"> attilio </td>
+  <td><p class="line862"> arrive </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> travel TBD </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-175"></span><p class="line891"><a href="/BenedictReuschling">BenedictReuschling</a> </td>
+  <td><p class="line862"> bcr </td>
+  <td><p class="line862"> arrive </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> ar YOW 10th AC839 15:50; dp YOW 15th AC838 19:40 </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-176"></span><p class="line891"><a href="/OllivierRobert">OllivierRobert</a> </td>
+  <td><p class="line862"> roberto </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> ar YOW 9th 21:00 by bus; dp YOW 14th AC 8986 19:00 </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-177"></span><p class="line891"><a class="nonexistent" href="/HirokiSato">HirokiSato</a> </td>
+  <td><p class="line862"> hrs </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> ar 9th YOW AC462 19:10, dp 15th YOW AC449 11:00 </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-178"></span><p class="line891"><a class="nonexistent" href="/MikeSilbersack">MikeSilbersack</a></td>
+  <td><p class="line862"> silby </td>
+  <td><p class="line862"> arrive </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> TBD </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-179"></span><p class="line891"><a class="nonexistent" href="/MaximSobolev">MaximSobolev</a></td>
+  <td><p class="line862"> sobomax </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> travel TBD </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-180"></span><p class="line891"><a href="/StaceySon">StaceySon</a> </td>
+  <td><p class="line862"> sson </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> travel TBD </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-181"></span><p class="line891"><a href="/RandallStewart">RandallStewart</a> </td>
+  <td><p class="line862"> rrs </td>
+  <td><p class="line862"> arrive </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> Travel TBD </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-182"></span><p class="line891"><a class="nonexistent" href="/RyanStone">RyanStone</a> </td>
+  <td><p class="line862"> rstone </td>
+  <td><p class="line862"> arrive </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> travel TBD </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-183"></span><p class="line891"><a href="/IvanVoras">IvanVoras</a> </td>
+  <td><p class="line862"> ivoras </td>
+  <td><p class="line862"> TBD </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> travel TBD </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-184"></span><p class="line891"><a href="/RobertWatson">RobertWatson</a> </td>
+  <td><p class="line862"> rwatson </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> arr TBD; dp YOW 15th </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-185"></span><p class="line891"><a href="/DougWhite">DougWhite</a> </td>
+  <td><p class="line862"> dwhite </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> - </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-186"></span><p class="line891"><a href="/BjoernZeeb">BjoernZeeb</a> </td>
+  <td><p class="line862"> bz </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> ar YOW 9th AC839 15:50; dp YOW 15th AC838 19:40 </td>
+</tr>
+</tbody></table></div><span class="anchor" id="line-187"></span><span class="anchor" id="line-188"></span><p class="line867">
+<h2 id="Guest_Attendees">Guest Attendees</h2>
+<span class="anchor" id="line-189"></span><p class="line874">Please keep this list alphabetized by attendee last name. <span class="anchor" id="line-190"></span><div><table><tbody><tr>  <td><p class="line891"><strong>Guest</strong> </td>
+  <td><p class="line891"><strong>Affiliation</strong> </td>
+  <td><p class="line891"><strong>Developer Host</strong> </td>
+  <td><p class="line891"><strong>10th</strong> </td>
+  <td><p class="line891"><strong>11th</strong> </td>
+  <td><p class="line891"><strong>12th</strong> </td>
+  <td><p class="line891"><strong>BSDCan 13th</strong> </td>
+  <td><p class="line891"><strong>BSDCan 14th</strong> </td>
+  <td><p class="line891"><strong>Notes</strong> </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-191"></span><p class="line862">Eric Allman </td>
+  <td><p class="line862"> Sendmail Inc </td>
+  <td><p class="line862"> <a href="/KirkMcKusick">KirkMcKusick</a> </td>
+  <td><p class="line862"> arrive </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> ar YOW 10th UA6954 19:40; dp YOW 15th UA6525 8:35  </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-192"></span><p class="line862">Alireza Assadzadeh </td>
+  <td><p class="line862"> Juniper </td>
+  <td><p class="line862"> <a href="/JohnBaldwin">JohnBaldwin</a> </td>
+  <td><p class="line862"> - </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> - </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-193"></span><p class="line862">Andrew Boyer </td>
+  <td><p class="line862"> Avere Systems </td>
+  <td><p class="line862"> <a href="/JohnBaldwin">JohnBaldwin</a> </td>
+  <td><p class="line862"> arrive </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> ar YOW 10th AC462 19:10; dp YOW 15th AC449 11:00 </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-194"></span><p class="line862">Derrick Brashear </td>
+  <td><p class="line862"> OpenAFS </td>
+  <td><p class="line862"> <a href="/JohnBaldwin">JohnBaldwin</a> </td>
+  <td><p class="line862"> - </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> no </td>
+  <td><p class="line862"> no </td>
+  <td><p class="line862"> ar YOW 10th DL4027 16:12; dp YOW 12th DL4027 16:39 </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-195"></span><p class="line862">Chris Buechler </td>
+  <td><p class="line862"> pfSense </td>
+  <td><p class="line862"> <a href="/BjoernZeeb">BjoernZeeb</a> </td>
+  <td><p class="line862"> arrive </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> - </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-196"></span><p class="line862">Martin Burnicki </td>
+  <td><p class="line862"> Meinberg </td>
+  <td><p class="line862"> <a href="/GeorgeNevilleNeil">GeorgeNevilleNeil</a> </td>
+  <td><p class="line862"> arrive </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> - </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-197"></span><p class="line862">Joe <a class="nonexistent" href="/CaraDonna">CaraDonna</a> </td>
+  <td><p class="line862"> NetApp </td>
+  <td><p class="line862"> <a href="/GeorgeNevilleNeil">GeorgeNevilleNeil</a> </td>
+  <td><p class="line862"> arrive </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> unk </td>
+  <td><p class="line862"> unk </td>
+  <td><p class="line862"> - </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-198"></span><p class="line862">Dilip Chhetri </td>
+  <td><p class="line862"> Panassas </td>
+  <td><p class="line862"> <a href="/GeorgeNevilleNeil">GeorgeNevilleNeil</a> </td>
+  <td><p class="line862"> arrive </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> unk </td>
+  <td><p class="line862"> unk </td>
+  <td><p class="line862"> - </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-199"></span><p class="line862">Garrett Cooper </td>
+  <td><p class="line862"> Cisco </td>
+  <td><p class="line862"> <a href="/GeorgeNevilleNeil">GeorgeNevilleNeil</a> </td>
+  <td><p class="line862"> - </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> - </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-200"></span><p class="line862">Brett Davis </td>
+  <td><p class="line862"> iX Systems </td>
+  <td><p class="line862"> <a href="/GeorgeNevilleNeil">GeorgeNevilleNeil</a> </td>
+  <td><p class="line862"> arrive </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes  </td>
+  <td><p class="line862"> - </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-201"></span><p class="line862">Chris Faylor </td>
+  <td><p class="line862"> NetApp </td>
+  <td><p class="line862"> <a class="nonexistent" href="/PeterGrehan">PeterGrehan</a> </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> - </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-202"></span><p class="line862">John Gemignani </td>
+  <td><p class="line862"> Isilon </td>
+  <td><p class="line862"> <a href="/MatthewFleming">MatthewFleming</a> </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> - </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-203"></span><p class="line862">Simon Gerraty </td>
+  <td><p class="line862"> Juniper Networks </td>
+  <td><p class="line862"> <a href="/DavidOBrien">DavidOBrien</a> </td>
+  <td><p class="line862"> TBD </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> - </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-204"></span><p class="line862">Ed Gronke </td>
+  <td><p class="line862"> Panassas </td>
+  <td><p class="line862"> <a href="/GeorgeNevilleNeil">GeorgeNevilleNeil</a> </td>
+  <td><p class="line862"> arrive </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> unk </td>
+  <td><p class="line862"> unk  </td>
+  <td><p class="line862"> - </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-205"></span><p class="line862">Justin Hibbits </td>
+  <td><p class="line862"> Patton Electronics </td>
+  <td><p class="line862"> <a href="/MarcelMoolenaar">MarcelMoolenaar</a> </td>
+  <td><p class="line862"> late </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> - </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-206"></span><p class="line862">John Hixson </td>
+  <td><p class="line862"> iXsystems </td>
+  <td><p class="line862"> <a href="/JoshPaetzel">JoshPaetzel</a> </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> - </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-207"></span><p class="line891"><a class="nonexistent" href="/BenKaduk">BenKaduk</a> </td>
+  <td><p class="line862"> MIT SIPB </td>
+  <td><p class="line862"> <a href="/JohnBaldwin">JohnBaldwin</a> </td>
+  <td><p class="line862"> arrive </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> depart </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-208"></span><p class="line862">Mike Karels </td>
+  <td><p class="line862"> McAfee </td>
+  <td><p class="line862"> <a class="nonexistent" href="/MikeSilbersack">MikeSilbersack</a> </td>
+  <td><p class="line862"> arrive </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> TBD </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-209"></span><p class="line862">Mahesh Kerudi </td>
+  <td><p class="line862"> Panassas </td>
+  <td><p class="line862"> <a href="/GeorgeNevilleNeil">GeorgeNevilleNeil</a> </td>
+  <td><p class="line862"> arrive </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> unk </td>
+  <td><p class="line862"> unk </td>
+  <td><p class="line862"> - </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-210"></span><p class="line862">Steve Kiernan </td>
+  <td><p class="line862"> Juniper </td>
+  <td><p class="line862"> <a href="/RobertWatson">RobertWatson</a> </td>
+  <td><p class="line862"> - </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> - </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-211"></span><p class="line891"><a href="/JulienLaffaye">JulienLaffaye</a> </td>
+  <td><p class="line862"> Student </td>
+  <td><p class="line862"> <a href="/ErwinLansing">ErwinLansing</a> </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> ar YOW 10th 15:35 AC889; dp YOW 15th 18:50 AC888 </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-212"></span><p class="line891"><a href="/DruLavigne">DruLavigne</a> </td>
+  <td><p class="line862"> iXsystems </td>
+  <td><p class="line862"> <a href="/BenedictReuschling">BenedictReuschling</a> </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> - </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-213"></span><p class="line862">Sergio Ligregni </td>
+  <td><p class="line862"> </td>
+  <td><p class="line862"> <a href="/RobertWatson">RobertWatson</a> </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> - </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-214"></span><p class="line891"><a href="/MichaelLucas">MichaelLucas</a> </td>
+  <td><p class="line862"> Michigan Network Services </td>
+  <td><p class="line862"> <a href="/JohnBaldwin">JohnBaldwin</a> </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> travel TBD </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-215"></span><p class="line862">Anil Madhavapeddy </td>
+  <td><p class="line862"> University of Cambridge </td>
+  <td><p class="line862"> <a href="/RobertWatson">RobertWatson</a> </td>
+  <td><p class="line862"> arrive </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> travel TBD </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-216"></span><p class="line862">Erin MacNeil </td>
+  <td><p class="line862"> Juniper </td>
+  <td><p class="line862"> <a href="/JohnBaldwin">JohnBaldwin</a> </td>
+  <td><p class="line862"> - </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> - </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-217"></span><p class="line862">Patrick Mahan </td>
+  <td><p class="line862"> Adara Networks </td>
+  <td><p class="line862"> <a href="/JohnBaldwin">JohnBaldwin</a> </td>
+  <td><p class="line862"> - </td>
+  <td><p class="line862"> - </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> - </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-218"></span><p class="line862">Tim Marsland </td>
+  <td><p class="line862"> Apple </td>
+  <td><p class="line862"> <a href="/RobertWatson">RobertWatson</a> </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> - </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-219"></span><p class="line862">ADAM David Alan Martin </td>
+  <td><p class="line862"> FalconStor Software, Inc. </td>
+  <td><p class="line862"> <a href="/KirkMcKusick">KirkMcKusick</a> </td>
+  <td><p class="line862"> arrive </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes</td>
+  <td><p class="line862"> travel TBD </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-220"></span><p class="line862">David Maxwell </td>
+  <td><p class="line862"> Coverity </td>
+  <td><p class="line862"> <a href="/JohnBaldwin">JohnBaldwin</a> </td>
+  <td><p class="line862"> - </td>
+  <td><p class="line862"> - </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> - </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-221"></span><p class="line862">Steve McConnell </td>
+  <td><p class="line862"> LSI </td>
+  <td><p class="line862"> <a class="nonexistent" href="/KenMerry">KenMerry</a> </td>
+  <td><p class="line862"> arrive </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> travel TBD </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-222"></span><p class="line862">Doug Moore </td>
+  <td><p class="line862"> Cisco </td>
+  <td><p class="line862"> <a href="/AlanCox">AlanCox</a> </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> travel TBD </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-223"></span><p class="line862">Vijayakrishnan Nagarajan </td>
+  <td><p class="line862"> Juniper </td>
+  <td><p class="line862"> <a href="/JohnBaldwin">JohnBaldwin</a> </td>
+  <td><p class="line862"> - </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> - </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-224"></span><p class="line862">Joshua Neal </td>
+  <td><p class="line862"> NetApp </td>
+  <td><p class="line862"> <a href="/NeelNatu">NeelNatu</a> </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> - </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-225"></span><p class="line862">Kevin Nomura </td>
+  <td><p class="line862"> NetApp </td>
+  <td><p class="line862"> <a href="/GeorgeNevilleNeil">GeorgeNevilleNeil</a> </td>
+  <td><p class="line862"> arrive </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> unk </td>
+  <td><p class="line862"> unk </td>
+  <td><p class="line862"> - </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-226"></span><p class="line862">Matt Olander </td>
+  <td><p class="line862"> iX Systems </td>
+  <td><p class="line862"> <a href="/GeorgeNevilleNeil">GeorgeNevilleNeil</a> </td>
+  <td><p class="line862"> arrive </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> - </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-227"></span><p class="line862">Jeff Prem </td>
+  <td><p class="line862"> NetApp </td>
+  <td><p class="line862"> <a class="nonexistent" href="/PeterGrehan">PeterGrehan</a> </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> - </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-228"></span><p class="line862">Kristof Provost </td>
+  <td><p class="line862"> Various </td>
+  <td><p class="line862"> <a href="/PhilipPaeps">PhilipPaeps</a> </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> - </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-229"></span><p class="line862">Hariprasad Shanmugam </td>
+  <td><p class="line862"> Juniper </td>
+  <td><p class="line862"> <a href="/JohnBaldwin">JohnBaldwin</a> </td>
+  <td><p class="line862"> - </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> - </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-230"></span><p class="line862">Anuranjan Shukla </td>
+  <td><p class="line862"> Juniper </td>
+  <td><p class="line862"> <a href="/BjoernZeeb">BjoernZeeb</a> </td>
+  <td><p class="line862"> arrive </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> - </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-231"></span><p class="line862">David Somayajulu </td>
+  <td><p class="line862"> QLogic </td>
+  <td><p class="line862"> <a href="/JohnBaldwin">JohnBaldwin</a> </td>
+  <td><p class="line862"> - </td>
+  <td><p class="line862"> - </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> - </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-232"></span><p class="line862">Pramod Srinivasan </td>
+  <td><p class="line862"> Juniper Networks </td>
+  <td><p class="line862"> <a href="/JohnBaldwin">JohnBaldwin</a> </td>
+  <td><p class="line862"> - </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> - </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-233"></span><p class="line862">Jonathan Stuart </td>
+  <td><p class="line862"> Adara Networks </td>
+  <td><p class="line862"> <a href="/JohnBaldwin">JohnBaldwin</a> </td>
+  <td><p class="line862"> - </td>
+  <td><p class="line862"> - </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> - </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-234"></span><p class="line862">Massimiliano Stucchi </td>
+  <td><p class="line862"> BrianTel </td>
+  <td><p class="line862"> <a href="/AttilioRao">AttilioRao</a> </td>
+  <td><p class="line862"> arrive </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> - </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-235"></span><p class="line862">Scott Ulrich </td>
+  <td><p class="line862"> pfSense </td>
+  <td><p class="line862"> <a href="/BjoernZeeb">BjoernZeeb</a> </td>
+  <td><p class="line862"> arrive </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> - </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-236"></span><p class="line862">John Van Horne </td>
+  <td><p class="line862"> Juniper Networks </td>
+  <td><p class="line862"> <a href="/DavidOBrien">DavidOBrien</a> </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> - </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-237"></span><p class="line862">Matt Williams </td>
+  <td><p class="line862"> Adara Networks </td>
+  <td><p class="line862"> <a href="/JohnBaldwin">JohnBaldwin</a> </td>
+  <td><p class="line862"> - </td>
+  <td><p class="line862"> - </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> - </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-238"></span><p class="line862">Eric Youngblut </td>
+  <td><p class="line862"> Isilon </td>
+  <td><p class="line862"> <a href="/MatthewFleming">MatthewFleming</a> </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> yes </td>
+  <td><p class="line862"> - </td>
+</tr>
+</tbody></table></div><span class="anchor" id="line-239"></span><span class="anchor" id="line-240"></span><p class="line867">
+<h2 id="Meal_Requirements">Meal Requirements</h2>
+<span class="anchor" id="line-241"></span><div><table><tbody><tr>  <td><p class="line891"><strong>Requirement</strong> </td>
+  <td><p class="line891"><strong>Qty</strong> </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-242"></span><p class="line862"> Vegetarian </td>
+  <td><p class="line862"> 2 </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-243"></span><p class="line862"> Diabetic-friendly drinks (e.g. diet soda) </td>
+  <td><p class="line862"> 1 </td>
+</tr>
+</tbody></table></div><span class="anchor" id="line-244"></span><span class="anchor" id="line-245"></span><span class="anchor" id="line-246"></span><p class="line867">
+<h1 id="Travel_Information">Travel Information</h1>
+<span class="anchor" id="line-247"></span><p class="line862">As this event is colocated with <a class="http" href="http://www.bsdcan.org/2011/">BSDCan 2011</a>, all information on the BSDCan web page should apply.  Here are some suggestions that may make planning easier: <span class="anchor" id="line-248"></span><div><table><tbody><tr>  <td><p class="line891"><strong>Arrival date</strong> </td>
+  <td><p class="line862">10th May 2010 </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-249"></span><p class="line891"><strong>Departure date</strong> </td>
+  <td><p class="line862">15th May 2010 </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-250"></span><p class="line891"><strong>Travel method</strong> </td>
+  <td><p class="line862">If traveling from outside Ottawa, fly into Ottawa's international airport (YOW), possibly transferring in Toronto (YYZ).  Air Canada partners with United Airlines, and has direct flights from many US cities and London Heathrow (LHR) as well as Frankfurt (FRA) into Ottawa. </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-251"></span><p class="line891"><strong>Visas</strong> </td>
+  <td><p class="line862">Many attendees will be able to use the Visa Waiver program, but check before traveling. If you need a formal invitation letter (never hurts), let us know. </td>
+</tr>
+<tr>  <td><span class="anchor" id="line-252"></span><p class="line891"><strong>Where to stay</strong> </td>
+  <td><p class="line862">Stay in the university residence halls, or if you really want a hotel, Les Suites. The university residence has two-person suites with private bedrooms but a shared bathroom and kitchenette, and is both clean and comfortable, as well as on-site for the summit. </td>
+</tr>
+</tbody></table></div><span class="anchor" id="line-253"></span><span class="anchor" id="line-254"></span><span class="anchor" id="line-255"></span><span class="anchor" id="line-256"></span><span class="anchor" id="line-257"></span><p class="line862">Remember that you must <strong>separately register for BSDCan</strong> (but only if you are not a BSDCan speaker); visit the BSDCan web page for details. <span class="anchor" id="line-258"></span><span class="anchor" id="line-259"></span><p class="line867">
+<h1 id="Information_on_Prior_Developer_Summits">Information on Prior Developer Summits</h1>
+<span class="anchor" id="line-260"></span><p class="line862">Information on prior Developer Summits is available from the <a href="/DevSummit">DevSummit</a> page. <span class="anchor" id="line-261"></span><span class="anchor" id="line-262"></span><p class="line867"><hr /><p class="line874"> <span class="anchor" id="line-263"></span><a href="/CategoryHistorical">CategoryHistorical</a> <span class="anchor" id="line-264"></span><span class="anchor" id="bottom"></span></div><p id="pageinfo" class="info" lang="en" dir="ltr">DevSummit/201105  (last edited 2021-04-25T09:46:03+0000 by <span title="jethron"><a class="nonexistent" href="/JethroNederhof" title="jethron">JethroNederhof</a></span>)</p>
+
+<div id="pagebottom"></div>
+</div>
+
+
+<div id="footer">
+<ul class="editbar"><li><span class="disabled">Immutable Page</span></li><li class="toggleCommentsButton" style="display:none;"><a href="#" class="nbcomment" onClick="toggleComments();return false;">Comments</a></li><li><a class="nbinfo" href="/action/info/DevSummit/201105?action=info" rel="nofollow">Info</a></li><li><a class="nbattachments" href="/action/AttachFile/DevSummit/201105?action=AttachFile" rel="nofollow">Attachments</a></li><li>
+<form class="actionsmenu" method="GET" action="/DevSummit/201105">
+<div>
+    <label>More Actions:</label>
+    <select name="action"
+        onchange="if ((this.selectedIndex != 0) &&
+                      (this.options[this.selectedIndex].disabled == false)) {
+                this.form.submit();
+            }
+            this.selectedIndex = 0;">
+        <option value="raw">Raw Text</option>
+<option value="print">Print View</option>
+<option value="RenderAsDocbook">Render as Docbook</option>
+<option value="refresh">Delete Cache</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="SpellCheck">Check Spelling</option>
+<option value="LikePages">Like Pages</option>
+<option value="LocalSiteMap">Local Site Map</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="RenamePage" disabled class="disabled">Rename Page</option>
+<option value="DeletePage" disabled class="disabled">Delete Page</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="show" disabled class="disabled">Subscribe User</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="show" disabled class="disabled">Remove Spam</option>
+<option value="show" disabled class="disabled">Revert to this revision</option>
+<option value="PackagePages">Package Pages</option>
+<option value="SyncPages">Sync Pages</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="Load">Load</option>
+<option value="Save">Save</option>
+<option value="SlideShow">SlideShow</option>
+    </select>
+    <input type="submit" value="Do">
+    
+</div>
+<script type="text/javascript">
+<!--// Init menu
+actionsMenuInit('More Actions:');
+//-->
+</script>
+</form>
+</li></ul>
+
+<ul id="credits">
+<li><a href="http://moinmo.in/" title="This site uses the MoinMoin Wiki software.">MoinMoin Powered</a></li><li><a href="http://moinmo.in/Python" title="MoinMoin is written in Python.">Python Powered</a></li><li><a href="http://moinmo.in/GPL" title="MoinMoin is GPL licensed.">GPL licensed</a></li><li><a href="http://validator.w3.org/check?uri=referer" title="Click here to validate this page.">Valid HTML 4.01</a></li>
+</ul>
+
+
+</div>
+</body>
+</html>
+

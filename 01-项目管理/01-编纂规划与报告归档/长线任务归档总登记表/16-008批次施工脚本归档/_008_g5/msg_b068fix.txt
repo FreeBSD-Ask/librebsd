@@ -1,0 +1,5 @@
+008-5 g5-b068-fix：台账行与 changelog 4142 的 U+FFFD 清零
+
+b068 提交时台账行与 changelog 条目混入 U+FFFD（gate 披露未改），已修复为正常字并复扫为 0。
+
+台账 R163；changelog 4142。

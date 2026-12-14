@@ -1,0 +1,7 @@
+008-5 b032：V68 11.7.2 T318 填充——组织身份的差异内容（项目本体/基金会/基金会代管）
+
+11.7.2 组织身份的差异内容 skeleton→filled（1277 CJK，4 引文，1 DOC_MINE，复用 claim 不写库）。
+复用 claim CL-RM-499674（ref 10115 NetBSD 2018 年 9 席）。
+三型身份：FreeBSD 项目本体／NetBSD 基金会／OpenBSD 基金会代管；
+辨“基金会出面≠项目无权”、“档案记在谁名下”。
+门禁：V68.11.7.2 零 FAIL、subsection-design PASS 3、md-bold/outline-dup 清。V68 skeleton 365→364。

@@ -1,0 +1,325 @@
+doubt_id	kw_count	matched_ref_count	sample_fact
+1	8	10	top mentioned (12 times)
+2	8	22	git mentioned (9 times)
+3	8	23	TrustedBSD mentioned (2 times)
+4	8	45	FreeBSD 5.0 mentioned
+5	6	1	Van Vleck 提出交换窄化理论解释 EPR 线宽异常窄现象
+7	8	15	clang mentioned (71 times)
+8	8	24	FreeBSD 7.3.1 mentioned
+9	8	24	FreeBSD 7.3.1 mentioned
+10	8	31	sysctl mentioned (14 times)
+11	8	8	E. C. Molina、H. Nyquist和J. Riordan解决了确定溢出话务峰值度的复杂问题
+12	8	30	OpenBSD mentioned (18 times)
+13	8	5	C 语言的直接前身是 Thompson 为 PDP-7 编写的 B 语言，而 B 又是 BCPL（Martin Rich
+14	8	30	OpenBSD mentioned (18 times)
+15	8	11	FreeBSD 1.1.5 mentioned
+16	8	17	ZFS mentioned (5 times)
+17	8	16	C 语言的直接前身是 Thompson 为 PDP-7 编写的 B 语言，而 B 又是 BCPL（Martin Rich
+18	8	0	
+19	8	16	GPL mentioned (483 times)
+20	8	17	ZFS mentioned (5 times)
+21	8	11	FreeBSD 5.3 mentioned
+22	8	17	ZFS mentioned (5 times)
+23	8	11	FreeBSD 5.3 mentioned
+24	8	19	Karels, Mike mentioned (10 times)
+25	8	35	Karels, Mike mentioned (10 times)
+26	8	14	文献《the-book-of-pf-a-no-nonsense-guide-to-the-openbsd-firewal
+27	8	10	Jargon File 包含大量 UNIX 社群行话（如 "There is no place like ~"、AI k
+28	8	15	scheduler mentioned (6 times)
+29	8	8	Jargon File 包含大量 UNIX 社群行话（如 "There is no place like ~"、AI k
+30	8	26	UNIX 得以免费共享的直接法律原因是 1956 年 AT&T 同意法令（Consent Decree）的限制性要求。
+31	8	6	Jargon File 包含大量 UNIX 社群行话（如 "There is no place like ~"、AI k
+32	8	29	文献《the-book-of-pf-a-no-nonsense-guide-to-the-openbsd-firewal
+33	8	8	Losh, Warner mentioned (1 times)
+34	8	12	UFS mentioned (5 times)
+35	8	13	OpenBSD mentioned (14 times)
+36	8	19	C 语言的直接前身是 Thompson 为 PDP-7 编写的 B 语言，而 B 又是 BCPL（Martin Rich
+37	8	41	文献《the-book-of-pf-a-no-nonsense-guide-to-the-openbsd-firewal
+38	8	8	GPL mentioned (36 times)
+39	8	5	英国牧师Henry Hunnings为取代单触点送话器奠定了基础
+40	8	1	R. F. Pack（NELA）与Bancroft Gherardi（AT&T）共同领导干扰问题技术解决小组
+41	8	11	某次轨道飞行周期为157.60分钟，比飞行前计算的156.48分钟长1.12分钟
+42	8	13	UNIX 为该文献高频技术术语，全文出现 9 次，反映文献技术主题
+43	8	46	Karels, Mike mentioned (10 times)
+44	4	1	Ports Collection mentioned (7 times)
+45	8	16	IPv4 mentioned (2 times)
+46	8	3	文献《openbsd_eurobsdcon2013_sosplice》作者 Alexander Bluhm（2013）收
+47	8	54	Pike 与 Thompson 作为 UTF-8 的设计者，本文是 UTF-8 编码起源的一手亲历文献（文本层为码位映射
+48	8	14	FreeBSD 4.1-RELEASE mentioned
+49	8	42	Pike 与 Thompson 作为 UTF-8 的设计者，本文是 UTF-8 编码起源的一手亲历文献（文本层为码位映射
+50	8	27	Baldwin, John mentioned (2 times)
+51	8	39	McKusick, Marshall Kirk mentioned (11 times)
+52	8	19	McKusick, Marshall Kirk mentioned (11 times)
+53	8	43	Paul mentioned (6 times)
+54	8	39	文献《Modern-Operating-Systems-4th-Edition》作者 Tanenbaum（2014）
+55	8	22	UNIX 为该文献高频技术术语，全文出现 9 次，反映文献技术主题
+56	8	20	McKusick, Marshall Kirk mentioned (11 times)
+57	8	46	TCP/IP mentioned (4 times)
+58	8	50	UNIX 为该文献高频技术术语，全文出现 3 次，反映文献技术主题
+90	8	34	FreeBSD 9.0.0 mentioned
+91	8	23	OpenBSD 5.9 mentioned
+92	8	32	Lemon, Jonathan mentioned (1 times)
+93	8	19	loader.conf mentioned (1 times)
+94	8	12	文献《netbsd_ManagingISP_slides》作者 anonymous（2017）收录于参考文献数据库
+95	8	35	clang mentioned (1 times)
+96	8	24	IPv6 mentioned (2 times)
+97	8	15	AUUG 公司会员名录（截至 2000-12-01）本件第 9 页列出 87 家机构，覆盖四类生态位：①政府与统计（Au
+98	8	22	git mentioned (9 times)
+99	8	21	OpenBSD mentioned (109 times)
+100	8	6	OpenBSD mentioned (11 times)
+101	8	0	
+102	8	0	
+103	8	6	OpenBSD mentioned (11 times)
+104	8	24	文献《_10439089_FOSSLT - An Efficient Model for Automatic Findi
+105	8	2	source mentioned (3 times)
+106	8	0	
+156	8	20	Leffler, Sam mentioned (2 times)
+157	8	1	4BSD scheduler mentioned (11 times)
+158	8	6	4BSD scheduler mentioned (4 times)
+159	8	11	AUUGN 对 NetBSD 的定位表述（2000-12）：「NetBSD runs on thirty differe
+160	8	13	文献《reston-reed-media-services》作者 Salus（2008）
+161	8	46	Perlstein, Alfred mentioned (1 times)
+162	8	1	文献《reston-reed-media-services》作者 Salus（2008）
+163	8	9	termcap mentioned (19 times)
+164	8	17	termcap mentioned (4 times)
+165	8	27	Apache mentioned (5 times)
+166	8	6	NetBSD 4.0 mentioned
+167	8	7	clang mentioned (1 times)
+168	8	22	MIT mentioned (131 times)
+169	8	13	1961年6月芝加哥Wabash局成为首个安装此类No. 5 crossbar设备的局，服务六家客户共近10000条线路
+170	8	11	FreeBSD 5.3 mentioned
+171	8	7	gstat mentioned (2 times)
+172	8	10	termcap mentioned (19 times)
+173	8	18	Labs mentioned (8 times)
+174	8	14	FreeBSD 4.1-RELEASE mentioned
+175	8	27	文献《reston-reed-media-services》作者 Salus（2008）
+176	8	5	CMU mentioned (4 times)
+177	8	35	TrustedBSD mentioned (2 times)
+178	8	9	A. M. Clogston担任Bell Laboratories研究、物理与学术事务部执行主任
+179	8	16	scheduler mentioned (12 times)
+180	8	18	filesystem 为该文献高频技术术语，全文出现 908 次，反映文献技术主题
+181	8	20	FreeBSD 2.0.5 mentioned
+182	8	8	PDP-11 的 16 位地址空间限制了系统扩展，促使 DEC 发展 32 位 VAX 架构。
+183	8	8	OpenBSD 2.3 mentioned
+184	8	0	
+185	8	27	FreeBSD 2.0.5 mentioned
+186	8	33	FreeBSD 2.0.5 mentioned
+187	8	0	
+188	8	20	共控系统因中继利用率高，在严重过载条件下更易出现故障
+189	8	26	git mentioned (7 times)
+190	8	15	FreeBSD 14.1 mentioned
+191	8	14	Apache mentioned (1 times)
+192	8	0	
+193	8	27	FreeBSD 6.1 mentioned
+194	8	17	FreeBSD 15.0 mentioned
+195	8	7	vnode mentioned (135 times)
+216	8	8	FreeBSD mentioned (5 times)
+217	8	13	PDP-11 的 16 位地址空间限制了系统扩展，促使 DEC 发展 32 位 VAX 架构。
+218	8	4	pf mentioned (10 times)
+219	8	1	Release mentioned (3 times)
+220	8	19	Bostic, Keith mentioned (3 times)
+221	8	1	Release mentioned (3 times)
+222	8	19	FreeBSD 4.0 mentioned
+223	8	20	FreeBSD 13.0-RELEASE mentioned
+245	8	9	文献《reston-reed-media-services》作者 Salus（2008）
+246	8	3	Computerworld 1988-10-24 p.7：17 厂商＋AT&T 成立 Archer group 支持 S
+247	8	26	MIT mentioned (9 times)
+248	8	10	Williams, Nate mentioned (1 times)
+249	8	21	Ermilov, Ruslan mentioned (1 times)
+250	8	22	Ermilov, Ruslan mentioned (1 times)
+251	8	22	Ermilov, Ruslan mentioned (1 times)
+252	8	28	Ermilov, Ruslan mentioned (1 times)
+253	7	25	McKusick, Marshall Kirk mentioned (20 times)
+254	6	19	Computerworld 1988-10-24 p.9（广告）：Oracle 1988-07-18 创跨平台 TPC 
+255	8	29	Ermilov, Ruslan mentioned (1 times)
+256	8	6	FreeBSD mentioned (109 times)
+1432	8	7	FreeBSD mentioned (122 times)
+1433	8	5	jails mentioned (29 times)
+1434	8	22	jails mentioned (29 times)
+1435	8	27	FreeBSD mentioned (122 times)
+1436	8	22	FreeBSD 7.0 mentioned
+1437	8	31	FreeBSD mentioned (122 times)
+1438	8	2	FreeBSD 14.2-RELEASE mentioned
+1439	8	29	NetBSD mentioned (3 times)
+1440	8	19	clang mentioned (1 times)
+1477	8	1	文献《未知作者_怀特海过程哲学的建设性后现代主义意蕴研究》
+1478	8	3	文献《未知作者_怀特海过程哲学的建设性后现代主义意蕴研究》
+1701	1	0	
+1702	1	0	
+1703	1	0	
+1704	1	0	
+1705	1	0	
+1706	1	0	
+1707	1	0	
+1708	4	2	UNIX V7（第七版）于 1979 年由贝尔实验室发行，是 UNIX 历史上影响最广的版本之一。
+1709	6	1	文献《the-book-of-pf-a-no-nonsense-guide-to-the-openbsd-firewal
+1764	5	3	首届国际半导体会议于1950年在英国Reading大学举行
+1769	4	0	
+1770	5	0	
+1771	3	0	
+1772	3	0	
+1777	3	0	
+1778	3	0	
+1779	3	0	
+1780	3	0	
+1782	3	0	
+1783	3	0	
+1784	3	0	
+1785	3	0	
+1788	3	0	
+1790	3	0	
+1792	3	0	
+1794	3	0	
+1795	3	0	
+1796	3	0	
+1801	3	0	
+1802	3	0	
+1803	3	0	
+1805	3	0	
+1806	3	0	
+1807	3	0	
+1808	3	0	
+1810	3	0	
+1813	3	0	
+1815	3	0	
+1817	3	0	
+1818	3	0	
+1819	3	0	
+1820	3	0	
+1824	3	0	
+1825	3	0	
+1827	3	0	
+1828	3	0	
+1830	3	0	
+1831	3	0	
+1832	3	0	
+1834	3	0	
+1835	3	0	
+1836	3	0	
+1837	3	0	
+1839	3	0	
+1841	3	0	
+1843	3	0	
+1845	3	0	
+1846	3	0	
+1849	3	0	
+1851	4	36	vnode mentioned (135 times)
+1912	3	0	
+1913	3	0	
+1914	3	0	
+1915	3	0	
+1916	3	0	
+1917	3	0	
+1919	3	0	
+1920	3	0	
+1921	3	0	
+1922	3	0	
+1923	3	0	
+1924	3	0	
+1925	3	0	
+1926	3	0	
+1927	3	0	
+1928	2	0	
+1929	2	0	
+1930	4	1	阮一峰《Unix 版权史》(2010)被文章引用——经专项考据确认 6 处硬性史实错误 + Linus 引述歪曲 + 零
+1931	10	16	McKusick, Marshall Kirk mentioned (5 times)
+1932	10	1	FreeBSD 14.1 mentioned
+1955	6	5	Bell Labs 的 barrier 工艺被 SAM Lab 采用，用于制造 Oak Ridge 气体扩散工厂 K25
+1957	6	3	J.A. Hornbeck担任Bellcomm总裁
+1959	2	0	
+1960	2	0	
+1963	2	0	
+1964	2	0	
+1965	2	0	
+1987	2	5	device.hints mentioned (1 times)
+1992	2	0	
+1993	2	0	
+1994	2	0	
+1995	2	0	
+1996	2	0	
+2004	2	0	
+2005	2	0	
+2006	2	0	
+2007	2	0	
+2008	2	0	
+2009	2	0	
+2010	2	0	
+2011	2	0	
+2012	2	0	
+2013	2	0	
+2014	2	0	
+2015	2	0	
+2016	2	0	
+2017	2	0	
+2018	2	0	
+2019	2	0	
+2020	2	0	
+2029	2	0	
+2030	2	0	
+2031	2	0	
+2032	2	0	
+2033	2	0	
+2034	2	0	
+2035	2	0	
+2036	2	0	
+2037	2	0	
+2038	2	0	
+2039	2	0	
+2040	2	0	
+2041	2	0	
+2042	2	0	
+2043	2	0	
+2044	2	0	
+2045	2	0	
+2046	2	0	
+2047	2	0	
+2048	2	0	
+2049	2	0	
+2050	2	0	
+2051	2	0	
+2052	2	0	
+2053	2	0	
+2054	2	0	
+2055	2	0	
+2205	2	0	
+2206	2	0	
+2207	2	0	
+2208	2	0	
+2209	2	0	
+2210	2	0	
+2496	2	0	
+2497	2	0	
+2498	2	0	
+2499	2	0	
+2500	2	0	
+2501	2	0	
+2502	2	0	
+2503	2	0	
+2504	2	0	
+2505	2	0	
+2506	2	0	
+2507	2	0	
+2508	2	0	
+2509	2	0	
+2510	2	0	
+2511	2	0	
+2512	2	0	
+2513	2	0	
+2514	2	0	
+2515	2	0	
+2516	2	0	
+2517	2	0	
+2569	2	4	launchd mentioned (5 times)
+2570	2	2	resolv.conf mentioned (1 times)
+2571	2	0	
+2572	2	1	OpenBSD mentioned (2 times)
+2573	0	0	
+3058	0	0	
+3059	0	0	
+3060	0	0	
+3061	0	0	
+3062	0	0	
+3063	0	0	
+3064	0	0	
+3065	0	0	
+3066	0	0	

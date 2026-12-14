@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html>
+
+  <!--
+vim: ts=2 expandtab :
+-->
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>
+    Our GSoC 2016 with Gentoo
+    
+  </title>
+
+  <meta name="description" content="A sad story.">
+
+  <link rel="stylesheet" href="/css/main.css">
+
+  <link rel="canonical" href="http://www.offlineimap.org/gsoc2016/2016/04/23/GSoC2016-with-Gentoo.html">
+
+  <link rel="alternate" type="application/rss+xml" title="OfflineIMAP community's website" href="http://www.offlineimap.org/feed.xml" />
+
+  <!-- jQuery -->
+  <!-- New Local Node Modules Target Paths -->
+  <script src="/assets/js/jquery.min.js"></script>
+  <script src="/assets/js/jquery-migrate.min.js"></script>
+  <!-- moment -->
+  <script src="/assets/js/moment.min.js"></script>
+  <!-- jquery.rss (deps: jQuery, moment) -->
+  <script src="/assets/js/jquery.rss.min.js"></script>
+  <!-- Allow header hover links (deps: jQuery) -->
+  <link rel="stylesheet" href="/assets/js/font-awesome.min.css">
+
+  <!-- our main... -->
+  <script src="/assets/js/main.js"></script>
+  <!-- for the News page -->
+  <script src='/assets/js/news.js'></script>
+  <script src='/assets/js/rss.js'></script>
+
+  <script>
+    ((window.gitter = {}).chat = {}).options = {
+      room: 'OfflineIMAP/offlineimap'
+    };
+  </script>
+  <script src="/assets/js/sidecar.js" async defer></script>
+
+</head>
+
+
+  <body>
+
+    <!--
+vim: ts=2 expandtab :
+-->
+
+<header class="site-header">
+
+  <div class="wrapper">
+
+    <a class="site-title" href="/">OfflineIMAP community's website</a>
+
+    <nav class="site-nav">
+
+      <a href="#" class="menu-icon">
+        <svg viewBox="0 0 18 15">
+          <path fill="#424242" d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.031C17.335,0,18,0.665,18,1.484L18,1.484z"/>
+          <path fill="#424242" d="M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0c0-0.82,0.665-1.484,1.484-1.484 h15.031C17.335,6.031,18,6.696,18,7.516L18,7.516z"/>
+          <path fill="#424242" d="M18,13.516C18,14.335,17.335,15,16.516,15H1.484C0.665,15,0,14.335,0,13.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.031C17.335,12.031,18,12.696,18,13.516L18,13.516z"/>
+        </svg>
+      </a>
+
+      <div class="trigger">
+        
+          
+          <a class="page-link" href="/about/">About</a>
+          
+        
+          
+          <a class="page-link" href="/documentation.html">Documentation</a>
+          
+        
+          
+        
+          
+          <a class="page-link" href="/gsoc/">GSoC</a>
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+          <a class="page-link" href="/news.html">News</a>
+          
+        
+          
+          <a class="page-link" href="/posts.html">Blog</a>
+          
+        
+          
+          <a class="page-link" href="/resources/">Resources</a>
+          
+        
+          
+        
+          
+          <a class="page-link" href="/screenshots/">Screenshots</a>
+          
+        
+          
+          <a class="page-link" href="/sponsors/">Sponsors</a>
+          
+        
+          
+        
+      </div>
+    </nav>
+
+  </div>
+
+</header>
+
+
+    <div class="page-content">
+      <div class="wrapper">
+        <div class="post">
+
+  <header class="post-header">
+    <h1 class="post-title">Our GSoC 2016 with Gentoo</h1>
+
+    <p>
+    <div class="post-meta">
+    Apr 23, 2016
+    <i>(update: Apr 26, 2016)</i>
+    
+    </div>
+    <div class="post-authors">
+     By Nicolas Sebrecht
+    </div>
+    </p>
+  </header>
+
+  <article class="post-content">
+    
+<p>A sad story.</p>
+
+<!--more-->
+
+<ul id="markdown-toc">
+  <li><a href="#the-gsoc" id="markdown-toc-the-gsoc">The GSoC</a></li>
+  <li><a href="#why-gentoo" id="markdown-toc-why-gentoo">Why Gentoo?</a></li>
+  <li><a href="#time-for-google-to-select-the-orgs" id="markdown-toc-time-for-google-to-select-the-orgs">Time for Google to select the orgs</a></li>
+  <li><a href="#the-ranking" id="markdown-toc-the-ranking">The ranking</a></li>
+  <li><a href="#the-slots" id="markdown-toc-the-slots">The slots</a></li>
+  <li><a href="#the-accepted-projects" id="markdown-toc-the-accepted-projects">The accepted projects</a></li>
+  <li><a href="#after-the-facts" id="markdown-toc-after-the-facts">After the facts</a></li>
+  <li><a href="#our-experience" id="markdown-toc-our-experience">Our experience</a></li>
+  <li><a href="#why-this-blog-post" id="markdown-toc-why-this-blog-post">Why this blog post?</a></li>
+</ul>
+
+<h3 id="the-gsoc">The GSoC</h3>
+
+<p>Basically, the process is quite simple. Everybody follows the official
+timeline provided by Google.</p>
+
+<ol>
+  <li>
+    <p>Students submit proposals based on their own ideas or the ideas provided in
+  the public ideas page of the organization. Proposals describe their expected
+  contributions for the project during summer.</p>
+  </li>
+  <li>
+    <p>Once the deadline for submitting proposals is reached, the mentors in the
+  organization rank the proposals and the organization admins request slots to
+  Google.</p>
+  </li>
+  <li>
+    <p>Google allocates a number of slots for the projects to the organizations.
+  Next, the admin allocates the slots to the projects for their org.</p>
+  </li>
+</ol>
+
+<h3 id="why-gentoo">Why Gentoo?</h3>
+
+<p>That’s easy. They have been my first contact. Also, this was my first experience
+in the GSoC program and since I’ve had a warm welcome from the admins, I decided
+to rely on experienced people.</p>
+
+<p>Relying on an organization applying to the GSoC for several years would avoid us
+some administrative tasks and allow us to learn how it’s done.</p>
+
+<p class="DarkBlue">I was aware that there are other organizations. After all, if joining Gentoo was
+incongruous they would have warned me about that.</p>
+
+<h3 id="time-for-google-to-select-the-orgs">Time for Google to select the orgs</h3>
+
+<p class="DarkBlue">Later, I discovered that it’s not so obvious. <em>For example, admins at Gentoo are
+having a hard time at motivating mentors to apply to the GSoC.</em></p>
+
+<p class="note">Having a good ideas page is definetly relevant for the org to be accepted by
+Google.</p>
+
+<p>I’ve been surprised by the number of mentors/projects waiting for the
+organization to be accepted by Google before they decide to join. Not all came
+lately because of good reasons. <strong>There was 6 late projects for a total of 23.
+This is more than 1/4!</strong> The main org admin said most came lately by “pure
+laziness”. I tend to agree with him on that.</p>
+
+<h3 id="the-ranking">The ranking</h3>
+
+<p>Each mentor has been requested to rank all the proposals before April 3rd to the
+dashboard provided by Google:</p>
+
+<ul>
+  <li>0: Invalid proposal.</li>
+  <li>1: Bad, I absolutely do not want this student with us this year.</li>
+  <li>2: Not good enough, we should not accept this student.</li>
+  <li>3: OK</li>
+  <li>4: Very good, we should accept this student.</li>
+  <li>5: Excellent, we absolutely have to have this student this year.</li>
+</ul>
+
+<p>The deadline for requesting slots to Google was April 11th. During this
+reviewing period, we are requested to communicate with the students and the
+other mentors.</p>
+
+<p>Ranking is not so easy. This is mainly about the proposal but there are other
+criteria to consider like the student interactions, the feedbacks from the other
+mentors, the effective contributions, etc.</p>
+
+<p>This is a real job and I think all the mentors did their best to rank the
+proposals.</p>
+
+<p>So far so good. We got the final results before the deadline requested by
+Google. Here are the notations for the 7 best proposals, ranked in
+order:</p>
+
+<table class="DarkBlue">
+  <thead>
+    <tr>
+      <th>Notation</th>
+      <th style="text-align: center"> </th>
+      <th>Mentors</th>
+      <th> </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>4.14</td>
+      <td style="text-align: center"><em>imapfw</em></td>
+      <td><em>2 mentors</em></td>
+      <td><em>(Abdó and me)</em></td>
+    </tr>
+    <tr>
+      <td>4.125</td>
+      <td style="text-align: center">gentoo</td>
+      <td>1 mentor</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td style="text-align: center"><em>imapfw</em></td>
+      <td><em>2 mentors</em></td>
+      <td><em>(Abdó and me)</em></td>
+    </tr>
+    <tr>
+      <td>3.89</td>
+      <td style="text-align: center">gentoo</td>
+      <td>1 mentor</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>3.59</td>
+      <td style="text-align: center">gentoo</td>
+      <td>4 mentors</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>3.56</td>
+      <td style="text-align: center">gentoo</td>
+      <td>2 mentors</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>3.5</td>
+      <td style="text-align: center">gentoo</td>
+      <td>1 mentor</td>
+      <td> </td>
+    </tr>
+  </tbody>
+</table>
+
+<p>This table is mine. We were asked to rank on the dashboard so it’s easy to
+calculate the averages.</p>
+
+<p>Notice that since we are new to the GSoC, the org admin decided to allocate 1
+slot at most to imapfw. This was clear since the beginning. Later, it appeared
+that all the proposals for imapfw were too similar to get more than one student.
+Similar proposals are hard to handle because student contributions would clash.
+This would not fit well for a GSoC.</p>
+
+<p class="note">imapfw had 4 proposals for a total of 17 (actually 20 but I’m excluding the most
+obvious spams). This is not bad at all compared to the other projects of the org
+having at most 2 proposals. Also, our applicants were all aware of the other
+applicants before applying. <strong>I’m happy imapfw has good traction!</strong></p>
+
+<h3 id="the-slots">The slots</h3>
+
+<p>On April 13th, slots allocation was announced. <strong>Gentoo had 5 slots</strong>. At the
+next step, the org admin has to allocate the slots for the accepted projects on
+the official dashboard. The deadline was April 20th.</p>
+
+<p class="DarkRed">I consider this job was far from easy. Especially to select the 4th and 5th
+students.</p>
+
+<p>Because this was not so obvious for those, the org admin decided to poll the
+mentors.</p>
+
+<p>Extract of the poll request:</p>
+
+<blockquote>
+  <p>I’m having second thoughts about picking among the 6 projects we have
+for our 5 slots. So, I would like to ask each of you to send me an
+email with your list of 5 preferred projects from the following
+students: […]. No need to rank them, just the 5 you prefer.</p>
+</blockquote>
+
+<p class="DarkBlue">Notice that there are 6 projects considered by the org admin for this poll, one
+of the imapfw project was already excluded while highly ranked. Also, I’m not
+sure this poll made sense to decide at the bottom of the scale because listing
+the 5 <strong>“<em>preferred</em>“</strong> projects is obviously not objective…</p>
+
+<p>In the selection criteria, the org admin emphasized more than once that
+“<em>planing to be involved with gentoo in the future</em>” was a contributing factor
+in the decision. We didn’t became aware of it until we got irreversibly
+involved. However, I thought that it was clear for everybody that imapfw
+students would be interested in becoming imapfw contributors and not much for
+Gentoo. During the selection process, I was trusting the org admin to get this
+in mind and balance the results.</p>
+
+<p class="note">Now that they know they are <em>not</em> accepted to the GSoC, two of our students
+expressed they intend to contribute to imapfw once they are done with their
+exams! We hope to see you later!</p>
+
+<h3 id="the-accepted-projects">The accepted projects</h3>
+
+<p>On April 20th, <strong><em>one day before the deadline</em></strong>, the results of the poll were
+announced: <strong>the imapfw project in the course was the <em>last</em> for the 6 projects
+considered in this poll.</strong></p>
+
+<p class="DarkBlue">While I was a bit worried, this was not much an issue for me. It was not clear
+he would take those result as the only relevant criteria to select the projects.
+I was trusting the org admin to put those <strong>late and surprising results</strong> in
+perspective.
+And the results we got are quite surprising. Even the org admin said he was
+surprised.</p>
+
+<p class="warning DarkRed"><strong>I was wrong to trust the org admin. He decided to accept the projects by only
+considering those late results. Hence, <em>none of the imapfw projects got
+accepted</em>.</strong></p>
+
+<p>This was <strong>obviously</strong> unfair:</p>
+
+<ul>
+  <li>1 imapfw project of the top 3 was ignored in this poll.</li>
+  <li>The poll was requesting a matter of <em>preference</em> which is a quite
+subjective notion.</li>
+  <li>There were grades of technical review already available to decide.</li>
+</ul>
+
+<p>No constructive exchanges for allocating the slots. No team work. No open
+process. Only a late opaque poll, discarding the most objective ranking and
+all of the work done before. Erf…</p>
+
+<h3 id="after-the-facts">After the facts</h3>
+
+<p>As mentors for imapfw we were not expecting that students interested in imapfw
+had to be interested into becoming a Gentoo contributor, too. That handicaped
+us.</p>
+
+<p>Here is an extract of the last response I got from one of the org admin after
+the deadline:</p>
+
+<blockquote>
+  <p>And last, but not least, if you want to run GSoC your own way, apply
+as an organization yourself (google accepts plenty of small projects),
+or at least choose an organization that fits better with your project
+goals (PSF maybe?). You can’t blame gentoo mentors for not selecting a
+project that has nothing to do with gentoo, instead of another related
+project with qualified student/proposal.</p>
+</blockquote>
+
+<p>So,</p>
+
+<ol>
+  <li>
+    <p>This late poll was uncalled for.</p>
+  </li>
+  <li>
+    <p>The results of this poll could be put in perspective to get the full
+  picture but this was not done.</p>
+  </li>
+  <li>
+    <p>The accepted projects are explicitly neither the best quality according to
+  the internal evluation of the projects nor the pairs of mentors/students with
+  the best chances to succeed.</p>
+  </li>
+</ol>
+
+<p>I don’t blame the mentors. I think anyone of us realized what was going
+to happen while responding this late poll.</p>
+
+<p class="note">Thanks to this org admin for the honest response.</p>
+
+<h3 id="our-experience">Our experience</h3>
+
+<p class="DarkBlue">First, I’d like to thank all of our applicants for this GSoC. <strong>You did a good
+job and we had real fun time with you. Please, accept the sincere apologies from
+Abdó and I. We both would certainly not have make this GSoC with Gentoo if we
+could imagine how it turned out to be.</strong> We are sad this GSoC experience has
+been biased like that.</p>
+
+<p>I’m not crying because we didn’t get a slot. I regret we didn’t get a slot while
+we had 2 of the 3 best projects. As mentors, we obeyed all the requests from the
+org admins in due time. We definetely applied all of them. Never heard
+complaints either. I regret the mentors were finally not considered to evaluate
+the success of the projects.</p>
+
+<p>Actually, I’m mainly blaming myself. I guess that what happened is part of the
+game, at least at Gentoo.</p>
+
+<p>Perhaps I should have asked what are the exact criteria to select the projects.
+I never asked if we could be handicaped by joining Gentoo as a sub-org, either.
+I probably should have started discussions when I’ve had doubts on the selection
+process. <em>Instead, I was trusting the org admins to draw the full picture by
+themselves and encourage discussions to decide what projects to accept.</em> I was
+wrong.</p>
+
+<p>My apologies to the students.</p>
+
+<h3 id="why-this-blog-post">Why this blog post?</h3>
+
+<p>I’m having a hard time to explain our students what they did wrong and why they
+are not accepted. I’d rather be honest about what happened and why they are
+disqualified. It’s not easy task to do right in my position.</p>
+
+<p>Also, I want the org admins to get a chance to catch what I’m saying to the
+students so they can provide their own feedbacks. It’s well possible we did
+things wrong as mentors while we didn’t got hints about that. Maybe this
+feedback can help them to improve their internal process while accepting
+sub-orgs, too.</p>
+
+<p>I believe that sharing our experience might be beneficial to other umbrella and
+sub-orgs in the future. This experience was not a pleasure.</p>
+
+<p>Finally, most of us didn’t started contributing in open source via the GSoC
+program. The main reason for me to be involved was to help students being
+involved. I’ll continue outside of the GSoC.</p>
+
+<p class="DarkBlue"><strong>Thanks a lot to Abdó</strong> who spent quite some time for this GSoC!</p>
+
+  </article>
+
+</div>
+
+<!--
+vim: ts=2 expandtab :
+-->
+
+      </div>
+    </div>
+
+    <!--
+vim: ts=2 expandtab :
+-->
+
+
+
+
+<footer class="site-footer">
+
+  <div class="wrapper">
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col  footer-col-1">
+        <ul class="contact-list">
+          <li>Welcome to OfflineIMAP community's website</li>
+          <li>Mailing list: <a href="https://alioth-lists.debian.net/cgi-bin/mailman/listinfo/offlineimap-project">subscribe</a>
+          <a href="https://alioth-lists.debian.net/pipermail/offlineimap-project/"><i>(archives)</i></a>
+          <a href="mailto:offlineimap-project@alioth-lists.debian.net"><i>(address)</i></a></li>
+          <li>OfflineIMAP: <a href="https://github.com/OfflineIMAP/offlineimap3/tags">downloads</a>,
+          <a href="https://github.com/OfflineIMAP/offlineimap3/issues">bug tracker</a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="footer-col  footer-col-2">
+        <ul class="social-media-list">
+          
+          <li>
+            <a href="https://github.com/OfflineIMAP">
+              <span class="icon">
+                <svg viewBox="0 0 16 16">
+                  <path fill="#828282" d="M7.999,0.431c-4.285,0-7.76,3.474-7.76,7.761 c0,3.428,2.223,6.337,5.307,7.363c0.388,0.071,0.53-0.168,0.53-0.374c0-0.184-0.007-0.672-0.01-1.32 c-2.159,0.469-2.614-1.04-2.614-1.04c-0.353-0.896-0.862-1.135-0.862-1.135c-0.705-0.481,0.053-0.472,0.053-0.472 c0.779,0.055,1.189,0.8,1.189,0.8c0.692,1.186,1.816,0.843,2.258,0.645c0.071-0.502,0.271-0.843,0.493-1.037 C4.86,11.425,3.049,10.76,3.049,7.786c0-0.847,0.302-1.54,0.799-2.082C3.768,5.507,3.501,4.718,3.924,3.65 c0,0,0.652-0.209,2.134,0.796C6.677,4.273,7.34,4.187,8,4.184c0.659,0.003,1.323,0.089,1.943,0.261 c1.482-1.004,2.132-0.796,2.132-0.796c0.423,1.068,0.157,1.857,0.077,2.054c0.497,0.542,0.798,1.235,0.798,2.082 c0,2.981-1.814,3.637-3.543,3.829c0.279,0.24,0.527,0.713,0.527,1.437c0,1.037-0.01,1.874-0.01,2.129 c0,0.208,0.14,0.449,0.534,0.373c3.081-1.028,5.302-3.935,5.302-7.362C15.76,3.906,12.285,0.431,7.999,0.431z"/>
+                </svg>
+              </span>
+
+              <span class="username">OfflineIMAP</span>
+            </a>
+          </li>
+          
+
+          
+          <li>
+            <a href="https://twitter.com/OfflineIMAP">
+              <span class="icon">
+                <svg viewBox="0 0 16 16">
+                  <path fill="#828282" d="M15.969,3.058c-0.586,0.26-1.217,0.436-1.878,0.515c0.675-0.405,1.194-1.045,1.438-1.809
+                  c-0.632,0.375-1.332,0.647-2.076,0.793c-0.596-0.636-1.446-1.033-2.387-1.033c-1.806,0-3.27,1.464-3.27,3.27 c0,0.256,0.029,0.506,0.085,0.745C5.163,5.404,2.753,4.102,1.14,2.124C0.859,2.607,0.698,3.168,0.698,3.767 c0,1.134,0.577,2.135,1.455,2.722C1.616,6.472,1.112,6.325,0.671,6.08c0,0.014,0,0.027,0,0.041c0,1.584,1.127,2.906,2.623,3.206 C3.02,9.402,2.731,9.442,2.433,9.442c-0.211,0-0.416-0.021-0.615-0.059c0.416,1.299,1.624,2.245,3.055,2.271 c-1.119,0.877-2.529,1.4-4.061,1.4c-0.264,0-0.524-0.015-0.78-0.046c1.447,0.928,3.166,1.469,5.013,1.469 c6.015,0,9.304-4.983,9.304-9.304c0-0.142-0.003-0.283-0.009-0.423C14.976,4.29,15.531,3.714,15.969,3.058z"/>
+                </svg>
+              </span>
+
+              <span class="username">OfflineIMAP</span>
+            </a>
+          </li>
+          
+
+<!-- static links -->
+
+          <li>
+            <a href="/feed.xml">
+              <span class="icon">
+                <!-- Should really be a svg tag rathen than img but I couldn't
+                     get it work...
+                   -<svg viewBox="0 0 16 16">
+                     -<object type='image/svg+xml' data="/assets/icons/news-feed.svg">
+                     -X</object>
+                   -</svg>
+                -->
+                  <img src="/assets/icons/news-feed.svg"></img>
+              </span>
+
+              <span class="username">blog's posts</span>
+            </a>
+          </li>
+
+
+          <li>
+            <!-- 
+<a href="https://matrix.to/en#/#OfflineIMAP_offlineimap:gitter_im" 
+   target="_blank" 
+   style="display: inline-block; background-color: #0ebd85; color: white; padding: 12px 24px; font-family: sans-serif; font-weight: bold; text-decoration: none; border-radius: 6px; box-shadow: 0 2px 5px rgba(0,0,0,0.2);"
+   allow="microphone; camera; display-capture;">
+  💬 Join Our Live Chat Community
+</a>
+ -->
+          </li>
+<!--
+   -          
+   -          <li>
+   -            <a href="https://github.com/OfflineIMAP/imapfw">
+   -              <span class="icon">
+   -                <svg viewBox="0 0 16 16">
+   -                  <path fill="#828282" d="M7.999,0.431c-4.285,0-7.76,3.474-7.76,7.761 c0,3.428,2.223,6.337,5.307,7.363c0.388,0.071,0.53-0.168,0.53-0.374c0-0.184-0.007-0.672-0.01-1.32 c-2.159,0.469-2.614-1.04-2.614-1.04c-0.353-0.896-0.862-1.135-0.862-1.135c-0.705-0.481,0.053-0.472,0.053-0.472 c0.779,0.055,1.189,0.8,1.189,0.8c0.692,1.186,1.816,0.843,2.258,0.645c0.071-0.502,0.271-0.843,0.493-1.037 C4.86,11.425,3.049,10.76,3.049,7.786c0-0.847,0.302-1.54,0.799-2.082C3.768,5.507,3.501,4.718,3.924,3.65 c0,0,0.652-0.209,2.134,0.796C6.677,4.273,7.34,4.187,8,4.184c0.659,0.003,1.323,0.089,1.943,0.261 c1.482-1.004,2.132-0.796,2.132-0.796c0.423,1.068,0.157,1.857,0.077,2.054c0.497,0.542,0.798,1.235,0.798,2.082 c0,2.981-1.814,3.637-3.543,3.829c0.279,0.24,0.527,0.713,0.527,1.437c0,1.037-0.01,1.874-0.01,2.129 c0,0.208,0.14,0.449,0.534,0.373c3.081-1.028,5.302-3.935,5.302-7.362C15.76,3.906,12.285,0.431,7.999,0.431z"/>
+   -                </svg>
+   -              </span>
+   -
+   -              <span class="username">imapfw</span>
+   -            </a>
+   -          </li>
+   -          
+   -->
+
+        </ul>
+      </div>
+
+      <!--
+         -<div class="footer-col  footer-col-3">
+         -  <p class="text">OfflineIMAP community's website.
+</p>
+         -</div>
+         -->
+    </div>
+
+  </div>
+
+</footer>
+
+
+  </body>
+
+</html>

@@ -1,0 +1,6 @@
+Archives of the last runs of the exporter are propagating to ftp.FreeBSD.org 
+in /pub/FreeBSD/development/CVS-archive/ at this time.
+
+The contents of the src collection in the cvsup mirrors has been frozen and 
+will soon only be available from the archive above.  The previously removed 
+ports, doc, www collections are also archived there for archaeology purposes.

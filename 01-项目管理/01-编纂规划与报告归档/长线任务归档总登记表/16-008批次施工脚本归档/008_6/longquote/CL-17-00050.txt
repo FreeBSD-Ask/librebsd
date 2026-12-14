@@ -1,0 +1,120 @@
+Opinions on Recent Legal Decisions 
+
+Moderator: Ed Gould , Digital Equipment Corporation 
+Panelists: Dan Appelman, Partner, Heller , Ehrman, White, 
+and McAuliffe; Philip R. Karn, Qualcomm Inc,; Mitch Dem- 
+bin, Assistant US Attorney, Chief, Financial Fraud Section 
+
+Summarized by Bill Rigg 
+<bill rigg @ptde, eds. com> 
+
+1995 was a good year for lawyers and the Internet; 1996 
+also promises to be a good year. With recent court cases and 
+passed legislation, I would say it might be a great year for 
+lawyers. 
+
+Dan commented on the civil side of law and the Communi¬ 
+cations Decency Act. This past year was a search for a stan¬ 
+dard of accountability on the Internet. Many questions have 
+been raised; obscenity, indecency, liability, infringements of 
+intellectual property rights are but a few. No effective 
+enforcement standards mechanisms are in place. Current 
+legislation is sure to be tried in the courts. 
+
+Dan reviewed a number of cases that were being tried this 
+past year. At the heart of these cases was the question: who 
+is liable in the chain of information dissemination? Is it 
+Internet service providers? Bulletin boards? News servers? 
+System administrators? Those that post to various bulletin 
+boards or newsgroups? Those that read what might be 
+posted? Just to confuse the issue, what about email and 
+anonymous/pseudoanonymous remailers? The constitu¬ 
+tional rights of all concerned also colors these outcomes. 
+These issues alone will keep the lawyers and courts busy for 
+years to come. 
+
+Phil jumped into the encryption debate. He got caught up in 
+this battle by asking the State Department if it was okay to 
+export Bruce Schneier’s excellent book Applied Cryptogra¬ 
+phy and a floppy disk containing the source code listed in 
+this book. This often humorous discussion revolved around 
+the fact that the book complete with source code is export¬ 
+able. However, the same information in electronic format is 
+a “defense article under category XIII(b)(l) of the United 
+States Munitions List” and is not exportable. For a thorough 
+review of Phil’s situation, stop by his home page at: <http:ii 
+lorien. qualcomm. com!people!pkarnlindex.html>. 
+
+Mitch, a prosecuting attorney for the US Government, 
+started his presentation with a hearty “greetings from the 
+enemy.” Although he understands the humor that some gov¬ 
+ernment actions may bring, Mitch presented the sad truth 
+that his inputs were from the victims of crime, and these 
+questions must be answered: was a crime committed? Is 
+there any evidence? Is it possible to prosecute? Recourse is 
+needed when a crime is committed. Computers and crime 
+create a number of concerns, from records of a crime being 
+
+
+stored on a computer to the computer as a vehicle of crime 
+(i.e., to transmit threats, and various types of fraud, and, of 
+course, hacking). Due to the international scope of the Inter¬ 
+net, prosecution can be hampered by jurisdiction disputes 
+along with constitutional concerns such as freedom of 
+speech and invasion of privacy. 
+
+Protocols Session 
+
+Summarized by Bill Rigg 
+<bill.rigg@ptde.eds.com> 
+
+FLIPC: A Low Latency Messaging System for 
+Distributed Realtime Environments 
+
+David L. Black , Randall D. Smith, Steven J. Sears, and Ran¬ 
+dall W. Dean, Open Software Foundation Research Institute . 
+Presenter: David Black 
+
+FLIPC is a messaging system to support realtime applica¬ 
+tions utilizing high-performance communications hardware. 
+The following are characteristics of FLIPC: 
+
+• support for multithreaded applications 
+
+• support for threads and message streams of varying 
+importance 
+
+• performance optimization for medium-sized messages 
+(50-500 bytes) 
+
+• support for explicit control of resource allocation 
+
+In order to relieve the main processor(s) from coping with 
+communication functions, FLIPC exploits the programmable 
+controllers that are found on many interfaces to high-speed 
+interconnects and networks. FLIPC utilizes wait-free tech¬ 
+niques for utilization between the messaging engine and 
+applications. These interface controllers are programmed as 
+operating system components, as opposed to part of the 
+applications. 
+
+The following are the primary components of FLIPC: 
+
+• the messaging engine (the hardware and software that 
+moves messages between nodes) 
+
+• a fixed size nonpageable communication buffer that is 
+shared between the messaging engine and all applica¬ 
+tions that use FLIPC 
+
+• an application interface layer that provides formal inter¬ 
+face to applications and hides the data structures in the 
+communications buffer (This consists of both a library 
+and header file[s].) 
+
+The communications buffer, located in shared memory and 
+containing all the memory resources for messaging, is key. 
+Only when synchronization actions cannot be accomplished 
+
+
+april 1996 ;login: 13

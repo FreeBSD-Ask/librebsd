@@ -1,0 +1,90 @@
+claim_id	evidence_level	sdb	pk	txt
+CL-1-00128	L3	login-zazhi	1000	该记录为1987年3月;login:目录页（形态toc），正文为OCR噪声，无实质内容。但页面尾部附带'WEIRDNIX Competition'栏目片段，记录Paul Gootherts（HP）与Michael Gersten对POSIX标准中sleep()/read()/write()定义缺陷的批评。此为USENIX社区对早期标准化进程（POSIX 1003.1）技术异议的一手当事人文本，具R8经验价值与R4多方声音，可作标准化争议脉络的边缘证据，但本条主体为目录噪声，单独不入。
+CL-1-00278	L3	login-zazhi	1858	1994 年 UniForum 会议首次提供由 USENIX 协会与 SAGE（系统管理员公会）联合赞助的研讨班，其中安全研讨班聚焦 X Window 系统的风险、认证机制（xhost、MIT magic cookies、Secure RPC、Kerberos）及厂商安全增强方案。
+CL-1-00288	L4	login-zazhi	1914	1994年8月USENIX News报道：伯克利研究者提出按对象尺寸分离freelist并显式分散对象起始偏移以避免cache行争用的内核分配器，使内存受限基准测试提速10-20%；其RAID组的Sawmill日志文件系统借助定制磁盘控制器直连网络接口，读带宽达21MB/s、写15MB/s。
+CL-1-00398	L4	login-zazhi	2965	1996年USENIX会议上，斯坦福法学院Carey Heckman警告：政府官僚监管、大公司以规模设定难以逆转的事实标准（如1980年代某公司操作系统设计决策长期制约PC软件发展），以及社区碎片化（'Mad Max'式场景）正威胁网络的开放发展，呼吁建立公平的网络治理规则与程序。
+CL-1-00498	L4	login-zazhi	396	至 1980 年初，USENIX 协会首次雇佣两名带薪兼职职员（Susan Roth、Lorrin Wong）处理会员信函与电话事务，此前会务由志愿者（Armand Gazes、Mel Ferentz）承担，办公地点设于纽约洛克菲勒大学。
+CL-16-00068	L4	login-zazhi	3316	1996年USENIX ;login:刊文批评Windows NT借仅含C与POSIX.1的POSIX Subsystem宣称满足CGSW III RFP的POSIX合规要求，指出该方案违背NIST APP可移植性框架的整合意图，其他投标者为合规投入数百万美元，暴露开放标准采购被专有方案规避的争议。
+CL-16-00078	L4	login-zazhi	913	1986年11月，IEEE P1003 委员会经 USENIX ;login: 发起'POSIX 试用标准误读竞赛'，征集完全符合 P1003.1 试用标准文本却违背其直觉意图的实现描述，以'破坏性测试'方式发现并修正标准缺陷，获奖者载入最终版标准致谢，奖品含 HP 捐赠的计算器，结果于1986年1月 USENIX/UniForum 公布。
+CL-2-00158	L4	login-zazhi	2246	1994年USENIX SAGE栏目讨论系统管理员的组织支持模式：集中支持负责一致性与深度专业问题，本地支持负责本地适配与用户服务；核心争议在于本地系统管理员应隶属中央组织还是所支持的本地团队，两种安排各有管理与政治代价。
+CL-2-00168	L4	login-zazhi	2323	1995 年 USENIX 会议报道显示：AFS 部署者以每年约 50GB 速度扩容并借 Multi-resident AFS 实现'近似无限配额'；Miller 与 Katz 提出 RAMA，用伪随机哈希将文件块分配到大规模并行处理机各处理器的本地磁盘以平衡 I/O 负载；Schneier 在受邀报告中主张'隐蔽无安全'，推荐选用经公开审查的算法（DES、RC2、RC4、IDEA 等）。
+CL-2-00198	L4	login-zazhi	2549	1995 年 7 月 USENIX 举办首届电子商务研讨会（94 名受邀者，主席 Dan Geer），主题演讲人 Citibank 的 Daniel Schutzer 指出电子商务将重塑生产者—消费者价值链，并强调支付系统互操作性、隐私与知识产权保护是商业化基础设施的关键议题，反映 1990 年代中期 USENIX 社区对互联网商业化的紧迫感。
+CL-2-00218	L4	login-zazhi	2650	1995 年 Pentium FDIV 缺陷事件中，Intel 在 1994 年夏发现浮点除法缺陷后选择隐瞒并继续出货约 200-400 万枚缺陷芯片；Intel 与 IBM 对普通用户遭遇该缺陷频率的估计相差约 40 万倍（每 27000 年 vs 每 24 天）。USENIX 主席 Steve Johnson 当时指出，静默发生且厂商隐瞒是引发舆论风暴的关键，此类错误对最终程序的影响无法泛化、可能是灾难性的。
+CL-2-00268	L4	login-zazhi	2982	1996年USENIX SAGE专栏记录：在无预算、无法启用C2审计的约束下，系统管理员以公开软件tcp_wrappers（tcpd，配合/etc/hosts.allow与/etc/hosts.deny）实现telnet/rlogin/rsh/finger等服务的访问控制、连接监测与root权限收紧，反映公开安全工具在1990年代中期生产系统中的实际部署方式。
+CL-2-00418	L4	login-zazhi	4216	1998年USENIX座谈会上，DEC、Tandem、HP、Microsoft等主要厂商分别从高可用性（fail-over）与NUMA性能两条路线推进集群计算：DEC TruCluster（1994年春推出）提供单系统视图，Tandem主张完整SSI，HP以99.999%正常运行时间为商业目标，显示集群化已成为服务器商业化的主要方向。
+CL-2-00438	L4	login-zazhi	4357	1999年8月;login:刊载的SAGE专栏显示，USENIX系统管理员社群公开讨论网络管制立法可能使sysadmin承担法律责任的风险，并就SAGE是否应扩展倡导职能、资源来源与组织变革展开内部辩论，反映一线从业者社群在1990年代末主动介入公共政策议题的意识。
+CL-2-00448	L4	login-zazhi	4419	1999年USENIX会议上，Brecht与Sandhu提出基于地址swizzling与自定义trap handler的用户级Region Trap Library，实现应用自定义粒度的内存保护而不依赖mprotect；Kaplan等同期论证在主存与分页机制间引入压缩缓存的主张。
+CL-2-00468	L4	login-zazhi	4504	1999 年初，USENIX 旗下 SAGE 组织公开提出从培养个体系统管理员转向为整个行业设定目标：提高站点安全基线使'随意入侵'失去吸引力、建立可信赖的求助机构、制定'最低执业标准'准则，并警惕以利润为中心的外部组织对系统管理职业化的主导。
+CL-2-00518	L4	login-zazhi	4883	2000年前后，USENIX 下属 SAGE 组织开展了系统管理员职业分析项目，由认证子委员会主持，1999年完成基础调查并计划每一至两年更新，Microsoft Research、O'Reilly 等多家公司参与，成员通过 sage-cert@usenix.org 等渠道参与评议。
+CL-2-00548	L4	login-zazhi	5205	2000 年 USENIX 年会'数字经济'专题组集中讨论了知识产权法在数字环境中的扩张：域名抢注立法、数据库内容保护、UCITA 许可法与商业方法专利等新立法被指出将对计算机、自由与隐私产生实质影响，与会者呼吁立法应回应技术现实而非沿用旧规则。
+CL-2-00558	L4	login-zazhi	5308	2000 年前后国际化标准制定中，欧洲 ISO 开放标准路线（基于 POSIX 的 locale 与文化登记标准 ISO 15897、i18n API 标准 ISO 15435）与美国 Unicode 联盟路线存在明显利益冲突；DKUUG、EurOpen 与 USENIX 等协会的施压被认为是 POSIX 国际化支持与 8-bit ESMTP 得以实现的关键推动力。
+CL-2-00578	L4	login-zazhi	5447	2000年，Bell Labs的Baratloo、Singh与Reliable Software Technologies的Tsai在USENIX会议提出libsafe与libverify：前者运行时拦截不安全函数并以栈缓冲上界约束溢出，后者通过二进制重写校验返回地址，均可经LD_PRELOAD加载于已编译二进制而无需重编译。
+CL-2-00598	L4	login-zazhi	5559	2002年11月，USENIX 前主席、@stake CTO Dan Geer 向 CIPB 提交对《国家网络空间安全战略》草案的正式回应，主张以市场式风险管理取代军事式安全学说，强调共享定量风险信息以避免市场失灵；该文2003年4月发表于 ;login:，同期 CIPB 解散。
+CL-21-00108	L4	cuj	66	该文以多组代码示例一手记录了 ANSI C 存储类别（static/auto/register/extern）的规则、tentative definition 判定与 extern 缺省返回类型的失败示例，是 C 语言规范教学的一手教材。
+CL-21-00898	L1	tpj	203	Sharon Hopkins 作为官方 Perl 诗人在 Usenix 1992 年冬季技术会议上展示了诗集《Camels and Needles》。
+CL-21-01818	L2	ddj	3066	1999 年末 Compuware NuMega 对应届新人不设具体技术门槛，只要求上过至少一门 C++ 课程。
+CL-21-03108	L1	ddj	86	DDJ 1988 年 7 月号来信记录了多伦多大学自 1974 年用并发语言教学、EXE 头校验和形同虚设、EGA/VGA 单色模式伪装 MDA 等一手技术细节。
+CL-3-00108	L4	login-zazhi	5337	2000 年 11 月 USENIX ;login: 记录了 Dittrich 对 DDoS 攻击工具的系统梳理：最早工具 1998 年 5 月出现，一年后 CERT 开始关注，2000 年 2 月针对多家电商的大规模 DDoS 攻击使该议题受到广泛关注；已识别工具包括 trinoo、TFN、TFN2K、Stacheldraht、shaft、mstream 等。
+CL-4-00178	L4	login-zazhi	45	1976年12月，USENIX用户组在Harvard十月会议上决定采纳John Levine编写的Yale Shell（标准shell的超集，含字母数字变量与私有bin目录）为用户组'标准'程序，与stp并列，软件发行可假定各安装点均具备该shell。
+CL-RM-010048	L2	usenet_mail	277	Donn Seeley 记录 Bill Jolitz 在 USENIX 提醒 PDP-11 与 VAX 长整数字序相反、共享盘文件系统需翻转字序，Seeley 遂自行改造 C 编译器实现内存 VAX 序、寄存器 PDP-11 序
+CL-RM-011668	L2	usenet_mail	5767	Henry Spencer 澄清 USENIX 冬季会刻意与 UniForum 同城同时以共享商展、近年仅限免费互入商展、未来将因排期趋少——两会关系机制陈述
+CL-RM-013778	L4	usenet_mail	86517	1982 冬季 USENIX 会议（Santa Monica）预公告与征稿 circulating
+CL-RM-013848	L4	usenet_mail	86880	cpio 曾是某期 USENIX 磁带的归档格式，另有改写成大容量的 bcpio
+CL-RM-018038	L2	usenet_mail	5759	"Spencer 质疑 OSF 在 USENIX/UniForum 的所谓 BOF 实为有讲者与幻灯的讲座而非沙龙，并称""我的间谍告诉我很可能如此""——OSF 宣传手法争议"
+CL-RM-018098	L3	usenet_mail	6205	达拉斯 USENIX 筹备期社区对会议成本抱怨（Flame Re: Keeping costs down）：Varian 的 David Brown 参与声讨酒店与费用——1985 年会议经济性与社区利益争论的记录
+CL-RM-018118	L3	usenet_mail	6316	1985 年丹佛会议教程演讲者征集（HCR Mike Tilson）：USENIX 教程体制建设早期记录
+CL-RM-018198	L2	usenet_mail	6571	1988 春询问下届 USENIX 排期（RIT）：信息获取渠道——社区咨询
+CL-RM-018208	L3	usenet_mail	6605	USENIX 发布拨号邮件中继设施（Dialup Mailroom Facility）需求建议书（RFP）：1988 旧金山会议公共拨号邮件服务启动文件
+CL-RM-018218	L2	usenet_mail	6664	Donn Seeley 征集会后的放松/锻炼路线（post-Usenix 加州山区露营）
+CL-RM-019758	L3	usenet_mail	7089	Pat Wilson 公告 Women's BOF 与周四女性午餐安排——USENIX 女性社群活动常态化记录
+CL-RM-019938	L3	usenet_mail	7712	Dunn 追问 include 文件专利细节：USENIX 会员问卷首次把反对软件专利列为可能的经费方向，编程自由联盟经 Dr. Dobb's 长文进入社区视野——协会涉足专利政治的前兆
+CL-RM-019998	L3	usenet_mail	7846	Bellovin 软件专利寒蝉效应论：include 文件专利威胁 C 编译器生态，USENIX 成员调查含专利立场题（1991-02-15）
+CL-RM-020008	L4	usenet_mail	7959	Mark Seiden 自述 UUNET 转网至 PSI 遭遇服务中断与销户拉锯，公开 Rick Adams 私人回复原文，并指其身兼 USENIX 董事与 UUNET 负责人存在利益冲突（1991-03-26）
+CL-RM-020018	L4	usenet_mail	8043	Summer'91 Nashville 最终修订版技术议程：WINDOW PAINS 窗口系统辩论组（Gosling/Hinckley/Linton/Pike）、软件知识产权辩论组、附 USENIX 官方自我简介（1975 年创立、;login: 双月刊、Computing Systems 季刊、拟拓书系）（1991-05-21）
+CL-RM-024808	L4	usenet_mail	92475	一九八四年盐湖城 USENIX 与软件工具组大会议程
+CL-RM-026998	L4	usenet_mail	92921	Joe Steffen 指 USENIX 八三年夏季会议录载有 ksh 及其编辑功能的论文
+CL-RM-027718	L4	usenet_mail	16082	1989 年 1 月 Usenix 论文 Dan Klein 实测 C 编译器使用 CISC 复杂指令的比例不足百分之一
+CL-RM-028688	L4	usenet_mail	156964	W. Richard Stevens 澄清 socket 调用被译为 TPI 而非 TLI，并引 1990 年冬季 USENIX 论文为据，指出 Wollongong 的实现确曾把 socket 译为 TLI
+CL-RM-030818	L4	usenet_mail	94413	说明已向 USENIX 提交支持 RCS 的改版 make
+CL-RM-031308	L3	usenet_mail	157409	Paul Vixie 称在波士顿 Usenix 见到 O'Reilly 展出该光盘并将捐给 gatekeeper
+CL-RM-031588	L4	usenet_mail	138337	Nick Stoughton发布USENIX标准报告POSIX.1系统接口：Shravan Pargal报告1994年10月西雅图会议。
+CL-RM-031598	L4	usenet_mail	138349	Nick Stoughton发布USENIX标准报告POSIX一致性测试：Kathy Liburdy报告1995年1月劳德代尔堡会议。
+CL-RM-031608	L4	usenet_mail	138361	Nick Stoughton发布USENIX标准报告主席报告：PASC近一两年参与度下降、已完成27项标准、新项目更小更聚焦，并采用新组织结构。
+CL-RM-034958	L4	usenet_mail	31141	Bell Labs的Bill Rankin建议用哑终端并把主机锁起来，或教学生用cpio备份个人文件，并指出单用户重启同样能取得root。
+CL-RM-036078	L4	usenet_mail	138692	USENIX标准报告刊出Kevin Lewis关于1993年7月POSIX.0会议的亲述：因文档交制作编辑Hal Jespersen处理而日程松散。
+CL-RM-036138	L4	usenet_mail	138766	USENIX标准报告刊出Kevin Lewis首次参加WG15轮廓协调报告员组会议的亲述，称该组第三次会议有十五至十八人出席。
+CL-RM-037908	L3	usenet_mail	29861	介绍athena-dist.mit.edu关于Kerberos IV的Usenix论文与文档，并提醒高层介绍多基于Kerberos IV而非正在设计的第五版。
+CL-RM-040768	L3	usenet_mail	30370	主张学位取决于考试成绩而非真实掌握程度，并举例某汇编语言课程五个程序仅值一次考试分数，借此支持抄袭认定之争中对方立场。
+CL-RM-040968	L3	usenet_mail	30637	主张学位并未教会管理员应对大型用户系统的政治与隐私问题，称其硕士课程未带来本科未学的新知，只把方向收窄。
+CL-RM-041488	L4	usenet_mail	139708	USENIX报告编辑Jeffrey Haemer发布IEEE 1003.3测试方法报告
+CL-RM-041578	L4	usenet_mail	139800	USENIX报告编辑Jeffrey Haemer发布IEEE 1003.0的POSIX指南报告
+CL-RM-044038	L3	usenet_mail	140081	OSF发布1990技术研讨会系列通知，介绍基于Mach内核的OSF/1与OSF/Motif课程
+CL-RM-045158	L3	usenet_mail	140534	Quarterman撰文述USENIX自1986年起派机构代表参与IEEE P1003，并扩大对usr/group技术委员会与X3J11的覆盖
+CL-RM-045198	L3	usenet_mail	140602	Skip Montanaro询问POSIX是否讨论过信号替代方案，述Phoenix USENIX会议上MACH内核中信号与线程难以配合
+CL-RM-045758	L4	usenet_mail	137140	v17i074 收录 Mark H. Colburn 的 pax：USENIX 与 IEEE 的 POSIX 版 tar 与 cpio 替代
+CL-RM-071198	L4	usenet_mail	97900	4.2 ACL讨论,Dallas USENIX Dan Klein能力机制
+CL-RM-076538	L4	usenet_mail	60589	Doug Gwyn 转述 USENIX 的 AT&T BOF：region 机制已被 VM 全面取代，SVR4 移植对 MMU 的要求提高。
+CL-RM-085598	L4	usenet_mail	114387	引用自己的 USENIX 论文，说明可变权进程模型如何统一线程与进程的资源分组。
+CL-RM-089168	L4	usenet_mail	123231	转述 Usenix 论文的结论，称专用硬件密码机可在十五天内解出全小写口令。
+CL-RM-148248	L4	freebsd-hackers	1308317	某用户称课程项目需新增 setacl 等三个系统调用，询问在 UFS2 上实现 ACL 接口的入手点
+CL-RM-196378	L4	freebsd-advocacy	828185	Brian Reichert 说 John Baldwin 和 Michael Lucas 在 USENIX 拿到 BoF 位置
+CL-RM-236048	L4	tech-kern	210812	John Kohl 回应他人引用他论文的建议，点明该文发表于一九九三年冬季 USENIX、地点圣地亚哥，题为用日志结构化文件系统做三级存储管理
+CL-RM-242818	L3	freebsd-doc	1129917	手册 7.5.3 中 KMyMoney 被称作 a personal finance created by the KDE community
+CL-RM-258208	L4	freebsd-stable	2601639	Brian J. McGovern: 去年 Usenix 后发起 OS QA 志愿者征集 无人应募 遂放弃该计划
+CL-RM-281528	L4	tech-kern	232172	Travis H. 回忆在 Usenix Security 上 Crispin 演讲 StackGuard 时提问，追问为何不用处理器机制保护栈帧
+CL-RM-298688	L4	freebsd-net	1496181	Kenjiro Cho 把 ALTQ 移植到用户态 ppp, 发 0.1 快照供 USENIX 讨论
+CL-RM-322118	L3	freebsd-fs	1213271	Robert Watson 推荐 Seltzer 等在 USENIX 2000 论文 对比日志化与软更新语义及性能
+CL-RM-322168	L3	freebsd-fs	1213379	Erez Zadok 提醒 USENIX FreeNIX 2002 投稿截止日期为 11 月 12 日，可提交完整论文或 2 至 5 页扩展摘要
+CL-RM-378928	L4	freebsd-ports	1676524	William A. Arbaugh 答复 Chuck Robey 询问，说截至去年并无 sml 端口，他从 AT&T 取到源码能编译出镜像但镜像反复 core dump，因课程赶时间最后改用 Sun
+CL-RM-387678	L4	freebsd-ports	1681979	Jordan K. Hubbard 在 USENIX Tcl/Tk BOF 听 Brent Welch 谈 Tcl 8.0 认为这不是又一次修订而是与 Tcl 与 Tk 交互的起跳点 建议等 8.0 成熟后替代源树 Tcl 7.5
+CL-RM-401478	L4	freebsd-ports	1686110	Doehner 以课程服务器为例，说明以教师 UID 运行并把 apache 目录设为 700 的部署，主张支持 Scott 的方案，好让特殊场景仍保留必要的灵活性
+CL-RM-408418	L3	freebsd-hackers	2599225	Jason Evans笑称等自己交得上学费之前不希望课程被报满
+CL-RM-423308	L4	freebsd-arch	865831	rodrigc at crodrigues.org (Craig Rodrigues)|实测自述，[RFC] Teaching mount(8) to use nmount()
+CL-RM-459888	L3	openbsd_mail	215126	Sami Juvonen 指出 lcc 只允许个人研究教学用途
+CL-RM-476758	L3	openbsd_mail	224626	回复讨论源概览内容，引用孔子名言阐述教学目标观点
+CL-RM-495028	L3	04-现代研究文献/05-参考文献全文数据库/references_fulltext.db	1575	新机的优先序：11/70 装就后首项系统工作即由 Thompson 与 Schriebman、Kridle 装起当时最新的 Version 6——研究性装调先于教学排程见载。
+CL-RM-496838	L2	04-现代研究文献/05-参考文献全文数据库/references_fulltext.db	810	uucp 修订按目录、拨号器、安全三线分头推进又合流发布，共同体分工形态见当事叙述。
+CL-RM-497428	L4	04-现代研究文献/05-参考文献全文数据库/references_fulltext.db	1575	气候面之一：用户共同体容忍开发期的反复重启——宽松环境为伦理底色的注脚。
+CL-RM-499398	L3	04-现代研究文献/05-参考文献全文数据库/references_fulltext.duckdb	11363	Woodhull 教学指南收 Alvarez Llorente 等人西语课程文《用 Minix 学习对称多处理》——教学影响地域分布的可考条目（西语区）。；引文按 L3 纪律：以上为公开文献记载（官方文档或同时代报道），非当事人直接证词，具体结论仍须回核原文与同期一手材料，不应单独引为定论。
+CL-RM-499428	L3	04-现代研究文献/05-参考文献全文数据库/references_fulltext.duckdb	11458	课程骨架的法定来源：创设大学的立法明文规定 mechanic arts、mining 与 civil engineering 教授职列首批聘任。
+CL-RM-499538	L4	04-现代研究文献/05-参考文献全文数据库/references_fulltext.duckdb	11444	1992 年 10 月当事人自述共同体成员热情寄送补丁、想法与功能请求，直接寄送成为贡献进入的常态方式。

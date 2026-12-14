@@ -1,0 +1,15 @@
+# -*- coding: utf-8 -*-
+import duckdb
+rc=duckdb.connect("04-现代研究文献/05-参考文献全文数据库/references_fulltext.duckdb",read_only=True)
+r=rc.execute("SELECT id,title,source_tier,format,source_url FROM reference WHERE id='10126'").fetchone()
+print("ref 10126:",r)
+ft=rc.execute("SELECT content FROM fulltext WHERE reference_id='10126'").fetchone()
+print("ft len:", len(ft[0]) if ft else 0)
+if ft: print(ft[0][:600])
+rc.close()
+c=duckdb.connect("04-现代研究文献/historical_claims.duckdb",read_only=True)
+print("raw_source 10126:", c.execute("SELECT source_id,source_type,source_date,provenance_url FROM raw_source WHERE source_id='SRC-ref:10126'").fetchone())
+rows=c.execute("SELECT evidence_id,anchor,quote,event_date FROM evidence WHERE source_id='SRC-ref:10126'").fetchall()
+print("10126 evidence count:", len(rows))
+for r in rows[:8]: print(" ",r[0],"|",(r[1] or "")[:45],"|",r[2][:50],"|",r[3])
+c.close()

@@ -1,0 +1,41 @@
+claim_id	stratum	vol	target_uid	match_score	t	e	a	f	p	l	q20	verdict	reason_code	best_subsec	evidence_level	claim_status	claim_text
+CL-15-047	V-058	58	V-058	0.9	5	3	4	2	4	4	74	NEEDS_EVIDENCE	COMPLETE_CITATION	SS-0013186	L2	supported	参考文献全文数据库收录《entry08400 newsroom 2024 09 macos sequoia is available today》（unknown，2024），作为本章主题的候选史料。
+CL-15-1725	V-058	58	V-058	0.9	5	2	4	2	3	3	65	UNDECIDED	SPLIT_TARGET		L1	supported	据〔2021年10月 OpenZFS 领导层会议〕讲者口述：讲者述说 ZFS 加密的一处格式不兼容事故：dnode 中的哈希（转写音作 project d node）最初未被包含，而 macOS 与 illumos 接手该代码时尚未发现，于是野外已有不含该哈希的加密数据集，讲者据此判断这使其无法交换。
+CL-15-1828	V-071	71	V-071	0.3	2	2	4	2	3	4	52	REJECTED	OUT_OF_SCOPE		L1	supported	据〔The History of the BSD Daemon（Marshall Kirk McKusick 演讲）〕讲者口述：最终讲者下决心必须有个名字，决定叫 Beasty；他翻查笔记与邮件想弄清这个名字是谁提出的，但没能找到。
+CL-15-436	V-071	71	SS-0018031	0.3	2	2	4	2	3	5	54	REJECTED	OUT_OF_SCOPE	SS-0018031	L1	supported	据〔来源不详〕讲者 Kirk McKusick 口述：采用来自 BBN 的 TCP/IP 代码与 4.2BSD 中的 TCP 代码
+CL-18-050	V-058	58	V-058	0.9	5	3	4	2	4	4	74	NEEDS_EVIDENCE	COMPLETE_CITATION	SS-0013186	L2	supported	参考文献全文数据库收录《20260805 Leventhal MacOSX missing probes 2008 en》（unknown，2026），作为本章主题的候选史料。
+CL-21-00538	pool	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L1	supported	苹果在MacWorld Expo 95上推出搭载PowerPC 601与486 DX2/66的Power Macintosh 6100 DOS Compatible，同时把代号Copeland的新操作系统推迟至1996年，并宣布授权Power Computing、Radius等厂商生产Mac克隆机。
+CL-21-02158	pool	58	SS-0013145	0.85	5	4	4	4	5	5	89	QUALIFIED		SS-0013145	L2	supported	1997年applet无法写入本地文件系统源于浏览器沙箱而非Java语言本身的限制
+CL-21-03648	pool	59	V-059	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L2	supported	IJG 免费 JPEG 软件因算术编码受 IBM 与 AT&T 专利及三菱待审专利覆盖而移除该支持，并采纳 JFIF 以期成为事实标准。
+CL-21-03838	pool	69	SS-0017186	0.85	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0017186	L1	supported	从两张软盘的 C 编译器到 CD-ROM 上近 100 MB 的 C++ 编译器，Ken Pugh 亲历了工具链规模的量级跃升。
+CL-8-034	V-058	58	V-058	0.9	5	3	4	2	4	4	74	NEEDS_EVIDENCE	COMPLETE_CITATION	SS-0013186	L2	supported	参考文献全文数据库收录《20260805 Leventhal MacOSX missing probes 2008 en》（unknown，2026），作为本章主题的候选史料。
+CL-9-033	V-058	58	V-058	0.9	5	3	4	2	4	4	74	NEEDS_EVIDENCE	COMPLETE_CITATION	SS-0013186	L2	supported	参考文献全文数据库收录《20260805 Leventhal MacOSX missing probes 2008 en》（unknown，2026），作为本章主题的候选史料。
+CL-RM-012767	V-058	58	V-058	0.85	5	3	4	3	5	4	79	NEEDS_EVIDENCE	COMPLETE_CITATION		L1	supported	2003年5月24日，Jeff Garzik 发布 libata 驱动（使其可经 Linux SCSI 层呈现 ATA 设备）并征求评审，其 ata_dev_classify 函数注释写明：Apple 开源 Darwin 代码提示某些设备只把正确签名放入 LBA mid/high 寄存器，故仅检查这两个寄存器即足以唯一判别设备。
+CL-RM-015741	V-071	71	SS-0017997	0.3	2	3	4	3	5	5	66	REJECTED	OUT_OF_SCOPE	SS-0017997	L2	supported	John Robert LoVerso 1991-05-29 说明 4.3BSD-Reno 的 finger 已在 uunet /bsd-sources 可自由分发——4.3BSD-reno 二进制/源码再分发史节点（对比非自由版本）。
+CL-RM-030707	V-071	71	V-071	0.3	2	4	4	3	5	4	69	REJECTED	OUT_OF_SCOPE		L4	supported	给出 uucico 在 BSD4_2 下无控制终端的修复代码
+CL-RM-034768	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	说明wait返回status的传统编码（退出码为status右移8位、信号取低7位、0200位表示核心转储），并指出POSIX未规定该编码
+CL-RM-041318	pool	6	SS-0000935	0.75	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0000935	L3	supported	就推荐何种 shell 发起征询 特别希望听到研究或教学机构选定某种 shell 的理由 询问考量交互使用与编程使用的取舍
+CL-RM-043882	V-071	71	V-071	0.3	2	4	4	3	5	4	69	REJECTED	OUT_OF_SCOPE		L3	supported	George Robbins 说明 BSD 传统上用 crmode 并给出绕过 Ultrix curses 缺陷以编译电子表格程序的补丁
+CL-RM-046548	pool	57	SS-0012914	0.6	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012914	L4	supported	宣布 2.8 已完成分支并给出正式发布与构建二进制包的大致安排
+CL-RM-098128	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Garance A Drosihn 同意 5.x 一次改动过大的说法 但称事后看才容易明白 当初启动 5.x 时定了雄心勃勃的目标 当时以为能如期完成
+CL-RM-140628	pool	58	V-058	0.85	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L3	supported	Nathan Whitehorn 宣布 Apple ATA DMA 补丁已提交入库
+CL-RM-156590	V-058	58	V-058	0.9	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	席格称 macOS Sierra 上编译 php-zip 找不到 /usr 下 zlib 头文件
+CL-RM-159200	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	gnutls p11-kit break on MacOSX; OSX is not GNU ld, patch is conditional
+CL-RM-159898	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	nia: Darwin dylib PLIST failures should libtoolize upstream
+CL-RM-159989	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	断言 Darwin aarch64 补丁集只适用到 macOS 14 Sonoma
+CL-RM-196534	V-071	71	V-071	0.3	2	4	4	3	5	4	69	REJECTED	OUT_OF_SCOPE		L3	supported	Allen Unix.Hacker 提议组建 BSD 主题乐队 The BSD Boys 借助 Beastie 吉祥物名称做社区品牌宣传
+CL-RM-214868	pool	33	V-033	0.7	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	Yamamoto 就 posix_spawn GSoC 中 exec_lock 释放时机与 fae_path 错误路径归属提问 Martin Husemann
+CL-RM-237126	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Kamil Rytarowski 提议从 Linux 兼容框架移除 e_trapsignal，理由为无人使用、曾服务 Darwin 兼容、实现有缺陷
+CL-RM-239657	V-058	58	V-058	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	原生 X 在 Darwin 10.7.x 上损坏 pkg/45220 请求 Lion 支持
+CL-RM-272665	V-058	58	V-058	0.9	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	Adam 自述已将 gnupg2 升到 2.4.0，在 macOS 上使用硬件密钥需写入 disable-ccid 才能工作
+CL-RM-346248	pool	33	V-033	0.7	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Waitman Gobble 反馈 Sylpheed 是他已装程序里唯一会崩溃 Xorg 的，使用 KDE 桌面，怀疑是 compositing 造成，打算研究关闭方式
+CL-RM-346417	V-071	71	V-071	0.3	2	4	4	3	5	4	69	REJECTED	OUT_OF_SCOPE	SS-0017853	L4	supported	Steve Kargl 再次致谢，并指出 bsd.java.mk 校验变量取值、发出错误信息之后竟然继续构建端口有点怪，若构建在报错后中止问题早该被发觉
+CL-RM-350598	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	发帖人重新针对 4.5-RELEASE 的 ipcomp_core.c 出补丁，指出此前针对 stable 分支版本不适用
+CL-RM-377759	V-071	71	SS-0017827	0.3	2	3	4	3	5	5	66	REJECTED	OUT_OF_SCOPE	SS-0017827	L2	supported	Mel Flynn 称port构建选项说明见bsd.port.mk注释与bsd.databases.mk，后者可设数据库引擎默认版本，写make.conf亦可
+CL-RM-397708	pool	57	SS-0012914	0.6	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012914	L3	supported	Axton 报告 4.5 下 sparc64 的 em 网卡读取 vlan id 时被放大 256 倍，判定 if_em.c 在重新加回硬件 VLAN 收发支持时漏掉了一次字节序转换，已把 Brad 的补丁应用到 4.5 stable 分支并重建验证
+CL-RM-424952	V-071	71	V-071	0.5	3	4	4	3	5	4	74	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	David Kelly：指称 mount point 权限影响为各 Unix 系统通用行为
+CL-RM-442431	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Jill Lundquist 就 Darwin Streaming Server 编译问题答复须下载 ports.tar.gz 并解压后再安装
+CL-RM-469398	pool	57	V-057	0.6	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	库珀回复确认新补丁已使Rexx-IMC在当前开发分支可用并验证sqrt数学扩展
+CL-RM-479745	V-058	58	V-058	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	Ian Darwin 报告 ld.so 大型二进制多库启动加速让 Eclipse 启动从 19 秒降至 13 秒
+CL-RM-495328	pool	33	V-033	0.8	5	2	4	2	3	4	67	NEEDS_EVIDENCE	REPAIR_PROVENANCE		L3	supported	Go 团队周年回顾：2009 年 11 月 10 日发布 Go 项目（开源，注重简洁与效率）。
+CL-RM-499563	V-071	71	SS-0017934	0.3	2	2	4	2	5	5	58	REJECTED	OUT_OF_SCOPE	SS-0017934	L3	supported	1BSD READ_ME 自述磁带目录清单：主项为 Pascal 翻译器（pi）、解释器（px）、执行 profiler（pxp）与 Pascal 编译辅助（eyacc、assubs）——发行构成以语言工具与其辅助软件为主体，内核不在清单主项，工具优先的取向在发行构成层面直接可见。

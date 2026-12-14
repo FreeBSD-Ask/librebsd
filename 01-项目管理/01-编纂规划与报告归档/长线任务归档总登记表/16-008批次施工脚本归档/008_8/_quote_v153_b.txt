@@ -1,0 +1,7 @@
+We have added and updated a fair number of the packages in the pkgsrc
+collection this month:  notable additions are ddd, nntpcache, vnc,
+spice, catdoc, mysql, jdk, gated, and XF86Setup.  In addition, we have
+added a bsd.prefs.mk file to consolidate all the logic for inclusion
+of /etc/mk.conf and environment variable setting, added support for
+conflicting packages (so that installation of one package will not
+overwrite one with which it shares files)

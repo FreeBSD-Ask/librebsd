@@ -1,0 +1,12 @@
+The release notes for 2.1.7.1 basically say the rest, so without
+further ado:
+
+                                 RELEASE NOTES
+                            FreeBSD 2.1.7.1 RELEASE
+
+0. What is this release?
+------------------------
+FreeBSD 2.1.7[.1]R is the follow-on release to 2.1.6R and focuses primarily
+on fixing bugs and closing security holes, the most notable being the
+setlocale() bug (see ftp://freefall.freebsd.org/pub/CERT) in 2.1.6R.
+

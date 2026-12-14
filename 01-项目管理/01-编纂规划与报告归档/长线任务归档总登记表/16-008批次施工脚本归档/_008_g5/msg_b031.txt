@@ -1,0 +1,7 @@
+008-5 b031：V68 11.7.1 T318 填充——参与年限的三方对照（连续/断续/两届）
+
+11.7.1 参与年限的三方对照 skeleton→filled（1319 CJK，2 引文，1 DOC_MINE，复用 claim 不写库）。
+复用 claim CL-RM-493998（ref 10112 FreeBSD“every year since GSoC began in 2005”）；
+NetBSD 离散点引 CL-RM-499674（ref 10115，2018 年 9 席）；OpenBSD 两届。
+三型并列：连续全勤／断续／两届；“年”为组织入选年粗尺，比较须同尺；年限只是形状、成色另论。
+门禁：V68.11.7.1 零 FAIL、subsection-design PASS 3、md-bold/outline-dup 清。V68 skeleton 366→365。

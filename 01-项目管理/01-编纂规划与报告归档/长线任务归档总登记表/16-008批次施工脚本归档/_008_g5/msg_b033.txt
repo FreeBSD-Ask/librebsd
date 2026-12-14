@@ -1,0 +1,7 @@
+008-5 g5-b033：V68 11.7.3 T318 填充——名额规模的三方幅度
+
+11.7.3“名额规模的差异幅度”skeleton→filled（复用 claim CL-RM-494127 免写库，
+DOC_MINE ref10376#url 官方文档 L3）。三方名额 OpenBSD 5／NetBSD 9／FreeBSD 20 上下，
+跨度约四倍；名额由 Google 分配、项目承接，年／名／额三维各有其尺不可换算。
+
+changelog 4068；台账 R128。V68 skeleton 365→364。

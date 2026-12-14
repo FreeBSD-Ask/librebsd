@@ -1,0 +1,693 @@
+
+	
+;login:
+FEBRUARY 2012
+
+23
+The EU anti-trust case against Microsoft concluded in late 2007. Related or not, 
+that’s when things started to change.  One pleasant surprise for third-party devel
+opers was the release of hundreds of specifications covering Windows file formats, 
+system internals, and protocols.  Microsoft was opening up.  Four years later, about 
+400 specifications have been published.  It took a while for some of those docu
+ments to appear, mostly because Microsoft didn’t actually have them all written 
+yet.  And now they have surprised us again.  Well before the beta release of Windows 
+8, they have provided preview documentation for an overhauled and compelling 
+new version of the venerable Server Message Block Protocol: SMB2. 2.  This is going 
+to be epic.
+A Gathering of Storage Geeks
+Once a year, typically in September and typically somewhere near San Jose, 
+California, the Storage Networking Industry Association (SNIA) hosts the Stor
+age Developer Conference (SDC).  The season and location don’t really matter all 
+that much, since many of those who attend never leave the confines of the hotel 
+until the conference is over.  As its name implies, the SDC is aimed at data storage 
+engineers.
+As a sideshow to the SDC, the SNIA hosts the annual SMB/CIFS/SMB2 Plugfest, 
+an opportunity to bring together different products from different vendors and 
+open source groups and do some heavy-duty interoperability testing.
+The Plugfest is housed in its own conference room.  The room is filled with network 
+cables and switches, computers, tables with black tablecloths, a whiteboard, racks 
+of storage equipment (with fans that sound like jet engines), and engineers.  A badge 
+is required to get in, but for those who participate there are only a few simple rules: 
+Don’t take stuff that’s not yours, don’t talk about your competitor’s test results out
+side the Plugfest room, but do take a shower at least once every two days.  They’re 
+serious about that last rule.  They need to be.  It gets intense in there.
+The Ice Age
+The Plugfest has been an annual event for more than a dozen years—longer, in 
+fact, than the SDC—but for most of those years Microsoft, the “owner” of the SMB 
+protocol suite, was conspicuous by their absence.  While they were in the throes of 
+legal battles (with not one but two major world governments) they kept their SMB 
+code monkeys locked in their cages in Redmond.
+Server Message Block in the Age of 
+Microsoft Glasnost
+C H R I S T O P H E R  R .  H E R T E L
+Christopher R. Hertel is a 
+long-haul member of the 
+Samba Team and co-founder 
+of the jCIFS project. He is also 
+the author of Implementing CIFS—The Common 
+Internet File System, the only developer’s guide 
+to the SMB/CIFS protocol suite. Not too long 
+ago, he had the opportunity to work directly 
+with Microsoft’s File Server team when the 
+company he founded, ubiqx Consulting, 
+Inc., was tapped to write Microsoft’s official 
+SMB/CIFS specifications. Chris has also 
+been adjunct faculty at the University of 
+Minnesota College of Continuing Education 
+(CCE) and is currently a member of the CCE IT 
+Infrastructure Advisory Board.
+crh@ubiqx.com
+
+
+
+	24
+
+
+;login:
+VOL. 37, NO. 1   
+During that time, SMB also suffered a dearth of documentation.  There were some 
+vintage OS/2 and DOS docs, and an unpolished, incomplete draft specification that 
+Microsoft had presented to the IETF in 1996/97. The SNIA made a valiant attempt 
+to create an updated version of the IETF draft, but without a solid commitment 
+from Microsoft it too suffered from inaccuracies and omissions.  There was also an 
+implementer’s guide (written by yours truly) that leveraged the collected knowl
+edge of the third-party SMB development community.  Since Microsoft’s engineers 
+weren’t allowed out to play with the rest of the development community, and since 
+there were no official specifications, SMB remained a protocol shrouded in myth 
+and obscurity.
+To make matters worse, when Microsoft lost in the US courts they furthered the 
+divide by creating a licensing program that provided some of their competitors 
+with access to Microsoft-internal information.  That licensing program originally 
+required signing an NDA (and possibly paying a fee, but we don’t know for sure, 
+because that part fell under the NDA).  A couple of companies opted in, several others 
+opted out, and open source groups such as the Samba Team were left without any 
+options.  The licensing program effectively split the SMB development community.
+Those were the dark times—ash fell from the sky, a biting frost covered the land, 
+the sun was only seen dimly behind the clouds, and SMB developers became melo
+dramatic and prone to hyperbole.  The Plugfest almost came to an end.
+After Microsoft conceded in the EU in late 2007, things changed again.  This time, 
+however, Microsoft surprised just about everyone (who was paying attention) by 
+going in completely the opposite direction.  One of the first moves they made was to 
+publicly release hundreds of documents covering Windows file formats, proto
+cols, and software internals.  They simply started posting them on the Web.  Then 
+they unlocked the cages and let their code monkeys out.  Not only did they send 
+engineers to the Plugfest, they went so far as to sponsor it so that others—notably 
+smaller companies and open source groups—could afford to attend as well.  
+It was like springtime.  The ice melted, the sun shone, the divide was healed, and 
+the community started to come back together.  In 2008, when Microsoft first sent 
+a contingent to the Plugfest, a total of 14 organizations participated.  By 2011 there 
+were 27, almost twice as many.
+Quick Sync: SMB and CIFS
+Just to make sure we’re all on the same page here, the SMB protocol is what Win
+dows systems use to connect the Q: or Z: “drive” to a shared directory on a server—
+possibly a Windows server or, thanks to those storage engineers at the Plugfest, it 
+could be any of several third-party implementations.  
+The naming could use a little clarification as well.  Just before the start of the SMB 
+Ice Age, when Microsoft submitted the draft specification to the IETF, they gave 
+the protocol a marketing upgrade.  That is, they renamed it.  They decided that they 
+needed to have the word “Internet” in the acronym, so they re-dubbed it Common 
+Internet File System: CIFS.  These days, the CIFS name is used interchangeably 
+with SMB.  They essentially mean the same thing.
+SMB Evolution
+In the computing industry, we measure time in nanoseconds.  By that standard 
+SMB is a fossil.  It was originally created by IBM (not Microsoft!) in the 1980s as a 
+network file protocol for PC-DOS, yet somehow it survives today as a key compo
+
+
+
+	
+;login:
+FEBRUARY 2012
+Server Message Block in the Age of Microsoft Glasnost
+
+25
+nent of Microsoft’s Windows products.  Not only is it still around, it is probably the 
+most widely used and most successful network file system there is.  Apple AFP? 
+Novell Netware? Gone by the wayside.  The only real competition still out there is 
+NFS, which is as old and wizened as SMB.
+All Windows systems, of course, support SMB.  In addition, every major NAS 
+platform and every major server OS (as well as many of the minor ones) supports 
+SMB.  Mainframes and desktops and tablets and cell phones support SMB.  It’s an 
+interoperability requirement these days.  If you find a NAS appliance for the home 
+or enterprise or anything in between that doesn’t support SMB, you should buy a 
+lottery ticket—it’s your lucky day.
+Despite its importance, development of the SMB protocol remained relatively stag
+nant for years.  In fact, SMB hasn’t changed much at all since it was ported from 
+OS/2 to Windows NT back in the early 1990s.  When Windows 2000 was being 
+developed, there were rumors that it would have a completely overhauled version of 
+SMB to go along with the new CIFS name, but the overhaul didn’t actually happen 
+then.  Windows 2000 introduced a few enhancements to access additional Win
+dows OS features, improvements to the authentication subsystem, and changes 
+to the entourage of protocols that support SMB.  At the core, however, the SMB 
+protocol remained the same.
+Somewhere in the deep of the dark times, Microsoft finally decided that they 
+needed something better.  So, as part of Windows Vista, they introduced SMB 
+version 2 (SMB2).  SMB2 is a complete rewrite.  The number of commands sup
+ported has been cut to 25% of its predecessor’s, a reduction in bulk made possible 
+by consolidating redundant commands and (hurray!) jettisoning support for DOS 
+and OS/2 semantics.  SMB2 also offers some useful new features, though none of 
+those features are immediately visible to the user; SMB2 is a transparent upgrade.  
+It is so transparent, in fact, that users and system administrators often don’t even 
+know it’s there.  It runs automatically instead of SMB if both the client and server 
+agree to use it.
+So SMB2 was a major cleanup but not a paradigm shift.  A few additional features 
+were added in SMB version 2. 1, which appeared with Windows 7, but those were 
+seen as incremental improvements.  One major step forward, however, was docu
+mentation.  Windows 7 came out after Microsoft had started to open up.  That, and 
+the realization that Windows XP was the only supported Windows OS that did not 
+include SMB2 encouraged third-party developers to start thinking of SMB version 
+1 as the old reliable family minivan—it still runs, but it’s too big and it’s getting a 
+little rusty around the edges.  Time to move up to something sportier and more effi
+cient, but we’ll keep the old one parked in the back until it stops running entirely.
+Call Me Triceratops
+There are several presentation tracks at the SDC, covering all manner of stor
+age technologies, from the mechanics of disk drives to the problems of defining 
+standards for content-addressable archive metadata.  There are also, of course, 
+keynote speeches.  At the 2010 SDC, a keynote slot opened up at the last minute and 
+the organizers asked Samba Team luminary Jeremy Allison to fill the gap.  Never 
+fear, Jeremy’s here.  Somehow, he quickly threw together a remarkably memorable 
+talk in which he asserted that the NFS and SMB developers in the room, himself 
+included, were a herd of dinosaurs all trying to eat one another before the asteroid 
+collision and the rise of the rodents.
+
+
+
+	26
+
+
+;login:
+VOL. 37, NO. 1   
+Jeremy pointed out that most of the new and interesting work in network file 
+systems was being done to create targeted solutions like Gluster, Hadoop HDFS, 
+Ceph, and any number of other efforts aimed at solving specific sets of problems 
+rather than trying to do a good enough job at everything to handle every use-case.  
+General-purpose network file systems, he asserted, were a dying breed.  A handful 
+of them are still out there, but (as noted above) the mainstream market has nar
+rowed its interest down to just two: NFS and SMB.
+The Age of the Dinosaurs
+During the dark times, while Microsoft was hibernating, the Internet Engineering 
+Task Force (IETF) was busy overhauling NFS and doing so out in the open as part 
+of a standards process.  NFSv4 and 4. 1 were getting snazzy new features such as 
+parallel data access and transport over RDMA.  SMB was getting left behind.
+That was something else that changed when Microsoft let their engineers out to 
+play with the other engineers.  They saw the bright shiny things going into NFS, 
+and they saw that the Samba Team had somehow managed to implement SMB 
+clustering.  Perhaps Microsoft had been planning an advanced feature set for 
+SMB2 from the very start, but it wasn’t until they announced version 2. 2 at the 
+2011 SDC that it became clear that they, too, had been hard at work re-evaluating 
+the market for general-purpose network file systems.
+One year after Jeremy’s keynote (which they made a point of acknowledging), 
+Microsoft gave their own SDC keynote titled “The Future of File Protocols: SMB 
+2. 2 in the Data Center. ” The presentation was full of surprises.  In addition to pro
+viding an overview of new SMB2. 2 features in Windows 8 and giving a live demo 
+that actually worked, they also announced the availability of preview documenta
+tion so that others could start building implementations right away.
+Here’s some of what will be in SMB2. 2:
+u	
+SMB2. 2 supports clustering: Multiple SMB servers can be connected to multiple 
+application servers, providing scalability as well as failover.
+u	
+SMB2. 2 supports multi-path: There can be multiple connections between the 
+client and the server.
+u	
+SMB over RDMA: SMB2. 2 I/O commands can use machine-to-machine remote 
+direct memory access (RDMA) to perform read/write operations over iWarp, 
+InfiniBand, or plain old Ethernet.
+u	
+SMB2. 2 provides lightweight WAN acceleration: This feature, called Branch
+Cache, was introduced in SMB2. 1, but needs to be enabled in order to be used.  
+SMB2. 2 supports an updated version of BranchCache that allows for improved 
+content caching algorithms.
+The most surprising thing about these features is that they were demonstrated live 
+using a pre-alpha version of Windows 8 that had been compiled the night before 
+by a guy named Dave, and the system never crashed.  (It’s also surprising that we 
+know Microsoft SMB developers by name, even if only first name.  That was never 
+the case back in the dark times. ) It’s hard enough to get a live demo working with 
+production code, so using pre-alpha code is downright scary.  Just to make things 
+more fun, they were connecting and disconnecting cables during the keynote to 
+show how well the system failed over and scaled.
+It was a very impressive demonstration, and fun to watch in the way that a 
+daredevil act is fun to watch.  For Windows users, SMB2. 2 will be a major—and
+
+
+
+	
+;login:
+FEBRUARY 2012
+Server Message Block in the Age of Microsoft Glasnost
+
+27
+visible—step forward.  However, a quick look through the list of key features shows 
+that there is nothing actually new here, technology-wise.  SMB2. 2 is running fast 
+to catch up.
+The Battle for the Niche
+So if Jeremy is right, what we are about to witness is a battle for dominance 
+between two large tyrannosaurs in what remains of the general-purpose file proto
+col ecosystem.  NFS is ahead on features, but NFS implementers have been slow to 
+create products, and users have quite reasonably been slower to adopt them.  SMB 
+has the advantage of Windows 8—when that comes out, both clients and servers 
+will have SMB2. 2 already installed and ready to deploy.  It will simply “be there. ”
+What this means for developers is that there is a lot of work to be done.  On the NFS 
+side, more v4 implementations need to become available on more platforms.  Soon.  
+On the SMB side, there are not enough third-party SMB2 implementations, and 
+those that do exist will need to be updated to handle the fancy SMB2. 2 feature set.
+And there is one more logistical difference to consider.  The rumor among Silicon 
+Valley recruiters is that you can put up a sign saying “NFS Coders Needed” and 
+a line will form, but that there simply aren’t enough SMB developers to be found.  
+Universities often teach basic NFS internals, and the specifications have long been 
+available, so NFS know-how is a relatively common skill.
+Not so with SMB.  Most SMB developers are either senior engineers who have 
+spent years working with the protocol and have learned it from the ground up, or 
+senior engineers who became senior working on some other protocol and were then 
+tapped by their employer to learn SMB.  There are a few, but very few, newcomers in 
+the SMB world.
+Place your bets, the stakes are high.  Data storage isn’t the most glamorous field in 
+modern computing, but it is fundamental.  What happens in this arena in the next 
+few years will have implications.  Rodents take note: the dinosaurs still rule.
+Resources
+Christopher R.  Hertel, Implementing CIFS—The Common Internet File System 
+(online book), 2003: http://www. ubiqx. org/cifs/#Contents.  
+Christopher R.  Hertel, 2011 SNIA SDC Report: Summary (blog post), Samba Team: 
+http://www. samba. org/samba/news/developers/2011-snia-sdc-report. html.  
+Microsoft Corporation, [MS-CIFS]: Common Internet File System (CIFS) Protocol 
+Specification, 2009: http://msdn. microsoft. com/en-us/library/ee442092. aspx.  
+Microsoft Corporation, [MS-SMB]: Server Message Block (SMB) Protocol Specifi
+cation, 2007: http://msdn. microsoft. com/en-us/library/cc246231. aspx.  
+Microsoft Corporation, [MS-SMB2]: Server Message Block (SMB) Version 2 Proto
+col Specification, 2007: http://msdn. microsoft. com/en-us/library/cc246482. aspx.  
+Microsoft Preview Specifications (includes SMB2 updated to include SMB2. 2 
+specifications; SMBD, which specifies SMB2 over RDMA Transport Protocol; 
+MS-SWN: SMB2 Witness Protocol Specification; MS-SWN cluster failure/
+recovery notification): http://msdn. microsoft. com/en-us/library/ee941641. aspx.
+
+
+
+	28
+
+
+;login:
+VOL. 37, NO. 1   
+NFSv4 has been a standard file-sharing protocol since 2003 but has not been 
+widely adopted.  Yet NFSv4 improves on NFSv3 in many important ways.  In this 
+article I explain how NFSv4 is better suited to a wide range of datacenter and HPC 
+uses than its predecessor NFSv3, as well as providing resources for migrating from 
+v3 to v4.  And, most importantly, I make the argument that users should, at the very 
+least, be evaluating and deploying NFSv4. 1 for use in new projects and, ideally, 
+should be using it wholesale in their existing environments.  
+The Background to NFSv4.1 
+NFSv2 and its popular successor NFSv3 (specified in RFC-1813 [1], but never an 
+Internet standard) was first released in 1995 by Sun.  It has proved to be a popular 
+and robust protocol over the 15 years it has been in use, and with wide adoption 
+it soon eclipsed some of the early competitive UNIX-based filesystem protocols 
+such as DFS and AFS.  NFSv3 was extensively adopted by storage vendors and OS 
+implementers beyond Sun’s Solaris; it was available on an extensive list of systems, 
+including IBM’s AIX, HP’s HP-UX, Linux, and FreeBSD.  Even non-UNIX systems 
+adopted NFSv3; Mac OS, OpenVMS, Microsoft Windows, Novell NetWare, and 
+IBM’s AS/400 systems.  In recognition of the advantages of interoperability and 
+standardization, Sun relinquished control of future NFS standards work, and work 
+leading to NFSv4 was by agreement between Sun and the Internet Society (ISOC) 
+and is undertaken under the auspices of the Internet Engineering Task Force 
+(IETF).  
+In April 2003 the Network File System (NFS) version 4 protocol was ratified as an 
+Internet standard, described in RFC-3530, which superseded NFSv3.  This was the 
+first open file system and networking protocol from the IETF. NFSv4 introduced 
+the concept of state to ameliorate some of the less desirable features of NFSv3 and 
+offered other enhancements to improve usability, management, and performance.  
+But shortly following NFSv4’s release, an Internet draft written by Garth Gibson 
+and Peter Corbett outlined several problems with it [2]: specifically, that of limited 
+bandwidth and scalability, since NFSv4, like NFSv3, requires that access be to a 
+single server.  NFSv4. 1 (as described in RFC-5661, ratified in January 2010) was 
+developed to overcome these limitations, and new features such as parallel NFS 
+(pNFS) were standardized to address these issues.  
+NFSv4. 2 is now moving towards ratification [3].  In a change to the original IETF 
+NFSv4 development work, where each revision took a significant amount of time 
+NFSv4
+A L E X  M C D O N A L D
+Alex joined NetApp in 2005, 
+after more than 30 years in 
+a variety of roles with some 
+of the best-known names in 
+the software industry (Legent, Oracle, BMC, 
+and others). With a background in software 
+development, support, and sales and a period 
+as an independent consultant, Alex is now part 
+of NetApp’s Office of the CTO, which supports 
+industry activities and promotes technology 
+and standards-based solutions, and is chair of 
+the SNIA CSI Education Subcommittee and co-
+chair of the SNIA NFS Special Interest Group.
+alexmc@netapp.com
+
+
+
+	
+;login:
+FEBRUARY 2012
+NFSv4
+
+29
+to develop and ratify, the work group charter was modified to ensure that there 
+would be no large standards documents that took years to develop, such as RFC-
+5661, and that additions to the standard would be an ongoing yearly process.  With 
+these changes in the processes leading to standardization, features that will be 
+ratified in NFSv4. 2 (expected in March 2012) are available from many vendors and 
+suppliers now.
+Adoption of NFSv4
+While there have been a number of advances and improvements to NFS, many 
+users have elected to continue with NFSv3.  NFSv4 is a mature and stable protocol 
+with significant advantages over its predecessors NFSv3 and NFSv2, yet adoption 
+remains slow.  Adequate for some purposes, NFSv3 is a familiar and well under
+stood protocol; but with the demands being placed on storage by exponentially 
+increasing data and compute growth, NFSv3 has become increasingly difficult to 
+deploy and manage.  
+So, What’s the Problem with NFSv3?
+In essence, NFSv3 suffers from problems associated with statelessness.  While 
+some protocols, such as HTTP and other RESTful APIs, see benefit from not asso
+ciating state with transactions—it considerably simplifies application development 
+if no transaction from client to server depends on another transaction—in the 
+NFS case, statelessness has led, among other downsides, to performance and lock 
+management issues.
+NFSv4. 1 and parallel NFS (pNFS) address well-known NFSv3 “workarounds” 
+that are used to obtain high bandwidth access; users who employ (usually very 
+complicated) NFSv3 automounter maps and modify them to manage load balanc
+ing should find that pNFS provides comparable performance that is significantly 
+easier to manage.
+Extending the use of NFS across the WAN is difficult with NFSv3.  Firewalls 
+typically filter traffic based on well-known port numbers, but if the NFSv3 client 
+is inside a firewalled network and the server is outside the network, the firewall 
+needs to know what ports the portmapper, mountd, and nfsd servers are listening 
+on.  As a result of this promiscuous use of ports, the multiplicity of “moving parts,” 
+and a justifiable wariness on the part of network administrators to punch random 
+holes through firewalls, NFSv3 is not practical to use in a WAN environment.  By 
+contrast, NFSv4 integrates many of these functions and mandates that all traffic 
+(now exclusively TCP) uses the single well-known port 2049.
+One of the most annoying NFSv3 “features” has been its handling of locks.  
+Although NFSv3 is stateless, the essential addition of lock management (NLM) to 
+prevent file corruption by competing clients means that NFSv3 application recov
+ery is slowed considerably.  Very often, stale locks have to be manually released, 
+and the lock management is handled external to the protocol.  NFSv4’s built-in lock 
+leasing, lock timeouts, and client-server negotiation on recovery simplify manage
+ment considerably.  
+In a change from NFSv3, these locking and delegation features make NFSv4 
+stateful, but the simplicity of the original design is retained through well-defined 
+recovery semantics in the face of client and server failures and network partitions.  
+These are just some of the benefits that make NFSv4. 1 desirable as a modern data
+center protocol and for use in HPC, database, and highly virtualized applications.
+
+
+
+	30
+
+
+;login:
+VOL. 37, NO. 1   
+The Advantages of NFSv4.1 
+The Gibson and Corbett paper [2] identified some issues with NFSv4 that were 
+successfully addressed in NFSv4. 1, and NFSv4. 1 is where the focus for end-user 
+evaluation and implementation should be.  References to features in NFSv4 apply 
+equally to NFSv4. 1, since it was a minor version update, unlike the changes from 
+NFSv3 to NFSv4.  Many of these base NFSv4 features, such as the pseudo file 
+system, are covered by my SNIA white paper “Migrating from NFSv3 to NFSv4” 
+[4] and will not be covered here.  
+Internationalization Support: UTF-8
+In a welcome recognition that the ASCII character set no longer provides the 
+descriptive capabilities demanded by languages with larger alphabets or those that 
+use an extensive range of non-Roman glyphs, NFSv4 uses UTF-8 for file names, 
+directories, symlinks, and user and group identifiers.  As UTF-8 is backwards 
+compatible with 7-bit encoded ASCII, any names that are 7-bit ASCII will continue 
+to work.  
+Compound RPCs
+Latency in a WAN is a perennial issue and is very often measured in tenths of a 
+second to seconds.  NFS uses RPC to undertake all its communication with the 
+server, and although the payload is normally small, metadata operations are largely 
+synchronous and serialized.  Operations such as file lookup (LOOKUP), the fetch
+ing of attributes (GETATTR), and so on, make up the largest percentage by count of 
+the average workload (Table 1).  
+Table 1: SPECsfs2008 %ages for NFSv3 operations [5]
+This mix of a typical NFS set of RPC calls in versions prior to NFSv4 requires that 
+each RPC call be a separate transaction over the wire.  NFSv4 avoids the expense 
+NFSv3 Operation
+SPECsfs2008
+GETATTR
+26%
+LOOKUP
+24%
+READ
+18%
+ACCESS
+11%
+WRITE
+10%
+SETATTR
+4%
+READDIRPLUS
+2%
+READLINK
+1%
+READDIR
+1%
+CREATE
+1%
+REMOVE
+1%
+FSSTAT
+1%
+
+
+
+	
+;login:
+FEBRUARY 2012
+NFSv4
+
+31
+of single RPC requests, and the attendant latency issues, and allows these calls 
+to be bundled together.  For instance, a lookup, open, read, and close can be sent 
+once over the wire, and the server can execute the entire compound call as a single 
+entity.  The effect is to considerably reduce latency for multiple operations.
+Delegations
+Servers are employing ever more quantities of RAM and flash technologies, and 
+very large caches, on the order of terabytes, are not uncommon.  Applications run
+ning over NFSv3 can’t take advantage of these caches unless they have specific 
+application support.  With increasing WAN latencies, doing every I/O over the wire 
+introduces significant delay.  
+NFSv4 allows the server to delegate certain responsibilities to the client, a feature 
+that allows caching locally where the data is being accessed.  Once delegated, 
+the client can act on the file locally with the guarantee that no other client has a 
+conflicting need for the file; it allows the application to have locking, reading, and 
+writing requests serviced on the application server without any further commu
+nication with the NFS server.  To prevent deadlocking conditions, the server can 
+recall the delegation via an asynchronous callback to the client should there be a 
+conflicting request for access to the file from a different client.  
+Migration, Replicas, and Referrals
+For broader use within a datacenter, and in support of high availability applica
+tions such as databases and virtual environments, copying data for backup and 
+disaster recovery purposes and the ability to migrate data to provide VM location 
+independence are essential.  NFSv4 provides facilities for transparent replication 
+and migration of data, and the client is responsible for ensuring that the applica
+tion is unaware of these activities.  An NFSv4 referral allows servers to redirect 
+clients from this server’s namespace to another server; it allows the building of a 
+global namespace while maintaining the data on discrete and separate servers.
+Sessions
+Sessions bring the advantages of correctness and simplicity to NFS semantics.  In 
+order to improve the correctness of NFSv4, NFSv4. 1 sessions introduce “exactly-
+once” semantics.  Servers maintain one or more session states in agreement with 
+the client; a session maintains the server’s state relative to the connections belong
+ing to a client.  Clients can be assured that their requests to the server have been 
+executed, and that they will never be executed more than once.  Sessions extend 
+the idea of NFSv4 delegations, which introduced server-initiated asynchronous 
+callbacks; clients can initiate session requests for connections to the server.  For 
+WAN-based systems, this simplifies operations through firewalls.
+Security
+One area of great confusion is that many believe that NFSv4 requires the use of 
+strong security.  The NFSv4 specification simply states that implementation of 
+strong RPC security by servers and clients is mandatory, not the use of strong RPC 
+security.  This misunderstanding may explain the reluctance of users to migrate 
+to NFSv4, due to the additional work in implementing or modifying their existing 
+Kerberos security.
+
+
+
+	32
+
+
+;login:
+VOL. 37, NO. 1   
+Security is increasingly important as NFSv4 makes data more easily available over 
+the WAN.  This feature was considered so important by the IETF NFS working 
+group that the security specification using Kerberos v5 [6] was “retrofitted” to 
+NFSv2 and NFSv3 and specified in RFC-2623.
+Although access to an NFSv2, 3, or 4 filesystem without strong security such as 
+provided by Kerberos is possible, across a WAN it should really be considered only 
+as a temporary measure.  In that spirit, it should be noted that NFSv4 can be used 
+without implementing Kerberos security [7].  The fact that it is possible does not 
+make it desirable! A fuller description of the issues and some migration consider
+ations can be found in the SNIA  white paper [4].
+Many of the practical issues faced in implementing robust Kerberos security in a 
+UNIX environment can be eased by using a Windows Active Directory (AD) sys
+tem.  Windows uses the standard Kerberos protocol as specified in RFC 1510; AD 
+user accounts are represented to Kerberos in the same way as accounts in UNIX 
+realms.  This can be a very attractive solution in mixed-mode environments [8].  
+Parallel NFS (pNFS) and Layouts
+Parallel NFS (pNFS) represents a major step forward in the development of NFS.  
+Ratified in January 2010 and described in RFC-5661, pNFS depends on the NFS 
+client understanding how a clustered filesystem stripes and manages data.  It’s not 
+an attribute of the data, but an arrangement between the server and the client, so 
+data can still be accessed via non-pNFS and other file access protocols.  pNFS ben
+efits workloads with many small files, or very large files, and is suitable for a range 
+of HPC-type workloads.  
+Clients request information about data layout from a metadata server (MDS) and 
+get returned layouts that describe the location of the data.  (Although often shown 
+as separate, the MDS is not normally a standalone system but is part of the facili
+ties the cluster provides. ) The data may be on many dataservers and is accessed 
+directly by the client over multiple paths.  Layouts can be recalled by the server, as 
+is the case for delegations, if there are conflicting multiple client requests.  
+By allowing the aggregation of bandwidth, pNFS relieves performance issues that 
+are associated with point-to-point connections.  The parallel nature of the client 
+connecting directly to multiple dataservers ensures that no single storage node is a 
+bottleneck and that data can be better load-balanced to meet the needs of the client 
+(see Figure 1).
+The pNFS specification also accommodates support for many different layouts.  
+Currently, three layouts are specified: files as supported by NFSv4, objects based 
+on the Object-based Storage Device Commands (OSD) standard (INCITS T10) 
+approved in 2004, and block layouts (either FC or iSCSI access).  
+Many vendors have provided vendor-specific modifications that provide similar 
+functionality to pNFS.  So although pNFS is relatively new and there may appear to 
+be a limited amount of best practice advice for employing it, the experience of users 
+with proprietary extensions to NFSv3 systems shows that high bandwidth access 
+to data with pNFS will be of considerable benefit.  
+Potential performance of pNFS is definitely superior to that of NFSv3 for simi
+lar configurations of storage, network, and server.  The management is definitely 
+easier, as NFSv3 automounter maps and hand-created load-balancing schemes are
+
+
+
+	
+;login:
+FEBRUARY 2012
+NFSv4
+
+33
+eliminated and, by providing a standardized interface, pNFS ensures fewer issues 
+in supporting multi-vendor NFS server environments.
+Figure 1: Conceptual pNFS data flow
+Some Proposed NFSv4.2 Features
+NFSv4. 2 promises many features that end users have been requesting, which will 
+make NFS more relevant as not only an “every day” protocol, but one that has appli
+cation beyond the datacenter.  
+Server-Side Copy (SSC)
+SSC removes one leg of a copy operation.  Instead of reading entire files or even 
+directories of files from one server through the client and then writing them out to 
+another, SSC permits the destination server to communicate directly to the source 
+server without client involvement, and it removes the limitations on server-to-
+client bandwidth and the possible congestion they may cause.  
+Application Data Blocks (ADB) 
+ADB allows definition of the format of a file: for example, a VM image or a data
+base.  This feature will allow initialization of data stores; a single operation from 
+the client can create a 300 GB database or a VM image on the server.  
+Guaranteed Space Reservation and Hole Punching 
+As storage demands continue to increase, various efficiency techniques can 
+be employed to give the appearance of a large virtual pool of storage on a much 
+smaller storage system.  Thin provisioning, (where space appears available and 
+reserved, but is not committed) is commonplace but is often problematic to man
+age in fast-growing environments.  The guaranteed space reservation feature in 
+NFSv4. 2 will ensure that, regardless of the thin provisioning policies, individual 
+files will always have space available for their maximum extent.  
+While such guarantees are a reassurance for the end user, they don’t help the stor
+age administrator in his or her desire to fully utilize all available storage.  In sup
+port of better storage efficiencies, NFSv4. 2 will introduce support for sparse files, 
+commonly called “hole punching”: deleted and unused parts of files are returned to 
+the storage system’s free space pool (Figure 2, next page).
+
+
+
+	34
+
+
+;login:
+VOL. 37, NO. 1   
+Figure 2: Thin-provisioned and hole-punched data
+Availability of Servers and Clients
+With this background on the features of NFS, there is considerable interest in the 
+end-user community for NFSv4. 1 support from both servers and clients.  Many net
+work attached storage (NAS) vendors now support NFSv4, and in recent months 
+there has been a flurry of activity and many developments in server support of 
+NFSv4. 1 and pNFS.  For NFS server vendors, refer to their Web sites, where you 
+will get up-to-date information.  
+On the client side, there is Linux Red Hat 6. 2, which has an NFSv4. 1 Technical 
+Preview [9], and Fedora 15 and 16, available at fedoraproject. org.  Both distributions 
+support files-based NFSv4. 1 and pNFS.  For the adventurous who wish to build 
+their own kernels and want to explore the latest block or objects access, there is 
+full file, block, and object-based pNFS support in the upstream 3. 0 and 3. 1 Linux 
+kernels.
+For Windows, Microsoft has publicly indicated that it will be supporting NFSv4. 1 
+in Windows 8.  An open source client implementation preview is available from the 
+Center for Information Technology Integration (CITI) at the University of Michi
+gan [10].
+Conclusion
+NFSv4. 1 includes features intended to enable its use in global wide area networks 
+(WANs).  These advantages include:
+u	
+Firewall-friendly single port operations
+u	
+Advanced and aggressive cache management features
+u	
+Internationalization support
+u	
+Replication and migration facilities
+u	
+Optional cryptography quality security, with access control facilities that are 
+compatible across UNIX and Windows 
+u	
+Support for parallelism and data striping
+The goal for NFSv4. 1 and beyond is to define how you get to storage, not what your 
+storage looks like.  That has meant inevitable changes.  Unlike earlier versions 
+of NFS, the NFSv4 protocol integrates file locking, strong security, operation 
+coalescing, and delegation capabilities to enhance client performance for data-
+sharing applications on high-bandwidth networks.
+
+
+
+	
+;login:
+FEBRUARY 2012
+NFSv4
+
+35
+NFSv4. 1 servers and clients provide even more functionality, such as wide striping 
+of data, to enhance performance.  NFSv4. 2 and beyond promise further enhance
+ments to the standard that will increase its applicability to today’s application 
+requirements.  It is due to be ratified in March 2012, and we can expect to see 
+server and client implementations that provide NFSv4. 2 features soon after this; 
+in some cases, the features are already being shipped now as vendor-specific 
+enhancements.  
+With careful planning, migration to NFSv4. 1 and NFSv4. 2 from prior versions can 
+be accomplished without modification to applications or the supporting opera
+tional infrastructure, for a wide range of uses—home directories, HPC storage 
+servers, backups, and so on.  
+Resources
+[1] NFSv3 specification: http://tools. ietf. org/html/rfc1813.  Other IETF RFCs 
+mentioned in the text can be found at the same site.
+[2] The “pNFS Problem Statement”: http://tools. ietf. org/html/draft-gibson-pnfs
+-problem-statement-01.  
+[3] NFSv4. 2 proposed specification: http://www. ietf. org/id/draft-ietf-nfsv4
+-minorversion2-06. txt; the draft as of November 2011.
+[4] Alex McDonald (SNIA white paper), “Migrating from NFSv3 to NFSv4”: 
+http://www. snia. org/sites/default/files/Migrating_NFSv3_to_NFSv4-Final. pdf.
+[5] http://www. spec. org/sfs2008/docs/usersguide. html#_Toc191888936 gives a 
+typical mix of RPC calls from NFSv3.
+[6] “Kerberos Overview—An Authentication Service for Open Network Systems”: 
+http://www. cisco. com/application/pdf/paws/16087/1. pdf.  
+[7] For examples of NFSv4 without Kerberos, see Ubuntu Linux, https://help.
+ubuntu. com/community/NFSv4Howto, and SUSE Linux Enterprise, http://
+www. novell. com/support/dynamickc. do?cmd=show&forward=nonthreadedKC
+&docType=kc&externalId=7005060&sliceId=1.
+[8] Windows Security and Directory Services for UNIX Guide v1. 0: http://technet
+.
+microsoft. com/en-us/library/bb496504. aspx.  
+[9] Red Hat 6. 2 NFSv4. 1 Technical Preview: http://docs. redhat. com/docs/en-US/
+Red_Hat_Enterprise_Linux/6/html/Storage_Administration_Guide/ch12s02.
+html.
+[10] NFSv4 Client for Windows at CITI: http://www. citi. umich. edu/projects/
+nfsv4/windows/.
+

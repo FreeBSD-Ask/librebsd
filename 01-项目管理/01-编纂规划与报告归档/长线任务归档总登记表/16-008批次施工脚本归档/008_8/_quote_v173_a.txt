@@ -1,0 +1,6 @@
+While doing some maintenance work on the svn->cvs exporter last week, It was 
+discovered that its staging areas had been corrupted again.
+
+As a reminder, we said we'd try to keep the exporter running "best effort basis 
+until 9.0-RELEASE, 8.3-RELEASE, 7.4-RELEASE are no longer supported".  All of 
+these milestones are in the past.

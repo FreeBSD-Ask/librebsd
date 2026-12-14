@@ -1,0 +1,120 @@
+## CL-21-01757 | target=SS-0006718 | 机判=QUALIFIED T5E4A4F4P5L5 | 等级=L1
+claim: 作者将203个虚拟主机连同数据库从FreeBSD 3上的Apache 1.3.1迁移至RedHat 6.3，并给出可复现的零停机迁移步骤。
+ev: The machine setup was incompetent -- so incompetent that the actual MySQL database was available directly off the Web.
+
+## CL-21-03503 | target=SS-0000444 | 机判=QUALIFIED T5E4A4F4P5L5 | 等级=L1
+claim: 美国政府对 DES 加密的大量出口管制促使各国自行实现并发布可用的 DES 软件包。
+ev: DES encryption has been under a large amount of export control by the US Government.
+
+## CL-10-014 | target=V-036 | 机判=NEEDS_EVIDENCE T5E3A4F2P4L4 | 等级=L2
+claim: 参考文献全文数据库收录《labb%C3%A9-cochard-tuning_freebsd_for_routing_and_firewalling-paper》（asiabsdcon，2018），作为本章主题的候选史料。
+ev: Tuning FreeBSD for routing and firewalling Olivier Cochard-Labbé, olivier@FreeBSD.org AsiaBSDCon 2018 ABSTRACT FreeBSD1 
+
+## CL-10-038 | target=V-036 | 机判=NEEDS_EVIDENCE T5E3A4F2P4L4 | 等级=L2
+claim: 参考文献全文数据库收录《entry05576 www freebsd org》（unknown，2024），作为本章主题的候选史料。
+ev: FreeBSD 14.2-RELEASE Announcement | The FreeBSD Project FreeBSD 14.2-RELEASE Announcement Date: December 3, 2024 The Fre
+
+## CL-11-018 | target=V-036 | 机判=NEEDS_EVIDENCE T5E3A4F2P4L4 | 等级=L2
+claim: 参考文献全文数据库收录《2026 FreeBSD FreeBSD Project mitigations 7 Manual Page EB OL 2026 07 22 h v5》（unknown，2026），作为本章主题的候选史料。
+ev: mitigations(7) Skip site navigation (1) Skip section navigation (2) Header And Logo Peripheral Links . Donate to FreeBSD
+
+## CL-11-034 | target=V-036 | 机判=NEEDS_EVIDENCE T5E3A4F2P4L4 | 等级=L2
+claim: 参考文献全文数据库收录《2026 FreeBSD FreeBSD Project mitigations 7 Manual Page EB OL 2026 07 22 h v5》（unknown，2026），作为本章主题的候选史料。
+ev: mitigations(7) Skip site navigation (1) Skip section navigation (2) Header And Logo Peripheral Links . Donate to FreeBSD
+
+## CL-14-007 | target=V-036 | 机判=NEEDS_EVIDENCE T5E3A4F2P4L4 | 等级=L2
+claim: 参考文献全文数据库收录《timeline》（The FreeBSD Foundation，2026），作为本章主题的候选史料。
+ev: 1964 Timesharing systems started appearing in the early 1960’s, with one of the ﬁrst being the Atlas supervisor (designe
+
+## CL-14-024 | target=V-036 | 机判=NEEDS_EVIDENCE T5E3A4F2P4L4 | 等级=L2
+claim: 参考文献全文数据库收录《2025 FreeBSD FreeBSD Project FreeBSD 15 0 RELEASE Release Notes EB OL 202 v5》（unknown，2025），作为本章主题的候选史料。
+ev: FreeBSD 15.0-RELEASE Release Notes | The FreeBSD Project FreeBSD 15.0-RELEASE Release Notes Abstract The release notes f
+
+## CL-15-003 | target=V-036 | 机判=NEEDS_EVIDENCE T5E3A4F2P4L4 | 等级=L2
+claim: 参考文献全文数据库收录《2024 FreeBSD FreeBSD Project FreeBSD 14 1 RELEASE Announcement EB OL 2024 v5》（unknown，2024），作为本章主题的候选史料。
+ev: FreeBSD 14.1-RELEASE Announcement | The FreeBSD Project FreeBSD 14.1-RELEASE Announcement Date: June 4, 2024 The FreeBSD
+
+## CL-15-1001 | target=V-036 | 机判=NEEDS_EVIDENCE T5E2A4F2P3L4 | 等级=L1
+claim: 据〔来源不详〕讲者 Olivier Cochard Labbé 口述：其每日回归工作由 FreeBSD 的同事 David（转写音作“David Wkll”）协作完成
+ev: every day what I'm doing with my colleague David Wkll he's a freeBSD guy
+
+## CL-1-00399 | target=V-036 | 机判=UNDECIDED T5E4A4F3P5L3 | 等级=L4
+claim: 1996年USENIX会议上，斯坦福Lai与Baker的基准测试显示FreeBSD在各类基准上表现均衡，Linux系统调用与上下文切换性能好但网络性能差，Solaris在大文件基准上占优；同期讨论指出互联网分发渠道开始改变自由软件对商业软件的竞争格局。
+ev: company, is there any extra threat posed by free software,  written by (people) in their free time?   Bill: It always bo
+
+## CL-15-1020 | target=V-036 | 机判=UNDECIDED T5E2A4F2P3L3 | 等级=L1
+claim: 据〔来源不详〕讲者 Marshall Kirk 口述：ULE 调度器首次出现在 FreeBSD 5。
+ev: ule first came in freebsd version five
+
+## CL-15-1035 | target=V-036 | 机判=UNDECIDED T5E2A4F2P3L3 | 等级=L1
+claim: 据〔BSDCan 2016 闭幕会议〕讲者口述：该 NVMe 驱动的用户态部分取自 FreeBSD，且与 OpenBSD 版不同，其支持 MSIX。
+ev: the user land part is taken from FreeBSD and and one different from OpenBSD is that our driver support MSIX
+
+## CL-15-1057 | target=V-036 | 机判=UNDECIDED T5E2A4F2P3L3 | 等级=L1
+claim: 据〔AsiaBSDCon 2008〕讲者 Peter Losher 口述：讲者对 FreeBSD 的 KAME IPv6 栈（转写音作 node，正字为 stack）做过大量压力测试。
+ev: out what was going on and then the IPv6 uh node in FreeBSD so um we were stress testing a lot of the kame and and
+
+## CL-15-1068 | target=V-036 | 机判=UNDECIDED T5E2A4F2P3L3 | 等级=L1
+claim: 据〔AsiaBSDCon 2014〕讲者 Kris Moore 口述：直接引导 FreeBSD 内核是通过一种特殊的 ZFS 数据布局实现的
+ev: we accomplish this with a special ZFS data layout
+
+## CL-15-1092 | target=V-036 | 机判=UNDECIDED T5E2A4F2P3L3 | 等级=L1
+claim: 据〔FreeBSD Linuxulator 演讲〕讲者 Charlie Li 口述：FreeBSD Linuxulator 内 uname 显示为 Linux 4.4.0 FreeBSD Linux 内核。
+ev: Linux, 4.4.0, FreeBSD Linux kernel
+
+## CL-RM-011448 | target=V-012 | 机判=UNDECIDED T4E4A4F3P5L3 | 等级=L4
+claim: 2018年4月Joyent的Patrick Mooney致信宣布团队正把bhyve移植到SmartOS与illumos
+ev: Joyent working to port bhyve to SmartOS (and eventually illumos).  While illumos already has a port of KVM/qemu, the des
+
+## CL-RM-014654 | target=V-051 | 机判=UNDECIDED T5E4A4F3P5L3 | 等级=L4
+claim: Jan Lentfer 首次提交 mount_hammer 报错详细化 patch，自陈多年未写 C，经 IRC 协作多轮重做后获 Dillon 采纳
+ev: PS: My first C coding in years, please be gentle :-)
+
+## CL-1-00626 | target=V-002 | 机判=UNDECIDED T5E4A4F2P5L3 | 等级=L4
+claim: 2000年，普林斯顿大学Edward Felten在;login:撰文自述其作为美国司法部专家证人参与微软反垄断案：通过雇助手对Windows进行逆向工程实验，检验微软将IE与Windows捆绑是否具有真实技术效率，以回应微软的捆绑辩护。
+ev: The Microsoft Antitrust Case: A View  from an Expert Witness   Edward Felten, Princeton University   Summarized by Josh 
+
+## CL-1-00787 | target=V-017 | 机判=UNDECIDED T5E4A4F3P5L3 | 等级=L4
+claim: 1987 年 3 月，Tanenbaum 在 ;login: 宣布 MINIX 面向 IBM PC-AT 发行（书 34.95 美元、软件 79.95 美元分开销售），软件受版权保护但明确允许非商业自由复制，商业移植需 Prentice-Hall 书面许可；同期设立 comp.os.minix 新闻组用于贡献程序、纠错与移植讨论。
+ev: (512K minimum; five 1.2M diskettes)   • Industry standard 9-track tape   The 640K version will also run on 512K  systems
+
+## CL-1-00509 | target=V-036 | 机判=NEEDS_COMPLETION T5E4A4F2P5L4 | 等级=L4
+claim: 1998年2月，USENIX通过;login:公布并支持本地用户组名录，其中包含湾区FreeBSD用户组（Bay Area FreeBSD User Group），表明FreeBSD社群组织已获USENIX官方渠道认可并纳入其UNIX/Linux用户组支持体系。
+ev: 101 Morris Street, Sebastopol CA 95472 • For inquiries: 800-998-9938, 707-829-0515 • Weekdays 6am-5pm PST  FAX: 707-829-
+
+## CL-1-00513 | target=V-036 | 机判=NEEDS_COMPLETION T5E4A4F3P5L4 | 等级=L4
+claim: 1998年;login:刊文叙述：AT&T诉BSDI后庭外和解并妥协，促成FreeBSD、NetBSD、OpenBSD等自由可用BSD的出现；同期Linux因Minix用户（Torvalds）要求虚拟内存与网络功能未果而生。
+ev: UNIX hackers of the late  1990s surely have an  abundance of source code  to hack on: Linux, Minix,  OpenBSD, etc. But a
+
+## CL-2-00376 | target=V-036 | 机判=NEEDS_COMPLETION T5E4A4F2P5L4 | 等级=L4
+claim: 1998年6月USENIX年度技术会议设立FREENIX track，Poul-Henning Kamp（FreeBSD Project）报告malloc(3)实现，与GNOME、KDE、Samba、Linux模拟等自由软件项目报告并列于正式学术会议议程，显示自由UNIX项目进入USENIX主流场域。
+ev: Licensing   Jon "maddog" Hall, Linux International    Invited Talks   Software Development Models: The Cathedral  and Th
+
+## CL-2-00377 | target=V-036 | 机判=NEEDS_COMPLETION T5E4A4F2P5L4 | 等级=L3
+claim: 1998年 ;login: 刊载的 USENIX 1999 年度会议（Monterey, CA）广告显示，FreeBSD 核心开发者 Jordan Hubbard 出任该会议 Freenix Track 主席，Clem Cole 与 John Heidemann 任 IT 协调人，表明 BSD 系开发者于1990年代末在 USENIX 会议组织中担任正式职务，自由 UNIX 成为其制度化组成部分。
+ev: June 7-11/99   Monterey, CA   Avi Rubin, Program Chair   Clem Cole  & John Heidemann,   IT Coordinators   Jordan Hubbard
+
+## CL-2-00382 | target=V-036 | 机判=NEEDS_COMPLETION T5E4A4F2P5L4 | 等级=L4
+claim: 1998 年 8 月，USENIX 为 1999 年会设立 FREENIX 专项 track，由 Jordan Hubbard（FreeBSD）任主席，委员会涵盖 FreeBSD、NetBSD、OpenBSD、Linux/GNU 及 BSD 方代表，旨在促进商业厂商与自由再分发软件世界之间的技术交流，覆盖 FreeBSD 到 Linux、GNU 到 Samba 等自由软件。
+ev: In addition, authors must submit the fol¬  lowing information (for administrative  handling) via email to  usenix99abstr
+
+## CL-2-00404 | target=V-036 | 机判=NEEDS_COMPLETION T5E4A4F2P5L4 | 等级=L3
+claim: 1998年初，FreeBSD、NetBSD、OpenBSD项目与Linux International共同赞助了在;login:上宣传的'Useux'活动，表明1990年代末各BSD分支已在USENIX社群场域以并列身份联合参与活动组织。
+ev: Co-sponsored by:   The FreeBSD Project mvw.freebsd.org  Linux International www.li.org  The OpenBSD Project www.openbsd.
+
+## CL-2-00407 | target=V-036 | 机判=NEEDS_COMPLETION T5E4A4F2P5L4 | 等级=L4
+claim: 1998年QNX高级架构师Dan Hildebrand在;login:访谈中说明：QNX是从零实现的微内核实时OS，仅实现POSIX API而非基于FreeBSD或其他BSD系统，已售出逾百万份，并预计未来12–18个月有三百万台机顶盒运行QNX，显示1990年代末嵌入式市场存在独立于BSD的商业路线。
+ev: Dan Hildebrand <danh@qnx.com> is a  senior architect at QNX Software Systems  Ltd. (QSSL), where he plays a role in  pro
+
+## CL-21-01633 | target=V-012 | 机判=NEEDS_COMPLETION T4E4A4F3P5L4 | 等级=L1
+claim: CUG代码档案按编号收录投稿软件并标注版本号与发布日期，如Multi Joystick Interface 1.1版于1994年3月24日发布为CUG #427。
+ev: The Multi Joystick Interface version 1.1 (as released on 03/24/94) is immediately available as CUG #427.
+
+## CL-RM-014651 | target=V-051 | 机判=NEEDS_COMPLETION T5E4A4F3P5L4 | 等级=L4
+claim: Dillon 对 lwbuf 设计定调：先用现有全局索引模型、以原子操作控制 refcount 与 cpumask，再谋更优方案的两步走
+ev: control the ref count and cpumask.  As a second step we can figure
+
+## CL-1-00393 | target=V-002 | 机判=NEEDS_COMPLETION T5E4A4F2P5L4 | 等级=L4
+claim: 1996 年 1 月美国联邦检察官宣布不对 Phil Zimmermann 因 1991 年在 USENIT 发布 PGP 起诉，调查终结；但 ITAR 出口管制仍然有效，其他相关诉讼未受影响，作者认为政府以不起诉避免设立判例，三年调查造成的恐惧与寒蝉效应并未消除。
+ev: Phil Zimmermann is  Off the Hook   by Greg Rose   <Greg_Rose@sydney. sterling. com>   It was only two days after the las
+

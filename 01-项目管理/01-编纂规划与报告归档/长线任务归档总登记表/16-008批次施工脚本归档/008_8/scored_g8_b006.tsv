@@ -1,0 +1,506 @@
+claim_id	stratum	vol	target_uid	match_score	t	e	a	f	p	l	q20	verdict	reason_code	best_subsec	evidence_level	claim_status	claim_text
+CL-13-010	V-058	58	V-058	0.9	5	3	4	2	4	4	74	NEEDS_EVIDENCE	COMPLETE_CITATION	SS-0013186	L2	supported	参考文献全文数据库收录《20260805 Leventhal MacOSX missing probes 2008 en》（unknown，2026），作为本章主题的候选史料。
+CL-15-001	V-058	58	V-058	0.9	5	3	4	2	4	4	74	NEEDS_EVIDENCE	COMPLETE_CITATION	SS-0013186	L2	supported	参考文献全文数据库收录《20260805 Leventhal MacOSX missing probes 2008 en》（unknown，2026），作为本章主题的候选史料。
+CL-15-3286	V-058	58	V-058	0.9	5	2	4	2	3	4	67	NEEDS_EVIDENCE	REPAIR_PROVENANCE		L1	supported	据〔OpenZFS for OSX announcement by Jorgen Lundman〕讲者口述：讲者称 macOS 上的 OpenZFS 移植（转写所称 Port of open the rest of the DFS）目前与上游 1.6 齐平，并已为此提交 PR。
+CL-21-02293	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L2	supported	2001 年苹果在 Macworld Expo 上宣布 MacOS X 10.1 延期至九月，新机型改以 OS 9.1 或 9.2 为默认系统。
+CL-7-040	V-058	58	V-058	0.9	5	3	4	2	4	4	74	NEEDS_EVIDENCE	COMPLETE_CITATION	SS-0013186	L2	supported	参考文献全文数据库收录《20260805 Leventhal MacOSX missing probes 2008 en》（unknown，2026），作为本章主题的候选史料。
+CL-7-043	V-058	58	V-058	0.9	5	3	4	2	4	4	74	NEEDS_EVIDENCE	COMPLETE_CITATION	SS-0013186	L2	supported	参考文献全文数据库收录《entry08400 newsroom 2024 09 macos sequoia is available today》（unknown，2024），作为本章主题的候选史料。
+CL-8-031	V-058	58	V-058	0.9	5	3	4	2	4	4	74	NEEDS_EVIDENCE	COMPLETE_CITATION	SS-0013186	L2	supported	参考文献全文数据库收录《20260805 Leventhal MacOSX missing probes 2008 en》（unknown，2026），作为本章主题的候选史料。
+CL-9-056	V-058	58	V-058	0.9	5	3	4	2	4	4	74	NEEDS_EVIDENCE	COMPLETE_CITATION	SS-0013186	L2	supported	参考文献全文数据库收录《20260805 Leventhal MacOSX missing probes 2008 en》（unknown，2026），作为本章主题的候选史料。
+CL-RM-000016	V-058	58	SS-0013038	0.9	5	4	4	2	3	5	79	NEEDS_EVIDENCE	REPAIR_PROVENANCE	SS-0013038	L3	supported	macOS 的 XNU 是混合内核，结合 Mach 微内核与 BSD 组件，可追溯至 NeXTSTEP
+CL-RM-012101	V-058	58	V-058	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	2006年10月5日 Shantonu Sen 说明用 DarwinBuild 在 Intel 平台构建 xnu 内核的现行路径
+CL-RM-012102	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	2008年11月30日 PureDarwin 的 probono 说明 CF(CFLite) 源码以 APSL 许可提供
+CL-RM-012786	V-058	58	V-058	0.85	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	2007 年 2 月，Evgeniy Dushistov 在 linux-fsdevel 提交恢复 OpenStep UFS 支持的补丁，指明 OpenStep UFS 与 Apple UFS（疑为同一文件系统）的目录块大小异于 BSD 与 Solaris 的常见 UFS 变体，补丁为此引入可变目录块尺寸并将 ufstype=openstep 设为正确值，且在 darwin ufs 上实测通过。
+CL-RM-012791	V-058	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	2007 年 10 月，Paolo Bonzini 在 linux-mm 报告 MAP_PRIVATE 映射缺陷：ftruncate 截短被 MAP_PRIVATE 映射的文件后，Linux 输出 Bus error，而 Darwin 下同一用例按预期保留映射内容照常输出——以 Darwin（Apple 的 BSD 系）为行为参照系的虚存差异实测记录。
+CL-RM-012798	V-058	58	SS-0013034	0.85	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013034	L4	supported	2011 年 8 月，David S. Miller 将 sungem_phy 移出 drivers/net/ethernet/sun 时，被删除的驱动旧注释记载：Apple 为部分 Broadcom PHY 编写了额外电源管理代码，且对开源版 Darwin “隐藏”（hide），需逆向工程——Linux 驱动作者层面对 Apple 封闭组件与开源 Darwin 差异的原始记载。
+CL-RM-012799	V-058	58	V-058	0.9	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	2013 年 3 月，Al Viro 在 linux-fsdevel 的 overlay 文件系统白垩（whiteout）争论中考证该 API 谱系：FFS 衍生文件系统目录项 d_type 的类型 14（DT_WHT）正是为白垩而设，Solaris 与各 *BSD（含 MacOS X）均用同一 mknod/S_IFWHT 语义，此 API 自 1980 年代中期起即存在于 SunOS 3 与 4.3BSD 一系 BSD 衍生 Unix 中。
+CL-RM-012800	V-058	58	SS-0013070	0.65	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013070	L4	supported	2016 年 2 月，man-pages 维护者 Michael Kerrisk 处理 Josh Triplett 的提案：据 Jeremy Sequoia 报告，Darwin 的 poll(2)/select(2) 在内核内部资源分配失败时可能虚假返回 EAGAIN（Linux 返回 ENOMEM），且 POSIX 规范允许 poll 的 EAGAIN 而未允许 select——man-pages 侧记录的 Darwin 系统调用行为差异及其文档化讨论。
+CL-RM-012802	V-058	58	SS-0013145	0.9	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013145	L4	supported	2018 年 1 月，Jan Kara 在 LSF/MM 变更日志（Change Journal）议题讨论中指出：文件系统变更追踪能力 Linux 落后 Windows 约二十年，且 “不只是 Windows，MacOS 有 FSEvents API”，其目录级变更粒度被引为 fanotify 增强的设计参照——Darwin/macOS 变更通知 API 在 Linux 文件系统设计讨论中的基准性被引。
+CL-RM-012810	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	2014 年 10 月，PPP 专家 James Carlson 在 netdev 鉴定 macOS 的 pppd 来源：检视 Darwin 13.4.0（Mavericks）的 pppd，判断其为 SAMBA/ANU/CMU pppd 的变体、不知与上游有何差异，且 “BSD 支持早已从主源码树消失”，并推测 OS X 即 BSD 加库比蒂诺的改造——Darwin pppd 源流与分叉的专家鉴定。
+CL-RM-012816	V-058	58	V-058	0.9	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	2004 年 8 月，reiser4 语义扩展（多流文件）之辩中，Joseph Fannin 引 Apple 对下一版 OS X 的官方表述：Tiger 将提供 Darwin 级 API 统一管理资源叉、文件系统元数据、安全信息与属性，使 cp/tar/rsync 等 UNIX 工具能正确处理 HFS+ 资源叉——macOS 资源叉工具链适配规划在 Linux 文件系统设计之辩中的被引。
+CL-RM-012818	V-058	58	V-058	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	2004 年 4 月，Adaptec 高级工程师 Matt Gulick 在 linux-scsi 承认对 Linux SCSI 栈剖析不足，并自述“非常熟悉 Darwin 的 SCSI 栈与 Windows 各代栈”（曾主持 Windows USB 2.0/SBP-2 栈架构），同时评估“Linux 栈可能更有前瞻性”——跨系统 SCSI 栈设计的当事人比较。
+CL-RM-012832	V-058	58	SS-0013015	0.65	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013015	L4	supported	2019 年 8 月，sg 驱动作者 Douglas Gilbert 在 sg v4 接口之辩中评估其设计：该设计经 27 年检验有效，且据其所知所有通用操作系统的同步 SCSI 直通均与之相似，“唯 Darwin 例外”——Darwin 在 SCSI 直通设计谱系中的例外地位之当事人比较。
+CL-RM-012835	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	2009 年 8 月，Theodore Ts'o 在 O_DIRECT 与写屏障讨论中承认按需刷新磁盘缓存将带来严重性能代价，并指 Mac OS “退缩”而增设 F_FULLSYNC 选项（Darwin fcntl(2) 手册）——Darwin 同步语义差异在 Linux O_DIRECT 语义共识构建中的被引。
+CL-RM-012838	V-058	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Linux sungem_phy 驱动注释自承：Marvell 88e1101 PHY “在 Darwin 中有两个修订版（two revs in darwin）”、作者感叹缺数据手册难以正确命名——该 PowerMac PHY 驱动参考 Apple/Darwin 驱动知识的代码层痕迹（2016 年 constify 补丁 diff 中留存）。
+CL-RM-013063	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Ian Darwin 引 DEC《ULTRIX Software Guidebook》（p/n EJ-26153-20）：ULTRIX-32/ULTRIX-11/VENIX 家族命名，并澄清 UniSoft 与 UniPlus+ 同 DEC 无关
+CL-RM-016581	V-058	58	V-058	0.9	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L3	supported	Georg Schwarz 问 pkgsrc 在 MacOS 10.6 Snow Leopard 的使用情况：net/wget 能编但一运行就段错误，疑点指向 libintl；想知是否只是自己的安装/编译器选项问题。
+CL-RM-017288	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Darwin 为 Apple 开源运作、以 BSD 为基础的核心将被用于 Mac OS X（Emmanuel 2000-03 记录）
+CL-RM-018068	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	1983 年底 UniForum 门票风波官方收官：PEMCO 总裁 John Dobbertin 应 Ian Darwin（并经其同意）公开回函宣布华盛顿会议周三至周五免票自由进司；此前"必须固定场次、离场重进"的传闻被正式纠正——1983-84 年 USENIX-/usr/group 会议运作原始纠纷与解决
+CL-RM-022565	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	声称本人现仍使用BSD/OS直至转用MacOS X，反映BSDi存续使用
+CL-RM-024595	V-058	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Peter Seebach 评 Darwin：Apple 并不支持他人自建内核，贡献最终只回流至最反开源的厂商之一
+CL-RM-026096	V-058	58	V-058	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	Thomas Mueller 记 Daemon News Mall 曾同时发售 PowerPC 与 i386 两种 Darwin 光盘，却遍寻不到安装文档
+CL-RM-029296	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Geoff Kuenning 据其阅读断言 A/UX 是二流半成品，批评 MacOS 与 A/UX 间传文件须靠软盘中转。
+CL-RM-029299	V-058	58	V-058	0.9	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L3	supported	John Gilmore 反问 Phil Ronzone：若无 MacOS 如何启动 A/UX，能否删掉 A/UX 硬盘上的 MacOS 分区。
+CL-RM-029306	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Ralph Hyre 论述 MacOS 及其程序运行于 supervisor 模式，部分程序依赖特权指令，故虚拟机方案存在难点。
+CL-RM-029316	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	在 FWB 工作的 Norman Fong 称 FWB Hammer 系列与 AUX 完全兼容，300MB 外置盘在 MacOS 下持续传输超 1.1MB/s。
+CL-RM-029318	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Peter Honeyman 批评 Apple 称 mfs 与 kermit 够用的说法，认为 A/UX 与 MacOS 的 I/O 集成只是噱头。
+CL-RM-029323	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013162	L4	supported	Apple 的 Jackie Macapanpan 亲述 A/UX 不受 MacOS 的"每槽 1MB"限制影响。
+CL-RM-029334	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Stuart Schmukler 指出 MacOS 及其程序运行于 supervisor 模式，部分程序依赖该事实，为 A/UX 兼容带来问题。
+CL-RM-029372	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Geoff Kuenning 反驳 Phil Ronzone，认为 Apple 同时卖 MacOS 与 Unix，故应提供方便的文件互传手段。
+CL-RM-029375	V-058	58	V-058	0.9	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L3	supported	Michael Siemon 确认 1MB 每槽限制仅属 MacOS，A/UX 下可在每个 NuBus 槽插满 National Semi 内存板。
+CL-RM-029379	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Les Kay 更正先前说法，确认在 Unix 下 Mac 每块卡可用超过 1MB 内存，仅原生 MacOS 需 ROM 升级。
+CL-RM-029382	V-058	58	SS-0013145	0.9	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013145	L3	supported	Clive Steward 主张 A/UX 与 MacOS 的磁盘应互相以文件系统形式挂载，实现完全透明。
+CL-RM-029396	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Stuart Schmukler 亲述知道三家在 MacOS 下实现 9 轨磁带 SCSI 驱动的机构（Qualstar、Blackhole Technology、芝加哥大学 LASR），并附电话。
+CL-RM-029404	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	John Gilmore 说明 A/UX 程序无法访问 HFS 盘文件、MacOS 程序也无法访问 Unix 盘文件，但合规 MacOS 程序可在 A/UX 下运行。
+CL-RM-029412	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Marcus Louie 汇总回复：Apple 的 Steve Peters 称 X11R2 for A/UX 将于今夏末发布，White Pine 开发 MacOS 版 X11，伯克利在做 X10.4。
+CL-RM-029437	V-058	58	SS-0013027	0.9	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013027	L3	supported	David Ackerman 亲述曾与 White Pine Software 通话并收到资料，转述其在 MacOS 上 X 服务器方面的进展。
+CL-RM-029438	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Rick Grubin 亲述其 MacOS 与 A/UX 时钟反复相差一小时的循环问题，改任一边另一边即错。
+CL-RM-029474	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	William Roberts 亲述发布其暑期学生编写的 A/UX 下读取 MacOS HFS 分区的库，第一部分 shar 包。
+CL-RM-029482	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Jan Harrington 建议用 StarNine 的工具包做 MacOS 与 A/UX 文件传输，并给出联系人 Elizabeth McGee。
+CL-RM-029484	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	William Roberts 亲述其暑期学生写出可在 A/UX 下读取 MacOS HFS 分区文件的代码，支持 open、read、write、stat 等，仅只读。
+CL-RM-029510	V-058	58	SS-0013027	0.9	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013027	L4	supported	Daniel J. Oberst 亲述通过拖到 CAP 与 AUFS 文件服务器再 ftp 传 resource fork 的方式把 MacOS 应用弄到 A/UX，并询问 ROM 升级事宜。
+CL-RM-029520	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Josh Hodas 亲述把 Apple 预发布 A/UX 附带的 Quantum-280 80MB 盘重格式化为 MacOS 盘时挂起，HD-Setup 1.3 与 1.5 能初始化但命名时死机。
+CL-RM-031257	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Bubba 指出 MachTen 即在 MacOS 上跑 BSD 但缺内存保护
+CL-RM-031263	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Richard Todd 说明其想换用更接近 BSD 且仍在维护的 Unix 并评 MacOS 之上跑 Unix
+CL-RM-031270	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Chris Riney 反驳在 MacOS 上跑 Unix 之议并称摩托罗拉 CPU 优于英特尔
+CL-RM-031662	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Emmanuel Dreyfus 补充 Darwin 为 Apple 开发的开源 BSD，用作 MacOS X 的核心
+CL-RM-034082	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Rex Riley 论 MacOS X 与 NeXTSTEP 的传承，兼及 OpenDoc、QuickTime 与 WebObjects 的处境
+CL-RM-034084	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Peter da Silva 称其所在单位以 BSD（MacOS X 底层）承担文件与打印服务
+CL-RM-034952	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013015	L4	supported	作者说明早期Rev E以太网卡问题多，更换返修卡后死锁大减，返修卡是在原卡上加四个跳线，MacOS侧先随1.1驱动后出2.0。
+CL-RM-034977	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	作者提醒用dd整盘复制会连带毁掉目标盘的厂商MacOS驱动，建议写保护MacOS分区或改用逐分区复制，并称过程需UNIX素养。
+CL-RM-034997	V-058	58	SS-0013145	0.9	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013145	L4	supported	作者反驳称MacOS驱动只能管MacOS分区，dd在不改文件系统大小时可用，但多数厂商驱动不能正确处理新式分区图，连HDSetup 2.0也有问题。
+CL-RM-035002	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013251	L4	supported	作者称自己一年来在A/UX与MacOS下使用Jasmine 80与300MB盘，现跑三台300MB Wren，并写有dp脚本做分区。
+CL-RM-035016	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	作者答复称跑A/UX需4MB内存与MMU、无源码、在线手册不完整，且A/UX与MacOS不能同时运行，与Sun也完全不兼容。
+CL-RM-035133	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	作者引A/UX 1.1公告称支持MacOS应用打印，但经LocalTalk连LaserWriter需第三方智能板，设想用命令K转存PostScript绕过。
+CL-RM-035141	V-058	58	SS-0013015	0.9	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013015	L4	supported	作者详述用Rodime驱动工具配合MacsBug为任意SCSI盘建A/UX与多个MacOS分区，称其在Apple 80SC盘上得到三个独立MacOS分区。
+CL-RM-035174	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	作者称已购入一块Newbury盘，将为其写支持新分区图的MacOS驱动，并指望A/UX自带通用SCSI驱动应付A/UX模式。
+CL-RM-035178	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Apple的Chuq Von Rospach自述刚把80MB A/UX盘MacOS分区扩容：备份SASH后用HD SC Setup删掉SASH与swap再重建。
+CL-RM-035182	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	作者报告Fujitsu M2264SA在A/UX下格式化报Unit Attention，mkfs报传输数据多于设备预期，MacOS下用通用SCSI安装器正常。
+CL-RM-035184	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013015	L4	supported	作者报告A/UX 1.1带chooser但缺ImageWriter驱动，从MacOS分区拷入后报AppleTalk总活动，打印即挂起或core dump。
+CL-RM-035188	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	作者称MicroNet盘用CDC Wren III、IV、V系列，最高600MB、访问约16ms，有10ms的Wren R，其驱动同时支持A/UX与MacOS。
+CL-RM-038250	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Apple 的 Chuq 解释 hfx 不能向 A/UX 盘上的 MacOS 分区写文件，因曾造成难以排查的数据损坏。
+CL-RM-038272	V-058	58	V-058	0.9	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	作者称其 Quantum Q280 与 P80S 盘均按 1:1 交错加 mkfs gap 1 格式化，并讨论改成 2:1 是否影响 MacOS 性能。
+CL-RM-038273	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	作者称用 mfs 把 MacOS 程序搬到 A/UX 1.0 后，用 launch 命令运行报无法作为应用资源文件打开。
+CL-RM-038297	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013220	L4	supported	作者自述在 A/UX 1.0 上重分区并合并 root 与 usr 分区后麻烦不断，最终只为 MacOS 腾出 23MB。
+CL-RM-038302	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	作者报告其 hfx 无法把文件从 A/UX 复制到 MacOS 分区，反向可以，并询问替换 /usr/lib/mac 下 System 文件的隐患。
+CL-RM-038312	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	John Gilmore 指 A/UX 下 MacOS 程序独占全屏且无 MultiFinder，MacOS 与 Unix 两侧互不能访问对方磁盘。
+CL-RM-038324	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	作者要求 Apple 公布可在 A/UX 1.1 下运行的 MacOS 软件清单，并称曼哈顿最大的 Apple 经销商从未听说过 A/UX。
+CL-RM-038326	V-058	58	V-058	0.9	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	作者报告其 Mac II 在 X 下过周末后崩溃、须拔掉 SCSI 线才能启动 MacOS，另遇 cpp 报 token too long。
+CL-RM-038363	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	作者称其 A/UX 机器用四条 1MB SIMM，想只加一条 1MB 内存，但 MacOS 在五条 1MB SIMM 下无法启动，因而无从引导 A/UX。
+CL-RM-038365	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	作者报告 A/UX 1.1 的时区与时间设置异常，即使设好 GMT 偏移与时区文件，时间仍与 MacOS 或 SASH 时间不符且误差达三十分钟。
+CL-RM-038442	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	作者称 Rodime Cobra 210i 在 MacOS 下正常且能用 dp 建出 A/UX 分区，但一旦读取便连续重试失败，1:1 与 2:1 交错均无效。
+CL-RM-038473	V-058	58	V-058	0.9	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	作者长篇记述 A/UX 1.0 的糟糕体验：MacOS 侧 Tape Backup 40SC 不能备份 A/UX，A/UX 侧该程序又核心转储，只能靠软盘搬运。
+CL-RM-038476	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	作者列出 /dev/rmt 下磁带设备的主次号规律，称次号即 SCSI 号、加 8 为非回绕设备，格式化须用 MacOS。
+CL-RM-038481	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	作者称 StuffIt 分段与合并可把大文件搬过软盘，并指出 A/UX 1.1 的 hfx 可直接读写 HFS 软盘与硬盘 MacOS 分区。
+CL-RM-039001	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Doug DeJulio 自述首个使用的 X 版本为 X11R2，用过自 128k Mac 起的 MacOS、Windows 1.04、NeXTstep 0.8、Gem、Geos，以及 uwm、cwm、twm、fvwm、afterstep、enlightenment 等窗口管理器，并自述自 1980 年代中期起写 Unix
+CL-RM-039491	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Andrew Certain 自述其单位用 A/UX 只做 UNIX 到 MacOS 的代码移植；A/UX Hotline 到期后续费每小时约两百美元。
+CL-RM-039499	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013241	L4	supported	Mike O'Donnell 自述一年多前买 A/UX 并订软盘版 1.1 更新，三个月前收到的却是盒式磁带，该 Mac II 已改跑 MacOS。
+CL-RM-039510	V-058	58	V-058	0.9	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	aem 自述为让机器有人用又把一台 Mac 改回 MacOS，他们只拿到 A/UX 1.1 磁带、始终未收到文档更新。
+CL-RM-039547	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Apple 的 Chuq Von Rospach 称兼容的 MacOS 程序可在 A/UX 下运行，他用过 Word 4.0 与 Excel 2.2 均正常。
+CL-RM-039563	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	中佛罗里达大学的 Ben Goldfarb 说把 A/UX 分区文件传到 MacOS 分区必须先用 hfx 传软盘，直接传硬盘不行。
+CL-RM-039576	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	DEC 的 Jeff Nelson 指出 A/UX 发行版只留两兆 MacOS 分区，他把该分区扩到十兆，代价是削减交换空间。
+CL-RM-039577	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Tim Endres 自述新购的 DataFrame XP330 用 HD Setup 分区后 MacOS 分区正常，A/UX 分区 mkfs 却报错。
+CL-RM-039601	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Radius 的 Steve Lemke 详述 MacOS 与 A/UX 共存：内置 140MB 盘装 MacOS、外置 80MB 盘装 A/UX。
+CL-RM-039617	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Unisoft 的 Charles Anderson 说 MacOS 用轮询 I/O 实现 240 千波特 LocalTalk，代价是传输期间机器基本停摆。
+CL-RM-039624	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Apple 澳洲的 Kent Sandvik 说他手上有 RACET 的 COSMOS 光读写机，在 A/UX 与 MacOS 下都能正常工作。
+CL-RM-039669	V-058	58	SS-0012987	0.9	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0012987	L4	supported	Jason Levitt 说德州大学计算机商店不卖 A/UX，MacOS 程序在 A/UX 下能跑却没声音、不能直接访问串口。
+CL-RM-040552	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Shane McCarron 答 1201 之问，谓 MacOS 与 Finder 已纳入而 GEM 与 Intuition 未，分层 API 在于隐政策。
+CL-RM-042748	V-058	58	V-058	0.9	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L3	supported	William Roberts 分析在 MacOS 下跑 A/UX 二进制须位置无关代码，需改造 gcc 或另写链接器。
+CL-RM-042774	V-058	58	V-058	0.9	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L3	supported	Brian Gilstrap 主张用 Mach 做 MacOS 8.0，靠共享虚拟内存与 VM 继承保住现有 Mac 程序对系统堆的写操作。
+CL-RM-042779	V-058	58	SS-0013097	0.9	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013097	L3	supported	William Roberts 建议第三方盘先按苹果分区方式划分，再用 A/UX 的 dp 工具处理，且必须留一个含 sash 的 MacOS 分区。
+CL-RM-042796	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013129	L4	supported	Walt Dixon 自述把 A/UX 迁到 Jasmine DD140 后 MacOS 写盘即挂，查出是 SCSI write blind 命令所致。
+CL-RM-042816	V-058	58	V-058	0.9	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	普林斯顿的 Daniel J. Oberst 自述 A/UX 2.0 测试版体验：MacOS 盘与 NFS 卷在桌面直接可见，8MB MacII 上略嫌迟钝。
+CL-RM-042839	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Tony Cooper 主张苹果应把 Soft PC 与 A/UX 2.0 捆绑，因为同机同屏可跑 UNIX、DOS 与 MacOS 并剪贴互换。
+CL-RM-042918	V-058	58	V-058	0.9	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	David Berry 说明 MacOS 二十四位模式限八兆物理内存，要更多只能跑 A/UX，MultiFinder 分区可达十六兆。
+CL-RM-042919	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Cory Kempf 评论 A/UX 定价虽与 386 上的 UNIX 相当，但加上必须一并买的 MacOS 与硬件，整体竞争力不足。
+CL-RM-042950	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013178	L3	supported	Tony Cooper 分析 X11R4 抹掉 Mac 分区一事，指出 A/UX 1.1 根本不碰 MacOS 分区，交换很难溢出。
+CL-RM-042953	V-058	58	V-058	0.9	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L3	supported	Allen Briggs 评论说自己也常用 MacOS，若只想要 Unix 机可买更划算的机器，并称弗吉尼亚理工一度要求学生用 Mac II 的 Unix。
+CL-RM-042998	V-058	58	V-058	0.9	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	William Roberts 自述显示器卡多沿用 MacOS 固件故可用，但网卡必须另配 A/UX 驱动。
+CL-RM-043118	V-058	58	SS-0013145	0.9	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013145	L4	supported	Apple 的 Brian Bechtel 说明 HFS 光盘需把 AppleCD-ROM 驱动装在引导用的 MacOS 系统文件夹
+CL-RM-043198	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013242	L3	supported	Jason Levitt 主张 Apple 的意图是交付 MacOS 方案而非 Unix 方案
+CL-RM-043375	V-058	58	V-058	0.9	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	John Coolidge 主张 Apple 期望用户在 MacOS 与 UNIX 工具之间同时工作而非仅为采购要求
+CL-RM-045403	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Apple 的 Chuq Von Rospach 指出外接 Quantum 盘分区图不对须重格式化，A/UX 不支持单盘多个 MacOS 分区。
+CL-RM-045459	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Paul Campbell 解释 A/UX 1.x 要求视频卡带专门的 A/UX 代码资源，2.0 改用 MacOS 资源因而宽松。
+CL-RM-045484	V-058	58	SS-0013145	0.9	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013145	L3	supported	Robert Minich 指出 MacOS 文件只有数据叉与资源叉两个叉，信息由文件系统的目录树与范围树保存，并解释资源叉的结构。
+CL-RM-045502	V-058	58	V-058	0.9	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	Jeff Holmbeck 自述 19 寸黑白显示器与苹果彩色显示器在 MacOS 下可并用，A/UX 下只有一块能用，切换须开机箱换插槽。
+CL-RM-045512	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Robert Minich 解释 MacOS 的文件信息由范围树与目录树维护而非独立的叉，并提到 AUFS 上做增量备份会漏掉未变的资源叉。
+CL-RM-045515	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013015	L4	supported	Richard Todd 自述 A/UX 2.0 下从 MacOS 打印到 ImageWriter 只出半页并假死，建议改用 Beebe 的 DVI 驱动。
+CL-RM-045542	V-058	58	SS-0013027	0.9	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013027	L4	supported	Richard Todd 解释 X 服务器报无法 ioctl 是因 MacOS 仿真器占住帧缓冲，须改用控制台仿真器启动。
+CL-RM-045545	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013015	L3	supported	Bruce Barnett 称 2.0 删去 ditroff 到 ImageWriter 驱动是因改用 MacOS 打印请求，Mac 绘图 troff 认不得。
+CL-RM-046826	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	A/UX 2.0 与 MacOS 双启动方案，40MB 内盘 MacOS 与 300MB 外盘 A/UX 分区。
+CL-RM-046855	V-058	58	V-058	0.9	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	Tenon Intersystems 宣布 MachTen，可在 Mac 原生 MacOS 上运行 UNIX。
+CL-RM-047012	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013092	L4	supported	MacOS 与 A/UX 间 Appletalk 隔离。
+CL-RM-047033	V-058	58	V-058	0.9	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	MacOS 经 AppleTalk 访问 A/UX：Apple 网络调用对 A/UX 程序的限制（无会话协议）。
+CL-RM-047189	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	SuperMac 澄清：A/UX 与 MacOS 数据结构不同，无加速卡获支持
+CL-RM-047190	V-058	58	SS-0013145	0.9	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013145	L4	supported	求挂载 MacOS 文件系统的正规 mount 命令，避免设备链接临时方案
+CL-RM-047205	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	MacOS 侧仅 ExpressTape 可整分区备份 A/UX，另配合 Retrospect
+CL-RM-047208	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	A/UX 下 HFS 盘仅能经 MacOS 读取，可对 /dev/rdsk 分区做镜像备份
+CL-RM-047218	V-058	58	SS-0013145	0.9	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013145	L4	supported	符号链接破坏 MacOS Finder：UNIX 文件系统与 Mac 桌面互操作缺陷。
+CL-RM-047516	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	MacOS 挂机恢复：Ctrl-Command-E。
+CL-RM-047939	V-058	58	SS-0013088	0.9	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013088	L4	supported	MacOS 应用移植到 A/UX 的困境讨论。
+CL-RM-047967	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	咨询 A/UX 与 MacOS 共存时的集成程度。
+CL-RM-047992	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	MacOS 注销导致远程串口会话被踢的问题。
+CL-RM-048077	V-058	58	V-058	0.9	5	4	4	2	5	3	79	UNDECIDED	SPLIT_TARGET		L4	supported	多 MacOS 分区支持的讨论。
+CL-RM-048189	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	内核不应因 MacOS 式崩溃而死的设计理念。
+CL-RM-048445	V-058	58	SS-0013150	0.9	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013150	L4	supported	询问给 Mac II 加外部大硬盘并分 MacOS/UNIX 分区以扩容的可行性。
+CL-RM-048462	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013015	L4	supported	询问 LaserWriter 6.1 驱动在 A/UX 2.0.1 配合 MacOS 6.0.7 下的安装使用。
+CL-RM-048473	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013091	L4	supported	A/UX 根分区完整克隆方法：用 dd 从 MacOS 侧整盘镜像到同型号硬盘。
+CL-RM-048519	V-058	58	SS-0013145	0.9	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013145	L4	supported	A/UX 2.0.1 Finder 跨文件系统复制点开头文件名的 bug 澄清：为 MacOS 依赖特性。
+CL-RM-048530	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013189	L4	supported	A/UX CommandShell 无法访问 MacOS 分区，Unix 进程不能直接存取 HFS 的明确答复。
+CL-RM-048532	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	A/UX 挂 HFS 卷前必须在 MacOS 先挂载，只认第一块分区的经验。
+CL-RM-048577	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	A/UX 与 MacOS 走向融合，A/UX 会否被淘汰的预测讨论。
+CL-RM-048614	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	A/UX 桌面文件丢失后恢复：MacOS 桌面信息被吃光的求助。
+CL-RM-048615	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	A/UX Finder 按文件名判断驱动 （MacOS 低层行为） 的接受与评论。
+CL-RM-048653	V-058	58	SS-0013145	0.9	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013145	L4	supported	A/UX Finder 跨文件系统复制点文件名属 MacOS 依赖的再次说明。
+CL-RM-048670	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	A/UX 与 MacOS 之间 LaserWriter via rs232/AppleTalk 共享方案。
+CL-RM-048701	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	A/UX derez 实为 MacOS 应用隔着 emulation 的说明 （rmtodd）。
+CL-RM-048707	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	A/UX 用 UNIX 程序访问 HFS 文件的简易巧法 （含源码）：MacOS 程序可借此用管道通信。
+CL-RM-048736	V-058	58	V-058	0.9	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	A/UX 2.0.1 挂载 SyQuest MacOS 格式盘到 A/UX Finder 的复提问 （Ferrara）。
+CL-RM-048745	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	A/UX 点文件名 Finder 驱动识别是 MacOS 低层行为 （rmtodd 澄清）。
+CL-RM-048782	V-058	58	SS-0013104	0.9	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013104	L4	supported	A/UX 用 g++/Emacs 等构建 MacOS app 的开发环境讨论 （Gerson）。
+CL-RM-048819	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Kent Sandvik 答 A/UX 开发者工具中的 MPW 与 MacOS 版同为一套 32 位洁净的 MPW 3.2。
+CL-RM-048820	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Tony Cooper 详解 A/UX 与 MacOS 分区视图差异，并驳苹果对第三方盘支持不力的指责。
+CL-RM-048822	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Steve Green 给出 LaserWriter 同时供 A/UX 与 MacOS 使用的三种接法。
+CL-RM-048825	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Tony Cooper 讨论用 A/UX 构建 MacOS 应用，以 cc 加 dumpcoff 生成 DRVR 资源为例。
+CL-RM-048827	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Steve Green 判断 MacOS 环境起不来多因 uinter0 设备属主被改，给出恢复办法。
+CL-RM-048838	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013195	L4	supported	John Dundas 报告部分 CD-ROM 在 A/UX 2.0.1 下无法挂载而 MacOS 正常。
+CL-RM-048839	V-058	58	SS-0013088	0.9	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013088	L4	supported	Kent Sandvik 长答用 A/UX 构建 MacOS 应用，涉 COFF 与 CODE 资源、ARM 与库移植。
+CL-RM-048849	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	William Roberts 指出 A/UX 与 MacOS 对分区表项有效字段看法不同，并索要技术说明。
+CL-RM-048887	V-058	58	V-058	0.9	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	Alan Batongbacal 询问如何让 LaserWriter 同时供 A/UX 与 MacOS 及 Amiga 与 NeXT 使用。
+CL-RM-048946	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Robert Shull 询问 A/UX 开发者工具中的 MPW 是否与 MacOS 版相同。
+CL-RM-049484	V-058	58	V-058	0.65	4	4	2	3	5	3	71	UNDECIDED	SPLIT_TARGET		L4	rejected	Joe Darwin 求 sendmail.cf 配置，欲把 www 主机地址别名到裸域地址
+CL-RM-050271	V-058	58	V-058	0.9	5	4	2	3	5	4	78	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	rejected	长篇讨论如何在 X 下实现类似 Windows 与 MacOS 的剪贴板及其所处层次
+CL-RM-054391	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Robert Watson 评价 Darwin 内核在高层的并行度相当有限，同样存在 SMP 问题
+CL-RM-054844	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Peter da Silva 举 BSDI、Darwin、SGI 支持 Samba、Whistle 为例，证取用 BSD 码之专有 UNIX 厂商会自愿回馈源码
+CL-RM-059133	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Darren Pilgrim 反驳好桌面应无需他人帮助，指出连 Windows 与 macOS 用户也常需指导
+CL-RM-062876	V-058	58	SS-0013145	0.9	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013145	L3	supported	William谈MacOS文件系统观随大磁盘容量而崩与Unix之对照，涉时代观点
+CL-RM-092813	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Rahul Siddharthan 指出 Darwin 吉祥物 Hexley 之名是 Huxley 的误拼，源自 T. H. Huxley
+CL-RM-094110	V-058	58	SS-0013203	0.65	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013203	L4	supported	Jun Su 提交从 Darwin 移植的 msdosfs dirty flag 补丁，改动内核模块与 fsck_msdos 并计划续做
+CL-RM-095549	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Greg Lehey 邮件正文表示自己原本在等有人提问，随后才打算提到 Darwin
+CL-RM-096272	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Andrew Gallatin 建议 sysctl 暴露 CPU 缓存信息时沿用 MacOS X 命名，并给出 hw.cachelinesize 输出作参考
+CL-RM-096981	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Brett Glass 批评 Jordan Hubbard 的 Darwin 评测文章推崇 FSF 违背 BSD 理念的毒丸许可软件，而非 BSD 许可
+CL-RM-097589	V-058	58	V-058	0.85	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L3	supported	Jesse Monroy 通告 2001 年 10 月 24 日 BANG 促成 Darwin 核心团队在 Apple 与 SVBUG 会面
+CL-RM-098426	V-058	58	SS-0013012	0.65	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013012	L3	supported	Alasdair Lumsden 指出 Darwin 承自 NeXT Step 的 Mach 内核，Mach 源自 1986 年前后的 4.3BSD
+CL-RM-111697	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Erik E. Fair 询问该机制是否足以涵盖 MacOS HFS 的资源分支
+CL-RM-113408	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Bill Studenmund 认为 HFS 与 HFS+ 最好移植 Darwin 的 HFS 模块，并需让 libsa 支持其分区
+CL-RM-114130	V-058	58	SS-0013145	0.9	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013145	L3	supported	Bill Studenmund 回答说该位域是按文件系统定义，只是给 MacOS 的线索，免得加载用不到的 unicode 到本地码集映射
+CL-RM-119498	V-058	58	SS-0013145	0.9	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013145	L4	supported	thorpej 主张 MacOS 安装工具应当消亡，说明 libsa 已可支持多文件系统、现成支持 FFS 与 LFS 且加 EXT2 不难
+CL-RM-119512	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	thorpej 主张 MacOS 安装器应由 sysinst 取代，引导加载器则应用 libsa
+CL-RM-119520	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Martin Husemann 反对废除 MacOS 安装工具，主张保留类似 dosboot 的引导装载器，再由 ramdisk 内 sysinst 安装
+CL-RM-119524	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013227	L4	supported	thorpej 主张 MacOS 引导器可以留，但 MacOS 安装器应淘汰，因为它使该端口显得异质且功能欠缺
+CL-RM-119571	V-058	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	wrstuden 论 HFS 支持的障碍，主张用 Apple Darwin 的 HFS 代码以求兼容，但困于其 Complex vnodes 的加锁而放弃
+CL-RM-133370	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Arifumi Matsumoto 为 8.0 提交路径 MTU 黑洞探测补丁，称主要取自 macOS 的 APSL 与 BSD 双许可代码
+CL-RM-139686	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013015	L4	supported	Garance A Drosihn 说明火线盘分区从 9 起是因装了 MacOS 9 驱动，并指出 bsdlabel 里没有 ppc 字样
+CL-RM-139688	V-058	58	V-058	0.9	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	Garance A Drosihn 报告不启用 MacOS 9 驱动后首个真实分区从 3 起而非 10，改用 HFS+ 后额外小分区变为 128MB
+CL-RM-139697	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Garance A Drosihn 主张让 MacOS DiskUtility 建 APM 分区再窃用其一，担心每个卷会生成两个分区
+CL-RM-140757	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Garance 指引对方看 grehan 的 iso_install.txt 第五节，他把 loader 拷到 MacOS 分区改名 fbsd_loader
+CL-RM-141608	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Nathan Whitehorn 称那是 Mac OS X 内核 bug，9.1 磁盘格式不同不会触发 Darwin 栈损坏，并希望提供更具体的硬件信息
+CL-RM-142200	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Richard Cotrina 转述 MI2G 研究称 BSD 与 MacOS X 在逾 20 万台联网主机样本中遭入侵最少
+CL-RM-143767	V-058	58	SS-0013012	0.65	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013012	L3	supported	Emmanuel Dreyfus 答称 Darwin 基于 Mach 内核并具备内核线程
+CL-RM-146765	V-058	58	V-058	0.9	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	Monroe Williams 据其 MacOS 驱动经验质疑 macppc 的 bus_space_barrier 为空操作，而读写函数末尾都带 eieio
+CL-RM-147839	V-058	58	SS-0013016	0.9	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013016	L4	supported	Bill Studenmund 为 macosfile: 方案辩护，称其以卷名开头、属于 MacOS 命名空间中的 file 形式，并注明不会从运行 MacOS X 的机器引导 mac68k（呼吁用 hfs: 而非 macosfile: 者为 gabriel rosenkoetter）
+CL-RM-150068	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Mark Millard 说找不到 G5 所用 Open Firmware 接口与 ABI 的文档，也不确定它是否遵循 Darwin 规范
+CL-RM-150073	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Mark Millard 查 32 位 ofwcall 时发现 ofwcall64.S 不符合 Darwin 的 ppc ABI，引 Amit Singh 著作
+CL-RM-150284	V-058	58	V-058	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	Mark Millard 分析 BootX 调用 Open Firmware 的 _Peer 时 Darwin ABI 对 r1 的用法，推断固件行为
+CL-RM-150523	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Curtis Hamilton 说明按 Darwin9Build 指引取 OpenJDK7 BSD-Port 源码，借 arm 补丁改 Makefile 构建
+CL-RM-151415	V-058	58	V-058	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	Alexey Dokuchaev 建议改试 PearPC，回忆 2014 年 PearPC 0.4 至少能启动 Darwin，升到 0.5 后坏掉且无人跟进
+CL-RM-152642	V-058	58	SS-0013214	0.65	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013214	L4	supported	Sander 确认初期确按 Darwin 机型范围推进，8xx 等嵌入式目标暂不纳入考虑
+CL-RM-152645	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Sander 质疑 Darwin 所用 ABI 尚不明确，推测是 sysv4，并认为精简的 eabi 自有其优势
+CL-RM-152648	V-058	58	SS-0013043	0.65	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013043	L3	supported	Jake Hamby 指出 Darwin 用的是 Mach-O 目标文件格式，本想当作玩笑选项提出
+CL-RM-152711	V-058	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	苹果工程师 Umesh Vaishampayan 说明 NeXT 时代是 Mach 2.x 加 4.3BSD，Darwin 换成了 Mach 3.x
+CL-RM-153644	V-058	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Pedro Giffuni 建议 NTFS GSoC 从 Apple Darwin 移植起步 称 smbfs 移植失败且现驱动无写支持拟废弃
+CL-RM-154246	V-058	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Yar Tikhiy 发布从 Darwin 移植的 HFS 与 HFS+ 驱动极早期版本，并问 Apple 公开源代码许可证对派生作品的要求
+CL-RM-154251	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Darren Pilgrim 表示 ppc 移植仍属初步阶段，预定纳入 5.0-RELEASE 但形式未知，Mac 用户可考虑 Darwin
+CL-RM-154252	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	paul beard 自述在旧机器装 Darwin 感觉尚可，自带 cc 等工具与 X，Fink 可再装约六百个稳定包与三百多个评估包
+CL-RM-154408	V-058	58	V-058	0.9	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	Peter Grehan 回答磁盘启动与共存 MacOS 还没有但希望尽快，坦言跟上 -CURRENT 非常吃力
+CL-RM-155810	V-058	58	V-058	0.9	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	Georg Schwarz 报告www/privoxy在MacOS 10.6上无法运行
+CL-RM-155959	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013241	L4	supported	Hauke Fath 报告 xemacs 21.5.27 在 darwin 上 png 更新后编译失败
+CL-RM-155975	V-058	58	V-058	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	Benny Siegert 报告为 pcc 导入 pcc-libs-1.0.0 运行库并已在 Darwin 测试通过
+CL-RM-156027	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Georg Schwarz 报告 x11-links 假设有 stipple 文件，但 MacOS 10.6 仅有 Stipple
+CL-RM-156042	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Benny Siegert 说明已导入 bmake-20110606，在 Darwin 引导成功并请求其他平台测试
+CL-RM-156115	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Benny Siegert 说明 MirBSD 与 Darwin 的 pax 均要求目标目录已存在
+CL-RM-156331	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013166	L4	supported	Feyrer 报告 macOS 10.7 上 qemu 因静态 libfdt.a 未 ranlib 而构建失败，补丁可修好
+CL-RM-156504	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	youri 说明 FreePascal 必须用官方 bootstrap kit，自己早年做的 fpc 包仅覆盖 Darwin 与 i386
+CL-RM-156555	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	John Klos 报告 macOS Sierra 上补丁与 sed 存在问题
+CL-RM-156565	V-058	58	V-058	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	珀金宣布 cwrappers 在 Darwin Linux SunOS 默认启用且构建提速 1.5 到 3 倍
+CL-RM-156617	V-058	58	SS-0013022	0.9	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013022	L4	supported	Benny Siegert 报告 gcc5 在 macOS 上失败，因系统缺少 /usr/include 目录
+CL-RM-156653	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Lewis Muir 报告 oracle-jre8 的 builtin.mk 在 Darwin 上失效，检测不到系统版本
+CL-RM-156654	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Lewis Muir 报告 serf 在 macOS Sierra 上安装失败，报文件全局可写
+CL-RM-156662	V-058	58	SS-0013240	0.9	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013240	L3	supported	Greg Troxel 指出 macOS 的 tar 以 root 运行时即使不加 p 也生成 666 权限文件
+CL-RM-156677	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013051	L4	supported	coypu 指出 boost-libs 在 macOS 10.10.5 缺 fiber 库需要特定条件
+CL-RM-156686	V-058	58	V-058	0.9	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	coypu 说明 ICU4C 原用可配置的 UChar 类型，在 Linux 与 macOS 上为 uint16_t
+CL-RM-156718	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Sevan Janiyan 说明 Darwin 上 curl 是唯一链接 pkgsrc OpenSSL 的工具
+CL-RM-156732	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Michael-John Turner 报告 macOS 10.12.5 上 pkg_add 安装 python27 段错误
+CL-RM-156801	V-058	58	SS-0013216	0.9	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013216	L4	supported	John Klos 报告 High Sierra 上 xcrun 查不到 macosx10.13 SDK
+CL-RM-156825	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Joerg Sonnenberger 说明 Darwin 无 glibc 移植建议改用 xlocale.h 特性测试
+CL-RM-158793	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	在macOS 10.13.2上libXft的configure经pkg-config找到系统内置freetype2而非pkgsrc版本
+CL-RM-158799	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	emacs25在macOS上configure默认选nextstep窗口系统,除非加--without-ns才认PKG_OPTIONS.emacs=x11
+CL-RM-158940	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	ocaml 4.07 在 macos 构建失败，10.13 报库相对路径错误，10.11 报文件缺失
+CL-RM-158941	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013166	L4	supported	perl 5.28.0 在 macos 构建失败，SIP 丢弃 DYLD 变量致 libperl.dylib 无法加载
+CL-RM-158943	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013242	L4	supported	反问 macos 上 SIP 是否已被禁用，未提出任何修复方案
+CL-RM-158952	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013166	L4	supported	boost-libs 在 macos 10.11 构建失败，多出 libboost_fiber 未在 PLIST 中
+CL-RM-158974	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	macOS下devel/patch打补丁失败，patch-src_pch.c报/bin/sh: -d: command not found
+CL-RM-159047	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	macOS Mojave上编译mpv链接失败，报找不到swiftCoreGraphics等自动链接库
+CL-RM-159049	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	在macOS 11.1编译py-numpy需gcc10，gcc7至9均找不到fortran，设GFORTRAN_VERSION
+CL-RM-159115	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Pronchery 提议为非特权 macOS 服务移植 rc.subr 并改脚本引用路径
+CL-RM-159147	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	John Klos 询问 libvpx 在 macOS 上的问题
+CL-RM-159176	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013169	L4	supported	回应 Darwin 11.5 仍叫 Big Sur 的修订，说明 beta 期 Intel 用 10.16 已移除
+CL-RM-159199	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013166	L4	supported	Dreyfus 报告该 nodelete 改动在 macOSX 上破坏了构建
+CL-RM-159323	V-058	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	猜测 Darwin 取件回归是因为 /usr/bin/ftp 被 Apple 移除
+CL-RM-159353	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Rust 在 macOS 14 arm64 链接失败，报找不到 -lssl
+CL-RM-159420	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Brook: gdal-lib on macOS fails with ld library not found for -lexecinfo
+CL-RM-159425	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Brook: Darwin.mk ends at OSX_VERSION 13.4, patch adds OSX_SDK_MAP.13.5
+CL-RM-159427	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Benny: gettext-tools 0.22 on macOS beta fails building libtextstyle iconv
+CL-RM-159445	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Benny: cargo from wip/rust 1.71.1 crashes on macOS Sonoma Beta 7
+CL-RM-159446	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Benny: curl_setup.h TARGET_OS_OSX patch needed so cargo works on macOS beta
+CL-RM-159462	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Greg: py-libxml2 broken on older macOS, setup.py puts /usr/include first
+CL-RM-159470	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Greg: emacs28-nox11 on macOS configures cocoa, PLIST mismatch, now fixed
+CL-RM-159492	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Kuklinski: pkgsrc cmake passes -bundle on Darwin where -dynamiclib belongs
+CL-RM-159712	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	CMake find_library is not buildlink-aware, breaking protobuf-c on Darwin
+CL-RM-159941	V-058	58	SS-0013216	0.9	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013216	L4	supported	该符号自 expat 2.6.0 引入，macOS 14 SDK 仍带 2.5.0
+CL-RM-159949	V-058	58	V-058	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	ffmpeg6 在 Darwin 12.3 arm64 pbulk 失败，附 shadow 报告待查
+CL-RM-159956	V-058	58	V-058	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	lang/chicken5 在 Darwin 装二进制包时报缺 libchicken.dylib
+CL-RM-159960	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	装 lang/libunwind 后 gcc13/14 在 Darwin 选错库，报 _Unwind_Ptr 未定义
+CL-RM-159961	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	gcc13/14 在 Darwin 24 加 Xcode 16 失败，上游 9 月已修，见 gcc 116809
+CL-RM-159966	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	ghc98 在 Darwin 需 -stdlib=libc++ 才能过 configure
+CL-RM-159986	V-058	58	V-058	0.9	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	macOS 的 /tmp 是指向 /private/tmp 的符号链接，致 WRKOBJDIR 下 -I 路径重复私有段
+CL-RM-159995	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013166	L4	supported	wip/gcc14 在 Darwin x86_64 v24 可用，但装 libunwind 后仍构建失败
+CL-RM-160020	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	gcc12 有 macOS 15 补丁集但不覆盖 aarch64，条件分支需重看
+CL-RM-160167	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013179	L4	supported	Nygren报告macOS下builtin包未识别OSX_SDK_PATH致qt6因zlib探测失败
+CL-RM-160183	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013166	L3	supported	Fath报告macOS 10.13上构建lang/llvm失败
+CL-RM-160333	V-058	58	V-058	0.9	5	4	2	3	5	4	78	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	rejected	Jared Falvo 称在找 Hatari 的 MacOS X 移植维护者 因 MacOS X 基于 BSD 故发到该列表
+CL-RM-161224	V-058	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Juan Antonio Ruiz 报告 DarwinStreamingServer 5.0.1.1 端口失效因 Apple 不再提供该版本
+CL-RM-161264	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Adam: pyobjc-core 11.0 在 macOS 15 构建成功, 旧版本失败
+CL-RM-161344	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Greg 报告 bup configure 在 pkgsrc macOS 下被 clang 未用参数警告误报
+CL-RM-163023	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Ken Smith 建议把 Darwin 加入网站相关项目列表 称它是唯一其他有 BSD 血脉的稳定项目
+CL-RM-167202	V-058	58	V-058	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	Marcus Andersson实测DarwinStreamingServer-5.5在6.x可编译安装但无法流播，5.x同机同配置正常
+CL-RM-173165	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Steve Lasiter DarwinStreamingServer 装得 libtool15 link CURRENT 1000 不是非负整数
+CL-RM-175864	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Nicholas Henry 自述 IPFW 加 Samba 在 Windows XP 上不通 MacOS 10.3 通 加 hosts 后解
+CL-RM-179918	V-058	58	V-058	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	paul beard 在 Darwin 上运行 bsd.port.mk 第 6147 行报 if-less endif，删档后仍复现
+CL-RM-181876	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	一封日期与发件人字段缺失的片段提到需先启动 macos 9 才能启动 macos X 之后从 SCSI 盘引导
+CL-RM-182238	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Jed Davis 答 Darwin 在 VFS 层互换斜杠与冒号来绕过，OS X 导出时再换回
+CL-RM-183238	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	某开发者称历史上确有 1k 或 2k 扇区盘整系统运行的先例故以扇区为参照无妨，但指 NeXT 与 MacOS X UFS 目录项更大故同类问题存在
+CL-RM-193210	V-058	58	V-058	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	Joerg Sonnenberger 提议把 Darwin、Mach、IRIX 与 Windows PECOFF 第三方 ABI 兼容层移入 Attic
+CL-RM-196172	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Mark Ovens 转 mi2g 研究称基于 Darwin 的 Mac OS X 与 BSD 是 24 小时在线最安全环境
+CL-RM-196256	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Zumbrunn回应IBM缺失论称Solaris与MacOS X在BSD世界承担同样角色
+CL-RM-197259	V-058	58	SS-0013012	0.9	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013012	L3	supported	Rahul Siddharthan 纠正称 Linus 骂的是 Mach 微内核与微内核理念而非 MacOS X，且此观点并无新意
+CL-RM-199424	V-058	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013024	L4	supported	Donald Wilde联合Apple Darwin团队准备联合新闻稿但需Jordan日本行程后再定
+CL-RM-199491	V-058	58	SS-0013038	0.9	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013038	L4	supported	Jeroen Ruigrok/Asmodai称德语版c't杂志1999年7-8月合刊第73页提到MacOS-X基于BSD/Mach
+CL-RM-199779	V-058	58	V-058	0.9	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	enrico承认对MacOS X的陈述基于对OS X Server的印象,收回自己先前的错误说法
+CL-RM-201117	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	提交 handbook 虚拟化新章节求审,自述只使用 Parallels 于 MacOS X 并将补充截图,要求检查 sgml 标记
+CL-RM-204474	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	自制程序在微控制器上模拟 USB CD 驱动器并支持 0xC0 起的厂商专有 SCSI 命令，计划用 usbdump 抓 MacOS 的 SCSI 请求
+CL-RM-206716	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Antoine Martin 自述上游最后一次正式发布停在 2009 年 0.0.6，此后自行修补拼写与构建并新增 macosx 支持
+CL-RM-211446	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Yuji 指出 Linux.mk 里那几行须解开注释，并说明这并非 Linux 专属问题，他在 Darwin 上同样报错
+CL-RM-216960	V-058	58	V-058	0.9	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	Dreyfus 给出 nfsd 等待的 vn_lock 调用栈与 vnode 地址实例，供定位 MacOS X 客户端引发的卡死
+CL-RM-216998	V-058	58	V-058	0.9	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L3	supported	Dreyfus 用 macOS 手册解释 NFS 挂载选项 async 与内核 nfs.client.allow_async 的关系
+CL-RM-218141	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	netatalk 升到 2.2.2 后在 macOS 10.7.3 的 Finder 浏览某些目录即被断开
+CL-RM-228396	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	同一 Zabbix 模板在 Solaris、CentOS、RHEL、OREL 与 macOS 上均正常
+CL-RM-234060	V-058	58	SS-0013012	0.65	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013012	L4	supported	Christos Zoulas 纠正说从内核视角 Darwin 更像 NeXT 因而基于 Mach，挑战在于实现进程初始化用的 mach trap
+CL-RM-234061	V-058	58	V-058	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	Thorpe 认为 OS X 仿真的 Mach trap 支持对 Tru64 等其他 Mach 仿真也有用，但 Tru64 的 trap 与 Darwin 不同
+CL-RM-234072	V-058	58	V-058	0.85	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L3	supported	Bill Studenmund 反问为何要逆向工程 mach trap，Apple 网站上就有 Darwin 源码
+CL-RM-234075	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Emmanuel Dreyfus 说 Darwin 源码可从 MiG 文件取消息定义与 trap 文档，但真正实现仍有大量未知要自己实验
+CL-RM-234091	V-058	58	SS-0013038	0.65	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013038	L3	supported	Nathan J. Williams 认为 Darwin 内核核心与 BSD 截然不同，Mach 与 BSD 不是一回事，其 BSD 部分只是接口垫片
+CL-RM-234198	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Emmanuel Dreyfus 汇报 Darwin 兼容进展，重定向到文件的 ls 可用但输出到终端即崩溃，hello world 一律崩溃
+CL-RM-234202	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Emmanuel Dreyfus 汇报 Darwin 动态链接已工作，能运行 ls cp find 与自编译 hello world，但拒绝启动 sh
+CL-RM-234231	V-058	58	V-058	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	Emmanuel Dreyfus 通报 COMPAT_DARWIN 自周日起信号投递已实现，并列出 mach 兼容层清理与 Quartz 显示等待办
+CL-RM-234246	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Emmanuel Dreyfus 号召 COMPAT_DARWIN 志愿者，称与 Christos 因缺 Darwin i386 实机难以同步两个移植版本
+CL-RM-234247	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Julio Merino 在 COMPAT_DARWIN 志愿者招募帖下回帖，正文以引用招募内容为主，本人文字仅一句开头
+CL-RM-234544	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Emmanuel Dreyfus 报告 COMPAT_DARWIN 进展，加入多线程支持后已能运行 Darwin 的 sh 以及带长选项的 ls
+CL-RM-234561	V-058	58	V-058	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	Jason R Thorpe 说明 COMPAT_DARWIN 需模拟 Mach 线程，对应 nathanw_sa 分支的 proc 与 lwp 拆分
+CL-RM-234562	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Bang Jun-Young 对 COMPAT_DARWIN 进展表示赞赏，并询问采用的多线程模型是否为 1 比 1
+CL-RM-234565	V-058	58	V-058	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	Emmanuel Dreyfus 说明 Darwin 使用调度器激活性，目前所做仅是让线程 ID 返回正确值
+CL-RM-234614	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Emmanuel Dreyfus 编写 compat_file.c 统一仿真层文件调用与替代路径检查，已用于 darwin，供 aout 复用
+CL-RM-234700	V-058	58	V-058	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	Emmanuel Dreyfus 称 COMPAT_DARWIN Mach 线程创建已近完成，无 alpha 硬件故未做 COMPAT_OSF1，邀人补 MD
+CL-RM-234709	V-058	58	SS-0013129	0.65	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013129	L4	supported	Emmanuel Dreyfus 汇报 COMPAT_DARWIN 已在 powerpc 跑通多个命令行工具，下一步做 WindowServer
+CL-RM-234711	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Gary Thorpe 好奇 COMPAT_DARWIN 兼容性如何测试，是否像网页那样有自动化合规校验，并问 regress 目录是否担此职责
+CL-RM-234726	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	matthew green 在 COMPAT_DARWIN 线程转述兼容性测试的问答，正文与 Emmanuel Dreyfus 的答复高度重合疑似无标记转载
+CL-RM-235296	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013186	L4	supported	Emmanuel Dreyfus 认可在 struct lwp 加 lwp_emuldata 字段，并说明 MacOS X 存的每 lwp 数据就是线程 id
+CL-RM-235297	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Nathan J. Williams 就为 struct lwp 增加 lwp_emuldata 一事表示看来没问题，并追问 MacOS X 究竟在每 lwp 上存放哪些数据；对仿真钩子则称我猜你指的是 lwp 的创建与终止吧，实现也不应太难
+CL-RM-235889	V-058	58	V-058	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	开发者询问 COMPAT_DARWIN 的 framebuffer 映射是否指 OpenFirmware 显存，未附已有实现进展或补丁
+CL-RM-235894	V-058	58	V-058	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	维护者推测 Darwin WindowServer 将需要映射该设备全部寄存器，并追问该请求会以何种形式进入
+CL-RM-235922	V-058	58	V-058	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	维护者询问 Darwin 的 I/O 类形态，并指出 struct device 已有 dv_class 成员可直接使用
+CL-RM-235936	V-058	58	V-058	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	开发者在 COMPAT_DARWIN framebuffer 线程中回复，正文以引用他人讨论为主本人文字较少
+CL-RM-235976	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013208	L4	supported	Jason R Thorpe 回应称看不出 COMPAT_DARWIN 需要伪设备挂进设备树的理由
+CL-RM-235978	V-058	58	V-058	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	开发者说明 COMPAT_DARWIN 的 HIDIOSystem 通过遍历设备树发现设备，键盘与鼠标经由该伪设备树处理，故需伪设备挂入树
+CL-RM-236000	V-058	58	SS-0013142	0.65	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013142	L4	supported	Emmanuel Dreyfus 反对把伪设备留给仿真层伪造，称仿真层虽应避免侵入原生代码，但此处对未开 COMPAT_DARWIN 的内核零开销零内存
+CL-RM-236610	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Emmanuel Dreyfus 提出 exec right 新校验同时作用于仿真环境不妥，指出 Darwin 库以 644 安装，这类安装方式会被挡下
+CL-RM-237468	V-058	58	SS-0013230	0.9	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013230	L4	supported	Emmanuel Dreyfus 说明 MacOS X IOKit 仿真的取舍，内核底层驱动与用户态程序借一页共享内存交换鼠标键状态等信息
+CL-RM-239601	V-058	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Darwin 也没有 mktemp 的 -p 选项 向 Apple 提需求难
+CL-RM-240023	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Darwin 10.7.3 以 abi 64 引导后 pkg_add 报平台不符
+CL-RM-240028	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	删净旧 packages 目录后 Darwin 64 位安装问题消失
+CL-RM-240140	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013166	L4	supported	在 Darwin 10.7.4 上复现 wip node 的 v8 构建失败
+CL-RM-240358	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Darwin 缺 usergroupfuncs 导致 10.5 与 10.8 装不了本机 qmail
+CL-RM-240622	V-058	58	V-058	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	py-jinja2在Darwin上取包失败因MASTER_SITES由HTTP重定向至HTTPS而ftp不支持HTTPS
+CL-RM-240760	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013166	L4	supported	python27 在 Darwin 缺 dl 与 gdbm 模块构建失败
+CL-RM-240926	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Darwin amd64 上 wine 仅允许 i386，设了 PKG_FAIL_REASON 拒绝安装
+CL-RM-240927	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013166	L4	supported	qt4 4.8.5 在 Darwin amd64 构建失败，4.8.6 已知修复
+CL-RM-243882	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013242	L4	supported	Dreyfus 称修复 COMPAT_DARWIN 若干缺陷并新增 traps 后，XDarwin 与 WindowServer 映射显示内存失败
+CL-RM-247243	V-058	58	SS-0013070	0.65	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013070	L4	supported	Emmanuel Dreyfus 指出 Mach-O 可被 COMPAT_MACH 与 COMPAT_DARWIN 两种模式识别，而前者仅作系统调用表占位
+CL-RM-248186	V-058	58	V-058	0.9	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	Edgar Fuss 附样本程序实测 SIG_IGN 与 SIG_DFL 差异，macOS 与 Linux 一致，但未找到 POSIX 出处
+CL-RM-252397	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013168	L4	supported	改 Darwin.mk 无效，libexecinfo 走 bsd.lib.mk 仍缺 --force-load 替换
+CL-RM-252401	V-058	58	V-058	0.9	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L3	supported	pkgsrc-2014Q2 的 illumos 与 macOS 与 Linux 二进制仓库上线，新增 244 包
+CL-RM-252427	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	OS X 10.5 在 bootstrap/README.MacOSX 中被列为 crufty，同意标记内置 ftp 不可用
+CL-RM-252456	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	notmuch 在 macOS 10.9.4 构建失败，系统 emacs 太旧，缺 BUILD_DEPENDS
+CL-RM-252459	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	mutt-kz 在 macOS 10.9.4 配置阶段判定 iconv 不合格
+CL-RM-252466	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	x11/motif 在 macOS 10.9.4 因缺 -lintl 编译失败，指向 gettext-lib
+CL-RM-252472	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	给 sun-jdk7 放宽 Darwin 版本匹配，使内置 Java 7 在 Mavericks 可用
+CL-RM-252473	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	talloc 在 Darwin 装出的 install_name 与依赖路径仍是构建期路径
+CL-RM-252735	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	httping 在 Darwin x86_64 加 LDFLAGS.Darwin 为 -lintl 即可编过
+CL-RM-252845	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Chuck 在 macOS 上 bootstrapped /tmp 区域 GISCAN GLib 找不到 glib/gmacros.h
+CL-RM-252920	V-058	58	V-058	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	Thomas 确认已提交 Darwin 上 OpenSSH 的 --disable-strip 补丁
+CL-RM-253113	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	seamonkey补丁目录两文件仅.S与.s大小写不同 破坏MacOSX仓库
+CL-RM-253129	V-058	58	V-058	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	sudo 1.8.15在Darwin误判clang支持-static-libgcc -c不链接故测出假阳性
+CL-RM-253164	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	devel/talloc在Darwin修全部库install name 使PKG_DEVELOPER=yes可过
+CL-RM-253165	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Darwin动态库路径问题频发 建议pkgsrc增设通用修正基础设施
+CL-RM-253299	V-058	58	V-058	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	2016Q2 在 Darwin 上 openssl 1.0.2h 配置失败
+CL-RM-253314	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013150	L4	supported	oracle java8 补丁在 64 位 linux 可行 但破坏 macos solaris 32 位
+CL-RM-253416	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	cwrappers 在 Darwin 等三平台默认开启，构建提速 1.5 到 3 倍
+CL-RM-253444	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013166	L4	supported	Darwin Sierra 上 vim-share 的 pbulk 偶发构建失败，重跑即成功
+CL-RM-253446	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	并行 make 下 objects 与 objects/os_macosx.o 目标竞态即出此错，见过数例
+CL-RM-253469	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	GnuPG 1.4.21 改变 ASCII-armoured 签名输出格式，与旧 netpgpverify 不兼容影响 Darwin 包
+CL-RM-253525	V-058	58	V-058	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	Darwin CMAKE_LIBTOOL 简化为单行提交
+CL-RM-253529	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Darwin bmake 未定义 MAKE_VERSION 致 devel/mk-configure 失败
+CL-RM-253534	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	mk/tools/flex.mk 误识别 Darwin 原生 flex 2.5.35 选错版本
+CL-RM-253646	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Adam 说 macOS 上 pip3 用 bmake PYTHON_VERSION_DEFAULT=36
+CL-RM-253699	V-058	58	V-058	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	Darwin PowerPC 上 pbulk 因 pkgdb 路径默认 /var/db/pkg 而失败，需改 pbulk.conf
+CL-RM-253719	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	确认 g95 在 SunOS 与 Darwin 上已很久编不过
+CL-RM-253808	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Darwin 10.12.5 用 pkg_comp 编 ruby22、23、24-base 均因 PLIST 不匹配失败
+CL-RM-254026	V-058	58	V-058	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	fontconfig 2.13 在 -current 报缺 uuid，Makefile 仅 Darwin 依赖 libuuid
+CL-RM-255562	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	提议从 FAT 分区读 config.init 做首次启动配置，因 macOS 写盘不便放 rc.conf
+CL-RM-256156	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	征集macOS打包机OS版本分布以决定构建环境升级目标版本
+CL-RM-256419	V-058	58	V-058	0.9	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L3	supported	说明 macOS 二进制仓库停更因 10.9 构建机无法构建 MesaLib 18
+CL-RM-256485	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	macOS 上需在 TOOLS_PLATFORM 指定 nbsed 与 nawk，否则报 invalid sequence
+CL-RM-256599	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013166	L4	supported	macOS 上 g-ir-compiler 需设 LD_LIBRARY_PATH 指向构建输出目录
+CL-RM-256663	V-058	58	SS-0013216	0.9	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013216	L4	supported	Mojave上Xcode11.1仅附10.15一个macOS的SDK
+CL-RM-256779	V-058	58	V-058	0.9	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	mustach在macOS构建失败因未设置install_name
+CL-RM-256780	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	建议提供MACOS_INSTALL_NAME_LIBS之类机制替代条件判断
+CL-RM-256810	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013166	L4	supported	macos 10.13上glib2构建失败，疑未链接到本应已装好的库，附失败编译日志
+CL-RM-256866	V-058	58	V-058	0.85	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	Darwin上最新cmake构建称Apple clang 10不支持C++11，作者认为这是错的
+CL-RM-256890	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013166	L4	supported	gobject-introspection在macOS 10.13构建失败，疑为meson与mac下LD_LIBRARY_PATH老问题
+CL-RM-256961	V-058	58	V-058	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	Darwin上gobject-introspection报库路径错 试DYLD路径无效
+CL-RM-256965	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013166	L4	supported	macOS用quartz选项构建pango时PLIST报缺pangocoretext头
+CL-RM-257041	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	macOS10.11起bootstrap改编mksh并作为主shell以避开SIP
+CL-RM-257053	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Darwin8上libtool带-rpath选项致jbigkit编译失败并附报错
+CL-RM-257121	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013166	L4	supported	macOS10.12上libcups因TLS相关编译选项构建失败并附报错
+CL-RM-257164	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	macOS Catalina上sslsplit编译失败并附clang报错
+CL-RM-257245	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013166	L4	supported	猜测其装了 libunwind 建议卸载后再试 Darwin 上 gcc 构建问题
+CL-RM-257306	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	确认遇 libz 与 libbz2 问题的是 macOS 11 Intel 平台
+CL-RM-257362	V-058	58	V-058	0.9	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L3	supported	macOS arm 上 databases/db4 配置阶段段错误 设 CONFIG_SHELL 为 zsh 可绕过
+CL-RM-257366	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Go 正式版本尚不支持 darwin arm64 仅开发分支支持 上游提供二进制引导包
+CL-RM-257397	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	提交补丁修复 multimedia/libaom 在 macOS arm 架构上的构建失败
+CL-RM-257423	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	提交 py-borgbackup 缺失 devel/xxhash 依赖的补丁 并附 macOS 构建错误日志
+CL-RM-257452	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	报告 mit-krb5 在 Darwin Big Sur 构建时不知如何生成 ss_err 目标而失败
+CL-RM-257484	V-058	58	V-058	0.9	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L3	supported	报告 macOS 下 mpv 因找不到 swiftFoundation 自动链接库而构建失败 另有 meld 运行期问题
+CL-RM-258446	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Zoulas 更新 COMPAT_DARWIN 状态页，WindowServer 已能绘出 macOS X 蓝色启动背景并等待输入
+CL-RM-258892	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Reinoud就Chris关于macOS虚拟框架仅提供VirtIO控制台的提议在悬赏线程中作回应
+CL-RM-259697	V-058	58	V-058	0.9	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L3	supported	Emmanuel补充说Apple开发文档中的取值与MacOSX CarbonCore框架头文件相符,与本仓库adbsys.h中的定义不一致,后者已沿用27年
+CL-RM-262812	V-058	58	SS-0013086	0.65	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013086	L3	supported	Matthias Scheler 指出 Darwin 版本应为 OS X 编号加 4
+CL-RM-263004	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Klos says pkgsrc on MacOS 10.6 is mostly ok, caveat is the i386 versus amd64 ABI
+CL-RM-263184	V-058	58	V-058	0.9	5	4	2	3	5	4	78	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	rejected	Murata 承认忘做 fsck，fsck_hfs 让分区重新可挂载，不解释 MacOSX 为何无需 fsck 即可挂载
+CL-RM-263509	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013237	L4	supported	Robert Watson 称 msdosfs 历史校验对真实 FAT 过于保守，建议比对 Darwin 版
+CL-RM-263964	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013166	L4	supported	Moufid 在 macOS 构建 ghostscript-agpl 报找不到 libidn.12.dylib,unix-aux.mak 缺 LDFLAGS
+CL-RM-263997	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Klausner 在空沙箱 11.99.4/x86_64 试过,6 个 Darwin 专属文件移入 PLIST.Darwin 后 make package 通过
+CL-RM-264005	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	RPC 在 BSD 与 macOS 内嵌 C 库，Linux 自 glibc 2.26 于 2017 年移除，libtirpc 需补丁
+CL-RM-264026	V-058	58	V-058	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	Greg Troxel 问 mariadb 能否一律改用十六进制操作码，并说 Darwin 23.6.0 aarch64 能编
+CL-RM-264172	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	wip/tailscale 维护者 Kevin Bloom 只用 macOS 与 Linux 的 tailscale，故留 wip 不入 -current
+CL-RM-264194	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Jonathan Perkin 建议在 lang/ruby/platform.mk 对 Cygwin 与 Darwin 强制 USE_TOOLS 加 gmake
+CL-RM-267826	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	某移植者表示未近读 Darwin 的 HFS+ 代码，但认为其元数据内联的做法可能与所引思路相关
+CL-RM-269873	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013251	L4	supported	设 CCOMP 为 g++ 即可绕过 Darwin Streaming Server 的 Buildit 脚本报错
+CL-RM-272230	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Michael-John Turner在macOS测WIP的qt6时依赖x11/libXtst配置失败，报xi所需xfixes找不到
+CL-RM-272284	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Greg Troxel 在 macOS 10.13 上以 go117 与 syncthing-1.18.1nb2 启动即崩溃，判断更像 Go 编译器问题
+CL-RM-272286	V-058	58	V-058	0.9	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	Rhialto 自述未提交的改动已让 macOS 版 simh 加载 libpcap，show version 正常但 show ethernet 仍崩溃
+CL-RM-272294	V-058	58	V-058	0.9	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	Thomas Klausner 在 macOS Big Sur 11.6 装仓库版 cmake 后构建立即失败，编译器识别为 AppleClang 13
+CL-RM-272522	V-058	58	V-058	0.9	5	4	2	3	5	3	76	UNDECIDED	SPLIT_TARGET		L3	rejected	Jonathan Perkin公告macOS二进制包已迁移到pkgsrc.smartos.org
+CL-RM-272603	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013166	L4	supported	Greg Troxel 在 macOS 上构建 syncthing 解包报 Illegal byte sequence，疑源自 panicparse 的 zip
+CL-RM-272717	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013114	L4	supported	Tobias Nygren 称该补丁其实容易，可借后给的 -std 优先生效这一点，并在 clang-darwin.jam 的编译规则显式加 -std
+CL-RM-272745	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013166	L4	supported	Manuel Kuklinski 报告 got-portable 在 Darwin 上链接 ossp-uuid 失败，改用 libuuid 即可构建
+CL-RM-272760	V-058	58	V-058	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	Jonathan Perkin 已移除 Darwin 上一批通用 BUILDLINK_TRANSFORM 屏蔽，使此前隐藏的大量构建问题暴露
+CL-RM-272814	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013094	L4	supported	Greg Troxel 在 macOS 上发现 py-libxml2 导入失败，因 libxml2 未启用废弃 API
+CL-RM-272818	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Jason Bacon 提出修 macOS 13.5 上 math/R 构建的补丁并征求他人跨版本验证
+CL-RM-272819	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013166	L4	supported	Thomas Klausner 在 macOS 上装 wireshark 受阻，因批量报告显示 qt6-qtbase 无法构建
+CL-RM-272821	V-058	58	V-058	0.9	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	Thomas Klausner 报告 py-rpds-py 在 macOS 11.3 arm64 报不支持的 wheel，已向 maturin 提单 1777
+CL-RM-272825	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Tobias Nygren 提醒 macOS 14 的新 ld(1) 有缺陷，可临时加 -Wl,-ld_classic 规避
+CL-RM-272847	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013166	L4	supported	Jason White 报告 macOS 14.0 与 Xcode 15.0 后 devel/cargo-c 构建持续失败
+CL-RM-272870	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Manuel Kuklinski 报告 net/mosh 1.4.0 在 Darwin -current 构建失败，报 version.h 文件找不到
+CL-RM-272874	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Manuel Kuklinski 为 mosh 在 Darwin 缺失 execinfo.h 头提出 Makefile 补丁
+CL-RM-272929	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	特罗耶尔要求改写netatalk系列的DESCR说明，指出纯Darwin机应用netatalk3，有前Darwin机才需netatalk22
+CL-RM-272982	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	nia提交darwin ppc状态复查：lua各版本可构建，php可构建但5.6以上以SIGBUS段错误，ruby与gcc均无法构建
+CL-RM-273053	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Thomas Klausner 移除 security/openssh 中源自 macports 的补丁因收到 macOS 编译失败报告
+CL-RM-273063	V-058	58	V-058	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	Benny Siegert 自述用 PKG_VERBOSE=1 构建以定位 Darwin aarch64 上 hs-digest 失败点
+CL-RM-273115	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Greg Troxel 报告 macOS 13 上 rust-bin 打包失败，pkg_add 抱怨缺 @rpath 下两个 dylib
+CL-RM-279131	V-058	58	V-058	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	某 macppc 使用者报告在 Darwin 模拟下运行任何 Darwin 程序均失败 报错 dyld 无法映射 libSystem.B
+CL-RM-279202	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Tonnerre 在 Darwin 仿真 dyld 无法映射库的线程中指出 kern return 12 疑为 ENOMEM 内核内存不足
+CL-RM-279269	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Davide Zanon 就 Darwin 仿真中内核内存不足报错应如何处理提出追问
+CL-RM-282272	V-058	58	V-058	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	某开发者就 Darwin KPI 相关取舍请他人就 accounting 位给建议，并回应对方示愿做但想推迟的意见称赞同
+CL-RM-282274	V-058	58	V-058	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	某开发者指出 Darwin 也提供 suser 但有两点保留，一是并非 KAUTH_GENERIC_ISSUSER 的包装，二是被标记为即将废弃
+CL-RM-289845	V-058	58	SS-0013160	0.9	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013160	L4	supported	反驳称同一硬件上 macOS 十四年稳定，猜想挖 Darwin 内核源码或许能看出如何驱动该网卡
+CL-RM-290704	V-058	58	V-058	0.85	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Adam 确认 Apple UFS 分区损坏源于安装了错误的引导码，并补充 Darwin 的 fsck 同样崩溃
+CL-RM-291252	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Jason Thorpe 说明该迭代器失效设计参照 macOS Foundation 不允许迭代中修改集合的模型
+CL-RM-291432	V-058	58	SS-0013029	0.9	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013029	L4	supported	Michael Lorenz 自述 yds 上的 IPL 与 MPU 在他所知 macppc 内核中从未工作, 并称 yds 用户稀少因缺 MacOS 驱动
+CL-RM-292903	V-058	58	V-058	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	某开发者质疑改名理由所依赖的前提即 Darwin 是否具备 uucred 接口
+CL-RM-294359	V-058	58	V-058	0.9	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L3	supported	Michael P. Soulier 的 hgmerge 去找 macOS 的 FileMerge 路径并报找不到 确认是 hgmerge 自身缺陷
+CL-RM-298337	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Alex Richardson 判该问题在 macOS 属 libslirp，升级 QEMU 后已修复并提交上游 issue
+CL-RM-299444	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	David Chisnall：macOS 上 VirtualBox 无内核模块，靠 Hypervisor framework 与其它虚拟化共存
+CL-RM-299714	V-058	58	V-058	0.9	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	Bob Bishop 认同 David Chisnall 关于缓存迁移与功率域热限流的分析，并以 MacOS XNU 为例认为异构核处理得当
+CL-RM-301604	V-058	58	SS-0013070	0.65	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013070	L4	supported	Christos Zoulas指出darwin的commpage中有thread_self且疑其为进程私有，并主张把信息集中在一处比特判简易系统调用更省事
+CL-RM-301618	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013186	L3	supported	Jason Thorpe 指出 darwin 虽有 process 专属数据，但其 pthread_self 是函数而非值
+CL-RM-302321	V-058	58	SS-0013012	0.65	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013012	L3	supported	Matthew Mondor 为微内核提问回复资料方向，建议参考 Mach、Darwin、QNX 与 rt-linux 文档及消息传递 API 原则
+CL-RM-302966	V-058	58	V-058	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	Emmanuel Dreyfus 提 Darwin 被跟踪进程 SIGTRAP 方案，借 e_trapsignal 转为 Mach exception
+CL-RM-302971	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013041	L4	supported	Emmanuel Dreyfus 追问 Darwin 在信号被屏蔽时是否仍投 trap exception，主张先确认语义再动手
+CL-RM-302977	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013097	L4	supported	Jaromir Dolecek 主张先确认 Darwin 屏蔽信号时真的投递 exception，否则无需特殊处理
+CL-RM-302979	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	der Mouse 指出解除屏蔽会破坏 Darwin 信号语义，Darwin 不把 kill 发出的信号当信号投递
+CL-RM-303011	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013242	L4	supported	Emmanuel Dreyfus 提新方案，Darwin 进程屏蔽所有可忽略信号，再由 kqueue 监听器在 darwin_emuldata 维护另一份掩码
+CL-RM-303012	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013208	L4	supported	Christian Limpach 指出销毁异常端口后恢复掩码会抹掉先前设置，与 Darwin 不一致
+CL-RM-303034	V-058	58	V-058	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	Emmanuel Dreyfus 查 Darwin 内核源码后总结九个 exception port，注册非 dead 端口即应投 Mach exception
+CL-RM-303042	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Christos Zoulas 回应 Darwin 异常语义整理并补充新的实测观察
+CL-RM-303412	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Emmanuel Dreyfus 为 COMPAT_DARWIN 映射显存提五问：sc_pc 与 sc_pcitag、能否不取 tag、基址在哪
+CL-RM-303597	V-058	58	SS-0013145	0.9	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013145	L4	supported	Thor Lancelot Simon 用 APPLE_UFS 内核挂载 MacOS 文件系统后发现 FFS 快照误报 inode 64 与 16384 非快照
+CL-RM-303657	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Izumi Tsutsui 称 .sea 为 MacOS 自解压归档，mkisofs 的 --macbin 选项默认按 MacBinary 文件处理
+CL-RM-307926	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	David Gappa 报告在 10.0-RELEASE 上从 ports 装 Darwin Streaming Server 报错，端口称已安装但可执行文件没生成，pkgng 装同样失败
+CL-RM-311243	V-058	58	V-058	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	Emmanuel Dreyfus 说明 darwin_trapsignal 在无 Mach 异常时仍会调用 trapsignal 以便发送非法指令等信号
+CL-RM-312316	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	回应 src/sys 兼容层补丁提交 讨论 vfs_syscalls 与 darwin ibcs2 linux
+CL-RM-313287	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	转引 Jukka Ruohonen 关于 HP DriveGuard 3D 加速度计与 wsmouse 接驳及 macOS 光剑程序
+CL-RM-313912	V-058	58	V-058	0.9	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L3	supported	Frank Wille就多数Apple笔记本仍运行MacOS X故右Command转AltGr存疑作回应
+CL-RM-321649	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Ken Hornstein 引述 MacOS X 的 sys/queue.h 已将 CIRCLEQ 标记弃用并注明理由
+CL-RM-322093	V-058	58	SS-0013100	0.65	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013100	L4	supported	Pat Dirks 介绍 Darwin getattrlist 与 setattrlist 支持属性缓冲与 FSOPT_NOFOLLOW，扩展仍保二进兼容
+CL-RM-323075	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Craig Rodrigues提议给shells/bash端口加一个默认关闭的选项，自动创建/bin/bash符号链接并更新/etc/shells，便于在混装Linux与MacOS X的NIS或LDAP环境中统一登录shell
+CL-RM-324159	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Julian Elischer 补充 Darwin 还有一层链路抽象，与 Netgraph 有一些共同特征，不过他还没细看那部分实现
+CL-RM-330128	V-058	58	SS-0013240	0.65	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013240	L4	supported	Marian在7.0-RELEASE上以德语区域实例化std::locale时抛运行时异常并中止，怀疑locale模型取darwin而非gnu
+CL-RM-346164	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Eugene Grosbein 一句 学会搜索 后直接给出 getbdf 源码位置 gnu-darwin.org 上的 getbdf.tar.Z 没有更多客套
+CL-RM-346463	V-058	58	V-058	0.9	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	Rastko P 说他试从 ports 编译 Thunderbird 因过大且报错打算以后重新干净再来 眼下改走二进制发行 选 macOS 格式的扩展在添加栏里点 Add 后挑 Mac OS X 就能装 Lightning 且似乎能正常工作
+CL-RM-355320	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013166	L4	supported	发帖人报告 DarwinStreamingServer 端口在 amd64 上无法构建，询问是否他人也遇到
+CL-RM-363505	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013166	L4	supported	Ronald Klop 诊断 cassandra3/4 在 13-current 构建失败根因是 devel/sigar 端口破损，报错为 darwin_sigar.c 找不到 struct filedesc 的 fd_lastfile 成员
+CL-RM-365713	V-058	58	SS-0013027	0.9	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013027	L4	supported	kalin m从另一台macOS笔记本用dsa密钥复测得到相同现象公钥被服务器拒绝后回落到密码
+CL-RM-366824	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Dutchman01 请求将 virtualbox-ose 升到 5.2.34,附 VirtualBox 5.2.34 维护版说明,列出虚拟化核心、音频 AC'97、USB、UEFI 中断、VBoxSVGA 崩溃、3D 状态保存、macOS GUI 崩溃修复
+CL-RM-366883	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Xavier Humbert 来信提议把 ports 仓库从 svn 换成 git 并向维护者征询，署名自述为 Unix/Win/MacOSX Sysadmin/Network Engineer
+CL-RM-367708	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	raf 称长期在 Linux 与 macOS 用 sunclock，指含 Kuala Lumpur 的 Malaysia 南部紧邻 Thailand 或共享时区，Sunclockrc 仅存城市时区且马来西亚只有 Kuala Lumpur，PST-8 与 TST-7 缩写含义不明
+CL-RM-371787	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Paul de Weerd 报告 MacBook Pro 在最新 -current 快照上已通过 ACPI 支持可在 boot 提示符输入并在 UKC 中启用 acpi 声卡驱动尚未就绪高分辨率 X 分辨率 1440x900 亦未成功但仍较 macOS 现状有进步
+CL-RM-392384	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Greg回复BSD目录命名源自MacOS X历史
+CL-RM-392942	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	任何像样的 Java 支持都须含 GUI 例程，Apple 为 MacOS 10 做的 Quartz 对本移植无用
+CL-RM-393673	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	基准 applet 在 MacOS X 的虚拟机浏览器里比原生 appletviewer 快 2.5 倍
+CL-RM-394058	V-058	58	V-058	0.9	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	Tim确认IDEA 3.0仅支持JDK 1.4.1_01且1.3.1在MacOS X同样失败
+CL-RM-422466	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Ian F. Darwin 提交了一条 FAQ 条目，标题问为何 /sbin/init 明明是有效可执行文件而 diskless booting 却 panic 报 no init，答因大概率是 swap 文件被误命名或本身无效，init 作为第一个运行的程序其数据无法在无效 swap 上建立，需要在服务端修正 swap 文件使名称与 bootparams 条目一致并列入 exports 再重启
+CL-RM-422821	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Ian F. Darwin 就 2.4 上 quickcam 驱动的问题作出回应，说明自己在 2.3 上曾写过 quickcam 驱动但该驱动从未被正式合入，表示愿意将其从旧代码中掸出并尝试使其在 2.4 上工作起来
+CL-RM-422840	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Joshua Jacob 指出 CD 上的 xfont24.tar.gz 是一个符号链接指向 /cdrom/2.4/amiga/xfont24.tar.gz，在 UNIX 机器上能看到这个符号链接，而 Mac 的 ISO 9660 实现糟糕把它显示成空文件，他建议在 mac68k 安装文档里加一行提醒人们这个问题，并提到希望 MacOS 能把符号链接转成别名并支持 9660 CD 上的长文件名
+CL-RM-422928	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Ian Darwin 回应关于 /root/hp 目录被移动到 /root/private 后旧会话仍能访问的问题，指出这并非问题而是特性，属于 UNIX 一贯的行为，要降低文件权限应使用 chmod 而非 mv，对象名字并不等同于其权限，若确实要用 mv 隐藏内容则还需重启或使用 lsof 确认之后无人持有该对象
+CL-RM-422966	V-058	58	SS-0013028	0.65	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013028	L3	supported	Gregory Steuck 回应 Ian F Darwin 关于 JVM 挂起多半由 Kaffe 与 JDK 混用导致低层系统相关文件互不兼容的说法，反问具体指哪些文件，并自述卸载 Kaffe 之后再装 BSD JDK 结果没变化，因此认为问题与 Kaffe 无关，程序卡在内核里没有加载 class 文件
+CL-RM-423122	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Ian Darwin 说 Kaffe 1.0b4 是在尚未发布的 2.5 CD 封板 ports 树之后才出现的，他自己已经把它编译起来，但至今链接不上，原因是 Beta4 换用了他直言不合 UNIX 习气的 LibTool，这套工具不能即插即用，结果得等到下周才见分晓
+CL-RM-425350	V-058	58	SS-0013029	0.65	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013029	L3	supported	Ian Darwin转述在 NATD 下 FTP 问题线程中有人告知他内核 FTP 代理有缺陷且设计不佳故不宜再推荐请改用其他用户态代理方案
+CL-RM-425611	V-058	58	V-058	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	mhess 转贴给 Ian Darwin 的信件就 ypcat passwd 取得的加密串追问 $2a$08$ 前缀的长串是否属 md5 加密并说明己方实际取得的是较短串
+CL-RM-425892	V-058	58	V-058	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	Steven Udell 转引 Ian Darwin 关于快照自带 make 的疑问后说明 alpha 上 9 月 27 日与 10 月 7 日两批 2.6 快照自带 make 均无法构建同期 ports 集合但同机可编 gnu Make 遂整夜自 cvs 下载 src 树
+CL-RM-425919	V-058	58	SS-0013102	0.65	4	4	4	3	5	5	81	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013102	L3	supported	Ian Darwin用两周前的内核测试3Com 509b网卡结果xl0不工作但不再锁死系统xl1在PnP模式下工作正常接口被识别为isa0的ep0与isapnp0的ep1并计划下载更新快照再验证
+CL-RM-425970	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013167	L3	supported	Ian Darwin 指 printcap 中 sf 与 sh 是布尔项不应赋值赋后成字符串并给出 PostScript 打印机 lp lpr ps PostScript printer in Ian's office 的实例
+CL-RM-426023	V-058	58	V-058	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	Ian Darwin说Amanda依赖gnutar的Estimate等真实tar没有的特性，若用tar做备份必须gnutar，只用dump可忽略该警告
+CL-RM-426058	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Rickie Kerndt报告 Mac IIci 的 2.5 安装 cucipop 后 apop 认证失败 maillog 显示 authentication failure username 手册无进一步配置使用 Eudora Pro MacOS 4.02
+CL-RM-431744	V-058	58	SS-0013027	0.85	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013027	L4	supported	Richard Kiss 提交 PR 13743，新增 net/priss 端口，Apple Darwin 流媒体服务器的 Linux x86 移植
+CL-RM-438797	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Matthew Weigel 称本机仍用 NIS，期待更安全的 NetInfo，并建议借鉴 Darwin 的命名启动配置，便利笔记本用户
+CL-RM-442430	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Kevin Sindhu 就 Darwin Streaming Server 编译过程中的模拟器 ports 包安装问题作回应
+CL-RM-442433	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013239	L3	supported	Jill Lundquist 就 Darwin Streaming Server 遇 abort trap 答复消息来自 shell 而非 ps 输出
+CL-RM-449646	V-058	58	SS-0013038	0.9	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013038	L3	supported	Michael Lankton指Rhapsody用mach 2.x内核于BSD 4.3上，Darwin与Mac OS X用mach 3.0内核于BSD 4.4
+CL-RM-449780	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Ian McWilliam 回应 netatalk 与 Mac 客户端连接问题 要求提供 uname 网卡型号 Appleshare 与 MacOS 版本及日志
+CL-RM-450444	V-058	58	SS-0013012	0.9	5	4	4	3	5	5	86	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013012	L3	supported	Christian Edward Gruber 澄清 Darwin 是 MacOSX 之下的 mach 与 bsd4.4 内核层，并指向 apple 邮件列表
+CL-RM-461971	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	用户询问能否将 linux_base-6.1 移植到 Darwin 系统
+CL-RM-466470	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Ian Darwin jpilot uvisor 挂 Treo 180 但 ucom1 无通信，附 UCOM_DEBUG 与 UVISOR_DEBUG ddb
+CL-RM-470671	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS	SS-0013021	L3	supported	Alexandre Ratchov 回复 Darwin 用 /dev/ttyU0 而非 MAKEDEV 建 ucom 节点
+CL-RM-470787	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Ian F. Darwin 回复 dc(4) 补丁期待拿到 10/100 网卡后在 amd64 i386 测试
+CL-RM-471223	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Ian Darwin 提供 SMC 2862W-G 无线网卡在 Windows 下的 MAC 地址信息
+CL-RM-471513	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Ian Darwin 测试 Mark Kettenis 缺失 PCI 总线补丁 dual Opteron amd64 dmesg 对比
+CL-RM-471691	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Ian Darwin 反馈 auixp 补丁对 MSI Megabook S270 上 ATI IXP400 无影响
+CL-RM-472788	V-058	58	V-058	0.9	5	4	4	3	5	3	82	UNDECIDED	SPLIT_TARGET		L4	supported	Martin Blapp 查主页后说明 wwwcount 变更内容为 NT 清理与新增 config.guess 对 MacOS X 的支持并称其补丁仍可干净套用
+CL-RM-474408	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L4	supported	Ian Darwin says file master has 100K diffs; will retry post-release unlock
+CL-RM-475865	V-058	58	V-058	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L4	supported	Stefan Esser 提交 Darwin Streaming Server 移植补丁，坦承未测试而称构建貌似 OK 且二进制未立刻 core
+CL-RM-479671	V-058	58	V-058	0.65	4	4	4	3	5	4	79	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Peter J. Philipp 认可 Ian Darwin 建议移除 newsyslog Z 标记的做法表示自己的补丁不再需要清理
+CL-RM-483621	V-058	58	V-058	0.9	5	4	4	3	5	4	84	NEEDS_COMPLETION	COMPLETE_FIELDS		L3	supported	Wilfredo Sanchez：询问 MacOS 中挂载带共享凭证的磁盘后如何处理凭证，推测 Mac OS 8 会忽略
+CL-RM-487777	V-058	58	V-058	0.65	4	4	4	3	5	3	77	UNDECIDED	SPLIT_TARGET		L3	supported	Jared Yanovich 回应 Ian Darwin 提问，认为 find 自带解析逻辑不宜引入 scan_scaled
+CL-RM-495955	V-058	58	SS-0013070	0.65	4	2	4	2	3	5	64	NEEDS_EVIDENCE	REPAIR_PROVENANCE	SS-0013070	L4	supported	2006 年 12 月，Linus Torvalds 在 LKML 答 Kyle Moffett 的 Mach-O／Darwin 系统调用人格设想：ppc 历史上不做系统调用翻译，须照 sparc 的做法另做翻译层，难点在 errno 与 fcntl 结构指针的转换。
+CL-RM-495991	V-058	58	V-058	0.9	5	2	4	2	3	4	67	NEEDS_EVIDENCE	REPAIR_PROVENANCE		L3	supported	XNU 内核属 Darwin 系统，用于 macOS 与 iOS；其名缩自 X is Not Unix。

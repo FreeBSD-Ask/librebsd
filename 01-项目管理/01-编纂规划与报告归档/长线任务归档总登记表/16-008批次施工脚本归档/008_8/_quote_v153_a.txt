@@ -1,0 +1,7 @@
+We made an addition to the top-level pkgsrc Makefile, so that by
+specifying various *_SPECIFIC_PKGS definitions in /etc/mk.conf, only
+specific packages will be used for the SUBDIR target.  pkg_delete has
+now had a '-r' argument added to it - this deletes any pre-requisite
+(DEPENDS) packages.  And thanks go to Rene Hexel for making gtk+-1.0
+and gtk+-1.1 co-exist.
+

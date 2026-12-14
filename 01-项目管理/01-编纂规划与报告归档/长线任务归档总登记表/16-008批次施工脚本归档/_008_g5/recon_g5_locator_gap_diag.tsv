@@ -1,0 +1,36 @@
+claim_id	evidence_id	source_id	gap_category	ref_pk
+CL-15-1185	EV-youtube:YzXLwhkBe80:2	SRC-youtube:YzXLwhkBe80	youtube_字幕（非全文库）	
+CL-15-1807	EV-youtube:DEEr6dT-4uQ:4	SRC-youtube:DEEr6dT-4uQ	youtube_字幕（非全文库）	
+CL-RM-000001	EV-RM-000001	SRC-rowmine:causal_graph.causal_arrow.1	ROW_MINE 合成源（本地件）	
+CL-RM-000402	EV-RM-000402	SRC-rowmine:sacred_sources.blocks.4186	ROW_MINE 合成源（本地件）	
+CL-RM-493935	EV-SUP-000243	SRC-ref:10300	references_fulltext 有书目缺全文	10300
+CL-RM-494055	EV-SUP-000363	SRC-ref:10355	references_fulltext 有书目缺全文	10355
+CL-RM-494215	EV-SUP-000517	SRC-ref:10389	references_fulltext 有书目缺全文	10389
+CL-RM-494285	EV-SUP-000583	SRC-ref:10395	references_fulltext 有书目缺全文	10395
+CL-RM-494295	EV-SUP-000620	SRC-ref:10405	references_fulltext 有书目缺全文	10405
+CL-RM-494435	EV-SUP-000709	SRC-ref:10405	references_fulltext 有书目缺全文	10405
+CL-RM-494445	EV-SUP-000719	SRC-ref:10406	references_fulltext 有书目缺全文	10406
+CL-RM-495142	EV-SUP-001324	SRC-ref:10552	references_fulltext 有书目缺全文	10552
+CL-RM-495191	EV-SUP-001370	SRC-ref:6201	references_fulltext 有书目缺全文	6201
+CL-RM-495195	EV-SUP-001374	SRC-ref:6201	references_fulltext 有书目缺全文	6201
+CL-RM-495197	EV-SUP-001376	SRC-ref:10584	references_fulltext 有书目缺全文	10584
+CL-RM-495201	EV-SUP-001380	SRC-ref:10584	references_fulltext 有书目缺全文	10584
+CL-RM-495207	EV-SUP-001386	SRC-ref:6201	references_fulltext 有书目缺全文	6201
+CL-RM-495801	EV-SUP-001962	SRC-ref:10784	references_fulltext 有书目缺全文	10784
+CL-RM-495898	EV-SUP-002059	SRC-ref:5788	references_fulltext 有书目缺全文	5788
+CL-RM-496050	EV-SUP-002208	SRC-ref:10584	references_fulltext 有书目缺全文	10584
+CL-RM-496121	EV-SUP-002279	SRC-ref:10584	references_fulltext 有书目缺全文	10584
+CL-RM-496313	EV-SUP-002447	SRC-ref:10912	references_fulltext 有书目缺全文	10912
+CL-RM-496585	EV-SUP-002642	SRC-ref:10936	references_fulltext 有书目缺全文	10936
+CL-RM-496735	EV-SUP-002783	SRC-ref:10970	references_fulltext 有书目缺全文	10970
+CL-RM-497022	EV-SUP-003088	SRC-ref:10912	references_fulltext 有书目缺全文	10912
+CL-RM-497028	EV-SUP-003094	SRC-ref:10912	references_fulltext 有书目缺全文	10912
+CL-RM-497032	EV-SUP-003098	SRC-ref:10912	references_fulltext 有书目缺全文	10912
+CL-RM-497040	EV-SUP-003106	SRC-ref:11034	references_fulltext 有书目缺全文	11034
+CL-RM-497324	EV-SUP-003139	SRC-ref:11034	references_fulltext 有书目缺全文	11034
+CL-RM-497330	EV-SUP-003145	SRC-ref:11034	references_fulltext 有书目缺全文	11034
+CL-RM-498495	EV-SUP-004298	SRC-ref:10756	references_fulltext 有书目缺全文	10756
+CL-RM-498785	EV-SUP-004571	SRC-ref:11329	references_fulltext 有书目缺全文	11329
+CL-RM-498986	EV-SUP-002209	SRC-ref:10584	references_fulltext 有书目缺全文	10584
+CL-RM-499340	EV-SUP-002722	SRC-ref:10730	references_fulltext 有书目缺全文	10730
+CL-RM-499353	EV-SUP-002209	SRC-ref:10584	references_fulltext 有书目缺全文	10584

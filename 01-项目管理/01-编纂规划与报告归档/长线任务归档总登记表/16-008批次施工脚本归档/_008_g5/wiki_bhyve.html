@@ -1,0 +1,367 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8">
+<meta name="robots" content="index,nofollow">
+
+<title>bhyve - FreeBSD Wiki</title>
+<script type="text/javascript" src="/moin_static1911/common/js/common.js"></script>
+
+<script type="text/javascript">
+<!--
+var search_hint = "Search";
+//-->
+</script>
+
+
+<link rel="stylesheet" type="text/css" charset="utf-8" media="all" href="/moin_static1911/modern/css/common.css">
+<link rel="stylesheet" type="text/css" charset="utf-8" media="screen" href="/moin_static1911/modern/css/screen.css">
+<link rel="stylesheet" type="text/css" charset="utf-8" media="print" href="/moin_static1911/modern/css/print.css">
+<link rel="stylesheet" type="text/css" charset="utf-8" media="projection" href="/moin_static1911/modern/css/projection.css">
+
+<!-- css only for MS IE6/IE7 browsers -->
+<!--[if lt IE 8]>
+   <link rel="stylesheet" type="text/css" charset="utf-8" media="all" href="/moin_static1911/modern/css/msie.css">
+<![endif]-->
+
+
+<link rel="alternate" title="FreeBSD Wiki: bhyve" href="/action/rss_rc/bhyve?diffs=1&amp;show_att=1&amp;action=rss_rc&amp;unique=0&amp;page=bhyve&amp;ddiffs=1" type="application/rss+xml">
+
+
+<link rel="Start" href="/FrontPage">
+<link rel="Alternate" title="Wiki Markup" href="/action/raw/bhyve?action=raw">
+<link rel="Alternate" media="print" title="Print View" href="/action/print/bhyve?action=print">
+<link rel="Search" href="/FindPage">
+<link rel="Index" href="/TitleIndex">
+<link rel="Glossary" href="/WordIndex">
+<link rel="Help" href="/HelpOnFormatting">
+</head>
+
+<body  lang="en" dir="ltr">
+
+<div id="header">
+<div id="logo"><a href="/FrontPage"><img src="/logo-full-thumb.png" alt="Logo"></a></div>
+
+<form id="searchform" method="get" action="/bhyve">
+<div>
+<input type="hidden" name="action" value="fullsearch">
+<input type="hidden" name="context" value="180">
+<label for="searchinput">Search:</label>
+<input id="searchinput" type="text" name="value" value="" size="20"
+    onfocus="searchFocus(this)" onblur="searchBlur(this)"
+    onkeyup="searchChange(this)" onchange="searchChange(this)" alt="Search">
+<input id="titlesearch" name="titlesearch" type="submit"
+    value="Titles" alt="Search Titles">
+<input id="fullsearch" name="fullsearch" type="submit"
+    value="Text" alt="Search Full Text">
+</div>
+</form>
+<script type="text/javascript">
+<!--// Initialize search form
+var f = document.getElementById('searchform');
+f.getElementsByTagName('label')[0].style.display = 'none';
+var e = document.getElementById('searchinput');
+searchChange(e);
+searchBlur(e);
+//-->
+</script>
+
+<ul id="username"><li><a href="/action/login/bhyve?action=login" id="login" rel="nofollow">Login</a></li></ul>
+<div id="locationline">
+
+
+<ul id="pagelocation">
+<li><a href="/bhyve">bhyve</a></li>
+</ul>
+
+</div>
+
+
+<ul id="navibar">
+<li class="wikilink"><a href="/RecentChanges">RecentChanges</a></li><li class="wikilink"><a href="/FindPage">FindPage</a></li><li class="wikilink"><a href="/HelpContents">HelpContents</a></li><li class="current"><a href="/bhyve">bhyve</a></li>
+</ul>
+
+<div id="pageline"><hr style="display:none;"></div>
+
+<ul class="editbar"><li><span class="disabled">Immutable Page</span></li><li class="toggleCommentsButton" style="display:none;"><a href="#" class="nbcomment" onClick="toggleComments();return false;">Comments</a></li><li><a class="nbinfo" href="/action/info/bhyve?action=info" rel="nofollow">Info</a></li><li><a class="nbattachments" href="/action/AttachFile/bhyve?action=AttachFile" rel="nofollow">Attachments</a></li><li>
+<form class="actionsmenu" method="GET" action="/bhyve">
+<div>
+    <label>More Actions:</label>
+    <select name="action"
+        onchange="if ((this.selectedIndex != 0) &&
+                      (this.options[this.selectedIndex].disabled == false)) {
+                this.form.submit();
+            }
+            this.selectedIndex = 0;">
+        <option value="raw">Raw Text</option>
+<option value="print">Print View</option>
+<option value="RenderAsDocbook">Render as Docbook</option>
+<option value="refresh">Delete Cache</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="SpellCheck">Check Spelling</option>
+<option value="LikePages">Like Pages</option>
+<option value="LocalSiteMap">Local Site Map</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="RenamePage" disabled class="disabled">Rename Page</option>
+<option value="DeletePage" disabled class="disabled">Delete Page</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="show" disabled class="disabled">Subscribe User</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="show" disabled class="disabled">Remove Spam</option>
+<option value="show" disabled class="disabled">Revert to this revision</option>
+<option value="PackagePages">Package Pages</option>
+<option value="SyncPages">Sync Pages</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="Load">Load</option>
+<option value="Save">Save</option>
+<option value="SlideShow">SlideShow</option>
+    </select>
+    <input type="submit" value="Do">
+    
+</div>
+<script type="text/javascript">
+<!--// Init menu
+actionsMenuInit('More Actions:');
+//-->
+</script>
+</form>
+</li></ul>
+
+</div>
+
+<div id="page" lang="en" dir="ltr">
+<div dir="ltr" id="content" lang="en"><span class="anchor" id="top"></span>
+<span class="anchor" id="line-1"></span><p class="line867">
+<h2 id="Introduction">Introduction</h2>
+<span class="anchor" id="line-2"></span><span class="anchor" id="line-3"></span><p class="line862">bhyve, pronounced "beehive" is a hypervisor/virtual machine manager for FreeBSD that supports a wide range of guest operating systems on Intel and AMD processors that support the "POPCNT" (POPulation Count) feature, and experimentally ARM64/aarch64 processors that support the gic0: &lt;ARM Generic Interrupt Controller v3.0&gt; feature (visible in dmesg(8)). <span class="anchor" id="line-4"></span><span class="anchor" id="line-5"></span><p class="line874">bhyve supports multiple storage and networking back-ends, UEFI, FreeBSD loader, and GRUB booting, PCI Pass-Through (PPT), integrated VNC and 9pfs servers, and many more features. <span class="anchor" id="line-6"></span><span class="anchor" id="line-7"></span><p class="line867"><div class="table-of-contents"><p class="table-of-contents-heading">Contents<ol><li>
+<a href="#Introduction">Introduction</a></li><li>
+<a href="#Events">Events</a></li><li>
+<a href="#Presentations">Presentations</a></li><li>
+<a href="#Frequently_Asked_Questions">Frequently Asked Questions</a><ol><li>
+<a href="#General">General</a><ol><li>
+<a href="#Q:_Is_it_.22bhyve.22.2C_.22Bhyve.22.2C_.22BHyVe.22_or_BHyve.3F">Q: Is it "bhyve", "Bhyve", "BHyVe" or BHyve?</a></li><li>
+<a href="#Q:_How_do_I_configure_bhyve_and_install_a_VM_operating_system.3F">Q: How do I configure bhyve and install a VM operating system?</a></li><li>
+<a href="#Q:_Has_bhyve_been_ported_to_other_operating_systems.3F">Q: Has bhyve been ported to other operating systems?</a></li><li>
+<a href="#Q:_What_VM_operating_systems_does_bhyve_support.3F">Q: What VM operating systems does bhyve support?</a></li><li>
+<a href="#Q:_What_does_bhyve_.22look.22_like.3F">Q: What does bhyve "look" like?</a></li><li>
+<a href="#Q:_What_is_the_easiest_way_to_try_bhyve.3F">Q: What is the easiest way to try bhyve?</a></li><li>
+<a href="#Q:_What_is_required_to_support_Graphical_UEFI_and_operating_systems_like_Microsoft_Windows.3F">Q: What is required to support Graphical UEFI and operating systems like Microsoft Windows?</a></li><li>
+<a href="#Q:_Does_libvirt_support_bhyve.3F">Q: Does libvirt support bhyve?</a></li><li>
+<a href="#Q:_Can_I_run_multiple_bhyve_hosts_under_VMware_nested_VT-x_EPT.3F">Q: Can I run multiple bhyve hosts under VMware nested VT-x EPT?</a></li><li>
+<a href="#Q:_Can_I_run_multiple_bhyve_hosts_under_Linux_KVM_with_nested_VT-x_EPT.3F">Q: Can I run multiple bhyve hosts under Linux KVM with nested VT-x EPT?</a></li><li>
+<a href="#Q:_Can_I_use_disk_images_from_QEMU.2C_VMware.2C_or_other_virtualization_platforms_on_bhyve.3F">Q: Can I use disk images from QEMU, VMware, or other virtualization platforms on bhyve?</a></li><li>
+<a href="#Q:_Can_I_run_guest_machines_that_require_QEMU_fw_cfg_for_set_up.3F">Q: Can I run guest machines that require QEMU fw_cfg for set up?</a></li></ol></li><li>
+<a href="#Technical_Questions">Technical Questions</a><ol><li>
+<a href="#Q:_What_comprises_bhyve.3F">Q: What comprises bhyve?</a></li><li>
+<a href="#Q:_Does_bhyve_support_VT-d_PCI_device_pass-through.3F">Q: Does bhyve support VT-d PCI device pass-through?</a></li><li>
+<a href="#Q:_Does_bhyve_support_AHCI_devices.3F">Q: Does bhyve support AHCI devices?</a></li><li>
+<a href="#Q:_Does_bhyve_support_TPM_emulation.3F">Q: Does bhyve support TPM emulation?</a></li><li>
+<a href="#Q:_Does_bhyve_have_an_.22out-of-band.22.2F.22lights-out_management.22_serial_console.3F">Q: Does bhyve have an "out-of-band"/"lights-out management" serial console?</a></li><li>
+<a href="#Q:_Is_there_any_way_to_determine_if_an_OS_is_virtualized.3F">Q: Is there any way to determine if an OS is virtualized?</a></li><li>
+<a href="#Q:_How_is_a_FreeBSD_VM_9pfs_share_configured.3F">Q: How is a FreeBSD VM 9pfs share configured?</a></li><li>
+<a href="#Q:_How_is_a_FreeBSD_root-on-9pfs_VM_configured.3F">Q: How is a FreeBSD root-on-9pfs VM configured?</a></li></ol></li><li>
+<a href="#Troubleshooting">Troubleshooting</a><ol><li>
+<a href="#Q:_What_will_I_see_if_my_CPU_does_not_support_EPT.3F">Q: What will I see if my CPU does not support EPT?</a></li><li>
+<a href="#Q:_What_will_I_see_if_EPT_is_disabled_in_BIOS.3F">Q: What will I see if EPT is disabled in BIOS?</a></li><li>
+<a href="#Q:_What_will_I_see_if_a_VM_name_is_over_31_characters_long.3F">Q: What will I see if a VM name is over 31 characters long?</a></li><li>
+<a href="#Q:_Why_does_my_system_appear_to_stop_booting_just_after_.22Starting_background_file_system_checks_in_60_seconds..22.3F">Q: Why does my system appear to stop booting just after "Starting background file system checks in 60 seconds."?</a></li><li>
+<a href="#Q:_What_is_the_string_I_need_to_add_to_.22.2Fetc.2Fttys.22_for_older_versions_of_FreeBSD.3F.22">Q: What is the string I need to add to "/etc/ttys" for older versions of FreeBSD?"</a></li><li>
+<a href="#Q:_Why_won.27t_vmrun.sh_VMs_archived_with_tar.3F">Q: Why won't vmrun.sh VMs archived with tar?</a></li><li>
+<a href="#Q:_Why_can.27t_I_network_VMs_over_a_wireless_host_interface.3F">Q: Why can't I network VMs over a wireless host interface?</a></li><li>
+<a href="#Q:_Why_does_my_VM_fail_with_.22vm_run_error_-1.2C_errno_25.22_.3F">Q: Why does my VM fail with "vm_run error -1, errno 25" ?</a></li><li>
+<a href="#Q:_Are_there_any_debugging_options_for_bhyve.3F">Q: Are there any debugging options for bhyve?</a></li><li>
+<a href="#Q:_Why_can.27t_my_nested_VMs_reach_the_network.3F">Q: Why can't my nested VMs reach the network?</a></li></ol></li><li>
+<a href="#Participation">Participation</a><ol><li>
+<a href="#Q:_Is_there_a_mailing_list_or_IRC_channel.3F">Q: Is there a mailing list or IRC channel?</a></li><li>
+<a href="#Q:_How_can_I_help.3F">Q: How can I help?</a></li><li>
+<a href="#Q:_How_do_I_report_a_panic.3F">Q: How do I report a panic?</a></li></ol></li><li>
+<a href="#See_Also">See Also</a></li></ol></li></ol></li></ol></div> <span class="anchor" id="line-8"></span><span class="anchor" id="line-9"></span><p class="line867">
+<h2 id="Events">Events</h2>
+<span class="anchor" id="line-10"></span><span class="anchor" id="line-11"></span><ul><li><p class="line862">There are regular <a class="https" href="https://youtube.com/@callfortesting">weekly calls</a> taking place each Thursday at 10AM Pacific/17:00 UTC barring conflicts with community events and holidays. <span class="anchor" id="line-12"></span><ul><li><p class="line862">The online meeting link, agenda/minutes, and Google Calendar event <a class="https" href="https://callfortesting.org">are available</a> and you are welcome to contact John Baldwin (jhb@freebsd dot org) and Michael Dexter (editor@callfortesting dot org) with questions, concerns, and to be added or removed from the invitation mailing list. This regular call began on 2018-09-06 when the previous call sunsetted. <span class="anchor" id="line-13"></span></li></ul></li><li><p class="line862">There used to be periodic <a href="/bhyve/OfficeHours">Office Hours</a> Monthly Meetings <span class="anchor" id="line-14"></span></li><li><p class="line862">Upcoming: <a class="https" href="https://bhyvecon.org/">Eurobhyvecon 2025</a> - The second Eurobhyvecon and tenth bhyvecon will take place on Friday, September 26th during EuroBSDcon in Grey Hall at the Faculty of Electrical Engineering and Computing in Zagreb, Croatia. Hours: 10:30 – 18:00. Presentations and topics will include: <span class="anchor" id="line-15"></span><ul><li>CPU ID/Live Migration <span class="anchor" id="line-16"></span></li><li>GPU Pass-Through <span class="anchor" id="line-17"></span></li><li>Sylve <span class="anchor" id="line-18"></span></li><li>New Jail Features <span class="anchor" id="line-19"></span></li><li>Clustered File Systems <span class="anchor" id="line-20"></span><span class="anchor" id="line-21"></span></li></ul></li></ul><p class="line867">
+<h2 id="Presentations">Presentations</h2>
+<span class="anchor" id="line-22"></span><span class="anchor" id="line-23"></span><ul><li><p class="line862">EuroBSDCon 2023 - Corvin Köhne - GPU passthrough with bhyve - <a class="https" href="https://www.youtube.com/watch?v=eurBCPj65oI">YouTube</a> <span class="anchor" id="line-24"></span></li><li><p class="line862">Eurobhyvecon 2023 - Hackathon - <a class="https" href="https://bhyvecon.org/">bhyvecon.org</a> <span class="anchor" id="line-25"></span></li><li><p class="line862">linux.conf.au 2020 - Peter Grehan - FreeBSD bhyve intro - <a class="https" href="https://www.youtube.com/watch?v=aFaLkxwvYZw">YouTube</a> <span class="anchor" id="line-26"></span></li><li><p class="line862">MeetBSD 2016 - Michael Dexter: Life of bhyve - <a class="https" href="https://www.youtube.com/watch?v=YHETy7Km7S8">YouTube</a> <span class="anchor" id="line-27"></span></li><li><p class="line862">BSDNow Episode 149 - Interview with Michael Dexter - <a class="http" href="http://www.bsdnow.tv/episodes/2016_07_06-a_wild_dexter_appears">Podcast</a> <span class="anchor" id="line-28"></span></li><li><p class="line862">bhyvecon Tokyo 2016 - Kris Moore: An introduction to the PC-BSD sysadm/bhyve API - <a class="http" href="http://bhyvecon.org/bhyvecon2016-Kris.pdf">PDF</a> <span class="anchor" id="line-29"></span></li><li><p class="line862">bhyvecon Tokyo 2016 - Mike Larkin: OpenBSD vmm Update - <a class="http" href="http://bhyvecon.org/bhyvecon2016-Mike.pdf">PDF</a> <span class="anchor" id="line-30"></span></li><li><p class="line862">bhyvecon Tokyo 2016 - Reyk Floeter: OpenBSD vmd Update - <a class="http" href="http://bhyvecon.org/bhyvecon2016-Reyk.pdf">PDF</a> <span class="anchor" id="line-31"></span></li><li><p class="line862">bhyvecon Tokyo 2016 - Mihai Carabas: bhyve/ARM Update - <a class="http" href="http://bhyvecon.org/bhyvecon2016-Mihai.pdf">PDF</a> <span class="anchor" id="line-32"></span></li><li><p class="line862">bhyvecon Tokyo 2016 - Roger Pau Monné: FreeBSD Xen x86/ARM Update - <a class="http" href="http://bhyvecon.org/bhyvecon2016-Roger.pdf">PDF</a> <span class="anchor" id="line-33"></span></li><li><p class="line862">EuroBSDcon 2015 - FreeBSD Virtualisation Options <a class="https" href="https://www.youtube.com/watch?v=Tqj71d7bw2o&amp;feature=youtu.be&amp;t=7146">YouTube</a> <span class="anchor" id="line-34"></span></li><li><p class="line862">EuroBSDcon <a href="/DevSummit">DevSummit</a> 2015 <a href="/DevSummit/201510/Virtualization">Wiki Page</a> <span class="anchor" id="line-35"></span></li><li><p class="line862">vBSDcon 2015 - FreeBSD Virtualization Options and BoF <a class="https" href="https://www.youtube.com/watch?v=JgsBnLFfZaE">YouTube</a> <span class="anchor" id="line-36"></span></li><li><p class="line862">BSDCan 2015 - FreeBSD Virtualization Options and BoF <a class="https" href="https://www.bsdcan.org/2015/schedule/events/558.en.html">Schedule</a> <span class="anchor" id="line-37"></span></li><li><p class="line862">SCALE 2015 - FreeBSD Virtualization Options <a class="https" href="https://www.youtube.com/watch?v=FksmK_ORitI">YouTube</a> <a class="https" href="https://www.youtube.com/watch?v=gsoFObZNS1k">Video 2</a> <span class="anchor" id="line-38"></span></li><li><p class="line862">bhyvecon Tokyo 2015 - What's new in bhyve by Peter Grehan - <a class="http" href="http://bhyvecon.org/bhyvecon2015-Peter.pdf">PDF</a> <span class="anchor" id="line-39"></span></li><li>bhyvecon Tokyo 2015 - An Introduction to bhyveucl by Allan Jude <span class="anchor" id="line-40"></span></li><li><p class="line862">bhyvecon Tokyo 2015 - Xen virtualization on FreeBSD by Roger Pau Monné - <a class="http" href="http://bhyvecon.org/bhyvecon2015-Roger.pdf">PDF</a> <span class="anchor" id="line-41"></span></li><li><p class="line862">bhyvecon Tokyo 2014 - Introduction to bhyve - <a class="https" href="https://bhyvecon.org/introduction_to_bhyve.pdf">PDF</a> - <a class="http" href="http://www.youtube.com/watch?v=MTXUZLpCvfg">YouTube</a> <span class="anchor" id="line-42"></span></li><li><p class="line862">bhyvecon Tokyo 2014 - bhyve past, present, future - <a class="http" href="http://bhyve.org/presentations/bhyve-past_present_future.pdf">PDF</a> - <a class="http" href="http://www.youtube.com/watch?v=lTOiSyu0-MA">YouTube</a> <span class="anchor" id="line-43"></span></li><li><p class="line862">bhyvecon Tokyo 2014 - bhyve Provisioning and Monitoring - <a class="http" href="http://bhyve.org/presentations/bhyve_provisioning_and_monitoring.pdf">PDF</a> - <a class="http" href="http://www.youtube.com/watch?v=aDEzisLndE4">YouTube</a> <span class="anchor" id="line-44"></span></li><li><p class="line862">bhyvecon Tokyo 2014 - Depenguinating Your Infrastructure - <a class="http" href="http://bhyve.org/presentations/depenguinating_your_infrastructure.pdf">PDF</a> - <a class="http" href="http://www.youtube.com/watch?v=yNxQQTFphpM">YouTube</a> <span class="anchor" id="line-45"></span></li><li><p class="line862">bhyvecon Tokyo 2014 - OSv on bhyve - <a class="http" href="http://bhyve.org/presentations/osv_on_bhyve.pdf">PDF</a> - <a class="http" href="http://www.youtube.com/watch?v=nUDApXhwtCc">YouTube</a> <span class="anchor" id="line-46"></span></li><li><p class="line862">bhyvecon Tokyo 2014 - ruby-virtualmachine - <a class="http" href="http://bhyve.org/presentations/ruby-virtualmachine.pdf">PDF</a> - <a class="http" href="http://www.youtube.com/watch?v=Foeou4T4ZR4">YouTube</a> <span class="anchor" id="line-47"></span></li><li><p class="line862">bhyvecon Tokyo 2014 - Introduction to Qubes OS - <a class="http" href="http://bhyve.org/presentations/introduction_to_qubes_os.pdf">PDF</a> - <a class="http" href="http://www.youtube.com/watch?v=TMDqAfvDh3Q">YouTube</a> <span class="anchor" id="line-48"></span></li><li><p class="line862">bhyvecon Tokyo 2014 - Mocloudos - <a class="http" href="http://bhyve.org/presentations/mocloudos.pdf">PDF</a> - <a class="http" href="http://www.youtube.com/watch?v=01-OKdSb-sg">YouTube</a> <span class="anchor" id="line-49"></span></li><li><p class="line862">BAFUG March 2014 - <a class="http" href="http://www.ixsystems.com/whats-new/jenkins-and-bhyve-continuous-integration-for-freebsd-by-craig-rodrigues/">Jenkins and bhyve</a> <span class="anchor" id="line-50"></span></li><li><p class="line862">AsiaBSDCon 2014 - <a class="http" href="http://2014.asiabsdcon.org/timetable.html.en#P6A">Nested Paging in bhyve</a> <span class="anchor" id="line-51"></span></li><li><p class="line862">FOSDEM 2014 - What's new in FreeBSD 10? <a class="http" href="http://www.youtube.com/watch?v=2hU6tLw6GFA">YouTube</a> <span class="anchor" id="line-52"></span></li><li><p class="line862">BSDNow Episode 020 - bhyve Mind <a class="http" href="http://www.bsdnow.tv/episodes/2014_01_15-bhyve_mind">Podcast</a> <span class="anchor" id="line-53"></span></li><li><p class="line862">CapBUG - <a class="http" href="http://www.capbug.org/team-announcements/novemberdecember2013">Live Demo</a> <span class="anchor" id="line-54"></span></li><li><p class="line862">Sysadmin #5 in Paris - <a class="http" href="http://people.freebsd.org/~bapt/sysadmin.pdf">PDF</a> <span class="anchor" id="line-55"></span></li><li><p class="line862">November 2013 FreeBSD <a href="/DevSummit">DevSummit</a> - bhyve Update - <a class="http" href="http://people.freebsd.org/~grehan/talks/vendor-summit.pdf">PDF</a> <span class="anchor" id="line-56"></span></li><li><p class="line891">OpenFest 2013 - bhyve - the BSD hypervisor <a class="http" href="http://openfest.org/schedule/">http://openfest.org/schedule/</a> - <a class="http" href="http://bhyve.org/presentations/openfest2013-handout.pdf">PDF</a> - <a class="https" href="https://www.youtube.com/watch?v=XFacfnnPB9c">YouTube</a> <span class="anchor" id="line-57"></span></li><li><p class="line862">EuroBSDcon 2013 - FreeBSD bhyve Hypervisor hosting Other Systems <a class="http" href="http://2013.eurobsdcon.org/eurobsdcon-2013/talks/#PeterGrehan">Schedule</a> - <a class="http" href="http://people.freebsd.org/~grehan/talks/eurobsdcon_2013_bhyve.pdf">PDF</a> <span class="anchor" id="line-58"></span></li><li><p class="line862">TechSNAP 111 - BSDCan Recap <a class="http" href="http://www.jupiterbroadcasting.com/37661/bsdcan-2013-recap-techsnap-111/">Podcast</a> <span class="anchor" id="line-59"></span></li><li><p class="line862">BSDCan 2013 - Hands-On bhyve, the BSD Hypervisor <a class="http" href="http://www.bsdcan.org/2013/schedule/events/375.en.html">Schedule</a> - <a class="http" href="http://bhyve.org/presentations/bhyve-BSDCan2013.pdf">PDF</a> <span class="anchor" id="line-60"></span></li><li><p class="line862">AsiaBSDCon 2013 - Hands-On bhyve, the BSD Hypervisor <a class="http" href="http://2013.asiabsdcon.org/timetable.html">http://2013.asiabsdcon.org/timetable.html</a> - <a class="https" href="https://2013.asiabsdcon.org/papers/abc2013-P4A-paper.pdf">PDF</a> <span class="anchor" id="line-61"></span></li><li><p class="line862">AsiaBSDCon 2013 - Implements BIOS emulation support for BHyVe: A BSD Hypervisor <a class="http" href="http://2013.asiabsdcon.org/timetable.html">Schedule</a> <span class="anchor" id="line-62"></span></li><li><p class="line862">bhyve on BSDTalk - <a class="http" href="http://bsdtalk.blogspot.com/2013/02/bsdtalk223-bhyve-with-michael-dexter.html">MP3 and OGG</a> <span class="anchor" id="line-63"></span></li><li><p class="line862">FOSDEM 2013 - <a class="https" href="https://fosdem.org/2013/schedule/event/bhyve_bsd_hypervisor/">BSD devroom talk</a> - <a class="https" href="https://archive.fosdem.org/2013/schedule/event/bhyve_bsd_hypervisor/attachments/slides/279/export/events/attachments/bhyve_bsd_hypervisor/slides/279/bhyve_slides.pdf">PDF</a> <span class="anchor" id="line-64"></span></li><li><p class="line862">EuroBSDcon 2012 - <a class="http" href="http://bhyve.org/BHyVe-EuroBSDcon2012.pdf">PDF</a> - <a class="http" href="http://www.youtube.com/watch?v=4d0rLrgArHw">YouTube</a> <span class="anchor" id="line-65"></span></li><li><p class="line862">MeetBSD California 2012 - <a class="http" href="http://bhyve.org/BHyVe-MeetBSD2012.pdf">PDF</a> <span class="anchor" id="line-66"></span></li><li><p class="line862">BSDCan 2012 - BSD Multiplicity <a class="http" href="http://www.bsdcan.org/2012/schedule/events/291.en.html">Schedule</a> <span class="anchor" id="line-67"></span></li><li><p class="line862">BSDCan 2011 - BHyVe BSD Hypervisor <a class="attachment" href="/DevSummit/201105?action=AttachFile&amp;do=view&amp;target=BHyVe.pdf" title="PDF">PDF</a> - <a class="http" href="http://www.bsdcan.org/2011/audio/BHyVeNativeBSDHypervisor.mp3">MP3</a> <span class="anchor" id="line-68"></span><span class="anchor" id="line-69"></span></li></ul><p class="line867">
+<h2 id="Frequently_Asked_Questions">Frequently Asked Questions</h2>
+<span class="anchor" id="line-70"></span><span class="anchor" id="line-71"></span><p class="line867">
+<h3 id="General">General</h3>
+<span class="anchor" id="line-72"></span><span class="anchor" id="line-73"></span><p class="line867">
+<h4 id="Q:_Is_it_.22bhyve.22.2C_.22Bhyve.22.2C_.22BHyVe.22_or_BHyve.3F">Q: Is it "bhyve", "Bhyve", "BHyVe" or BHyve?</h4>
+<span class="anchor" id="line-74"></span><span class="anchor" id="line-75"></span><p class="line874">A: The developers mercifully retired "BHyVe" and simply refer to it as "bhyve", after the utility. <span class="anchor" id="line-76"></span><span class="anchor" id="line-77"></span><p class="line867">
+<h4 id="Q:_How_do_I_configure_bhyve_and_install_a_VM_operating_system.3F">Q: How do I configure bhyve and install a VM operating system?</h4>
+<span class="anchor" id="line-78"></span><span class="anchor" id="line-79"></span><p class="line862">A: Begin with the FreeBSD Handbook <a class="http" href="http://www.freebsd.org/doc/handbook/virtualization-host-bhyve.html">chapter</a> and <a class="https" href="https://man.freebsd.org/cgi/man.cgi?query=bhyve">manual page</a>. <span class="anchor" id="line-80"></span><span class="anchor" id="line-81"></span><p class="line867">
+<h4 id="Q:_Has_bhyve_been_ported_to_other_operating_systems.3F">Q: Has bhyve been ported to other operating systems?</h4>
+<span class="anchor" id="line-82"></span><span class="anchor" id="line-83"></span><p class="line862">Yes. bhyve is available in <a class="https" href="https://illumos.org/man/8/bhyve">illumos</a> and its distributions, plus <a class="https" href="https://projectacrn.org/">Project ACRN</a>. <span class="anchor" id="line-84"></span><span class="anchor" id="line-85"></span><p class="line867">
+<h4 id="Q:_What_VM_operating_systems_does_bhyve_support.3F">Q: What VM operating systems does bhyve support?</h4>
+<span class="anchor" id="line-86"></span><span class="anchor" id="line-87"></span><p class="line862">A: bhyve supports any version of FreeBSD i386/amd64. OpenBSD, NetBSD, illumos and GNU/Linux are supported using the <a href="/bhyve/UEFI">UEFI</a> and the <tt>sysutils/grub2-bhyve</tt> port. <span class="anchor" id="line-88"></span><span class="anchor" id="line-89"></span><ul><li>FreeBSD 8.4-RELEASE and newer, 5.x and newer with limited functionality <span class="anchor" id="line-90"></span></li><li><p class="line891"><a href="/bhyve/OpenBSD">OpenBSD amd64/i386 5.2 and newer</a> <span class="anchor" id="line-91"></span></li><li>NetBSD amd64 6.1 and newer <span class="anchor" id="line-92"></span></li><li>GNU/Linux amd64/i386 (Many distributions) <span class="anchor" id="line-93"></span></li><li>SmartOS 20151001 and newer <span class="anchor" id="line-94"></span></li><li><p class="line891"><a href="/bhyve/OmniOS">OmniOS</a> <span class="anchor" id="line-95"></span></li><li><p class="line891">OpenIndiana <span class="anchor" id="line-96"></span></li><li>Tribblix <span class="anchor" id="line-97"></span></li><li><p class="line891"><a href="/bhyve/Windows">Windows</a> x64 Vista and newer <span class="anchor" id="line-98"></span></li><li>Windows Server 2008r2 and newer <span class="anchor" id="line-99"></span></li><li><p class="line891"><a href="/bhyve/9front">9front</a> <span class="anchor" id="line-100"></span></li><li>Haiku <span class="anchor" id="line-101"></span></li><li>Android <span class="anchor" id="line-102"></span><span class="anchor" id="line-103"></span></li></ul><p class="line874">Tested GNU/Linux distributions include: <span class="anchor" id="line-104"></span><span class="anchor" id="line-105"></span><ul><li>Alpine Linux <span class="anchor" id="line-106"></span></li><li>CentOS/RHEL 6.2 and newer <span class="anchor" id="line-107"></span></li><li>Debian i386/amd64 6.0.7 and newer <span class="anchor" id="line-108"></span></li><li>Fedora 20 and newer <span class="anchor" id="line-109"></span></li><li>FreePBX <span class="anchor" id="line-110"></span></li><li>Garden Linux <span class="anchor" id="line-111"></span></li><li><p class="line891"><a href="/bhyve/Gentoo">Gentoo</a> <span class="anchor" id="line-112"></span></li><li>IPFire <span class="anchor" id="line-113"></span></li><li>openSUSE 12.3 and newer <span class="anchor" id="line-114"></span></li><li>OpenWRT <span class="anchor" id="line-115"></span></li><li>Qubes <span class="anchor" id="line-116"></span></li><li>RouterOS <span class="anchor" id="line-117"></span></li><li>Sophons <span class="anchor" id="line-118"></span></li><li>Ubuntu i386/amd64 10.04 and newer <span class="anchor" id="line-119"></span></li><li>Void Linux <span class="anchor" id="line-120"></span></li><li>Zentyal <span class="anchor" id="line-121"></span><span class="anchor" id="line-122"></span></li></ul><p class="line874">Tested other Operating systems include: <span class="anchor" id="line-123"></span><span class="anchor" id="line-124"></span><ul><li>Memtest86, <span class="anchor" id="line-125"></span></li><li>rEFInd <span class="anchor" id="line-126"></span><span class="anchor" id="line-127"></span></li></ul><p class="line862">Most guest operating systems will boot with the UEFI-GOP EDK2 firmware, but see the <a class="https" href="https://github.com/grehan-freebsd/grub2-bhyve">grub2-bhyve</a> page for detailed <tt>sysutils/grub2-bhyve</tt> instructions. <span class="anchor" id="line-128"></span><span class="anchor" id="line-129"></span><p class="line862">Some operating systems will require the <tt>-w</tt> bhyve flag. <span class="anchor" id="line-130"></span><span class="anchor" id="line-131"></span><p class="line867">
+<h4 id="Q:_What_does_bhyve_.22look.22_like.3F">Q: What does bhyve "look" like?</h4>
+<span class="anchor" id="line-132"></span><span class="anchor" id="line-133"></span><p class="line862">To load a FreeBSD kernel from disk image <tt>vm0.img</tt> with 256M RAM and the name <tt>vm0</tt> on and AMD64 system: <span class="anchor" id="line-134"></span><span class="anchor" id="line-135"></span><p class="line867"><span class="anchor" id="line-136"></span><span class="anchor" id="line-137"></span><pre><span class="anchor" id="line-1"></span>/usr/sbin/bhyveload -m 256 -d ./vm0.img vm0</pre><span class="anchor" id="line-138"></span><span class="anchor" id="line-139"></span><p class="line862">This will show the FreeBSD loader screen and you should see the device <tt>/dev/vmm/vm0</tt> <span class="anchor" id="line-140"></span><span class="anchor" id="line-141"></span><p class="line862">To boot the VM with 2 vCPUs, the same 256M RAM and the <tt>tap0</tt> network interface: <span class="anchor" id="line-142"></span><span class="anchor" id="line-143"></span><p class="line867"><span class="anchor" id="line-144"></span><span class="anchor" id="line-145"></span><span class="anchor" id="line-146"></span><span class="anchor" id="line-147"></span><span class="anchor" id="line-148"></span><span class="anchor" id="line-149"></span><span class="anchor" id="line-150"></span><pre><span class="anchor" id="line-1-1"></span>/usr/sbin/bhyve -c 2 -m 256 -A -H -P \
+<span class="anchor" id="line-2"></span>  -s 0:0,hostbridge \
+<span class="anchor" id="line-3"></span>  -s 1:0,virtio-net,tap0 \
+<span class="anchor" id="line-4"></span>  -s 2:0,ahci-hd,./vm0.img \
+<span class="anchor" id="line-5"></span>  -s 31,lpc -l com1,stdio \
+<span class="anchor" id="line-6"></span>  vm0</pre><span class="anchor" id="line-151"></span><span class="anchor" id="line-152"></span><p class="line862">After the VM has been <tt>shutdown</tt>, its resources can be reclaimed with: <span class="anchor" id="line-153"></span><span class="anchor" id="line-154"></span><p class="line867"><span class="anchor" id="line-155"></span><span class="anchor" id="line-156"></span><pre><span class="anchor" id="line-1-2"></span>/usr/sbin/bhyvectl --destroy --vm=vm0</pre><span class="anchor" id="line-157"></span><span class="anchor" id="line-158"></span><p class="line862">Destruction of a VM can also be completed by bhyve when powering off a VM by adding the <tt>-D</tt> flag. To simplify bhyve calls, one can put configuration settings into a configuration file instead of specifying a list of flags and options; this config file can be referenced via the <tt>-k&nbsp;&lt;filename&gt;</tt> option. To construct a configuration file, call bhyve like you usually would and add the flag <tt>-o&nbsp;config.dump=1</tt>: <span class="anchor" id="line-159"></span><span class="anchor" id="line-160"></span><p class="line867"><span class="anchor" id="line-161"></span><span class="anchor" id="line-162"></span><span class="anchor" id="line-163"></span><span class="anchor" id="line-164"></span><span class="anchor" id="line-165"></span><span class="anchor" id="line-166"></span><pre><span class="anchor" id="line-1-3"></span>/usr/sbin/bhyve -c 2 -m 256 -A -H -P \
+<span class="anchor" id="line-2-1"></span>  -s 0:0,hostbridge -s 1:0,virtio-net,tap0 \
+<span class="anchor" id="line-3-1"></span>  -s 2:0,ahci-hd,./vm0.img \
+<span class="anchor" id="line-4-1"></span>  -s 31,lpc -l com1,stdio \
+<span class="anchor" id="line-5-1"></span>  -o config.dump=1 vm0 &gt; configfile</pre><span class="anchor" id="line-167"></span><span class="anchor" id="line-168"></span><p class="line874">The config file then contains the relevant options: <span class="anchor" id="line-169"></span><span class="anchor" id="line-170"></span><p class="line867"><span class="anchor" id="line-171"></span><span class="anchor" id="line-172"></span><span class="anchor" id="line-173"></span><span class="anchor" id="line-174"></span><span class="anchor" id="line-175"></span><span class="anchor" id="line-176"></span><span class="anchor" id="line-177"></span><span class="anchor" id="line-178"></span><span class="anchor" id="line-179"></span><span class="anchor" id="line-180"></span><span class="anchor" id="line-181"></span><span class="anchor" id="line-182"></span><span class="anchor" id="line-183"></span><span class="anchor" id="line-184"></span><span class="anchor" id="line-185"></span><span class="anchor" id="line-186"></span><span class="anchor" id="line-187"></span><pre><span class="anchor" id="line-1-4"></span>memory.size=256
+<span class="anchor" id="line-2-2"></span>x86.strictmsr=true
+<span class="anchor" id="line-3-2"></span>x86.vmexit_on_hlt=true
+<span class="anchor" id="line-4-2"></span>x86.vmexit_on_pause=true
+<span class="anchor" id="line-5-2"></span>cpus=2
+<span class="anchor" id="line-6-1"></span>acpi_tables=true
+<span class="anchor" id="line-7"></span>pci.0.0.0.device=hostbridge
+<span class="anchor" id="line-8"></span>pci.0.1.0.device=virtio-net
+<span class="anchor" id="line-9"></span>pci.0.1.0.backend=tap0
+<span class="anchor" id="line-10"></span>pci.0.2.0.device=ahci
+<span class="anchor" id="line-11"></span>pci.0.2.0.port.0.type=hd
+<span class="anchor" id="line-12"></span>pci.0.2.0.port.0.path=./vm0.img
+<span class="anchor" id="line-13"></span>pci.0.31.0.device=lpc
+<span class="anchor" id="line-14"></span>lpc.com1.path=stdio
+<span class="anchor" id="line-15"></span>config.dump=1
+<span class="anchor" id="line-16"></span>name=vm0</pre><span class="anchor" id="line-188"></span><span class="anchor" id="line-189"></span><p class="line862">Before using this file with the <tt>-k</tt> option, remove the <tt>config.dump=1</tt> line. <span class="anchor" id="line-190"></span><span class="anchor" id="line-191"></span><p class="line862">ARM64 virtual machines require the <a class="https" href="https://www.freshports.org/sysutils/u-boot-bhyve-arm64">u-boot-bhyve-arm64</a> package and can be booted with: <span class="anchor" id="line-192"></span><span class="anchor" id="line-193"></span><p class="line867"><span class="anchor" id="line-194"></span><span class="anchor" id="line-195"></span><span class="anchor" id="line-196"></span><span class="anchor" id="line-197"></span><span class="anchor" id="line-198"></span><pre><span class="anchor" id="line-1-5"></span>bhyve -o bootrom=/usr/local/share/u-boot/u-boot-bhyve-arm64/u-boot.bin \
+<span class="anchor" id="line-2-3"></span>-s 1,virtio-blk,./FreeBSD-15.0-CURRENT-arm64-aarch64-ufs.raw \
+<span class="anchor" id="line-3-3"></span>-o console=stdio \
+<span class="anchor" id="line-4-3"></span>vm0</pre><span class="anchor" id="line-199"></span><span class="anchor" id="line-200"></span><p class="line874">The U-Boot loader will boot the first VirtIO block device. <span class="anchor" id="line-201"></span><span class="anchor" id="line-202"></span><span class="anchor" id="line-203"></span><p class="line867">
+<h4 id="Q:_What_is_the_easiest_way_to_try_bhyve.3F">Q: What is the easiest way to try bhyve?</h4>
+<span class="anchor" id="line-204"></span><span class="anchor" id="line-205"></span><p class="line862">The included method booting FreeBSD virtual machines is the <tt>/usr/share/examples/bhyve/vmrun.sh</tt> script: <span class="anchor" id="line-206"></span><span class="anchor" id="line-207"></span><p class="line867"><span class="anchor" id="line-208"></span><span class="anchor" id="line-209"></span><span class="anchor" id="line-210"></span><span class="anchor" id="line-211"></span><span class="anchor" id="line-212"></span><span class="anchor" id="line-213"></span><pre><span class="anchor" id="line-1-6"></span>fetch https://download.freebsd.org/snapshots/VM-IMAGES/14.0-STABLE/amd64/Latest/FreeBSD-14.0-STABLE-amd64.raw.xz
+<span class="anchor" id="line-2-4"></span>
+<span class="anchor" id="line-3-4"></span>unxz FreeBSD-14.0-STABLE-amd64.raw.xz
+<span class="anchor" id="line-4-4"></span>
+<span class="anchor" id="line-5-3"></span>sudo sh /usr/share/examples/bhyve/vmrun.sh -d FreeBSD-14.0-STABLE-amd64.raw vm0</pre><span class="anchor" id="line-214"></span><span class="anchor" id="line-215"></span><p class="line874">There are numerous helper scripts and applications in ports, that help you set up more complex environments, i.e. <span class="anchor" id="line-216"></span><span class="anchor" id="line-217"></span><ul><li><p class="line891"><a class="https" href="https://www.freshports.org/sysutils/vm-bhyve">sysutils/vm-bhyve</a> <span class="anchor" id="line-218"></span></li><li><p class="line891"><a class="https" href="https://www.freshports.org/sysutils/bmd/">sysutils/bmd</a> <span class="anchor" id="line-219"></span></li><li><p class="line891"><a class="https" href="https://www.freshports.org/sysutils/cbsd/">sysutils/cbsd</a> <span class="anchor" id="line-220"></span><span class="anchor" id="line-221"></span></li></ul><p class="line867">
+<h4 id="Q:_What_is_required_to_support_Graphical_UEFI_and_operating_systems_like_Microsoft_Windows.3F">Q: What is required to support Graphical UEFI and operating systems like Microsoft Windows?</h4>
+<span class="anchor" id="line-222"></span><span class="anchor" id="line-223"></span><p class="line862">See the <a href="/bhyve/UEFI">bhyve/UEFI</a> and <a href="/bhyve/Windows">bhyve Windows Virtual Machines</a> wiki pages. <span class="anchor" id="line-224"></span><span class="anchor" id="line-225"></span><p class="line867">
+<h4 id="Q:_Does_libvirt_support_bhyve.3F">Q: Does libvirt support bhyve?</h4>
+<span class="anchor" id="line-226"></span><span class="anchor" id="line-227"></span><p class="line862">A: <a class="http" href="http://libvirt.org/drvbhyve.html">Yes</a> <span class="anchor" id="line-228"></span><span class="anchor" id="line-229"></span><p class="line867">
+<h4 id="Q:_Can_I_run_multiple_bhyve_hosts_under_VMware_nested_VT-x_EPT.3F">Q: Can I run multiple bhyve hosts under VMware nested VT-x EPT?</h4>
+<span class="anchor" id="line-230"></span><span class="anchor" id="line-231"></span><p class="line862">A: Yes, but you must <a class="https" href="https://communities.vmware.com/docs/DOC-8970">enable it</a>: look for the GUI or <tt>vhv.allow</tt> or <tt>vhv.enable</tt> options, depending on your version of VMware. VMware Fusion: Processors &amp; Memory: Advanced options: Enable hypervisor applications in this virtual machine <span class="anchor" id="line-232"></span><span class="anchor" id="line-233"></span><p class="line874">Confirmed with VMware Workstation, VMware Player, VMware Fusion and ESXi. Note that you must stop all running VMs before you can enable EPT pass-through. <span class="anchor" id="line-234"></span><span class="anchor" id="line-235"></span><p class="line867">
+<h4 id="Q:_Can_I_run_multiple_bhyve_hosts_under_Linux_KVM_with_nested_VT-x_EPT.3F">Q: Can I run multiple bhyve hosts under Linux KVM with nested VT-x EPT?</h4>
+<span class="anchor" id="line-236"></span><span class="anchor" id="line-237"></span><p class="line862">A: Maybe. You must <a class="http" href="http://www.rdoxenham.com/?p=275">enable</a> it and note the <a class="https" href="https://www.kernel.org/doc/Documentation/virtual/kvm/nested-vmx.txt">known limitations</a>. Please let us know if you are successful. <span class="anchor" id="line-238"></span><span class="anchor" id="line-239"></span><p class="line867">
+<h4 id="Q:_Can_I_use_disk_images_from_QEMU.2C_VMware.2C_or_other_virtualization_platforms_on_bhyve.3F">Q: Can I use disk images from QEMU, VMware, or other virtualization platforms on bhyve?</h4>
+<span class="anchor" id="line-240"></span><span class="anchor" id="line-241"></span><p class="line874">A: bhyve does not currently support reading foreign disk image formats directly, so one will have to convert existing VMDK, QCOW, QCOW2, and VDI disk images to a raw image using qemu-img. This can be accomplished by doing the following on a FreeBSD system: <span class="anchor" id="line-242"></span><span class="anchor" id="line-243"></span><p class="line867"><span class="anchor" id="line-244"></span><span class="anchor" id="line-245"></span><span class="anchor" id="line-246"></span><pre><span class="anchor" id="line-1-7"></span>$ pkg install qemu-tools
+<span class="anchor" id="line-2-5"></span>$ qemu-img convert -f vmdk -O raw vmware_image.vmdk bhyve_raw_image.raw</pre><span class="anchor" id="line-247"></span><span class="anchor" id="line-248"></span><p class="line867">
+<h4 id="Q:_Can_I_run_guest_machines_that_require_QEMU_fw_cfg_for_set_up.3F">Q: Can I run guest machines that require QEMU fw_cfg for set up?</h4>
+<span class="anchor" id="line-249"></span><span class="anchor" id="line-250"></span><p class="line862">A: Yes, bhyve supports QEMU fw_cfg, see the <strong>Boot ROM device backends</strong> section of the <a class="https" href="https://man.freebsd.org/cgi/man.cgi?query=bhyve">bhyve(8)</a> man page. To avoid problems, you should use the QEMU QCOW2 images converted to RAW with <tt>qemu-img</tt> as shown above. <span class="anchor" id="line-251"></span><span class="anchor" id="line-252"></span><p class="line862">As an example, Fedora CoreOS allows configuration via ignition files, which can be given through the <tt>-f&nbsp;opt/com.coreos/config,file=/path/to/config.ign</tt> flag. But, this won't work unless you pass the <tt>-l&nbsp;bootrom,...,fwcfg=qemu</tt> flag and have converted the Fedora CoreOS QCOW2 image to RAW as above. <span class="anchor" id="line-253"></span><span class="anchor" id="line-254"></span><p class="line867">
+<h3 id="Technical_Questions">Technical Questions</h3>
+<span class="anchor" id="line-255"></span><p class="line867">
+<h4 id="Q:_What_comprises_bhyve.3F">Q: What comprises bhyve?</h4>
+<span class="anchor" id="line-256"></span><span class="anchor" id="line-257"></span><p class="line862">A: The <tt>vmm.ko</tt> loadable kernel module, the <tt>libvmmapi</tt> library, the <tt>bhyve</tt>, <tt>bhyveload</tt> and <tt>bhyvectl</tt> utilities. <span class="anchor" id="line-258"></span><span class="anchor" id="line-259"></span><p class="line874">In total these binaries are under 500K in size. <span class="anchor" id="line-260"></span><span class="anchor" id="line-261"></span><p class="line867">
+<h4 id="Q:_Does_bhyve_support_VT-d_PCI_device_pass-through.3F">Q: Does bhyve support VT-d PCI device pass-through?</h4>
+<span class="anchor" id="line-262"></span><span class="anchor" id="line-263"></span><p class="line862">A: For Intel CPUs, see <a href="/bhyve/pci_passthru">bhyve/pci_passthru</a>. <span class="anchor" id="line-264"></span><br>
+ <span class="anchor" id="line-265"></span>For AMD CPUs, bhyve supports AMD-Vi/IOMMU as of change r317600.  By default AMD-Vi passthrough support is disabled; set hw.vmm.amdvi.enable and reload vmm.ko to enable it. <span class="anchor" id="line-266"></span><span class="anchor" id="line-267"></span><p class="line867">
+<h4 id="Q:_Does_bhyve_support_AHCI_devices.3F">Q: Does bhyve support AHCI devices?</h4>
+<span class="anchor" id="line-268"></span><span class="anchor" id="line-269"></span><p class="line874">A: Yes, and they provide non-blocking I/O for higher performance. <span class="anchor" id="line-270"></span>CD: <tt>-s&nbsp;4,ahci-cd,/path/to/image.iso</tt> <span class="anchor" id="line-271"></span>HD: <tt>-s&nbsp;4,ahci-hd,/path/to/disk.img</tt> <span class="anchor" id="line-272"></span><span class="anchor" id="line-273"></span><p class="line867">
+<h4 id="Q:_Does_bhyve_support_TPM_emulation.3F">Q: Does bhyve support TPM emulation?</h4>
+<span class="anchor" id="line-274"></span><span class="anchor" id="line-275"></span><p class="line862">As of 14.0-RELEASE, bhyve supports TPM passthrough and TPM emulation - see <a class="https" href="https://man.freebsd.org/cgi/man.cgi?query=bhyve">bhyve(8)</a> man page and <a class="https" href="https://www.youtube.com/watch?v=5wDs1K5ppbQ">YouTube</a> for details. <span class="anchor" id="line-276"></span><span class="anchor" id="line-277"></span><p class="line867">
+<h4 id="Q:_Does_bhyve_have_an_.22out-of-band.22.2F.22lights-out_management.22_serial_console.3F">Q: Does bhyve have an "out-of-band"/"lights-out management" serial console?</h4>
+<span class="anchor" id="line-278"></span><span class="anchor" id="line-279"></span><p class="line862">A: Yes, and it can be accessed several ways including as a <tt>nmdm</tt> nullmodem terminal or a pty. <tt>stdio</tt> output can also be sent to a terminal multiplexer like <tt>tmux</tt> or <tt>screen</tt>. Example <tt>nmdm</tt> syntax is: <span class="anchor" id="line-280"></span><span class="anchor" id="line-281"></span><p class="line867"><tt>-s&nbsp;31,lpc&nbsp;-l&nbsp;com1,stdio</tt> <span class="anchor" id="line-282"></span>Becomes: <span class="anchor" id="line-283"></span><tt>-s&nbsp;31,lpc&nbsp;-l&nbsp;com1,nmdm0A</tt> <span class="anchor" id="line-284"></span>Before starting the VM, run: <span class="anchor" id="line-285"></span><tt>kldload&nbsp;nmdm</tt> <span class="anchor" id="line-286"></span>Start the VM but note that it will not display any output when booted. Connect to the serial interface with: <span class="anchor" id="line-287"></span><tt>cu&nbsp;-l&nbsp;/dev/nmdm0B&nbsp;-s&nbsp;9600</tt> <span class="anchor" id="line-288"></span><span class="anchor" id="line-289"></span><p class="line874">Notes: <span class="anchor" id="line-290"></span>A is connected to B <span class="anchor" id="line-291"></span><tt>nmdmN</tt> is a a 32 bit unsigned integer so you have plenty to use. <span class="anchor" id="line-292"></span><tt>ptys</tt> can be created with <tt>socat</tt>. <span class="anchor" id="line-293"></span>This functionality is included in the FreeBSD 10.0 release. <span class="anchor" id="line-294"></span><span class="anchor" id="line-295"></span><p class="line867">
+<h4 id="Q:_Is_there_any_way_to_determine_if_an_OS_is_virtualized.3F">Q: Is there any way to determine if an OS is virtualized?</h4>
+<span class="anchor" id="line-296"></span><span class="anchor" id="line-297"></span><p class="line862">A: Yes, the <tt>kern.vm_guest</tt> sysctl will report if a FreeBSD guest is under KVM or bhyve. <span class="anchor" id="line-298"></span><span class="anchor" id="line-299"></span><p class="line867">
+<h4 id="Q:_How_is_a_FreeBSD_VM_9pfs_share_configured.3F">Q: How is a FreeBSD VM 9pfs share configured?</h4>
+<span class="anchor" id="line-300"></span><span class="anchor" id="line-301"></span><p class="line874">A: Using a FreeBSD 15.0-CURRENT host from 2024-06-19 or later: <span class="anchor" id="line-302"></span><span class="anchor" id="line-303"></span><p class="line862">Create a directory to share such as <tt class="backtick"></tt><tt class="backtick">/root/9p</tt><tt class="backtick"></tt> <span class="anchor" id="line-304"></span><span class="anchor" id="line-305"></span><p class="line862">Virtual Machine <tt class="backtick"></tt><tt class="backtick">/boot/loader.conf</tt><tt class="backtick"></tt>: <span class="anchor" id="line-306"></span><span class="anchor" id="line-307"></span><p class="line867"><span class="anchor" id="line-308"></span><span class="anchor" id="line-309"></span><pre><span class="anchor" id="line-1-8"></span>virtio_p9fs_load="YES"</pre><span class="anchor" id="line-310"></span><span class="anchor" id="line-311"></span><p class="line862">Virtual Machine  <tt class="backtick"></tt><tt class="backtick">/etc/fstab</tt><tt class="backtick"></tt>: <span class="anchor" id="line-312"></span><span class="anchor" id="line-313"></span><p class="line867"><span class="anchor" id="line-314"></span><span class="anchor" id="line-315"></span><pre><span class="anchor" id="line-1-9"></span>sharename / p9fs rw 0 0</pre><span class="anchor" id="line-316"></span><span class="anchor" id="line-317"></span><p class="line874">Boot the VM adding a device for the 9pfs directory: <span class="anchor" id="line-318"></span><span class="anchor" id="line-319"></span><p class="line867"><span class="anchor" id="line-320"></span><span class="anchor" id="line-321"></span><pre><span class="anchor" id="line-1-10"></span>-s 3,virtio-9p,sharename=/root/9p/</pre><span class="anchor" id="line-322"></span><span class="anchor" id="line-323"></span><p class="line874">The share can be manually mounted with: <span class="anchor" id="line-324"></span><span class="anchor" id="line-325"></span><p class="line867"><span class="anchor" id="line-326"></span><span class="anchor" id="line-327"></span><span class="anchor" id="line-328"></span><pre><span class="anchor" id="line-1-11"></span>kldload virtio_p9fs
+<span class="anchor" id="line-2-6"></span>mount -t p9fs sharename /mnt</pre><span class="anchor" id="line-329"></span><span class="anchor" id="line-330"></span><p class="line867">
+<h4 id="Q:_How_is_a_FreeBSD_root-on-9pfs_VM_configured.3F">Q: How is a FreeBSD root-on-9pfs VM configured?</h4>
+<span class="anchor" id="line-331"></span><span class="anchor" id="line-332"></span><p class="line874">A: Using a FreeBSD 15.0-CURRENT host from 2024-07-10 or later: <span class="anchor" id="line-333"></span><span class="anchor" id="line-334"></span><p class="line862">Create a directory to share such as <tt class="backtick"></tt><tt class="backtick">/root/9p</tt><tt class="backtick"></tt> and populate it with a bootable userland, such as one copied from a VM-IMAGE. <span class="anchor" id="line-335"></span><span class="anchor" id="line-336"></span><p class="line862">Virtual Machine <tt class="backtick"></tt><tt class="backtick">/boot/loader.conf</tt><tt class="backtick"></tt>: <span class="anchor" id="line-337"></span><span class="anchor" id="line-338"></span><p class="line867"><span class="anchor" id="line-339"></span><span class="anchor" id="line-340"></span><span class="anchor" id="line-341"></span><pre><span class="anchor" id="line-1-12"></span>virtio_p9fs_load="YES"
+<span class="anchor" id="line-2-7"></span>vfs.root.mountfrom="p9fs:sharename"</pre><span class="anchor" id="line-342"></span><span class="anchor" id="line-343"></span><p class="line862">Virtual Machine  <tt class="backtick"></tt><tt class="backtick">/etc/fstab</tt><tt class="backtick"></tt> <span class="anchor" id="line-344"></span><span class="anchor" id="line-345"></span><p class="line867"><span class="anchor" id="line-346"></span><span class="anchor" id="line-347"></span><pre><span class="anchor" id="line-1-13"></span>sharename / p9fs rw 0 0</pre><span class="anchor" id="line-348"></span><span class="anchor" id="line-349"></span><p class="line874">Load and boot the VM using the directory: <span class="anchor" id="line-350"></span><span class="anchor" id="line-351"></span><p class="line867"><span class="anchor" id="line-352"></span><span class="anchor" id="line-353"></span><span class="anchor" id="line-354"></span><span class="anchor" id="line-355"></span><span class="anchor" id="line-356"></span><span class="anchor" id="line-357"></span><span class="anchor" id="line-358"></span><span class="anchor" id="line-359"></span><span class="anchor" id="line-360"></span><pre><span class="anchor" id="line-1-14"></span>bhyveload -m 1024 -h /root/9p vm0
+<span class="anchor" id="line-2-8"></span>
+<span class="anchor" id="line-3-5"></span>bhyve -m 1024 -A \
+<span class="anchor" id="line-4-5"></span>        -l com1,stdio \
+<span class="anchor" id="line-5-4"></span>        -s 0,hostbridge \
+<span class="anchor" id="line-6-2"></span>        -s 3,virtio-9p,sharename=/root/9p/ \
+<span class="anchor" id="line-7-1"></span>        -s 31,lpc \
+<span class="anchor" id="line-8-1"></span>        vm0</pre><span class="anchor" id="line-361"></span><span class="anchor" id="line-362"></span><p class="line867">
+<h3 id="Troubleshooting">Troubleshooting</h3>
+<span class="anchor" id="line-363"></span><p class="line867">
+<h4 id="Q:_What_will_I_see_if_my_CPU_does_not_support_EPT.3F">Q: What will I see if my CPU does not support EPT?</h4>
+<span class="anchor" id="line-364"></span><p class="line867"><span class="anchor" id="line-365"></span><span class="anchor" id="line-366"></span><span class="anchor" id="line-367"></span><span class="anchor" id="line-368"></span><pre><span class="anchor" id="line-1-15"></span># kldload vmm
+<span class="anchor" id="line-2-9"></span>vmx_init: processor does not support VMX operation
+<span class="anchor" id="line-3-6"></span>module_register_init: MOD_LOAD (vmm, 0xffffffff81e17169, 0) error 6</pre><span class="anchor" id="line-369"></span><p class="line867">
+<h4 id="Q:_What_will_I_see_if_EPT_is_disabled_in_BIOS.3F">Q: What will I see if EPT is disabled in BIOS?</h4>
+<span class="anchor" id="line-370"></span><p class="line867"><span class="anchor" id="line-371"></span><span class="anchor" id="line-372"></span><span class="anchor" id="line-373"></span><span class="anchor" id="line-374"></span><pre><span class="anchor" id="line-1-16"></span># sh /usr/share/examples/bhyve/vmrun.sh ...
+<span class="anchor" id="line-2-10"></span>Launching virtual machine "...
+<span class="anchor" id="line-3-7"></span>vm_create: Device not configured</pre><span class="anchor" id="line-375"></span><p class="line867">
+<h4 id="Q:_What_will_I_see_if_a_VM_name_is_over_31_characters_long.3F">Q: What will I see if a VM name is over 31 characters long?</h4>
+<span class="anchor" id="line-376"></span><p class="line867"><span class="anchor" id="line-377"></span><span class="anchor" id="line-378"></span><pre><span class="anchor" id="line-1-17"></span>vmcreate: Invalid argument</pre><span class="anchor" id="line-379"></span><span class="anchor" id="line-380"></span><p class="line867">
+<h4 id="Q:_Why_does_my_system_appear_to_stop_booting_just_after_.22Starting_background_file_system_checks_in_60_seconds..22.3F">Q: Why does my system appear to stop booting just after "Starting background file system checks in 60 seconds."?</h4>
+<span class="anchor" id="line-381"></span><span class="anchor" id="line-382"></span><p class="line862">A: This indicates that your <tt>/etc/ttys</tt> is not properly configured for serial output for use with bhyve. <span class="anchor" id="line-383"></span><span class="anchor" id="line-384"></span><p class="line867">
+<h4 id="Q:_What_is_the_string_I_need_to_add_to_.22.2Fetc.2Fttys.22_for_older_versions_of_FreeBSD.3F.22">Q: What is the string I need to add to "/etc/ttys" for older versions of FreeBSD?"</h4>
+<span class="anchor" id="line-385"></span><p class="line867"><span class="anchor" id="line-386"></span><span class="anchor" id="line-387"></span><pre><span class="anchor" id="line-1-18"></span>ttyu0 "/usr/libexec/getty 3wire.9600"  vt100  on secure</pre><span class="anchor" id="line-388"></span><span class="anchor" id="line-389"></span><p class="line867">
+<h4 id="Q:_Why_won.27t_vmrun.sh_VMs_archived_with_tar.3F">Q: Why won't vmrun.sh VMs archived with tar?</h4>
+<span class="anchor" id="line-390"></span><span class="anchor" id="line-391"></span><p class="line862">A: <tt>vmrun.sh</tt> creates disk images using the <tt>truncate(1)</tt> command and as per the <tt>tar(1)</tt> manual page, "There is not yet any support for multi-volume archives or for archiving sparse files." <span class="anchor" id="line-392"></span><span class="anchor" id="line-393"></span><p class="line867">
+<h4 id="Q:_Why_can.27t_I_network_VMs_over_a_wireless_host_interface.3F">Q: Why can't I network VMs over a wireless host interface?</h4>
+<span class="anchor" id="line-394"></span><span class="anchor" id="line-395"></span><p class="line874">A: Access points cannot determine the destination VMs and only see the host. <span class="anchor" id="line-396"></span><span class="anchor" id="line-397"></span><p class="line867">
+<h4 id="Q:_Why_does_my_VM_fail_with_.22vm_run_error_-1.2C_errno_25.22_.3F">Q: Why does my VM fail with "vm_run error -1, errno 25" ?</h4>
+<span class="anchor" id="line-398"></span><span class="anchor" id="line-399"></span><p class="line874">A: This can happen if your kernel and world are out of sync. <span class="anchor" id="line-400"></span><span class="anchor" id="line-401"></span><p class="line867">
+<h4 id="Q:_Are_there_any_debugging_options_for_bhyve.3F">Q: Are there any debugging options for bhyve?</h4>
+<span class="anchor" id="line-402"></span><span class="anchor" id="line-403"></span><p class="line862">A: Yes: The <a class="nonexistent" href="/bhyve/DebuggingWithGdb">gdb</a> interface. <span class="anchor" id="line-404"></span><span class="anchor" id="line-405"></span><p class="line867">
+<h4 id="Q:_Why_can.27t_my_nested_VMs_reach_the_network.3F">Q: Why can't my nested VMs reach the network?</h4>
+<span class="anchor" id="line-406"></span><span class="anchor" id="line-407"></span><p class="line874">A: The bottom most hypervisor needs to run the virtual interface in promiscuous mode in order for packets destined for an ethernet address other than that of the first level guest to be received by the virtual interface. <span class="anchor" id="line-408"></span><span class="anchor" id="line-409"></span><p class="line867"><a class="http" href="http://kb.vmware.com/selfservice/microsites/search.do?language=en_US&amp;cmd=displayKC&amp;externalId=1004099">Enabling Promiscuous mode in VMWare ESX</a> <span class="anchor" id="line-410"></span><span class="anchor" id="line-411"></span><p class="line867">
+<h3 id="Participation">Participation</h3>
+<span class="anchor" id="line-412"></span><p class="line867">
+<h4 id="Q:_Is_there_a_mailing_list_or_IRC_channel.3F">Q: Is there a mailing list or IRC channel?</h4>
+<span class="anchor" id="line-413"></span><span class="anchor" id="line-414"></span><p class="line862">A: The most popular places to discuss bhyve are the <tt>freebsd-virtualization@freebsd.org</tt> <a class="http" href="http://lists.freebsd.org/mailman/listinfo/freebsd-virtualization">mailing list</a> and the <tt>#bhyve</tt> channel on irc.libera.chat. <span class="anchor" id="line-415"></span><span class="anchor" id="line-416"></span><p class="line867">
+<h4 id="Q:_How_can_I_help.3F">Q: How can I help?</h4>
+<span class="anchor" id="line-417"></span><span class="anchor" id="line-418"></span><p class="line874">A: First and foremost, by testing bhyve on your unique hardware and in every configuration you can imagine. There could easily be remaining bugs and it is in everyone's best interests for these to be resolved ASAP. <span class="anchor" id="line-419"></span><span class="anchor" id="line-420"></span><p class="line874">If you think you have an issue, considering asking about it on IRC. If you know you have an issue, consider posting it on the FreeBSD Virtualization mailing list. <span class="anchor" id="line-421"></span><span class="anchor" id="line-422"></span><p class="line874">Testing ideas: <span class="anchor" id="line-423"></span><span class="anchor" id="line-424"></span><ul><li>High vCPU numbers <span class="anchor" id="line-425"></span></li><li>High RAM allocations <span class="anchor" id="line-426"></span></li><li>High CPU, network and storage loads <span class="anchor" id="line-427"></span></li><li>Every piece of compatible hardware you can find <span class="anchor" id="line-428"></span></li><li>PCI pass-through with every device you can find <span class="anchor" id="line-429"></span></li><li>Every storage strategy you can think of including ZVOLs and iSCSI targets <span class="anchor" id="line-430"></span></li><li>Watch for clock drift <span class="anchor" id="line-431"></span></li><li>Test every possible VM OS <span class="anchor" id="line-432"></span></li><li>Countless things only you will think of! <span class="anchor" id="line-433"></span><span class="anchor" id="line-434"></span></li></ul><p class="line867">
+<h4 id="Q:_How_do_I_report_a_panic.3F">Q: How do I report a panic?</h4>
+<span class="anchor" id="line-435"></span><span class="anchor" id="line-436"></span><p class="line874">A: If your host or VM panics and enters the debugger, the information you provide can be very useful for revealing and reproducing bugs. Typing "bt" at the debugger will produce a backtrace and "show thread" on various hex strings may yield more. Please capture this information and use your best judgement in sending it to the bhyve developers or the freebsd-virtualization mailing list. If in doubt, I am happy to relay reports (address below). <span class="anchor" id="line-437"></span><span class="anchor" id="line-438"></span><p class="line862">Do consider using the <a class="https" href="https://www.freshports.org/sysutils/panicmail">sysutils/panicmail</a> port with bhyve. <span class="anchor" id="line-439"></span><span class="anchor" id="line-440"></span><span class="anchor" id="line-441"></span><p class="line867">
+<h3 id="See_Also">See Also</h3>
+<span class="anchor" id="line-442"></span><span class="anchor" id="line-443"></span><p class="line867"><table class="navigation"><tr><td><a href="/bhyve/9front">/9front</a> &nbsp; <a href="/bhyve/Gentoo">/Gentoo</a> &nbsp; <a href="/bhyve/HistoryofSupportedGuests">/HistoryofSupportedGuests</a> &nbsp; <a href="/bhyve/OfficeHours">/OfficeHours</a> &nbsp; <a href="/bhyve/OfficeHours/16December2020">/OfficeHours/16December2020</a> &nbsp; <a href="/bhyve/OfficeHours/24March2021">/OfficeHours/24March2021</a> &nbsp; <a href="/bhyve/OfficeHours/27January2021">/OfficeHours/27January2021</a> &nbsp; <a href="/bhyve/OfficeHours/NextMeeting">/OfficeHours/NextMeeting</a> &nbsp; <a href="/bhyve/OmniOS">/OmniOS</a> &nbsp; <a href="/bhyve/OpenBSD">/OpenBSD</a> &nbsp; <a href="/bhyve/UEFI">/UEFI</a> &nbsp; <a href="/bhyve/Windows">/Windows</a> &nbsp; <a href="/bhyve/pci_passthru">/pci_passthru</a> &nbsp; </td></tr></table> <span class="anchor" id="line-444"></span><span class="anchor" id="line-445"></span><p class="line867"><hr /><p class="line874"> <span class="anchor" id="line-446"></span><a href="/CategoryHowTo">CategoryHowTo</a> <a href="/CategoryProject">CategoryProject</a> <a href="/CategoryVirtualization">CategoryVirtualization</a> <span class="anchor" id="line-447"></span><span class="anchor" id="bottom"></span></div><p id="pageinfo" class="info" lang="en" dir="ltr">bhyve  (last edited 2026-06-04T11:01:42+0000 by <span title="PeterCS"><a class="nonexistent" href="/PeterCS" title="PeterCS">PeterCS</a></span>)</p>
+
+<div id="pagebottom"></div>
+</div>
+
+
+<div id="footer">
+<ul class="editbar"><li><span class="disabled">Immutable Page</span></li><li class="toggleCommentsButton" style="display:none;"><a href="#" class="nbcomment" onClick="toggleComments();return false;">Comments</a></li><li><a class="nbinfo" href="/action/info/bhyve?action=info" rel="nofollow">Info</a></li><li><a class="nbattachments" href="/action/AttachFile/bhyve?action=AttachFile" rel="nofollow">Attachments</a></li><li>
+<form class="actionsmenu" method="GET" action="/bhyve">
+<div>
+    <label>More Actions:</label>
+    <select name="action"
+        onchange="if ((this.selectedIndex != 0) &&
+                      (this.options[this.selectedIndex].disabled == false)) {
+                this.form.submit();
+            }
+            this.selectedIndex = 0;">
+        <option value="raw">Raw Text</option>
+<option value="print">Print View</option>
+<option value="RenderAsDocbook">Render as Docbook</option>
+<option value="refresh">Delete Cache</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="SpellCheck">Check Spelling</option>
+<option value="LikePages">Like Pages</option>
+<option value="LocalSiteMap">Local Site Map</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="RenamePage" disabled class="disabled">Rename Page</option>
+<option value="DeletePage" disabled class="disabled">Delete Page</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="show" disabled class="disabled">Subscribe User</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="show" disabled class="disabled">Remove Spam</option>
+<option value="show" disabled class="disabled">Revert to this revision</option>
+<option value="PackagePages">Package Pages</option>
+<option value="SyncPages">Sync Pages</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="Load">Load</option>
+<option value="Save">Save</option>
+<option value="SlideShow">SlideShow</option>
+    </select>
+    <input type="submit" value="Do">
+    
+</div>
+<script type="text/javascript">
+<!--// Init menu
+actionsMenuInit('More Actions:');
+//-->
+</script>
+</form>
+</li></ul>
+
+<ul id="credits">
+<li><a href="http://moinmo.in/" title="This site uses the MoinMoin Wiki software.">MoinMoin Powered</a></li><li><a href="http://moinmo.in/Python" title="MoinMoin is written in Python.">Python Powered</a></li><li><a href="http://moinmo.in/GPL" title="MoinMoin is GPL licensed.">GPL licensed</a></li><li><a href="http://validator.w3.org/check?uri=referer" title="Click here to validate this page.">Valid HTML 4.01</a></li>
+</ul>
+
+
+</div>
+</body>
+</html>
+

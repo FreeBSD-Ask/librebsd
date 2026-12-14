@@ -1,0 +1,6 @@
+008-5 g5-b054：V68 4.6.4 T318 填充——免责改不了参与者的协议
+
+4.6.4 skeleton→filled（复用 ref 11487/10147，claim CL-RM-499878）。
+四层关系：学生-Google／组织-Google 有协议，项目-Google 与学生-项目无协议；声明替空层划底线。
+
+changelog 4104；台账 R149。V68 skeleton 344→343。

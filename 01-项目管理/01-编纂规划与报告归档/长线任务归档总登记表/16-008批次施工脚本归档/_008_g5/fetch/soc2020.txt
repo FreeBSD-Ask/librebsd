@@ -1,0 +1,16 @@
+= FreeBSD Summer of Code 2020 Projects =
+
+
+FreeBSD is pleased to participate in [[SummerOfCode2020|Summer of Code 2020]].
+This year we accepted 6 student proposals:
+
+||'''Student'''                 ||'''Proposal''' || '''Mentor(s)''' ||
+|| DenisSalopek || [[SummerOfCode2020Projects/NetFPGA_SUME_Driver|NetFPGA SUME FreeBSD device driver]] || MarkoZec and [[BjoernZeeb]]||
+|| AnkurKothiwal || [[SummerOfCode2020Projects/eBPFXDPHooks|eBPF XDP Hooks]] || [[Hiroki Sato]] and [[RyanStone]]||
+|| ShivankGarg || [[SummerOfCode2020Projects/AddAuditSupportToNFS|Add audit(4) support to NFS]] || AlanSomers||
+|| AhsanBarkati || [[SummerOfCode2020Projects/NetworkConfigurationLibraries|Network Configuration Libraries]] || KristofProvost and TomJones ||
+|| RitikaGupta || [[SummerOfCode2020Projects/KernelDumpRegressionTesting|Kernel Dump Regression Testing]] || MarkJohnston ||
+|| ShubhGupta || [[SummerOfCode2020Projects/CapsicumizationOfTheBaseSystem|Capsicumization of the base system]] || MariuszZaborski and MarkJohnston ||
+
+----
+CategoryGsoc

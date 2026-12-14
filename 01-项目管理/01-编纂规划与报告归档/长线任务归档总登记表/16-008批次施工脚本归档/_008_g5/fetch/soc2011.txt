@@ -1,0 +1,21 @@
+= FreeBSD Summer of Code 2011 Projects =
+FreeBSD is pleased to participate in [[SummerOfCode2011|Summer of Code 2011]]. This year, we had 17 student proposals accepted:
+
+||'''Student''' ||'''Proposal''' ||'''Mentor''' ||
+||AlanAlvarez||[[PbMacPolicyGSoC2011|Path-based file system MAC policy]]||PawelJakubDawidek||
+||CatalinNicutar||[[CatalinNicutar/TCPUTO|Implement TCP UTO]]||BjoernZeeb||
+||GáborKövesdán||[[GáborSoC2011|Replacing the old regex implementation]]||BrooksDavis||
+||GlebKurtsov||Change ino_t to 64-bit||MatthewFleming||
+||IlyaBakulin||[[SOC2011IlyaBakulin|Capsicum application adaptation and core libraries]]   ||BenLaurie||
+||IlyaPutsikau||[[SOC2011IlyaPutsikau|Finish porting FUSE to FreeBSD]]||HansPetterSelasky||
+||JakubKlama||[[SOC2011JakubKlama|FreeBSD/ARM port to NXP LPC32x0]]||AndrewTurner||
+||JoffreyLassignardie||[[JoffreyLassignardie/SoC2011|pkgng: Implementation of sub-commands to convert .rpm and .deb to pkgng package format]]||BaptisteDaroussin||
+||KazuyaGoda||Implement the RPS/RFS in FreeBSD||PhilipPaeps||
+||KulakovAnton||FreeBSD port of !NetworkManager||AndreyElsukov||
+||MateuszKocielski||[[ShmSoc2011|Testing temporal properties of FreeBSD with Temporally Enhanced Security Logic Assertions (TESLA)]]||RobertWatson||
+||OleksandrDudinskyi||[[Disk device error counters|Disk device error counters]]||AndriyGapon||
+||RudolfTomori||[[RudolfTomori/rudotSoC2011|(Re)implement the BFS scheduler in FreeBSD]]||IvanVoras||
+||TakuyaAsada||Multiqueue BPF support and other BPF features||GeorgeNevilleNeil||
+||WalterArtica||SMB (smbfs) infrastructure work||EdwardTomaszNapierala||
+||XingxingPan||Adding DWARF2 Call Frame Information||DmitryChagin||
+||ZhihaoYuan||Multibyte Encoding Support in Nvi||AlexanderLeidinger||

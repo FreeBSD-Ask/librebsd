@@ -1,0 +1,10 @@
+claim_id	evidence_id	source_id	locator_kind	quote_hash	source_hash	hash_match	diff_class	quote_len	criteria_ver	batch
+CL-15-127	EV-youtube:O0TQTzcJU48:1	SRC-youtube:O0TQTzcJU48	catalog_only	34291452d0e5f7a712b861e95d3547f47d8ee79057120064dfbe5851182b7f87			LOCATOR_GAP	14237	criteria_v0_20261206	008-7-t303-pilot-20261206
+CL-15-1447	EV-youtube:dsBtMXOlANQ:3	SRC-youtube:dsBtMXOlANQ	catalog_only	c079e9751e04a684852532056db0323b59a8503277ba5ec5485e6a703d158578			LOCATOR_GAP	336	criteria_v0_20261206	008-7-t303-pilot-20261206
+CL-15-147	EV-youtube:VrsF2b-GCNU:1	SRC-youtube:VrsF2b-GCNU	catalog_only	10cb219997ce020333dc5475488a9963039e4aa69c92f57600fd12c2701fc0cd			LOCATOR_GAP	8654	criteria_v0_20261206	008-7-t303-pilot-20261206
+CL-15-197	EV-youtube:05k2RcaOfjo:1	SRC-youtube:05k2RcaOfjo	catalog_only	e62140560acfb22d4a6f8ae2a4cc962478ab207842b5951514c5336fff723a1f			LOCATOR_GAP	3902	criteria_v0_20261206	008-7-t303-pilot-20261206
+CL-15-2247	EV-youtube:ziGeB8iRA0c:3	SRC-youtube:ziGeB8iRA0c	catalog_only	e2c9f829fc05ef8bcc812df7f5247ea6af5c2ac1924ed6e3a6882a3ee7a693f5			LOCATOR_GAP	317	criteria_v0_20261206	008-7-t303-pilot-20261206
+CL-15-2677	EV-youtube:NCEQj27A3XA:3	SRC-youtube:NCEQj27A3XA	catalog_only	7debec227e1db30c7fb1d5d8afa6eecf3b78056227c9358962b1776ef0ad21de			LOCATOR_GAP	244	criteria_v0_20261206	008-7-t303-pilot-20261206
+CL-15-3327	EV-youtube:uTWQckVHFg8:1	SRC-youtube:uTWQckVHFg8	catalog_only	49755eaab9139fd970075ab15798ddffd7175bae865b5c5570344c8c193091a0			LOCATOR_GAP	233	criteria_v0_20261206	008-7-t303-pilot-20261206
+CL-15-637	EV-youtube:iY44jPMvxog:1	SRC-youtube:iY44jPMvxog	catalog_only	58589d3f0146975800731481e4e703fc08f8846cfcc1b951ff21539865d6ca30			LOCATOR_GAP	30	criteria_v0_20261206	008-7-t303-pilot-20261206
+CL-15-687	EV-youtube:k9HDnNPg_XM:1	SRC-youtube:k9HDnNPg_XM	catalog_only	2974a88c36f0e0b852f88a6fcd5a912712f50cb5c809ab4f9e81068918f7553f			LOCATOR_GAP	188	criteria_v0_20261206	008-7-t303-pilot-20261206

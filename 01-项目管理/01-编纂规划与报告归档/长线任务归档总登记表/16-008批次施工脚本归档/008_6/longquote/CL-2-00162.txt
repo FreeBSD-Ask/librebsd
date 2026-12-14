@@ -1,0 +1,116 @@
+sense, too good. According to the state of the art, messages 
+encoded or signed with PGP are uncrackable and unforge- 
+able. 
+
+(Side note: RSA is patented in the US, and some people 
+think that Phil may have done something wrong in using a 
+patented algorithm in PGP. However, that issue is com¬ 
+pletely irrelevant to the rest of this article, and if you think 
+that it matters you may as well stop reading.) 
+
+This is Pretty Serious technology. It enables freedom fight¬ 
+ers in southeast Asia to communicate securely. It may also 
+allow terrorists in the US to communicate securely. The US 
+has laws, under which PGP is classed as a “munition” in the 
+same category as tanks and napalm, which prevent its 
+export from the US. It is worth noting that, in the same 
+sense a people in other countries can easily manufacture 
+tanks and napalm, any decent programmer could imple¬ 
+ment RSA encryption knowing only the published algo¬ 
+rithm. In fact, my own interest in this issue started in 1990 
+when I was doing exactly that in Sydney, Australia. 
+
+So what is the problem? 
+
+Somehow, PGP was illegally exported from the US, and it 
+was almost certainly without Phil Zimmermann’s knowl¬ 
+edge. Phil is currently engaged with a US Federal Grand 
+Jury considering his indictment. 
+
+Note that the indictment is not for actually exporting PGP 
+himself, which the government freely admits he did not do, 
+but for making it available in such a manner that it might 
+get exported by someone else! The government clearly 
+wishes to crush Phil and send a strong message about mak¬ 
+ing software available on networks, especially software 
+they don’t like, even if the author takes significant care to 
+discourage or prevent export. They wish to establish that 
+the author is responsible for potentially illegal acts commit¬ 
+ted by others even without his knowledge or control. 
+
+This is the issue that is important and of interest to USENIX 
+members. 
+
+Phil Zimmermann Legal 
+Defense Fund Appeal 
+
+[Note: This section was originally written by Hugh Miller 
+of Loyola University Chicago, but edited by me mostly to 
+give up-to-the minute information, so blame me for any 
+mistakes - Greg Rose,] 
+
+In November, 1976, Martin Heilman and Whitfield Diffie 
+announced their discovery of public-key cryptography by 
+beginning their paper with the sentence: “We stand today 
+on the brink of a revolution in cryptography.” 
+
+
+We stand today on the brink of an important battle in the 
+revolution they unleashed. Philip Zimmermann, who 
+encoded and released the most popular and successful pro¬ 
+gram to flow from that discovery, may be about to go to 
+court. 
+
+It has been over fourteen months now since Phil was first 
+informed that he was the subject of a grand jury investiga¬ 
+tion being mounted by the San Jose, CA, office of US Cus¬ 
+toms into the international distribution, over the Internet, of 
+the original version of the program. [On January 12th, 
+Phils legal team met for the first time with William Keane, 
+Assistant US Attorney for the Northern District of Califor¬ 
+nia, who is in charge of the grand jury investigation, in San 
+Jose. The aim of this meeting was, I believe, to try and get 
+the indictment proceedings stopped, but that failed, and the 
+grinding process continues. An indictment, if one is pursued 
+by the government after this meeting, could be handed down 
+shortly. - Greg Rose ] 
+
+If indicted, Phil would likely be charged with violating stat¬ 
+ute 22 USC 2778 of the US Code, “Control of arms exports 
+and imports.” This is the federal statute behind the regula¬ 
+tion known as ITAR, “International Traffic in Arms Regula¬ 
+tions,” 22 CFR 120.1 et seq. of the Code of Federal 
+Regulations. Specifically, the indictment would allege that 
+Phil violated 22 USC 2778 by exporting an item listed as a 
+“munition” in 22 CFR 120.1 et seq. without having a license 
+to do so. That item is cryptographic software - PGP. 
+
+At stake, of course, is far more than establishing whether 
+Phil violated federal law or not. The case presents signifi¬ 
+cant issues and will establish legal precedent, a fact known 
+to everyone involved. According to his lead counsel, Phil 
+Dubois, the US government hopes to establish the proposi¬ 
+tion that anyone having anything at all to do with an illegal 
+export - even someone like Phil, whose only involvement 
+was writing the program and making it available to US citi¬ 
+zens and who has no idea who actually exported it - has 
+committed a federal felony offense. 
+
+The government also hopes to establish the proposition that 
+posting a “munition” on a BBS or on the Internet is exporta¬ 
+tion. If the government wins its case, the judgment will have 
+a profound chilling effect on the US software industry, on 
+the free flow of information on the emerging global net¬ 
+works, and in particular upon the grassroots movement to 
+put effective cryptography in the hands of ordinary citizens. 
+The US government will, in effect, resurrect Checkpoint 
+Charlie - on the Information Superhighway. 
+
+We may not all know the price Phil has had to pay for his 
+courage and willingness to challenge the crypto status quo. 
+For years now Phil has been the point man in the ongoing 
+campaign for freely available effective cryptography for the 
+everyday computer user. The costs, personal and profes- 
+
+
+APRIL 1995 ;login\ 5

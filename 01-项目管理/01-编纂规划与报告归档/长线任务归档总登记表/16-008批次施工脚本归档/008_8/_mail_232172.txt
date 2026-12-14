@@ -1,0 +1,23 @@
+Greetings,
+
+I'm trying to try OpenBSD, which I have installed on wd1 (my
+primary slave).  The kernel boots, but eventually I get a message
+similar to:
+
+rootdev=0x0 rrootdev=0x300
+
+then tells me my root device is of zero size, and drops me into a
+debugger of some sort.
+
+How can I fix this?
+
+Thank you.
+
+-- 
+Adam C. Emerson                                 aemerson@atdot.org
+http://www.calvin.edu/~aemers19/
+"Why finish when you can start a new thing to half do?"
+                                      -- Murray Ogilvie
+
+
+
