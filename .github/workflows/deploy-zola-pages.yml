@@ -121,6 +121,22 @@ jobs:
           test -d public/pagefind
           du -sh public
 
+      # Pages 单站上限 1 GB。2026-12-14 本地全量实测 public/ 875 MB：
+      # 留 100 MB 余量即告警，达上限即失败，避免部署中途被平台拒绝。
+      - name: 部署体积警戒（Pages 上限 1 GB）
+        env:
+          SITE_DIR: ${{ runner.temp }}/site
+        run: |
+          BYTES=$(du -sb "$SITE_DIR/public" | cut -f1)
+          echo "public = $BYTES bytes"
+          if [ "$BYTES" -ge 1000000000 ]; then
+            echo "::error::public 已达 $BYTES 字节，超过 GitHub Pages 1 GB 上限"
+            exit 1
+          fi
+          if [ "$BYTES" -ge 900000000 ]; then
+            echo "::warning::public 已超 900 MB（$BYTES 字节），距 1 GB 上限不足 100 MB"
+          fi
+
       - name: 上传产物
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9  # v5
         with:

@@ -26,6 +26,6 @@
 ## 质量与例外
 
 - [x] Check 030 `cargo fmt --check`／`clippy -D warnings`／`test --workspace` 全绿。
-- [ ] Check 031 四层门禁（g1—g4）全绿。
-- [ ] Check 032 测试面例外有书面记录且不覆盖生产／部署面。
-- [ ] Check 033 本批提交说明列出所用门禁与结果。
+- [x] Check 031 四层门禁（g1—g4）全绿。
+- [x] Check 032 测试面例外有书面记录且不覆盖生产／部署面。
+- [x] Check 033 本批提交说明列出所用门禁与结果。

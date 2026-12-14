@@ -285,7 +285,7 @@ fn sha256_of(path: &Path) -> String {
             Err(_) => return String::new(),
         }
     }
-    format!("{:x}", h.finalize())
+    crate::hashhex::hex(h.finalize().as_ref())
 }
 
 /// Python `dump_tsv`：逐件台账（路径／目录标志／字节／sha256／族）。

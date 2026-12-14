@@ -376,7 +376,7 @@ fn sha_file(p: &Path) -> std::result::Result<String, String> {
     let data = fs::read(p).map_err(|e| format!("读取 {} 失败：{}", p.display(), e))?;
     let mut h = Sha256::new();
     h.update(&data);
-    Ok(format!("{:x}", h.finalize()))
+    Ok(crate::hashhex::hex(h.finalize().as_ref()))
 }
 
 fn id_parts(sid: &str) -> Option<Vec<&str>> {
@@ -643,12 +643,26 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
     let mut json_out: Option<PathBuf> = None;
     let mut selftest = false;
     let mut check = false;
+    let mut baseline: Option<PathBuf> = None;
+    let mut write_baseline: Option<PathBuf> = None;
     let mut i = 0;
     while i < args.len() {
         match args[i].as_str() {
             "--selftest" => selftest = true,
             "--json" => json = true,
             "--check" => check = true,
+            "--baseline" => {
+                i += 1;
+                if i < args.len() {
+                    baseline = Some(PathBuf::from(&args[i]));
+                }
+            }
+            "--write-baseline" => {
+                i += 1;
+                if i < args.len() {
+                    write_baseline = Some(PathBuf::from(&args[i]));
+                }
+            }
             "--root" => {
                 i += 1;
                 if i < args.len() {
@@ -673,13 +687,19 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
         None => abspath(root),
     };
     let mut collect: BTreeMap<String, Ind> = BTreeMap::new();
-    let rows = match run_gate(&root, Some(&mut collect)) {
+    let mut rows = match run_gate(&root, Some(&mut collect)) {
         Ok(r) => r,
         Err(e) => {
             println!("✗ 输入违约（表头／列数不合 schema）：{e}");
             return Ok(ExitCode::from(2));
         }
     };
+    if let Some(p) = &write_baseline {
+        write_baseline_file(p, &collect)?;
+    }
+    if let Some(p) = &baseline {
+        apply_baseline(&mut rows, &mut collect, p);
+    }
     let fails = rows.iter().filter(|c| c.ok == Tri::Fail).count();
     if json || json_out.is_some() {
         let doc = json_doc(&root, &rows, &collect);
@@ -706,6 +726,113 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
         ),
     );
     Ok(ExitCode::from(if fails == 0 { 0 } else { 1 }))
+}
+
+/// 基线可豁免项的稳定键：编号形态（`V…` 开头且无空白）。
+/// 注册表问题（`V76 未注册`、`第 N 行…`）不返回键，永不被基线豁免。
+fn baseline_key(item: &str) -> Option<String> {
+    let k = item.split('（').next().unwrap_or(item).trim();
+    if k.starts_with('V') && !k.chars().any(char::is_whitespace) {
+        Some(k.to_string())
+    } else {
+        None
+    }
+}
+
+/// 读基线 TSV：`判据<TAB>键`，`#` 注释。
+fn load_baseline(path: &Path) -> BTreeMap<String, BTreeSet<String>> {
+    let mut out: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
+    let Ok(text) = fs::read_to_string(path) else {
+        return out;
+    };
+    for line in text.lines() {
+        let line = line.trim();
+        if line.is_empty() || line.starts_with('#') {
+            continue;
+        }
+        if let Some((code, key)) = line.split_once('\t') {
+            out.entry(code.trim().to_string())
+                .or_default()
+                .insert(key.trim().to_string());
+        }
+    }
+    out
+}
+
+/// 写当前 B6／J1 存量基线（只收可豁免的编号形态项，排序去重）。
+fn write_baseline_file(path: &Path, collect: &BTreeMap<String, Ind>) -> Result<()> {
+    let mut lines: Vec<String> = Vec::new();
+    for code in ["B6", "J1"] {
+        if let Some(ind) = collect.get(code) {
+            let mut keys: Vec<String> = ind.items.iter().filter_map(|i| baseline_key(i)).collect();
+            keys.sort();
+            keys.dedup();
+            for k in keys {
+                lines.push(format!("{code}\t{k}"));
+            }
+        }
+    }
+    if let Some(parent) = path.parent() {
+        if !parent.as_os_str().is_empty() {
+            fs::create_dir_all(parent)?;
+        }
+    }
+    fs::write(
+        path,
+        format!(
+            "# 标题长度存量基线（第三十九件 B6／J1）：每行 `判据<TAB>条目键`；条目清偿后应删除对应行，过期项打印 WARN。\n{}\n",
+            lines.join("\n")
+        ),
+    )?;
+    println!("[baseline] 已写 {} 条 → {}", lines.len(), path.display());
+    Ok(())
+}
+
+/// 用基线豁免存量项：不在基线中的新问题仍判 FAIL；基线中已消失的项只 WARN（防腐烂但不阻断他线）。
+fn apply_baseline(rows: &mut [Check], collect: &mut BTreeMap<String, Ind>, path: &Path) {
+    let base = load_baseline(path);
+    for code in ["B6", "J1"] {
+        let (Some(ind), Some(reg)) = (collect.get_mut(code), base.get(code)) else {
+            continue;
+        };
+        let old_items = ind.items.clone();
+        let mut kept: Vec<String> = Vec::new();
+        let mut exempt = 0usize;
+        for it in &old_items {
+            match baseline_key(it) {
+                Some(k) if reg.contains(&k) => exempt += 1,
+                _ => kept.push(it.clone()),
+            }
+        }
+        for k in reg {
+            if !old_items
+                .iter()
+                .any(|i| baseline_key(i).as_ref() == Some(k))
+            {
+                println!("WARN [baseline] {code} 基线项已不再命中，应删除：{k}");
+            }
+        }
+        ind.ok = if kept.is_empty() {
+            Tri::Pass
+        } else {
+            Tri::Fail
+        };
+        ind.items = kept.clone();
+        ind.detail = format!(
+            "{} {} 处（基线豁免 {exempt}）：{}",
+            if code == "B6" { "越界" } else { "过短" },
+            kept.len(),
+            if kept.is_empty() {
+                "无".to_string()
+            } else {
+                join_cn(&head(&kept, 5))
+            }
+        );
+        if let Some(row) = rows.iter_mut().find(|r| r.code == code) {
+            row.ok = ind.ok;
+            row.detail = ind.detail.clone();
+        }
+    }
 }
 
 fn abspath(p: &Path) -> PathBuf {
@@ -2608,7 +2735,7 @@ fn run_gate(
                 continue;
             }
             let suffix = if r.j1 == "cap" { "" } else { " 未注册" };
-            bad_j1.push(format!("{}（{}{}）", sn, t, suffix));
+            bad_j1.push(format!("V{:02}-{}（{}{}）", vv, sn, t, suffix));
         }
     }
     let mut j1_detail = format!("过短 {} 处", bad_j1.len());

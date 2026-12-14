@@ -17,7 +17,7 @@ pub fn stem_for(name: &str, rel: &str, duplicated: bool) -> String {
     }
     let mut h = Sha256::new();
     h.update(rel.as_bytes());
-    let hex = format!("{:x}", h.finalize());
+    let hex = crate::hashhex::hex(h.finalize().as_ref());
     format!("{name}__{}", &hex[..8])
 }
 

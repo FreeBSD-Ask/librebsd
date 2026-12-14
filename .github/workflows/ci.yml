@@ -39,7 +39,7 @@ jobs:
       - name: 安装 Python 3.14
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
-          python-version: "3.14"
+          python-version: "3.15"
 
       # 第九件（页面资产层）解析 woff2 子集需 fontTools；woff2 编解码另需 brotli。
       # 版本钉定＝第九件本机验证通过的组合（4.62.1／1.2.0）：woff2 解析对版本敏感，
@@ -58,21 +58,21 @@ jobs:
       - name: 安装 Node 24
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
         with:
-          node-version: "24"
+          node-version: "26"
 
       # 第十件依赖安装通道＝bun add -g（2026-11-17 ykla 令禁 npm，见 流程规则/02
       # “JS 运行时与包管理器基线”；与 deploy-vitepress-pages.yml 同一 setup-bun 钉定 SHA）。
       # 版本号不在此复述为权威：唯一声明源＝01-规则/脚本与命令/markdownlint-version-baseline.txt，
       # 本行只是把该声明源的那一对版本装进 runner；升级须先改基线件再改本行，
-      # 否则第十件版本闸（exit 2）当场拦下。bun-version 与本机 1.4.4 对齐。
+      # 否则第十件版本闸（exit 2）当场拦下。bun-version 与本机 1.4.5 对齐。
       - name: 安装 bun（JS 运行时与包管理器基线）
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6  # v2
         with:
-          bun-version: '1.4.4'
+          bun-version: '1.4.5'
 
       - name: 安装 markdownlint-cli2（版本取 markdownlint-version-baseline.txt 钉定值）
         run: |
-          bun add -g markdownlint-cli2@0.24.1 markdownlint@0.42.1
+          bun add -g markdownlint-cli2@0.24.2 markdownlint@0.42.2
           markdownlint-cli2 --version
 
       # 任务 B 第一批（2026-12-03）：第十三件已由 `dbtool fixture-check` 承载，
@@ -113,7 +113,8 @@ jobs:
           "$DBTOOL" audit-page-assets
           "$DBTOOL" audit-server-contract
           "$DBTOOL" audit-page-version-bump
-          "$DBTOOL" audit-title-consistency --check
+          # 存量 B6／J1 由基线登记；新越界即 FAIL（基线过期只 WARN）。
+          "$DBTOOL" audit-title-consistency --check --baseline 05-卷册大纲/映射/title-design/length-baseline.tsv
           # 第四十一件（标题术语形态）已由 dbtool 子命令承载（2026-12-02 批 41 退役）
           "$DBTOOL" audit-title-term-forms
           # 2026-11-06（ADR-0020）四级新增：装配漂移自证／小节设计台账一致性（第三十八件，
@@ -217,7 +218,7 @@ jobs:
       - name: 安装 Python 3.14（供 unsafe 门禁）
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
-          python-version: "3.14"
+          python-version: "3.15"
 
       - name: 安装 Rust 工具链（runner 自带 rustup，不引浮动 action）
         run: |

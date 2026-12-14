@@ -4,7 +4,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 // Chromium 可执行路径解析（2026-10-04 立）：钉定修订版优先，环境更新后自动回落现存最高修订版。
 const __PW_DIR = 'C:/Users/ykla/AppData/Local/ms-playwright';
-const __PINNED = __PW_DIR + '/chromium-1200/chrome-win64/chrome.exe';
+const __PINNED = __PW_DIR + '/chromium-1254/chrome-win64/chrome.exe';
 const __CHROME_EXE = fs.existsSync(__PINNED) ? __PINNED
   : fs.readdirSync(__PW_DIR).filter(d => /^chromium-\d+$/.test(d))
       .sort((a, b) => Number(b.slice(9)) - Number(a.slice(9)))
@@ -17,7 +17,7 @@ import fs from 'node:fs';
  * 重构2026 目录页视觉回归套件（2026-09-11 固化，期三）
  * 用法：node tests/visual_regression.mjs
  * 环境：需本机 playwright（借道 @executeautomation/playwright-mcp-server 树内安装）
- *       与 ms-playwright chromium-1200；无头/有头由下方 HEADLESS 开关控制。
+ *       与 ms-playwright chromium-1254；无头/有头由下方 HEADLESS 开关控制。
  * 断言：17 项视觉几何 + 功能断言（TOC 跟随可见性、浮层、折叠、图谱、进度条、
  *       键盘、抽屉、SUMMARY 导出）。失败退出码 1，供 CI/本地“改后必跑”使用。
  * ========================================================================== */

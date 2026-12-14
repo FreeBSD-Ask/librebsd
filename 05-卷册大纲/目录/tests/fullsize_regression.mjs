@@ -3,7 +3,7 @@ import { chromium } from './_pw_loader.mjs';
 // Chromium 可执行路径解析（2026-10-04 立）：钉定修订版优先，环境更新后自动回落现存最高修订版。
 import fs from 'node:fs';
 const __PW_DIR = 'C:/Users/ykla/AppData/Local/ms-playwright';
-const __PINNED = __PW_DIR + '/chromium-1200/chrome-win64/chrome.exe';
+const __PINNED = __PW_DIR + '/chromium-1254/chrome-win64/chrome.exe';
 const __CHROME_EXE = fs.existsSync(__PINNED) ? __PINNED
   : fs.readdirSync(__PW_DIR).filter(d => /^chromium-\d+$/.test(d))
       .sort((a, b) => Number(b.slice(9)) - Number(a.slice(9)))

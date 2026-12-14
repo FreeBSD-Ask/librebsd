@@ -4,11 +4,11 @@ title: Rust 生产栈迁移（服务器与 Zola 站点生成器）
 recommendation: 01-项目管理/01-编纂规划与报告归档/009-Rust生产栈迁移建议书-20261214.md
 task_book: 01-项目管理/01-编纂规划与报告归档/009-Rust生产栈迁移建议书-20261214.md
 version: 1.0.0
-status: in-progress
+status: closed
 owner: ykla
 created: 2026-12-14
-updated: 2026-12-14
-revision: 2026-12-14 v1.0 立项：A（serve-index）＋B（build-zola）同时执行，逐字节对照验收
+updated: 2026-12-15
+revision: 2026-12-14 v1.0 立项：A（serve-index）＋B（build-zola）同时执行，逐字节对照验收；2026-12-15 v1.1 收口：A 第十一件 8/8、B 全量 23 456 文件逐字节全等、部署链去 bun，本地 Zola＋Pagefind 构建成功
 goals: [1, 2, 3, 4, 5, 6, 7]
 ---
 

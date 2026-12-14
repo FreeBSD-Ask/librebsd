@@ -194,7 +194,7 @@ pub(crate) fn sha256_of(path: &Path) -> Result<String> {
         }
         h.update(&buf[..n]);
     }
-    Ok(format!("{:x}", h.finalize()))
+    Ok(crate::hashhex::hex(h.finalize().as_ref()))
 }
 
 fn parquet_files(dir: &Path) -> Vec<PathBuf> {

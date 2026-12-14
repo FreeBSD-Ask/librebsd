@@ -221,7 +221,7 @@ fn scan(root: &Path) -> ScanOut {
             let joined = seg.join("\n");
             let mut h = Sha256::new();
             h.update(joined.as_bytes());
-            let hex = format!("{:x}", h.finalize());
+            let hex = crate::hashhex::hex(h.finalize().as_ref());
             hashed.push((i, aid.clone(), sec.clone(), hex, seg.len()));
         }
         type KeyVersions = Vec<((String, String), Vec<(usize, String, usize)>)>;

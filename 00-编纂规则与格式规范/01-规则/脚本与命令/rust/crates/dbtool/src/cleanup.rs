@@ -899,7 +899,7 @@ fn sha256_file(p: &Path) -> Result<String> {
     let bytes = fs::read(p)?;
     let mut h = Sha256::new();
     h.update(&bytes);
-    Ok(format!("{:x}", h.finalize()))
+    Ok(crate::hashhex::hex(h.finalize().as_ref()))
 }
 
 fn s9(tmp: &Path) -> Result<(String, bool, i64, bool, i64, bool)> {

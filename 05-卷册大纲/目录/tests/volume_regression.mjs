@@ -15,7 +15,7 @@ import { pathToFileURL } from 'node:url';
  * 仅在收口与结构批执行。
  * ========================================================================== */
 const __PW_DIR = 'C:/Users/ykla/AppData/Local/ms-playwright';
-const __PINNED = __PW_DIR + '/chromium-1200/chrome-win64/chrome.exe';
+const __PINNED = __PW_DIR + '/chromium-1254/chrome-win64/chrome.exe';
 const __CHROME_EXE = fs.existsSync(__PINNED) ? __PINNED
   : fs.readdirSync(__PW_DIR).filter(d => /^chromium-\d+$/.test(d))
       .sort((a, b) => Number(b.slice(9)) - Number(a.slice(9)))

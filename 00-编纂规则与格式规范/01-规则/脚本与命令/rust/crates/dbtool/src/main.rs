@@ -52,6 +52,7 @@ mod fixture_check;
 mod gate_registry;
 mod gc;
 mod guard_source_chars;
+mod hashhex;
 mod ingest_all;
 mod js_blockscope;
 mod json_text;

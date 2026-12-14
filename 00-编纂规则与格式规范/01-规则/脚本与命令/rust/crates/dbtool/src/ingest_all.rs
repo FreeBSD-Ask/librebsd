@@ -707,7 +707,7 @@ fn sha256_file(p: &Path) -> Result<String> {
         }
         h.update(&buf[..n]);
     }
-    Ok(format!("{:x}", h.finalize()))
+    Ok(crate::hashhex::hex(h.finalize().as_ref()))
 }
 
 fn next_id(db: &Path, table: &str) -> Result<i64> {

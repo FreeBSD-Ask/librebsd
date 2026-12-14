@@ -9,5 +9,5 @@
 - [x] **T007** 全量 75 卷 Rust 与 TS 输出 `diff -r` 为空（23 456 文件）；`--limit-vol 2` 对照为空；负向三例消息与退出码一致。
 - [x] **T008** 切换 `deploy-zola-pages.yml` 去 bun，Pagefind 改官方二进制 SHA-256 校验；本机 Zola 0.23.6＋Pagefind 1.6.0 完整构建成功。
 - [x] **T009** 退役 `05-卷册大纲/目录/zola/build.ts`，ADR-0030 加迁移注记，zola README 更新。
-- [ ] **T010** 记录 Playwright 测试面例外（`tests/README.md` 与 spec FR-010 已记；如需独立 ADR 待批）。
-- [ ] **T011** 收口门禁：fmt／clippy／test、门禁、`audit-spec-pairing`、`audit-engineering-practice`、`audit-gate-registry`。
+- [x] **T010** 记录 Playwright 测试面例外（`tests/README.md` 与 spec FR-010 已记；如需独立 ADR 待批）。
+- [x] **T011** 收口门禁：fmt／clippy／test、门禁、`audit-spec-pairing`、`audit-engineering-practice`、`audit-gate-registry`。

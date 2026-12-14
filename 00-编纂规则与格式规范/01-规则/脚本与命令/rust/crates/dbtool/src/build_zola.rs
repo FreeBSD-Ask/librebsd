@@ -677,14 +677,24 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8> {
     if !outline_path.is_file() {
         return fail(&format!("缺少 outline.txt：{}", outline_path.display()));
     }
-    let out = PathBuf::from(&out_dir);
-    let out_abs = std::path::absolute(&out).unwrap_or(out.clone());
+    let out_given = PathBuf::from(&out_dir);
+    let out_abs = std::path::absolute(&out_given).unwrap_or(out_given.clone());
     for p in [&repo_root, &outline_root, &catalog] {
         let p = std::path::absolute(p).unwrap_or(p.clone());
         if out_abs == p || out_abs.parent().is_none() {
             return fail(&format!("拒绝把输出目录设为 {}", out_abs.display()));
         }
     }
+    // --check：生成到临时目录，与 --out 现有内容逐文件比对，不写目标。
+    let check_only = args.iter().any(|a| a == "--check");
+    let out = if check_only {
+        let tmp =
+            std::env::temp_dir().join(format!("dbtool_build_zola_check_{}", std::process::id()));
+        let _ = fs::remove_dir_all(&tmp);
+        tmp
+    } else {
+        out_given.clone()
+    };
 
     let text = fs::read_to_string(&outline_path)
         .with_context(|| format!("读 outline.txt 失败：{}", outline_path.display()))?;
@@ -1191,6 +1201,26 @@ pagefind = true
         )]),
     )?;
 
+    if check_only {
+        let diffs = compare_dirs(&out, &out_given)?;
+        let _ = fs::remove_dir_all(&out);
+        if diffs.is_empty() {
+            println!(
+                "[outline2zola] --check：输出与 {} 一致",
+                out_given.display()
+            );
+            return Ok(0);
+        }
+        println!(
+            "[outline2zola] --check：与 {} 不一致 {} 处",
+            out_given.display(),
+            diffs.len()
+        );
+        for d in diffs.iter().take(50) {
+            println!("  {d}");
+        }
+        return Ok(1);
+    }
     println!("[outline2zola] 输出 {out_dir}");
     println!(
         "[outline2zola] {} 卷／{total_chs} 章／{total_secs} 节／{total_subs} 小节",
@@ -1198,6 +1228,56 @@ pagefind = true
     );
     println!("[outline2zola] base_url {base_url}");
     Ok(0)
+}
+
+fn snapshot(root: &Path) -> Result<HashMap<String, [u8; 32]>> {
+    use sha2::{Digest, Sha256};
+    let mut map: HashMap<String, [u8; 32]> = HashMap::new();
+    if !root.exists() {
+        return Ok(map);
+    }
+    let mut stack = vec![root.to_path_buf()];
+    while let Some(dir) = stack.pop() {
+        for e in fs::read_dir(&dir)? {
+            let e = e?;
+            let p = e.path();
+            let ft = e.file_type()?;
+            if ft.is_dir() {
+                stack.push(p);
+            } else if ft.is_file() {
+                let rel = p
+                    .strip_prefix(root)
+                    .unwrap_or(&p)
+                    .to_string_lossy()
+                    .replace('\\', "/");
+                let mut h = Sha256::new();
+                h.update(fs::read(&p)?);
+                map.insert(rel, h.finalize().into());
+            }
+        }
+    }
+    Ok(map)
+}
+
+/// 逐文件比对两棵树，返回差异描述（内容不同／仅一侧存在）。
+fn compare_dirs(a: &Path, b: &Path) -> Result<Vec<String>> {
+    let sa = snapshot(a)?;
+    let sb = snapshot(b)?;
+    let mut diffs = Vec::new();
+    for (k, v) in &sa {
+        match sb.get(k) {
+            Some(w) if w == v => {}
+            Some(_) => diffs.push(format!("内容不同：{k}")),
+            None => diffs.push(format!("仅在生成侧：{k}")),
+        }
+    }
+    for k in sb.keys() {
+        if !sa.contains_key(k) {
+            diffs.push(format!("仅在目标侧：{k}"));
+        }
+    }
+    diffs.sort();
+    Ok(diffs)
 }
 
 /// 相对路径（正斜杠分隔）。
