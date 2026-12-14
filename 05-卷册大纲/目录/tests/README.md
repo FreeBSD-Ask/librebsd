@@ -14,7 +14,8 @@ bun visual_regression.mjs --headless # 无头模式（静默回归，失败退�
 ## 前置
 
 - bun ≥ 1.4（2026-11-17 立“JS 运行时与包管理器基线”：禁止 npm，JS 一律 bun；见 `流程规则/02-脚本与执行安全.md`）；
-- 本机 playwright：`tests/node_modules/` 树内安装（`05-卷册大纲/目录/tests/node_modules/playwright`）；
+- **测试面例外（2026-12-14，009）**：Playwright 回归以 `.mjs` 运行，属**开发工具**，不属生产或部署路径；目录页生产服务器与部署生成器均为 Rust（`dbtool serve-index`／`dbtool build-zola`），见 `specs/009-rust-production-stack/`；
+- 本机 playwright：优先树内 `tests/node_modules/`，否则 `%APPDATA%\npm` 全局（本项目现实为 `@executeautomation/playwright-mcp-server/node_modules/playwright`；由 `_pw_loader.mjs` 按 Node 解析顺序动态定位）；
 - Chromium：钉定修订版 `C:/Users/ykla/AppData/Local/ms-playwright/chromium-1200/chrome-win64/chrome.exe`；**2026-10-04 起夹具内置解析器**——钉定路径存在则用之，否则自动回落至 `ms-playwright/` 下现存最高 `chromium-<rev>` 修订版（环境更新浏览器集后无须逐文件改路径）。
 
 页面与内容源路径自 2026-10-23 起由夹具自身位置推导（`import.meta.url`／`__file__` 向上求 `05-卷册大纲/目录` 与仓库根），迁移机器无须改；仍为机器固定值者仅 Playwright 安装路径与 Chromium 解析器常量 `__PW_DIR`／`__PINNED`，以及指向 `script/`、`review_logs/` 历史归档的引用（各件已就地注明“历史归档引用，勿改”）。
