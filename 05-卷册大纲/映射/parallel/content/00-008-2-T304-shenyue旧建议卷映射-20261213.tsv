@@ -1,0 +1,35 @@
+old_no	old_title	new_vol	confidence	basis
+01	自由与必然：从图灵机到 UNIX	1	high	卷名与 V01 同题
+02	UNIX 的物质基础	3	high	对应 V03 UNIX 的物质条件
+03	UNIX 软件工程、哲学与文化	5	high	对应 V05 UNIX 软件工程、哲学、叙事记忆
+04	UNIX 技术专题史	8	high	对应 V08 UNIX 技术专题史
+05	通往西部的帝国之路：从贝克莱到伯克利	9	high	卷名与 V09 同题
+06	BSD 伊始与早期发行（1974–1980）	12	high	对应 V12 BSD 伊始与早期发行
+07	从 4BSD 到 4.3BSD：CSRG 与 Berkeley UNIX（1980–1986）	13	high	对应 V13 CSRG 时代
+08	CSRG 后期发行、可移植性与源码独立化（1986–1991）	14	high	对应 V14
+09	BSD UNIX 文化与哲学（1974–1993）：共同文化的形成与分化前夜	29	high	对应 V29 BSD UNIX 文化、社会与哲学
+10	从 Net·2 到 4.4BSD：386BSD、法律危机与 CSRG 的终局（1992–1995）		unresolved	跨 V22／V23／V24／V25，不猜
+11	386BSD 与 BSD 大分裂：FreeBSD、NetBSD、OpenBSD 与 DragonFly 的形成（1992–2003）	27	high	对应 V27 BSD UNIX 大分裂
+12	BSD UNIX 技术专题史	31	high	对应 V31 BSD UNIX 技术专题史
+13	UNIX 的标准化与商业化：System V 阵营与 UNIX 战争		unresolved	跨 V19／V20，不猜
+14	从大教堂到集市：FreeBSD 操作系统的历史（1993–2026）	36	high	对应 V36
+15	FreeBSD 技术专题史（1993–2026）	37	high	对应 V37
+16	FreeBSD 文化、社会与哲学（1993–2026）	39	high	对应 V39
+17	可移植的执念：NetBSD 操作系统的历史（1993–2026）	40	high	对应 V40
+18	NetBSD 技术专题史（1993–2026）	41	high	对应 V41
+20	世界上最安全的操作系统：OpenBSD 的历史（1995–2026）	44	high	对应 V44
+21	OpenBSD 技术专题史（1995–2026）	45	high	对应 V45
+22	OpenBSD 文化与哲学（1995–2026）	47	high	对应 V47
+23	分叉、架构实验与持续演进：DragonFly BSD 的历史（2003–2026）	48	high	对应 V48
+24	DragonFly 技术专题史（2003–2026）	49	high	对应 V49
+27	macOS 历史：经过认证的 UNIX 发行版	58	high	对应 V58
+28	沉默的基石：BSD 技术的外溢、商业化与隐性遗产		unresolved	跨 V56／V71，不猜
+29	BSD 分支的安全工程：防线、漏洞与响应（1988–2026）	61	high	对应 V61
+30	BSD 许可证、法律与合规	59	high	对应 V59
+31	自由软件、开源运动与 BSD-Linux 关系史	63	high	对应 V63 BSD-Linux 关系史
+32	现代 BSD 分支的治理制度：项目治理、个人领导与基金会（1993–2026）	64	high	对应 V64
+33	BSD 社区的世界化与世界化的 BSD（1980s–2026）	66	high	对应 V66
+34	BSD 的传播载体与公众记忆	69	high	对应 V69
+35	BSD 软件作品史：从 Berkeley 软件传统到现代计算基础设施（1977–2026）	60	high	对应 V60
+36	BSD 分离聚合的六十年（1969–2026）	70	high	对应 V70
+37	BSD 史学史与方法（1993–2026）		unresolved	跨 V73／V74／V75，不猜
