@@ -179,8 +179,14 @@ fn selftest() -> Result<ExitCode> {
     };
     check("正例无问题", audit(ok).is_empty());
     let issues = audit(bad);
-    check("检出章号错位", issues.iter().any(|x| x.contains("章号错位")));
-    check("检出述评非章末", issues.iter().any(|x| x.contains("非章末")));
+    check(
+        "检出章号错位",
+        issues.iter().any(|x| x.contains("章号错位")),
+    );
+    check(
+        "检出述评非章末",
+        issues.iter().any(|x| x.contains("非章末")),
+    );
     check(
         "检出章号不连续",
         audit(gap).iter().any(|x| x.contains("非连续")),

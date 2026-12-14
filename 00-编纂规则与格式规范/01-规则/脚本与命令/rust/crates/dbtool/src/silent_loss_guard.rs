@@ -369,6 +369,40 @@ fn load_early(root: &Path, spec: &str) -> Result<String> {
     fs::read_to_string(&p).with_context(|| format!("读取失败：{}", p.display()))
 }
 
+fn selftest() -> Result<ExitCode> {
+    let mut fails = 0usize;
+    let mut check = |name: &str, cond: bool| {
+        if cond {
+            println!("  [PASS] {name}");
+        } else {
+            fails += 1;
+            println!("  [FAIL] {name}");
+        }
+    };
+    let early = r#"<h3>第 3 章 进程管理</h3><h3>跨卷关联图谱</h3><h3>第 4 章 A&amp;B</h3>"#;
+    check(
+        "早期 h3 提取＋UI 面板过滤＋去章前缀",
+        extract_chapter_titles_early(early) == vec!["进程管理".to_string(), "A&B".to_string()],
+    );
+    let out = "## 第 1 章 概述\n## 第 2 章 内核\n## 非章行\n";
+    check(
+        "现行源章标题提取",
+        extract_chapter_titles_outline(out) == vec!["概述".to_string(), "内核".to_string()],
+    );
+    check("去章前缀", strip_prefix("第 12 章 x") == "x");
+    check(
+        "核心词切分（≥2 字）",
+        core_words("第 1 章 进程管理：调度") == vec!["进程管理".to_string(), "调度".to_string()],
+    );
+    if fails == 0 {
+        println!("[PASS] silent-loss-guard selftest 全过");
+        Ok(ExitCode::from(0))
+    } else {
+        println!("[FAIL] silent-loss-guard selftest 失败 {fails} 项");
+        Ok(ExitCode::from(1))
+    }
+}
+
 pub fn run(root: &Path, argv: &[String]) -> Result<ExitCode> {
     let mut early = root
         .join("08-核查报告与多轮复核/重构2026/data/outline-t1-20261011.txt")
@@ -381,6 +415,7 @@ pub fn run(root: &Path, argv: &[String]) -> Result<ExitCode> {
     let mut i = 0;
     while i < argv.len() {
         match argv[i].as_str() {
+            "--selftest" => return selftest(),
             "--early" => {
                 i += 1;
                 early = argv.get(i).context("--early 缺参数值")?.clone();

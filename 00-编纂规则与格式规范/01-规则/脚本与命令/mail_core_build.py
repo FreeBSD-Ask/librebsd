@@ -5,8 +5,8 @@
   python mail_core_build.py --family netbsd|linux [--apply]
 纪律：默认 dry-run；--apply 前目标必须不存在（拒绝覆盖）；失败即停，不删源；
 写新库前由调用方跑 `dbtool audit guard` 与专项备份。
-FreeBSD 族装载后默认执行 year=100 确定性修正（`--no-date-fix` 可关，便于对照与排障）；
-NetBSD／Linux 分支不经过该步骤。
+FreeBSD 族装载后默认执行确定性年份修正（E6-F1 的 year=100 99 行 + E-6 G4 日期残余 A145/B1；
+`--no-date-fix` 可关，便于对照与排障）；NetBSD／Linux 分支不经过该步骤。
 merged 族（OpenBSD／DragonFly／other-bsd／usenet）的升级不走本链（E-3 另办）。
 """
 from __future__ import annotations
@@ -41,12 +41,18 @@ MESSAGE_COLS = [
 ]
 PARQUET_COLS = ["list_id", "shard_row_id"] + MESSAGE_COLS + ["source_repo"]
 
-# FreeBSD 族 year=100 确定性修正表（99 行）。id → (message_id, 修正年份；None 表示四列置 NULL)。
-# 数据来源：007-E-并行会话台账.md 的 E6-F1 行与 changelog id 3768（2026-12-03 处置终态），
-# 非本次臆造：99 行源邮件 Date 头为 SMI-8.6 千年虫写法（如 “Date: Sat, 1 Jan 100 ...”），
-# 以 Received／Message-Id／归档路径三源互证；93 行改年份（2000×87／2001×5／1998×1），
-# 6 行时钟冲突不可确证，date／date_local／year／month 置 NULL。
-# id 为 E6-F1 落库后的终态 core id（供核对）；重建时 core.id 由 row_number 重新分配，
+# FreeBSD 族确定性年份修正表。id → (message_id, 修正年份；None 表示四列置 NULL)。
+# 组 1——E6-F1 year=100（99 行）：来源 007-E-并行会话台账.md E6-F1 行与 changelog id 3768
+#   （2026-12-03 处置终态）。99 行源邮件 Date 头为 SMI-8.6 千年虫写法（如 “Date: Sat, 1 Jan 100 ...”），
+#   以 Received／Message-Id／归档路径三源互证；93 行改年份（2000×87／2001×5／1998×1），
+#   6 行时钟冲突不可确证，date／date_local／year／month 置 NULL。
+# 组 2——E-6 G4 日期残余（A 86 个 message_id、覆盖 145 core 行；B 1 行）：来源台账 §五 #11 与
+#   changelog 3777（2026-12-03 三档分析）。A 可确证：101×18→2001、102×124→2002、2047→1999、
+#   2096→1996、2098→1998（同一 message_id 跨 list 多行，故按 message_id 去重为 86 条、覆盖 145 行）；
+#   B 不可确证：id 382954（year 6598）置 NULL；C（110×9／1910／2036×2／2038×2）需人工，不在此表。
+#   修正口径与 E6-F1 一致：只替换 date／date_local 源串前 4 位年份（保留月日时分与时区偏移原文），
+#   即对源 UTC 串“只改年份”，非对本地墙钟平移。
+# id 为落库后的终态 core id（供核对）；重建时 core.id 由 row_number 重新分配，
 # 故执行时以 message_id（跨重建稳定）匹配，id 仅作登记与核对。
 FREEBSD_YEAR_FIX: dict[int, tuple[str, int | None]] = {
     37143: ("200001050016.LAA13384@peppermint.national.com.au", 2000),
@@ -148,32 +154,125 @@ FREEBSD_YEAR_FIX: dict[int, tuple[str, int | None]] = {
     2308295: ("200001131321.PAA09168@hifi.cris.net", 2000),
     2308444: ("200005031314.PAA02534@father.ludd.luth.se", 2000),
     2309226: ("MDAEMON-F200109141233.AA333065md50000038463@coveryourbases.com", 2001),
+    # ---- 组 2：E-6 G4 A 类（86 个 message_id，覆盖 145 core 行；id 取该 mid 最小 core id）----
+    154952: ("20010131045941.9423237B69F@hub.freebsd.org", 2001),  # year 101 x1
+    577311: ("200101012146.f01LkSN12741@ppp-207-193-3-100.kscymo.swbell.net", 2001),  # year 101 x1
+    1165512: ("20011125215436.E884F37B417@hub.freebsd.org", 2001),  # year 101 x3
+    1231472: ("200108271629.JAA17978@freeway.dcfinc.com", 2001),  # year 101 x1
+    2103838: ("200102050655.f156t6N15872@nanguo.chalmers.com.au", 2001),  # year 101 x1
+    2105806: ("200107080807.LAA04238@tecmina.com", 2001),  # year 101 x1
+    2171804: ("200103311049.FAA20431@easeway.com", 2001),  # year 101 x1
+    2184260: ("200102080141.SAA02394@freebie.dcfinc.com", 2001),  # year 101 x1
+    2255085: ("200102040224.f142OLH10469@nanguo.chalmers.com.au", 2001),  # year 101 x1
+    2255093: ("200102040623.f146N8m11098@nanguo.chalmers.com.au", 2001),  # year 101 x1
+    2255166: ("200102050552.f155q9K15647@nanguo.chalmers.com.au", 2001),  # year 101 x1
+    2255170: ("200102050616.f156GUa15736@nanguo.chalmers.com.au", 2001),  # year 101 x1
+    2255243: ("200102060450.f164o8F20612@nanguo.chalmers.com.au", 2001),  # year 101 x1
+    2256406: ("200103050812.f258CFp28916@nanguo.chalmers.com.au", 2001),  # year 101 x1
+    2257501: ("200104091816.UAA03404@flip.tenbit.pl", 2001),  # year 101 x1
+    2257505: ("200104091859.UAA06664@flip.tenbit.pl", 2001),  # year 101 x1
+    56366: ("018c58e25d1e$7522a4b0$2ad38ba7@fjfmwh", 2002),  # year 102 x4
+    121083: ("002e41b25c8d$8136a1a1$0cb05bc1@eqliec", 2002),  # year 102 x7
+    347618: ("033c13a64d0d$8475a6b5$4ae78ee2@rppbec", 2002),  # year 102 x1
+    347743: ("025c60c78c2e$6557c7a4$0ca44de7@jvomkr", 2002),  # year 102 x4
+    348060: ("001d06a63d1a$6732a1c3$3bb14cc3@ajlcqu", 2002),  # year 102 x2
+    348171: ("003c14e01a6d$8433c0b6$5ce46ee8@sajwau", 2002),  # year 102 x4
+    348209: ("020d75a56a0c$6575e4a8$7da06dd0@djtqvd", 2002),  # year 102 x1
+    349366: ("001c65d02c2e$8355c7b1$6cc86ac0@lxsonu", 2002),  # year 102 x4
+    350572: ("022d12e10e4e$2186a5e0$2be86ee2@fajbnw", 2002),  # year 102 x3
+    350907: ("012d12c10a8b$6354b1d1$8cd74ab4@lwfffg", 2002),  # year 102 x3
+    394267: ("010e12d16c8e$2868c4b4$1bc85de3@twoywg", 2002),  # year 102 x1
+    394537: ("007c64d36e1d$3257d7e6$3bb63cc2@wvqumw", 2002),  # year 102 x1
+    593132: ("025a16c08e3e$8157b8b4$4ec45ec4@hpatcr", 2002),  # year 102 x2
+    593231: ("035c66c03e3a$5655e8a7$2ee86ca4@ahjhrg", 2002),  # year 102 x6
+    593321: ("037a14e81b2d$1631e7d4$8ae01cd5@ahjpos", 2002),  # year 102 x1
+    593323: ("017d13e65c5e$6472c4e8$7ca03ac1@oukwtc", 2002),  # year 102 x1
+    594433: ("036b37a51d8d$4575b6a4$5ac77dc6@lngcgs", 2002),  # year 102 x1
+    594434: ("011c33e66c8a$5757c7c8$6ac72ad2@prtudn", 2002),  # year 102 x1
+    596607: ("001a37b61b1a$4536e3c7$3ce38ec4@snawaf", 2002),  # year 102 x6
+    690616: ("004c03a83e2a$2577e7a6$3cb63bc2@jwgqim", 2002),  # year 102 x2
+    690781: ("026c13c16b1d$3745a8e4$5ab42ad7@pmrlnp", 2002),  # year 102 x5
+    690865: ("007b60a72b7e$7661d2d7$2dd04aa3@kogmyt", 2002),  # year 102 x1
+    691177: ("017b32c34e4e$3472d2c5$7ec87eb8@xahcyt", 2002),  # year 102 x2
+    691199: ("028b14a21e4c$1654d1b7$3ad71da3@ebvayc", 2002),  # year 102 x1
+    691230: ("020b25a77c2e$8377e4b2$2aa24ae6@qfuspn", 2002),  # year 102 x1
+    691260: ("022c08b07b8a$3868c4b5$6ee32bc3@bxypih", 2002),  # year 102 x1
+    691592: ("017a31d08b1d$1656c4e5$3ec45da8@xgxckx", 2002),  # year 102 x1
+    691673: ("016c78b63d7c$3351c0e3$3ad08cb8@blwkfj", 2002),  # year 102 x1
+    692106: ("013e15c43c5e$4223d4a4$2ce25ed8@hbpacd", 2002),  # year 102 x1
+    692793: ("022b08d48e2d$8435a7d4$8de42ce3@lsmvln", 2002),  # year 102 x1
+    693236: ("037c80c36b1e$6685c4c3$1eb31bd0@kikqqf", 2002),  # year 102 x2
+    693637: ("022e06d55b4a$5226d5c4$7ed68eb8@dxbbea", 2002),  # year 102 x1
+    693803: ("026d47a56c0c$5433a8c6$5ec72ae8@bolabl", 2002),  # year 102 x1
+    778413: ("016e46b74d0a$7854a7d5$1cd36eb4@laadig", 2002),  # year 102 x1
+    864854: ("013a30b28e5a$7866c8c2$7ad47ec5@kkexxo", 2002),  # year 102 x2
+    864890: ("024b77c33d2d$3355c2c6$8ea52ba6@ubnbym", 2002),  # year 102 x6
+    865428: ("035e13e37c8a$4126d5c0$4ad65cc3@jvslbn", 2002),  # year 102 x2
+    865883: ("030d11e07d4d$3175d1e8$8dc77ea4@avpuxh", 2002),  # year 102 x1
+    866994: ("017a71d40e5d$7275c2d8$2ce68dc3@vckary", 2002),  # year 102 x2
+    1066521: ("033e21e03b4b$5183d7c5$7bd00cb8@xuurar", 2002),  # year 102 x1
+    1066606: ("20020708030555.FFPJ20782.out001.verizon.net@oemcomputer", 2002),  # year 102 x1
+    1066859: ("026b82b06a4c$4753e5a5$0cd78ec7@jvdytu", 2002),  # year 102 x1
+    1094041: ("027e11b23d4e$2636b3c4$7ab22ab5@nvqoga", 2002),  # year 102 x1
+    1100447: ("033b03a00d1a$6178b1e7$0ee27ec7@dtolip", 2002),  # year 102 x1
+    1100512: ("006e07a46c4a$7657b7d3$6ce41bc4@phwquv", 2002),  # year 102 x1
+    1195503: ("017c21b65c3c$2242b4e2$2bd27ea7@vbngci", 2002),  # year 102 x1
+    1349867: ("036c10c80a3a$7225b7b7$4bc60ec5@ktqqgo", 2002),  # year 102 x5
+    1350213: ("025c34b26e3a$5734d7c4$5cb48da7@ajjqnx", 2002),  # year 102 x5
+    2110024: ("023d35c37a0b$5782a4d5$4be48ce3@msgtna", 2002),  # year 102 x1
+    2110255: ("014c64b18c0d$7384a2b6$8dd15aa3@dhucey", 2002),  # year 102 x1
+    2141418: ("035d78d38c2e$2257c6d0$2cd25bd3@vodetn", 2002),  # year 102 x1
+    2178413: ("030b50e73e1d$8661d6b7$0cd83ec1@bvjfdh", 2002),  # year 102 x1
+    2180036: ("002b40d84a8a$1226d1b0$7cc17eb5@eljskc", 2002),  # year 102 x1
+    2208147: ("034a86b31d2d$2446e7d6$3ac78ee0@npekiy", 2002),  # year 102 x1
+    2273398: ("005a01d56b3a$6324e7a0$0ad05ba6@mxeipy", 2002),  # year 102 x1
+    2309886: ("021c25a23a8c$8544a7a2$8ae46ca8@amcjbn", 2002),  # year 102 x1
+    2309905: ("013e72a38a7c$5631a4e8$0cb34ad5@hthmpb", 2002),  # year 102 x1
+    2309944: ("027a43a70b3d$2786c6b1$7ee60ac8@pvlmxr", 2002),  # year 102 x1
+    2309948: ("037d10b37a6a$7141a6a1$1ed55cd3@jmxhcu", 2002),  # year 102 x1
+    2309980: ("008e32d68c7a$4431a3c2$3ce36ea1@ouysdq", 2002),  # year 102 x1
+    2310229: ("022c17e76b5e$3587d2c5$5bb65ab2@ttogpi", 2002),  # year 102 x1
+    2310326: ("001e54e63a4a$5221e1d7$2be30ba2@uvlpqe", 2002),  # year 102 x1
+    2310389: ("021c60e67e5c$2177c8a8$8bc01ed3@maqcoc", 2002),  # year 102 x1
+    2310413: ("003a82d80e3c$6144e5a2$1bc53ab2@ovcwfu", 2002),  # year 102 x1
+    2310494: ("021c18d10b6a$2431d5e4$6dd60ab7@syiksc", 2002),  # year 102 x1
+    2310590: ("011b84e63c2b$5457b0d7$3db38ba6@uegcdq", 2002),  # year 102 x1
+    2310609: ("018a83d35e0e$4531b0b7$7bc61cb0@vtxacs", 2002),  # year 102 x1
+    1156846: ("002b01f48928$0c6e2450$431818d8@gantry", 1999),  # year 2047 x1
+    2011335: ("199612071512.PAA14614@mail.agi.infase.es", 1996),  # year 2096 x1
+    2060823: ("199809081001.QAA04193@gus.orgus.ru", 1998),  # year 2098 x1
+    # ---- 组 2：E-6 G4 B 类（1 行，year 6598 不可确证 -> 四列 NULL）----
+    382954: ("00d915e2476e$bba014a0$ef64aad0@leviathan", None),
 }
+
+# 破损年份集合（仅当 message_id 命中本表且当前 year 属于此集合时才修正；保证幂等）。
+FREEBSD_BROKEN_YEARS = (100, 101, 102, 2047, 2096, 2098, 6598)
 
 
 def print_date_fix_plan() -> None:
     years: dict[int, int] = {}
     nulls: list[int] = []
-    for rid, (_mid, year) in FREEBSD_YEAR_FIX.items():
+    for _rid, (_mid, year) in FREEBSD_YEAR_FIX.items():
         if year is None:
-            nulls.append(rid)
+            nulls.append(_rid)
         else:
             years[year] = years.get(year, 0) + 1
-    detail = "／".join(f"→{y} {years[y]} 行" for y in sorted(years))
-    ids = sorted(FREEBSD_YEAR_FIX)
-    id_head = "、".join(str(i) for i in ids[:10])
+    mids = {mid for mid, _ in FREEBSD_YEAR_FIX.values()}
+    detail = "／".join(f"→{y} {years[y]} 条" for y in sorted(years))
     null_ids = "、".join(str(i) for i in sorted(nulls))
-    print(f"  [freebsd] year=100 修正（默认开启，--no-date-fix 关闭）：{len(FREEBSD_YEAR_FIX)} 行"
-          f" = 改年份 {sum(years.values())} 行（{detail}）＋置 NULL {len(nulls)} 行")
-    print(f"    id 摘要：{id_head} … 共 {len(ids)} 个；置 NULL id：{null_ids}")
+    print(f"  [freebsd] 日期修正（默认开启，--no-date-fix 关闭）：表 {len(FREEBSD_YEAR_FIX)} 条 / "
+          f"{len(mids)} 个 message_id = 改年份 {sum(years.values())} 条（{detail}）＋置 NULL {len(nulls)} 条")
+    print(f"    置 NULL id：{null_ids}")
 
 
 def freebsd_date_fix(con: duckdb.DuckDBPyConnection) -> dict[str, int]:
-    """FreeBSD 族 core 装载后的确定性修正：year=100 的 99 行（E6-F1／changelog 3768）。
+    """FreeBSD 族 core 装载后的确定性年份修正（E6-F1 year=100 99 行 + E-6 G4 A145/B1）。
 
-    只改年份：date／date_local 的年份前缀原位替换（保留月日时分秒与时区偏移），
-    year 写修正年份，month 不动；6 行不可确证者 date／date_local／year／month 置 NULL。
-    幂等：第二次调用时已无 year=100 待修行，直接返回零。非 99 行命中即停（失败即停）。
+    口径与 E6-F1 一致：只替换 date／date_local 源串前 4 位年份（保留月日时分与时区偏移原文），
+    year 写目标年份，month 不动；new_year 为 None 者 date／date_local／year／month 置 NULL。
+    按 message_id 匹配，且仅在当前 year ∈ FREEBSD_BROKEN_YEARS 时生效；二次调用 broken=0（幂等）。
+    后置不变量：无破损年份残留、非 NULL 目标 mid 全部行 year==目标、NULL 目标 mid 全部四列 NULL、
+    fixed+nulled==broken；任一不成立即停（失败即停）。
     """
     mid_year: dict[str, int | None] = {}
     for mid, year in FREEBSD_YEAR_FIX.values():
@@ -184,31 +283,46 @@ def freebsd_date_fix(con: duckdb.DuckDBPyConnection) -> dict[str, int]:
         "INSERT INTO _yfix VALUES (?, ?)",
         [(mid, "" if year is None else str(year)) for mid, year in mid_year.items()],
     )
+    broken_in = ",".join(str(y) for y in FREEBSD_BROKEN_YEARS)
     broken = con.execute(
-        "SELECT COUNT(*) FROM c.messages m JOIN _yfix v ON m.message_id = v.message_id"
-        " WHERE TRY_CAST(m.year AS INTEGER) = 100"
+        f"SELECT COUNT(*) FROM c.messages m JOIN _yfix v ON m.message_id = v.message_id"
+        f" WHERE TRY_CAST(m.year AS INTEGER) IN ({broken_in})"
     ).fetchone()[0]
     if broken == 0:
-        print("  [freebsd] year=100 修正：无待修行（已修正或本次重建未出现）")
+        print("  [freebsd] 日期修正：无待修行（已修正或本次重建未出现）")
         return {"planned": len(FREEBSD_YEAR_FIX), "broken": 0, "fixed": 0, "nulled": 0}
     fixed = con.execute(
-        "UPDATE c.messages AS m SET year = v.new_year,"
-        " date = CASE WHEN m.date IS NULL THEN NULL"
-        " ELSE regexp_replace(m.date, '^[0-9]{4}', v.new_year) END,"
-        " date_local = CASE WHEN m.date_local IS NULL THEN NULL"
-        " ELSE regexp_replace(m.date_local, '^[0-9]{4}', v.new_year) END"
-        " FROM _yfix v WHERE m.message_id = v.message_id AND v.new_year <> ''"
-        " AND TRY_CAST(m.year AS INTEGER) = 100"
+        f"UPDATE c.messages AS m SET year = v.new_year,"
+        f" date = CASE WHEN m.date IS NULL THEN NULL"
+        f" ELSE regexp_replace(m.date, '^[0-9]{{4}}', v.new_year) END,"
+        f" date_local = CASE WHEN m.date_local IS NULL THEN NULL"
+        f" ELSE regexp_replace(m.date_local, '^[0-9]{{4}}', v.new_year) END"
+        f" FROM _yfix v WHERE m.message_id = v.message_id AND v.new_year <> ''"
+        f" AND TRY_CAST(m.year AS INTEGER) IN ({broken_in})"
     ).fetchone()[0]
     nulled = con.execute(
-        "UPDATE c.messages AS m SET date = NULL, date_local = NULL, year = NULL, month = NULL"
-        " FROM _yfix v WHERE m.message_id = v.message_id AND v.new_year = ''"
-        " AND TRY_CAST(m.year AS INTEGER) = 100"
+        f"UPDATE c.messages AS m SET date = NULL, date_local = NULL, year = NULL, month = NULL"
+        f" FROM _yfix v WHERE m.message_id = v.message_id AND v.new_year = ''"
+        f" AND TRY_CAST(m.year AS INTEGER) IN ({broken_in})"
     ).fetchone()[0]
-    print(f"  [freebsd] year=100 修正：命中 {broken} 行 → 改年份 {fixed} 行、置 NULL {nulled} 行")
-    if (broken, fixed, nulled) != (99, 93, 6):
+    remaining = con.execute(
+        f"SELECT COUNT(*) FROM c.messages m JOIN _yfix v ON m.message_id = v.message_id"
+        f" WHERE TRY_CAST(m.year AS INTEGER) IN ({broken_in})"
+    ).fetchone()[0]
+    bad_fixed = con.execute(
+        f"SELECT COUNT(*) FROM c.messages m JOIN _yfix v ON m.message_id = v.message_id"
+        f" WHERE v.new_year <> '' AND CAST(m.year AS VARCHAR) IS DISTINCT FROM v.new_year"
+    ).fetchone()[0]
+    bad_null = con.execute(
+        f"SELECT COUNT(*) FROM c.messages m JOIN _yfix v ON m.message_id = v.message_id"
+        f" WHERE v.new_year = '' AND (m.year IS NOT NULL OR m.date IS NOT NULL"
+        f" OR m.date_local IS NOT NULL OR m.month IS NOT NULL)"
+    ).fetchone()[0]
+    print(f"  [freebsd] 日期修正：命中 {broken} 行 → 改年份 {fixed} 行、置 NULL {nulled} 行")
+    if remaining or bad_fixed or bad_null or (fixed + nulled) != broken:
         raise SystemExit(
-            f"[freebsd] year=100 修正行数不符（期望 99/93/6，实得 {broken}/{fixed}/{nulled}），拒绝继续"
+            f"[freebsd] 日期修正后置校验失败（remaining={remaining} bad_fixed={bad_fixed}"
+            f" bad_null={bad_null} fixed+nulled={fixed + nulled} broken={broken}），拒绝继续"
         )
     return {"planned": len(FREEBSD_YEAR_FIX), "broken": broken, "fixed": fixed, "nulled": nulled}
 

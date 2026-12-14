@@ -16,6 +16,7 @@ mod audit_engineering_practice;
 mod audit_folder_db_integrity;
 mod audit_index_structure;
 mod audit_keyword_index;
+mod audit_link_coverage;
 mod audit_mail2d_batch;
 mod audit_markdown_lint;
 mod audit_oaa_batch;
@@ -32,6 +33,7 @@ mod backup_outline;
 mod build_theme_index;
 mod cache;
 mod catalog;
+mod claim_link;
 mod cleanup;
 mod cli_io;
 mod contract;
@@ -43,6 +45,7 @@ mod duck;
 mod embed;
 mod evidence_labels;
 mod export_catalog;
+mod fill;
 mod fill_fulltext;
 mod fixture_check;
 mod gate_registry;
@@ -94,6 +97,7 @@ mod task_spec_binding;
 mod temp_residue;
 mod tool_registry;
 mod tri_structure_negtest;
+mod tuhs_wiki_crawl;
 mod verify_tuhs_wiki;
 mod verify_tuhs_wiki_sql;
 mod wal_clean;
@@ -294,6 +298,24 @@ enum Cmd {
         /// 落盘删除；缺省只报告
         #[arg(long)]
         apply: bool,
+    },
+    /// claim_evidence 链接表统一写入口与修库（audit／fill-id／dedup-id／add／selftest）
+    ClaimLink {
+        /// 子命令与其参数（原样透传：--db／--write／--json）
+        #[arg(allow_hyphen_values = true, num_args = 0..)]
+        args: Vec<String>,
+    },
+    /// 008 全组遗漏探测门禁：claim／evidence 已落而链接未落（L1—L3）
+    AuditLinkCoverage {
+        /// 子命令与其参数（原样透传：--db／--json／--list／--strict-evidence／--selftest）
+        #[arg(allow_hyphen_values = true, num_args = 0..)]
+        args: Vec<String>,
+    },
+    /// 008 批次数据统一写入引擎（T317 候选追加；数据外置 TSV）
+    Fill {
+        /// 子命令与其参数（原样透传：--data／--file／--batch／--write）
+        #[arg(allow_hyphen_values = true, num_args = 0..)]
+        args: Vec<String>,
     },
     /// 目录页数据层派生器（替代 export_catalog_data.py；persons／refs 段唯一写者）
     ExportCatalog {
@@ -928,6 +950,12 @@ enum Cmd {
         #[arg(allow_hyphen_values = true, num_args = 0..)]
         args: Vec<String>,
     },
+    /// TUHS Wiki 抓取器（替代 tuhs_wiki_crawl.py；完整抓取面移植中，当前 --selftest）
+    TuhsWikiCrawl {
+        /// 参数（原样透传）
+        #[arg(allow_hyphen_values = true, num_args = 0..)]
+        args: Vec<String>,
+    },
     /// 目录页服务器契约门禁（第十一件；替代 audit_server_contract.py；--port／--base／--selftest／--keep／--record）
     #[command(disable_help_flag = true)]
     AuditServerContract {
@@ -1196,6 +1224,9 @@ fn run(cli: Cli) -> Result<ExitCode> {
             }
             wal_clean::run(&a)
         }
+        Cmd::ClaimLink { args } => claim_link::run(&root, &args),
+        Cmd::AuditLinkCoverage { args } => audit_link_coverage::run(&root, &args),
+        Cmd::Fill { args } => fill::run(&root, &args),
         Cmd::ExportCatalog { check } => export_catalog::run(&root, check),
         Cmd::IngestAll {
             dry_run,
@@ -1838,6 +1869,7 @@ fn run(cli: Cli) -> Result<ExitCode> {
         Cmd::OutlineSelfcheck { args } => outline_selfcheck::run(&root, &args),
         Cmd::TriStructureNegtest { args } => tri_structure_negtest::run(&root, &args),
         Cmd::SyncChapterKeywords { args } => sync_chapter_keywords::run(&root, &args),
+        Cmd::TuhsWikiCrawl { args } => tuhs_wiki_crawl::run(&root, &args),
         Cmd::VerifyTuhsWikiSql { args } => verify_tuhs_wiki_sql::run(&root, &args),
         Cmd::VerifyTuhsWiki { args } => verify_tuhs_wiki::run(&root, &args),
         Cmd::OutlineRegistry { args } => outline_registry::run(&root, &args),

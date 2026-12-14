@@ -748,7 +748,23 @@ fn next_slot_path(base: &str, md5hex: &str) -> String {
 }
 
 fn atomic_copy(src: &str, dst: &str) {
-    let _ = fs::copy(Path::new(src), Path::new(dst));
+    // 对齐 Python `atomic_copy`：同目录临时件写入内容（mtime=当前时间）+ 原子替换，
+    // 故目的件 mtime 为「复制时刻」而非源件 mtime。`std::fs::copy` 在 Windows 上会
+    // 保留源 mtime（CopyFileEx 语义），会让 `at` 字段与 Python 不一致。
+    let data = match fs::read(src) {
+        Ok(d) => d,
+        Err(_) => return,
+    };
+    let dst_path = Path::new(dst);
+    let dir = dst_path.parent().unwrap_or_else(|| Path::new("."));
+    let uniq = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_nanos())
+        .unwrap_or(0);
+    let tmp = dir.join(format!(".rgs_tmp_{}_{}", std::process::id(), uniq));
+    if fs::write(&tmp, &data).is_ok() && fs::rename(&tmp, dst_path).is_err() {
+        let _ = fs::remove_file(&tmp);
+    }
 }
 
 // ---------------------------------------------------------------- 子命令
@@ -773,8 +789,7 @@ fn cmd_adopt(base_arg: Option<&str>, label: &str) -> Out {
     let dup = all_slots(&base).iter().any(|r| r.md5() == cur.md5());
     let dst = next_slot_path(&base, cur.md5());
     atomic_copy(&sp, &dst);
-    let mut row = row_for(&dst, label);
-    row.updated_at = row.updated_at.clone();
+    let row = row_for(&dst, label);
     let mut o = Out::ok();
     let mut obj = match row.to_json() {
         J::Obj(p) => p,

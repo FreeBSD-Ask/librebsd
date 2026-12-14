@@ -99,7 +99,7 @@ def build_corpus():
         docs.append(("fulltext_summary", rid, rid, (sm or "") + " " + (kw or "")))
     for rid, ti, au, yr in con.execute(
             'SELECT id, title, author, year FROM "references"').fetchall():
-        docs.append(("ref_title", rid, rid, " ".join([ti or "", au or "", yr or ""])))
+        docs.append(("ref_title", rid, rid, " ".join([ti or "", au or "", "" if yr is None else str(yr)])))
     con.close()
     con = duckdb.connect(DBT, read_only=True)
     for did, dt, kw in con.execute(

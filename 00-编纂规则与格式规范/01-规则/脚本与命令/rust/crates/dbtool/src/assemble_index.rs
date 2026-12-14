@@ -145,6 +145,19 @@ fn html_escape(t: &str) -> String {
     s
 }
 
+/// 按字节上限截断但落在 UTF-8 字符边界（错误消息用）。
+/// 直接 `&s[..n]` 遇中文会在字符中间切开而 panic。
+fn clip(s: &str, max: usize) -> &str {
+    if s.len() <= max {
+        return s;
+    }
+    let mut end = max;
+    while end > 0 && !s.is_char_boundary(end) {
+        end -= 1;
+    }
+    &s[..end]
+}
+
 fn cn_digit(c: char) -> Option<i32> {
     match c {
         '零' => Some(0),
@@ -221,7 +234,7 @@ fn split_note(rest: &str, ln: usize, kind: &str) -> Result<(String, Option<Strin
                 "outline.txt 第 {} 行：{}前置注文缺第二 @@ 定界符：{}",
                 ln,
                 kind,
-                &rest[..rest.len().min(60)]
+                clip(rest, 60)
             )),
         }
     } else if let Some(i) = rest.find("@@") {
@@ -252,7 +265,7 @@ fn parse_outline(text: &str) -> Result<Vec<Vol>, String> {
                 format!(
                     "outline.txt 第 {} 行：卷题无法解析真实卷号：{}",
                     ln,
-                    &title[..title.len().min(40)]
+                    clip(&title, 40)
                 )
             })?;
             vols.push(Vol {
@@ -270,7 +283,7 @@ fn parse_outline(text: &str) -> Result<Vec<Vol>, String> {
                 return Err(format!(
                     "outline.txt 第 {} 行：卷题之前出现内容：{}",
                     ln,
-                    &line[..line.len().min(40)]
+                    clip(line, 40)
                 ));
             }
         };
@@ -297,7 +310,7 @@ fn parse_outline(text: &str) -> Result<Vec<Vol>, String> {
                 format!(
                     "outline.txt 第 {} 行：章题无法解析真实章号：{}",
                     ln,
-                    &title[..title.len().min(40)]
+                    clip(&title, 40)
                 )
             })?;
             cur.chapters.push(Ch {
@@ -313,7 +326,7 @@ fn parse_outline(text: &str) -> Result<Vec<Vol>, String> {
                 format!(
                     "outline.txt 第 {} 行：节行缺少「节号 空格」前缀：{}",
                     ln,
-                    &body[..body.len().min(40)]
+                    clip(body, 40)
                 )
             })?;
             let num = ms[1].to_string();
@@ -337,7 +350,7 @@ fn parse_outline(text: &str) -> Result<Vec<Vol>, String> {
                 format!(
                     "outline.txt 第 {} 行：小节行缺少「小节号 空格」前缀：{}",
                     ln,
-                    &body[..body.len().min(40)]
+                    clip(body, 40)
                 )
             })?;
             let num = ms[1].to_string();
@@ -349,7 +362,7 @@ fn parse_outline(text: &str) -> Result<Vec<Vol>, String> {
                     format!(
                         "outline.txt 第 {} 行：小节行之前无宿主节：{}",
                         ln,
-                        &line[..line.len().min(50)]
+                        clip(line, 50)
                     )
                 })?;
             if !num.starts_with(&format!("{}.", sec.num)) {
@@ -381,7 +394,7 @@ fn parse_outline(text: &str) -> Result<Vec<Vol>, String> {
         return Err(format!(
             "outline.txt 第 {} 行：无法识别的行：{}",
             ln,
-            &line[..line.len().min(50)]
+            clip(line, 50)
         ));
     }
     Ok(vols)
@@ -408,7 +421,7 @@ fn esc(t: &str) -> Result<String, String> {
     if out.contains('⟦') || out.contains('⟧') {
         return Err(format!(
             "语言标记形制非法（未配对／嵌套／空文本／语言码不符）：{}",
-            &t[..t.len().min(80)]
+            clip(t, 80)
         ));
     }
     Ok(out)
@@ -423,7 +436,7 @@ fn plain(t: &str) -> Result<String, String> {
     if s.contains('⟦') || s.contains('⟧') {
         return Err(format!(
             "语言标记形制非法（未配对／嵌套／空文本／语言码不符）：{}",
-            &t[..t.len().min(80)]
+            clip(t, 80)
         ));
     }
     Ok(s)
@@ -916,8 +929,8 @@ fn cmd_check(paths: &Paths) -> Result<u8, String> {
             println!(
                 "  首差 行 {}：\n    磁盘 {:?}\n    装配 {:?}",
                 i + 1,
-                &x[..x.len().min(110)],
-                &y[..y.len().min(110)]
+                clip(x, 110),
+                clip(y, 110)
             );
             shown += 1;
             if shown >= 3 {
