@@ -36,6 +36,8 @@ fn head_map(s: &str) -> Option<&'static str> {
         "web_archive" => "网页存档",
         "reference_book" => "工具书记载",
         "talk_interview" => "事后追述",
+        // 公开邮件列表／新闻组帖的网页存档件，归入「网页存档」抬头（2026-12-15 ykla 扩充）。
+        "newsgroup-post" | "mail_usenet" | "mailing_list" => "网页存档",
         _ => return None,
     })
 }
@@ -420,7 +422,10 @@ fn walk_md_inner(dir: &Path, out: &mut Vec<PathBuf>) -> Result<()> {
 /// 2026-12-14 修正：原实现 `or_insert` 只保留首行，导致多源 claim（一个 claim 连多条
 /// evidence／多个 raw_source）恒被判「source_id 应为首行」「抬头 ≠ 表定」。现保留全部行，
 /// 由调用方按「任一行匹配即通过」判定。首行仍用于 claim 级字段（status／level）。
-fn query_claims(db: &Path, cids: &[String]) -> HashMap<String, Vec<HashMap<String, Option<String>>>> {
+fn query_claims(
+    db: &Path,
+    cids: &[String],
+) -> HashMap<String, Vec<HashMap<String, Option<String>>>> {
     let mut out: HashMap<String, Vec<HashMap<String, Option<String>>>> = HashMap::new();
     if cids.is_empty() {
         return out;
@@ -938,7 +943,8 @@ fn check(outline: &Path, claim_db: &Path, ref_db: &Path, vol: Option<&str>) -> V
                 &mut f,
             ),
             Some(c) => {
-                let rows: &[HashMap<String, Option<String>>] = rows_opt.map(|v| v.as_slice()).unwrap_or(&[]);
+                let rows: &[HashMap<String, Option<String>>] =
+                    rows_opt.map(|v| v.as_slice()).unwrap_or(&[]);
                 let status_opt = c.get("status").cloned().flatten();
                 if status_opt.is_none() {
                     add(
