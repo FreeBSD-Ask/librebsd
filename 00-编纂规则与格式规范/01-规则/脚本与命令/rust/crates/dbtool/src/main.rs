@@ -85,6 +85,7 @@ mod rule_modality;
 mod run_gate_matrix;
 mod scan_invisible;
 mod sequence_continuity;
+mod serve_index;
 mod sidecar_backup;
 mod silent_loss_guard;
 mod spec_pairing;
@@ -656,6 +657,27 @@ enum Cmd {
         #[arg(long)]
         file: Option<String>,
         /// 跑内置自检夹具（正负例）
+        #[arg(long)]
+        selftest: bool,
+    },
+    /// 目录页服务器（生产入口；替代 serve_refactor2026.py；--root／--port／--bind／--pidfile／--no-pidfile／--selftest）
+    ServeIndex {
+        /// docroot（本地参数遮蔽全局 --root，保持原脚本 CLI 语义）；缺省 05-卷册大纲/目录
+        #[arg(long)]
+        root: Option<PathBuf>,
+        /// 监听端口
+        #[arg(long, default_value_t = 8090)]
+        port: u16,
+        /// 监听地址；局域网用 0.0.0.0，本机用 127.0.0.1
+        #[arg(long, default_value = "0.0.0.0")]
+        bind: String,
+        /// PID 文件路径；缺省 %LOCALAPPDATA%\senseindex\serve_refactor2026_<port>.pid
+        #[arg(long, default_value = "")]
+        pidfile: String,
+        /// 不写 PID 文件
+        #[arg(long)]
+        no_pidfile: bool,
+        /// 跑内置自检夹具
         #[arg(long)]
         selftest: bool,
     },
@@ -1865,6 +1887,22 @@ fn run(cli: Cli) -> Result<ExitCode> {
         Cmd::AuditIndexStructure { args } => audit_index_structure::run(&root, &args),
         Cmd::AuditPageAssets { args } => audit_page_assets::run(&root, &args),
         Cmd::AuditServerContract { args } => audit_server_contract::run(&root, &args),
+        Cmd::ServeIndex {
+            root: sroot,
+            port,
+            bind,
+            pidfile,
+            no_pidfile,
+            selftest,
+        } => serve_index::run(&serve_index::Args {
+            root: sroot,
+            port,
+            bind,
+            pidfile,
+            no_pidfile,
+            selftest,
+        })
+        .map(ExitCode::from),
         Cmd::MergeSubsections { args } => merge_subsections::run(&root, &args),
         Cmd::OutlineSelfcheck { args } => outline_selfcheck::run(&root, &args),
         Cmd::TriStructureNegtest { args } => tri_structure_negtest::run(&root, &args),

@@ -31,7 +31,7 @@ use anyhow::Result;
 use std::io::{Read, Write};
 use std::net::{TcpStream, ToSocketAddrs};
 use std::path::{Path, PathBuf};
-use std::process::{Command, ExitCode, Stdio};
+use std::process::ExitCode;
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 use crate::cli_io::{dispatch, flush};
@@ -782,7 +782,7 @@ fn run_contract(port: u16, ctx: &Ctx) -> Vec<Row> {
     });
 
     // H 新鲜度
-    out.push(check_freshness(&ctx.server));
+    out.push(check_freshness());
     out
 }
 
@@ -800,7 +800,7 @@ fn parse_http_date(s: &str) -> Option<i64> {
     Some(naive.and_utc().timestamp())
 }
 
-fn check_freshness(server: &Path) -> Row {
+fn check_freshness() -> Row {
     let name = "新鲜度：改写后立刻生效（压缩缓存不得陈旧）";
     let timeout = Duration::from_secs(TIMEOUT);
     let port = match free_port() {
@@ -825,29 +825,15 @@ fn check_freshness(server: &Path) -> Row {
     let _ = std::fs::create_dir_all(&assets);
     let _ = std::fs::write(assets.join("favicon.ico"), [0u8]);
 
-    let child = Command::new(python_exe())
-        .arg(server)
-        .arg("--root")
-        .arg(&root)
-        .arg("--bind")
-        .arg(HOST)
-        .arg("--port")
-        .arg(port.to_string())
-        .arg("--no-pidfile")
-        .stdout(Stdio::null())
-        .stderr(Stdio::null())
-        .spawn();
-    let mut child = match child {
-        Ok(c) => c,
-        Err(_) => {
-            return Row {
-                code: "H",
-                name,
-                ok: false,
-                detail: "临时实例未就绪".to_string(),
-            };
-        }
-    };
+    // 进程内起服务器：不派生任何子进程，也就没有命令注入面。
+    if !crate::serve_index::spawn_server_on(HOST, port, root.clone()) {
+        return Row {
+            code: "H",
+            name,
+            ok: false,
+            detail: "临时实例未就绪".to_string(),
+        };
+    }
 
     let result = (|| -> Row {
         if !wait_ready(port) {
@@ -903,8 +889,6 @@ fn check_freshness(server: &Path) -> Row {
         }
     })();
 
-    let _ = child.kill();
-    let _ = child.wait();
     let _ = std::fs::remove_dir_all(&root);
     result
 }
@@ -1189,11 +1173,8 @@ fn parse(args: &[String]) -> Parse {
 fn paths(root: &Path) -> (PathBuf, PathBuf) {
     let base = root.join("05-卷册大纲").join("目录");
     let index = base.join("index.html");
-    let server = root
-        .join("00-编纂规则与格式规范")
-        .join("01-规则")
-        .join("脚本与命令")
-        .join("serve_refactor2026.py");
+    // 服务器即本二进制（009 起 Rust 化）：第十一件以 `dbtool serve-index` 起被测实例。
+    let server = std::env::current_exe().unwrap_or_else(|_| PathBuf::from("dbtool"));
     (server, index)
 }
 
@@ -1202,6 +1183,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
         Ok(o) => o,
         Err(code) => return Ok(code),
     };
+    let _ = opts.keep; // 兼容旧 CLI；进程内实现已无子进程可留。
 
     if opts.selftest {
         return Ok(cmd_selftest(root));
@@ -1252,42 +1234,31 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
     let title = format!("服务器契约门禁（第十一件）：{}:{}", HOST, port);
 
     let (server, _idx) = paths(root);
-    let mut child = Command::new(python_exe())
-        .arg(&server)
-        .arg("--bind")
-        .arg(HOST)
-        .arg("--port")
-        .arg(port.to_string())
-        .arg("--no-pidfile")
-        .stdout(Stdio::null())
-        .stderr(Stdio::piped())
-        .spawn()?;
+    let docroot = index.parent().unwrap_or(Path::new(".")).to_path_buf();
+    // 进程内起服务器：不派生任何子进程，也就没有命令注入面。
+    // --keep 仍被接受以兼容旧 CLI，但已无子进程可留。
+    if !crate::serve_index::spawn_server_on(HOST, port, docroot) {
+        flush(
+            "",
+            &format!("服务器未就绪（port={}）：无法绑定端口\n", port),
+        );
+        return Ok(ExitCode::from(2));
+    }
 
     let ctx = Ctx {
         index: index.clone(),
-        server: server.clone(),
+        server,
     };
     let rows;
     let rep;
     {
         if !wait_ready(port) {
-            // 先杀后读：服务器进程仍活着时 read_to_string 会等 stderr EOF 而永久阻塞。
-            let _ = child.kill();
-            let _ = child.wait();
-            let mut err = String::new();
-            if let Some(se) = child.stderr.as_mut() {
-                let _ = se.read_to_string(&mut err);
-            }
-            flush("", &format!("服务器未就绪（port={}）：\n{}\n", port, err));
+            flush("", &format!("服务器未就绪（port={}）\n", port));
             return Ok(ExitCode::from(2));
         }
         rows = run_contract(port, &ctx);
         let (fails, r) = report(&rows, &title);
         rep = (fails, r);
-    }
-    if !opts.keep {
-        let _ = child.kill();
-        let _ = child.wait();
     }
     let (fails, r) = rep;
     let mut out = r;
@@ -1401,31 +1372,8 @@ fn write_record(path: &str, rows: &[Row], title: &str, exit_code: i32, ctx: &Ctx
     }
 }
 
-fn python_exe() -> String {
-    for cand in ["python", "python3", "py"] {
-        if which(cand).is_some() {
-            // 必须返回绝对路径：裸名会让 Windows 先搜当前目录（CWE-426）。
-            return exe_resolve::resolve(cand).to_string_lossy().into_owned();
-        }
-    }
-    exe_resolve::resolve("python")
-        .to_string_lossy()
-        .into_owned()
-}
-
-fn which(name: &str) -> Option<PathBuf> {
-    let paths = std::env::var_os("PATH")?;
-    for dir in std::env::split_paths(&paths) {
-        let p = dir.join(name);
-        if p.is_file() {
-            return Some(p);
-        }
-    }
-    None
-}
-
 fn cmd_selftest(root: &Path) -> ExitCode {
-    let (server, _) = paths(root); // 取真实 serve_refactor2026.py（H 项自起临时实例用）；下方 root 会被缺陷服务器临时目录遮蔽
+    let (server, _) = paths(root); // 取真实服务器二进制（H 项自起临时实例用）；下方 root 会被缺陷服务器临时目录遮蔽
     let port = match free_port() {
         Some(p) => p,
         None => {
