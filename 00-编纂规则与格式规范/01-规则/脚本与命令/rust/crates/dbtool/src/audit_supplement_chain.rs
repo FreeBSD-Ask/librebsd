@@ -369,7 +369,9 @@ fn scan_blocks(root: &Path, outline: &Path) -> (Vec<Block>, Vec<String>) {
                     }
                 }
                 blocks.push(row);
-            } else if trimmed.contains("<!-- DOC_MINE") {
+            } else if trimmed.starts_with("<!--") && trimmed.contains("DOC_MINE") {
+                // 只把「看起来是锚点」的行（以 <!-- 开头）判为锚形不合规；
+                // 正文里讲解格式的提及（如 README 的行内代码）不算，避免误报。
                 bad.push(format!(
                     "{}:{}: 锚形不合规 {}",
                     rel(root, &p),
