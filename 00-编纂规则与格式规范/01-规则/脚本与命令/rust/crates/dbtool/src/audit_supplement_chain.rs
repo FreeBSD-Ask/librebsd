@@ -415,8 +415,13 @@ fn walk_md_inner(dir: &Path, out: &mut Vec<PathBuf>) -> Result<()> {
 
 // ── DB 查询（DuckDB CLI，read-only） ──────────────────────────────────────────
 
-fn query_claims(db: &Path, cids: &[String]) -> HashMap<String, HashMap<String, Option<String>>> {
-    let mut out = HashMap::new();
+/// 每个 claim 的全部 joined raw_source 行（按 source_id 排序）。
+///
+/// 2026-12-14 修正：原实现 `or_insert` 只保留首行，导致多源 claim（一个 claim 连多条
+/// evidence／多个 raw_source）恒被判「source_id 应为首行」「抬头 ≠ 表定」。现保留全部行，
+/// 由调用方按「任一行匹配即通过」判定。首行仍用于 claim 级字段（status／level）。
+fn query_claims(db: &Path, cids: &[String]) -> HashMap<String, Vec<HashMap<String, Option<String>>>> {
+    let mut out: HashMap<String, Vec<HashMap<String, Option<String>>>> = HashMap::new();
     if cids.is_empty() {
         return out;
     }
@@ -469,7 +474,7 @@ fn query_claims(db: &Path, cids: &[String]) -> HashMap<String, HashMap<String, O
                     .to_string(),
                 ),
             );
-            out.entry(gid).or_insert(m);
+            out.entry(gid).or_default().push(m);
         }
     }
     out
@@ -920,8 +925,8 @@ fn check(outline: &Path, claim_db: &Path, ref_db: &Path, vol: Option<&str>) -> V
             );
             continue;
         }
-        let c = claims.get(&b.cid.clone().unwrap_or_default());
-        match c {
+        let rows_opt = claims.get(&b.cid.clone().unwrap_or_default());
+        match rows_opt.and_then(|v| v.first()) {
             None => add(
                 "D2",
                 "FAIL",
@@ -933,6 +938,7 @@ fn check(outline: &Path, claim_db: &Path, ref_db: &Path, vol: Option<&str>) -> V
                 &mut f,
             ),
             Some(c) => {
+                let rows: &[HashMap<String, Option<String>>] = rows_opt.map(|v| v.as_slice()).unwrap_or(&[]);
                 let status_opt = c.get("status").cloned().flatten();
                 if status_opt.is_none() {
                     add(
@@ -976,28 +982,35 @@ fn check(outline: &Path, claim_db: &Path, ref_db: &Path, vol: Option<&str>) -> V
                         &mut f,
                     );
                 }
-                let stype = c.get("source_type").cloned().flatten();
-                match head_map(stype.as_deref().unwrap_or("")) {
-                    None => add(
+                // source_type → 抬头：多源 claim 下任一行映射到块头抬头即通过。
+                let stypes: Vec<Option<String>> = rows
+                    .iter()
+                    .map(|r| r.get("source_type").cloned().flatten())
+                    .collect();
+                let mapped: Vec<&str> = stypes
+                    .iter()
+                    .filter_map(|s| head_map(s.as_deref().unwrap_or("")))
+                    .collect();
+                if mapped.contains(&head.as_str()) {
+                    // 通过
+                } else if let Some(want) = mapped.first() {
+                    add(
+                        "D2",
+                        "FAIL",
+                        format!("{} 抬头 {} ≠ 表定 {}", where_, head, want),
+                        &mut f,
+                    );
+                } else {
+                    add(
                         "D2",
                         "FAIL",
                         format!(
                             "{} source_type={} 不在抬头表内",
                             where_,
-                            repr_opt(stype.as_ref())
+                            repr_opt(stypes.first().and_then(|s| s.as_ref()))
                         ),
                         &mut f,
-                    ),
-                    Some(want) => {
-                        if want != head {
-                            add(
-                                "D2",
-                                "FAIL",
-                                format!("{} 抬头 {} ≠ 表定 {}", where_, head, want),
-                                &mut f,
-                            );
-                        }
-                    }
+                    );
                 }
                 let line4 = b.line4.clone().unwrap_or_default();
                 // 2026-12-14 ykla 令：第 4 行只标「等级：Lx」两字，原「引文按 LV 纪律：<中段>，
@@ -1068,9 +1081,16 @@ fn check(outline: &Path, claim_db: &Path, ref_db: &Path, vol: Option<&str>) -> V
                         &mut f,
                     );
                 }
+                // D3 三判据：任一行同时满足 source_id／namespace／local_pk 即通过。
                 let want_sid = format!("SRC-ref:{}", b.ref_id);
-                let sid_v = c.get("source_id").cloned().flatten();
-                if sid_v.as_deref().unwrap_or("") != want_sid {
+                let row_ok = rows.iter().any(|r| {
+                    r.get("source_id").cloned().flatten().as_deref() == Some(want_sid.as_str())
+                        && r.get("namespace").cloned().flatten().as_deref() == Some("ref")
+                        && r.get("local_pk").cloned().flatten().as_deref()
+                            == Some(b.ref_id.as_str())
+                });
+                if !row_ok {
+                    let sid_v = c.get("source_id").cloned().flatten();
                     add(
                         "D3",
                         "FAIL",
@@ -1082,22 +1102,20 @@ fn check(outline: &Path, claim_db: &Path, ref_db: &Path, vol: Option<&str>) -> V
                         ),
                         &mut f,
                     );
-                }
-                let ns_v = c.get("namespace").cloned().flatten();
-                if ns_v.as_deref().unwrap_or("") != "ref" {
-                    add(
-                        "D3",
-                        "FAIL",
-                        format!(
-                            "{} raw_source.namespace={} 应为 ref",
-                            where_,
-                            repr_opt(ns_v.as_ref())
-                        ),
-                        &mut f,
-                    );
-                }
-                let pk_v = c.get("local_pk").cloned().flatten();
-                if pk_v.as_deref().unwrap_or("") != b.ref_id {
+                    let ns_v = c.get("namespace").cloned().flatten();
+                    if ns_v.as_deref().unwrap_or("") != "ref" {
+                        add(
+                            "D3",
+                            "FAIL",
+                            format!(
+                                "{} raw_source.namespace={} 应为 ref",
+                                where_,
+                                repr_opt(ns_v.as_ref())
+                            ),
+                            &mut f,
+                        );
+                    }
+                    let pk_v = c.get("local_pk").cloned().flatten();
                     add(
                         "D3",
                         "FAIL",
