@@ -34,10 +34,13 @@ use std::process::ExitCode;
 const TARGET_DIR: &str = "05-卷册大纲/映射/title-design/title_candidate";
 /// 退役后批次数据的落点：入库、长期可查（不放 `script/`，那里不入库且属临时区）。
 const BATCH_DATA_DIR: &str = "05-卷册大纲/映射/title-design/batch-data";
-const HEADER: &str = "target_uid\tsubsection_id\tcandidate_no\ttitle\tT\tC\tS\tD\tR\ttotal\tselected\treason\tbatch";
+const HEADER: &str =
+    "target_uid\tsubsection_id\tcandidate_no\ttitle\tT\tC\tS\tD\tR\ttotal\tselected\treason\tbatch";
 
 /// 直角引号六码位（与第二十四件同口径）。
-const FORBIDDEN: [char; 6] = ['\u{300C}', '\u{300D}', '\u{300E}', '\u{300F}', '\u{FF62}', '\u{FF63}'];
+const FORBIDDEN: [char; 6] = [
+    '\u{300C}', '\u{300D}', '\u{300E}', '\u{300F}', '\u{FF62}', '\u{FF63}',
+];
 
 #[derive(Clone, Debug)]
 struct Row {
@@ -77,7 +80,11 @@ impl Row {
 
     /// 幂等键：与 WO-007 同口径的三元组。
     fn idem_key(&self, batch: &str) -> (String, i64, String) {
-        (self.subsection_id.clone(), self.candidate_no, batch.to_string())
+        (
+            self.subsection_id.clone(),
+            self.candidate_no,
+            batch.to_string(),
+        )
     }
 }
 
@@ -96,11 +103,7 @@ fn read_tsv(path: &Path) -> Result<Vec<Row>> {
         }
         let f: Vec<&str> = line.split('\t').collect();
         if f.len() != 12 {
-            bail!(
-                "第 {} 行列数为 {}，应为 12：{line}",
-                i + 1,
-                f.len()
-            );
+            bail!("第 {} 行列数为 {}，应为 12：{line}", i + 1, f.len());
         }
         rows.push(Row {
             target_uid: f[0].to_string(),
@@ -176,8 +179,8 @@ fn existing_keys(path: &Path, batch: &str) -> Result<BTreeSet<(String, i64, Stri
     if !path.is_file() {
         return Ok(keys);
     }
-    let text = fs::read_to_string(path)
-        .with_context(|| format!("读取目标失败：{}", path.display()))?;
+    let text =
+        fs::read_to_string(path).with_context(|| format!("读取目标失败：{}", path.display()))?;
     for raw in text.lines() {
         let line = raw.trim_end_matches('\r');
         if line.trim().is_empty() || line.starts_with("target_uid") {
@@ -231,11 +234,7 @@ fn cmd_append(root: &Path, data: &Path, file: &str, batch: &str, write: bool) ->
         }
         to_write.push(r.to_tsv(batch));
     }
-    println!(
-        "[plan] 待写 {} 行，幂等跳过 {} 行",
-        to_write.len(),
-        skipped
-    );
+    println!("[plan] 待写 {} 行，幂等跳过 {} 行", to_write.len(), skipped);
     if to_write.is_empty() {
         println!("[ok] 无新增（全量幂等命中）");
         return Ok(0);
@@ -330,7 +329,10 @@ fn cmd_selftest() -> Result<u8> {
          SS-1\tV55.1.1.1\t1\t甲题\t5\t5\t5\t4\t2\t21\t1\t主副\n\
          SS-1\tV55.1.1.1\t3\t乙题\t4\t5\t4\t3\t2\t18\t0\t平列\n",
     )?;
-    check!("候选号断号被检出", !validate(&read_tsv(&bad_no)?).is_empty());
+    check!(
+        "候选号断号被检出",
+        !validate(&read_tsv(&bad_no)?).is_empty()
+    );
 
     let bad_sel = tmp.join("bad_sel.tsv");
     fs::write(
@@ -339,7 +341,10 @@ fn cmd_selftest() -> Result<u8> {
          SS-1\tV55.1.1.1\t1\t甲题\t5\t5\t5\t4\t2\t21\t1\t主副\n\
          SS-1\tV55.1.1.1\t2\t乙题\t4\t5\t4\t3\t2\t18\t1\t平列\n",
     )?;
-    check!("selected 不唯一被检出", !validate(&read_tsv(&bad_sel)?).is_empty());
+    check!(
+        "selected 不唯一被检出",
+        !validate(&read_tsv(&bad_sel)?).is_empty()
+    );
 
     let bad_quote = tmp.join("bad_quote.tsv");
     fs::write(
@@ -347,7 +352,10 @@ fn cmd_selftest() -> Result<u8> {
         "target_uid\tsubsection_id\tcandidate_no\ttitle\tT\tC\tS\tD\tR\ttotal\tselected\treason\n\
          SS-1\tV55.1.1.1\t1\t\u{300C}甲题\u{300D}\t5\t5\t5\t4\t2\t21\t1\t主副\n",
     )?;
-    check!("直角引号被检出", !validate(&read_tsv(&bad_quote)?).is_empty());
+    check!(
+        "直角引号被检出",
+        !validate(&read_tsv(&bad_quote)?).is_empty()
+    );
 
     let _ = fs::remove_dir_all(&tmp);
     if fail == 0 {
@@ -434,9 +442,7 @@ impl<'a> Lexer<'a> {
                 _ => {
                     // 逐字节收集后按 UTF-8 重组
                     let start = self.i;
-                    while self.i < self.s.len()
-                        && self.s[self.i] != b'"'
-                        && self.s[self.i] != b'\\'
+                    while self.i < self.s.len() && self.s[self.i] != b'"' && self.s[self.i] != b'\\'
                     {
                         self.i += 1;
                     }
@@ -590,9 +596,14 @@ fn extract_batch(src: &str) -> Option<String> {
     Some(rest[..end].to_string())
 }
 
-fn cmd_retire(root: &Path, py: &Path, target: Option<&str>, force: bool, write: bool) -> Result<u8> {
-    let src = fs::read_to_string(py)
-        .with_context(|| format!("读取脚本失败：{}", py.display()))?;
+fn cmd_retire(
+    root: &Path,
+    py: &Path,
+    target: Option<&str>,
+    force: bool,
+    write: bool,
+) -> Result<u8> {
+    let src = fs::read_to_string(py).with_context(|| format!("读取脚本失败：{}", py.display()))?;
     let batch = extract_batch(&src).context("未找到 BATCH 常量；不属可退役形态")?;
     let rows = extract_rows_from_py(&src)?;
     if rows.is_empty() {
@@ -660,7 +671,11 @@ fn cmd_retire(root: &Path, py: &Path, target: Option<&str>, force: bool, write: 
                         r.subsection_id,
                         r.candidate_no,
                         if t.title == r.title { "同" } else { "异" },
-                        if t.selected == r.selected { "同" } else { "异" },
+                        if t.selected == r.selected {
+                            "同"
+                        } else {
+                            "异"
+                        },
                         if t.reason == r.reason { "同" } else { "异" },
                         t.title,
                         t.selected,
@@ -754,8 +769,7 @@ fn cmd_retire(root: &Path, py: &Path, target: Option<&str>, force: bool, write: 
             back.len()
         );
     }
-    fs::remove_file(py)
-        .with_context(|| format!("删除脚本失败：{}", py.display()))?;
+    fs::remove_file(py).with_context(|| format!("删除脚本失败：{}", py.display()))?;
     println!(
         "[ok] 已写出 {}（{} 行，以目标为准），脚本已退役删除：{}",
         tsv_path.display(),
@@ -769,8 +783,7 @@ fn cmd_retire(root: &Path, py: &Path, target: Option<&str>, force: bool, write: 
 fn find_target_by_batch(root: &Path, batch: &str) -> Result<PathBuf> {
     let dir = root.join(TARGET_DIR);
     let mut hits: Vec<PathBuf> = Vec::new();
-    let entries = fs::read_dir(&dir)
-        .with_context(|| format!("读取目录失败：{}", dir.display()))?;
+    let entries = fs::read_dir(&dir).with_context(|| format!("读取目录失败：{}", dir.display()))?;
     for e in entries {
         let p = e?.path();
         if p.extension().and_then(|s| s.to_str()) != Some("tsv") {
@@ -791,17 +804,25 @@ fn find_target_by_batch(root: &Path, batch: &str) -> Result<PathBuf> {
         n => {
             let names: Vec<String> = hits
                 .iter()
-                .map(|p| p.file_name().unwrap_or_default().to_string_lossy().to_string())
+                .map(|p| {
+                    p.file_name()
+                        .unwrap_or_default()
+                        .to_string_lossy()
+                        .to_string()
+                })
                 .collect();
-            bail!("batch={batch} 命中 {n} 个文件（{}），请用 --file 指定", names.join("、"))
+            bail!(
+                "batch={batch} 命中 {n} 个文件（{}），请用 --file 指定",
+                names.join("、")
+            )
         }
     }
 }
 
 /// 读目标 title_candidate TSV 中指定 batch 的行，还原为 Row（补 batch 列前的 12 列）。
 fn read_target_rows(path: &Path, batch: &str) -> Result<Vec<Row>> {
-    let text = fs::read_to_string(path)
-        .with_context(|| format!("读取目标失败：{}", path.display()))?;
+    let text =
+        fs::read_to_string(path).with_context(|| format!("读取目标失败：{}", path.display()))?;
     let mut rows = Vec::new();
     for raw in text.lines() {
         let line = raw.trim_end_matches('\r');
@@ -815,7 +836,9 @@ fn read_target_rows(path: &Path, batch: &str) -> Result<Vec<Row>> {
         rows.push(Row {
             target_uid: f[0].to_string(),
             subsection_id: f[1].to_string(),
-            candidate_no: f[2].parse().with_context(|| format!("candidate_no 非整数：{}", f[2]))?,
+            candidate_no: f[2]
+                .parse()
+                .with_context(|| format!("candidate_no 非整数：{}", f[2]))?,
             title: f[3].to_string(),
             t: f[4].to_string(),
             c: f[5].to_string(),
@@ -823,7 +846,9 @@ fn read_target_rows(path: &Path, batch: &str) -> Result<Vec<Row>> {
             d: f[7].to_string(),
             r: f[8].to_string(),
             total: f[9].to_string(),
-            selected: f[10].parse().with_context(|| format!("selected 非整数：{}", f[10]))?,
+            selected: f[10]
+                .parse()
+                .with_context(|| format!("selected 非整数：{}", f[10]))?,
             reason: f[11].to_string(),
         });
     }

@@ -179,10 +179,7 @@ fn cmd_fill_id(db: &Path, write: bool) -> Result<u8> {
         println!("[info] 无 NULL id，跳过");
         return Ok(0);
     }
-    let max_id = scalar_i64(
-        db,
-        &format!("SELECT coalesce(max(id),0) AS n FROM {TABLE}"),
-    )?;
+    let max_id = scalar_i64(db, &format!("SELECT coalesce(max(id),0) AS n FROM {TABLE}"))?;
     println!(
         "[plan] {null_cnt} 行 NULL id → 续编 {}..{}",
         max_id + 1,
@@ -234,10 +231,7 @@ fn cmd_dedup_id(db: &Path, write: bool) -> Result<u8> {
         ),
     )?;
     let need_renumber = dup_rows - dup_groups;
-    let max_id = scalar_i64(
-        db,
-        &format!("SELECT coalesce(max(id),0) AS n FROM {TABLE}"),
-    )?;
+    let max_id = scalar_i64(db, &format!("SELECT coalesce(max(id),0) AS n FROM {TABLE}"))?;
     println!(
         "[plan] {dup_groups} 组重复 / {dup_rows} 行；每组留 1 行，{need_renumber} 行改号到 {}..",
         max_id + 1
@@ -328,7 +322,10 @@ fn cmd_add(db: &Path, write: bool) -> Result<u8> {
             ),
         )?;
         if exists > 0 {
-            problems.push(format!("{}|{}|{} 已存在", l.claim_id, l.evidence_id, l.role));
+            problems.push(format!(
+                "{}|{}|{} 已存在",
+                l.claim_id, l.evidence_id, l.role
+            ));
         }
         let c = scalar_i64(
             db,
@@ -424,15 +421,16 @@ fn cmd_add(db: &Path, write: bool) -> Result<u8> {
             d.dup_id_groups
         );
     }
-    println!("[ok] 已写入 {} 条，回读断言全通过，全表 id 唯一非空", links.len());
+    println!(
+        "[ok] 已写入 {} 条，回读断言全通过，全表 id 唯一非空",
+        links.len()
+    );
     Ok(0)
 }
 
 fn cmd_selftest() -> Result<u8> {
-    let tmp = std::env::temp_dir().join(format!(
-        "dbtool_claim_link_selftest_{}",
-        std::process::id()
-    ));
+    let tmp =
+        std::env::temp_dir().join(format!("dbtool_claim_link_selftest_{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&tmp);
     std::fs::create_dir_all(&tmp)?;
     let db = tmp.join("t.duckdb");
@@ -469,7 +467,10 @@ fn cmd_selftest() -> Result<u8> {
     check!("识别 1 组重复 id", d.dup_id_groups == 1);
     check!("识别 2 行落在重复 id 上", d.dup_id_rows == 2);
     check!("无重复三元组", d.dup_triple == 0);
-    check!("空库外无孤儿", d.orphan_claim == 0 && d.orphan_evidence == 0);
+    check!(
+        "空库外无孤儿",
+        d.orphan_claim == 0 && d.orphan_evidence == 0
+    );
 
     let fix_null = format!(
         "BEGIN;\n\
@@ -499,7 +500,10 @@ fn cmd_selftest() -> Result<u8> {
     check!("重复 id 消解后为 0 组", d2.dup_id_groups == 0);
     check!("全表 id 唯一且非空", d2.dup_id_rows == 0 && d2.null_id == 0);
 
-    duck::run_sql_db(&db, &format!("INSERT INTO {TABLE} VALUES (99,'CX','E1','supporting',NULL);"))?;
+    duck::run_sql_db(
+        &db,
+        &format!("INSERT INTO {TABLE} VALUES (99,'CX','E1','supporting',NULL);"),
+    )?;
     check!("孤儿 claim 可探测", scan_defects(&db)?.orphan_claim == 1);
 
     // 唯一性判据：制造重复三元组应被探测到

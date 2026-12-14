@@ -1015,10 +1015,7 @@ fn check(outline: &Path, claim_db: &Path, ref_db: &Path, vol: Option<&str>) -> V
                             add(
                                 "D2",
                                 "FAIL",
-                                format!(
-                                    "{} 第 4 行等级 {} ≠ 块头 {}",
-                                    where_, &dm[1], lv
-                                ),
+                                format!("{} 第 4 行等级 {} ≠ 块头 {}", where_, &dm[1], lv),
                                 &mut f,
                             );
                         }

@@ -37,7 +37,7 @@
 ## 环境要求
 
 - Python 3.14；门禁脚本除数据库类外只用标准库。
-- DuckDB 运行时锁定 `duckdb==2.0.0`，唯一声明源为 `00-编纂规则与格式规范/01-规则/脚本与命令/duckdb-version-baseline.txt`；数据库工作副本不入库。
+- DuckDB 运行时锁定 `duckdb==2.0.1`，唯一声明源为 `00-编纂规则与格式规范/01-规则/脚本与命令/duckdb-version-baseline.txt`；数据库工作副本不入库。
 - Node ≥ 22（本地钉定 markdownlint-cli2 0.24.0，CI 侧装 Node 24）：目录页视觉回归三套件与 markdownlint 所需。
 - 全新克隆只含文本与装配产物：数据库类门禁须在本机恢复 `12-数据库备份/` 副本后执行。
 

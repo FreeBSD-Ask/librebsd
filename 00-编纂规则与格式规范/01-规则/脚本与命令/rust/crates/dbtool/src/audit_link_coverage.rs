@@ -63,11 +63,7 @@ fn scalar(db: &Path, sql: &str) -> Result<i64> {
     match val {
         serde_json::Value::Null => Ok(0),
         serde_json::Value::Number(n) => Ok(n.as_i64().unwrap_or(0)),
-        other => Ok(other
-            .to_string()
-            .trim()
-            .parse::<i64>()
-            .unwrap_or(0)),
+        other => Ok(other.to_string().trim().parse::<i64>().unwrap_or(0)),
     }
 }
 
@@ -179,7 +175,10 @@ fn cmd_selftest() -> Result<u8> {
 
     // strict 模式下无链接 evidence 也判 FAIL
     let c4 = measure(&db)?;
-    check!("strict 模式对无链接 evidence 敏感", !c4.pass(true) || c4.ev_no_link == 0);
+    check!(
+        "strict 模式对无链接 evidence 敏感",
+        !c4.pass(true) || c4.ev_no_link == 0
+    );
 
     let _ = std::fs::remove_dir_all(&tmp);
     if fail == 0 {
@@ -265,7 +264,10 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
         );
     } else {
         println!("== dbtool audit-link-coverage ==");
-        println!("  claim={}  evidence={}  claim_evidence={}", c.claims, c.evidence, c.links);
+        println!(
+            "  claim={}  evidence={}  claim_evidence={}",
+            c.claims, c.evidence, c.links
+        );
         println!("  L1 无链接 claim={}  ← FAIL 判据", c.claims_no_link);
         println!(
             "  L2 无链接 evidence={}  （{}）",
@@ -276,8 +278,14 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
                 "证据池常态，只统计"
             }
         );
-        println!("  L3 NULL id={}  重复 id 组={}  重复三元组={}", c.null_id, c.dup_id_groups, c.dup_triple);
-        println!("     孤儿 claim={}  孤儿 evidence={}", c.orphan_claim, c.orphan_evidence);
+        println!(
+            "  L3 NULL id={}  重复 id 组={}  重复三元组={}",
+            c.null_id, c.dup_id_groups, c.dup_triple
+        );
+        println!(
+            "     孤儿 claim={}  孤儿 evidence={}",
+            c.orphan_claim, c.orphan_evidence
+        );
         println!("  裁决: {}", if pass { "PASS" } else { "FAIL" });
         if list > 0 && c.claims_no_link > 0 {
             println!("  -- 无链接 claim（前 {list} 条）--");
