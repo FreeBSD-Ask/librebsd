@@ -1,7 +1,7 @@
 # 目录页站点部署：大纲＋卷树 → Zola（zola-vitepress-theme）→ GitHub Pages
 # 依据：ADR-0030（替代 ADR-0021 的 VitePress 部署线）。
 # 任一步失败即中止；第三方 action 一律钉定 40 位提交 SHA（与社区其他仓库同口径）。
-# 运行时：bun（禁 npm／npx／pnpm／yarn）。
+# 运行时：zola（Rust）＋dbtool（Rust 生成器）＋pagefind（官方 Rust 二进制）；不安装 Node.js／Python／Bun。
 name: Deploy Outline Site (Zola)
 
 on:
@@ -58,15 +58,26 @@ jobs:
         with:
           tool: zola@0.23.6
 
-      - name: 安装 bun
-        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6  # v2
-        with:
-          bun-version: '1.4.5'
-
-      - name: 安装 Pagefind
+      - name: 构建 dbtool（Rust 站点生成器）
+        working-directory: 00-编纂规则与格式规范/01-规则/脚本与命令/rust
         run: |
-          bun add -g pagefind@1.6.0
-          echo "$HOME/.bun/bin" >> "$GITHUB_PATH"
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+          cargo build --release --locked -p dbtool
+
+      # Pagefind 是 Rust 编译的官方二进制（GitHub Releases），不经 npm／bun 安装。
+      # SHA-256 取自 v1.6.0 资产摘要（2026-12-14 经 GitHub API 核对）。
+      - name: 安装 Pagefind 1.6.0（官方二进制＋SHA-256 校验）
+        run: |
+          curl -fsSL --proto '=https' --tlsv1.2 -o "$RUNNER_TEMP/pagefind.tar.gz" \
+            https://github.com/pagefind/pagefind/releases/download/v1.6.0/pagefind-v1.6.0-x86_64-unknown-linux-musl.tar.gz
+          echo "004d40c9a644c995dadc42b8031196c6f17e7a6dacf9a6c15c63286dd6ead5f2  $RUNNER_TEMP/pagefind.tar.gz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/pagefind"
+          tar -xzf "$RUNNER_TEMP/pagefind.tar.gz" -C "$RUNNER_TEMP/pagefind"
+          PFDIR=$(dirname "$(find "$RUNNER_TEMP/pagefind" -type f -name pagefind | head -1)")
+          chmod +x "$PFDIR/pagefind"
+          "$PFDIR/pagefind" --version
+          echo "$PFDIR" >> "$GITHUB_PATH"
 
       - name: 配置 Pages
         id: pages
@@ -92,7 +103,7 @@ jobs:
           BASE_URL: ${{ steps.base.outputs.url }}
           SITE_DIR: ${{ runner.temp }}/site
         run: |
-          bun run "05-卷册大纲/目录/zola/build.ts" \
+          "$GITHUB_WORKSPACE/00-编纂规则与格式规范/01-规则/脚本与命令/rust/target/release/dbtool" build-zola \
             --out "$SITE_DIR" \
             --theme "$GITHUB_WORKSPACE/theme" \
             --base-url "$BASE_URL"

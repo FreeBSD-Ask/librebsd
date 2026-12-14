@@ -17,16 +17,17 @@
 ```sh
 cd 05-卷册大纲/目录/zola
 
-bun run build.ts \
+"../../../00-编纂规则与格式规范/01-规则/脚本与命令/rust/target/release/dbtool" build-zola \
   --out ../../../_tmp/zola-site \
   --theme ../../../zola-vitepress-theme \
   --base-url https://docs.bsdcn.org/librebsd
 ```
 
-构建前装一次 Pagefind：
+构建前装一次 Pagefind（官方 Rust 二进制，不经 npm／bun）：
 
 ```sh
-bun add -g pagefind@1.6.0
+# 从 https://github.com/pagefind/pagefind/releases/tag/v1.6.0 取对应平台压缩包，
+# 解包后把 pagefind 放入 PATH。
 cd ../../../_tmp/zola-site
 sh build.sh
 ```
@@ -57,8 +58,8 @@ sh build.sh
 ```
 
 `build.sh` 依次执行 `zola build`、把 `public/feed.xml` 复制为 `public/feed.rss`、运行
-`pagefind --site public` 生成搜索索引。Zola 版本 0.23.6，Pagefind 用 `bun add -g pagefind@1.6.0`
-安装固定的 1.6.0，仓库内不保存 npm 依赖清单。
+`pagefind --site public` 生成搜索索引。Zola 版本 0.23.6，Pagefind 固定 1.6.0（官方二进制），
+仓库内不保存包管理清单。
 
 ## 部署
 
@@ -71,8 +72,8 @@ sh build.sh
 不在每次卷树提交时部署：全书 19 363 页、产物约 588 MB，逐次提交会连续触发全量重建与
 重复上传。目录结构变动时立即部署，正文改动由每日定时任务收口；需要即时发布时手动触发。
 
-流程：检出书稿与主题仓库 → 安装 Zola 0.23.6 与 bun → 安装 Pagefind →
-生成站点 → `sh build.sh` → 上传 `public/` → 部署 GitHub Pages。
+流程：检出书稿与主题仓库 → 安装 Zola 0.23.6 → 构建 `dbtool` → 下载并校验 Pagefind 二进制 →
+`dbtool build-zola` 生成站点 → `sh build.sh` → 上传 `public/` → 部署 GitHub Pages。
 `base_url` 取 `configure-pages` 的输出并归一化为 HTTPS；缺失时回退到
 `https://docs.bsdcn.org/librebsd`。工作流内所有第三方 action 按 40 位提交 SHA 钉定。
 

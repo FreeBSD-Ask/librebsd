@@ -31,6 +31,7 @@ mod audit_title_term_forms;
 mod backup;
 mod backup_outline;
 mod build_theme_index;
+mod build_zola;
 mod cache;
 mod catalog;
 mod claim_link;
@@ -837,6 +838,12 @@ enum Cmd {
     /// 大纲主题词索引生成器（簇B；替代 build_theme_index.py；--check/--deep/--write/--list）
     BuildThemeIndex {
         /// 子命令与其参数（原样透传：--check／--deep／--write／--list／--help）
+        #[arg(allow_hyphen_values = true, num_args = 0..)]
+        args: Vec<String>,
+    },
+    /// 把卷册大纲转换为 Zola 站点内容（替代 05-卷册大纲/目录/zola/build.ts；--out／--theme／--base-url／--limit-vol）
+    BuildZola {
+        /// 参数（原样透传：--out <目录>／--theme <主题目录>／--base-url <URL>／--limit-vol N）
         #[arg(allow_hyphen_values = true, num_args = 0..)]
         args: Vec<String>,
     },
@@ -1877,6 +1884,7 @@ fn run(cli: Cli) -> Result<ExitCode> {
         Cmd::Embed { args } => embed::run(&root, &args),
         Cmd::AssembleIndex { args } => assemble_index::run(&root, &args),
         Cmd::BuildThemeIndex { args } => build_theme_index::run(&root, &args),
+        Cmd::BuildZola { args } => build_zola::run(&root, &args).map(ExitCode::from),
         Cmd::AuditKeywordIndex { args } => audit_keyword_index::run(&root, &args),
         Cmd::ApplyFixes { args } => apply_fixes::run(&root, &args),
         Cmd::SyncOutlineMirror { args } => sync_outline_mirror::run(&root, &args),
