@@ -40,17 +40,6 @@ fn head_map(s: &str) -> Option<&'static str> {
     })
 }
 
-fn tail_map(lv: &str) -> Option<&'static str> {
-    Some(match lv {
-        "L5" => "以上为直接来源记载",
-        "L4" => "以上为当事人一手记载",
-        "L3" => "以上为公开文献记载",
-        "L2" => "以上为背景性材料或学术二手",
-        "L1" => "以上为仅具相关性的线索",
-        _ => return None,
-    })
-}
-
 const MAIL_HEADS: &[&str] = &["当事人自述", "二手转述", "背景性材料", "存疑材料"];
 const STATUS_OK: &[&str] = &["open", "supplemented", "unresolvable", "claimed"];
 const RESOLUTION_KIND_OK: &[&str] = &["none", "doc_mine", "row_mine", "exhausted", "structure"];
@@ -915,6 +904,8 @@ fn check(outline: &Path, claim_db: &Path, ref_db: &Path, vol: Option<&str>) -> V
     let refs = ref_rows(ref_db, &ref_ids_early);
 
     let disc_re = Regex::new(r"引文按 (L[1-5]) 纪律：").unwrap();
+    // 新口径（2026-12-14）：第 4 行只标「等级：Lx」。
+    let lv_re = Regex::new(r"等级：(L[1-5])").unwrap();
     for b in &live {
         let where_ = format!("{}:{}", b.file, b.line);
         let head = b.head.clone().unwrap_or_default();
@@ -1007,11 +998,14 @@ fn check(outline: &Path, claim_db: &Path, ref_db: &Path, vol: Option<&str>) -> V
                     }
                 }
                 let line4 = b.line4.clone().unwrap_or_default();
-                match disc_re.captures(&line4) {
+                // 2026-12-14 ykla 令：第 4 行只标「等级：Lx」两字，原「引文按 LV 纪律：<中段>，
+                // 具体结论仍须回核…」整段废止。判据改为：必含「等级：Lx」且与块头等级一致；
+                // 另反向禁止旧纪律串残留（存量改造期防回潮）。
+                match lv_re.captures(&line4) {
                     None => add(
                         "D2",
                         "FAIL",
-                        format!("{} 第 4 行缺纪律串等级", where_),
+                        format!("{} 第 4 行缺「等级：Lx」标注", where_),
                         &mut f,
                     ),
                     Some(dm) => {
@@ -1019,20 +1013,25 @@ fn check(outline: &Path, claim_db: &Path, ref_db: &Path, vol: Option<&str>) -> V
                             add(
                                 "D2",
                                 "FAIL",
-                                format!("{} 纪律串等级 {} ≠ 块头 {}", where_, &dm[1], lv),
-                                &mut f,
-                            );
-                        }
-                        let tail = tail_map(&dm[1]).unwrap_or("");
-                        if !tail.is_empty() && !line4.contains(tail) {
-                            add(
-                                "D2",
-                                "FAIL",
-                                format!("{} 纪律串中段与等级 {} 不符", where_, &dm[1]),
+                                format!(
+                                    "{} 第 4 行等级 {} ≠ 块头 {}",
+                                    where_, &dm[1], lv
+                                ),
                                 &mut f,
                             );
                         }
                     }
+                }
+                if let Some(old) = disc_re.captures(&line4) {
+                    add(
+                        "D2",
+                        "FAIL",
+                        format!(
+                            "{} 第 4 行残留旧纪律串（{}），应改为「等级：{}」",
+                            where_, &old[1], &old[1]
+                        ),
+                        &mut f,
+                    );
                 }
                 let banned_nz = c
                     .get("banned_nz")
@@ -1575,10 +1574,9 @@ fn check_d6(
 // ── 自检 ──────────────────────────────────────────────────────────────────────
 
 fn block(cid: &str, lv: &str, head: &str, ref_id: &str) -> String {
-    let tail = tail_map(lv).unwrap_or("");
     format!(
-        "<!-- DOC_MINE: ref{}#3 -->\n**{}**（证据等级：{}，来源：`historical_claims.duckdb.claim.{}`；2026-11-12 V37 补证批 b003）\n\n1993 年该文档记载了接口的初始形态，可与同期提交记录对照。引文出处：Test Doc. 1993.；引文按 {} 纪律：{}，具体结论仍须回核原文与同期一手材料，不得单独引为定论。\n\n",
-        ref_id, head, lv, cid, lv, tail
+        "<!-- DOC_MINE: ref{}#3 -->\n**{}**（证据等级：{}，来源：`historical_claims.duckdb.claim.{}`；2026-11-12 V37 补证批 b003）\n\n1993 年该文档记载了接口的初始形态，可与同期提交记录对照。引文出处：Test Doc. 1993.；等级：{}。\n\n",
+        ref_id, head, lv, cid, lv
     )
 }
 
