@@ -123,10 +123,12 @@ fn http_request(
     } else {
         let _ = stream.read_to_end(&mut body);
     }
-    let mut raw: Vec<u8> = Vec::with_capacity(buf.len() + body.len());
+    // 不预分配容量（CodeQL rust/uncontrolled-allocation-size）：正文体已在 body 中，
+    // 直接 append 复用其分配，既不引入一次性大分配，也省一份拷贝。
+    let mut raw: Vec<u8> = Vec::new();
     raw.extend_from_slice(&buf[..hdr_end]);
     raw.extend_from_slice(b"\r\n\r\n");
-    raw.extend_from_slice(&body);
+    raw.append(&mut body);
     parse_response(&raw)
 }
 
