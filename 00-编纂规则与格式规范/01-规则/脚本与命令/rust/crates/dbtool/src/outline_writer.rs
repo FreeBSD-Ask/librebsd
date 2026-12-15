@@ -549,6 +549,15 @@ fn read_raw(path: &Path) -> std::io::Result<String> {
     String::from_utf8(bytes).map_err(|e| std::io::Error::new(std::io::ErrorKind::InvalidData, e))
 }
 
+/// 入纲落盘：先经 WO-007 三合一归一（dbnames＋terms＋强制 LF）再写盘。
+/// rollback 仍用原样 `atomic_write`（还原必须逐字，不得归一）。
+fn atomic_write_normalized(path: &Path, text: &str, repo: &Path) -> std::io::Result<()> {
+    let repo_str = repo.to_string_lossy();
+    let (normalized, _applied) =
+        crate::wo007_idempotency::compute_write_guard(text, Some(repo_str.as_ref()));
+    atomic_write(path, &normalized)
+}
+
 fn atomic_write(path: &Path, text: &str) -> std::io::Result<()> {
     let d = path.parent().unwrap_or(Path::new("."));
     let name = path.file_name().and_then(|n| n.to_str()).unwrap_or("file");
@@ -1309,7 +1318,7 @@ fn do_write(st: &State, a: &A) -> std::result::Result<i32, Abort> {
                 originals.insert(host.clone(), txt.clone());
             }
             if a.write && !blocks.is_empty() {
-                atomic_write(&host, &new_text).map_err(|ex| {
+                atomic_write_normalized(&host, &new_text, &st.root).map_err(|ex| {
                     Abort::new(format!(
                         "[check] 写入失败：{}（{ex}）",
                         relpath(&host, &st.root)
@@ -2276,6 +2285,24 @@ fn cmd_selftest(_repo: &Path) -> i32 {
         if gone && host_ok23 { "PASS" } else { "FAIL" }
     );
     if !(gone && host_ok23) {
+        ok.set(false);
+    }
+    // T24 入纲落盘归一：术语＋旧库名＋强制 LF（rollback 路径不受影响）
+    let t24dir = tmp.join("t24");
+    let _ = fs::create_dir_all(&t24dir);
+    let t24 = t24dir.join("host.md");
+    let _ = atomic_write_normalized(&t24, "基础系统 x\r\nfreebsd.db y\r\n", &tmp);
+    let got24 = fs::read_to_string(&t24).unwrap_or_default();
+    let t24_ok = !got24.contains("基础系统")
+        && got24.contains("基本系统")
+        && got24.contains("freebsd.duckdb")
+        && !got24.contains("freebsd.db")
+        && !got24.contains('\r');
+    say!(
+        "[selftest] T24 入纲落盘归一（术语＋库名＋LF） {}",
+        if t24_ok { "PASS" } else { "FAIL" }
+    );
+    if !t24_ok {
         ok.set(false);
     }
     say!("[selftest] 合计 {}", if ok.get() { "PASS" } else { "FAIL" });
