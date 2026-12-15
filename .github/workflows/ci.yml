@@ -120,7 +120,8 @@ jobs:
           "$DBTOOL" assemble-index --check
           # 第三十八件已由 dbtool 子命令承载（批 41 退役 Python 入口）
           "$DBTOOL" audit-subsection-design
-          "$DBTOOL" merge-subsections --check
+          # merge-subsections --check 属写前自证：008 改题线在途时合法非零。
+          # 2026-12-15 ykla 裁定：只在本地写批／收口跑，不入 CI。
 
       - name: 守卫、锚与交叉引用层门禁
         id: g3
