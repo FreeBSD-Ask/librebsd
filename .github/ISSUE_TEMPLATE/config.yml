@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 安全问题（私密报告）
+    url: https://github.com/FreeBSD-Ask/librebsd/blob/main/SECURITY.md
+    about: 漏洞与安全相关问题请按 SECURITY.md 的私密渠道报告，不要开公开 Issue。
+  - name: 编纂规则与门禁
+    url: https://github.com/FreeBSD-Ask/librebsd/blob/main/AGENTS.md
+    about: 贡献前请先读项目布局、绝对红线与每批必跑门禁。
