@@ -39,3 +39,4 @@ V40.1.8.5	corpus_gap	1579;1569	CL-RM-500773	academic_work	primary	D1	008-9-fill-
 V40.1.9.2	corpus_gap	1569;10213	CL-RM-500802	academic_work	primary	D1	008-9-fill-b038	supplemented	许可与商业化分界；ref1569#10＋ref10213#68；块锚 ref1569#10
 V40.1.9.3	corpus_gap	1579;1890	CL-RM-500821	academic_work	primary	D1	008-9-fill-b039	supplemented	发行工程异同；ref1579#1＋ref1890#0；块锚 ref1579#1
 V40.2.1.4	corpus_gap	2183;2185;2186	CL-RM-500952	official_doc	primary	D2	008-9-fill-b040	supplemented	NetBSD 1.0/1.3/1.4 发行公告三来源（本地 HTML 快照，无全文故 D2）；1.3→1.4 平台清单对照
+V40.1.9.1	corpus_gap	10919;11757;11758;2183	CL-RM-501195	official_doc	primary	D2	008-9-fill-b041	supplemented	三方平台对照：FreeBSD 1.0 GAMMA（i386/i486 PC）＋Linux 1.0 README（386/486 PC）＋NetBSD 1.0 五平台；D2 四块
