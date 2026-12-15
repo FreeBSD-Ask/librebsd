@@ -81,6 +81,9 @@ enum Commands {
         /// claim 库；缺省 historical_claims.duckdb
         #[arg(long = "claim-db")]
         claim_db: Option<PathBuf>,
+        /// 组表后缀（缺省同 group；任务组号与 domain_group 号不同时显式指定）
+        #[arg(long = "table-suffix")]
+        table_suffix: Option<String>,
     },
     /// 双库互指（T320）
     Link {
@@ -175,6 +178,7 @@ fn run(cli: Cli) -> Result<()> {
             out_db,
             audit_db,
             claim_db,
+            table_suffix,
         } => {
             let audit = audit_db.map(|p| p.to_path_buf()).unwrap_or_else(|| {
                 root.join("04-现代研究文献")
@@ -196,6 +200,7 @@ fn run(cli: Cli) -> Result<()> {
                 claim_db: claim,
                 out_db: out,
                 apply: cli.apply,
+                table_suffix: table_suffix.unwrap_or_else(|| group.to_string()),
             };
             reconcile::run(&cfg)
         }
