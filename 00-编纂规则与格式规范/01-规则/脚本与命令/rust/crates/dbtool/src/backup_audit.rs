@@ -118,8 +118,8 @@ pub fn run(root: &Path, args: AuditArgs) -> Result<ExitCode> {
         println!("{}", serde_json::to_string_pretty(&arr)?);
     } else {
         println!(
-            "{:<26} {:<20} {:>8} {:<34} {:>6} {}",
-            "库", "最新记录", "时龄(h)", "完整性", "窗口失败", "判读"
+            "{:<26} {:<20} {:>8} {:<34} {:>6} 判读",
+            "库", "最新记录", "时龄(h)", "完整性", "窗口失败"
         );
         for r in &rows {
             println!(
