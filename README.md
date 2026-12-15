@@ -40,6 +40,7 @@
 - DuckDB 运行时锁定 `duckdb==2.0.1`，唯一声明源为 `00-编纂规则与格式规范/01-规则/脚本与命令/duckdb-version-baseline.txt`；数据库工作副本不入库。
 - Node ≥ 26（本地钉定 markdownlint-cli2 0.24.2，CI 侧装 Node 26）：目录页视觉回归三套件与 markdownlint 所需。
 - 全新克隆只含文本与装配产物：数据库类门禁须在本机恢复 `12-数据库备份/` 副本后执行。
+- 生产与部署路径全为 Rust 二进制：目录页服务器 `dbtool serve-index`、站点生成器 `dbtool build-zola`、Zola 与 Pagefind；不安装 Node.js／Python／Bun（Playwright 回归为开发工具例外，见 `05-卷册大纲/目录/tests/README.md`）。
 
 ## 本地运行门禁
 
