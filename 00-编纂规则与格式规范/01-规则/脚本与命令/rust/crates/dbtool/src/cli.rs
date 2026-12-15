@@ -11,19 +11,19 @@ use crate::{
     audit_index_structure, audit_keyword_index, audit_link_coverage, audit_mail2d_batch,
     audit_markdown_lint, audit_oaa_batch, audit_outline_landing, audit_page_assets,
     audit_rust_unsafe, audit_server_contract, audit_supplement_chain, audit_task_lifecycle,
-    audit_title_consistency, audit_title_term_forms, backup, backup_outline, build_theme_index,
-    build_zola, cache, claim_link, cleanup, contract, db_report, db_tools, disk_terminology, duck,
-    embed, evidence_labels, export_catalog, fill, fill_fulltext, fixture_check, gate_registry, gc,
-    guard_source_chars, ingest_all, js_blockscope, lock, longline_status, mail2d_build_read_ledger,
-    md_bold_spacing, md_quote_glyphs, merge_subsections, migrate, mirror_ingest, note_xref,
-    oaa_register, oaa_remap_claims, oaa_verify, outline_dup, outline_registry, outline_selfcheck,
-    outline_writer, page_version_bump, paths, person_bio, premerge_keyguard, proofread_forms,
-    provenance, raw, registry, renumber_guard, rotate_guard_state, rule_dup, rule_modality,
-    run_gate_matrix, scan_invisible, sequence_continuity, serve_index, sidecar_backup,
-    silent_loss_guard, spec_pairing, subsection_design, sync_baseline, sync_chapter_keywords,
-    sync_outline_mirror, tag_ledger, task_spec_binding, temp_residue, tool_registry,
-    tri_structure_negtest, tuhs_wiki_crawl, verify_tuhs_wiki, verify_tuhs_wiki_sql, wal_clean,
-    xref_audit,
+    audit_title_consistency, audit_title_term_forms, backup, backup_audit, backup_outline,
+    build_theme_index, build_zola, cache, claim_link, cleanup, contract, db_report, db_tools,
+    disk_terminology, duck, embed, evidence_labels, export_catalog, fill, fill_fulltext,
+    fixture_check, gate_registry, gc, guard_source_chars, ingest_all, js_blockscope, lock,
+    longline_status, mail2d_build_read_ledger, md_bold_spacing, md_quote_glyphs, merge_subsections,
+    migrate, mirror_ingest, note_xref, oaa_register, oaa_remap_claims, oaa_verify, outline_dup,
+    outline_registry, outline_selfcheck, outline_writer, page_version_bump, paths, person_bio,
+    premerge_keyguard, proofread_forms, provenance, raw, registry, renumber_guard,
+    rotate_guard_state, rule_dup, rule_modality, run_gate_matrix, scan_invisible,
+    sequence_continuity, serve_index, sidecar_backup, silent_loss_guard, spec_pairing,
+    subsection_design, sync_baseline, sync_chapter_keywords, sync_outline_mirror, tag_ledger,
+    task_spec_binding, temp_residue, tool_registry, tri_structure_negtest, tuhs_wiki_crawl,
+    verify_tuhs_wiki, verify_tuhs_wiki_sql, wal_clean, xref_audit,
 };
 
 #[derive(Parser)]
@@ -132,6 +132,18 @@ enum Cmd {
         prune_only: bool,
         #[arg(long)]
         list: bool,
+    },
+    /// 备份健康诊断（读 backup_log.jsonl，报归档失败／陈旧／缺失；有问题 exit 1）
+    BackupAudit {
+        /// 陈旧阈值（小时）：最新记录早于该值判 stale
+        #[arg(long, default_value_t = 12)]
+        stale_hours: i64,
+        /// 失败计数窗口（小时）
+        #[arg(long, default_value_t = 24)]
+        window_hours: i64,
+        /// 机器可读输出
+        #[arg(long)]
+        json: bool,
     },
     /// 逻辑导出导入重建（默认 dry-run）
     Migrate {
@@ -1074,6 +1086,18 @@ fn run(cli: Cli) -> Result<ExitCode> {
             )?;
             Ok(ExitCode::SUCCESS)
         }
+        Cmd::BackupAudit {
+            stale_hours,
+            window_hours,
+            json,
+        } => backup_audit::run(
+            &root,
+            backup_audit::AuditArgs {
+                stale_hours,
+                window_hours,
+                json,
+            },
+        ),
         Cmd::Migrate {
             db,
             direction,

@@ -158,7 +158,7 @@ fn policy(name: &str) -> Policy {
     }
 }
 
-fn backup_root(root: &Path) -> PathBuf {
+pub(crate) fn backup_root(root: &Path) -> PathBuf {
     root.join("12-数据库备份")
 }
 
@@ -174,12 +174,31 @@ fn now_stamp() -> String {
     Local::now().format("%Y%m%d_%H%M%S").to_string()
 }
 
+/// 唯一临时目录：`<temp>/<prefix>_<pid>_<nanos>_<seq>`，并**原子创建**后才返回。
+///
+/// 只靠 PID＋纳秒不够：`--all` 以多线程并行备份时，同一时钟刻度内多个工作线程会算出同名，
+/// 两个库导进同一目录即报 `schema_meta.parquet: 文件存在`，随后 tar 因目录被另一线程删除而
+/// `could not chdir`（2026-12-15 定位的反复失败根因）。此处加进程内原子序号，并以
+/// `create_dir` 的 AlreadyExists 作为唯一性判据，撞名则重试。
 pub(crate) fn tmp_dir(prefix: &str) -> PathBuf {
-    let nanos = SystemTime::now()
-        .duration_since(UNIX_EPOCH)
-        .map(|d| d.as_nanos())
-        .unwrap_or(0);
-    std::env::temp_dir().join(format!("{}_{}_{}", prefix, std::process::id(), nanos))
+    use std::sync::atomic::{AtomicU64, Ordering};
+    static SEQ: AtomicU64 = AtomicU64::new(0);
+    let base = std::env::temp_dir();
+    let pid = std::process::id();
+    loop {
+        let nanos = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .map(|d| d.as_nanos())
+            .unwrap_or(0);
+        let seq = SEQ.fetch_add(1, Ordering::Relaxed);
+        let p = base.join(format!("{prefix}_{pid}_{nanos}_{seq}"));
+        match fs::create_dir(&p) {
+            Ok(()) => return p,
+            Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => continue,
+            // 其它错误（如权限）：交回调用方的 create_dir_all 报出，保持原有错误面。
+            Err(_) => return p,
+        }
+    }
 }
 
 pub(crate) fn sha256_of(path: &Path) -> Result<String> {
@@ -818,6 +837,25 @@ mod tests {
                 validate_archive_members(&[bad.to_string()]).is_err(),
                 "应拒绝：{bad}"
             );
+        }
+    }
+
+    /// 并发下临时目录应两两不同且都已创建（2026-12-15 撞名故障的回归测试）。
+    #[test]
+    fn tmp_dir_unique_and_created_across_threads() {
+        let handles: Vec<_> = (0..8)
+            .map(|_| std::thread::spawn(|| tmp_dir("dbtool_tmp_test")))
+            .collect();
+        let mut dirs: Vec<PathBuf> = handles.into_iter().map(|h| h.join().unwrap()).collect();
+        for d in &dirs {
+            assert!(d.is_dir(), "临时目录应已创建：{}", d.display());
+        }
+        let total = dirs.len();
+        dirs.sort();
+        dirs.dedup();
+        assert_eq!(dirs.len(), total, "并发下临时目录不得重名");
+        for d in &dirs {
+            let _ = fs::remove_dir(d);
         }
     }
 }

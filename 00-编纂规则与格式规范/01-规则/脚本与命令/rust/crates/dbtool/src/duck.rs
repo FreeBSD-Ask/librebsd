@@ -5,22 +5,45 @@ use std::io::Write;
 use std::path::Path;
 use std::process::{Command, Stdio};
 
-/// DuckDB 可执行文件：`DUCKDB_BIN` 仅在为绝对路径时采用；否则经 `exe_resolve`
-/// 在 PATH 的绝对目录中解析。绝不返回裸名，避免 Windows 当前目录优先搜索（CWE-426）。
+/// DuckDB 可执行文件：`DUCKDB_BIN` 仅在为绝对路径时采用；否则先经 `exe_resolve`
+/// 在 PATH 的绝对目录中解析（绝不返回裸名，避免 Windows 当前目录优先搜索，CWE-426），
+/// 解析不到时回落常见安装位置。
+///
+/// 回落是为 S4U 计划任务：S4U 不加载用户环境，winget 安装的 `duckdb.exe` 只在用户 PATH
+/// 里（`%LOCALAPPDATA%\Microsoft\WinGet\Links`），系统 PATH 没有（2026-12-15 实测）。
 pub fn cli_exe() -> String {
     if let Ok(v) = env::var("DUCKDB_BIN") {
         if Path::new(&v).is_absolute() {
             return v;
         }
     }
-    exe_resolve::resolve("duckdb")
-        .to_string_lossy()
-        .into_owned()
+    let resolved = exe_resolve::resolve("duckdb");
+    if resolved.is_file() {
+        return resolved.to_string_lossy().into_owned();
+    }
+    if let Some(found) = fallback_candidates().into_iter().find(|p| p.is_file()) {
+        return found.to_string_lossy().into_owned();
+    }
+    resolved.to_string_lossy().into_owned()
+}
+
+fn fallback_candidates() -> Vec<std::path::PathBuf> {
+    let mut out = Vec::new();
+    if let Ok(v) = env::var("LOCALAPPDATA") {
+        out.push(Path::new(&v).join("Microsoft/WinGet/Links/duckdb.exe"));
+    }
+    if let Ok(v) = env::var("USERPROFILE") {
+        out.push(Path::new(&v).join("AppData/Local/Microsoft/WinGet/Links/duckdb.exe"));
+    }
+    out.push(std::path::PathBuf::from(
+        r"C:\Program Files\DuckDB\duckdb.exe",
+    ));
+    out
 }
 
 /// 固定参数、SQL 走 stdin：不把动态路径拼进命令行参数。
 pub fn run_sql_stdin(sql: &str, json: bool) -> Result<String> {
-    let mut cmd = Command::new(exe_resolve::resolve("duckdb"));
+    let mut cmd = Command::new(cli_exe());
     if json {
         cmd.arg("-json");
     }

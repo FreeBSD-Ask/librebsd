@@ -26,6 +26,7 @@ pub mod audit_task_lifecycle;
 pub mod audit_title_consistency;
 pub mod audit_title_term_forms;
 pub mod backup;
+pub mod backup_audit;
 pub mod backup_outline;
 pub mod build_theme_index;
 pub mod build_zola;
