@@ -1,0 +1,42 @@
+name: 内容问题
+description: 史料引用、事实存疑、术语与体例、链接失效等书稿内容问题
+title: "[内容] "
+labels: ["content"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。本项目**正文尚未启动**，当前范围限于大纲、考据、数据库与目录页。
+        请尽量给出可核对的出处；无法确证的请注明“未获一手确证”。
+  - type: input
+    id: location
+    attributes:
+      label: 位置
+      description: 卷／章／节／小节编号，或目录页锚点（如 V01.1.1.1）
+      placeholder: 第 1 卷第 1 章 1.1.1
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: 问题描述
+      description: 哪一处不对，为什么不对
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: 出处与依据
+      description: 请给出 URL、文献著录或档案编号；附获取日期
+      placeholder: |
+        - https://… （2026-12-15 访问）
+        - 作者. 书名. 出版地: 出版者, 年份: 页码. ISBN …
+    validations:
+      required: false
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 确认
+      options:
+        - label: 我理解本仓库当前不编纂正文，本 Issue 只针对大纲／考据／数据库／目录页
+          required: true

@@ -1,0 +1,37 @@
+name: 史料线索
+description: 提供可公开访问的一手史料线索
+title: "[史料] "
+labels: ["sources"]
+body:
+  - type: input
+    id: source
+    attributes:
+      label: 史料名称与 URL
+      placeholder: TUHS Wiki 页面标题 / https://…
+    validations:
+      required: true
+  - type: textarea
+    id: relevance
+    attributes:
+      label: 与本项目的关系
+      description: 可支撑哪一卷／章／节的哪类史实
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 史料类型
+      options:
+        - 当事人一手（邮件／访谈／回忆）
+        - 机构档案（手册／发行说明／许可文书）
+        - 同期公开文献（论文／新闻稿）
+        - 二手转述
+    validations:
+      required: true
+  - type: input
+    id: access
+    attributes:
+      label: 获取日期与许可状态
+      placeholder: 2026-12-15 访问；页面未声明许可 / 标注 CC BY-SA 4.0
+    validations:
+      required: true

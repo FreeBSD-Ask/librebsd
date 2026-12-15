@@ -1,0 +1,44 @@
+name: 工程问题
+description: 门禁脚本缺陷、CI 失败、目录页渲染或无障碍问题
+title: "[工程] "
+labels: ["engineering"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请先确认问题不在既有规则的解释范围内：`00-编纂规则与格式规范/01-规则/README.md`。
+  - type: dropdown
+    id: area
+    attributes:
+      label: 涉及面
+      options:
+        - 门禁脚本（dbtool 子命令）
+        - CI／GitHub Actions
+        - 目录页渲染／交互
+        - 无障碍
+        - 数据库／备份
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: 复现命令与输出
+      description: 请给出完整命令、退出码与关键输出（用代码块）
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望行为
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: 环境
+      description: 操作系统、Rust 版本、bun／Node 版本（如相关）
+      placeholder: Windows 11 / rustc 1.100.1 / bun 1.4.5
+    validations:
+      required: false
