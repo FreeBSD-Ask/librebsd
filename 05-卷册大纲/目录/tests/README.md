@@ -71,7 +71,7 @@ bun visual_regression.mjs --headless # 无头模式（静默回归，失败退�
 
 > 上列 16 件中，第 1 件为浏览器侧；第 9 件自 2026-12-07 起为纯 Rust 解码（无需 fontTools＋brotli）；第 11 件自起进程内临时服务；第 14 件为目录自检（只读、秒级）；其余以 `dbtool` 子命令无参或 `--check` 运行即可；第 15 件为无障碍 axe 扫描（约 1.5 分钟，四组合＋键盘＋媒体）。
 
-> 另两套件：`full_matrix_regression.mjs`（36 组合 × 17 断言）、`fullsize_regression.mjs`（27 档宽度），与 `visual_regression.mjs` 同属浏览器侧。**常备 19 件**：本清单 16 项（第 1 项即浏览器套件 `visual_regression.mjs`）＋另两套同族。沿革：2026-09-28 由 12 件扩为 16 件（新增第 11／12／13 件）；2026-10-11 补入目录自检为第 14 项（2026-12-08 Rust 化为 `dbtool outline-selfcheck`）；2026-10-12 补入 `audit-a11y` 为第 15 项、`audit-js-blockscope` 为第 16 项（18 → 19 件）。全绿方得登记台账与 changelog。
+> 另两套件：`full_matrix_regression.mjs`（36 组合 × 17 断言）、`fullsize_regression.mjs`（27 档宽度），与 `visual_regression.mjs` 同属浏览器侧。**三套浏览器回归 ＋ 十五件命令行门禁 ＝ 常备 18 件**（1 件浏览器套件为 `visual_regression.mjs`，另两套为其同族；2026-09-28 由 12 件扩为 16 件——新增第 11／12／13 件；**2026-10-11 补入 `outline_selfcheck.py` 为第 14 项，常备 16 → 17 件（2026-12-08 Rust 化为 `dbtool outline-selfcheck`）；**2026-10-12 补入 `audit_a11y.py` 为第 15 项，常备 17 → 18 件；2026-10-12 补入 `audit_js_blockscope.py` 为第 16 项，常备 18 → 19 件**），全绿方得登记台账与 changelog。
 
 ## outline_selfcheck 锚点登记（2026-10-11 入常备面同步登记）
 
