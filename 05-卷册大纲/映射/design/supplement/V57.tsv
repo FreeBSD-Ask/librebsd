@@ -105,6 +105,8 @@ V57.6.3.4	corpus_gap	11351	CL-RM-498833	official_doc	primary	D2	supp-V57-b016	su
 V57.6.3.4	corpus_gap	11348	CL-RM-498834	web_archive	primary	D2	supp-V57-b016	supplemented	ref tguide2016 异句：iXsystems 版权署名句
 V57.6.3.5	corpus_gap	11349	CL-RM-498835	web_archive	primary	D2	supp-V57-b016	supplemented	ref rename2016 异句：承继 PC-BSD 最佳要素句
 V57.6.3.5	corpus_gap	11351	CL-RM-498836	official_doc	primary	D2	supp-V57-b016	supplemented	ref disc2020 异句：前身 PC-BSD 追述句
+V57.2.2.2	corpus_gap	11351	CL-RM-500796	official_doc	primary	D2	supp-V57-b018	supplemented	ref disc2020 复用（b016 首登）：停更决定段整段（#url）
+V57.2.2.2	corpus_gap	11351	CL-RM-500797	official_doc	primary	D2	supp-V57-b018	supplemented	ref disc2020 复用：源码留存承诺与替代清单段整段（#2）
 V57.7.1.1	corpus_gap	11424	CL-RM-499197	web_archive	primary	D2	supp-V57-b017	supplemented	ref dports 新建：netbsd-i386 移植描述句（apt、dpkg 与 GNU 用户空间、NetBSD 内核）
 V57.7.1.1	corpus_gap	11425	CL-RM-499198	web_archive	primary	D2	supp-V57-b017	supplemented	ref portsnetbsd 新建：取用 NetBSD 工具并改造 ifupdown 句
 V57.7.1.2	corpus_gap	11424	CL-RM-499199	web_archive	primary	D2	supp-V57-b017	supplemented	ref dports 异句：引言四内核配对句
