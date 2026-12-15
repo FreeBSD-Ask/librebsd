@@ -1,7 +1,7 @@
 kind=title
 vol=V17
 title_count=60
-ledger_sha256=f1016ae4d637ced390ca4725a0eb54a5cbdaf52997ad05764c3041c1d6d42224
+ledger_sha256=e627f1555b808b2c6bf9ecf9d8659b280c91509852f4ee41e63daeb605ef1d30
 approved_by=ykla
-approved_at=2026-12-06
-note=008-6 T311 改题落账（第4章12行 title→选中题去公式化重拟、status=final；status_pre008 列存原 final 可回退；title_version=2 记 target_identity；第三十九件 H3 要求已批卷无 draft 故取 final；supersedes ef675c03）
+approved_at=2026-12-15
+note=008-6 U-09 改题：V17.4.2.2 从医学到计算机→专业未定与入学后的转向（呈审件 V17-4.2.2-题名呈审-20261208 选中 24 分；ykla 2026-12-15 批准；title_version 2→3 记 target_identity；supersedes f1016ae4）
