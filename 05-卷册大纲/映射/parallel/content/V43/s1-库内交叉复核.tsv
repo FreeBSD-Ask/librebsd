@@ -1,20 +1,37 @@
 subsection_id	title	source	object_id	ref_id	score	quality	snippet	status	拟用途
-V43.1.4.3	长期维护的成本核算	claim	CL-RM-010307		1.30	A	2024 年 9 月 lang/tcl90 更新至 Tcl 9.0.0 正式版——Tcl 大版本 8→9 跨越即日进入 FreeBSD ports（Pietro Cerutti 长期维护的 tcltk@ 工作样本）	可推	claim 复用（S2 先库后网）
-V43.3.4.2	候选版本的递次告知	ref_title	2789	2789	0.268	C	The OpenBSD 2.0 release（OpenBSD 2.0 发布公告） Theo de Raadt（deraadt@theos.com） 1996	可推	文献线索（须核全文再定 D1/D2）
-V43.3.5.1	商标持有的法人主体	sacred	2354		0.279	C	在大部分国家，FreeBSD 商标由 FreeBSD 基金会持有。	可推	史观参照（不作证据，仅定题面归属）
-V43.3.5.3	注册地与章程依据	fulltext_summary	969	969	0.223	C	Program Fundraising Administrative Total Revenue Donations 1,250,000.00 $1,250,000.00 Total Revenue $1,250,000.00 Expens	可推	全文综述候选（D1 型，核对原文后落块）
-V43.3.5.3	注册地与章程依据	fulltext_summary	993	993	0.223	C	12/2011 46 LET’S TALK I t also funds and manages development projects, sponsors FreeBSD events and Developer Summits, an	可推	全文综述候选（D1 型，核对原文后落块）
-V43.3.5.3	注册地与章程依据	fulltext_summary	1133	1133	0.223	C	Eclipse Foundation Inc. Implementing the Eclipse IP Policy v. 5.0 Page 1 of 4 Implementing the IP Policy April 18, 2018 	可推	全文综述候选（D1 型，核对原文后落块）
-V43.3.5.4	免税地位的法律定性	fulltext_summary	969	969	0.235	C	Program Fundraising Administrative Total Revenue Donations 1,250,000.00 $1,250,000.00 Total Revenue $1,250,000.00 Expens	可推	全文综述候选（D1 型，核对原文后落块）
-V43.3.5.4	免税地位的法律定性	fulltext_summary	993	993	0.235	C	12/2011 46 LET’S TALK I t also funds and manages development projects, sponsors FreeBSD events and Developer Summits, an	可推	全文综述候选（D1 型，核对原文后落块）
-V43.3.5.4	免税地位的法律定性	fulltext_summary	1133	1133	0.235	C	Eclipse Foundation Inc. Implementing the Eclipse IP Policy v. 5.0 Page 1 of 4 Implementing the IP Policy April 18, 2018 	可推	全文综述候选（D1 型，核对原文后落块）
-V43.4.6.1	治理决议的书面留存	fulltext_summary	151	151	0.260	C	OpenBSD vmm/vmd Update Mike Larkin bhyvecon 2016 11 Mar 2016 – Tokyo, Japan Agenda ●History and overview of vmm / vmd ●C	可推	全文综述候选（D1 型，核对原文后落块）
-V43.5.1.3	广告条款的删减沿革	ref_title	2548	2548	0.300	B	BSD-4-Clause（Original BSD License，广告条款版）官方文本 1990	可推	文献线索（须核全文再定 D1/D2）
-V43.5.1.4	署名与背书的义务边界	fulltext_summary	931	931	0.249	C	BSD Licensed Toolchain Mini-summit FOSDEM 2011 Outline • FreeBSD Toolchain Status • NetBSD Toolchain Status • Minix Tool	可推	全文综述候选（D1 型，核对原文后落块）
-V43.5.3.4	上游删改的镜像跟进	ref_title	2548	2548	0.241	C	BSD-4-Clause（Original BSD License，广告条款版）官方文本 1990	可推	文献线索（须核全文再定 D1/D2）
-V43.5.3.4	上游删改的镜像跟进	sacred	2111		0.235	C	本项目的镜像网站 docs.bsdcn.org 基于 VitePress 构建。	可推	史观参照（不作证据，仅定题面归属）
-V43.6.5.1	变更摘要的公开记录	ref_title	2576	2576	0.233	C	OpenSSL License（OpenSSL + SSLeay 双许可证）官方文本 1998	可推	文献线索（须核全文再定 D1/D2）
-V43.7.1.1	吉祥物命名的流传误会	sacred	2269		0.262	C	吉祥物	可推	史观参照（不作证据，仅定题面归属）
-V43.7.2.5	单行注释的标记方式	claim	CL-RM-015652		0.70	A	Keith Moore 询问 4.4BSD 中非 AT&T 部分的标记方式；Spencer 等回复标记与再分发—— 4.4 源树结构一手讨论。	可推	claim 复用（S2 先库后网）
-V43.8.3.4	配置更新的指路章节	sacred	232		0.237	C	10.12 真理性的层级	可推	史观参照（不作证据，仅定题面归属）
-V43.8.6.5	规模压力的缓解手段	fulltext_summary	190	190	0.241	C	Secure Internet Servers/Firewalls with Ian F. Darwin http://www.darwinsys.com http://www.openbsd.org What you will learn	可推	全文综述候选（D1 型，核对原文后落块）
+V43.1.2.1	单源码树：多平台承诺	ref_title	11041	11041	0.250	C	Announcing NetBSD 9.0（NetBSD 9.0 发行公告，2020-02-14） The NetBSD Project 2020	可推	文献线索（须核全文再定 D1/D2）
+V43.1.2.1	单源码树：多平台承诺	ref_title	11225	11225	0.237	C	Linux 2.2.26 源码树（include/asm-i386/smplock.h、kernel/sched.c） Linux Kernel Archives 2004	可推	文献线索（须核全文再定 D1/D2）
+V43.2.1.2	KNF 旧名沿袭的标记	ref_title	10814	10814	0.223	C	FreeBSD share/man/man9/style.9（内核源码风格指南，cgit plain 视图） The FreeBSD Project 2025	可推	文献线索（须核全文再定 D1/D2）
+V43.2.3.2	构建目标：自由软件的配置便利	claim	CL-3-013		0.70	A	Christopher M. Kelty 2008 年出版《Two Bits: The Cultural Significance of Free Software》，研究自由软件的文化意义。	可推	claim 复用（S2 先库后网）
+V43.3.1.5	四人创建：署名次序	ref_title	11160	11160	0.292	C	DragonFlyBSD: history（官方史页） The DragonFly Project 2019	可推	文献线索（须核全文再定 D1/D2）
+V43.3.1.5	四人创建：署名次序	ref_title	11590	11590	0.292	C	History of the NetBSD Project - 官方史页 The NetBSD Foundation 2026	可推	文献线索（须核全文再定 D1/D2）
+V43.3.1.5	四人创建：署名次序	ref_title	10834	10834	0.259	C	How Apache Came to Be（Apache HTTP Server 项目官方史页） The Apache Software Foundation 2025	可推	文献线索（须核全文再定 D1/D2）
+V43.3.3.5	变更清单：CHANGES 的随版解释	ref_title	10894	10894	0.237	C	NetBSD 1.1 change list（官方变更清单页） THE NETBSD PROJECT 1995	可推	文献线索（须核全文再定 D1/D2）
+V43.3.4.1	公告套语：固定句式	ref_title	11041	11041	0.317	B	Announcing NetBSD 9.0（NetBSD 9.0 发行公告，2020-02-14） The NetBSD Project 2020	可推	文献线索（须核全文再定 D1/D2）
+V43.3.4.1	公告套语：固定句式	ref_title	10716	10716	0.244	C	FreeBSD 15.1-RELEASE Announcement（官方发行公告） The FreeBSD Release Engineering Team 2026	可推	文献线索（须核全文再定 D1/D2）
+V43.3.4.2	候选递次：编号与公开刻度	ref_title	2789	2789	0.264	C	The OpenBSD 2.0 release（OpenBSD 2.0 发布公告） Theo de Raadt（deraadt@theos.com） 1996	可推	文献线索（须核全文再定 D1/D2）
+V43.3.4.2	候选递次：编号与公开刻度	ref_title	5932	5932	0.229	C	与 Spencer 1985-12 net.sources 公告 1985	可推	文献线索（须核全文再定 D1/D2）
+V43.3.5.1	商标持有：可执行排他权	sacred	2354		0.281	C	在大部分国家，FreeBSD 商标由 FreeBSD 基金会持有。	可推	史观参照（不作证据，仅定题面归属）
+V43.3.5.1	商标持有：可执行排他权	ref_title	10865	10865	0.262	C	About the Foundation（FreeBSD 基金会法人自述页） The FreeBSD Foundation 2026	可推	文献线索（须核全文再定 D1/D2）
+V43.3.5.3	特拉华注册：章程自治	fulltext_summary	969	969	0.238	C	Program Fundraising Administrative Total Revenue Donations 1,250,000.00 $1,250,000.00 Total Revenue $1,250,000.00 Expens	可推	全文综述候选（D1 型，核对原文后落块）
+V43.3.5.3	特拉华注册：章程自治	fulltext_summary	993	993	0.238	C	12/2011 46 LET’S TALK I t also funds and manages development projects, sponsors FreeBSD events and Developer Summits, an	可推	全文综述候选（D1 型，核对原文后落块）
+V43.3.5.3	特拉华注册：章程自治	fulltext_summary	1133	1133	0.238	C	Eclipse Foundation Inc. Implementing the Eclipse IP Policy v. 5.0 Page 1 of 4 Implementing the IP Policy April 18, 2018 	可推	全文综述候选（D1 型，核对原文后落块）
+V43.3.5.4	免税定性：税法口径	fulltext_summary	969	969	0.244	C	Program Fundraising Administrative Total Revenue Donations 1,250,000.00 $1,250,000.00 Total Revenue $1,250,000.00 Expens	可推	全文综述候选（D1 型，核对原文后落块）
+V43.3.5.4	免税定性：税法口径	fulltext_summary	993	993	0.244	C	12/2011 46 LET’S TALK I t also funds and manages development projects, sponsors FreeBSD events and Developer Summits, an	可推	全文综述候选（D1 型，核对原文后落块）
+V43.3.5.4	免税定性：税法口径	fulltext_summary	1133	1133	0.244	C	Eclipse Foundation Inc. Implementing the Eclipse IP Policy v. 5.0 Page 1 of 4 Implementing the IP Policy April 18, 2018 	可推	全文综述候选（D1 型，核对原文后落块）
+V43.4.2.5	委员会：董事会设立的授权来源	claim	CL-RM-011657		1.10	B	John Quarterman（UT Austin）公告受 USENIX 董事会指派出任 IEEE P1003 标准委员会 USENIX 代表并承诺在 net.usenix 与 ;login: 报告——USENIX 参与标准化进程的组织史一	可推	claim 复用（S2 先库后网）
+V43.4.4.2	简单多数：程序条款更易调整	ref_title	10621	10621	0.228	C	Charter of The TODO Group General Members and Steering Committee（TODO 章程） TODO Group 2026	可推	文献线索（须核全文再定 D1/D2）
+V43.4.6.1	治理决议：档案化的书面轨迹	fulltext_summary	151	151	0.251	C	OpenBSD vmm/vmd Update Mike Larkin bhyvecon 2016 11 Mar 2016 – Tokyo, Japan Agenda ●History and overview of vmm / vmd ●C	可推	全文综述候选（D1 型，核对原文后落块）
+V43.5.1.3	广告条款：删减沿革的节点	ref_title	2548	2548	0.281	C	BSD-4-Clause（Original BSD License，广告条款版）官方文本 1990	可推	文献线索（须核全文再定 D1/D2）
+V43.5.3.4	镜像跟进：上游删改	ref_title	2548	2548	0.252	C	BSD-4-Clause（Original BSD License，广告条款版）官方文本 1990	可推	文献线索（须核全文再定 D1/D2）
+V43.5.3.4	镜像跟进：上游删改	sacred	2111		0.240	C	本项目的镜像网站 docs.bsdcn.org 基于 VitePress 构建。	可推	史观参照（不作证据，仅定题面归属）
+V43.6.4.3	降级通知：收件人约定	ref_title	10739	10739	0.267	C	freebsd-chat 邮件列表：Re: New Open Source License: Single Supplier Open Source License（Chris Pressey，2004-01-25） Chris Press	可推	文献线索（须核全文再定 D1/D2）
+V43.6.5.1	变更摘要：公开留存的渠道	ref_title	10895	10895	0.385	B	OpenBSD 2.0 Changelog（官方变更页） THE OPENBSD PROJECT 1996	可推	文献线索（须核全文再定 D1/D2）
+V43.6.5.2	订阅渠道：逐条变更的推送	ref_title	10739	10739	0.252	C	freebsd-chat 邮件列表：Re: New Open Source License: Single Supplier Open Source License（Chris Pressey，2004-01-25） Chris Press	可推	文献线索（须核全文再定 D1/D2）
+V43.7.1.1	吉祥物命名：流传中的误会	sacred	2269		0.251	C	吉祥物	可推	史观参照（不作证据，仅定题面归属）
+V43.7.2.4	用法说明：手册体例	ref_title	10972	10972	0.239	C	xen(4) — FreeBSD 手册页（Xen Hypervisor Support） FreeBSD Project 2026	可推	文献线索（须核全文再定 D1/D2）
+V43.8.3.4	配置更新：指路章节的安排	sacred	232		0.229	C	10.12 真理性的层级	可推	史观参照（不作证据，仅定题面归属）
+V43.8.4.1	吉祥物形象：官方站页的陈列	sacred	2269		0.279	C	吉祥物	可推	史观参照（不作证据，仅定题面归属）
+V43.8.4.1	吉祥物形象：官方站页的陈列	ref_title	11381	11381	0.228	C	Rust version policy（Rust for Linux 官方站） Rust for Linux Project 2026	可推	文献线索（须核全文再定 D1/D2）
+V43.8.4.1	吉祥物形象：官方站页的陈列	ref_title	11382	11382	0.228	C	Rust kernel policy（Rust for Linux 官方站） Rust for Linux Project 2026	可推	文献线索（须核全文再定 D1/D2）
+V43.8.6.5	规模压力：缓解手段	fulltext_summary	190	190	0.250	C	Secure Internet Servers/Firewalls with Ian F. Darwin http://www.darwinsys.com http://www.openbsd.org What you will learn	可推	全文综述候选（D1 型，核对原文后落块）

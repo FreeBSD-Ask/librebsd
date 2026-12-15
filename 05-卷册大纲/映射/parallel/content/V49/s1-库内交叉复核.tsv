@@ -1,49 +1,88 @@
 subsection_id	title	source	object_id	ref_id	score	quality	snippet	status	拟用途
-V49.1.4.3	自旋锁与 token 的分层配合	sacred	320		0.226	C	14.5 文档与代码的本体平等	可推	史观参照（不作证据，仅定题面归属）
-V49.2.2.1	1.x 世代的内核基础设施铺开	fulltext_summary	216	216	0.253	C	Mach: A New Kernel Foundation For UNIX Development Mike Accetta, Robert Baron, William Bolosky, David Golub, Richard Ras	可推	全文综述候选（D1 型，核对原文后落块）
-V49.2.3.5	并发模型与硬件核数的适配	sacred	2369		0.242	C	2.3 FreeBSD 开发模型	可推	史观参照（不作证据，仅定题面归属）
-V49.2.5.1	调度器在多核下的负载均衡	claim	CL-RM-016067		1.10	A	altq 与双核（多核）处理器共用时的异常观察（altq 与 QoS 调度在多核下的锁/调度问题），BBN 现场测试一手报告	可推	claim 复用（S2 先库后网）
-V49.2.5.2	用户线程调度器的选择逻辑	fulltext_summary	520	520	0.246	C	USENIX Association Proceedings of BSDCon ’03 San Mateo, CA, USA September 8—12, 2003 THE ADVANCED COMPUTING SYSTEMS ASSO	可推	全文综述候选（D1 型，核对原文后落块）
-V49.2.5.2	用户线程调度器的选择逻辑	fulltext_summary	527	527	0.246	C	5­ September 2004 QUEUE rants: feedback@acmqueue.com in FreeBSD 5.2 Thread Scheduling QUEUE September 2004 59 more queue	可推	全文综述候选（D1 型，核对原文后落块）
-V49.2.5.2	用户线程调度器的选择逻辑	fulltext_summary	107	107	0.228	C	Your scheduler is not the problem Martin Pieuchot mpi@openbsd.org EuroBSDcon, Paris September 2017 Your OS doesn’t work 	可推	全文综述候选（D1 型，核对原文后落块）
-V49.2.5.2	用户线程调度器的选择逻辑	claim	CL-5-106		1.10	A	ULE 是 Jeff Roberson 于 2003 年为 FreeBSD 设计的现代调度器，论文指出既有线程调度器已不适应项目变化后的优先级与硬件目标。	可推	claim 复用（S2 先库后网）
-V49.2.6.3	未落地提案的技术障碍	ref_title	2462	2462	0.221	C	Fabry 提案：A VLSI Design OS（DTIC ADA094691） FABRY R S 1980	可推	文献线索（须核全文再定 D1/D2）
-V49.2.6.5	提案搁置对路线选择的影响	ref_title	2462	2462	0.225	C	Fabry 提案：A VLSI Design OS（DTIC ADA094691） FABRY R S 1980	可推	文献线索（须核全文再定 D1/D2）
-V49.3.2.1	B-tree 索引的组织方式	claim	CL-3-073		1.10	A	Codd 1970 年提出数据的关系模型，主张大型数据银行的未来用户不必知道数据在机器中的组织方式。	可推	claim 复用（S2 先库后网）
-V49.3.5.4	重写工期与发布节奏	ref_title	5638	5638	0.311	B	FreeBSD FUSE Rust 重写工作 	可推	文献线索（须核全文再定 D1/D2）
-V49.3.5.4	重写工期与发布节奏	claim	CL-RM-016918		0.70	A	patch #84-131 (ALPHA) 预告：strtod/MAX_DOUBLE/HUGE/SCSI 磁带驱动器/rwho 等补丁清单，patchkit 协调者自述新手办学与发布节奏方针	可推	claim 复用（S2 先库后网）
-V49.3.5.5	设计文档的公开渠道	ref_title	2460	2460	0.228	C	OpenBSD 邮件列表存档（marc.info） marc.info 	可推	文献线索（须核全文再定 D1/D2）
-V49.3.8.1	两代文件系统的技术沉积	claim	CL-3-056		1.10	A	McKusick、Joy、Leffler 与 Fabry 1984 年记载快速文件系统（FFS）的文件访问速率可达传统 UNIX 文件系统的十倍。	可推	claim 复用（S2 先库后网）
-V49.3.8.1	两代文件系统的技术沉积	claim	CL-2-041		1.10	A	McKusick、Joy、Leffler 与 Fabry（1984）描述了从原始 512 字节 UNIX 文件系统到 4.2BSD 发布的新文件系统（快速文件系统 FFS）的变更。	可推	claim 复用（S2 先库后网）
-V49.4.3.5	联系论证的证据强度	sacred	2198		0.275	C	推论	可推	史观参照（不作证据，仅定题面归属）
-V49.4.5.2	对象粒度与调度开销	ref_title	2602	2602	0.281	C	MGM v. Grokster, 380 F.3d 1154 (9th Cir. 2004)——SCOTUS 撤销对象 2004	可推	文献线索（须核全文再定 D1/D2）
-V49.5.1.3	库接口的兼容承诺	claim	CL-RM-010508		0.90	A	2017 年 12 月 Frank Wille 提议在 8.0 前移除 SunOS/68k 兼容层：其 28 位地址空间遗产正是 384MB 任务内存上限的元凶——三十年的兼容承诺走向终结。	可推	claim 复用（S2 先库后网）
-V49.5.3.5	包体系的外部依赖风险	sacred	2107		0.261	C	技术基础设施与平台支持	可推	史观参照（不作证据，仅定题面归属）
-V49.5.4.2	自 pkgsrc 转向 Ports 树的决策	sacred	2918		0.279	C	基本对比	可推	史观参照（不作证据，仅定题面归属）
-V49.5.7.1	构建工具链的组织结构	sacred	1911		0.305	B	本书的组织结构	可推	史观参照（不作证据，仅定题面归属）
-V49.5.7.1	构建工具链的组织结构	sacred	98		0.239	C	4.3 历史的重复性	可推	史观参照（不作证据，仅定题面归属）
-V49.5.7.1	构建工具链的组织结构	claim	CL-RM-010339		1.20	B	2025 年 Brooks Davis 为压缩构建时间瘦身 devel/llvm11：因 lang/ghc810 与 lang/ghc92 在 armv7/aarch64 的依赖而无法整体移除，只能剥离至仅剩 LLVM 核心——GHC 对旧	可推	claim 复用（S2 先库后网）
-V49.5.7.4	发行节奏与分支维护	sacred	3057		0.339	B	覆盖范围	可推	史观参照（不作证据，仅定题面归属）
-V49.6.1.5	继承栈的长期维护策略	claim	CL-RM-010599		0.90	A	2023 年 8 月 Taylor R Campbell 指出 veriexec 及其内部 fileassoc(9) API 需要维护与同步修复——完整性验证基础设施的长期维护缺口。	可推	claim 复用（S2 先库后网）
-V49.6.4.3	Intel 图形支持的代际覆盖	claim	CL-RM-010207		1.30	A	2024 年自述写出 gftfb(4)（Graffiti FrameBuffer，PCI Visualize EG）驱动——hppa 图形支持的现代扩展	可推	claim 复用（S2 先库后网）
-V49.6.5.3	安装器适配的缺口	claim	CL-RM-011181		1.10	B	2004年5月24日中国开发者 Gao Long 宣布已将 Linux 安装器 Anaconda 借助 linux.ko 移植到 FreeBSD 内核之上，以全图形方式完成安装，引发与 David Johnson 等关于 RPM 依赖与许可	可推	claim 复用（S2 先库后网）
-V49.6.6.1	支持硬件清单的维护	claim	CL-RM-010281		1.20	B	1998 年 4 月 Matthew N. Dodd 号召 Token Ring 开发者登记硬件清单并建项目页——FreeBSD Token Ring 支持从零散补丁转入有组织工程	可推	claim 复用（S2 先库后网）
-V49.6.6.4	用户硬件反馈的采集	ref_title	2460	2460	0.235	C	OpenBSD 邮件列表存档（marc.info） marc.info 	可推	文献线索（须核全文再定 D1/D2）
-V49.7.1.4	Xen 支持的延续状况	ref_title	6146	6146	0.223	C	UPDATING 20251001 条目 2025	可推	文献线索（须核全文再定 D1/D2）
-V49.7.6.2	用户态内核的启动步骤	claim	CL-RM-000011		1.10	B	Apple 官方内核编程指南记载 OS X 内核的 BSD 部分主要源自 FreeBSD；macOS 多数用户态工具与 C 库源自 FreeBSD 版本	可推	claim 复用（S2 先库后网）
-V49.8.5.3	长期维护的接续机制	claim	CL-RM-010307		1.30	A	2024 年 9 月 lang/tcl90 更新至 Tcl 9.0.0 正式版——Tcl 大版本 8→9 跨越即日进入 FreeBSD ports（Pietro Cerutti 长期维护的 tcltk@ 工作样本）	可推	claim 复用（S2 先库后网）
-V49.8.5.4	实验成果的沉淀形态	fulltext_summary	67	67	0.221	C	New trends in mandoc: Enhancing the modern toolbox for the classic documentation formats Ingo Schwarze <schwarze@openbsd	可推	全文综述候选（D1 型，核对原文后落块）
-V49.8.6.3	未竟事项的完整清单	claim	CL-RM-029219		0.70	A	Sun 控制台转义序列的完整清单可查 SunView 手册后面的 tty 子窗口转义码表与 /etc/termcap	可推	claim 复用（S2 先库后网）
-V49.8.6.3	未竟事项的完整清单	claim	CL-RM-019237		0.70	A	Baldwin 追问发布流程中 ports 包集的完整清单	可推	claim 复用（S2 先库后网）
-V49.8.7.1	安全公告与响应次序	fulltext_summary	4	4	0.245	C	The UNIX- HATERS Handbook The UNIX- HATERS Handbook “Two of the most famous products of Berkeley are LSD and Unix. I don	可推	全文综述候选（D1 型，核对原文后落块）
-V49.8.7.1	安全公告与响应次序	fulltext_summary	93	93	0.245	C	Making make parallel - legacy code nightmare Marc Espie <espie@openbsd.org> September 27, 2014 Marc Espie <espie@openbsd	可推	全文综述候选（D1 型，核对原文后落块）
-V49.8.7.1	安全公告与响应次序	fulltext_summary	99	99	0.245	C	Bidirectional Forwarding Detection (BFD) implementation and support in OpenBSD Peter Hessler phessler@openbsd.org OpenBS	可推	全文综述候选（D1 型，核对原文后落块）
-V49.8.7.1	安全公告与响应次序	claim	CL-7-051		1.30	A	FreeBSD 项目以安全公告（Security Advisories）与勘误通告（Errata Notices）作为其安全漏洞的正式披露与响应机制。	可推	claim 复用（S2 先库后网）
-V49.8.8.1	1.0 至 2.0 的发行节点	ref_title	6199	6199	0.247	C	Index of /pub/OpenBSD/（官方发行仓库） The OpenBSD Project 2025	可推	文献线索（须核全文再定 D1/D2）
-V49.9.2.1	submit 邮件的评审环节	ref_title	2460	2460	0.415	B	OpenBSD 邮件列表存档（marc.info） marc.info 	可推	文献线索（须核全文再定 D1/D2）
-V49.9.2.1	submit 邮件的评审环节	ref_title	2735	2735	0.291	C	COFF（Computer Old Farts Forum）邮件列表存档 2018-2026（87 个月度 txt） COFF Mailing List 2018	可推	文献线索（须核全文再定 D1/D2）
-V49.9.2.1	submit 邮件的评审环节	ref_title	5472	5472	0.257	C	BSD 邮件列表存档 [EB/OL]. <https://www.dragonflybsd.org/mailinglists/>, 2006-2008 年间 vkernel 相关讨论 2006	可推	文献线索（须核全文再定 D1/D2）
-V49.9.2.2	提交权的授予与收回	sacred	2358		0.250	C	提交者	可推	史观参照（不作证据，仅定题面归属）
-V49.9.2.5	协作规模与人际结构	sacred	2358		0.240	C	提交者	可推	史观参照（不作证据，仅定题面归属）
-V49.9.3.5	发布工程的惯例沉淀	sacred	98		0.224	C	4.3 历史的重复性	可推	史观参照（不作证据，仅定题面归属）
-V49.9.7.5	文档工程的实际水平	claim	CL-RM-010519		1.30	A	2004 年 1 月 Marcin Zieciak 宣告波兰文档项目（Polska Dokumentacja NetBSD）已启动并公开站点——地方文档工程的成型。	可推	claim 复用（S2 先库后网）
+V49.1.4.3	分层配合：自旋锁与令牌	sacred	320		0.221	C	14.5 文档与代码的本体平等	可推	史观参照（不作证据，仅定题面归属）
+V49.2.2.1	内核基础：一代世代的铺开	fulltext_summary	216	216	0.228	C	Mach: A New Kernel Foundation For UNIX Development Mike Accetta, Robert Baron, William Bolosky, David Golub, Richard Ras	可推	全文综述候选（D1 型，核对原文后落块）
+V49.2.2.4	时间跨度：一代世代的里程碑	fulltext_fact	kf-bell-10022-113	10022	0.237	C	1944和1945年 S. O. Rice 发表了关于噪声的里程碑式研究	可推	全文补证候选（S1 命中即复用，D1 型）
+V49.2.2.5	验证手段：基础设施的准备	claim	CL-RM-010599		0.90	A	2023 年 8 月 Taylor R Campbell 指出 veriexec 及其内部 fileassoc(9) API 需要维护与同步修复——完整性验证基础设施的长期维护缺口。	可推	claim 复用（S2 先库后网）
+V49.2.2.5	验证手段：基础设施的准备	claim	CL-RM-010591		0.90	A	2017 年 8 月 Sevan Janiyan 提议分两步移除 veriexec 生成 SHA1/MD5 签名的能力——完整性验证基础设施的密码学现代化。	可推	claim 复用（S2 先库后网）
+V49.2.3.1	并发原语：消息传递下的选择	ref_title	10508	10508	0.295	C	msgport(9) — LWKT 消息传递接口 DragonFly BSD Project 2014	可推	文献线索（须核全文再定 D1/D2）
+V49.2.3.5	适配关系：并发模型与核数	sacred	2369		0.236	C	2.3 FreeBSD 开发模型	可推	史观参照（不作证据，仅定题面归属）
+V49.2.5.2	选择逻辑：用户线程调度的依据	fulltext_summary	520	520	0.233	C	USENIX Association Proceedings of BSDCon ’03 San Mateo, CA, USA September 8–12, 2003 THE ADVANCED COMPUTING SYSTEMS ASSO	可推	全文综述候选（D1 型，核对原文后落块）
+V49.2.5.2	选择逻辑：用户线程调度的依据	fulltext_summary	527	527	0.233	C	5­ September 2004 QUEUE rants: feedback@acmqueue.com in FreeBSD 5.2 Thread Scheduling QUEUE September 2004 59 more queue	可推	全文综述候选（D1 型，核对原文后落块）
+V49.2.6.5	路线影响：提案搁置	ref_title	2462	2462	0.232	C	Fabry 提案：A VLSI Design OS（DTIC ADA094691） FABRY R S 1980	可推	文献线索（须核全文再定 D1/D2）
+V49.3.2.4	布局取舍：元数据	ref_title	11655	11655	0.263	C	SPDX License List: ISC License（元数据） SPDX Project (Linux Foundation) 2026	可推	文献线索（须核全文再定 D1/D2）
+V49.3.5.1	决策触发：重写起因	ref_title	10682	10682	0.289	C	Linux 0.01 发布说明 RELNOTES-0.01 Linus Torvalds 1991	可推	文献线索（须核全文再定 D1/D2）
+V49.3.5.1	决策触发：重写起因	ref_title	11369	11369	0.289	C	Linux 0.12 发布说明 RELNOTES-0.12 Torvalds L. 1992	可推	文献线索（须核全文再定 D1/D2）
+V49.3.5.4	工期节奏：重写发布安排	ref_title	5638	5638	0.296	C	FreeBSD FUSE Rust 重写工作 	可推	文献线索（须核全文再定 D1/D2）
+V49.3.5.5	公开渠道：设计文档发布	ref_title	10739	10739	0.322	B	freebsd-chat 邮件列表：Re: New Open Source License: Single Supplier Open Source License（Chris Pressey，2004-01-25） Chris Press	可推	文献线索（须核全文再定 D1/D2）
+V49.3.5.5	公开渠道：设计文档发布	ref_title	2460	2460	0.233	C	OpenBSD 邮件列表存档（marc.info） marc.info 	可推	文献线索（须核全文再定 D1/D2）
+V49.3.7.1	结构对照：三者元数据的比较	ref_title	11655	11655	0.258	C	SPDX License List: ISC License（元数据） SPDX Project (Linux Foundation) 2026	可推	文献线索（须核全文再定 D1/D2）
+V49.4.3.5	证据强度：联系论证的实际分寸	sacred	2198		0.255	C	推论	可推	史观参照（不作证据，仅定题面归属）
+V49.4.5.1	延迟上限：消息传递的边界	ref_title	10508	10508	0.228	C	msgport(9) — LWKT 消息传递接口 DragonFly BSD Project 2014	可推	文献线索（须核全文再定 D1/D2）
+V49.4.5.2	对象粒度：划分与调度开销	ref_title	2602	2602	0.262	C	MGM v. Grokster, 380 F.3d 1154 (9th Cir. 2004)——SCOTUS 撤销对象 2004	可推	文献线索（须核全文再定 D1/D2）
+V49.5.1.1	继承范围：用户空间代码的来源	ref_title	11225	11225	0.290	C	Linux 2.2.26 源码树（include/asm-i386/smplock.h、kernel/sched.c） Linux Kernel Archives 2004	可推	文献线索（须核全文再定 D1/D2）
+V49.5.1.2	命令集沿用：基本工具	ref_title	10462	10462	0.314	B	DragonFly BSD Release 3.8 发行说明 DragonFly BSD Project 2014	可推	文献线索（须核全文再定 D1/D2）
+V49.5.1.2	命令集沿用：基本工具	ref_title	10463	10463	0.314	B	DragonFly BSD Release 3.6 发行说明 DragonFly BSD Project 2013	可推	文献线索（须核全文再定 D1/D2）
+V49.5.1.2	命令集沿用：基本工具	ref_title	10464	10464	0.314	B	DragonFly BSD Release 2.4 发行说明 DragonFly BSD Project 2009	可推	文献线索（须核全文再定 D1/D2）
+V49.5.3.5	依赖风险：外部包体系的约束	sacred	2107		0.247	C	技术基础设施与平台支持	可推	史观参照（不作证据，仅定题面归属）
+V49.5.4.2	转向决策：从包体系到移植树	sacred	2918		0.265	C	基本对比	可推	史观参照（不作证据，仅定题面归属）
+V49.5.6.3	元数据字段：包格式的设计	ref_title	11655	11655	0.241	C	SPDX License List: ISC License（元数据） SPDX Project (Linux Foundation) 2026	可推	文献线索（须核全文再定 D1/D2）
+V49.5.7.1	构建工具链：组织方式	sacred	98		0.240	C	4.3 历史的重复性	可推	史观参照（不作证据，仅定题面归属）
+V49.5.7.1	构建工具链：组织方式	sacred	1911		0.225	C	本书的组织结构	可推	史观参照（不作证据，仅定题面归属）
+V49.5.7.4	分支维护：发行节奏的安排	sacred	3057		0.316	B	覆盖范围	可推	史观参照（不作证据，仅定题面归属）
+V49.6.1.4	调优记录：网络性能数据	ref_title	10462	10462	0.279	C	DragonFly BSD Release 3.8 发行说明 DragonFly BSD Project 2014	可推	文献线索（须核全文再定 D1/D2）
+V49.6.1.4	调优记录：网络性能数据	ref_title	10463	10463	0.279	C	DragonFly BSD Release 3.6 发行说明 DragonFly BSD Project 2013	可推	文献线索（须核全文再定 D1/D2）
+V49.6.1.4	调优记录：网络性能数据	ref_title	10464	10464	0.279	C	DragonFly BSD Release 2.4 发行说明 DragonFly BSD Project 2009	可推	文献线索（须核全文再定 D1/D2）
+V49.6.2.2	适配成本：内核接口分叉的负担	ref_title	10432	10432	0.228	C	bpf(4) — FreeBSD 内核接口手册页（Berkeley Packet Filter） The FreeBSD Project 2026	可推	文献线索（须核全文再定 D1/D2）
+V49.6.3.2	适配现状：存储接口与阵列	ref_title	10462	10462	0.305	B	DragonFly BSD Release 3.8 发行说明 DragonFly BSD Project 2014	可推	文献线索（须核全文再定 D1/D2）
+V49.6.3.2	适配现状：存储接口与阵列	ref_title	10463	10463	0.305	B	DragonFly BSD Release 3.6 发行说明 DragonFly BSD Project 2013	可推	文献线索（须核全文再定 D1/D2）
+V49.6.3.2	适配现状：存储接口与阵列	ref_title	10464	10464	0.305	B	DragonFly BSD Release 2.4 发行说明 DragonFly BSD Project 2009	可推	文献线索（须核全文再定 D1/D2）
+V49.6.3.4	跟进速度：新接口标准的落地	ref_title	10682	10682	0.266	C	Linux 0.01 发布说明 RELNOTES-0.01 Linus Torvalds 1991	可推	文献线索（须核全文再定 D1/D2）
+V49.6.3.4	跟进速度：新接口标准的落地	ref_title	11369	11369	0.266	C	Linux 0.12 发布说明 RELNOTES-0.12 Torvalds L. 1992	可推	文献线索（须核全文再定 D1/D2）
+V49.6.4.3	代际覆盖：图形芯片支持的跨度	ref_title	10462	10462	0.297	C	DragonFly BSD Release 3.8 发行说明 DragonFly BSD Project 2014	可推	文献线索（须核全文再定 D1/D2）
+V49.6.4.3	代际覆盖：图形芯片支持的跨度	ref_title	10463	10463	0.297	C	DragonFly BSD Release 3.6 发行说明 DragonFly BSD Project 2013	可推	文献线索（须核全文再定 D1/D2）
+V49.6.4.3	代际覆盖：图形芯片支持的跨度	ref_title	10464	10464	0.297	C	DragonFly BSD Release 2.4 发行说明 DragonFly BSD Project 2009	可推	文献线索（须核全文再定 D1/D2）
+V49.6.5.1	启动支持：固件接口的落地程度	ref_title	10462	10462	0.269	C	DragonFly BSD Release 3.8 发行说明 DragonFly BSD Project 2014	可推	文献线索（须核全文再定 D1/D2）
+V49.6.5.1	启动支持：固件接口的落地程度	ref_title	10463	10463	0.269	C	DragonFly BSD Release 3.6 发行说明 DragonFly BSD Project 2013	可推	文献线索（须核全文再定 D1/D2）
+V49.6.5.1	启动支持：固件接口的落地程度	ref_title	10464	10464	0.269	C	DragonFly BSD Release 2.4 发行说明 DragonFly BSD Project 2009	可推	文献线索（须核全文再定 D1/D2）
+V49.6.6.3	清单收缩：硬件淘汰的节奏	ref_title	10462	10462	0.288	C	DragonFly BSD Release 3.8 发行说明 DragonFly BSD Project 2014	可推	文献线索（须核全文再定 D1/D2）
+V49.6.6.3	清单收缩：硬件淘汰的节奏	ref_title	10463	10463	0.288	C	DragonFly BSD Release 3.6 发行说明 DragonFly BSD Project 2013	可推	文献线索（须核全文再定 D1/D2）
+V49.6.6.3	清单收缩：硬件淘汰的节奏	ref_title	10464	10464	0.288	C	DragonFly BSD Release 2.4 发行说明 DragonFly BSD Project 2009	可推	文献线索（须核全文再定 D1/D2）
+V49.6.6.4	反馈采集：用户硬件的渠道	ref_title	10739	10739	0.302	B	freebsd-chat 邮件列表：Re: New Open Source License: Single Supplier Open Source License（Chris Pressey，2004-01-25） Chris Press	可推	文献线索（须核全文再定 D1/D2）
+V49.7.1.1	引入阶段：外部虚拟机监视器的支持	sacred	2497		0.221	A	Alpha-Omega 项目先后审计了 FreeBSD 的 bhyve 虚拟机监视器和 Capsicum 沙盒框架，以提升 FreeBSD 项目的安全性。	可推	史观参照（不作证据，仅定题面归属）
+V49.7.1.3	资源投入：虚拟化路线的分量	ref_title	10462	10462	0.285	C	DragonFly BSD Release 3.8 发行说明 DragonFly BSD Project 2014	可推	文献线索（须核全文再定 D1/D2）
+V49.7.1.3	资源投入：虚拟化路线的分量	ref_title	10463	10463	0.285	C	DragonFly BSD Release 3.6 发行说明 DragonFly BSD Project 2013	可推	文献线索（须核全文再定 D1/D2）
+V49.7.1.3	资源投入：虚拟化路线的分量	ref_title	10464	10464	0.285	C	DragonFly BSD Release 2.4 发行说明 DragonFly BSD Project 2009	可推	文献线索（须核全文再定 D1/D2）
+V49.7.2.2	实现层次：虚拟机监控接口	claim	CL-1-126		0.70	A	FreeBSD 的 bhyve 虚拟机监控器支持的客户机操作系统包括 *BSD、Linux、Windows 以及 Illumos、Plan 9 等。	可推	claim 复用（S2 先库后网）
+V49.7.4.3	运维门槛：云环境的实际	ref_title	10793	10793	0.356	B	NetBSD Mirrors（官方镜像与 AnonCVS 页） The NetBSD Foundation 2026	可推	文献线索（须核全文再定 D1/D2）
+V49.7.5.1	平台定位：服务器与实验用途	ref_title	10462	10462	0.280	C	DragonFly BSD Release 3.8 发行说明 DragonFly BSD Project 2014	可推	文献线索（须核全文再定 D1/D2）
+V49.7.5.1	平台定位：服务器与实验用途	ref_title	10463	10463	0.280	C	DragonFly BSD Release 3.6 发行说明 DragonFly BSD Project 2013	可推	文献线索（须核全文再定 D1/D2）
+V49.7.5.1	平台定位：服务器与实验用途	ref_title	10464	10464	0.280	C	DragonFly BSD Release 2.4 发行说明 DragonFly BSD Project 2009	可推	文献线索（须核全文再定 D1/D2）
+V49.7.6.5	代码留存：退出后代码的处置	ref_title	11225	11225	0.280	C	Linux 2.2.26 源码树（include/asm-i386/smplock.h、kernel/sched.c） Linux Kernel Archives 2004	可推	文献线索（须核全文再定 D1/D2）
+V49.7.8.2	教学可行：课程用途的评估	ref_title	10705	10705	0.247	C	FSF 对 NPL 的评估：The Netscape Public License Free Software Foundation 1998	可推	文献线索（须核全文再定 D1/D2）
+V49.8.2.1	当代回声：消息传递设计	ref_title	10508	10508	0.249	C	msgport(9) — LWKT 消息传递接口 DragonFly BSD Project 2014	可推	文献线索（须核全文再定 D1/D2）
+V49.8.3.4	受挫环节：探索阻碍	ref_title	10682	10682	0.338	B	Linux 0.01 发布说明 RELNOTES-0.01 Linus Torvalds 1991	可推	文献线索（须核全文再定 D1/D2）
+V49.8.3.4	受挫环节：探索阻碍	ref_title	11369	11369	0.338	B	Linux 0.12 发布说明 RELNOTES-0.12 Torvalds L. 1992	可推	文献线索（须核全文再定 D1/D2）
+V49.8.3.4	受挫环节：探索阻碍	ref_title	10549	10549	0.221	C	tuning(7) — FreeBSD 杂类手册页（性能调优） The FreeBSD Project 2026	可推	文献线索（须核全文再定 D1/D2）
+V49.8.5.3	接续机制：长期维护的编制	claim	CL-RM-010307		0.70	A	2024 年 9 月 lang/tcl90 更新至 Tcl 9.0.0 正式版——Tcl 大版本 8→9 跨越即日进入 FreeBSD ports（Pietro Cerutti 长期维护的 tcltk@ 工作样本）	可推	claim 复用（S2 先库后网）
+V49.8.6.2	评估口径：技术成就的分量	ref_title	10705	10705	0.282	C	FSF 对 NPL 的评估：The Netscape Public License Free Software Foundation 1998	可推	文献线索（须核全文再定 D1/D2）
+V49.8.7.1	响应次序：安全公告处置顺序	fulltext_summary	4	4	0.234	C	The UNIX- HATERS Handbook The UNIX- HATERS Handbook “Two of the most famous products of Berkeley are LSD and Unix. I don	可推	全文综述候选（D1 型，核对原文后落块）
+V49.8.7.1	响应次序：安全公告处置顺序	fulltext_summary	93	93	0.234	C	Making make parallel - legacy code nightmare Marc Espie <espie@openbsd.org> September 27, 2014 Marc Espie <espie@openbsd	可推	全文综述候选（D1 型，核对原文后落块）
+V49.8.7.1	响应次序：安全公告处置顺序	fulltext_summary	99	99	0.234	C	Bidirectional Forwarding Detection (BFD) implementation and support in OpenBSD Peter Hessler phessler@openbsd.org OpenBS	可推	全文综述候选（D1 型，核对原文后落块）
+V49.8.7.3	做法比对：安全实践与通行规范的差异	sacred	2786		0.248	C	文件名规范的差异	可推	史观参照（不作证据，仅定题面归属）
+V49.9.1.2	迁移损失：提交历史的断点	ref_title	11655	11655	0.227	C	SPDX License List: ISC License（元数据） SPDX Project (Linux Foundation) 2026	可推	文献线索（须核全文再定 D1/D2）
+V49.9.1.3	规程重建：转换之后的流程	ref_title	11345	11345	0.258	C	libcxxrt：C++ ABI 实现（仓库说明） libcxxrt Project 2026	可推	文献线索（须核全文再定 D1/D2）
+V49.9.2.1	评审环节：提交邮件流转通道	ref_title	2460	2460	0.389	B	OpenBSD 邮件列表存档（marc.info） marc.info 	可推	文献线索（须核全文再定 D1/D2）
+V49.9.2.1	评审环节：提交邮件流转通道	ref_title	10739	10739	0.282	C	freebsd-chat 邮件列表：Re: New Open Source License: Single Supplier Open Source License（Chris Pressey，2004-01-25） Chris Press	可推	文献线索（须核全文再定 D1/D2）
+V49.9.2.1	评审环节：提交邮件流转通道	ref_title	2735	2735	0.273	C	COFF（Computer Old Farts Forum）邮件列表存档 2018-2026（87 个月度 txt） COFF Mailing List 2018	可推	文献线索（须核全文再定 D1/D2）
+V49.9.2.2	提交权限：授予与收回的规则	sacred	2358		0.227	C	提交者	可推	史观参照（不作证据，仅定题面归属）
+V49.9.2.5	协作规模：人际结构密度	sacred	2358		0.247	C	提交者	可推	史观参照（不作证据，仅定题面归属）
+V49.9.3.3	编写分工：发行说明协作	ref_title	10462	10462	0.311	B	DragonFly BSD Release 3.8 发行说明 DragonFly BSD Project 2014	可推	文献线索（须核全文再定 D1/D2）
+V49.9.3.3	编写分工：发行说明协作	ref_title	10463	10463	0.311	B	DragonFly BSD Release 3.6 发行说明 DragonFly BSD Project 2013	可推	文献线索（须核全文再定 D1/D2）
+V49.9.3.3	编写分工：发行说明协作	ref_title	10464	10464	0.311	B	DragonFly BSD Release 2.4 发行说明 DragonFly BSD Project 2009	可推	文献线索（须核全文再定 D1/D2）
+V49.9.3.4	公告构成：发行信息内容	ref_title	11041	11041	0.260	C	Announcing NetBSD 9.0（NetBSD 9.0 发行公告，2020-02-14） The NetBSD Project 2020	可推	文献线索（须核全文再定 D1/D2）
+V49.9.4.5	下游波及：转向的连锁反应	ref_title	10462	10462	0.310	B	DragonFly BSD Release 3.8 发行说明 DragonFly BSD Project 2014	可推	文献线索（须核全文再定 D1/D2）
+V49.9.4.5	下游波及：转向的连锁反应	ref_title	10463	10463	0.310	B	DragonFly BSD Release 3.6 发行说明 DragonFly BSD Project 2013	可推	文献线索（须核全文再定 D1/D2）
+V49.9.4.5	下游波及：转向的连锁反应	ref_title	10464	10464	0.310	B	DragonFly BSD Release 2.4 发行说明 DragonFly BSD Project 2009	可推	文献线索（须核全文再定 D1/D2）
+V49.9.7.5	实际水平：文档工程的评估	ref_title	10705	10705	0.296	C	FSF 对 NPL 的评估：The Netscape Public License Free Software Foundation 1998	可推	文献线索（须核全文再定 D1/D2）
+V49.9.7.5	实际水平：文档工程的评估	ref_title	10972	10972	0.224	C	xen(4) — FreeBSD 手册页（Xen Hypervisor Support） FreeBSD Project 2026	可推	文献线索（须核全文再定 D1/D2）
+V49.9.7.5	实际水平：文档工程的评估	claim	CL-RM-010519		0.70	A	2004 年 1 月 Marcin Zieciak 宣告波兰文档项目（Polska Dokumentacja NetBSD）已启动并公开站点——地方文档工程的成型。	可推	claim 复用（S2 先库后网）

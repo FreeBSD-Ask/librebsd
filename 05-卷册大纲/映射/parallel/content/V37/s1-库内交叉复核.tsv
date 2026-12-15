@@ -1,191 +1,206 @@
 subsection_id	title	source	object_id	ref_id	score	quality	snippet	status	拟用途
-V37.1.13.5	多样性的统计口径	claim	CL-5-004		0.90	A	FreeBSD Journal（2022 年初）记载，克隆 FreeBSD ports 仓库须下载包含超过 40,000 个 port 与 28 年历史的全部仓库——与大纲既有“2024 年突破 34,000 个”的统计口径不同，提示 po	可推	claim 复用（S2 先库后网）
-V37.1.7.1	ZFS 进入内核的路径	ref_title	6119	6119	0.281	C	WireGuard 将进入 FreeBSD 内核 [EB/OL]. (2021-03-16)[2026-07-22]. <https://www.solidot.org/story?sid=67219> 2021	可推	文献线索（须核全文再定 D1/D2）
-V37.10.1.1	i386 的 32 位系统基础	sacred	2743		0.247	C	文件系统基础	可推	史观参照（不作证据，仅定题面归属）
-V37.10.1.1	i386 的 32 位系统基础	sacred	2749		0.247	C	文件系统基础	可推	史观参照（不作证据，仅定题面归属）
-V37.10.1.1	i386 的 32 位系统基础	sacred	2752		0.247	C	文件系统基础	可推	史观参照（不作证据，仅定题面归属）
-V37.10.10.2	功能覆盖的差异项	fulltext_summary	708	708	0.226	C	CheriABI Enforcing/Valid/Pointer/Provenance/ and/Minimizing/Pointer/Privilege/in/ the/POSIX/C/Run?time/Environment Brook	可推	全文综述候选（D1 型，核对原文后落块）
-V37.10.10.3	基准测试的可比性	fulltext_summary	207	207	0.417	B	Benchmarking Mythos-Linked Bug Rediscovery Isaac David University College London Arthur Gervais University College Londo	可推	全文综述候选（D1 型，核对原文后落块）
-V37.10.10.3	基准测试的可比性	fulltext_summary	534	534	0.311	B	A Scalable Concurrent malloc(3) Implementation for FreeBSD Jason Evans <jasone@FreeBSD.org> Overview • What is malloc(3)	可推	全文综述候选（D1 型，核对原文后落块）
-V37.10.11.2	MPSAFE VFS 的改造	fulltext_summary	20	20	0.294	C	A Fast File System for UNIX MARSHALL K. MCKUSICK, WILLIAM N. LEFFLER, and ROBERT S. FABRY Computer Systems Research Grou	可推	全文综述候选（D1 型，核对原文后落块）
-V37.10.11.2	MPSAFE VFS 的改造	fulltext_summary	63	63	0.294	C	Pledge, and Unveil, in OpenBSD Bob Beck beck@openbsd.org Pledge: Realistic subsets of POSIX functionality ●Named subsets	可推	全文综述候选（D1 型，核对原文后落块）
-V37.10.11.2	MPSAFE VFS 的改造	fulltext_summary	118	118	0.294	C	From Blocks to Filesystems to Booting How OpenBSD makes bags of blocks useful K. Westerback, krw@openbsd.org 17 Septembe	可推	全文综述候选（D1 型，核对原文后落块）
-V37.10.11.2	MPSAFE VFS 的改造	sacred	2677		0.294	C	文件系统	可推	史观参照（不作证据，仅定题面归属）
-V37.10.12.5	边缘贡献的史料重建	sacred	2089		0.278	C	致谢	可推	史观参照（不作证据，仅定题面归属）
-V37.10.3.4	退出前的维护投入	ref_title	5981	5981	0.230	C	BitKeeper 退出 	可推	文献线索（须核全文再定 D1/D2）
-V37.10.3.5	架构退出的公告程序	ref_title	5981	5981	0.240	C	BitKeeper 退出 	可推	文献线索（须核全文再定 D1/D2）
+V37.10.1.1	32 位基础：段页式与中断模型	sacred	2743		0.251	C	文件系统基础	可推	史观参照（不作证据，仅定题面归属）
+V37.10.1.1	32 位基础：段页式与中断模型	sacred	2749		0.251	C	文件系统基础	可推	史观参照（不作证据，仅定题面归属）
+V37.10.1.1	32 位基础：段页式与中断模型	sacred	2752		0.251	C	文件系统基础	可推	史观参照（不作证据，仅定题面归属）
+V37.10.1.4	构建默认：i386 的中心位	sacred	2480		0.268	C	2014 年 1 月 20 日：pkg 成为默认的软件包管理器	可推	史观参照（不作证据，仅定题面归属）
+V37.10.10.2	差异项：驱动与虚拟化	fulltext_summary	708	708	0.248	C	CheriABI Enforcing/Valid/Pointer/Provenance/ and/Minimizing/Pointer/Privilege/in/ the/POSIX/C/Run?time/Environment Brook	可推	全文综述候选（D1 型，核对原文后落块）
+V37.10.10.2	差异项：驱动与虚拟化	fulltext_summary	982	982	0.235	C	2026 Budget Program Revenue Expense Program: Software Development Program:Infrastructure Support Program:General Fundrai	可推	全文综述候选（D1 型，核对原文后落块）
+V37.10.11.2	改造：文件系统脱离巨锁	fulltext_summary	20	20	0.305	B	A Fast File System for UNIX MARSHALL K. MCKUSICK, WILLIAM N. LEFFLER, and ROBERT S. FABRY Computer Systems Research Grou	可推	全文综述候选（D1 型，核对原文后落块）
+V37.10.11.2	改造：文件系统脱离巨锁	fulltext_summary	63	63	0.305	B	Pledge, and Unveil, in OpenBSD Bob Beck beck@openbsd.org Pledge: Realistic subsets of POSIX functionality ●Named subsets	可推	全文综述候选（D1 型，核对原文后落块）
+V37.10.11.2	改造：文件系统脱离巨锁	fulltext_summary	118	118	0.305	B	From Blocks to Filesystems to Booting How OpenBSD makes bags of blocks useful K. Westerback, krw@openbsd.org 17 Septembe	可推	全文综述候选（D1 型，核对原文后落块）
+V37.10.11.2	改造：文件系统脱离巨锁	sacred	2677		0.305	B	文件系统	可推	史观参照（不作证据，仅定题面归属）
+V37.10.12.2	署名缺失：统计的偏向	ref_title	10944	10944	0.317	B	386BSD Release 1.0 Release Letter（RELEASE.TXT，William F. Jolitz 署名） William F. Jolitz 1994	可推	文献线索（须核全文再定 D1/D2）
+V37.10.12.5	重建：邮件、致谢与版本注记	sacred	2089		0.276	C	致谢	可推	史观参照（不作证据，仅定题面归属）
+V37.10.3.1	支持决策：厂商合作与预期	ref_title	10682	10682	0.372	B	Linux 0.01 发布说明 RELNOTES-0.01 Linus Torvalds 1991	可推	文献线索（须核全文再定 D1/D2）
+V37.10.3.1	支持决策：厂商合作与预期	ref_title	11369	11369	0.372	B	Linux 0.12 发布说明 RELNOTES-0.12 Torvalds L. 1992	可推	文献线索（须核全文再定 D1/D2）
+V37.10.3.1	支持决策：厂商合作与预期	claim	CL-RM-010302		1.20	B	2013 年 10 月 Mellanox 工程师自述'Mellanox 最近才开始支持 FreeBSD'（9.2 驱动由 Isilon 前雇员移植）——硬件厂商多平台支持决策的当事记录	可推	claim 复用（S2 先库后网）
+V37.10.3.4	退出前夜：构建与驱动的投入	ref_title	5981	5981	0.231	C	BitKeeper 退出 	可推	文献线索（须核全文再定 D1/D2）
+V37.10.3.5	退出公告：生效版本与迁移	ref_title	10682	10682	0.410	B	Linux 0.01 发布说明 RELNOTES-0.01 Linus Torvalds 1991	可推	文献线索（须核全文再定 D1/D2）
+V37.10.3.5	退出公告：生效版本与迁移	ref_title	11369	11369	0.410	B	Linux 0.12 发布说明 RELNOTES-0.12 Torvalds L. 1992	可推	文献线索（须核全文再定 D1/D2）
+V37.10.3.5	退出公告：生效版本与迁移	ref_title	5981	5981	0.247	C	BitKeeper 退出 	可推	文献线索（须核全文再定 D1/D2）
+V37.10.7.2	移植进度：启动、内核与用户态	fulltext_summary	833	833	0.222	C	Mac Os X Internals PDF Amit Singh Mac Os X Internals Unlocking the Secrets of Mac OS X Internals for Developers Written 	可推	全文综述候选（D1 型，核对原文后落块）
+V37.10.7.5	生态门槛：工具链与软件生态	claim	CL-RM-011049		0.70	A	2003年6月13日下川英敏确认FreeBSD已支持mac分区与HFS、ports中已有gtkpod与gnupod，iPod软件生态完整成形	可推	claim 复用（S2 先库后网）
 V37.10.9.5	桌面可用性的差距	claim	CL-RM-010242		1.30	A	2005 年 NetBSD-2.0 i386 Java 支持加挂指南帖（sun-jdk via linux emulation 时代）——Java 桌面可用性攻坚期的社区互助样本	可推	claim 复用（S2 先库后网）
-V37.11.1.2	提交者指南的规范	sacred	2358		0.340	B	提交者	可推	史观参照（不作证据，仅定题面归属）
-V37.11.1.5	权限收回的程序表	sacred	2496		0.236	C	2024—2025：Alpha-Omega 审计	可推	史观参照（不作证据，仅定题面归属）
-V37.11.10.1	14.0 的发布时点	sacred	2377		0.267	C	CURRENT 分支	可推	史观参照（不作证据，仅定题面归属）
-V37.11.10.1	14.0 的发布时点	sacred	2386		0.267	C	STABLE 分支	可推	史观参照（不作证据，仅定题面归属）
-V37.11.4.2	CI 的构建矩阵表	sacred	2377		0.242	C	CURRENT 分支	可推	史观参照（不作证据，仅定题面归属）
-V37.11.4.2	CI 的构建矩阵表	sacred	2386		0.242	C	STABLE 分支	可推	史观参照（不作证据，仅定题面归属）
-V37.11.4.2	CI 的构建矩阵表	fulltext_fact	kf-bell-10020-423	10020	0.225	C	Bell Labs工程师开发了电容存储器（capstore），由电容矩阵构成	可推	全文补证候选（S1 命中即复用，D1 型）
-V37.11.6.2	版本命名的规则表	ref_title	5763	5763	0.244	C	N. H. F. (2015.11.29) TUHS 邮件列表 OCR 版本提供（tuhs.org/pipermail/tuhs/2015-November/007705.html，UnixEditionZero-OCR.pdf） 2015	可推	文献线索（须核全文再定 D1/D2）
-V37.11.6.3	公告文稿的体例表	fulltext_summary	91	91	0.233	C	Let’s make manuals more useful! Tutorial on software documentation EuroBSDCon 2014, September 26, Soﬁa Ingo Schwarze <sc	可推	全文综述候选（D1 型，核对原文后落块）
-V37.11.8.3	release notes 的成文	ref_title	6146	6146	0.250	C	UPDATING 20251001 条目 2025	可推	文献线索（须核全文再定 D1/D2）
-V37.11.8.5	文档工程的版本对齐	claim	CL-RM-010519		1.30	A	2004 年 1 月 Marcin Zieciak 宣告波兰文档项目（Polska Dokumentacja NetBSD）已启动并公开站点——地方文档工程的成型。	可推	claim 复用（S2 先库后网）
-V37.11.9.1	GNATS 的缺陷库	ref_title	3870	3870	0.239	C	19841204 CityOfBerkeley BSD检索 bsd 1984 1204 res52501 unknown 1984	可推	文献线索（须核全文再定 D1/D2）
-V37.11.9.2	缺陷跟踪的迁移决策	sacred	2683		0.303	B	社区与协作	可推	史观参照（不作证据，仅定题面归属）
-V37.11.9.5	平台更替的使用反馈	claim	CL-RM-010679		0.70	A	2014 年 7 月 Bjoern A. Zeeb 提出 Bugzilla 迁移后的 diff 内联显示等特性请求——FreeBSD 从 GNATS 迁往 Bugzilla 后的使用反馈。	可推	claim 复用（S2 先库后网）
-V37.12.1.2	内核与用户空间的版本同步	claim	CL-7-010		1.30	A	Yarrow PRNG 由 Mark R. V. Murray 为 FreeBSD 实现，用于解决内核与用户态随机数熵源问题。	可推	claim 复用（S2 先库后网）
-V37.12.1.2	内核与用户空间的版本同步	claim	CL-6-103		1.10	A	2024 年 6 月，FreeBSD Foundation 委托 Alpha-Omega 项目赞助的代码审计覆盖 bhyve 与 Capsicum 两大子系统，由攻击性安全公司 Synacktiv 执行，发现可导致内核与 bhyve 用户态	可推	claim 复用（S2 先库后网）
-V37.12.10.2	计算社会科学的部署	fulltext_fact	kf-bell-10019-786	10019	0.237	C	Safeguard部署计划于1969年3月制定	可推	全文补证候选（S1 命中即复用，D1 型）
-V37.12.11.1	版本年表的体例表	ref_title	5763	5763	0.228	C	N. H. F. (2015.11.29) TUHS 邮件列表 OCR 版本提供（tuhs.org/pipermail/tuhs/2015-November/007705.html，UnixEditionZero-OCR.pdf） 2015	可推	文献线索（须核全文再定 D1/D2）
-V37.12.12.1	XFree86 的桌面栈源流	sacred	2369		0.280	C	2.3 FreeBSD 开发模型	可推	史观参照（不作证据，仅定题面归属）
-V37.12.12.2	X.Org 的接续	sacred	2344		0.443	B	FreeBSD 治理结构	可推	史观参照（不作证据，仅定题面归属）
-V37.12.12.2	X.Org 的接续	sacred	2346		0.443	B	FreeBSD 治理结构	可推	史观参照（不作证据，仅定题面归属）
-V37.12.12.5	桌面可用性的长期差距	claim	CL-RM-010242		1.30	A	2005 年 NetBSD-2.0 i386 Java 支持加挂指南帖（sun-jdk via linux emulation 时代）——Java 桌面可用性攻坚期的社区互助样本	可推	claim 复用（S2 先库后网）
-V37.12.13.4	内核与用户态的时间同步	claim	CL-7-010		1.60	A	Yarrow PRNG 由 Mark R. V. Murray 为 FreeBSD 实现，用于解决内核与用户态随机数熵源问题。	可推	claim 复用（S2 先库后网）
-V37.12.13.4	内核与用户态的时间同步	claim	CL-6-103		1.40	A	2024 年 6 月，FreeBSD Foundation 委托 Alpha-Omega 项目赞助的代码审计覆盖 bhyve 与 Capsicum 两大子系统，由攻击性安全公司 Synacktiv 执行，发现可导致内核与 bhyve 用户态	可推	claim 复用（S2 先库后网）
-V37.12.2.1	内核与用户空间的接口协同	claim	CL-7-010		1.30	A	Yarrow PRNG 由 Mark R. V. Murray 为 FreeBSD 实现，用于解决内核与用户态随机数熵源问题。	可推	claim 复用（S2 先库后网）
-V37.12.2.1	内核与用户空间的接口协同	claim	CL-6-103		1.10	A	2024 年 6 月，FreeBSD Foundation 委托 Alpha-Omega 项目赞助的代码审计覆盖 bhyve 与 Capsicum 两大子系统，由攻击性安全公司 Synacktiv 执行，发现可导致内核与 bhyve 用户态	可推	claim 复用（S2 先库后网）
-V37.12.2.5	协同中断的案例集	fulltext_fact	kf-bell-10022-719	10022	0.283	C	G. H. Mealy和G. J. Hansen为IBM 704构建了Bell Operating System (BESYS)	可推	全文补证候选（S1 命中即复用，D1 型）
-V37.12.3.2	兼容性承诺的边际	fulltext_summary	125	125	0.254	C	How OpenBSD’s malloc helps the developer Otto Moerbeek EuroBSDCon 2023, Coimbra Portugal • Otto Moerbeek, OpenBSD develo	可推	全文综述候选（D1 型，核对原文后落块）
-V37.12.3.2	兼容性承诺的边际	fulltext_summary	706	706	0.254	C	NUMA Mark Johnston markj@FreeBSD.org FreeBSD Bay Area Vendor Summit October 11, 2019 Non-Uniform Memory Access CPU CPU C	可推	全文综述候选（D1 型，核对原文后落块）
-V37.12.3.2	兼容性承诺的边际	fulltext_summary	831	831	0.254	C	Understanding the Linux Kernel, 3rd Edition By Daniel P. Bovet, Marco Cesati ...........................................	可推	全文综述候选（D1 型，核对原文后落块）
-V37.12.4.2	网络基础设施的对接	claim	CL-RM-010477		1.10	A	2017 年 6 月 Joerg Sonnenberger 宣布 CVS-Fossil-Git 转换设施迁至旧 cvs.NetBSD.org 主机——转换基础设施的正式归位。	可推	claim 复用（S2 先库后网）
-V37.12.4.2	网络基础设施的对接	claim	CL-RM-010449		1.10	A	2009 年 8 月 Stephen Montgomery-Smith 因生成机将被移入防火墙后而发问还有谁依赖 CTM——单一志愿者与单台大学电脑承载关键基础设施的脆弱性暴露。	可推	claim 复用（S2 先库后网）
-V37.12.4.5	基础设施客户的搬迁	sacred	2741		0.232	C	4.1 Windows 用户迁移指南	可推	史观参照（不作证据，仅定题面归属）
-V37.12.4.5	基础设施客户的搬迁	sacred	2885		0.232	C	4.2 Linux 用户迁移指南	可推	史观参照（不作证据，仅定题面归属）
-V37.12.4.5	基础设施客户的搬迁	sacred	3032		0.232	C	4.3 macOS 用户迁移指南	可推	史观参照（不作证据，仅定题面归属）
-V37.12.4.5	基础设施客户的搬迁	claim	CL-RM-010457		1.20	B	2018 年 10 月 Ed Maste 指出 FreeBSD 托管的 CTM 基础设施早已关停而 ctm(1) 客户端仍留在基系统，引发 Warner Losh、PHK、Rodney Grimes 参与的去留辩论。	可推	claim 复用（S2 先库后网）
-V37.12.7.2	集群环境的系统选型	fulltext_summary	20	20	0.230	C	A Fast File System for UNIX MARSHALL K. MCKUSICK, WILLIAM N. LEFFLER, and ROBERT S. FABRY Computer Systems Research Grou	可推	全文综述候选（D1 型，核对原文后落块）
-V37.12.7.2	集群环境的系统选型	fulltext_summary	63	63	0.230	C	Pledge, and Unveil, in OpenBSD Bob Beck beck@openbsd.org Pledge: Realistic subsets of POSIX functionality ●Named subsets	可推	全文综述候选（D1 型，核对原文后落块）
-V37.12.7.2	集群环境的系统选型	fulltext_summary	118	118	0.230	C	From Blocks to Filesystems to Booting How OpenBSD makes bags of blocks useful K. Westerback, krw@openbsd.org 17 Septembe	可推	全文综述候选（D1 型，核对原文后落块）
-V37.12.7.2	集群环境的系统选型	sacred	2677		0.230	C	文件系统	可推	史观参照（不作证据，仅定题面归属）
-V37.12.7.4	HPC 场景的性能限制	fulltext_summary	20	20	0.232	C	A Fast File System for UNIX MARSHALL K. MCKUSICK, WILLIAM N. LEFFLER, and ROBERT S. FABRY Computer Systems Research Grou	可推	全文综述候选（D1 型，核对原文后落块）
-V37.12.7.4	HPC 场景的性能限制	fulltext_summary	63	63	0.232	C	Pledge, and Unveil, in OpenBSD Bob Beck beck@openbsd.org Pledge: Realistic subsets of POSIX functionality ●Named subsets	可推	全文综述候选（D1 型，核对原文后落块）
-V37.12.7.4	HPC 场景的性能限制	fulltext_summary	118	118	0.232	C	From Blocks to Filesystems to Booting How OpenBSD makes bags of blocks useful K. Westerback, krw@openbsd.org 17 Septembe	可推	全文综述候选（D1 型，核对原文后落块）
-V37.12.7.4	HPC 场景的性能限制	sacred	2677		0.232	C	文件系统	可推	史观参照（不作证据，仅定题面归属）
-V37.12.9.4	天文归档的部署面	ref_title	6201	6201	0.225	C	BSD-Lite（含 4.4BSD-Lite2 README 原文） （归档）4.4BSD-Lite Release 2 2025	可推	文献线索（须核全文再定 D1/D2）
-V37.13.3.2	Somers 提案的争论	ref_title	2462	2462	0.257	C	Fabry 提案：A VLSI Design OS（DTIC ADA094691） FABRY R S 1980	可推	文献线索（须核全文再定 D1/D2）
-V37.13.3.3	内核模块的语言准入	ref_title	6119	6119	0.269	C	WireGuard 将进入 FreeBSD 内核 [EB/OL]. (2021-03-16)[2026-07-22]. <https://www.solidot.org/story?sid=67219> 2021	可推	文献线索（须核全文再定 D1/D2）
-V37.13.3.3	内核模块的语言准入	claim	CL-RM-010425		1.30	A	2008 年 12 月 Boris Samorodov 制作出可构建 7-STABLE 内核模块的 OpenAFS port 并就配置布局征询社区——port 化落地的临门一脚。	可推	claim 复用（S2 先库后网）
-V37.13.3.4	工具链依赖的引入	claim	CL-RM-010159		1.30	A	2019 年 11 月 Ruslan Bukin 说明 FreeBSD riscv64 工具链状态：使用 ports 中的 GCC 8.3.0（devel/riscv64-*-gcc）——移植初期交叉工具链依赖 ports 而非 base 	可推	claim 复用（S2 先库后网）
-V37.13.3.5	共同体接受的界限判定	ref_title	5981	5981	0.221	C	BitKeeper 退出 	可推	文献线索（须核全文再定 D1/D2）
-V37.13.4.3	内核 API 的抽象负荷	ref_title	5554	5554	0.265	C	FAQ Version 1.18 [EB/OL]. Andrew Josey 维护。(2025-05-25)[2026-07-23]. <https://www.opengroup.org/austin/papers/posix_faq.h	可推	文献线索（须核全文再定 D1/D2）
-V37.13.4.3	内核 API 的抽象负荷	fulltext_summary	5	5	0.238	C	CIAPTER UNIX FOR BEGINNERS depends not Only On where they end w but how they got there。 Every character yOU type is imme	可推	全文综述候选（D1 型，核对原文后落块）
-V37.13.4.3	内核 API 的抽象负荷	fulltext_summary	82	82	0.238	C	Hans-Jörg Höxer Confidential Computing with OpenBSD — The Next Step Confidential Computing with OpenBSD Agenda • Introdu	可推	全文综述候选（D1 型，核对原文后落块）
-V37.13.4.3	内核 API 的抽象负荷	fulltext_summary	144	144	0.238	C	sndio-OpenBSD audio & MIDI framework for music and desktop applications Alexandre Ratchov alex@caoua.org AsiaBSDCon 20	可推	全文综述候选（D1 型，核对原文后落块）
-V37.14.1.4	实现分歧的争点集	sacred	388		0.225	C	19.2 前理解与分歧的产生	可推	史观参照（不作证据，仅定题面归属）
-V37.14.2.2	硬件兼容的报告条目	ref_title	6146	6146	0.244	C	UPDATING 20251001 条目 2025	可推	文献线索（须核全文再定 D1/D2）
-V37.14.4.3	换页行为的观察记	fulltext_summary	148	148	0.247	C	Co nve rting OpenBSD to PIE Pascal Stumpf <pascal@openbs d.org> As i aBS DCo n 2015, March 15, Tok yo Pascal Stumpf: Con	可推	全文综述候选（D1 型，核对原文后落块）
-V37.14.4.3	换页行为的观察记	fulltext_summary	187	187	0.247	C	Synthetic Memory Protections An update on ROP mitigations Theo de Raadt OpenBSD Attack methods advance ● Smashing the St	可推	全文综述候选（D1 型，核对原文后落块）
-V37.14.4.3	换页行为的观察记	fulltext_summary	803	803	0.247	C	Course Aims Operating Systems — Aims i Operating Systems • This course aims to: – explain the structure and functions of	可推	全文综述候选（D1 型，核对原文后落块）
-V37.14.4.4	文件系统一致性检查	fulltext_summary	20	20	0.221	C	A Fast File System for UNIX MARSHALL K. MCKUSICK, WILLIAM N. LEFFLER, and ROBERT S. FABRY Computer Systems Research Grou	可推	全文综述候选（D1 型，核对原文后落块）
-V37.14.4.4	文件系统一致性检查	fulltext_summary	63	63	0.221	C	Pledge, and Unveil, in OpenBSD Bob Beck beck@openbsd.org Pledge: Realistic subsets of POSIX functionality ●Named subsets	可推	全文综述候选（D1 型，核对原文后落块）
-V37.14.4.4	文件系统一致性检查	fulltext_summary	118	118	0.221	C	From Blocks to Filesystems to Booting How OpenBSD makes bags of blocks useful K. Westerback, krw@openbsd.org 17 Septembe	可推	全文综述候选（D1 型，核对原文后落块）
-V37.14.4.4	文件系统一致性检查	sacred	2677		0.221	C	文件系统	可推	史观参照（不作证据，仅定题面归属）
-V37.14.5.3	配置争议的条目表	ref_title	6146	6146	0.247	C	UPDATING 20251001 条目 2025	可推	文献线索（须核全文再定 D1/D2）
-V37.14.6.2	防火墙规则的往来	fulltext_summary	190	190	0.372	B	Secure Internet Servers/Firewalls with Ian F. Darwin http://www.darwinsys.com http://www.openbsd.org What you will learn	可推	全文综述候选（D1 型，核对原文后落块）
-V37.14.6.2	防火墙规则的往来	fulltext_summary	537	537	0.256	C	Presenting FreeNAS ●Olivier COCHARD-LABBE (olivier@freenas.org) ●Presentation available at: http://www.freenas.org/bsdca	可推	全文综述候选（D1 型，核对原文后落块）
-V37.14.6.2	防火墙规则的往来	fulltext_summary	671	671	0.251	C	AUTOMATED FIREWALL TESTING KRISTOF PROVOST SHAMELESS SELF-PROMOTION WHO AM I? ▸Kristof Provost ▸kp@FreeBSD.org ▸pf (in F	可推	全文综述候选（D1 型，核对原文后落块）
-V37.14.6.4	拨号接入的记录册	fulltext_fact	kf-bell-10022-803	10022	0.241	C	202型FM数据调制解调器于1962年实现1200比特每秒的传输	可推	全文补证候选（S1 命中即复用，D1 型）
-V37.14.7.3	兼容争议的条目表	ref_title	6146	6146	0.328	B	UPDATING 20251001 条目 2025	可推	文献线索（须核全文再定 D1/D2）
-V37.14.7.3	兼容争议的条目表	sacred	1740		0.227	C	论 GPL 的形式主义——BSD 与 GPL 的历史时序（q.md 行 2263-2266）	可推	史观参照（不作证据，仅定题面归属）
-V37.15.1.4	版本兼容的反馈表	ref_title	5763	5763	0.238	C	N. H. F. (2015.11.29) TUHS 邮件列表 OCR 版本提供（tuhs.org/pipermail/tuhs/2015-November/007705.html，UnixEditionZero-OCR.pdf） 2015	可推	文献线索（须核全文再定 D1/D2）
-V37.15.2.1	第三方软件的引入	sacred	2903		0.245	A	安装第三方软件的 Ports 框架与 pkg 包管理器	可推	史观参照（不作证据，仅定题面归属）
-V37.15.2.1	第三方软件的引入	claim	CL-RM-011384		1.30	A	2021-11 Warner Losh 就大量第三方软件定义 _POSIX_C_SOURCE 却仍需 BSD 扩展符号的问题发起系统头文件暴露策略讨论，Konstantin Belousov 参与	可推	claim 复用（S2 先库后网）
-V37.15.2.4	二进制分发的疆界	fulltext_summary	519	519	0.232	C	An Automated Binary Security Update System for FreeBSD Colin Percival Computing Lab, Oxford University colin.percival@co	可推	全文综述候选（D1 型，核对原文后落块）
-V37.15.2.4	二进制分发的疆界	claim	CL-RM-010333		1.30	A	2018 年用户报告 stack 工具在 FreeBSD 上找不到 ghc-8.4.3 的 freebsd64 二进制分发——Haskell 工具链与 ports 体系衔接缺口的当事人样本	可推	claim 复用（S2 先库后网）
-V37.15.2.4	二进制分发的疆界	claim	CL-RM-010290		1.30	A	2004 年 cube（Quentin Garnier）立场被社区转引：'我们不维护二进制包，我们支持 50 种架构的 NetBSD'——pkgsrc 二进制分发定位之争（同期 GNUpg 打包疑问）	可推	claim 复用（S2 先库后网）
-V37.15.3.1	共同体协作的方式集	ref_title	2460	2460	0.259	C	OpenBSD 邮件列表存档（marc.info） marc.info 	可推	文献线索（须核全文再定 D1/D2）
-V37.15.4.3	主板芯片组的相容	claim	CL-RM-015404		1.30	A	Dillon 澄清 APIC 机制：每 CPU 有 LAPIC、主板芯片组有 IOAPIC，SMP 只需 LAPIC 不必须 IOAPIC；不编译 APIC_IO 时用传统 8259 路由中断，对 BIOS 兼容性更好。	可推	claim 复用（S2 先库后网）
-V37.15.4.3	主板芯片组的相容	claim	CL-RM-010507		1.20	B	2014 年 1 月 Radek Kujawa 重构 Gayle 芯片支持，波及 A600/1200 内置 IDE 与 PCMCIA——主板级芯片组的现代化整理。	可推	claim 复用（S2 先库后网）
-V37.15.4.4	外设支持的登记册	fulltext_fact	kf-bell-10019-1150	10019	0.229	C	1962年3月22日，AT&T组建了Bellcomm, Inc.，由AT&T和Western Electric共同拥有，以支持NASA的Apollo登月计划	可推	全文补证候选（S1 命中即复用，D1 型）
-V37.15.5.1	零散议题的归类原则	ref_title	5507	5507	0.286	C	《存在与时间》 	可推	文献线索（须核全文再定 D1/D2）
-V37.15.5.4	档案缺口的残片录	claim	CL-RM-011948		1.30	A	CSRG 声明磁盘故障丢失约一年 4BSD bug 报告（1991 年以来），请求重新提交——档案缺口的官方一手记录	可推	claim 复用（S2 先库后网）
-V37.15.5.5	编目方法的说明书	claim	CL-RM-013239		0.90	A	Felix Deichmann 宣告 VAXstation 4000 TURBOchannel 支持入 -current（争取进 netbsd-8）：PIO/IRQ 经 TC-USB（slhci）与 PMAD-AA（le）实测、DMA 未测	可推	claim 复用（S2 先库后网）
-V37.16.1.5	版本跃迁的经验录	fulltext_fact	kf-bell-10023-438	10023	0.228	C	C. K. N. Patel 于1964年实现了CO2振动-转动跃迁的连续波激光作用	可推	全文补证候选（S1 命中即复用，D1 型）
-V37.16.3.2	防火墙实现的取径	fulltext_summary	190	190	0.405	B	Secure Internet Servers/Firewalls with Ian F. Darwin http://www.darwinsys.com http://www.openbsd.org What you will learn	可推	全文综述候选（D1 型，核对原文后落块）
-V37.16.3.2	防火墙实现的取径	fulltext_summary	537	537	0.279	C	Presenting FreeNAS ●Olivier COCHARD-LABBE (olivier@freenas.org) ●Presentation available at: http://www.freenas.org/bsdca	可推	全文综述候选（D1 型，核对原文后落块）
-V37.16.3.2	防火墙实现的取径	fulltext_summary	671	671	0.274	C	AUTOMATED FIREWALL TESTING KRISTOF PROVOST SHAMELESS SELF-PROMOTION WHO AM I? ▸Kristof Provost ▸kp@FreeBSD.org ▸pf (in F	可推	全文综述候选（D1 型，核对原文后落块）
-V37.16.4.1	Jail 使用的经验	fulltext_fact	kf-bell-10020-377	10020	0.224	C	分布式线路集中器方案基于 Joel 实验集中器的经验	可推	全文补证候选（S1 命中即复用，D1 型）
-V37.16.4.2	虚拟化方案的比较	fulltext_summary	708	708	0.245	C	CheriABI Enforcing/Valid/Pointer/Provenance/ and/Minimizing/Pointer/Privilege/in/ the/POSIX/C/Run?time/Environment Brook	可推	全文综述候选（D1 型，核对原文后落块）
-V37.16.4.2	虚拟化方案的比较	fulltext_summary	982	982	0.231	C	2026 Budget Program Revenue Expense Program: Software Development Program:Infrastructure Support Program:General Fundrai	可推	全文综述候选（D1 型，核对原文后落块）
-V37.16.4.2	虚拟化方案的比较	ref_title	470	470	0.226	C	未知作者_基于KVM虚拟化的TCP_IP协议栈隔离 	可推	文献线索（须核全文再定 D1/D2）
-V37.16.4.3	隔离配置的边界划定	claim	CL-RM-013758		0.70	A	CSNET 跨网络中继宗旨：分层通信规划与跨网转发的边界划定	可推	claim 复用（S2 先库后网）
-V37.16.4.4	资源限制的设置表	fulltext_fact	7321	1542	0.230	C	FFS 支持长文件名（至多 255 字符）、符号链接、文件锁与磁盘配额等新特性。	可推	全文补证候选（S1 命中即复用，D1 型）
-V37.16.4.4	资源限制的设置表	claim	CL-RM-011439		1.30	A	2014-06-17 Peter Toth 发布 iocage，一个支持 VNET、ZFS 与资源限制的 jail 管理器	可推	claim 复用（S2 先库后网）
-V37.16.5.2	文件系统的选择表	fulltext_summary	20	20	0.383	B	A Fast File System for UNIX MARSHALL K. MCKUSICK, WILLIAM N. LEFFLER, and ROBERT S. FABRY Computer Systems Research Grou	可推	全文综述候选（D1 型，核对原文后落块）
-V37.16.5.2	文件系统的选择表	fulltext_summary	63	63	0.383	B	Pledge, and Unveil, in OpenBSD Bob Beck beck@openbsd.org Pledge: Realistic subsets of POSIX functionality ●Named subsets	可推	全文综述候选（D1 型，核对原文后落块）
-V37.16.5.2	文件系统的选择表	fulltext_summary	118	118	0.383	B	From Blocks to Filesystems to Booting How OpenBSD makes bags of blocks useful K. Westerback, krw@openbsd.org 17 Septembe	可推	全文综述候选（D1 型，核对原文后落块）
-V37.16.5.2	文件系统的选择表	sacred	2677		0.383	B	文件系统	可推	史观参照（不作证据，仅定题面归属）
-V37.16.5.2	文件系统的选择表	sacred	3042		0.307	B	文件系统 APFS 与 ZFS 比较	可推	史观参照（不作证据，仅定题面归属）
-V37.16.5.2	文件系统的选择表	fulltext_fact	kf-bell-10024-1364	10024	0.277	C	P. H. Smith 于1947年12月在 Proceedings of the IRE 35 发表文章	可推	全文补证候选（S1 命中即复用，D1 型）
-V37.16.5.2	文件系统的选择表	claim	CL-3-056		1.30	A	McKusick、Joy、Leffler 与 Fabry 1984 年记载快速文件系统（FFS）的文件访问速率可达传统 UNIX 文件系统的十倍。	可推	claim 复用（S2 先库后网）
-V37.16.5.2	文件系统的选择表	claim	CL-4-110		1.20	B	麒麟操作系统的系统服务层基于 FreeBSD 改进，提供 UFS2 文件系统与 BSD 网络协议。	可推	claim 复用（S2 先库后网）
-V37.16.6.1	安装介质的制作法	ref_title	10078	10078	0.240	C	FreeBSD Quarterly Status Report 2013Q2 (freebsd.be 镜像) 2013	可推	文献线索（须核全文再定 D1/D2）
-V37.16.6.1	安装介质的制作法	ref_title	10120	10120	0.240	C	FreeBSD Status Report Q3 2016 (www2.uk 镜像; 15/12) 2016	可推	文献线索（须核全文再定 D1/D2）
-V37.16.6.2	发布镜像的获取法	ref_title	10078	10078	0.273	C	FreeBSD Quarterly Status Report 2013Q2 (freebsd.be 镜像) 2013	可推	文献线索（须核全文再定 D1/D2）
-V37.16.6.2	发布镜像的获取法	ref_title	10120	10120	0.273	C	FreeBSD Status Report Q3 2016 (www2.uk 镜像; 15/12) 2016	可推	文献线索（须核全文再定 D1/D2）
-V37.17.1.1	Ports 树的使用	ref_title	3870	3870	0.252	C	19841204 CityOfBerkeley BSD检索 bsd 1984 1204 res52501 unknown 1984	可推	文献线索（须核全文再定 D1/D2）
-V37.17.3.5	脚本自动化的疆界	sacred	2496		0.270	C	2024—2025：Alpha-Omega 审计	可推	史观参照（不作证据，仅定题面归属）
-V37.17.5.1	散见议题的归档表	ref_title	5507	5507	0.295	C	《存在与时间》 	可推	文献线索（须核全文再定 D1/D2）
-V37.17.5.2	跨列表的交叉讨论	ref_title	5459	5459	0.261	C	资助撤销事件 misc@ 邮件列表讨论 2003 [EB/OL]. <https://marc.info/?laccopenbsd-misc> 2003	可推	文献线索（须核全文再定 D1/D2）
-V37.2.8.2	kTLS 的会话状态管理	sacred	200		0.223	C	10.2 信仰的历史生命周期	可推	史观参照（不作证据，仅定题面归属）
-V37.2.9.1	WireGuard 的接口设计	claim	CL-RM-010578		1.30	A	2011 年 11 月 Matthias Drochner 提议用配置控制 cprng_fast/strong 到 arc4random/nist_ctr 的映射——快慢两档熵输出的接口设计讨论。	可推	claim 复用（S2 先库后网）
-V37.2.9.2	内核 VPN 的路由接入	ref_title	6119	6119	0.232	C	WireGuard 将进入 FreeBSD 内核 [EB/OL]. (2021-03-16)[2026-07-22]. <https://www.solidot.org/story?sid=67219> 2021	可推	文献线索（须核全文再定 D1/D2）
-V37.3.10.4	边缘贡献者的复原	sacred	2089		0.261	C	致谢	可推	史观参照（不作证据，仅定题面归属）
-V37.3.2.2	文件系统命名空间的封闭	fulltext_summary	20	20	0.223	C	A Fast File System for UNIX MARSHALL K. MCKUSICK, WILLIAM N. LEFFLER, and ROBERT S. FABRY Computer Systems Research Grou	可推	全文综述候选（D1 型，核对原文后落块）
-V37.3.2.2	文件系统命名空间的封闭	fulltext_summary	63	63	0.223	C	Pledge, and Unveil, in OpenBSD Bob Beck beck@openbsd.org Pledge: Realistic subsets of POSIX functionality ●Named subsets	可推	全文综述候选（D1 型，核对原文后落块）
-V37.3.2.2	文件系统命名空间的封闭	fulltext_summary	118	118	0.223	C	From Blocks to Filesystems to Booting How OpenBSD makes bags of blocks useful K. Westerback, krw@openbsd.org 17 Septembe	可推	全文综述候选（D1 型，核对原文后落块）
-V37.3.2.2	文件系统命名空间的封闭	sacred	2677		0.223	C	文件系统	可推	史观参照（不作证据，仅定题面归属）
-V37.3.9.2	开发者群体的协作网络	ref_title	2460	2460	0.221	C	OpenBSD 邮件列表存档（marc.info） marc.info 	可推	文献线索（须核全文再定 D1/D2）
-V37.4.12.2	核心开发者的分工	claim	CL-3-011		1.60	A	BSD 开发体现少数核心开发者的优势：他们充分理解整个系统并协调彼此工作以产出连贯系统，大型开发组织难以复制。	可推	claim 复用（S2 先库后网）
-V37.4.12.2	核心开发者的分工	claim	CL-RM-000017		1.30	A	Matthew Dillon 是 DragonFlyBSD 创始人、前 FreeBSD 核心开发者，主导 HAMMER2 文件系统设计	可推	claim 复用（S2 先库后网）
-V37.4.12.3	邮件列表的决策场合	ref_title	2460	2460	0.263	C	OpenBSD 邮件列表存档（marc.info） marc.info 	可推	文献线索（须核全文再定 D1/D2）
-V37.4.12.5	团队规模的世代变化	claim	CL-RM-010344		1.30	A	2010 年 Philip M. Gollucci 自述 ruby@ 团队实际仅四人（stas、dinoex、pgollucci、clsung）并为 portupgrade 寻求志愿者——语言团队规模的当事人盘点	可推	claim 复用（S2 先库后网）
-V37.4.14.1	5.x 工程组织的层级	sacred	232		0.298	C	10.12 真理性的层级	可推	史观参照（不作证据，仅定题面归属）
-V37.4.14.1	5.x 工程组织的层级	sacred	217		0.232	C	10.7 科学、哲学、宗教的层级	可推	史观参照（不作证据，仅定题面归属）
-V37.4.2.4	共享数据的竞争热点	fulltext_summary	520	520	0.254	C	USENIX Association Proceedings of BSDCon ’03 San Mateo, CA, USA September 8—12, 2003 THE ADVANCED COMPUTING SYSTEMS ASSO	可推	全文综述候选（D1 型，核对原文后落块）
-V37.4.2.4	共享数据的竞争热点	fulltext_summary	527	527	0.254	C	5­ September 2004 QUEUE rants: feedback@acmqueue.com in FreeBSD 5.2 Thread Scheduling QUEUE September 2004 59 more queue	可推	全文综述候选（D1 型，核对原文后落块）
-V37.4.2.4	共享数据的竞争热点	fulltext_summary	107	107	0.235	C	Your scheduler is not the problem Martin Pieuchot mpi@openbsd.org EuroBSDcon, Paris September 2017 Your OS doesn’t work 	可推	全文综述候选（D1 型，核对原文后落块）
-V37.4.9.5	开发窗口的时间压力	fulltext_fact	kf-bell-10023-357	10023	0.268	C	M4040由R. J. Collier、G. D. Helm、J. P. Laico和K. M. Striny在极端时间压力下开发	可推	全文补证候选（S1 命中即复用，D1 型）
-V37.5.1.5	自主访问控制的局限	claim	CL-7-013		1.10	A	FreeBSD 是最早广泛部署的、提供强制访问控制（MAC）的自由操作系统之一。	可推	claim 复用（S2 先库后网）
-V37.5.1.5	自主访问控制的局限	claim	CL-7-004		1.10	A	FreeBSD 是最早广泛部署的、提供强制访问控制（MAC）的自由操作系统之一。	可推	claim 复用（S2 先库后网）
-V37.5.10.5	库设计的兼容约束	sacred	290		0.231	C	12.11 一刻哲学伦理学的兼容性	可推	史观参照（不作证据，仅定题面归属）
-V37.5.10.5	库设计的兼容约束	fulltext_fact	kf-bell-10020-263	10020	0.231	C	为panel、step-by-step和No. 1 crossbar交换机设计的通用ANI方法被称为ANI-B	可推	全文补证候选（S1 命中即复用，D1 型）
-V37.5.2.1	OpenBSM 的审计事件构型	sacred	2496		0.231	C	2024—2025：Alpha-Omega 审计	可推	史观参照（不作证据，仅定题面归属）
-V37.5.2.1	OpenBSM 的审计事件构型	claim	CL-RM-018927		1.30	A	rwatson 发 ia64/ppc 系统调用路径的审计事件点补丁	可推	claim 复用（S2 先库后网）
-V37.5.2.3	内核审计的挂钩点	sacred	2496		0.236	C	2024—2025：Alpha-Omega 审计	可推	史观参照（不作证据，仅定题面归属）
-V37.5.2.4	审计策略的配置粒度	sacred	2496		0.234	C	2024—2025：Alpha-Omega 审计	可推	史观参照（不作证据，仅定题面归属）
-V37.5.3.2	强制访问控制的模块化	claim	CL-7-013		1.70	A	FreeBSD 是最早广泛部署的、提供强制访问控制（MAC）的自由操作系统之一。	可推	claim 复用（S2 先库后网）
-V37.5.3.2	强制访问控制的模块化	claim	CL-7-004		1.70	A	FreeBSD 是最早广泛部署的、提供强制访问控制（MAC）的自由操作系统之一。	可推	claim 复用（S2 先库后网）
-V37.5.4.5	能力模型的应用迁移	ref_title	6029	6029	0.395	B	Project. *Feature Flags Documentation* [EB/OL]. 获取路径：<https://openzfs.github.io/openzfs-docs/Basic%20Concepts/Feature%20	可推	文献线索（须核全文再定 D1/D2）
-V37.5.4.5	能力模型的应用迁移	ref_title	6030	6030	0.395	B	'o, T. (2006). *ext4: The Next Generation of Ext2/3 Filesystem* [C]//Linux Symposium 2006. [S.l.]: [s.n.], 2006. 获取路径：<h	可推	文献线索（须核全文再定 D1/D2）
-V37.5.5.2	越权路径的逐项封堵	sacred	2496		0.262	C	2024—2025：Alpha-Omega 审计	可推	史观参照（不作证据，仅定题面归属）
-V37.5.6.1	GELI 的加密卷格式	sacred	1794		0.275	C	考据记录	可推	史观参照（不作证据，仅定题面归属）
-V37.5.8.3	能力化内核的改造条目	ref_title	6146	6146	0.225	C	UPDATING 20251001 条目 2025	可推	文献线索（须核全文再定 D1/D2）
-V37.5.9.2	策略冲突的裁决例	ref_title	2585	2585	0.308	B	Software Freedom Conservancy v. Vizio, Inc., Orange County Superior Court, No. 30-2021-01226723-CU-BC-CJC, Minute Order 	可推	文献线索（须核全文再定 D1/D2）
-V37.5.9.4	默认配置的安全基线	fulltext_summary	976	976	0.251	C	Total ASSETS Current Assets Bank Accounts 1000 Wells Fargo - Checking 811,157.93 1001 Wells Fargo - Electronic Payment 5	可推	全文综述候选（D1 型，核对原文后落块）
-V37.5.9.5	机制演进的路径依赖	claim	CL-RM-010718		1.30	A	1997 年 4 月 Michael Smith 重研 userconfig 并提出 /boot/kernel.rc 方案——FreeBSD 启动配置机制演进的当事人分析。	可推	claim 复用（S2 先库后网）
-V37.6.13.4	维护者退出的空缺	ref_title	5981	5981	0.232	C	BitKeeper 退出 	可推	文献线索（须核全文再定 D1/D2）
-V37.6.5.1	DESTDIR 的安装根	fulltext_summary	110	110	0.241	C	EuroBSD 2018 Removing ROP Gadgets from OpenBSD Todd Mortimer Overview ❖About Me ❖Return Oriented Programming ❖Polymorphi	可推	全文综述候选（D1 型，核对原文后落块）
-V37.6.5.1	DESTDIR 的安装根	fulltext_summary	163	163	0.241	C	Removing ROP Gadgets from OpenBSD AsiaBSDCon 2019 Todd Mortimer mortimer@openbsd.org Overview • Return Oriented Programm	可推	全文综述候选（D1 型，核对原文后落块）
-V37.6.6.2	第三方代码的引入规则	claim	CL-RM-001504		1.30	A	数字天堂诉柚子科技案（"中国 GPL 第一案"，北京知识产权法院 2015-2018 年审理）中，法院认定 HBuilder 软件中 GPL 3.0 第三方代码与数字天堂自有插件代码构成"独立作品"而非"演绎作品"，GPL 3.0 传染性条	可推	claim 复用（S2 先库后网）
-V37.6.7.1	发布工程的职责分区	ref_title	5932	5932	0.266	C	与 Spencer 1985-12 net.sources 公告 1985	可推	文献线索（须核全文再定 D1/D2）
-V37.6.8.5	分支维护的寿命期	sacred	2741		0.281	C	4.1 Windows 用户迁移指南	可推	史观参照（不作证据，仅定题面归属）
-V37.6.8.5	分支维护的寿命期	sacred	2885		0.281	C	4.2 Linux 用户迁移指南	可推	史观参照（不作证据，仅定题面归属）
-V37.6.8.5	分支维护的寿命期	sacred	3032		0.281	C	4.3 macOS 用户迁移指南	可推	史观参照（不作证据，仅定题面归属）
-V37.6.9.3	快照产物的校验法	ref_title	10141	10141	0.243	C	DragonFly gsocprojectspage · 2018-02-20 快照（Wayback 20180220192156；capture=wayback） 2018	可推	文献线索（须核全文再定 D1/D2）
-V37.7.1.4	依赖关系的解析难题	claim	CL-RM-010543		1.30	A	2013 年 7 月 Pedro Giffuni 整理 illumos 上游最后两个补丁以使 FreeBSD DTrace 大体同步——上游依赖关系的当事人陈述。	可推	claim 复用（S2 先库后网）
-V37.7.10.4	供应链的攻击面名录	ref_title	10078	10078	0.226	C	FreeBSD Quarterly Status Report 2013Q2 (freebsd.be 镜像) 2013	可推	文献线索（须核全文再定 D1/D2）
-V37.7.10.4	供应链的攻击面名录	ref_title	10120	10120	0.226	C	FreeBSD Status Report Q3 2016 (www2.uk 镜像; 15/12) 2016	可推	文献线索（须核全文再定 D1/D2）
-V37.7.2.2	Makefile 驱动的构建	fulltext_summary	104	104	0.238	C	Getting started with OpenBSD device driver development Stefan Sperling <stsp@openbsd.org> EuroBSDcon 2017 Clariﬁcations 	可推	全文综述候选（D1 型，核对原文后落块）
-V37.7.2.2	Makefile 驱动的构建	fulltext_summary	140	140	0.238	C	History of the OpenBSD Hardware Sensors Framework Constantine A. Murenin University of Waterloo AsiaBSDCon 2009 — 12/15 	可推	全文综述候选（D1 型，核对原文后落块）
-V37.7.2.2	Makefile 驱动的构建	fulltext_summary	143	143	0.238	C	OpenBSD audio & MIDI framework for music and desktop applications Alexandre Ratchov alex@caoua.org AsiaBSDCon 2010 — Tok	可推	全文综述候选（D1 型，核对原文后落块）
-V37.7.2.3	Port 提交的审核流程	sacred	2358		0.328	B	提交者	可推	史观参照（不作证据，仅定题面归属）
-V37.8.1.3	手册页与命令命名	ref_title	5539	5539	0.237	C	rc.d(8) 手册页与 Mewburn USENIX 2001 论文（Mewburn 为 rc.d 设计者） 2001	可推	文献线索（须核全文再定 D1/D2）
-V37.8.4.4	静态与动态链接进路	claim	CL-RM-016103		1.30	A	Thor Lancelot Simon 质疑 Darren Reed 所述现象：称 TNF 自有服务器长期以 ESP 与 AH 承载 SSH（静态与动态密钥皆正常），怀疑是 ipfilter 规则拦截了承载 SSH 的 ESP 包；并指出用	可推	claim 复用（S2 先库后网）
-V37.8.4.4	静态与动态链接进路	claim	CL-RM-013200		1.30	A	2014年4月20日 David Brownlee 发布同源构建的静态与动态 netbsd-6 vax 安装镜像（sync.absd.org 双目录）供社区在慢机上对比实测，附 NOPIC=/MKX11=no 的 mk.conf 配方及所需	可推	claim 复用（S2 先库后网）
-V37.8.6.4	构建辅助脚本的维护	sacred	2358		0.307	B	提交者	可推	史观参照（不作证据，仅定题面归属）
-V37.8.7.2	构建产物的字节一致	ref_title	5507	5507	0.275	C	《存在与时间》 	可推	文献线索（须核全文再定 D1/D2）
-V37.9.3.4	内核态追踪的安全	fulltext_summary	120	120	0.263	C	OpenBSD Security Mitigations Alexander Bluhm September 2023 OpenBSD Security Mitigations | Memory Corruption Stack Overﬂ	可推	全文综述候选（D1 型，核对原文后落块）
-V37.9.3.4	内核态追踪的安全	fulltext_summary	183	183	0.253	C	Mitigations and other real security features Largely invisible security improvements Software will never be perfect Erro	可推	全文综述候选（D1 型，核对原文后落块）
-V37.9.3.4	内核态追踪的安全	fulltext_summary	1090	1090	0.253	C	14 FreeBSD Journal • May/June 2021 Memory copying between user and kernel address spaces is a crucial operation performe	可推	全文综述候选（D1 型，核对原文后落块）
-V37.9.6.3	基准测试的设计法	fulltext_summary	207	207	0.366	B	Benchmarking Mythos-Linked Bug Rediscovery Isaac David University College London Arthur Gervais University College Londo	可推	全文综述候选（D1 型，核对原文后落块）
-V37.9.6.3	基准测试的设计法	fulltext_summary	534	534	0.273	C	A Scalable Concurrent malloc(3) Implementation for FreeBSD Jason Evans <jasone@FreeBSD.org> Overview • What is malloc(3)	可推	全文综述候选（D1 型，核对原文后落块）
-V37.9.9.1	动态追踪的路线分流	claim	CL-6-013		1.30	A	eBPF 可被用作动态追踪的后端，功能类似 DTrace。	可推	claim 复用（S2 先库后网）
+V37.11.1.2	指南：提交、评审与合并规范	ref_title	10507	10507	0.571	B	committer(7) — DragonFly 提交者指南 DragonFly BSD Project 2009	可推	文献线索（须核全文再定 D1/D2）
+V37.11.1.2	指南：提交、评审与合并规范	sacred	2358		0.374	B	提交者	可推	史观参照（不作证据，仅定题面归属）
+V37.11.1.2	指南：提交、评审与合并规范	ref_title	10608	10608	0.256	C	How to create an open source program office（TODO Group 指南） TODO Group 2026	可推	文献线索（须核全文再定 D1/D2）
+V37.11.1.5	程序表：收回、申诉与审计	sacred	2496		0.233	C	2024—2025：Alpha-Omega 审计	可推	史观参照（不作证据，仅定题面归属）
+V37.11.10.1	发布时点：14.0 周期起点	ref_title	10303	10303	0.236	C	Commits · 386bsd/386bsd · GitHub（2.0 分支） Jolitz B 2016	可推	文献线索（须核全文再定 D1/D2）
+V37.11.10.1	发布时点：14.0 周期起点	ref_title	11213	11213	0.236	C	kld(4) — dynamic kernel linker facility（FreeBSD 3.x stable 分支） The FreeBSD Project 1998	可推	文献线索（须核全文再定 D1/D2）
+V37.11.10.1	发布时点：14.0 周期起点	ref_title	11214	11214	0.236	C	kldload(8) — load a file into the kernel（FreeBSD 3.x stable 分支） The FreeBSD Project 1998	可推	文献线索（须核全文再定 D1/D2）
+V37.11.10.1	发布时点：14.0 周期起点	sacred	2377		0.236	C	CURRENT 分支	可推	史观参照（不作证据，仅定题面归属）
+V37.11.10.1	发布时点：14.0 周期起点	sacred	2386		0.236	C	STABLE 分支	可推	史观参照（不作证据，仅定题面归属）
+V37.11.3.4	归档法：平台与追溯	ref_title	10712	10712	0.304	B	Microsoft 博客存档：OSI Approves Microsoft Shared Source Licenses Microsoft（sburke，归档于 learn.microsoft.com） 2007	可推	文献线索（须核全文再定 D1/D2）
+V37.11.4.2	构建矩阵：架构与分支	ref_title	10303	10303	0.263	C	Commits · 386bsd/386bsd · GitHub（2.0 分支） Jolitz B 2016	可推	文献线索（须核全文再定 D1/D2）
+V37.11.4.2	构建矩阵：架构与分支	ref_title	11213	11213	0.263	C	kld(4) — dynamic kernel linker facility（FreeBSD 3.x stable 分支） The FreeBSD Project 1998	可推	文献线索（须核全文再定 D1/D2）
+V37.11.4.2	构建矩阵：架构与分支	ref_title	11214	11214	0.263	C	kldload(8) — load a file into the kernel（FreeBSD 3.x stable 分支） The FreeBSD Project 1998	可推	文献线索（须核全文再定 D1/D2）
+V37.11.4.2	构建矩阵：架构与分支	sacred	2377		0.263	C	CURRENT 分支	可推	史观参照（不作证据，仅定题面归属）
+V37.11.4.2	构建矩阵：架构与分支	sacred	2386		0.263	C	STABLE 分支	可推	史观参照（不作证据，仅定题面归属）
+V37.11.4.2	构建矩阵：架构与分支	fulltext_fact	kf-bell-10020-423	10020	0.249	C	Bell Labs工程师开发了电容存储器（capstore），由电容矩阵构成	可推	全文补证候选（S1 命中即复用，D1 型）
+V37.11.5.5	守护法：稳定分支防线	ref_title	10303	10303	0.233	C	Commits · 386bsd/386bsd · GitHub（2.0 分支） Jolitz B 2016	可推	文献线索（须核全文再定 D1/D2）
+V37.11.5.5	守护法：稳定分支防线	ref_title	11213	11213	0.233	C	kld(4) — dynamic kernel linker facility（FreeBSD 3.x stable 分支） The FreeBSD Project 1998	可推	文献线索（须核全文再定 D1/D2）
+V37.11.5.5	守护法：稳定分支防线	ref_title	11214	11214	0.233	C	kldload(8) — load a file into the kernel（FreeBSD 3.x stable 分支） The FreeBSD Project 1998	可推	文献线索（须核全文再定 D1/D2）
+V37.11.5.5	守护法：稳定分支防线	sacred	2377		0.233	C	CURRENT 分支	可推	史观参照（不作证据，仅定题面归属）
+V37.11.5.5	守护法：稳定分支防线	sacred	2386		0.233	C	STABLE 分支	可推	史观参照（不作证据，仅定题面归属）
+V37.11.6.2	命名规则：开发、稳定与发行	sacred	1757		0.220	C	第 3 章"BSD 文化与 BSD 发行版概论"	可推	史观参照（不作证据，仅定题面归属）
+V37.11.6.2	命名规则：开发、稳定与发行	sacred	2507		0.220	C	第 3 章 BSD 文化与 BSD 发行版概论	可推	史观参照（不作证据，仅定题面归属）
+V37.11.6.3	公告体例：变更与升级	fulltext_summary	91	91	0.268	C	Let’s make manuals more useful! Tutorial on software documentation EuroBSDCon 2014, September 26, Soﬁa Ingo Schwarze <sc	可推	全文综述候选（D1 型，核对原文后落块）
+V37.11.7.5	质量门槛：构建与安装卸载	claim	CL-RM-011251		1.20	B	2008-03-03 Luke Mewburn 宣布 ${WARNS}>0 时链接器警告升级为致命错误，构建质量门槛制度化	可推	claim 复用（S2 先库后网）
+V37.11.8.3	发布说明：变更与汇总	ref_title	10682	10682	0.389	B	Linux 0.01 发布说明 RELNOTES-0.01 Linus Torvalds 1991	可推	文献线索（须核全文再定 D1/D2）
+V37.11.8.3	发布说明：变更与汇总	ref_title	11369	11369	0.389	B	Linux 0.12 发布说明 RELNOTES-0.12 Torvalds L. 1992	可推	文献线索（须核全文再定 D1/D2）
+V37.11.8.3	发布说明：变更与汇总	ref_title	6146	6146	0.231	C	UPDATING 20251001 条目 2025	可推	文献线索（须核全文再定 D1/D2）
+V37.11.9.2	迁移决策：检索与协作	sacred	2683		0.354	B	社区与协作	可推	史观参照（不作证据，仅定题面归属）
+V37.11.9.2	迁移决策：检索与协作	ref_title	3870	3870	0.256	C	19841204 CityOfBerkeley BSD检索 bsd 1984 1204 res52501 unknown 1984	可推	文献线索（须核全文再定 D1/D2）
+V37.11.9.2	迁移决策：检索与协作	sacred	2688		0.253	C	开发方式与协作流程	可推	史观参照（不作证据，仅定题面归属）
+V37.11.9.5	更替反馈：检索与通知	ref_title	3870	3870	0.239	C	19841204 CityOfBerkeley BSD检索 bsd 1984 1204 res52501 unknown 1984	可推	文献线索（须核全文再定 D1/D2）
+V37.12.1.1	统一性：单一源码树	ref_title	11225	11225	0.347	B	Linux 2.2.26 源码树（include/asm-i386/smplock.h、kernel/sched.c） Linux Kernel Archives 2004	可推	文献线索（须核全文再定 D1/D2）
+V37.12.10.3	数字人文：文本处理库依赖	fulltext_summary	509	509	0.250	C	Recent Filesystem Optimisations in FreeBSD Ian Dowse <iedowse@freebsd.org> Corvil Networks. David Malone <dwmalone@freeb	可推	全文综述候选（D1 型，核对原文后落块）
+V37.12.11.1	版本年表：里程碑与点版本	ref_title	5917	5917	0.229	C	官方版本年表（<https://www.sqlite.org/chronology.html，确>认 SQLite 1.0 于 2000 年 8 月发布） 2000	可推	文献线索（须核全文再定 D1/D2）
+V37.12.11.3	家族树：第三方参照	ref_title	10909	10909	0.461	A	bsd-family-tree（BSD 家族树第三方年表参照件） RYOON et al. 2026	可推	文献线索（须核全文再定 D1/D2）
+V37.12.12.1	XFree86：许可与开发模式	sacred	2369		0.325	B	2.3 FreeBSD 开发模型	可推	史观参照（不作证据，仅定题面归属）
+V37.12.12.1	XFree86：许可与开发模式	ref_title	10666	10666	0.223	C	Licensing & Compliance（FSF 许可与合规页） Free Software Foundation 	可推	文献线索（须核全文再定 D1/D2）
+V37.12.12.2	X.Org 接续：治理之变	sacred	2344		0.403	B	FreeBSD 治理结构	可推	史观参照（不作证据，仅定题面归属）
+V37.12.12.2	X.Org 接续：治理之变	sacred	2346		0.403	B	FreeBSD 治理结构	可推	史观参照（不作证据，仅定题面归属）
+V37.12.12.3	Wayland 移植：驱动与合成器	claim	CL-RM-000015		1.10	A	DragonFlyBSD 6.2 从 NetBSD 移植 NVMM 虚拟机管理程序，并移植 AMDGPU 驱动与 HAMMER2 growfs	可推	claim 复用（S2 先库后网）
+V37.12.13.4	时间同步：内核与用户态	claim	CL-7-010		0.80	A	Yarrow PRNG 由 Mark R. V. Murray 为 FreeBSD 实现，用于解决内核与用户态随机数熵源问题。	可推	claim 复用（S2 先库后网）
+V37.12.13.4	时间同步：内核与用户态	claim	CL-6-103		0.80	A	2024 年 6 月，FreeBSD Foundation 委托 Alpha-Omega 项目赞助的代码审计覆盖 bhyve 与 Capsicum 两大子系统，由攻击性安全公司 Synacktiv 执行，发现可导致内核与 bhyve 用户态	可推	claim 复用（S2 先库后网）
+V37.12.2.1	接口协同：调用与库版本	ref_title	10417	10417	0.227	C	chroot(2) — FreeBSD 系统调用手册页 The FreeBSD Project 2026	可推	文献线索（须核全文再定 D1/D2）
+V37.12.2.1	接口协同：调用与库版本	ref_title	10430	10430	0.227	C	jail(2) — FreeBSD 系统调用手册页 The FreeBSD Project 2026	可推	文献线索（须核全文再定 D1/D2）
+V37.12.2.2	构建耦合：头文件与库面	ref_title	10859	10859	0.256	C	4.4BSD lib/libcurses/curses.h（curses 头文件，TUHS 收录） The Regents of the University of California 1993	可推	文献线索（须核全文再定 D1/D2）
+V37.12.2.5	协同中断：构建断裂与回归	fulltext_fact	kf-bell-10022-719	10022	0.300	C	G. H. Mealy和G. J. Hansen为IBM 704构建了Bell Operating System (BESYS)	可推	全文补证候选（S1 命中即复用，D1 型）
+V37.12.2.5	协同中断：构建断裂与回归	sacred	138		0.262	C	7.2 传统的断裂与重构	可推	史观参照（不作证据，仅定题面归属）
+V37.12.3.2	兼容承诺：用户态接口	fulltext_summary	125	125	0.302	B	How OpenBSD’s malloc helps the developer Otto Moerbeek EuroBSDCon 2023, Coimbra Portugal • Otto Moerbeek, OpenBSD develo	可推	全文综述候选（D1 型，核对原文后落块）
+V37.12.3.2	兼容承诺：用户态接口	fulltext_summary	706	706	0.302	B	NUMA Mark Johnston markj@FreeBSD.org FreeBSD Bay Area Vendor Summit October 11, 2019 Non-Uniform Memory Access CPU CPU C	可推	全文综述候选（D1 型，核对原文后落块）
+V37.12.3.2	兼容承诺：用户态接口	fulltext_summary	831	831	0.302	B	Understanding the Linux Kernel, 3rd Edition By Daniel P. Bovet, Marco Cesati ...........................................	可推	全文综述候选（D1 型，核对原文后落块）
+V37.12.3.5	取舍依据：邮件与说明	ref_title	10682	10682	0.443	B	Linux 0.01 发布说明 RELNOTES-0.01 Linus Torvalds 1991	可推	文献线索（须核全文再定 D1/D2）
+V37.12.3.5	取舍依据：邮件与说明	ref_title	11369	11369	0.443	B	Linux 0.12 发布说明 RELNOTES-0.12 Torvalds L. 1992	可推	文献线索（须核全文再定 D1/D2）
+V37.12.4.3	托管商：镜像与远程管理	ref_title	10793	10793	0.258	C	NetBSD Mirrors（官方镜像与 AnonCVS 页） The NetBSD Foundation 2026	可推	文献线索（须核全文再定 D1/D2）
+V37.12.4.3	托管商：镜像与远程管理	ref_title	10078	10078	0.251	C	FreeBSD Quarterly Status Report 2013Q2 (freebsd.be 镜像) 2013	可推	文献线索（须核全文再定 D1/D2）
+V37.12.4.3	托管商：镜像与远程管理	ref_title	10120	10120	0.251	C	FreeBSD Status Report Q3 2016 (www2.uk 镜像; 15/12) 2016	可推	文献线索（须核全文再定 D1/D2）
+V37.12.4.5	客户迁移：支持周期与硬件	sacred	2741		0.279	C	4.1 Windows 用户迁移指南	可推	史观参照（不作证据，仅定题面归属）
+V37.12.4.5	客户迁移：支持周期与硬件	sacred	2885		0.279	C	4.2 Linux 用户迁移指南	可推	史观参照（不作证据，仅定题面归属）
+V37.12.4.5	客户迁移：支持周期与硬件	sacred	3032		0.279	C	4.3 macOS 用户迁移指南	可推	史观参照（不作证据，仅定题面归属）
+V37.12.6.1	世代更替：硬件与软件周期	claim	CL-4-103		0.70	A	Anderson（1995）提出 1990 年代不存在“近商品”组件，计算机构建块是按十万级规模出货的完整计算机（硬件与软件）。	可推	claim 复用（S2 先库后网）
+V37.12.6.3	技能过时：文档与培训	fulltext_fact	kf-bell-10022-826	10022	0.228	C	20世纪60年代初，培训技术在Bell System内广泛传播	可推	全文补证候选（S1 命中即复用，D1 型）
+V37.12.7.1	科研计算：实验室与超算部署	claim	CL-RM-010320		1.10	A	2005 年 OpenBSD-PT 于科英布拉大学物理系先进计算实验室举办聚会，NetBSD-PT 成员亦到场——同一大学实验室成为 BSD 各项目聚会的共享场地	可推	claim 复用（S2 先库后网）
+V37.12.7.2	集群选型：调度、互连与文件系统	fulltext_summary	20	20	0.258	C	A Fast File System for UNIX MARSHALL K. MCKUSICK, WILLIAM N. LEFFLER, and ROBERT S. FABRY Computer Systems Research Grou	可推	全文综述候选（D1 型，核对原文后落块）
+V37.12.7.2	集群选型：调度、互连与文件系统	fulltext_summary	63	63	0.258	C	Pledge, and Unveil, in OpenBSD Bob Beck beck@openbsd.org Pledge: Realistic subsets of POSIX functionality ●Named subsets	可推	全文综述候选（D1 型，核对原文后落块）
+V37.12.7.2	集群选型：调度、互连与文件系统	fulltext_summary	118	118	0.258	C	From Blocks to Filesystems to Booting How OpenBSD makes bags of blocks useful K. Westerback, krw@openbsd.org 17 Septembe	可推	全文综述候选（D1 型，核对原文后落块）
+V37.12.7.2	集群选型：调度、互连与文件系统	sacred	2677		0.258	C	文件系统	可推	史观参照（不作证据，仅定题面归属）
+V37.12.7.4	HPC 限制：互连与并行文件系统	fulltext_summary	734	734	0.348	B	logstor: A Log-structured Use-level GEOM Layer Wuyang Chung wy-chung@outlook.com https://github.com/wy-chung/logstor/tre	可推	全文综述候选（D1 型，核对原文后落块）
+V37.12.7.4	HPC 限制：互连与并行文件系统	fulltext_summary	20	20	0.283	C	A Fast File System for UNIX MARSHALL K. MCKUSICK, WILLIAM N. LEFFLER, and ROBERT S. FABRY Computer Systems Research Grou	可推	全文综述候选（D1 型，核对原文后落块）
+V37.12.7.4	HPC 限制：互连与并行文件系统	fulltext_summary	63	63	0.283	C	Pledge, and Unveil, in OpenBSD Bob Beck beck@openbsd.org Pledge: Realistic subsets of POSIX functionality ●Named subsets	可推	全文综述候选（D1 型，核对原文后落块）
+V37.12.7.4	HPC 限制：互连与并行文件系统	sacred	2677		0.283	C	文件系统	可推	史观参照（不作证据，仅定题面归属）
+V37.14.4.3	换页观察：负载与响应	fulltext_summary	148	148	0.225	C	Co nve rting OpenBSD to PIE Pascal Stumpf <pascal@openbs d.org> As i aBS DCo n 2015, March 15, Tok yo Pascal Stumpf: Con	可推	全文综述候选（D1 型，核对原文后落块）
+V37.14.4.3	换页观察：负载与响应	fulltext_summary	187	187	0.225	C	Synthetic Memory Protections An update on ROP mitigations Theo de Raadt OpenBSD Attack methods advance ● Smashing the St	可推	全文综述候选（D1 型，核对原文后落块）
+V37.14.4.3	换页观察：负载与响应	fulltext_summary	803	803	0.225	C	Course Aims Operating Systems — Aims i Operating Systems • This course aims to: – explain the structure and functions of	可推	全文综述候选（D1 型，核对原文后落块）
+V37.14.5.3	配置争议：默认值与设备选项	fulltext_fact	kf-bell-10020-785	10020	0.234	C	756 PBX的设备选项允许40或60线的容量	可推	全文补证候选（S1 命中即复用，D1 型）
+V37.14.6.2	防火墙：示例与反例	fulltext_summary	190	190	0.393	B	Secure Internet Servers/Firewalls with Ian F. Darwin http://www.darwinsys.com http://www.openbsd.org What you will learn	可推	全文综述候选（D1 型，核对原文后落块）
+V37.14.6.2	防火墙：示例与反例	fulltext_summary	537	537	0.270	C	Presenting FreeNAS ●Olivier COCHARD-LABBE (olivier@freenas.org) ●Presentation available at: http://www.freenas.org/bsdca	可推	全文综述候选（D1 型，核对原文后落块）
+V37.14.6.2	防火墙：示例与反例	fulltext_summary	671	671	0.265	C	AUTOMATED FIREWALL TESTING KRISTOF PROVOST SHAMELESS SELF-PROMOTION WHO AM I? ▸Kristof Provost ▸kp@FreeBSD.org ▸pf (in F	可推	全文综述候选（D1 型，核对原文后落块）
+V37.14.6.3	站点运维：带宽、备份与故障	ref_title	10708	10708	0.220	C	Windows 7 Sins 站点（FSF 2009 定点运动归档页） Free Software Foundation 2009	可推	文献线索（须核全文再定 D1/D2）
+V37.14.6.4	拨号接入：调制解调器与线路	fulltext_fact	kf-bell-10022-803	10022	0.256	C	202型FM数据调制解调器于1962年实现1200比特每秒的传输	可推	全文补证候选（S1 命中即复用，D1 型）
+V37.14.6.4	拨号接入：调制解调器与线路	fulltext_fact	kf-bell-10024-734	10024	0.232	C	A5信道柜包含12个调制解调器-放大器插拔单元	可推	全文补证候选（S1 命中即复用，D1 型）
+V37.14.6.4	拨号接入：调制解调器与线路	fulltext_fact	kf-bell-10022-802	10022	0.222	C	贝尔实验室1960年代初开发的103、202、201调制解调器分别以300、1200、2400比特每秒传输	可推	全文补证候选（S1 命中即复用，D1 型）
+V37.14.6.4	拨号接入：调制解调器与线路	claim	CL-RM-025655		0.90	A	Emulex CS32 两大坑：字节写设备寄存器会随机清掉发送中断允许、固件流控收停发字符停得下而起不来，换 Rev C PROM 方愈，UDS 调制解调器拨号尾缀有害	可推	claim 复用（S2 先库后网）
+V37.14.6.4	拨号接入：调制解调器与线路	claim	CL-RM-020077		0.90	A	终端室协调员 Podet 发布 Nashville 终端室规格：56K 专线接入 Internet、拨出调制解调器自付长途、GNU 软件磁带现场转录（QIC-150/QIC-24/8mm）、会期邮件经 First_Lastname@conf	可推	claim 复用（S2 先库后网）
+V37.14.7.3	争议条目：旧程序行为作据	ref_title	6146	6146	0.253	C	UPDATING 20251001 条目 2025	可推	文献线索（须核全文再定 D1/D2）
+V37.15.1.1	工具链议题：编译器、make 与调试器	fulltext_fact	kf-bell-10022-959	10022	0.251	C	YACC（Yet Another Compiler-Compiler）生成器是贝尔实验室开发的编译器工具	可推	全文补证候选（S1 命中即复用，D1 型）
+V37.15.1.4	兼容反馈：头文件与库变化	ref_title	10859	10859	0.247	C	4.4BSD lib/libcurses/curses.h（curses 头文件，TUHS 收录） The Regents of the University of California 1993	可推	文献线索（须核全文再定 D1/D2）
+V37.15.2.1	第三方引入：打包与补丁	sacred	2903		0.229	C	安装第三方软件的 Ports 框架与 pkg 包管理器	可推	史观参照（不作证据，仅定题面归属）
+V37.15.2.4	分发疆界：许可与捆绑	fulltext_summary	519	519	0.223	C	An Automated Binary Security Update System for FreeBSD Colin Percival Computing Lab, Oxford University colin.percival@co	可推	全文综述候选（D1 型，核对原文后落块）
+V37.15.2.4	分发疆界：许可与捆绑	ref_title	10666	10666	0.222	C	Licensing & Compliance（FSF 许可与合规页） Free Software Foundation 	可推	文献线索（须核全文再定 D1/D2）
+V37.15.3.1	共同体协作：列表与志愿项目	ref_title	10739	10739	0.418	B	freebsd-chat 邮件列表：Re: New Open Source License: Single Supplier Open Source License（Chris Pressey，2004-01-25） Chris Press	可推	文献线索（须核全文再定 D1/D2）
+V37.15.3.1	共同体协作：列表与志愿项目	ref_title	2460	2460	0.303	B	OpenBSD 邮件列表存档（marc.info） marc.info 	可推	文献线索（须核全文再定 D1/D2）
+V37.15.3.1	共同体协作：列表与志愿项目	ref_title	5763	5763	0.245	C	N. H. F. (2015.11.29) TUHS 邮件列表 OCR 版本提供（tuhs.org/pipermail/tuhs/2015-November/007705.html，UnixEditionZero-OCR.pdf） 2015	可推	文献线索（须核全文再定 D1/D2）
+V37.15.3.1	共同体协作：列表与志愿项目	sacred	140		0.222	C	7.3 知音与共同体	可推	史观参照（不作证据，仅定题面归属）
+V37.15.4.2	兼容反馈：支持清单	ref_title	10161	10161	0.242	C	FreeBSD GSoC 2015 项目清单（capture=playwright） 2015	可推	文献线索（须核全文再定 D1/D2）
+V37.15.4.2	兼容反馈：支持清单	ref_title	10162	10162	0.242	C	FreeBSD GSoC 2016 项目清单（capture=playwright） 2016	可推	文献线索（须核全文再定 D1/D2）
+V37.15.4.2	兼容反馈：支持清单	ref_title	10163	10163	0.242	C	FreeBSD GSoC 2017 项目清单（capture=playwright） 2017	可推	文献线索（须核全文再定 D1/D2）
+V37.15.4.3	主板芯片组：中断与电源	claim	CL-RM-015404		1.30	A	Dillon 澄清 APIC 机制：每 CPU 有 LAPIC、主板芯片组有 IOAPIC，SMP 只需 LAPIC 不必须 IOAPIC；不编译 APIC_IO 时用传统 8259 路由中断，对 BIOS 兼容性更好。	可推	claim 复用（S2 先库后网）
+V37.15.5.1	议题归类：主题与时间	ref_title	5507	5507	0.281	C	《存在与时间》 	可推	文献线索（须核全文再定 D1/D2）
+V37.16.2.1	驱动支持：总线与设备类别	fulltext_summary	104	104	0.233	C	Getting started with OpenBSD device driver development Stefan Sperling <stsp@openbsd.org> EuroBSDcon 2017 Clariﬁcations 	可推	全文综述候选（D1 型，核对原文后落块）
+V37.16.2.1	驱动支持：总线与设备类别	fulltext_summary	140	140	0.233	C	History of the OpenBSD Hardware Sensors Framework Constantine A. Murenin University of Waterloo AsiaBSDCon 2009 — 12/15 	可推	全文综述候选（D1 型，核对原文后落块）
+V37.16.2.1	驱动支持：总线与设备类别	fulltext_summary	143	143	0.233	C	OpenBSD audio & MIDI framework for music and desktop applications Alexandre Ratchov alex@caoua.org AsiaBSDCon 2010 — Tok	可推	全文综述候选（D1 型，核对原文后落块）
+V37.16.2.5	兼容清单：实测结果	ref_title	5554	5554	0.249	C	FAQ Version 1.18 [EB/OL]. Andrew Josey 维护。(2025-05-25)[2026-07-23]. <https://www.opengroup.org/austin/papers/posix_faq.h	可推	文献线索（须核全文再定 D1/D2）
+V37.16.3.2	防火墙取径：ipfw 与 pf	fulltext_summary	190	190	0.380	B	Secure Internet Servers/Firewalls with Ian F. Darwin http://www.darwinsys.com http://www.openbsd.org What you will learn	可推	全文综述候选（D1 型，核对原文后落块）
+V37.16.3.2	防火墙取径：ipfw 与 pf	fulltext_summary	537	537	0.261	C	Presenting FreeNAS ●Olivier COCHARD-LABBE (olivier@freenas.org) ●Presentation available at: http://www.freenas.org/bsdca	可推	全文综述候选（D1 型，核对原文后落块）
+V37.16.3.2	防火墙取径：ipfw 与 pf	fulltext_summary	671	671	0.256	C	AUTOMATED FIREWALL TESTING KRISTOF PROVOST SHAMELESS SELF-PROMOTION WHO AM I? ▸Kristof Provost ▸kp@FreeBSD.org ▸pf (in F	可推	全文综述候选（D1 型，核对原文后落块）
+V37.16.3.3	路由与 NAT：转换与映射	ref_title	10833	10833	0.220	C	4.4BSD etc/services（服务名与端口表，TUHS 收录） The Regents of the University of California 1993	可推	文献线索（须核全文再定 D1/D2）
+V37.16.3.4	网络服务：邮件、Web 与 DNS	fulltext_fact	9214	1712	0.227	C	Kaspersky Anti-Virus 5.5 for Linux/FreeBSD/OpenBSD Mail Servers 管理员手册（日文版），覆盖邮件服务器病毒防护全栈	可推	全文补证候选（S1 命中即复用，D1 型）
+V37.16.4.1	Jail 经验：配置与资源限制	claim	CL-RM-011439		0.70	A	2014-06-17 Peter Toth 发布 iocage，一个支持 VNET、ZFS 与资源限制的 jail 管理器	可推	claim 复用（S2 先库后网）
+V37.16.4.2	虚拟化比较：隔离与运维	fulltext_summary	708	708	0.232	C	CheriABI Enforcing/Valid/Pointer/Provenance/ and/Minimizing/Pointer/Privilege/in/ the/POSIX/C/Run?time/Environment Brook	可推	全文综述候选（D1 型，核对原文后落块）
+V37.16.4.4	资源限制：CPU、内存与磁盘配额	fulltext_fact	7321	1542	0.244	C	FFS 支持长文件名（至多 255 字符）、符号链接、文件锁与磁盘配额等新特性。	可推	全文补证候选（S1 命中即复用，D1 型）
+V37.16.5.2	文件系统：UFS 与 ZFS	sacred	3042		0.525	B	文件系统 APFS 与 ZFS 比较	可推	史观参照（不作证据，仅定题面归属）
+V37.16.5.2	文件系统：UFS 与 ZFS	fulltext_summary	20	20	0.411	B	A Fast File System for UNIX MARSHALL K. MCKUSICK, WILLIAM N. LEFFLER, and ROBERT S. FABRY Computer Systems Research Grou	可推	全文综述候选（D1 型，核对原文后落块）
+V37.16.5.2	文件系统：UFS 与 ZFS	fulltext_summary	63	63	0.411	B	Pledge, and Unveil, in OpenBSD Bob Beck beck@openbsd.org Pledge: Realistic subsets of POSIX functionality ●Named subsets	可推	全文综述候选（D1 型，核对原文后落块）
+V37.16.5.2	文件系统：UFS 与 ZFS	fulltext_summary	118	118	0.411	B	From Blocks to Filesystems to Booting How OpenBSD makes bags of blocks useful K. Westerback, krw@openbsd.org 17 Septembe	可推	全文综述候选（D1 型，核对原文后落块）
+V37.16.5.2	文件系统：UFS 与 ZFS	sacred	2677		0.411	B	文件系统	可推	史观参照（不作证据，仅定题面归属）
+V37.16.5.2	文件系统：UFS 与 ZFS	sacred	2743		0.252	C	文件系统基础	可推	史观参照（不作证据，仅定题面归属）
+V37.16.5.2	文件系统：UFS 与 ZFS	claim	CL-4-111		1.30	A	麒麟 LmBench 测试显示 Kylin 2.0 在系统调用开销、文件系统与虚存延迟上与 FreeBSD 5.3 基本相当，但与 RedHat 9.0 仍有差距。	可推	claim 复用（S2 先库后网）
+V37.16.5.2	文件系统：UFS 与 ZFS	claim	CL-4-110		1.30	A	麒麟操作系统的系统服务层基于 FreeBSD 改进，提供 UFS2 文件系统与 BSD 网络协议。	可推	claim 复用（S2 先库后网）
+V37.16.6.1	安装介质：镜像、软盘与光盘	ref_title	10078	10078	0.281	C	FreeBSD Quarterly Status Report 2013Q2 (freebsd.be 镜像) 2013	可推	文献线索（须核全文再定 D1/D2）
+V37.16.6.1	安装介质：镜像、软盘与光盘	ref_title	10120	10120	0.281	C	FreeBSD Status Report Q3 2016 (www2.uk 镜像; 15/12) 2016	可推	文献线索（须核全文再定 D1/D2）
+V37.16.6.2	镜像获取：镜像站与签名	ref_title	10078	10078	0.277	C	FreeBSD Quarterly Status Report 2013Q2 (freebsd.be 镜像) 2013	可推	文献线索（须核全文再定 D1/D2）
+V37.16.6.2	镜像获取：镜像站与签名	ref_title	10120	10120	0.277	C	FreeBSD Status Report Q3 2016 (www2.uk 镜像; 15/12) 2016	可推	文献线索（须核全文再定 D1/D2）
+V37.17.1.1	Ports 树：检索与构建	ref_title	3870	3870	0.244	C	19841204 CityOfBerkeley BSD检索 bsd 1984 1204 res52501 unknown 1984	可推	文献线索（须核全文再定 D1/D2）
+V37.17.1.4	软件源：版本与镜像	ref_title	10078	10078	0.239	C	FreeBSD Quarterly Status Report 2013Q2 (freebsd.be 镜像) 2013	可推	文献线索（须核全文再定 D1/D2）
+V37.17.1.4	软件源：版本与镜像	ref_title	10120	10120	0.239	C	FreeBSD Status Report Q3 2016 (www2.uk 镜像; 15/12) 2016	可推	文献线索（须核全文再定 D1/D2）
+V37.17.3.3	账户维护：组、权限与家目录	ref_title	11282	11282	0.259	C	The Linux Kernel Archives: v2.6 目录 The Linux Kernel Organization 2026	可推	文献线索（须核全文再定 D1/D2）
+V37.17.3.3	账户维护：组、权限与家目录	ref_title	11301	11301	0.259	C	The Linux Kernel Archives: v3.0 目录 The Linux Kernel Organization 2026	可推	文献线索（须核全文再定 D1/D2）
+V37.17.3.3	账户维护：组、权限与家目录	ref_title	5554	5554	0.243	C	FAQ Version 1.18 [EB/OL]. Andrew Josey 维护。(2025-05-25)[2026-07-23]. <https://www.opengroup.org/austin/papers/posix_faq.h	可推	文献线索（须核全文再定 D1/D2）
+V37.17.3.4	日志监控：轮转、检索与告警	ref_title	3870	3870	0.223	C	19841204 CityOfBerkeley BSD检索 bsd 1984 1204 res52501 unknown 1984	可推	文献线索（须核全文再定 D1/D2）
+V37.17.3.5	脚本疆界：可靠性与审计	sacred	2496		0.250	C	2024—2025：Alpha-Omega 审计	可推	史观参照（不作证据，仅定题面归属）
+V37.17.4.2	数据库选型：嵌入式与服务端	ref_title	314	314	0.223	C	基于ARM Cortex-M3_4指令集的新型嵌入式操作系统设计与实现 赵国飞 2022	可推	文献线索（须核全文再定 D1/D2）
+V37.17.5.1	散见归档：关键词与时间	ref_title	5507	5507	0.278	C	《存在与时间》 	可推	文献线索（须核全文再定 D1/D2）
+V37.17.5.2	跨列表讨论：来源与语境	ref_title	5459	5459	0.271	C	资助撤销事件 misc@ 邮件列表讨论 2003 [EB/OL]. <https://marc.info/?laccopenbsd-misc> 2003	可推	文献线索（须核全文再定 D1/D2）
+V37.17.5.2	跨列表讨论：来源与语境	ref_title	10735	10735	0.257	C	Frequently Asked Questions About The FreeBSD Mailing Lists（列表 FAQ） The FreeBSD Project 2026	可推	文献线索（须核全文再定 D1/D2）
+V37.17.5.4	残片辨识：引用链与日期	ref_title	1699	1699	0.239	C	NetBSD. evcnt(9) — NetBSD Manual Pages[EB/OL]. [引用日期 2026-08-04]. https://man.ne 2026	可推	文献线索（须核全文再定 D1/D2）
+V37.4.12.3	决策与场合：参与范围的场合效应	ref_title	10739	10739	0.319	B	freebsd-chat 邮件列表：Re: New Open Source License: Single Supplier Open Source License（Chris Pressey，2004-01-25） Chris Press	可推	文献线索（须核全文再定 D1/D2）
+V37.4.12.3	决策与场合：参与范围的场合效应	ref_title	2460	2460	0.231	C	OpenBSD 邮件列表存档（marc.info） marc.info 	可推	文献线索（须核全文再定 D1/D2）
+V37.4.2.4	热点与测量：竞争定位的两层	fulltext_summary	520	520	0.238	C	USENIX Association Proceedings of BSDCon ’03 San Mateo, CA, USA September 8–12, 2003 THE ADVANCED COMPUTING SYSTEMS ASSO	可推	全文综述候选（D1 型，核对原文后落块）
+V37.4.2.4	热点与测量：竞争定位的两层	fulltext_summary	527	527	0.238	C	5­ September 2004 QUEUE rants: feedback@acmqueue.com in FreeBSD 5.2 Thread Scheduling QUEUE September 2004 59 more queue	可推	全文综述候选（D1 型，核对原文后落块）
+V37.4.2.4	热点与测量：竞争定位的两层	fulltext_summary	107	107	0.221	C	Your scheduler is not the problem Martin Pieuchot mpi@openbsd.org EuroBSDcon, Paris September 2017 Your OS doesn’t work 	可推	全文综述候选（D1 型，核对原文后落块）
+V37.4.9.5	窗口压缩与测试深度：时间压力	fulltext_fact	kf-bell-10023-357	10023	0.244	C	M4040由R. J. Collier、G. D. Helm、J. P. Laico和K. M. Striny在极端时间压力下开发	可推	全文补证候选（S1 命中即复用，D1 型）
+V37.5.11.5	两源：发布说明与提交记录的史料面	ref_title	10682	10682	0.317	B	Linux 0.01 发布说明 RELNOTES-0.01 Linus Torvalds 1991	可推	文献线索（须核全文再定 D1/D2）
+V37.5.11.5	两源：发布说明与提交记录的史料面	ref_title	11369	11369	0.317	B	Linux 0.12 发布说明 RELNOTES-0.12 Torvalds L. 1992	可推	文献线索（须核全文再定 D1/D2）
+V37.5.5.2	越权路径：封堵与审计	sacred	2496		0.267	C	2024—2025：Alpha-Omega 审计	可推	史观参照（不作证据，仅定题面归属）
+V37.5.6.1	格式决定可恢复性：元数据与密钥槽	ref_title	11655	11655	0.265	C	SPDX License List: ISC License（元数据） SPDX Project (Linux Foundation) 2026	可推	文献线索（须核全文再定 D1/D2）
+V37.5.6.1	格式决定可恢复性：元数据与密钥槽	sacred	1794		0.246	C	考据记录	可推	史观参照（不作证据，仅定题面归属）
+V37.5.8.2	内核与用户态：移植面的差异暴露	claim	CL-7-010		1.60	A	Yarrow PRNG 由 Mark R. V. Murray 为 FreeBSD 实现，用于解决内核与用户态随机数熵源问题。	可推	claim 复用（S2 先库后网）
+V37.5.8.2	内核与用户态：移植面的差异暴露	claim	CL-6-103		1.40	A	2024 年 6 月，FreeBSD Foundation 委托 Alpha-Omega 项目赞助的代码审计覆盖 bhyve 与 Capsicum 两大子系统，由攻击性安全公司 Synacktiv 执行，发现可导致内核与 bhyve 用户态	可推	claim 复用（S2 先库后网）
+V37.5.8.3	三处改造：指针、分配器、系统调用	claim	CL-RM-011596		0.70	A	SDSC 本地内核改造（交互作业第二交换器、系统调用过多惩罚），传 UNICOS 6.0 将引入进程“family”同时调度，SDSC 版 rvi 与 remacs 研发中	可推	claim 复用（S2 先库后网）
+V37.5.9.2	拒绝优先的裁决	ref_title	2585	2585	0.296	C	Software Freedom Conservancy v. Vizio, Inc., Orange County Superior Court, No. 30-2021-01226723-CU-BC-CJC, Minute Order 	可推	文献线索（须核全文再定 D1/D2）
+V37.5.9.2	拒绝优先的裁决	sacred	343		0.229	C	16.1 经验优先的合理性	可推	史观参照（不作证据，仅定题面归属）
+V37.5.9.4	默认基线的收紧与放宽：版本面	fulltext_summary	976	976	0.232	C	Total ASSETS Current Assets Bank Accounts 1000 Wells Fargo - Checking 811,157.93 1001 Wells Fargo - Electronic Payment 5	可推	全文综述候选（D1 型，核对原文后落块）
+V37.6.13.4	退出与填补：维护者的空缺	ref_title	5981	5981	0.225	C	BitKeeper 退出 	可推	文献线索（须核全文再定 D1/D2）
+V37.6.4.3	从选项到源文件：三处对齐	ref_title	11504	11504	0.303	B	Net/2 源码目录页（TUHS） Toomey W 1991	可推	文献线索（须核全文再定 D1/D2）
+V37.6.5.3	统一前缀：交叉工具链的命名	claim	CL-RM-010159		0.70	A	2019 年 11 月 Ruslan Bukin 说明 FreeBSD riscv64 工具链状态：使用 ports 中的 GCC 8.3.0（devel/riscv64-*-gcc）——移植初期交叉工具链依赖 ports 而非 base 	可推	claim 复用（S2 先库后网）
+V37.6.6.3	许可条款：引入前的准入审查	ref_title	10673	10673	0.252	C	License Review process（OSI 许可审查流程页） Open Source Initiative 	可推	文献线索（须核全文再定 D1/D2）
+V37.6.7.4	版本、日期与范围：公告的三项	ref_title	10836	10836	0.221	C	4.4BSD lib/libc/db/VERSION（Berkeley DB 版本与变更记录，TUHS 收录） The Regents of the University of California 1993	可推	文献线索（须核全文再定 D1/D2）
+V37.6.8.5	支持周期：分支寿命的期限	sacred	2741		0.274	C	4.1 Windows 用户迁移指南	可推	史观参照（不作证据，仅定题面归属）
+V37.6.8.5	支持周期：分支寿命的期限	sacred	2885		0.274	C	4.2 Linux 用户迁移指南	可推	史观参照（不作证据，仅定题面归属）
+V37.6.8.5	支持周期：分支寿命的期限	sacred	3032		0.274	C	4.3 macOS 用户迁移指南	可推	史观参照（不作证据，仅定题面归属）
+V37.6.9.3	哈希与启动：快照的两道校验	ref_title	10141	10141	0.221	C	DragonFly gsocprojectspage · 2018-02-20 快照（Wayback 20180220192156；capture=wayback） 2018	可推	文献线索（须核全文再定 D1/D2）
+V37.6.9.3	哈希与启动：快照的两道校验	ref_title	10324	10324	0.221	C	frequently_asked()：386BSD.org FAQ（Internet Archive 快照） Jolitz B 2014	可推	文献线索（须核全文再定 D1/D2）
+V37.6.9.3	哈希与启动：快照的两道校验	ref_title	11358	11358	0.221	C	Summer of Code Participant FAQ（2005，Wayback 2005-09-17 快照） Google 2005	可推	文献线索（须核全文再定 D1/D2）
+V37.7.1.4	人工解析：依赖关系的难题	ref_title	11655	11655	0.234	C	SPDX License List: ISC License（元数据） SPDX Project (Linux Foundation) 2026	可推	文献线索（须核全文再定 D1/D2）
+V37.7.1.4	人工解析：依赖关系的难题	claim	CL-RM-010543		0.70	A	2013 年 7 月 Pedro Giffuni 整理 illumos 上游最后两个补丁以使 FreeBSD DTrace 大体同步——上游依赖关系的当事人陈述。	可推	claim 复用（S2 先库后网）
+V37.7.10.4	供应链攻击：名录与攻击面	ref_title	10793	10793	0.239	C	NetBSD Mirrors（官方镜像与 AnonCVS 页） The NetBSD Foundation 2026	可推	文献线索（须核全文再定 D1/D2）
+V37.7.10.4	供应链攻击：名录与攻击面	ref_title	10078	10078	0.233	C	FreeBSD Quarterly Status Report 2013Q2 (freebsd.be 镜像) 2013	可推	文献线索（须核全文再定 D1/D2）
+V37.7.10.4	供应链攻击：名录与攻击面	ref_title	10120	10120	0.233	C	FreeBSD Status Report Q3 2016 (www2.uk 镜像; 15/12) 2016	可推	文献线索（须核全文再定 D1/D2）
+V37.7.2.3	提交与审核：Port 入库的关口	sacred	2358		0.315	B	提交者	可推	史观参照（不作证据，仅定题面归属）
+V37.7.4.2	署名与责任：维护者职责的界定	ref_title	10944	10944	0.236	C	386BSD Release 1.0 Release Letter（RELEASE.TXT，William F. Jolitz 署名） William F. Jolitz 1994	可推	文献线索（须核全文再定 D1/D2）
+V37.7.6.1	换代与重写：pkgng 的架构	ref_title	11655	11655	0.252	C	SPDX License List: ISC License（元数据） SPDX Project (Linux Foundation) 2026	可推	文献线索（须核全文再定 D1/D2）
+V37.8.1.3	手册页与命令：命名的成规	ref_title	10972	10972	0.226	C	xen(4) — FreeBSD 手册页（Xen Hypervisor Support） FreeBSD Project 2026	可推	文献线索（须核全文再定 D1/D2）
+V37.8.4.4	静态与动态：两条链接进路	claim	CL-RM-016103		1.30	A	Thor Lancelot Simon 质疑 Darren Reed 所述现象：称 TNF 自有服务器长期以 ESP 与 AH 承载 SSH（静态与动态密钥皆正常），怀疑是 ipfilter 规则拦截了承载 SSH 的 ESP 包；并指出用	可推	claim 复用（S2 先库后网）
+V37.8.4.4	静态与动态：两条链接进路	claim	CL-RM-013200		1.30	A	2014年4月20日 David Brownlee 发布同源构建的静态与动态 netbsd-6 vax 安装镜像（sync.absd.org 双目录）供社区在慢机上对比实测，附 NOPIC=/MKX11=no 的 mk.conf 配方及所需	可推	claim 复用（S2 先库后网）
+V37.8.6.4	辅助脚本：维护成本与更新	sacred	2358		0.314	B	提交者	可推	史观参照（不作证据，仅定题面归属）
+V37.8.7.2	字节一致：路径与时间戳干扰	ref_title	5507	5507	0.291	C	《存在与时间》 	可推	文献线索（须核全文再定 D1/D2）
+V37.8.7.2	字节一致：路径与时间戳干扰	sacred	2836		0.221	C	时间与时区差异	可推	史观参照（不作证据，仅定题面归属）
+V37.9.2.2	实时观察：truss 的跟踪面	sacred	72		0.247	C	2.11 观察的局限性	可推	史观参照（不作证据，仅定题面归属）
+V37.9.6.5	回归监测：测量与阈值告警	ref_title	5592	5592	0.227	C	freebsd.org 在中国的可达性监测 [EB/OL]. 测试开始 2018-06-26. `<https://zh.greatfire.org/https/freebsd.org`.> 2018	可推	文献线索（须核全文再定 D1/D2）
+V37.9.7.1	分配器设计：尺寸类与分区	fulltext_fact	kf-bell-10018-1400	10018	0.248	C	1914年壳式变压器设计尺寸为6⅜×4英寸	可推	全文补证候选（S1 命中即复用，D1 型）
+V37.9.7.5	调优参数：环境变量与配置	claim	CL-RM-011877		0.70	A	Jerry Schwarz 辩护 Bourne shell 显式 export 系有意设计（区分环境变量与局部变量）——shell 设计决策当事人陈述	可推	claim 复用（S2 先库后网）
+V37.9.9.4	准入政策：能力与安全的平衡	fulltext_summary	72	72	0.222	C	Bidirectional Forwarding Detection (BFD) implementation and support in OpenBSD Peter Hessler phessler@openbsd.org OpenBS	可推	全文综述候选（D1 型，核对原文后落块）
+V37.9.9.4	准入政策：能力与安全的平衡	fulltext_summary	81	81	0.222	C	unwind(8) - florian@OpenBSD.org 1 A recursive name server for every laptop 2 Opportunistic DNSSEC validation 3 Captive-p	可推	全文综述候选（D1 型，核对原文后落块）
