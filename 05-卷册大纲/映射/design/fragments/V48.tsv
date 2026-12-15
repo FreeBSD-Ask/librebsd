@@ -31,10 +31,10 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 48	1	1.8	1.8.2	BSD 用户空间的取材	filled	
 48	1	1.8	1.8.3	内核自主改造的覆盖面	skeleton	
 48	1	1.8	1.8.4	工具链来源的更替	skeleton	
-48	1	1.9	1.9.1	安全修复的分支策略	skeleton	
-48	1	1.9	1.9.2	通报渠道的邮件载体	skeleton	
-48	1	1.9	1.9.3	安全补丁的随版发布	skeleton	
-48	1	1.9	1.9.4	漏洞信息的公开节奏	skeleton	
+48	1	1.9	1.9.1	安全修复的分支策略	filled	
+48	1	1.9	1.9.2	通报渠道的邮件载体	filled	
+48	1	1.9	1.9.3	安全补丁的随版发布	filled	
+48	1	1.9	1.9.4	漏洞信息的公开节奏	filled	
 48	1	1.10	1.10.1	编译器默认值的更替	filled	
 48	1	1.10	1.10.2	外部工具的引入渠道	skeleton	
 48	1	1.10	1.10.3	基础工具的版本更新	skeleton	
@@ -115,7 +115,7 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 48	3	3.8	3.8.2	二进制包基线的跟进	skeleton	
 48	3	3.8	3.8.3	性能改进的幅度测量	skeleton	
 48	3	3.8	3.8.4	资源投入的重新分配	skeleton	
-48	3	3.9	3.9.1	安全修补的记录格式	skeleton	
+48	3	3.9	3.9.1	安全修补的记录格式	filled	
 48	3	3.9	3.9.2	第三方组件的安全跟进	skeleton	
 48	3	3.9	3.9.3	随机数熵源的更换	skeleton	
 48	3	3.9	3.9.4	修补与版本的绑定规则	skeleton	
@@ -179,7 +179,7 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 48	5	5.4	5.4.2	共同体气质的自述	skeleton	
 48	5	5.4	5.4.3	贡献模式的延续性	skeleton	
 48	5	5.4	5.4.4	协作规范的实际运作	skeleton	
-48	5	5.5	5.5.1	安全修补的引入渠道	skeleton	
+48	5	5.5	5.5.1	安全修补的引入渠道	filled	
 48	5	5.5	5.5.2	补丁说明的安全条目	skeleton	
 48	5	5.5	5.5.3	维护责任的承担主体	skeleton	
 48	5	5.5	5.5.4	工具链维护的负担	skeleton	
@@ -218,7 +218,7 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 48	6	6.6	6.6.1	成熟度争议的回应方式	skeleton	
 48	6	6.6	6.6.2	争议内容的具体事项	skeleton	
 48	6	6.6	6.6.3	修补落地的节奏控制	skeleton	
-48	6	6.7	6.7.1	组件的安全更新途径	skeleton	
+48	6	6.7	6.7.1	组件的安全更新途径	filled	
 48	6	6.7	6.7.2	加密引导的配套工具	skeleton	
 48	6	6.7	6.7.3	安全改进的零散条目	skeleton	
 48	6	6.7	6.7.4	维护窗口的时间安排	skeleton	
@@ -238,7 +238,7 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 48	7	7.3	7.3.2	故障修复的逐条记录	skeleton	
 48	7	7.3	7.3.3	卷扩展能力的引入	skeleton	
 48	7	7.3	7.3.4	远程挂载的实验状态	skeleton	
-48	7	7.4	7.4.1	NVMM 引入的技术依托	skeleton	
+48	7	7.4	7.4.1	NVMM 引入的技术依托	filled	
 48	7	7.4	7.4.2	虚拟化的定位调整	skeleton	
 48	7	7.4	7.4.3	单独文档的配套发布	skeleton	
 48	7	7.4	7.4.4	硬件条件的公开披露	skeleton	
@@ -254,7 +254,7 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 48	7	7.7	7.7.2	平台讨论的载体分布	skeleton	
 48	7	7.7	7.7.3	议题归档的组织方式	skeleton	
 48	7	7.7	7.7.4	未来取向的公开表述	skeleton	
-48	7	7.8	7.8.1	政策文件的长期缺位	skeleton	
+48	7	7.8	7.8.1	政策文件的长期缺位	filled	
 48	7	7.8	7.8.2	对照项目的显式禁令	skeleton	
 48	7	7.8	7.8.3	审批前置的条件差别	skeleton	
 48	7	7.8	7.8.4	评审惯例的横向差异	skeleton	
