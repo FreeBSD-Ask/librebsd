@@ -31,8 +31,8 @@ const RAW_PER_SUB: usize = 500;
 const RAW_HARD_MAX: usize = 10 * 1024 * 1024;
 /// 整页 gzip 每小节字节。
 const GZ_PER_SUB: usize = 120;
-/// 整页 gzip 硬顶。
-const GZ_HARD_MAX: usize = 5 * 512 * 1024; // 2.5 MB
+/// 整页 gzip 硬顶（2.5 MB）。
+const GZ_HARD_MAX: usize = 2560 * 1024;
 
 fn re_script() -> &'static Regex {
     static RE: OnceLock<Regex> = OnceLock::new();
