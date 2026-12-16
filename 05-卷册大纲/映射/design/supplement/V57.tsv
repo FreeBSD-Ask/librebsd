@@ -141,3 +141,5 @@ V57.2.1.4	corpus_gap	5370	CL-RM-501769	talk_interview	primary	D2	supp-V57-b029	s
 V57.2.1.4	corpus_gap	5370	CL-RM-501770	talk_interview	primary	D2	supp-V57-b029	supplemented	ref bsdtalk201 异句：9 号对齐 FreeBSD 9 与节奏依赖句（#2）
 V57.7.2.4	corpus_gap	1312	CL-RM-501779	academic_work	primary	D2	supp-V57-b030	supplemented	ref smolBSD 演讲：cpuid／rdmsr 与 pvclock 加速手法段（#url）
 V57.7.2.4	corpus_gap	1312	CL-RM-501780	academic_work	primary	D2	supp-V57-b030	supplemented	ref smolBSD 演讲：tslog 启动读数 373→21 ms 段（#2）
+V57.7.2.2	corpus_gap	1312	CL-RM-501786	academic_work	primary	D2	supp-V57-b031	supplemented	ref smolBSD 演讲：VM_GUEST_GENPVH 引导路径段（#url）
+V57.7.2.2	corpus_gap	1312	CL-RM-501787	academic_work	primary	D2	supp-V57-b031	supplemented	ref smolBSD 演讲：virtio MMIO 与内核参数段（#2）
