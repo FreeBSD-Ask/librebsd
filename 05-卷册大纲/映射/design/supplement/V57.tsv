@@ -145,3 +145,5 @@ V57.7.2.2	corpus_gap	1312	CL-RM-501786	academic_work	primary	D2	supp-V57-b031	su
 V57.7.2.2	corpus_gap	1312	CL-RM-501787	academic_work	primary	D2	supp-V57-b031	supplemented	ref smolBSD 演讲：virtio MMIO 与内核参数段（#2）
 V57.7.2.5	corpus_gap	1312	CL-RM-501794	academic_work	primary	D2	supp-V57-b032	supplemented	ref smolBSD 演讲：PVH 入口与 ELF Note 缺失报错段（#url）
 V57.7.2.5	corpus_gap	1312	CL-RM-501795	academic_work	primary	D2	supp-V57-b032	supplemented	ref smolBSD 演讲：locore.S 保存 hvm_start_info 地址代码段（#2）
+V57.1.1.2	corpus_gap	2073	CL-RM-501802	official_doc	primary	D2	supp-V57-b033	supplemented	ref dfly history 补全：fork 自 FreeBSD 4.8 与“逻辑延续”已过时段（#url）
+V57.1.1.2	corpus_gap	2073	CL-RM-501803	official_doc	primary	D2	supp-V57-b033	supplemented	ref dfly history：pkgsrc 采纳与跨项目资源共享段（#2）
