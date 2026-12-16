@@ -117,3 +117,16 @@ V18.4.1.6	corpus_gap	11369	CL-RM-499377	official_doc	primary	D2	supplement:V18-b
 V18.5.10.1	corpus_gap	10430	CL-RM-501099	mailing_list	primary	B	supplement:V18-b016	supplemented	V18.5.10.1：缺陷库动议首帖（ksummit 10430）
 V18.5.1.1	corpus_gap	11369	CL-RM-499548	official_doc	primary	D2	supplement:V18-b017	supplemented	V18.5.1.1：0.12 特性注记有与无并存（ref11369）
 V18.5.1.5	corpus_gap	2649511	CL-RM-501454	mailing_list	primary	B	supplement:V18-b018	supplemented	V18.5.1.5：lore 重定向复核（lkml 2649511）
+V18.5.13.1	corpus_gap	7779600	CL-RM-501735	mailing_list	primary	B	supplement:V18-b020	supplemented	V18.5.13.1：v3 五件系列已应用（lkml 7779600）
+V18.5.13.1	corpus_gap	7958911	CL-RM-501736	mailing_list	primary	B	supplement:V18-b020	supplemented	V18.5.13.1：转正系列 0/4 封面信（lkml 7958911）
+V18.5.13.2	corpus_gap	7353228	CL-RM-501737	mailing_list	primary	B	supplement:V18-b021	supplemented	V18.5.13.2：Reported-by 须经报告者同意（lkml 7353228）
+V18.5.13.2	corpus_gap	3725385	CL-RM-501738	mailing_list	primary	B	supplement:V18-b021	supplemented	V18.5.13.2：多报告者署名争议（lkml 3725385）
+V18.5.13.3	corpus_gap	2976358	CL-RM-501739	mailing_list	primary	B	supplement:V18-b022	supplemented	V18.5.13.3：机器人署名准确性论（lkml 2976358）
+V18.5.13.3	corpus_gap	2935651	CL-RM-501740	mailing_list	primary	B	supplement:V18-b022	supplemented	V18.5.13.3：反常激励论（lkml 2935651）
+V18.5.13.4	corpus_gap	7941962	CL-RM-501741	mailing_list	primary	B	supplement:V18-b023	supplemented	V18.5.13.4：index.rst 旧条目删除（lkml 7941962）
+V18.5.13.4	corpus_gap	7834160	CL-RM-501742	mailing_list	primary	B	supplement:V18-b023	supplemented	V18.5.13.4：MAINTAINERS 路径登记（lkml 7834160）
+V18.5.13.5	corpus_gap	3444583	CL-RM-501743	mailing_list	primary	B	supplement:V18-b024	supplemented	V18.5.13.5：Reported-by 须附 Link（lkml 3444583）
+V18.5.13.5	corpus_gap	4042341	CL-RM-501744	mailing_list	primary	B	supplement:V18-b024	supplemented	V18.5.13.5：多报告者共用 Closes（lkml 4042341）
+V18.5.13.6	corpus_gap	7771759	CL-RM-501745	mailing_list	primary	B	supplement:V18-b025	supplemented	V18.5.13.6：v4 系列已应用（lkml 7771759）
+V18.5.13.6	corpus_gap	7882323	CL-RM-501746	mailing_list	primary	B	supplement:V18-b025	supplemented	V18.5.13.6：转正补丁 Reviewed-by（lkml 7882323）
+V18.5.1.3	corpus_gap	6461	CL-RM-501754	mailing_list	primary	B	supplement:V18-b026	supplemented	V18.5.1.3：patch-id 讨论（ksummit 6461）
