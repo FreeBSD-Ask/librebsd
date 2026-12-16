@@ -632,6 +632,9 @@ enum Cmd {
         /// 判据非空自检（临时夹具）
         #[arg(long)]
         selftest: bool,
+        /// 把在效面「基础系统」逐件替换为「基本系统」（写前清单、写后回读断言）
+        #[arg(long)]
+        fix: bool,
         /// 对象目录；缺省 05-卷册大纲
         #[arg(long = "scan-root")]
         scan_root: Option<String>,
@@ -1673,6 +1676,7 @@ fn run(cli: Cli) -> Result<ExitCode> {
         Cmd::AuditDiskTerminology {
             list,
             selftest,
+            fix,
             scan_root,
         } => {
             let mut a: Vec<String> = Vec::new();
@@ -1681,6 +1685,9 @@ fn run(cli: Cli) -> Result<ExitCode> {
             }
             if selftest {
                 a.push("--selftest".to_string());
+            }
+            if fix {
+                a.push("--fix".to_string());
             }
             if let Some(r) = scan_root {
                 a.push("--root".to_string());
