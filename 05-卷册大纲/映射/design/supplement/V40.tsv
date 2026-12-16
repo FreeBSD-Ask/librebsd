@@ -47,3 +47,4 @@ V40.2.4.2	corpus_gap	11766	CL-RM-501376	official_doc	primary	D2	008-9-fill-b045	
 V40.2.4.5	corpus_gap	11766	CL-RM-501399	official_doc	primary	D2	008-9-fill-b046	supplemented	跨平台构建约束：行为一致要求＋pkglint／构建时／安装后三层检查
 V40.2.4.4	corpus_gap	11766	CL-RM-501410	official_doc	primary	D2	008-9-fill-b047	supplemented	二进制仓库雏形：源码/二进制双分发＋数分钟可用
 V40.2.4.3	corpus_gap	11766	CL-RM-501411	official_doc	primary	D2	008-9-fill-b048	supplemented	与 FreeBSD Ports 互取：同源派生＋2002-11 反向支持 FreeBSD 平台
+V40.2.4.6	corpus_gap	2791;11766	CL-RM-501420	academic_work	primary	D2	008-9-fill-b049	supplemented	包管理权归属：src/gnusrc/xsrc 之外增设 pkgsrc＋维护者职责入开发指南；2.4 节 6/6 齐
