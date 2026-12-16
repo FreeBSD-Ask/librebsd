@@ -116,6 +116,7 @@ G4|a11y|db|audit-a11y|repo|1800
 G4|js_blockscope|db|audit-js-blockscope|repo|480
 G4|server_contract|db|audit-server-contract|repo|480
 G4|page_version_bump|db|audit-page-version-bump|repo|480
+G4|page_budget|db|audit-page-budget|repo|480
 G4|fixture_freshness|db|fixture-check|repo|480
 G4|tri_negtest|db|tri-structure-negtest|dir05|1800
 G4|outline_selfcheck|db|outline-selfcheck|dir05|480
@@ -564,10 +565,10 @@ mod tests {
     use super::*;
 
     #[test]
-    fn gate_count_is_65() {
+    fn gate_count_is_66() {
         let paths = build_paths(Path::new("/repo"));
         let gates = build_gates(&paths);
-        assert_eq!(gates.len(), 65);
+        assert_eq!(gates.len(), 66);
     }
 
     #[test]
