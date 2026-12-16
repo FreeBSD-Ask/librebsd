@@ -45,3 +45,5 @@ V40.1.9.6	corpus_gap	2183;10919;11757;11758	CL-RM-501211	official_doc	primary	D2
 V40.1.9.4	corpus_gap	1579;11766	CL-RM-501371	academic_work	primary	D2	008-9-fill-b044	supplemented	软件供给：FreeBSD 手册 9,200 ports＋pkg_add 预编译包＋pkgsrc 源码/二进制双轨
 V40.2.4.2	corpus_gap	11766	CL-RM-501376	official_doc	primary	D2	008-9-fill-b045	supplemented	移植目标：口号＋平台表（Solaris/Linux/Darwin 加入时点）
 V40.2.4.5	corpus_gap	11766	CL-RM-501399	official_doc	primary	D2	008-9-fill-b046	supplemented	跨平台构建约束：行为一致要求＋pkglint／构建时／安装后三层检查
+V40.2.4.4	corpus_gap	11766	CL-RM-501410	official_doc	primary	D2	008-9-fill-b047	supplemented	二进制仓库雏形：源码/二进制双分发＋数分钟可用
+V40.2.4.3	corpus_gap	11766	CL-RM-501411	official_doc	primary	D2	008-9-fill-b048	supplemented	与 FreeBSD Ports 互取：同源派生＋2002-11 反向支持 FreeBSD 平台
