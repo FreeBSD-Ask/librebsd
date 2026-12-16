@@ -147,3 +147,5 @@ V57.7.2.5	corpus_gap	1312	CL-RM-501794	academic_work	primary	D2	supp-V57-b032	su
 V57.7.2.5	corpus_gap	1312	CL-RM-501795	academic_work	primary	D2	supp-V57-b032	supplemented	ref smolBSD 演讲：locore.S 保存 hvm_start_info 地址代码段（#2）
 V57.1.1.2	corpus_gap	2073	CL-RM-501802	official_doc	primary	D2	supp-V57-b033	supplemented	ref dfly history 补全：fork 自 FreeBSD 4.8 与“逻辑延续”已过时段（#url）
 V57.1.1.2	corpus_gap	2073	CL-RM-501803	official_doc	primary	D2	supp-V57-b033	supplemented	ref dfly history：pkgsrc 采纳与跨项目资源共享段（#2）
+V57.1.1.3	corpus_gap	2147	CL-RM-501813	official_doc	primary	D2	supp-V57-b034	supplemented	ref nbsd history 补全：NetBSD 建项动机与 FreeBSD 稍后成立段（#url）
+V57.1.1.3	corpus_gap	2147	CL-RM-501814	official_doc	primary	D2	supp-V57-b034	supplemented	ref nbsd history：导入 4.4BSD Lite 与作他者基座段（#2）
