@@ -504,7 +504,7 @@ fn check(name: &str, cond: bool, fails: &mut Vec<String>) {
     }
 }
 
-fn selftest() -> u8 {
+pub(crate) fn selftest() -> u8 {
     let mut fails = Vec::new();
     let td = std::env::temp_dir().join(format!("serve_index_selftest_{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&td);

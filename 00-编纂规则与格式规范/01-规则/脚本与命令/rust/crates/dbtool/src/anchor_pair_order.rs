@@ -335,7 +335,7 @@ fn write_file(path: &Path, text: &str) {
     let _ = fs::write(path, text);
 }
 
-fn selftest() -> u8 {
+pub(crate) fn selftest() -> u8 {
     let mut bad: Vec<String> = Vec::new();
 
     // 组 1：数值序配对 + 字典序负向对照 + P1/P2。

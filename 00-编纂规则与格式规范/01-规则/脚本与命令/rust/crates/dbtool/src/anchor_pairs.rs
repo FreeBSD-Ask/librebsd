@@ -374,7 +374,7 @@ fn run_gate(root: &Path, check: bool, json_path: Option<&str>, csv_path: Option<
     if check && fails > 0 { 1 } else { 0 }
 }
 
-fn selftest() -> u8 {
+pub(crate) fn selftest() -> u8 {
     let mut bad: Vec<String> = Vec::new();
     let fam_case = |name: &str, body: &str, want_fam: Option<&str>, want_kind: &str| {
         let got = family_of(body);

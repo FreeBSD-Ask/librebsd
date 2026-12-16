@@ -760,7 +760,7 @@ fn utf8_error_msg(e: &std::str::Utf8Error, raw: &[u8]) -> String {
     format!("'utf-8' codec can't decode byte 0x{byte:02x} in position {pos}: {reason}")
 }
 
-fn selftest() -> Result<ExitCode> {
+pub(crate) fn selftest() -> Result<ExitCode> {
     let dir = std::env::temp_dir().join(format!("scaninv_selftest_{}", std::process::id()));
     let _ = fs::remove_dir_all(&dir);
     fs::create_dir_all(&dir)?;

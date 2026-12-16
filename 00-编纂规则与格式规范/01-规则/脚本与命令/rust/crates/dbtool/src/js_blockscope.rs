@@ -430,7 +430,7 @@ fn gather_sources(root: &Path) -> Vec<(String, PathBuf)> {
     files
 }
 
-fn selftest() -> ExitCode {
+pub(crate) fn selftest() -> ExitCode {
     let v = |src: &str| {
         let chars: Vec<char> = src.chars().collect();
         scan(&clean_source(&chars), "tag").0

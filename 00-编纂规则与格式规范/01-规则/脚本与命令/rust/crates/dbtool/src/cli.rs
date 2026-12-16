@@ -17,8 +17,8 @@ use crate::{
     fixture_check, gate_registry, gc, guard_source_chars, ingest_all, js_blockscope, lock,
     longline_status, mail2d_build_read_ledger, md_bold_spacing, md_quote_glyphs, merge_subsections,
     migrate, mirror_ingest, note_xref, oaa_register, oaa_remap_claims, oaa_verify, outline_dup,
-    outline_registry, outline_selfcheck, outline_writer, page_version_bump, paths, person_bio,
-    premerge_keyguard, proofread_forms, provenance, raw, registry, renumber_guard,
+    outline_registry, outline_selfcheck, outline_writer, page_budget, page_version_bump, paths,
+    person_bio, premerge_keyguard, proofread_forms, provenance, raw, registry, renumber_guard,
     rotate_guard_state, rule_dup, rule_modality, run_gate_matrix, scan_invisible,
     sequence_continuity, serve_index, sidecar_backup, silent_loss_guard, spec_pairing,
     subsection_design, sync_baseline, sync_chapter_keywords, sync_outline_mirror, tag_ledger,
@@ -614,6 +614,12 @@ enum Cmd {
     },
     /// 第十八件门禁：页面版本号递增兜底（替代 audit_page_version_bump.py；只读）
     AuditPageVersionBump {
+        /// 判据非空自检
+        #[arg(long)]
+        selftest: bool,
+    },
+    /// 目录页资源预算门禁（ADR-0003 §13；行为层／CSS／整页 raw／gzip；--selftest 正负夹具）
+    AuditPageBudget {
         /// 判据非空自检
         #[arg(long)]
         selftest: bool,
@@ -1656,6 +1662,13 @@ fn run(cli: Cli) -> Result<ExitCode> {
                 a.push("--selftest".to_string());
             }
             page_version_bump::run(&root, &a)
+        }
+        Cmd::AuditPageBudget { selftest } => {
+            let mut a: Vec<String> = Vec::new();
+            if selftest {
+                a.push("--selftest".to_string());
+            }
+            page_budget::run_cli(&root, &a)
         }
         Cmd::AuditDiskTerminology {
             list,

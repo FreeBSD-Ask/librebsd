@@ -189,6 +189,15 @@ const REGISTRY: &[Entry] = &[
         in_tests_readme: false,
     },
     Entry {
+        no: "—",
+        script: "00-编纂规则与格式规范/01-规则/脚本与命令/rust/crates/dbtool/src/page_budget.rs",
+        kind: "门禁（目录页资源预算，ADR-0003 §13）",
+        object: "index.html 行为层／CSS 扣字体 gzip 绝对档＋整页 raw／gzip 每小节归一档与硬顶",
+        trigger: "改装配源／模板／行为层后（每批收口）；离线可跑",
+        selftest: Some("--selftest"),
+        in_tests_readme: false,
+    },
+    Entry {
         no: "第十九件",
         script: "00-编纂规则与格式规范/01-规则/脚本与命令/rust/crates/dbtool/src/anchors.rs",
         kind: "门禁（锚解析审计，独立计数；2026-12-02 Rust 化，原 audit_anchor_resolution.py 退役）",
@@ -676,6 +685,7 @@ const STAGE_MAP: &[(&str, &str)] = &[
     ("person_bio.rs", "G4"),
     ("renumber_guard.rs", "G3"),
     ("page_version_bump.rs", "G5"),
+    ("page_budget.rs", "G4"),
     ("anchors.rs", "G3"),
     ("silent_loss_guard.rs", "G3"),
     ("disk_terminology.rs", "G3"),

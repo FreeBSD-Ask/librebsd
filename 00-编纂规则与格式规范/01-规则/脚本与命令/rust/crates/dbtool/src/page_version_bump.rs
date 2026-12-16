@@ -95,7 +95,7 @@ fn head_text(root: &Path) -> Option<String> {
     Some(String::from_utf8_lossy(&out.stdout).into_owned())
 }
 
-fn selftest() -> ExitCode {
+pub(crate) fn selftest() -> ExitCode {
     let old = Extracted {
         ver: Some("3.0.20".to_string()),
         metric: Some("65 卷 469 章 3467 节".to_string()),

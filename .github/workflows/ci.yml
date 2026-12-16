@@ -111,6 +111,8 @@ jobs:
           "$DBTOOL" audit-page-assets
           "$DBTOOL" audit-server-contract
           "$DBTOOL" audit-page-version-bump
+          # ADR-0003 §13 资源预算：行为层／CSS 扣字体／整页 raw／gzip（离线可跑）
+          "$DBTOOL" audit-page-budget
           # 存量 B6／J1 由基线登记；新越界即 FAIL（基线过期只 WARN）。
           "$DBTOOL" audit-title-consistency --check --baseline 05-卷册大纲/映射/title-design/length-baseline.tsv
           # 第四十一件（标题术语形态）已由 dbtool 子命令承载（2026-12-02 批 41 退役）

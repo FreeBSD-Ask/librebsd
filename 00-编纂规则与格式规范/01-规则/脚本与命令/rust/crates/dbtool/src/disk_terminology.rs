@@ -282,7 +282,7 @@ fn temp_dir(tag: &str) -> PathBuf {
     std::env::temp_dir().join(format!("{tag}_{}_{}", std::process::id(), nanos))
 }
 
-fn cmd_selftest() -> Result<ExitCode> {
+pub(crate) fn cmd_selftest() -> Result<ExitCode> {
     let tmp = temp_dir("diskterm");
     let _ = fs::remove_dir_all(&tmp);
     let result = (|| -> Result<bool> {

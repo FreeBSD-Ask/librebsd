@@ -403,7 +403,7 @@ fn write_fixture(tmp: &Path) -> Result<()> {
     Ok(())
 }
 
-fn selftest() -> u8 {
+pub(crate) fn selftest() -> u8 {
     let tmp = std::env::temp_dir().join(format!(
         "ruledup_{}_{}",
         std::process::id(),

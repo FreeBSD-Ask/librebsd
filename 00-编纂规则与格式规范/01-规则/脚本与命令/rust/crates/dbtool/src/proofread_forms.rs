@@ -323,7 +323,7 @@ fn default_files(root: &Path) -> Vec<PathBuf> {
         .collect()
 }
 
-fn selftest() -> u8 {
+pub(crate) fn selftest() -> u8 {
     let td = std::env::temp_dir().join(format!(
         "proofread_{}_{}",
         std::process::id(),

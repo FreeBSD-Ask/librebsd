@@ -580,7 +580,7 @@ fn jstr(s: &str) -> String {
     out
 }
 
-fn selftest() -> Result<ExitCode> {
+pub(crate) fn selftest() -> Result<ExitCode> {
     let dir = std::env::temp_dir().join(format!("mdbold_selftest_{}", std::process::id()));
     let _ = fs::remove_dir_all(&dir);
     fs::create_dir_all(&dir)?;
