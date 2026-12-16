@@ -245,3 +245,42 @@ V07.5.4.4	corpus_gap	3502	CL-4-318	academic_work	secondary_authoritative	D1	008-
 V07.5.4.4	corpus_gap	3449	CL-4-318	academic_work	secondary_authoritative	D1	008-7-fill-v07c5-b142-20261215	supplemented	ref3449#242 D1（Ossanna 生年 1928 与 ROFF）
 V07.5.4.5	corpus_gap	1656	CL-4-319	academic_work	secondary_authoritative	D1	008-7-fill-v07c5-b143-20261215	supplemented	ref1656#13 D1（默认规则系作者与仅知标识符）
 V07.5.4.5	corpus_gap	902	CL-4-319	academic_work	secondary_authoritative	D1	008-7-fill-v07c5-b143-20261215	supplemented	ref902#43 D1（数据来源分层：导入／家谱／第一手）
+V07.6.2.4	corpus_gap	810	CL-4-320	academic_work	secondary_authoritative	D1	008-7-fill-v07c6-b144-20261215	supplemented	ref810#306 D1（教育许可无支持迫使共享）
+V07.6.2.4	corpus_gap	810	CL-4-320	academic_work	secondary_authoritative	D1	008-7-fill-v07c6-b144-20261215	supplemented	ref810#370 D1（课程之稀：UOP 仅一门）
+V07.6.1.1	corpus_gap	3773	CL-4-321	academic_work	secondary_authoritative	D1	008-7-fill-v07c6-b145-20261215	supplemented	ref3773#0 D1（图灵奖评语与 CSRC 定位）
+V07.6.1.1	corpus_gap	1651	CL-4-321	academic_work	secondary_authoritative	D1	008-7-fill-v07c6-b145-20261215	supplemented	ref1651#1 D1（计算服务与研究之组织分离）
+V07.6.1.2	corpus_gap	11471	CL-4-322	official_doc	primary_authoritative	D1	008-7-fill-v07c6-b146-20261215	supplemented	ref11471#1 D1（CSRC→Convergence 重组自述）
+V07.6.1.2	corpus_gap	4004	CL-4-322	academic_work	secondary_authoritative	D1	008-7-fill-v07c6-b146-20261215	supplemented	ref4004#0 D1（Stroustrup 1979 入 CSRC，俗称 127/1127）
+V07.6.1.3	corpus_gap	1651	CL-4-323	academic_work	secondary_authoritative	D1	008-7-fill-v07c6-b147-20261215	supplemented	ref1651#9 D1（PDP-7 磁盘与计算无重叠）
+V07.6.1.3	corpus_gap	3557	CL-4-323	magazine-article	secondary_authoritative	D1	008-7-fill-v07c6-b147-20261215	supplemented	ref3557#3 D1（UNIX NEWS 通讯录室号与电话）
+V07.6.1.4	corpus_gap	878	CL-4-324	academic_work	secondary_authoritative	D1	008-7-fill-v07c6-b148-20261215	supplemented	ref878#1 D1（1968-69 之不安与 Multics 撤退）
+V07.6.1.4	corpus_gap	810	CL-4-324	academic_work	secondary_authoritative	D1	008-7-fill-v07c6-b148-20261215	supplemented	ref810#422 D1（PWB 组与 1127 无关）
+V07.6.1.5	corpus_gap	878	CL-4-325	academic_work	secondary_authoritative	D1	008-7-fill-v07c6-b149-20261215	supplemented	ref878#23 D1（旧忆之光晕自述与协助致谢）
+V07.6.2.1	corpus_gap	822	CL-4-326	academic_work	secondary_authoritative	D1	008-7-fill-v07c6-b150-20261215	supplemented	ref822#218 D1（Helsinki C and Unix 课程三件）
+V07.6.2.1	corpus_gap	4015	CL-4-326	academic_work	secondary_authoritative	D1	008-7-fill-v07c6-b150-20261215	supplemented	ref4015#0 D1（Thompson 1975 讲读录音）
+V07.6.2.2	corpus_gap	810	CL-4-327	academic_work	secondary_authoritative	D1	008-7-fill-v07c6-b151-20261215	supplemented	ref810#562 D1（Lions 课程取材自述）
+V07.6.2.2	corpus_gap	3713	CL-4-327	academic_work	secondary_authoritative	D1	008-7-fill-v07c6-b151-20261215	supplemented	ref3713#4 D1（UNIX Companion 提案内容）
+V07.6.2.3	corpus_gap	810	CL-4-328	academic_work	secondary_authoritative	D1	008-7-fill-v07c6-b152-20261215	supplemented	ref810#342 D1（1976-78 机器与课程学年）
+V07.6.2.3	corpus_gap	810	CL-4-328	academic_work	secondary_authoritative	D1	008-7-fill-v07c6-b152-20261215	supplemented	ref810#554 D1（批处理汇编器与作业调试之支撑）
+V07.6.2.5	corpus_gap	11570	CL-4-329	academic_work	secondary_authoritative	D1	008-7-fill-v07c6-b153-20261215	supplemented	ref11570#22 D1（UNIX Platform 课程条目）
+V07.6.2.5	corpus_gap	11570	CL-4-329	academic_work	secondary_authoritative	D1	008-7-fill-v07c6-b153-20261215	supplemented	ref11570#23 D1（UNIX Networking 课程条目）
+V07.6.4.4	corpus_gap	1703	CL-4-330	academic_work	secondary_authoritative	D1	008-7-fill-v07c6-b154-20261215	supplemented	ref1703#935 D1（意大利语 FreeBSD 手册）
+V07.6.4.4	corpus_gap	1703	CL-4-330	academic_work	secondary_authoritative	D1	008-7-fill-v07c6-b154-20261215	supplemented	ref1703#867 D1（Hiroki Sato 多邮箱）
+V07.6.3.1	corpus_gap	1636	CL-4-331	academic_work	secondary_authoritative	D1	008-7-fill-v07c6-b155-20261215	supplemented	ref1636#12 D1（TUHS 1995 成立与初名）
+V07.6.3.1	corpus_gap	3998	CL-4-331	academic_work	secondary_authoritative	D1	008-7-fill-v07c6-b155-20261215	supplemented	ref3998#0 D1（TUHSI 注册与宗旨）
+V07.6.3.2	corpus_gap	3514	CL-4-332	academic_work	secondary_authoritative	D1	008-7-fill-v07c6-b156-20261215	supplemented	ref3514#174 D1（邮件列表喂 LLM 之尝试）
+V07.6.3.2	corpus_gap	3507	CL-4-332	academic_work	secondary_authoritative	D1	008-7-fill-v07c6-b156-20261215	supplemented	ref3507#2 D1（NotebookLM 取前 1M／137M）
+V07.6.3.3	corpus_gap	1636	CL-4-333	academic_work	secondary_authoritative	D1	008-7-fill-v07c6-b157-20261215	supplemented	ref1636#0 D1（最早版本曾以为全失）
+V07.6.3.3	corpus_gap	1636	CL-4-333	academic_work	secondary_authoritative	D1	008-7-fill-v07c6-b157-20261215	supplemented	ref1636#28 D1（2008 据清单复原可运行）
+V07.6.3.4	corpus_gap	1636	CL-4-334	academic_work	secondary_authoritative	D1	008-7-fill-v07c6-b158-20261215	supplemented	ref1636#16 D1（清单有误，不确定是否真跑过）
+V07.6.3.4	corpus_gap	1636	CL-4-334	academic_work	secondary_authoritative	D1	008-7-fill-v07c6-b158-20261215	supplemented	ref1636#22 D1（好运眷顾与保存发现之条件）
+V07.6.3.5	corpus_gap	1636	CL-4-335	academic_work	secondary_authoritative	D1	008-7-fill-v07c6-b159-20261215	supplemented	ref1636#12 D1（四十年之流失与保存努力）
+V07.6.3.5	corpus_gap	3998	CL-4-335	academic_work	secondary_authoritative	D1	008-7-fill-v07c6-b159-20261215	supplemented	ref3998#0 D1（宗旨：保存与论坛，6.3.1 同块）
+V07.6.4.1	corpus_gap	810	CL-4-336	academic_work	secondary_authoritative	D1	008-7-fill-v07c6-b160-20261215	supplemented	ref810#330 D1（UKUUG 成立之信）
+V07.6.4.1	corpus_gap	1567	CL-4-336	magazine-article	secondary_authoritative	D1	008-7-fill-v07c6-b160-20261215	supplemented	ref1567#8 D1（;login: 事件日历：JUS／UKUUG）
+V07.6.4.2	corpus_gap	3578	CL-4-337	academic_work	secondary_authoritative	D1	008-7-fill-v07c6-b161-20261215	supplemented	ref3578#25 D1（欧洲用户组聚会见闻刊于澳洲）
+V07.6.4.2	corpus_gap	3718	CL-4-337	academic_work	secondary_authoritative	D1	008-7-fill-v07c6-b161-20261215	supplemented	ref3718#10 D1（EUUG 委员会软件交换函）
+V07.6.4.3	corpus_gap	3994	CL-4-338	academic_work	secondary_authoritative	D1	008-7-fill-v07c6-b162-20261215	supplemented	ref3994#0 D1（Thompson 1976-77 伯克利六个月）
+V07.6.4.3	corpus_gap	3936	CL-4-338	academic_work	secondary_authoritative	D1	008-7-fill-v07c6-b162-20261215	supplemented	ref3936#0 D1（Thompson 休假一年之异说）
+V07.6.4.5	corpus_gap	3841	CL-4-339	academic_work	secondary_authoritative	D1	008-7-fill-v07c6-b163-20261215	supplemented	ref3841#0 D1（Coulouris 回忆页：回忆之回忆）
+V07.6.4.5	corpus_gap	1526	CL-4-339	academic_work	secondary_authoritative	D1	008-7-fill-v07c6-b163-20261215	supplemented	ref1526#1253 D1（Cole 见证：目标简单与法律共享）
