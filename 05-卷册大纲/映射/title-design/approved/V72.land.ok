@@ -1,8 +1,8 @@
 kind=landing
 vol=V72
 title_count=262
-ledger_sha256=c969c1db3d8f3dbb6c20fedd356b216bd9cdb80c83d290b8b79f6ee3edd568e9
-scope=全 262 题（23 filled＋239 空骨架）；料域＝全库关键词分流 6 片 820 块
+ledger_sha256=f701df148c462d1f9583024f84ea408939ff95047547d8e360611bba233facc2
+scope=全 262 题（25 filled＋237 空骨架）
 design_card=—
 design_card_sha256=—
 ledger_main=design/V72-C1.tsv
@@ -10,9 +10,9 @@ ledger_main_sha256=8965f162cc0513005a33d849299f233f3387c132c784166affd3f248ca1f7
 ledger_supp=design/V72-C2.tsv
 ledger_supp_sha256=3fbf5fd4d7269a3db33e3aa9b40bc5b4892fc73ef2b769342137d34285107d7d
 design_index=design/V72.tsv
-design_index_sha256=c969c1db3d8f3dbb6c20fedd356b216bd9cdb80c83d290b8b79f6ee3edd568e9
+design_index_sha256=121094698ca2eb4e8015f923f913b7c5e9cc49d1ddde1f3324560674c46b7d53
 fragments=design/fragments/V72.tsv
-fragments_sha256=44093613010ba3e515a2f748107dab8e12872c36fcd0ac69f19db497f5f5c1ee
+fragments_sha256=fa91aeafeba8ee8a5d7b888561fc9386aa12934a6cc18fa34c0405d25096a232
 blocks_total=820
 blocks_landed=176
 blocks_surplus=175
@@ -26,7 +26,7 @@ gate3=第三十四／三十五／二十四／二十八件本卷 0；第五件 7 
 gate4=第七件 FAIL 为 V27「三大分支」既有硬命中（HEAD 同态）；第十六件 0；第十件闸面 170 件 0；第十八件 PASS
 gate5=第九件 B3 新字 1（剩）已跑 font_subset_rebuild 重装，复跑 PASS
 gate6=三套回归：visual 25/25、full_matrix 628/628、fullsize 27/27；卷级 V72 5/6（V3 深链系页面规模共性假红，诊断同 V65/V71）
-note=补遗批（2026-11-09）：同节兄弟题再分配 22 块，filled 17→23；料域：USL/AT&T 与商标/认证、SCO/Novell、GPL 执行、专利/DMCA、出口管制诸题在旧树多由 V22／V23／V59 先取，本卷以全库关键词分流补料；关键词偏斜（SCO=Xenix 厂商、Bernstein=djb）已按移出处置
+note=补遗批（2026-11-09）：同节兄弟题再分配 22 块，filled 17→23；料域：USL/AT&T 与商标/认证、SCO/Novell、GPL 执行、专利/DMCA、出口管制诸题在旧树多由 V22／V23／V59 先取，本卷以全库关键词分流补料；关键词偏斜（SCO=Xenix 厂商、Bernstein=djb）已按移出处置；2026-12-17 008-9 T311／T312：新题落账（title.ok 重签）、树件按新题 slug 改名、design／fragments／outline／SUMMARY／目录页同步，本文件指纹随之重签；旧 scope＝全 262 题（23 filled＋239 空骨架）；料域＝全库关键词分流 6 片 820 块
 note2=归入 138／挂账 213（多为单题容量溢出）／移出 469；245 题按 corpus_gap 如实记空骨架，不为凑 filled 降格
 approved_by=ykla
-approved_at=2026-11-06
+approved_at=2026-12-17

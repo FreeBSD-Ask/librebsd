@@ -1,6 +1,8 @@
 kind=title
 vol=V72
 title_count=262
-ledger_sha256=d7748ab4635f59549eef65376ea337461cbfad5afdb478a429c00d195307cb5d
+ledger_sha256=f701df148c462d1f9583024f84ea408939ff95047547d8e360611bba233facc2
 approved_by=ykla
-approved_at=2026-11-05
+approved_at=2026-12-17
+supersedes=d7748ab4
+note=008-9 T311 V72 全卷 262 题落账（五候选择优，batch R1b0089V72C1a—C6i）；status_pre008 存原 final；C8b 尾簇覆盖 2 处（保护／定性 各改述 1）；单评口径 008-9
