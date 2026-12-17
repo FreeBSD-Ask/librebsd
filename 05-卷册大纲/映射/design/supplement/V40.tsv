@@ -49,3 +49,4 @@ V40.2.4.4	corpus_gap	11766	CL-RM-501410	official_doc	primary	D2	008-9-fill-b047	
 V40.2.4.3	corpus_gap	11766	CL-RM-501411	official_doc	primary	D2	008-9-fill-b048	supplemented	与 FreeBSD Ports 互取：同源派生＋2002-11 反向支持 FreeBSD 平台
 V40.2.4.6	corpus_gap	2791;11766	CL-RM-501420	academic_work	primary	D2	008-9-fill-b049	supplemented	包管理权归属：src/gnusrc/xsrc 之外增设 pkgsrc＋维护者职责入开发指南；2.4 节 6/6 齐
 V40.1.5.2	corpus_gap	2183	CL-RM-501915	official_doc	primary	D2	008-9-fill-b176	supplemented	1.0 公告平台清单：五类二进制发行＋源码三类；复用 EV-SUP-099809（ref2183#url，1.9.1 同源）
+V40.1.4.6	corpus_gap	11096	CL-RM-501935	official_doc	primary	D2	008-9-fill-b177	supplemented	0.8 公告：i386 为主＋非 i386 man page＋未来整合其他架构目标；S2 入库 fulltext 11606／块 1686547
