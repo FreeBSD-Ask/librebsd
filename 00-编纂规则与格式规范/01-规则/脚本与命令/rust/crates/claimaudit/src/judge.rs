@@ -24,7 +24,7 @@ use std::path::{Path, PathBuf};
 
 use crate::duck;
 
-pub const JUDGE_VER: &str = "claimaudit-0.3.0-judge-v1";
+pub const JUDGE_VER: &str = "claimaudit-0.3.0-judge-v2";
 pub const CRITERIA_VER: &str = "criteria_v0_20261206";
 pub const TARGET_SET_VER: &str = "target_set_v0_20261206";
 
@@ -838,6 +838,39 @@ fn parse_feat(r: &Value) -> Result<Feat> {
 }
 
 /// 六维评分＋五态判定。返回 None 表示不入本组（候选池未达路由阈值）。
+/// T 主题相符：强特征词只证卷属；主题相关须有子节标题术语重合。
+fn t_from_signals(strong: bool, topic_hit: bool, match_score: f64) -> i32 {
+    if strong && topic_hit {
+        5
+    } else if strong || topic_hit {
+        4
+    } else if match_score >= 0.45 {
+        3
+    } else {
+        2
+    }
+}
+
+/// E 的等级上限：L1 一手原件 5；L4 当事人一手 4；其余二手 3。
+fn level_cap(level: &str) -> i32 {
+    match level {
+        "L1" => 5,
+        "L4" => 4,
+        _ => 3,
+    }
+}
+
+/// L 卷级口径（U-13）：主题相关 4，弱相关 3，不相关 1。
+fn l_volume_level(t: i32) -> i32 {
+    if t >= 4 {
+        4
+    } else if t == 3 {
+        3
+    } else {
+        1
+    }
+}
+
 fn score_one(
     f: &Feat,
     vols: &[u32],
@@ -867,31 +900,20 @@ fn score_one(
     };
     let _ = vol_titles;
 
-    // 2) T 主题相符
-    let t = if strong {
-        5
-    } else if match_score >= 0.60 {
-        4
-    } else if match_score >= 0.45 {
-        3
-    } else {
-        2
-    };
+    // 2) T 主题相符：强特征词只证卷属，主题相关须有子节标题术语重合
+    let (sub_l, best_subsec) = match_subsec(&f.claim_text, vol, subsec_index);
+    let topic_hit = sub_l >= 5 || (sub_l == 4 && best_subsec.is_some());
+    let t = t_from_signals(strong, topic_hit, match_score);
 
     // 3) E 证据充分：强度 × 等级上限 × 引文门
-    let level_cap = match f.evidence_level.as_str() {
-        "L1" => 5,
-        "L2" | "L3" | "L4" => 4,
-        "L5" => 3,
-        _ => 3,
-    };
+    let lcap = level_cap(&f.evidence_level);
     let strength_score = f.strength.clamp(0, 5); // SQL 已折算为 0—5
     let mut e = if strength_score == 0 {
         if f.has_quote { 2 } else { 1 }
     } else {
-        strength_score.min(level_cap)
+        strength_score.min(lcap)
     };
-    if !f.has_quote {
+    if !f.has_quote || !f.has_hash {
         e = e.min(3);
     }
 
@@ -944,8 +966,8 @@ fn score_one(
         1
     };
 
-    // 7) L 可填充：子节标题术语重合度（附最优子节 uid，供 L=5 直接落位）
-    let (l, best_subsec) = match_subsec(&f.claim_text, vol, subsec_index);
+    // 7) L 可填充：T301 落点已定卷级（U-13），L 按卷级口径，不由子节重合抬分
+    let l = l_volume_level(t);
 
     // 8) 五态守序链（quality-rubric §四）
     let q20 = 5 * t + 5 * e + 3 * a + 3 * fm + 2 * p + 2 * l;
@@ -983,8 +1005,7 @@ fn score_one(
     };
 
     // U-13（2026-12-07 实测）：机器子节匹配（二元组重合）误判率高，落点一律卷级；
-    // L=5 仅表“有能力唯一映射”，子节落位留 T317 人工复核后再细化。
-    let _ = best_subsec;
+    // best_subsec 仅作 T 的主题相关信号，子节落位留 T317 人工复核后再细化。
     let target_uid = format!("V-{vol:03}");
 
     Some(Scored {
@@ -1233,5 +1254,33 @@ mod tests {
         let n = f.len();
         assert_eq!(f[n - 1], "5");
         assert_eq!(f[1..n - 3].join(","), "自由与必然, 从图灵机到 UNIX");
+    }
+
+    #[test]
+    fn topic_gate_needs_subsec_signal() {
+        // 仅强特征词（无子节术语重合）不给 5
+        assert_eq!(t_from_signals(true, false, 0.8), 4);
+        assert_eq!(t_from_signals(true, true, 0.8), 5);
+        assert_eq!(t_from_signals(false, true, 0.3), 4);
+        assert_eq!(t_from_signals(false, false, 0.5), 3);
+        assert_eq!(t_from_signals(false, false, 0.2), 2);
+    }
+
+    #[test]
+    fn evidence_level_caps() {
+        assert_eq!(level_cap("L1"), 5);
+        assert_eq!(level_cap("L4"), 4);
+        assert_eq!(level_cap("L3"), 3);
+        assert_eq!(level_cap("L2"), 3);
+        assert_eq!(level_cap(""), 3);
+    }
+
+    #[test]
+    fn l_at_volume_level() {
+        // U-13：落点卷级，L 不再由子节重合抬到 5
+        assert_eq!(l_volume_level(5), 4);
+        assert_eq!(l_volume_level(4), 4);
+        assert_eq!(l_volume_level(3), 3);
+        assert_eq!(l_volume_level(2), 1);
     }
 }
