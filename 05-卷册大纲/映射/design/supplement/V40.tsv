@@ -55,3 +55,4 @@ V40.2.2.5	corpus_gap	1565	CL-RM-501985	academic_work	primary	D1	008-9-fill-b179	
 V40.2.2.6	corpus_gap	881	CL-RM-501995	academic_work	primary	D1	008-9-fill-b180	supplemented	Mach VM 实测对照：多数指标优于 4.3BSD，个别（2.5M 读）略逊，胜负不一致
 V40.2.3.1	corpus_gap	2183	CL-RM-502001	official_doc	primary	D2	008-9-fill-b181	supplemented	接入次序：sys/arch 首提交日期序列（i386 1993-03-21 → …）＋1.0 公告五类二进制平台；复用 EV-SUP-099809
 V40.2.3.3	corpus_gap	1586	CL-RM-502013	academic_work	primary	D1	008-9-fill-b182	supplemented	早期（1993—1996）port 作者 6—40 人、头部 17%—76%；da30／pica 短命、i386／sparc／amiga 延续；复用 EV-SUP-099174
+V40.2.3.4	corpus_gap	2185;2186	CL-RM-502026	official_doc	primary	D2	008-9-fill-b183	supplemented	阶梯扩张：1.0 五类→1.3 十四→1.4 十六架构；sys/arch 新 port 按年成阶；复用 EV-SUP-099810／099811
