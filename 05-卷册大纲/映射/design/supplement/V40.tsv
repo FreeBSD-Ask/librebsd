@@ -59,3 +59,4 @@ V40.2.3.4	corpus_gap	2185;2186	CL-RM-502026	official_doc	primary	D2	008-9-fill-b
 V40.2.3.5	corpus_gap	1586	CL-RM-502048	academic_work	primary	D1	008-9-fill-b184	supplemented	淘汰惯例：16 个 sys/arch 目录末提交早于 2016（da30 1995 … hp700 2014），i386 等延至 2026；复用 EV-SUP-099266
 V40.2.3.6	corpus_gap	1565	CL-RM-502061	academic_work	primary	D1	008-9-fill-b185	supplemented	cross-host 切换（to386／back2normal）＋回归测试比对；新 port 数 1996 5→2001 17 加速
 V40.2.5.1	corpus_gap	2788	CL-RM-502071	academic_work	primary	D1	008-9-fill-b186	supplemented	权限分层以审阅与信任衔接（core 存档两则）；年度提交者 1993 28→2001 177；复用 EV-SUP-005898／005899
+V40.2.5.2	corpus_gap	2788	CL-RM-502081	academic_work	primary	D1	008-9-fill-b187	supplemented	邮件议事习惯：core 一致投票决定人事、以协议文本为据；复用 EV-SUP-006105／099269
