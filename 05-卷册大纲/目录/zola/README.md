@@ -47,7 +47,7 @@ sh build.sh
 - `content/vNN/cMM/A-B-C.md`：小节页，正文取自卷树同名文件。
 - `toc.json`：首页与根侧栏（75 卷）。
 - `toc.doc.vNN.json`：卷页侧栏（章目）。
-- `toc.doc.vNN.cMM.json`、`toc.doc.vNN.cMM/A-B.json`：章页与小节页侧栏数据，供支持按章／按节取侧栏的主题版本使用。
+- `toc.doc.vNN.cMM.json`：章页与小节页侧栏数据（本章树）。
 - `zola.toml`、`build.sh`、`static/css/librebsd.css`、`static/` 图标、`themes/zola-vitepress-theme/` 主题运行期副本。
 
 ## 构建
@@ -81,9 +81,10 @@ sh build.sh
 
 - 路由：`/vNN/`、`/vNN/cMM/`、`/vNN/cMM/A-B-C/`；章页保留旧站锚点
   `{#vol-<卷>-ch-<章>-sec-<节>}`，便于旧链接继续定位。
-- 侧栏：当前主题主线按卷取 `toc.doc.vNN.json`，小节页因此显示本卷章目（约 10 项），
-  章内阅读靠页尾上一页／下一页。生成器同时写出章级与节级 toc，主题支持按章／按节
-  取侧栏后无需改生成器即可缩小侧栏。
+- 侧栏：首页只列卷（`toc.json`），卷页只列本章目（`toc.doc.vNN.json`），章页与小节页显示
+  本章树（`toc.doc.vNN.cMM.json`）：主题按 `toc.doc.<卷>.<章>.json` 自动取章级数据，
+  第一卷第 1 章实测 38 项，即章组、“本卷目录”与“本章目录”两个入口、5 个节、30 个小节。
+  整卷树不进侧栏是产物体积所限，实测外推会让全书多出约 1.5 GB，超过 GitHub Pages 上限。
 - 搜索：Pagefind 静态索引，首页与各内容页共用顶部搜索框。
 - 体积：全书 19 363 个小节页，本地全量 `public/` 约 588 MB（含 Pagefind 索引），
   低于 GitHub Pages 1 GB 上限。
