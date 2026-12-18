@@ -199,3 +199,5 @@ V57.9.2.5	corpus_gap	5253	CL-RM-501943	talk_interview	primary	D2	supp-V57-b058	s
 V57.9.2.5	corpus_gap	5261	CL-RM-502002	talk_interview	primary	D2	supp-V57-b058	supplemented	ref bsdtalk089 复用（跨节）：pull up 分支流程句（#url）
 V57.1.8.4	corpus_gap	2559	CL-RM-501981	academic_work	primary	D2	supp-V57-b059	supplemented	ref MIT 文本复用（跨节）：授权含 sell 且无限制句（#url）
 V57.1.8.4	corpus_gap	2550	CL-RM-494903	academic_work	primary	D2	supp-V57-b059	supplemented	ref BSD-2-Clause 复用（跨节）：无名称背书限制段（#url）
+V57.8.3.4	corpus_gap	2147	CL-RM-501813	official_doc	primary	D2	supp-V57-b060	supplemented	ref nbsd history 复用（跨节）：1993 建项与 FreeBSD 稍后句（#url）
+V57.8.3.4	corpus_gap	2073	CL-RM-501802	official_doc	primary	D2	supp-V57-b060	supplemented	ref dfly history 复用（跨节）：2003-06 fork 与基座 4.8 句（#url）
