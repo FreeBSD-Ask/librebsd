@@ -164,3 +164,5 @@ V18.5.4.1	corpus_gap	9187	CL-RM-502098	mailing_list	primary	B	supplement:V18-b04
 V18.5.4.1	corpus_gap	7899439	CL-RM-502099	mailing_list	primary	B	supplement:V18-b042	supplemented	V18.5.4.1：BPF 树日常使用（lkml 7899439）
 V18.5.4.2	corpus_gap	582	CL-RM-502110	mailing_list	primary	B	supplement:V18-b043	supplemented	V18.5.4.2：Link 记录补丁史（ksummit 582）
 V18.5.4.2	corpus_gap	10080	CL-RM-502111	mailing_list	primary	B	supplement:V18-b043	supplemented	V18.5.4.2：applypatch-msg 钩子（ksummit 10080）
+V18.5.4.3	corpus_gap	8060	CL-RM-502128	mailing_list	primary	B	supplement:V18-b044	supplemented	V18.5.4.3：Link 歧义与 msgid 域（ksummit 8060）
+V18.5.4.3	corpus_gap	2853058	CL-RM-502129	mailing_list	primary	B	supplement:V18-b044	supplemented	V18.5.4.3：lore 重定向惯例（lkml 2853058）
