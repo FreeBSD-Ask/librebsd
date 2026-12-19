@@ -166,3 +166,5 @@ V18.5.4.2	corpus_gap	582	CL-RM-502110	mailing_list	primary	B	supplement:V18-b043
 V18.5.4.2	corpus_gap	10080	CL-RM-502111	mailing_list	primary	B	supplement:V18-b043	supplemented	V18.5.4.2：applypatch-msg 钩子（ksummit 10080）
 V18.5.4.3	corpus_gap	8060	CL-RM-502128	mailing_list	primary	B	supplement:V18-b044	supplemented	V18.5.4.3：Link 歧义与 msgid 域（ksummit 8060）
 V18.5.4.3	corpus_gap	2853058	CL-RM-502129	mailing_list	primary	B	supplement:V18-b044	supplemented	V18.5.4.3：lore 重定向惯例（lkml 2853058）
+V18.5.4.4	corpus_gap	2771899	CL-RM-502134	mailing_list	primary	B	supplement:V18-b045	supplemented	V18.5.4.4：submitting-patches 的 Link 说明（lkml 2771899）
+V18.5.4.4	corpus_gap	2790266	CL-RM-502135	mailing_list	primary	B	supplement:V18-b045	supplemented	V18.5.4.4：5.Posting 的 Fixes 与 Link 示例（lkml 2790266）
