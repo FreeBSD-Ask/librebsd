@@ -70,3 +70,6 @@ V40.2.7.5	corpus_gap	10672	CL-RM-502154	official_doc	primary	D2	008-9-fill-b194	
 V40.2.5.3	corpus_gap	2788	CL-RM-502173	academic_work	primary	D1	008-9-fill-f070	supplemented	多国分布与时区跨度：Date 偏移 7 种、跨度 10 小时，ccTLD 含 nl/ca/au/mx/de/hu（ref2788#4/#26/#37；会议协调材料未见）
 V40.2.5.4	corpus_gap	2788	CL-RM-502172	academic_work	primary	D1	008-9-fill-f070	supplemented	维护者自治与重叠式交接：core 放手、SPARC 撤换后 16 天接管、学徒式带教（ref2788#2/#18/#29/#54/#57）
 V40.2.6.3	corpus_gap		CL-RM-502174	mailing_list	primary	ROW_MINE	008-9-fill-f070	supplemented	tech-kern 1998-06 速度与可移植性论战七块（复用 EV-RM-109502/543/566/634/669/507/616）
+V40.2.6.4	corpus_gap	1586	CL-RM-502260	academic_work	primary	D1	008-9-fill-f071	supplemented	回应措辞：澄清目标非辩解（ref1586#0；tech-kern 113375/113391/113342/113380/120047/124897 复用 EV-RM）
+V40.2.6.5	corpus_gap	2788	CL-RM-502261	academic_work	primary	D1	008-9-fill-f071	supplemented	收益代价折算：硬件与人手（志愿者）、数量不等于质量；ports 11→71、作者 29→254（ref2788#47/#48/#54）
+V40.2.7.6	corpus_gap	1586	CL-RM-502262	academic_work	primary	D1	008-9-fill-f071	supplemented	互取习惯：from openbsd 426／from freebsd 377；OpenBSD 1704／FreeBSD 325（去重口径，ref1586#53）
