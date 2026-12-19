@@ -65,3 +65,4 @@ V40.2.5.6	corpus_gap	2788	CL-RM-502100	academic_work	primary	D1	008-9-fill-b189	
 V40.2.6.2	corpus_gap	2185;2186	CL-RM-502117	official_doc	primary	D2	008-9-fill-b190	supplemented	广度深度分算：92 port／1 594 956 次／前五 24.0%／薄 port 8；1.3 十四、1.4 十六架构；复用 EV-SUP-099810／099811
 V40.2.6.6	corpus_gap	2788	CL-RM-502127	academic_work	primary	D1	008-9-fill-b191	supplemented	来源分档：mailing_list 48.3 万 vs official_doc 1.3 万、academic_work 6 255；邮件量大层低；复用 EV-SUP-002773
 V40.2.7.2	corpus_gap	1586;10802	CL-RM-502132	academic_work	primary	D1	008-9-fill-b192	supplemented	安全优先 vs 移植优先：OpenBSD 52 port／108 591 次／491 195 提交 对 NetBSD 92／1 594 956／1 999 412；复用 EV-SUP-099174／002953
+V40.2.7.4	corpus_gap	10804;1586	CL-RM-502147	official_doc	primary	D2	008-9-fill-b193	supplemented	周期错位：OpenBSD 约六月一版（5／11 月）vs NetBSD 1.x 间隔 13—16 月；复用 EV-SUP-099337／099266
