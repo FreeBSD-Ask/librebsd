@@ -23,5 +23,6 @@ pub fn all() -> Vec<(&'static str, bool)> {
                 .unwrap_or(false),
         ),
         ("wo007_idempotency", crate::wo007_idempotency::selftest().0),
+        ("audit_memory", crate::audit_memory::selftest() == 0),
     ]
 }

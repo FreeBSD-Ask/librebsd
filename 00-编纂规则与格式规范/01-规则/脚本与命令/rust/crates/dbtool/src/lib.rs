@@ -16,6 +16,7 @@ pub mod audit_keyword_index;
 pub mod audit_link_coverage;
 pub mod audit_mail2d_batch;
 pub mod audit_markdown_lint;
+pub mod audit_memory;
 pub mod audit_oaa_batch;
 pub mod audit_outline_landing;
 pub mod audit_page_assets;

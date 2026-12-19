@@ -9,7 +9,7 @@ use crate::{
     anchor_pair_order, anchor_pairs, anchors, apply_fixes, assemble_index, audit_a11y,
     audit_data_integrity, audit_engineering_practice, audit_folder_db_integrity,
     audit_index_structure, audit_keyword_index, audit_link_coverage, audit_mail2d_batch,
-    audit_markdown_lint, audit_oaa_batch, audit_outline_landing, audit_page_assets,
+    audit_markdown_lint, audit_memory, audit_oaa_batch, audit_outline_landing, audit_page_assets,
     audit_rust_unsafe, audit_server_contract, audit_supplement_chain, audit_task_lifecycle,
     audit_title_consistency, audit_title_term_forms, backup, backup_audit, backup_outline,
     build_theme_index, build_zola, cache, claim_link, cleanup, contract, db_report, db_tools,
@@ -720,6 +720,32 @@ enum Cmd {
         #[arg(long = "allow-version")]
         allow_version: bool,
         /// 判据非空自检
+        #[arg(long)]
+        selftest: bool,
+    },
+    /// 记忆库轮替机检（ADR-0033；替代临时 bash 机检件；只读）
+    ///
+    /// 不传 --dir 时默认 <用户主目录>/.zcode/cli/memories/projects/*/memory 下自动探测。
+    AuditMemory {
+        /// 记忆库目录（缺省自动探测；含 MEMORY.md 与各卡 .md）
+        #[arg(long)]
+        dir: Option<String>,
+        /// 归档层目录（缺省自动探测同级 memory-archived-*）
+        #[arg(long)]
+        archive: Option<String>,
+        /// 热卡小时数
+        #[arg(long = "hot-hours")]
+        hot_hours: Option<u64>,
+        /// description 超长阈值（字符）
+        #[arg(long = "max-desc")]
+        max_desc: Option<usize>,
+        /// 列出记忆库内的卡文件
+        #[arg(long)]
+        list: bool,
+        /// 机器可读输出
+        #[arg(long)]
+        json: bool,
+        /// 正负夹具自检
         #[arg(long)]
         selftest: bool,
     },
@@ -1811,6 +1837,43 @@ fn run(cli: Cli) -> Result<ExitCode> {
                 a.push("--selftest".to_string());
             }
             audit_markdown_lint::run(&root, &a)
+        }
+        Cmd::AuditMemory {
+            dir,
+            archive,
+            hot_hours,
+            max_desc,
+            list,
+            json,
+            selftest,
+        } => {
+            let mut a: Vec<String> = Vec::new();
+            if let Some(v) = dir {
+                a.push("--dir".to_string());
+                a.push(v);
+            }
+            if let Some(v) = archive {
+                a.push("--archive".to_string());
+                a.push(v);
+            }
+            if let Some(v) = hot_hours {
+                a.push("--hot-hours".to_string());
+                a.push(v.to_string());
+            }
+            if let Some(v) = max_desc {
+                a.push("--max-desc".to_string());
+                a.push(v.to_string());
+            }
+            if list {
+                a.push("--list".to_string());
+            }
+            if json {
+                a.push("--json".to_string());
+            }
+            if selftest {
+                a.push("--selftest".to_string());
+            }
+            audit_memory::run(&root, &a)
         }
         Cmd::AuditRustUnsafe {
             check,
