@@ -207,3 +207,5 @@ V57.8.2.1	corpus_gap	2147	CL-RM-501822	official_doc	primary	D2	supp-V57-b062	sup
 V57.8.2.1	corpus_gap	2073	CL-RM-501802	official_doc	primary	D2	supp-V57-b062	supplemented	ref dfly history 复用（跨节）：2003-06 fork 自 4.8 句（#url）
 V57.7.3.2	corpus_gap	12381	CL-RM-502106	official_doc	primary	D2	supp-V57-b063	supplemented	ref jibbed 页新建：直接从闪存盘运行不触硬盘句（#url）
 V57.7.3.2	corpus_gap	12381	CL-RM-502107	official_doc	primary	D2	supp-V57-b063	supplemented	ref jibbed 页：装到记忆棒可在盘上配置定制句（#2）
+V57.7.3.5	corpus_gap	11943	CL-RM-501963	official_doc	primary	D2	supp-V57-b064	supplemented	ref gentoo Project:BSD 复用（跨节）：空页末编辑句（#url）
+V57.7.3.5	corpus_gap	11944	CL-RM-501964	official_doc	primary	D2	supp-V57-b064	supplemented	ref gentoo Project:FreeBSD 复用（跨节）：页面无文本句（#url）
