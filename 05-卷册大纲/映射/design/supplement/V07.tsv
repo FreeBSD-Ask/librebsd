@@ -342,3 +342,40 @@ V07.8.3.5	corpus_gap	810	CL-4-369	academic_work	secondary_authoritative	D1	008-7
 V07.8.4.3	corpus_gap	1636	CL-4-371	academic_work	secondary_authoritative	D1	008-7-fill-v07c8-b195-20261215	supplemented	ref1636#8 D1（手册即发行说明：整理以可谈）
 V07.8.2.1	corpus_gap	5437	CL-4-362	academic_work	secondary_authoritative	D1	008-7-fill-v07c8-b186-20261215	supplemented	ref5437#0 D1（许可套语与 4.05／2.01 要款）
 V07.8.2.1	corpus_gap	3715	CL-4-362	academic_work	secondary_authoritative	D1	008-7-fill-v07c8-b186-20261215	supplemented	ref3715#73 D1（教育机构免许可费与复制费）
+V07.8.4.5	corpus_gap	1528	CL-4-372	academic_work	secondary_authoritative	D1	008-7-fill-v07c8-b196-20261215	supplemented	ref1528#21 D1（1st-7th 研究版；System I-V 商业）
+V07.8.4.5	corpus_gap	3511	CL-4-372	academic_work	secondary_authoritative	D1	008-7-fill-v07c8-b196-20261215	supplemented	ref3511#42 D1（版本号源自手册编号，改写更多）
+V07.9.2.5	corpus_gap	3443	CL-4-373	academic_work	secondary_authoritative	D1	008-7-fill-v07c9-b197-20261220	supplemented	ref3443#76 D1（everything is a file 太弱，Plan 9 再释）
+V07.9.1.1	corpus_gap	810	CL-4-374	academic_work	secondary_authoritative	D1	008-7-fill-v07c9-b198-20261220	supplemented	ref810#28 D1（简史多误，有一滑稽之误）
+V07.9.1.1	corpus_gap	878	CL-4-374	academic_work	secondary_authoritative	D1	008-7-fill-v07c9-b198-20261220	supplemented	ref878#1 D1（论文范围：技术为主、社会为辅）
+V07.9.1.2	corpus_gap	810	CL-4-375	academic_work	secondary_authoritative	D1	008-7-fill-v07c9-b199-20261220	supplemented	ref810#54 D1（三群／五群之分期说）
+V07.9.1.2	corpus_gap	3778	CL-4-375	academic_work	secondary_authoritative	D1	008-7-fill-v07c9-b199-20261220	supplemented	ref3778#28 D1（32/V 后商业化另组）
+V07.9.1.3	corpus_gap	3744	CL-4-376	academic_work	secondary_authoritative	D1	008-7-fill-v07c9-b200-20261220	supplemented	ref3744#48 D1（技术史可考、商业史口述）
+V07.9.1.3	corpus_gap	1137	CL-4-376	academic_work	secondary_authoritative	D1	008-7-fill-v07c9-b200-20261220	supplemented	ref1137#187 D1（以 BSD 一线为主之声明）
+V07.9.1.4	corpus_gap	810	CL-4-377	academic_work	secondary_authoritative	D1	008-7-fill-v07c9-b201-20261220	supplemented	ref810#50 D1（Salus 自述其书以 Unix 的社会史为纲：Unix）
+V07.9.1.4	corpus_gap	10777	CL-4-377	web_archive	secondary_authoritative	D1	008-7-fill-v07c9-b201-20261220	supplemented	ref10777#0 D1（TUHS 页面自述其为 Mahoney Unix 口述史）
+V07.9.1.5	corpus_gap	810	CL-4-378	academic_work	secondary_authoritative	D1	008-7-fill-v07c9-b202-20261220	supplemented	ref810#36 D1（Salus 说明书中标“told to Mahoney”）
+V07.9.1.5	corpus_gap	810	CL-4-378	academic_work	secondary_authoritative	D1	008-7-fill-v07c9-b202-20261220	supplemented	ref810#792 D1（Salus 引 Tilbrook 关于 HCR 于 19）
+V07.9.2.2	corpus_gap	3769	CL-4-379	academic_work	secondary_authoritative	D1	008-7-fill-v07c9-b203-20261220	supplemented	ref3769#0 D1（《贝尔系统技术期刊》1978 年 UNIX 专号一文自述）
+V07.9.2.2	corpus_gap	878	CL-4-379	academic_work	secondary_authoritative	D1	008-7-fill-v07c9-b203-20261220	supplemented	ref878#3 D1（Ritchie 自述文件系统设计多出 Thompson，）
+V07.9.2.2	corpus_gap	810	CL-4-379	academic_work	secondary_authoritative	D1	008-7-fill-v07c9-b203-20261220	supplemented	ref810#258 D1（Salus 引 McIlroy 口述：所谓 Unix 哲）
+V07.9.2.3	corpus_gap	1632	CL-4-380	academic_work	secondary_authoritative	D1	008-7-fill-v07c9-b204-20261220	supplemented	ref1632#40 D1（Kernighan 与 Pike 教材称所有外围设备都是）
+V07.9.2.3	corpus_gap	834	CL-4-380	academic_work	secondary_authoritative	D1	008-7-fill-v07c9-b204-20261220	supplemented	ref834#1905 D1（Tanenbaum 教材以“一切皆文件”为既有范式，提出）
+V07.9.2.3	corpus_gap	810	CL-4-380	academic_work	secondary_authoritative	D1	008-7-fill-v07c9-b204-20261220	supplemented	ref810#366 D1（Salus 引 Kernighan 谈 Software）
+V07.9.2.4	corpus_gap	4	CL-4-381	academic_work	secondary_authoritative	D1	008-7-fill-v07c9-b205-20261220	supplemented	ref4#723 D1（《UNIX-HATERS Handbook》文件系统章开）
+V07.9.2.4	corpus_gap	1136	CL-4-381	academic_work	secondary_authoritative	D1	008-7-fill-v07c9-b205-20261220	supplemented	ref1136#8174 D1（Singh 之书以“Everything Is a Fi）
+V07.9.3.1	corpus_gap	3761	CL-4-382	academic_work	secondary_authoritative	D1	008-7-fill-v07c9-b206-20261220	supplemented	ref3761#0 D1（BSTJ 1978 年 UNIX 专刊前言自述：该期论文）
+V07.9.3.1	corpus_gap	1632	CL-4-382	academic_work	secondary_authoritative	D1	008-7-fill-v07c9-b206-20261220	supplemented	ref1632#40 D1（Kernighan 与 Pike 论新构造之取舍：UNI）
+V07.9.3.4	corpus_gap	3761	CL-4-383	academic_work	secondary_authoritative	D1	008-7-fill-v07c9-b207-20261220	supplemented	ref3761#0 D1（BSTJ 前言述 UNIX 缘起：1969 年 Thom）
+V07.9.3.4	corpus_gap	810	CL-4-383	academic_work	secondary_authoritative	D1	008-7-fill-v07c9-b207-20261220	supplemented	ref810#258 D1（Salus 记 McIlroy 之答：所谓 UNIX 哲）
+V07.9.3.5	corpus_gap	810	CL-4-384	academic_work	secondary_authoritative	D1	008-7-fill-v07c9-b208-20261220	supplemented	ref810#36 D1（Salus 记其）
+V07.9.3.5	corpus_gap	3761	CL-4-384	academic_work	secondary_authoritative	D1	008-7-fill-v07c9-b208-20261220	supplemented	ref3761#0 D1（BSTJ 前言谓 shell 为最可见之系统接口，并断言）
+V07.9.4.1	corpus_gap	810	CL-4-385	academic_work	secondary_authoritative	D1	008-7-fill-v07c9-b209-20261220	supplemented	ref810#28 D1（Salus 序言谓：既往 UNIX 史多为附属之两三页，）
+V07.9.4.1	corpus_gap	371	CL-4-385	academic_work	secondary_authoritative	D1	008-7-fill-v07c9-b209-20261220	supplemented	ref371#61 D1（Hayden White 析历史作品之层：编年、故事、情）
+V07.9.4.2	corpus_gap	371	CL-4-386	academic_work	secondary_authoritative	D1	008-7-fill-v07c9-b210-20261220	supplemented	ref371#64 D1（White 辨编年与故事：编年开放而无首尾，故事则有可辨）
+V07.9.4.2	corpus_gap	1575	CL-4-386	academic_work	secondary_authoritative	D1	008-7-fill-v07c9-b210-20261220	supplemented	ref1575#10 D1（McKusick 记 4BSD 发行后之性能争议：Kas）
+V07.9.4.3	corpus_gap	810	CL-4-387	academic_work	secondary_authoritative	D1	008-7-fill-v07c9-b211-20261220	supplemented	ref810#28 D1（Salus 评既有 Unix 简史附论多不准确、甚至滑稽）
+V07.9.4.3	corpus_gap	810	CL-4-387	academic_work	secondary_authoritative	D1	008-7-fill-v07c9-b211-20261220	supplemented	ref810#54 D1（Salus 自报叙事单位：Unix 史可作三群或五群之史）
+V07.9.4.4	corpus_gap	810	CL-4-388	academic_work	secondary_authoritative	D1	008-7-fill-v07c9-b212-20261220	supplemented	ref810#92 D1（Salus 明言不打算写计算机史甚至操作系统史，只在必要）
+V07.9.4.4	corpus_gap	810	CL-4-388	academic_work	secondary_authoritative	D1	008-7-fill-v07c9-b212-20261220	supplemented	ref810#50 D1（Salus 认为 Unix 最可贵之处源于其发展方式：它）
+V07.9.4.5	corpus_gap	810	CL-4-389	academic_work	secondary_authoritative	D1	008-7-fill-v07c9-b213-20261220	supplemented	ref810#36 D1（Salus 注明标作 told to Mahoney 的）
+V07.9.4.5	corpus_gap	810	CL-4-389	academic_work	secondary_authoritative	D1	008-7-fill-v07c9-b213-20261220	supplemented	ref810#526 D1（Salus 转引当事人回忆：先声明记忆有模糊处，再述 1）
