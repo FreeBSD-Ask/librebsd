@@ -54,7 +54,7 @@ jobs:
           persist-credentials: false
 
       - name: 安装 Zola
-        uses: taiki-e/install-action@ddbdb3c12fbe943b2930a6348dda5ca57d70454f  # v2.90.18
+        uses: taiki-e/install-action@796b71f44efba433c90f3fb578eeb2fc2e0c364c  # v2.91.2
         with:
           tool: zola@0.23.6
 
@@ -65,19 +65,11 @@ jobs:
           rustup default stable
           cargo build --release --locked -p dbtool
 
-      # Pagefind 是 Rust 编译的官方二进制（GitHub Releases），不经 npm／bun 安装。
-      # SHA-256 取自 v1.6.0 资产摘要（2026-12-14 经 GitHub API 核对）。
-      - name: 安装 Pagefind 1.6.0（官方二进制＋SHA-256 校验）
-        run: |
-          curl -fsSL --proto '=https' --tlsv1.2 -o "$RUNNER_TEMP/pagefind.tar.gz" \
-            https://github.com/pagefind/pagefind/releases/download/v1.6.0/pagefind-v1.6.0-x86_64-unknown-linux-musl.tar.gz
-          echo "004d40c9a644c995dadc42b8031196c6f17e7a6dacf9a6c15c63286dd6ead5f2  $RUNNER_TEMP/pagefind.tar.gz" | sha256sum -c -
-          mkdir -p "$RUNNER_TEMP/pagefind"
-          tar -xzf "$RUNNER_TEMP/pagefind.tar.gz" -C "$RUNNER_TEMP/pagefind"
-          PFDIR=$(dirname "$(find "$RUNNER_TEMP/pagefind" -type f -name pagefind | head -1)")
-          chmod +x "$PFDIR/pagefind"
-          "$PFDIR/pagefind" --version
-          echo "$PFDIR" >> "$GITHUB_PATH"
+      # Pagefind 是 Rust 编译的官方二进制，不经 npm／bun 安装。
+      # 使用主题仓库的统一安装脚本：校验 SHA-256、选择扩展版并按平台下载，
+      # 中文、日文与泰文才能正确分词。
+      - name: 安装 Pagefind（主题脚本，扩展版）
+        run: bash theme/scripts/install-pagefind.sh
 
       - name: 配置 Pages
         id: pages

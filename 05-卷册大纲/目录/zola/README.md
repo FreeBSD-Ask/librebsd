@@ -23,11 +23,13 @@ cd 05-卷册大纲/目录/zola
   --base-url https://docs.bsdcn.org/librebsd
 ```
 
-构建前装一次 Pagefind（官方 Rust 二进制，不经 npm／bun）：
+构建前用主题仓库的统一脚本装一次 Pagefind（官方 Rust 扩展版二进制，不经
+npm／bun，校验 SHA-256）：
 
 ```sh
-# 从 https://github.com/pagefind/pagefind/releases/tag/v1.6.0 取对应平台压缩包，
-# 解包后把 pagefind 放入 PATH。
+bash <zola-vitepress-theme>/scripts/install-pagefind.sh
+# 脚本把 pagefind_extended 与 pagefind 链接装到主题仓库的 .local/bin；
+# CI 会写入 GITHUB_PATH，本地把该目录加入 PATH 即可。
 cd ../../../_tmp/zola-site
 sh build.sh
 ```
@@ -48,7 +50,11 @@ sh build.sh
 - `toc.json`：首页与根侧栏（75 卷）。
 - `toc.doc.vNN.json`：卷页侧栏（章目）。
 - `toc.doc.vNN.cMM.json`：章页与小节页侧栏数据（本章树）。
-- `zola.toml`、`build.sh`、`static/css/librebsd.css`、`static/` 图标、`themes/zola-vitepress-theme/` 主题运行期副本。
+- `zola.toml`、`build.sh`、`pagefind.yml`、`static/` 图标、`themes/zola-vitepress-theme/` 主题运行期副本。
+
+`build.sh` 是主题仓库 `scripts/build-site.sh` 的逐字节副本；侧栏顶边与顶栏长标题
+由主题选项 `sidebar_offset = "nav"` 与 `nav_title_fit = "content"` 控制，生成器不再
+输出站点级 CSS 覆盖，首页卷目表沿用主题的 Markdown 表格样式。
 
 ## 构建
 
@@ -57,9 +63,9 @@ cd ../../../_tmp/zola-site
 sh build.sh
 ```
 
-`build.sh` 依次执行 `zola build`、把 `public/feed.xml` 复制为 `public/feed.rss`、运行
-`pagefind --site public` 生成搜索索引。Zola 版本 0.23.6，Pagefind 固定 1.6.0（官方二进制），
-仓库内不保存包管理清单。
+`build.sh` 依次执行 `zola build`、把 `public/feed.xml` 复制为 `public/feed.rss`、优先用
+`pagefind_extended`（缺失时回退标准版并告警）生成搜索索引。Zola 版本 0.23.6，Pagefind
+固定 1.6.0（官方扩展版二进制），仓库内不保存包管理清单。
 
 ## 部署
 
@@ -72,8 +78,9 @@ sh build.sh
 不在每次卷树提交时部署：全书 19 363 页、产物约 588 MB，逐次提交会连续触发全量重建与
 重复上传。目录结构变动时立即部署，正文改动由每日定时任务收口；需要即时发布时手动触发。
 
-流程：检出书稿与主题仓库 → 安装 Zola 0.23.6 → 构建 `dbtool` → 下载并校验 Pagefind 二进制 →
-`dbtool build-zola` 生成站点 → `sh build.sh` → 上传 `public/` → 部署 GitHub Pages。
+流程：检出书稿与主题仓库 → 安装 Zola 0.23.6 → 构建 `dbtool` → 运行主题
+`scripts/install-pagefind.sh` 安装扩展版 Pagefind → `dbtool build-zola` 生成站点 →
+`sh build.sh` → 上传 `public/` → 部署 GitHub Pages。
 `base_url` 取 `configure-pages` 的输出并归一化为 HTTPS；缺失时回退到
 `https://docs.bsdcn.org/librebsd`。工作流内所有第三方 action 按 40 位提交 SHA 钉定。
 

@@ -592,61 +592,6 @@ fn copy_dir_filtered(src: &Path, dest: &Path, skip: &HashSet<&str>) -> Result<()
     Ok(())
 }
 
-const LIBREBSD_CSS: &str = r#"/* 首页卷目表：卷题左对齐，章／节／小节计数固定窄列。 */
-.vp-doc.__index table {
-  display: table;
-  width: 100%;
-  table-layout: fixed;
-}
-.vp-doc.__index table th:first-child,
-.vp-doc.__index table td:first-child {
-  text-align: left;
-}
-.vp-doc.__index table th:not(:first-child),
-.vp-doc.__index table td:not(:first-child) {
-  width: 6rem;
-  text-align: center;
-}
-
-/* 全书书名较长：桌面端顶栏标题按内容宽度展开，不按侧栏列宽截断。 */
-@media (min-width: 60rem) {
-  .VPNavBar.has-sidebar > .wrapper > .container > .title {
-    min-width: 0;
-    max-width: none;
-  }
-  .VPNavBarTitle.has-sidebar {
-    max-width: none;
-  }
-}
-
-/* 左栏对齐 book.bsdcn.org：滚动条隐藏，桌面端从顶栏下沿开始。 */
-.VPSidebar {
-  scrollbar-width: none;
-}
-.VPSidebar::-webkit-scrollbar {
-  display: none;
-}
-@media (min-width: 60rem) {
-  .VPSidebar {
-    top: var(--vp-nav-height);
-    bottom: auto;
-    height: calc(100vh - var(--vp-nav-height));
-    padding-top: 2rem;
-  }
-  .VPSidebar > .curtain {
-    display: none;
-  }
-}
-"#;
-
-const BUILD_SH: &str = "#!/bin/sh
-# 站点构建脚本：zola 构建 → feed.rss 别名 → Pagefind 索引。
-set -eu
-zola build \"$@\"
-if [ -f public/feed.xml ]; then cp public/feed.xml public/feed.rss; fi
-pagefind --site public
-";
-
 // ── 主流程 ──────────────────────────────────────────────────────────────
 pub fn run(root: &Path, args: &[String]) -> Result<u8> {
     let out_dir = arg(args, "out");
@@ -670,6 +615,9 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8> {
     if !theme.join("theme.toml").is_file() {
         return fail(&format!("主题目录无效：{theme_dir}"));
     }
+    let build_script_path = theme.join("scripts").join("build-site.sh");
+    let build_script = fs::read_to_string(&build_script_path)
+        .with_context(|| format!("主题缺少统一构建脚本：{}", build_script_path.display()))?;
     let catalog = root.join("05-卷册大纲").join("目录");
     let outline_root = root.join("05-卷册大纲");
     let repo_root = root.to_path_buf();
@@ -769,15 +717,13 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8> {
             fs::copy(&p, static_dir.join(f))?;
         }
     }
-    write_file(&static_dir.join("css").join("librebsd.css"), LIBREBSD_CSS)?;
-
     let zola_toml = format!(
         r#"base_url = {base}
 title = "给我自由——一部 BSD 的历史"
 description = "《给我自由——一部 BSD 的历史》卷章节目录与小节正文"
 default_language = "zh-CN"
 theme = "zola-vitepress-theme"
-compile_sass = true
+compile_sass = false
 minify_html = true
 build_search_index = false
 generate_feeds = true
@@ -825,8 +771,9 @@ logo_height = 28
 favicon = "favicon.ico"
 og_image = ""
 og_locale = "zh_CN"
-custom_css = "css/librebsd.css"
 feed_url = {feed}
+sidebar_offset = "nav"
+nav_title_fit = "content"
 
 nav = [
   {{ text = "GitHub", link = "https://github.com/FreeBSD-Ask/librebsd" }}
@@ -835,8 +782,6 @@ social_links = [
   {{ icon = "rss", link = "/feed.rss", label = "RSS" }},
   {{ icon = "github", link = "https://github.com/FreeBSD-Ask/librebsd", label = "GitHub" }}
 ]
-outline_level = "deep"
-sidebar_menu_label = "目录"
 edit_link_pattern = "https://github.com/FreeBSD-Ask/librebsd/edit/main/:path"
 pagefind = true
 "#,
@@ -844,7 +789,16 @@ pagefind = true
         feed = jkey(&format!("{base_url}/feed.rss")),
     );
     write_file(&out.join("zola.toml"), &zola_toml)?;
-    write_file(&out.join("build.sh"), BUILD_SH)?;
+    write_file(&out.join("build.sh"), &build_script)?;
+    let pagefind_config = theme.join("pagefind.yml");
+    if pagefind_config.is_file() {
+        fs::copy(&pagefind_config, out.join("pagefind.yml")).with_context(|| {
+            format!(
+                "复制主题 pagefind.yml 失败：{}",
+                pagefind_config.display()
+            )
+        })?;
+    }
 
     let pad2 = |n: u32| format!("{n:02}");
 
