@@ -94,3 +94,6 @@ V40.3.2.4	corpus_gap		CL-RM-502434	mailing_list	primary	ROW_MINE	008-9-fill-f077
 V40.3.2.5	corpus_gap		CL-RM-502469	mailing_list	primary	ROW_MINE	008-9-fill-f078	supplemented	里程碑密度：213823 i386 等 SMP 已相当稳定、223317 2.0 RC 期仍难获可启动 MP 内核
 V40.3.2.6	corpus_gap		CL-RM-502470	mailing_list	primary	ROW_MINE	008-9-fill-f078	supplemented	并发收敛：210787 压测死锁、223188 mount／exit1 竞态（修复距报告 112 天、距 2.0 发行 46 天）
 V40.3.3.1	corpus_gap		CL-RM-502471	mailing_list	primary	ROW_MINE	008-9-fill-f078	supplemented	线程模型：127339 SA＋POSIX 线程库、335803 LWP 作可调度实体；kern_sa.c 2001-03-05、nathanw_sa 2003-01-17 并入
+V40.3.3.4	corpus_gap		CL-RM-502492	mailing_list	primary	ROW_MINE	008-9-fill-f079	supplemented	调度器扩展：209819 sched_lock 释放过早曾在 i386／alpha 破坏 MP 系统
+V40.3.3.5	corpus_gap		CL-RM-502493	mailing_list	primary	ROW_MINE	008-9-fill-f079	supplemented	历史包袱：209867 LWP 基础设施可撑 M:N 与 1:1、342407 2.0 后 SA 接口成永久 COMPAT 义务
+V40.3.3.6	corpus_gap		CL-RM-502494	mailing_list	primary	ROW_MINE	008-9-fill-f079	supplemented	迁移代价：215993 内核与 libpthread 同时改动、须重编内核与 userland
