@@ -76,3 +76,6 @@ V40.2.7.6	corpus_gap	1586	CL-RM-502262	academic_work	primary	D1	008-9-fill-f071	
 V40.2.8.1	corpus_gap	1586	CL-RM-502299	academic_work	primary	D1	008-9-fill-f072	supplemented	家族位置：4.3BSD 经 Net/2 与 386BSD；1993-03-21 建仓、1994-1995 Lite 整合（ref1586#51）
 V40.2.8.3	corpus_gap	1586;11766	CL-RM-502300	academic_work	primary	D1	008-9-fill-f072	supplemented	母体角色：Rhapsody／FTOS 为衍生系统（ref1586#53）；pkgsrc 跨 OS 移植 Solaris 1999-03／Linux 1999-06／Darwin 2001-10（ref11766#url）
 V40.2.8.4	corpus_gap	1888;2792	CL-RM-502301	academic_work	primary	D1	008-9-fill-f072	supplemented	双重引用：DMFS 2000 以 NetBSD 为平台（ref1888#0）、rump 2009 复用内核文件系统（ref2792#url）；两条款许可 2008（复用 EV-RM-010862）
+V40.2.8.5	corpus_gap	4205;4207	CL-RM-502346	academic_work	primary	D1	008-9-fill-f073	supplemented	位置叙述分期：1.5 公告 most portable（31 系统家族／12 CPU 家族）、1.6 改 52 架构计数（ref4205#0／ref4207#0）
+V40.2.8.6	corpus_gap	1586	CL-RM-502347	academic_work	primary	D1	008-9-fill-f073	supplemented	自述与代码并读：quality／architecture independence；1993-2002 年 317 031 提交、506 作者标识、sys/arch 74 目录（ref1586#52）
+V40.2.9.3	corpus_gap	1575	CL-RM-502348	academic_work	primary	D1	008-9-fill-f073	supplemented	平台覆盖成本：NetBSD sys/arch 占 30.7%、81.8% 作者跨多架构、中位 8.5；Linux arch 1.0 无→2.4.0 13 个（ref1575#24，未线上核）
