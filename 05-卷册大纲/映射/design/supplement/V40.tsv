@@ -85,3 +85,6 @@ V40.2.9.6	corpus_gap		CL-RM-502371	mailing_list	primary	ROW_MINE	008-9-fill-f074
 V40.3.1.1	corpus_gap		CL-RM-502394	mailing_list	primary	ROW_MINE	008-9-fill-f075	supplemented	2.0 前停滞：213813 线程与内核大改停滞、213862 pthreads 为 2.0 必备且需人手
 V40.3.1.2	corpus_gap		CL-RM-502395	mailing_list	primary	ROW_MINE	008-9-fill-f075	supplemented	SMP 立项：2000-08-09 分支创建、08-18 big lock 稳定、08-19 big lock 模型、2002-10-01 并主干（121445／121448）
 V40.3.1.3	corpus_gap		CL-RM-502396	mailing_list	primary	ROW_MINE	008-9-fill-f075	supplemented	并发未收敛：342298 vCPU 动态映射、342300 调度器 MP 感知；2.0 期 sys/kern 锁相关 14.9% vs 1.6 期 7.0%
+V40.3.1.4	corpus_gap	11196	CL-RM-502412	official_doc	primary	D2	008-9-fill-f076	supplemented	2.0 目标条目：原生线程与 SMP 为长期目标并达成；Kernel 节前六条中五项并发（ref11196#url）
+V40.3.1.5	corpus_gap	11147	CL-RM-502413	official_doc	primary	D2	008-9-fill-f076	supplemented	竞争压力：Linux 2.0 1996-06 含 SMP（ref11147）、FreeBSD 5.0 细粒度锁（ref10296）、SMPng 整合（121447）
+V40.3.1.6	corpus_gap	11196;4207	CL-RM-502414	official_doc	primary	D2	008-9-fill-f076	supplemented	公告核对：2.0 为 54 架构／17 machine／17 CPU 家族，1.6 为 52／17／11，CPU 家族计数存疑（ref11196#url／ref4207#0）
