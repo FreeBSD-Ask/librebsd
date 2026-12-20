@@ -9,3 +9,5 @@ V69.1.4.1	corpus_gap	3921	CL-RM-502477	official_doc	primary	D2	supp-V69-b004	sup
 V69.1.4.1	corpus_gap	3921	CL-RM-502478	official_doc	primary	D2	supp-V69-b004	supplemented	ref3921#2｜摘要给出邮件列表参与途径与网站最新版。
 V69.1.7.1	corpus_gap	11605	CL-RM-502489	official_doc	primary	D2	supp-V69-b005	supplemented	ref11605#url｜手册自述安装与使用的补充文档在 /usr/share/doc。
 V69.1.7.1	corpus_gap	11605	CL-RM-502490	official_doc	primary	D2	supp-V69-b005	supplemented	ref11605#2｜introduction 章自述含简史、目标与开发模式。
+V69.1.7.2	corpus_gap	11605	CL-RM-502497	official_doc	primary	D2	supp-V69-b006	supplemented	ref11605#url｜无资格流程，任何人可提交代码、文档、设计。
+V69.1.7.2	corpus_gap	11605	CL-RM-502498	official_doc	primary	D2	supp-V69-b006	supplemented	ref11605#2｜改动经 submit 邮件列表，unified diff 最有用。
