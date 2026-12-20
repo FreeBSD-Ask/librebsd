@@ -2,7 +2,7 @@
 
 把 `05-卷册大纲/` 的卷册大纲与卷树生成一个 Zola 站点，主题使用
 [zola-vitepress-theme](https://github.com/FreeBSD-Ask/zola-vitepress-theme)。
-生成器只读大纲与卷树；站点内容、侧栏、上一页／下一页都在构建期派生，不向源树回写。
+生成器只读大纲、卷树、站点资源与 `site.json` 配置；站点内容、侧栏、上一页／下一页都在构建期派生，不向源树回写。
 
 ## 数据源（只读）
 
