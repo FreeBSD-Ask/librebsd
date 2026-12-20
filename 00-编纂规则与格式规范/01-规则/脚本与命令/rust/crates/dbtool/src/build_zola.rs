@@ -2,14 +2,18 @@
 //!
 //! 2026-12-14 由 `05-卷册大纲/目录/zola/build.ts` 迁入 Rust（009），输出逐字节对照。
 //! 数据源（只读）：`05-卷册大纲/目录/data/outline.txt`（显示真值）、
-//! `05-卷册大纲/第NN卷-…/` 卷树（正文真值）、`05-卷册大纲/目录/assets/`（站点图标）。
+//! `05-卷册大纲/第NN卷-…/` 卷树（正文真值）、`05-卷册大纲/目录/assets/`（站点图标）、
+//! `05-卷册大纲/目录/zola/site.json`（站点配置：标题、主题选项、站内文案；可用
+//! `--site-config` 指定其他路径）。
 //!
 //! 产物：`content/`（首页、卷页、章页、小节页）、`toc.json` 与 `toc.doc.*` 侧栏数据、
-//! `zola.toml`、`build.sh`、`themes/` 主题副本、`static/`。
+//! `zola.toml`、`build.sh`、`themes/<theme.toml name>/` 主题运行期文件、`static/`。
+//!
+//! 站点身份、主题选项与站内文案全部来自站点配置，不在本生成器里硬编码。
 
 use anyhow::{Context, Result};
 use regex::Regex;
-use std::collections::{HashMap, HashSet};
+use std::collections::HashMap;
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::sync::LazyLock;
@@ -574,22 +578,190 @@ fn scan_volume(
     })
 }
 
-fn copy_dir_filtered(src: &Path, dest: &Path, skip: &HashSet<&str>) -> Result<()> {
+// ── 站点配置（zola/site.json）与 TOML 渲染 ──────────────────────────────
+
+fn toml_key(key: &str) -> String {
+    if !key.is_empty()
+        && key
+            .chars()
+            .all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '-')
+    {
+        key.to_string()
+    } else {
+        jkey(key)
+    }
+}
+
+/// 把字符串中的全部 `{base_url}` 换成命令行给定的站点基址。
+fn replace_all_text(text: &str, needle: &str, replacement: &str) -> String {
+    let mut out = String::new();
+    let mut rest = text;
+    while let Some(pos) = rest.find(needle) {
+        out.push_str(&rest[..pos]);
+        out.push_str(replacement);
+        rest = &rest[pos + needle.len()..];
+    }
+    out.push_str(rest);
+    out
+}
+
+/// 按配置模板替换 `{name}` 占位符（只替换一次一遍，不递归展开替换值）。
+fn fill_template(template: &str, values: &[(&str, String)]) -> String {
+    let mut out = template.to_string();
+    for (needle, value) in values {
+        out = replace_all_text(&out, needle, value.as_str());
+    }
+    out
+}
+
+/// 把 JSON 值渲染为 TOML 内联表达式；嵌套对象与对象数组都保持内联形态。
+fn toml_inline(value: &serde_json::Value, base_url: &str) -> String {
+    match value {
+        serde_json::Value::Null => "\"\"".to_string(),
+        serde_json::Value::Bool(flag) => flag.to_string(),
+        serde_json::Value::Number(n) => n
+            .as_i64()
+            .map(|i| i.to_string())
+            .unwrap_or_else(|| {
+                n.as_f64()
+                    .map(|f| format!("{f}"))
+                    .unwrap_or_else(|| "0".to_string())
+            }),
+        serde_json::Value::String(text) => {
+            jkey(&replace_all_text(text, "{base_url}", base_url))
+        }
+        serde_json::Value::Array(items) => {
+            let parts: Vec<String> = items
+                .iter()
+                .map(|item| toml_inline(item, base_url))
+                .collect();
+            format!("[{}]", parts.join(", "))
+        }
+        serde_json::Value::Object(map) => {
+            if map.is_empty() {
+                "{}".to_string()
+            } else {
+                let parts: Vec<String> = map
+                    .iter()
+                    .map(|(key, item)| {
+                        format!("{} = {}", toml_key(key), toml_inline(item, base_url))
+                    })
+                    .collect();
+                format!("{{ {} }}", parts.join(", "))
+            }
+        }
+    }
+}
+
+/// 读取站点配置的 `zola.<key>`。
+fn zola_value(site: &serde_json::Value, key: &str) -> Option<serde_json::Value> {
+    site.get("zola")
+        .and_then(serde_json::Value::as_object)
+        .and_then(|map| map.get(key))
+        .cloned()
+}
+
+fn cfg_object_value(
+    overrides: &Option<serde_json::Value>,
+    key: &str,
+) -> Option<serde_json::Value> {
+    if let Some(value) = overrides {
+        if let Some(map) = value.as_object() {
+            return map.get(key).cloned();
+        }
+    }
+    None
+}
+
+/// 输出一个 `[header]` 表：默认值保持文档顺序，`overrides` 覆盖同名键，
+/// 其他标量/数组键按名补出（嵌套对象由调用方单独输出）。
+fn emit_cfg_table(
+    out: &mut String,
+    header: &str,
+    overrides: &Option<serde_json::Value>,
+    defaults: &[(&str, &str)],
+    base_url: &str,
+) {
+    out.push_str(&format!("\n[{header}]\n"));
+    let mut seen: Vec<String> = Vec::new();
+    for (key, fallback) in defaults {
+        seen.push((*key).to_string());
+        let value = cfg_object_value(overrides, key)
+            .map(|item| toml_inline(&item, base_url))
+            .unwrap_or_else(|| (*fallback).to_string());
+        out.push_str(&format!("{key} = {value}\n"));
+    }
+    if let Some(value) = overrides {
+        if let Some(map) = value.as_object() {
+            for (key, item) in map.iter() {
+                if seen.iter().any(|k| k.as_str() == key.as_str()) || item.is_object() {
+                    continue;
+                }
+                out.push_str(&format!(
+                    "{} = {}\n",
+                    toml_key(key),
+                    toml_inline(item, base_url)
+                ));
+            }
+        }
+    }
+}
+
+// ── 主题运行期文件复制与主题名 ──────────────────────────────────────────
+
+/// 复制主题运行期需要的目录（只复制普通文件与目录，跳过符号链接）。
+fn copy_dir_safe(src: &Path, dest: &Path) -> Result<()> {
     fs::create_dir_all(dest)?;
     for entry in fs::read_dir(src)?.flatten() {
         let name = entry.file_name().to_string_lossy().to_string();
-        if skip.contains(name.as_str()) {
-            continue;
-        }
         let s = src.join(&name);
         let d = dest.join(&name);
-        if entry.file_type().map(|t| t.is_dir()).unwrap_or(false) {
-            copy_dir_filtered(&s, &d, skip)?;
-        } else if entry.file_type().map(|t| t.is_file()).unwrap_or(false) {
+        let metadata = fs::symlink_metadata(&s)?;
+        if metadata.file_type().is_symlink() {
+            continue;
+        }
+        if metadata.is_dir() {
+            copy_dir_safe(&s, &d)?;
+        } else if metadata.is_file() {
             fs::copy(&s, &d)?;
         }
     }
     Ok(())
+}
+
+/// 读取主题 `theme.toml` 顶层的 `name = "..."`，作为生成配置的主题名与
+/// `themes/<name>` 挂载目录名；不在生成器里硬编码主题名。
+fn read_theme_name(theme: &Path) -> Option<String> {
+    let Ok(text) = fs::read_to_string(theme.join("theme.toml")) else {
+        return None;
+    };
+    for raw in text.split('\n') {
+        let line = raw.trim();
+        if line.is_empty() || line.starts_with('#') {
+            continue;
+        }
+        if line.starts_with('[') {
+            break;
+        }
+        if let Some(rest) = line.strip_prefix("name") {
+            if let Some(rest) = rest.trim().strip_prefix("=") {
+                let value = rest.trim();
+                if value.starts_with('"') && value.ends_with('"') && value.len() >= 2 {
+                    let name = &value[1..value.len() - 1];
+                    if !name.is_empty()
+                        && name != "."
+                        && name != ".."
+                        && name
+                            .chars()
+                            .all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_' || c == '.')
+                    {
+                        return Some(name.to_string());
+                    }
+                }
+            }
+        }
+    }
+    None
 }
 
 // ── 主流程 ──────────────────────────────────────────────────────────────
@@ -624,6 +796,143 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8> {
     let outline_path = catalog.join("data").join("outline.txt");
     if !outline_path.is_file() {
         return fail(&format!("缺少 outline.txt：{}", outline_path.display()));
+    }
+
+    // 站点配置：标题、主题选项（[extra] 通用透传与 [zola] 顶层覆盖）、站内文案模板
+    // 与站点资源文件名全部来自 site.json；默认位于 05-卷册大纲/目录/zola/site.json。
+    let site_config_path = arg(args, "site-config")
+        .map(|path| PathBuf::from(&path))
+        .unwrap_or_else(|| catalog.join("zola").join("site.json"));
+    let site_text = fs::read_to_string(&site_config_path)
+        .with_context(|| format!("读站点配置失败：{}", site_config_path.display()))?;
+    let site: serde_json::Value = match serde_json::from_str(&site_text) {
+        Ok(value) => value,
+        Err(_) => {
+            return fail(&format!(
+                "站点配置不是合法 JSON：{}",
+                site_config_path.display()
+            ))
+        }
+    };
+    let Some(site_map) = site.as_object() else {
+        return fail("站点配置顶层必须是 JSON 对象");
+    };
+    let Some(title) = site_map
+        .get("title")
+        .and_then(serde_json::Value::as_str)
+        .map(|text| text.to_string())
+    else {
+        return fail("站点配置缺少字符串键 title");
+    };
+    let Some(description) = site_map
+        .get("description")
+        .and_then(serde_json::Value::as_str)
+        .map(|text| text.to_string())
+    else {
+        return fail("站点配置缺少字符串键 description");
+    };
+    let Some(default_language) = site_map
+        .get("default_language")
+        .and_then(serde_json::Value::as_str)
+        .map(|text| text.to_string())
+    else {
+        return fail("站点配置缺少字符串键 default_language");
+    };
+    let content_map = site_map
+        .get("content")
+        .and_then(serde_json::Value::as_object);
+    let content_text = |key: &str| -> String {
+        content_map
+            .and_then(|map| map.get(key))
+            .and_then(serde_json::Value::as_str)
+            .map(|text| text.to_string())
+            .unwrap_or_else(|| String::new())
+    };
+    let volume_heading = content_text("volume_heading");
+    let chapter_heading = content_text("chapter_heading");
+    let volume_summary = content_text("volume_summary");
+    let chapter_index_heading = content_text("chapter_index_heading");
+    let volume_description = content_text("volume_description");
+    let chapter_description = content_text("chapter_description");
+    let volume_toc_label = content_text("volume_toc_label");
+    let chapter_toc_label = content_text("chapter_toc_label");
+    let root_toc_label = content_text("root_toc_label");
+    let home_body_template = content_text("home_body");
+    if volume_heading.is_empty()
+        || chapter_heading.is_empty()
+        || volume_summary.is_empty()
+        || chapter_index_heading.is_empty()
+        || volume_description.is_empty()
+        || chapter_description.is_empty()
+        || volume_toc_label.is_empty()
+        || chapter_toc_label.is_empty()
+        || root_toc_label.is_empty()
+        || home_body_template.is_empty()
+    {
+        return fail("站点配置 content 缺少必需的文案模板键");
+    }
+    let Some(theme_name) = read_theme_name(&theme) else {
+        return fail(&format!(
+            "theme.toml 缺少合法的顶层 name：{}",
+            theme.join("theme.toml").display()
+        ));
+    };
+    if let Some(value) = site_map.get("zola") {
+        let Some(table) = value.as_object() else {
+            return fail("站点配置 zola 必须是对象");
+        };
+        for (key, item) in table.iter() {
+            if matches!(
+                key.as_str(),
+                "compile_sass"
+                    | "minify_html"
+                    | "build_search_index"
+                    | "generate_feeds"
+                    | "feed_filenames"
+                    | "feed_limit"
+                    | "generate_sitemap"
+                    | "generate_robots_txt"
+                    | "skip_content_templating"
+                    | "hard_link_static"
+                    | "slugify"
+                    | "markdown"
+                    | "link_checker"
+                    | "search"
+            ) {
+                if matches!(
+                    key.as_str(),
+                    "compile_sass"
+                        | "minify_html"
+                        | "build_search_index"
+                        | "generate_feeds"
+                        | "generate_sitemap"
+                        | "generate_robots_txt"
+                        | "hard_link_static"
+                ) {
+                    if item.as_bool().is_none() {
+                        return fail(&format!("zola.{key} 必须是布尔值"));
+                    }
+                } else if key.as_str() == "feed_limit" {
+                    if item.as_i64().is_none() {
+                        return fail("zola.feed_limit 必须是整数");
+                    }
+                } else if matches!(key.as_str(), "feed_filenames" | "skip_content_templating")
+                {
+                    let Some(items) = item.as_array() else {
+                        return fail(&format!("zola.{key} 必须是字符串数组"));
+                    };
+                    for entry in items {
+                        if entry.as_str().is_none() {
+                            return fail(&format!("zola.{key} 的每一项必须是字符串"));
+                        }
+                    }
+                } else if item.as_object().is_none() {
+                    return fail(&format!("zola.{key} 必须是对象"));
+                }
+            } else {
+                return fail(&format!("不支持的站点配置 zola 键：{key}"));
+            }
+        }
     }
     let out_given = PathBuf::from(&out_dir);
     let out_abs = std::path::absolute(&out_given).unwrap_or(out_given.clone());
@@ -676,118 +985,189 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8> {
     let _ = fs::remove_dir_all(&out);
     fs::create_dir_all(&out)?;
 
-    let theme_dest = out.join("themes").join("zola-vitepress-theme");
-    let skip: HashSet<&str> = [
-        ".git",
-        ".github",
-        ".cache",
-        "node_modules",
-        "demo",
-        "docs",
-        "tools",
-        "bin",
-        "content",
-        "presets",
-        "schema",
-        "package.json",
-        "bun.lock",
-        "pagefind.yml",
-        "build.ts",
-    ]
-    .into_iter()
-    .collect();
-    copy_dir_filtered(&theme, &theme_dest, &skip)?;
-    for f in [
+    // 主题运行期文件：只复制 Zola 构建需要的目录与主题声明文件，不做整仓复制
+    // 也不需要维护会过时的跳过清单。
+    let theme_dest = out.join("themes").join(&theme_name);
+    fs::create_dir_all(&theme_dest)?;
+    for name in ["templates", "sass", "static"] {
+        let src = theme.join(name);
+        if src.is_dir() {
+            copy_dir_safe(&src, &theme_dest.join(name))?;
+        }
+    }
+    for name in [
         "theme.toml",
         "LICENSE",
         "THIRD-PARTY-NOTICES.md",
         "README.md",
     ] {
-        let p = theme.join(f);
-        if p.is_file() {
-            fs::copy(&p, theme_dest.join(f))?;
+        let src = theme.join(name);
+        if src.is_file() {
+            fs::copy(&src, &theme_dest.join(name))?;
         }
     }
 
+    // 站点图标等静态资源文件名由 site.json 指定，源目录固定为目录/assets/。
     let static_dir = out.join("static");
     fs::create_dir_all(&static_dir)?;
-    for f in ["logo.svg", "favicon.ico", "apple-touch-icon.png"] {
-        let p = catalog.join("assets").join(f);
-        if p.is_file() {
-            fs::copy(&p, static_dir.join(f))?;
+    if let Some(assets_value) = site_map.get("site_assets") {
+        let Some(assets) = assets_value.as_array() else {
+            return fail("站点配置 site_assets 必须是数组");
+        };
+        for item in assets {
+            let Some(name) = item.as_str() else {
+                return fail("站点配置 site_assets 的每一项必须是字符串");
+            };
+            if name.is_empty()
+                || name == "."
+                || name == ".."
+                || name.contains('/')
+                || name.contains('\\')
+            {
+                return fail(&format!("站点配置 site_assets 含不安全文件名：{name}"));
+            }
+            let p = catalog.join("assets").join(name);
+            if p.is_file() {
+                fs::copy(&p, static_dir.join(name))?;
+            }
         }
     }
-    let zola_toml = format!(
-        r#"base_url = {base}
-title = "给我自由——一部 BSD 的历史"
-description = "《给我自由——一部 BSD 的历史》卷章节目录与小节正文"
-default_language = "zh-CN"
-theme = "zola-vitepress-theme"
-compile_sass = false
-minify_html = true
-build_search_index = false
-generate_feeds = true
-feed_filenames = ["feed.xml"]
-feed_limit = 20
-generate_sitemap = true
-generate_robots_txt = true
-skip_content_templating = ["**/*.md"]
 
-[slugify]
-paths = "safe"
-taxonomies = "on"
-anchors = "on"
+    // 生成 zola.toml：身份来自 site.json，主题名来自 theme.toml；Zola 顶层设置
+    // 有通用默认值，site.json 的 zola 对象可覆盖；extra 对象全部键原样透传到
+    // [extra]（嵌套对象与数组转成 TOML 内联形态，字符串里的 {base_url} 替换为
+    // 命令行基址）。
+    let zola_bool = |key: &str, fallback: bool| -> bool {
+        zola_value(&site, key)
+            .and_then(|value| value.as_bool())
+            .unwrap_or(fallback)
+    };
+    let zola_json_or = |key: &str, fallback: &str| -> String {
+        zola_value(&site, key)
+            .map(|value| toml_inline(&value, &base_url))
+            .unwrap_or_else(|| fallback.to_string())
+    };
+    let mut zola_toml = String::new();
+    zola_toml.push_str(&format!("base_url = {}\n", jkey(&base_url)));
+    zola_toml.push_str(&format!("title = {}\n", jkey(&title)));
+    zola_toml.push_str(&format!("description = {}\n", jkey(&description)));
+    zola_toml.push_str(&format!(
+        "default_language = {}\n",
+        jkey(&default_language)
+    ));
+    zola_toml.push_str(&format!("theme = {}\n", jkey(&theme_name)));
+    zola_toml.push_str(&format!("compile_sass = {}\n", zola_bool("compile_sass", false)));
+    zola_toml.push_str(&format!("minify_html = {}\n", zola_bool("minify_html", true)));
+    zola_toml.push_str(&format!(
+        "build_search_index = {}\n",
+        zola_bool("build_search_index", false)
+    ));
+    zola_toml.push_str(&format!(
+        "generate_feeds = {}\n",
+        zola_bool("generate_feeds", true)
+    ));
+    zola_toml.push_str(&format!(
+        "feed_filenames = {}\n",
+        zola_json_or("feed_filenames", "[\"feed.xml\"]")
+    ));
+    zola_toml.push_str(&format!(
+        "feed_limit = {}\n",
+        zola_json_or("feed_limit", "20")
+    ));
+    zola_toml.push_str(&format!(
+        "generate_sitemap = {}\n",
+        zola_bool("generate_sitemap", true)
+    ));
+    zola_toml.push_str(&format!(
+        "generate_robots_txt = {}\n",
+        zola_bool("generate_robots_txt", true)
+    ));
+    if let Some(value) = zola_value(&site, "hard_link_static") {
+        zola_toml.push_str(&format!(
+            "hard_link_static = {}\n",
+            toml_inline(&value, &base_url)
+        ));
+    }
+    zola_toml.push_str(&format!(
+        "skip_content_templating = {}\n",
+        zola_json_or("skip_content_templating", "[\"**/*.md\"]")
+    ));
 
-[markdown]
-smart_punctuation = false
-bottom_footnotes = true
-lazy_async_image = false
-github_alerts = true
-insert_anchor_links = "right"
-external_links_target_blank = true
-external_links_no_referrer = true
-external_links_external = false
-
-[markdown.highlighting]
-style = "inline"
-light_theme = "github-light"
-dark_theme = "github-dark"
-error_on_missing_language = false
-data_attr_position = "pre"
-add_color_scheme = false
-
-[link_checker]
-internal_level = "error"
-
-[extra]
-site_title = "给我自由——一部 BSD 的历史"
-show_site_title = true
-logo = "logo.svg"
-logo_dark = ""
-logo_alt = "《给我自由——一部 BSD 的历史》"
-logo_link = "/"
-logo_width = 28
-logo_height = 28
-favicon = "favicon.ico"
-og_image = ""
-og_locale = "zh_CN"
-feed_url = {feed}
-sidebar_offset = "nav"
-nav_title_fit = "content"
-
-nav = [
-  {{ text = "GitHub", link = "https://github.com/FreeBSD-Ask/librebsd" }}
-]
-social_links = [
-  {{ icon = "rss", link = "/feed.rss", label = "RSS" }},
-  {{ icon = "github", link = "https://github.com/FreeBSD-Ask/librebsd", label = "GitHub" }}
-]
-edit_link_pattern = "https://github.com/FreeBSD-Ask/librebsd/edit/main/:path"
-pagefind = true
-"#,
-        base = jkey(&base_url),
-        feed = jkey(&format!("{base_url}/feed.rss")),
+    let slugify_over = zola_value(&site, "slugify");
+    emit_cfg_table(
+        &mut zola_toml,
+        "slugify",
+        &slugify_over,
+        &[
+            ("paths", "\"safe\""),
+            ("taxonomies", "\"on\""),
+            ("anchors", "\"on\""),
+        ],
+        &base_url,
     );
+    let markdown_over = zola_value(&site, "markdown");
+    emit_cfg_table(
+        &mut zola_toml,
+        "markdown",
+        &markdown_over,
+        &[
+            ("smart_punctuation", "false"),
+            ("bottom_footnotes", "true"),
+            ("lazy_async_image", "false"),
+            ("github_alerts", "true"),
+            ("insert_anchor_links", "\"right\""),
+            ("external_links_target_blank", "true"),
+            ("external_links_no_referrer", "true"),
+            ("external_links_external", "false"),
+        ],
+        &base_url,
+    );
+    let highlighting_over = cfg_object_value(&markdown_over, "highlighting");
+    emit_cfg_table(
+        &mut zola_toml,
+        "markdown.highlighting",
+        &highlighting_over,
+        &[
+            ("style", "\"inline\""),
+            ("light_theme", "\"github-light\""),
+            ("dark_theme", "\"github-dark\""),
+            ("error_on_missing_language", "false"),
+            ("data_attr_position", "\"pre\""),
+            ("add_color_scheme", "false"),
+        ],
+        &base_url,
+    );
+    let link_checker_over = zola_value(&site, "link_checker");
+    emit_cfg_table(
+        &mut zola_toml,
+        "link_checker",
+        &link_checker_over,
+        &[("internal_level", "\"error\"")],
+        &base_url,
+    );
+    if let Some(search_over) = zola_value(&site, "search") {
+        emit_cfg_table(
+            &mut zola_toml,
+            "search",
+            &Some(search_over),
+            &[],
+            &base_url,
+        );
+    }
+
+    zola_toml.push_str("\n[extra]\n");
+    if let Some(extra_value) = site_map.get("extra") {
+        let Some(extra_map) = extra_value.as_object() else {
+            return fail("站点配置 extra 必须是对象");
+        };
+        for (key, item) in extra_map.iter() {
+            zola_toml.push_str(&format!(
+                "{} = {}\n",
+                toml_key(key),
+                toml_inline(item, &base_url)
+            ));
+        }
+    }
     write_file(&out.join("zola.toml"), &zola_toml)?;
     write_file(&out.join("build.sh"), &build_script)?;
     let pagefind_config = theme.join("pagefind.yml");
@@ -834,7 +1214,13 @@ pagefind = true
     for vol in &selected {
         let src = scan_volume(vol, &outline_root, &vol_dir_by_no)?;
         let v_seg = format!("v{}", pad2(vol.no));
-        let vol_title = format!("第 {} 卷 {}", vol.no, plain_title(&vol.title));
+        let vol_title = fill_template(
+            &volume_heading,
+            &[
+                ("{no}", format!("{}", vol.no)),
+                ("{title}", plain_title(&vol.title)),
+            ],
+        );
         let ch_count = vol.chs.len() as u64;
         let sec_count: u64 = vol.chs.iter().map(|c| c.secs.len() as u64).sum();
         let sub_count: u64 = vol
@@ -862,18 +1248,29 @@ pagefind = true
         if !vol.posnotes.is_empty() {
             vol_body.push(String::new());
         }
-        vol_body.push(format!(
-            "本卷共 {ch_count} 章／{sec_count} 节／{sub_count} 小节。"
+        vol_body.push(fill_template(
+            &volume_summary,
+            &[
+                ("{ch_count}", format!("{ch_count}")),
+                ("{sec_count}", format!("{sec_count}")),
+                ("{sub_count}", format!("{sub_count}")),
+            ],
         ));
         vol_body.push(String::new());
-        vol_body.push("## 章目".to_string());
+        vol_body.push(format!("## {chapter_index_heading}"));
         vol_body.push(String::new());
 
         let mut vol_chapter_items: Vec<J> = Vec::new();
         let mut vol_keys: Vec<J> = vec![J::Str(v_seg.clone())];
         for ch in &vol.chs {
             let c_seg = format!("{v_seg}/c{}", pad2(ch.no));
-            let ch_title = format!("第 {} 章 {}", ch.no, plain_title(&ch.title));
+            let ch_title = fill_template(
+                &chapter_heading,
+                &[
+                    ("{no}", format!("{}", ch.no)),
+                    ("{title}", plain_title(&ch.title)),
+                ],
+            );
             vol_body.push(format!(
                 "### [{}](@/{c_seg}/_index.md) {{#vol-{}-ch-{}}}",
                 escape_md_inline(&ch_title),
@@ -913,8 +1310,15 @@ pagefind = true
         let vol_index_text = format!(
             "+++\ntitle = {}\ndescription = {}\nweight = {}\nsort_by = \"weight\"\n[extra]\nnav_key = {}\nedit_path = {}\n+++\n\n{}\n",
             jkey(&vol_title),
-            jkey(&format!(
-                "《给我自由——一部 BSD 的历史》{vol_title}，共 {ch_count} 章／{sec_count} 节／{sub_count} 小节。"
+            jkey(&fill_template(
+                &volume_description,
+                &[
+                    ("{title}", title.clone()),
+                    ("{vol_title}", vol_title.clone()),
+                    ("{ch_count}", format!("{ch_count}")),
+                    ("{sec_count}", format!("{sec_count}")),
+                    ("{sub_count}", format!("{sub_count}")),
+                ],
             )),
             vol.no,
             jkey(&v_seg),
@@ -943,7 +1347,13 @@ pagefind = true
                 anyhow::bail!("缺少章源 V{} C{}", vol.no, ch.no);
             };
             let c_seg = format!("{v_seg}/c{}", pad2(ch.no));
-            let ch_title = format!("第 {} 章 {}", ch.no, plain_title(&ch.title));
+            let ch_title = fill_template(
+                &chapter_heading,
+                &[
+                    ("{no}", format!("{}", ch.no)),
+                    ("{title}", plain_title(&ch.title)),
+                ],
+            );
             let ch_sub_count: u64 = ch.secs.iter().map(|s| s.subs.len() as u64).sum();
             let mut ch_body: Vec<String> = vec![
                 format!(
@@ -956,14 +1366,14 @@ pagefind = true
             ];
             let mut ch_toc_items: Vec<J> = vec![
                 J::Obj(vec![
-                    ("title".into(), J::Str("本卷目录".into())),
+                    ("title".into(), J::Str(volume_toc_label.clone())),
                     ("path".into(), J::Str(format!("@/{v_seg}/_index.md"))),
                     ("key".into(), J::Str(v_seg.clone())),
                     ("keys".into(), J::Arr(vec![J::Str(v_seg.clone())])),
                     ("children".into(), J::Arr(vec![])),
                 ]),
                 J::Obj(vec![
-                    ("title".into(), J::Str("本章目录".into())),
+                    ("title".into(), J::Str(chapter_toc_label.clone())),
                     ("path".into(), J::Str(format!("@/{c_seg}/_index.md"))),
                     ("key".into(), J::Str(c_seg.clone())),
                     ("keys".into(), J::Arr(vec![J::Str(c_seg.clone())])),
@@ -1030,9 +1440,13 @@ pagefind = true
             let ch_index_text = format!(
                 "+++\ntitle = {}\ndescription = {}\nweight = {}\nsort_by = \"weight\"\n[extra]\nnav_key = {}\n+++\n\n{}\n",
                 jkey(&ch_title),
-                jkey(&format!(
-                    "{ch_title}，共 {} 节／{ch_sub_count} 小节。",
-                    ch.secs.len()
+                jkey(&fill_template(
+                    &chapter_description,
+                    &[
+                        ("{chapter_title}", ch_title.clone()),
+                        ("{sec_count}", format!("{}", ch.secs.len())),
+                        ("{sub_count}", format!("{ch_sub_count}")),
+                    ],
                 )),
                 ch.no,
                 jkey(&c_seg),
@@ -1129,17 +1543,22 @@ pagefind = true
         root_keys.push(J::Str(v_seg));
     }
 
-    let home_title = "给我自由——一部 BSD 的历史";
-    let home_body = format!(
-        "# {home_title}\n\n《给我自由——一部 BSD 的历史》的卷章节目录与小节正文。全书现为 **{} 卷／{total_chs} 章／{total_secs} 节／{total_subs} 小节**；站点由卷册大纲的树件直接生成，按卷、章、小节三级浏览。\n\n- 卷页：卷导言、卷级定位注与本卷全部章／节／小节目录\n- 章页：节标题（保留装配页锚点，如 `#vol-1-ch-1-sec-1-1`）与小节链接\n- 小节页：树件正文原样呈现，页脚可直达 GitHub 源文件\n\n## 卷目\n\n| 卷 | 章 | 节 | 小节 |\n| :-- | :--: | :--: | :--: |\n{}\n",
-        selected.len(),
-        volume_rows.join("\n")
+    let home_body = fill_template(
+        &home_body_template,
+        &[
+            ("{title}", title.clone()),
+            ("{vol_count}", format!("{}", selected.len())),
+            ("{ch_count}", format!("{total_chs}")),
+            ("{sec_count}", format!("{total_secs}")),
+            ("{sub_count}", format!("{total_subs}")),
+            ("{volume_rows}", volume_rows.join("\n")),
+        ],
     );
     write_file(
         &out.join("content").join("_index.md"),
         &format!(
             "+++\ntitle = {}\nsort_by = \"weight\"\n[extra]\nnav_key = \"_index\"\n+++\n\n{}\n",
-            jkey(home_title),
+            jkey(&title),
             home_body.trim_end()
         ),
     )?;
@@ -1148,7 +1567,7 @@ pagefind = true
         &J::Obj(vec![(
             "groups".into(),
             J::Arr(vec![J::Obj(vec![
-                ("title".into(), J::Str("卷目".into())),
+                ("title".into(), J::Str(root_toc_label.clone())),
                 ("keys".into(), J::Arr(root_keys)),
                 ("items".into(), J::Arr(root_items)),
             ])]),

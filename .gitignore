@@ -74,6 +74,9 @@ cnki*
 !05-卷册大纲/目录/data/catalog.schema.json
 !05-卷册大纲/目录/data/domains-skeleton.json
 !05-卷册大纲/目录/data/ui-strings.json
+# Zola 目录站站点配置例外（2026-12-20）：`dbtool build-zola` 的标题、主题选项、
+# Zola 顶层设置与站内文案模板都来自该件；不入库则全新克隆无法生成站点。绕开全局 `*.json` 规则。
+!05-卷册大纲/目录/zola/site.json
 # 标准化树／旧树根级四件入库豁免（2026-10-21 立；2026-10-23 旧树改名同步）：
 # SUMMARY.md／chapter_keywords.json／theme_index.json／前后差异细粒度比较表-20261021.md
 # 须随所在树一并入库；JSON 需绕开全局 *.json 规则。入库状态由 audit_mirror_ingest.py（第二十五件）校验。

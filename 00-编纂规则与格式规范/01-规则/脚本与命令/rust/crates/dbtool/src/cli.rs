@@ -806,9 +806,9 @@ enum Cmd {
         #[arg(allow_hyphen_values = true, num_args = 0..)]
         args: Vec<String>,
     },
-    /// 把卷册大纲转换为 Zola 站点内容（替代 05-卷册大纲/目录/zola/build.ts；--out／--theme／--base-url／--limit-vol）
+    /// 把卷册大纲转换为 Zola 站点内容（替代 05-卷册大纲/目录/zola/build.ts；--out／--theme／--base-url／--site-config／--limit-vol）
     BuildZola {
-        /// 参数（原样透传：--out <目录>／--theme <主题目录>／--base-url <URL>／--limit-vol N）
+        /// 参数（原样透传：--out <目录>／--theme <主题目录>／--base-url <URL>／--site-config <站点配置 JSON>／--limit-vol N）
         #[arg(allow_hyphen_values = true, num_args = 0..)]
         args: Vec<String>,
     },

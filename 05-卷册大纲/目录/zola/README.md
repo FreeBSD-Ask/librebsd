@@ -8,9 +8,30 @@
 
 - `05-卷册大纲/目录/data/outline.txt`：显示真值，提供卷／章／节／小节四级题名、卷导言、节注与卷级定位注。
 - `05-卷册大纲/第NN卷-…/第M章-…/A.B-…/`：卷树，一个小节一个 Markdown 文件，正文原样进入站点。
-- `05-卷册大纲/目录/assets/`：站点图标（`logo.svg`、`favicon.ico`、`apple-touch-icon.png`）。
+- `05-卷册大纲/目录/assets/`：站点图标（`logo.svg`、`favicon.ico`、`apple-touch-icon.png`）；复制哪些文件由站点配置的 `site_assets` 决定。
+- `05-卷册大纲/目录/zola/site.json`：站点配置（标题、描述、默认语言、主题选项、Zola 顶层设置、站内文案模板与站点资源文件名）。生成器里不再硬编码书名、图标名、主题名与站内文案。
 
 `outline.txt` 与卷树必须一一对应；缺文件、节号重复或题名对不上时生成器直接报错退出，不产出半成品。
+
+## 站点配置（`zola/site.json`）
+
+```json
+{
+  "title": "站点标题",
+  "description": "站点描述",
+  "default_language": "zh-CN",
+  "site_assets": ["logo.svg", "favicon.ico", "apple-touch-icon.png"],
+  "extra": { "site_title": "…", "logo": "logo.svg", "nav": [], "social_links": [] },
+  "zola": { "minify_html": true, "feed_limit": 20, "markdown": { "highlighting": { "light_theme": "github-light" } } },
+  "content": { "volume_heading": "第 {no} 卷 {title}", "home_body": "…" }
+}
+```
+
+- 顶层 `title`、`description`、`default_language` 写入生成 `zola.toml`；`theme` 名从 `--theme` 的 `theme.toml` 顶层 `name` 读取，`themes/<name>/` 目录名随之同步。
+- `extra` 是主题选项表，全部键通用透传到生成站点 `zola.toml` 的 `[extra]`（支持嵌套对象与对象数组；字符串里的 `{base_url}` 会替换为命令行基址，例如 `feed_url`）。
+- `zola` 可选，覆盖生成器写出的 Zola 顶层默认值（`minify_html`、`feed_limit`、`feed_filenames`、`generate_sitemap`、`generate_robots_txt`、`skip_content_templating`、`slugify`、`markdown.highlighting`、`link_checker` 等；不支持的键直接报错）。
+- `content` 是站内文案模板：`volume_heading`、`chapter_heading`、`volume_summary`、`chapter_index_heading`、`volume_description`、`chapter_description`、`volume_toc_label`、`chapter_toc_label`、`root_toc_label` 与 `home_body`；占位符如 `{no}`、`{title}`、`{vol_title}`、`{chapter_title}`、`{ch_count}`、`{sec_count}`、`{sub_count}`、`{vol_count}`、`{volume_rows}` 由生成器代入。
+- `site_assets` 列出从 `目录/assets/` 复制到生成站点 `static/` 的文件名（只接受单段文件名，拒绝目录分隔符）。
 
 ## 生成
 
@@ -20,7 +41,8 @@ cd 05-卷册大纲/目录/zola
 "../../../00-编纂规则与格式规范/01-规则/脚本与命令/rust/target/release/dbtool" build-zola \
   --out ../../../_tmp/zola-site \
   --theme ../../../zola-vitepress-theme \
-  --base-url https://docs.bsdcn.org/librebsd
+  --base-url https://docs.bsdcn.org/librebsd \
+  --site-config site.json
 ```
 
 构建前用主题仓库的统一脚本装一次 Pagefind（官方 Rust 扩展版二进制，不经
@@ -37,23 +59,24 @@ sh build.sh
 参数：
 
 - `--out`：输出目录，必须为空或可安全重建；脚本会拒绝把仓库根、`05-卷册大纲/` 或 `目录/` 当输出目录。
-- `--theme`：zola-vitepress-theme 的仓库路径。CI 检出到 `theme/`，本地指向工作副本。
+- `--theme`：zola-vitepress-theme 的仓库路径。CI 检出到 `theme/`，本地指向工作副本；生成器读取其 `theme.toml` 顶层 `name` 并只复制运行期需要的 `templates/`、`sass/`、`static/` 与主题声明文件到 `themes/<name>/`。
 - `--base-url`：站点绝对地址，不带末尾斜杠；项目页必须包含 `/librebsd`。
+- `--site-config`：站点配置 JSON；缺省时读 `05-卷册大纲/目录/zola/site.json`。
 - `--limit-vol N`：只生成前 N 卷，供本地试构建，不作为部署产物。
 
 生成器写出以下内容：
 
-- `content/_index.md`：首页，含全书指标与 75 卷卷目表。
+- `content/_index.md`：首页，含全书指标与卷目表。
 - `content/vNN/_index.md`：卷页，含卷导言、定位注与章目。
 - `content/vNN/cMM/_index.md`：章页，含节标题锚点与小节链接。
 - `content/vNN/cMM/A-B-C.md`：小节页，正文取自卷树同名文件。
-- `toc.json`：首页与根侧栏（75 卷）。
+- `toc.json`：首页与根侧栏（全部卷）。
 - `toc.doc.vNN.json`：卷页侧栏（章目）。
 - `toc.doc.vNN.cMM.json`：章页与小节页侧栏数据（本章树）。
-- `zola.toml`、`build.sh`、`pagefind.yml`、`static/` 图标、`themes/zola-vitepress-theme/` 主题运行期副本。
+- `zola.toml`、`build.sh`、`pagefind.yml`、`static/` 图标、`themes/<主题名>/` 主题运行期文件。
 
 `build.sh` 是主题仓库 `scripts/build-site.sh` 的逐字节副本；侧栏顶边与顶栏长标题
-由主题选项 `sidebar_offset = "nav"` 与 `nav_title_fit = "content"` 控制，生成器不再
+由站点配置 `extra` 里的 `sidebar_offset` 与 `nav_title_fit` 控制，生成器不再
 输出站点级 CSS 覆盖，首页卷目表沿用主题的 Markdown 表格样式。
 
 ## 构建
