@@ -11,3 +11,5 @@ V69.1.7.1	corpus_gap	11605	CL-RM-502489	official_doc	primary	D2	supp-V69-b005	su
 V69.1.7.1	corpus_gap	11605	CL-RM-502490	official_doc	primary	D2	supp-V69-b005	supplemented	ref11605#2｜introduction 章自述含简史、目标与开发模式。
 V69.1.7.2	corpus_gap	11605	CL-RM-502497	official_doc	primary	D2	supp-V69-b006	supplemented	ref11605#url｜无资格流程，任何人可提交代码、文档、设计。
 V69.1.7.2	corpus_gap	11605	CL-RM-502498	official_doc	primary	D2	supp-V69-b006	supplemented	ref11605#2｜改动经 submit 邮件列表，unified diff 最有用。
+V69.1.5.1	corpus_gap	1993	CL-RM-502512	official_doc	primary	D2	supp-V69-b007	supplemented	ref1993#url｜Guide 自述讲安装、配置、子系统管理。
+V69.1.5.1	corpus_gap	1993	CL-RM-502513	official_doc	primary	D2	supp-V69-b007	supplemented	ref1993#2｜手册页详尽但技术化，新系统先读 afterboot(8)。
