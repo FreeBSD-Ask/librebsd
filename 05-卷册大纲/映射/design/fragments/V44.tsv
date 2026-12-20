@@ -126,7 +126,7 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 44	3	3.6	3.6.5	代码与数据的分区	skeleton	
 44	3	3.7	3.7.1	栈保护的来源项目	filled	
 44	3	3.7	3.7.2	栈布局的重排原理	filled	
-44	3	3.7	3.7.3	内核层的同款保护	skeleton	
+44	3	3.7	3.7.3	内核层的同款保护	filled	
 44	3	3.7	3.7.4	静态边界检查器的加入	filled	
 44	3	3.7	3.7.5	检查器的实际产出	skeleton	
 44	3	3.8	3.8.1	硬件覆盖的滞后现象	skeleton	
