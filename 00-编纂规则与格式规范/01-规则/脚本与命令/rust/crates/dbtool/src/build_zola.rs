@@ -611,6 +611,24 @@ fn is_safe_content_glob(text: &str) -> bool {
             .all(|c| c.is_ascii_alphanumeric() || matches!(c, '*' | '?' | '.' | '/' | '_' | '-'))
 }
 
+fn has_control_char(text: &str) -> bool {
+    text.chars().any(|c| {
+        let cp = c as u32;
+        cp < 0x20 || (0x7f..=0x9f).contains(&cp)
+    })
+}
+
+fn json_has_control(value: &serde_json::Value) -> bool {
+    match value {
+        serde_json::Value::String(text) => has_control_char(text),
+        serde_json::Value::Array(items) => items.iter().any(json_has_control),
+        serde_json::Value::Object(map) => map
+            .iter()
+            .any(|(key, item)| key.is_empty() || has_control_char(key) || json_has_control(item)),
+        _ => false,
+    }
+}
+
 /// 把字符串中的全部 `{base_url}` 换成命令行给定的站点基址。
 fn replace_all_text(text: &str, needle: &str, replacement: &str) -> String {
     let mut out = String::new();
@@ -918,6 +936,9 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8> {
         ));
     };
     if let Some(value) = site_map.get("zola") {
+        if json_has_control(value) {
+            return fail("站点配置 zola 不能包含控制字符或空键名");
+        }
         let Some(table) = value.as_object() else {
             return fail("站点配置 zola 必须是对象");
         };
@@ -1068,12 +1089,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8> {
             let Some(name) = item.as_str() else {
                 return fail("站点配置 site_assets 的每一项必须是字符串");
             };
-            if name.is_empty()
-                || name == "."
-                || name == ".."
-                || name.contains('/')
-                || name.contains('\\')
-            {
+            if !is_safe_feed_file_name(name) {
                 return fail(&format!("站点配置 site_assets 含不安全文件名：{name}"));
             }
             let p = catalog.join("assets").join(name);
@@ -1207,6 +1223,9 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8> {
 
     zola_toml.push_str("\n[extra]\n");
     if let Some(extra_value) = site_map.get("extra") {
+        if json_has_control(extra_value) {
+            return fail("站点配置 extra 不能包含控制字符或空键名");
+        }
         let Some(extra_map) = extra_value.as_object() else {
             return fail("站点配置 extra 必须是对象");
         };
