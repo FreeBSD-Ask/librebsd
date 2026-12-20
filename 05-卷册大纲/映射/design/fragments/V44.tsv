@@ -121,8 +121,8 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 44	3	3.5	3.5.5	撤资后的替代来源	filled	
 44	3	3.6	3.6.1	执行位分离的首批平台	filled	
 44	3	3.6	3.6.2	i386 的跟进时点	skeleton	
-44	3	3.6	3.6.3	默认强制的收紧节点	skeleton	
-44	3	3.6	3.6.4	GOT 与 PLT 的只读化	skeleton	
+44	3	3.6	3.6.3	默认强制的收紧节点	filled	
+44	3	3.6	3.6.4	GOT 与 PLT 的只读化	filled	
 44	3	3.6	3.6.5	代码与数据的分区	skeleton	
 44	3	3.7	3.7.1	栈保护的来源项目	filled	
 44	3	3.7	3.7.2	栈布局的重排原理	filled	
