@@ -73,3 +73,6 @@ V40.2.6.3	corpus_gap		CL-RM-502174	mailing_list	primary	ROW_MINE	008-9-fill-f070
 V40.2.6.4	corpus_gap	1586	CL-RM-502260	academic_work	primary	D1	008-9-fill-f071	supplemented	回应措辞：澄清目标非辩解（ref1586#0；tech-kern 113375/113391/113342/113380/120047/124897 复用 EV-RM）
 V40.2.6.5	corpus_gap	2788	CL-RM-502261	academic_work	primary	D1	008-9-fill-f071	supplemented	收益代价折算：硬件与人手（志愿者）、数量不等于质量；ports 11→71、作者 29→254（ref2788#47/#48/#54）
 V40.2.7.6	corpus_gap	1586	CL-RM-502262	academic_work	primary	D1	008-9-fill-f071	supplemented	互取习惯：from openbsd 426／from freebsd 377；OpenBSD 1704／FreeBSD 325（去重口径，ref1586#53）
+V40.2.8.1	corpus_gap	1586	CL-RM-502299	academic_work	primary	D1	008-9-fill-f072	supplemented	家族位置：4.3BSD 经 Net/2 与 386BSD；1993-03-21 建仓、1994-1995 Lite 整合（ref1586#51）
+V40.2.8.3	corpus_gap	1586;11766	CL-RM-502300	academic_work	primary	D1	008-9-fill-f072	supplemented	母体角色：Rhapsody／FTOS 为衍生系统（ref1586#53）；pkgsrc 跨 OS 移植 Solaris 1999-03／Linux 1999-06／Darwin 2001-10（ref11766#url）
+V40.2.8.4	corpus_gap	1888;2792	CL-RM-502301	academic_work	primary	D1	008-9-fill-f072	supplemented	双重引用：DMFS 2000 以 NetBSD 为平台（ref1888#0）、rump 2009 复用内核文件系统（ref2792#url）；两条款许可 2008（复用 EV-RM-010862）
