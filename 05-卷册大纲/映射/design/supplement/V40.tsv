@@ -88,3 +88,6 @@ V40.3.1.3	corpus_gap		CL-RM-502396	mailing_list	primary	ROW_MINE	008-9-fill-f075
 V40.3.1.4	corpus_gap	11196	CL-RM-502412	official_doc	primary	D2	008-9-fill-f076	supplemented	2.0 目标条目：原生线程与 SMP 为长期目标并达成；Kernel 节前六条中五项并发（ref11196#url）
 V40.3.1.5	corpus_gap	11147	CL-RM-502413	official_doc	primary	D2	008-9-fill-f076	supplemented	竞争压力：Linux 2.0 1996-06 含 SMP（ref11147）、FreeBSD 5.0 细粒度锁（ref10296）、SMPng 整合（121447）
 V40.3.1.6	corpus_gap	11196;4207	CL-RM-502414	official_doc	primary	D2	008-9-fill-f076	supplemented	公告核对：2.0 为 54 架构／17 machine／17 CPU 家族，1.6 为 52／17／11，CPU 家族计数存疑（ref11196#url／ref4207#0）
+V40.3.2.1	corpus_gap		CL-RM-502432	mailing_list	primary	ROW_MINE	008-9-fill-f077	supplemented	锁拆分次序：228465 大锁内自旋锁无实际竞争、227958 pool 锁序冲突返工；2002-03 mutex 改造 30 条
+V40.3.2.2	corpus_gap		CL-RM-502433	mailing_list	primary	ROW_MINE	008-9-fill-f077	supplemented	驱动 MP 化参差：228388 有的磁盘驱动已 SMP-safe 有的没有；2002-2005 MP-safe 去重提交 15 条、触及驱动 3 条
+V40.3.2.4	corpus_gap		CL-RM-502434	mailing_list	primary	ROW_MINE	008-9-fill-f077	supplemented	多核引导平台差异：128020 双处理器 PICMG 板跑通 i386mp 分支；sparc／alpha／i386／macppc／sparc64 启动代码年份不一
