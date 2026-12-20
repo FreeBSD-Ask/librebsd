@@ -592,6 +592,25 @@ fn toml_key(key: &str) -> String {
     }
 }
 
+fn is_safe_feed_file_name(text: &str) -> bool {
+    !text.is_empty()
+        && !text.starts_with('.')
+        && text
+            .chars()
+            .all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '-' || c == '.')
+}
+
+fn is_safe_content_glob(text: &str) -> bool {
+    !text.is_empty()
+        && !text.starts_with('/')
+        && !text.starts_with('\\')
+        && !text.contains("..")
+        && !text.contains(':')
+        && text
+            .chars()
+            .all(|c| c.is_ascii_alphanumeric() || matches!(c, '*' | '?' | '.' | '/' | '_' | '-'))
+}
+
 /// 把字符串中的全部 `{base_url}` 换成命令行给定的站点基址。
 fn replace_all_text(text: &str, needle: &str, replacement: &str) -> String {
     let mut out = String::new();
@@ -709,8 +728,20 @@ fn emit_cfg_table(
 
 // ── 主题运行期文件复制与主题名 ──────────────────────────────────────────
 
-/// 复制主题运行期需要的目录（只复制普通文件与目录，跳过符号链接）。
+/// 复制主题运行期需要的目录（只复制普通文件与目录，跳过符号链接，按规范化
+/// 已访问目录集合防重解析环）。
 fn copy_dir_safe(src: &Path, dest: &Path) -> Result<()> {
+    let root = fs::canonicalize(src)?;
+    let mut visited: Vec<PathBuf> = vec![root.clone()];
+    copy_dir_safe_walk(&root, dest, &root, &mut visited)
+}
+
+fn copy_dir_safe_walk(
+    src: &Path,
+    dest: &Path,
+    root: &Path,
+    visited: &mut Vec<PathBuf>,
+) -> Result<()> {
     fs::create_dir_all(dest)?;
     for entry in fs::read_dir(src)?.flatten() {
         let name = entry.file_name().to_string_lossy().to_string();
@@ -721,9 +752,18 @@ fn copy_dir_safe(src: &Path, dest: &Path) -> Result<()> {
             continue;
         }
         if metadata.is_dir() {
-            copy_dir_safe(&s, &d)?;
+            let real = fs::canonicalize(&s)?;
+            if !real.starts_with(root) || visited.contains(&real) {
+                continue;
+            }
+            visited.push(real.clone());
+            copy_dir_safe_walk(&real, &d, root, visited)?;
         } else if metadata.is_file() {
-            fs::copy(&s, &d)?;
+            let real = fs::canonicalize(&s)?;
+            if !real.starts_with(root) {
+                continue;
+            }
+            fs::copy(&real, &d)?;
         }
     }
     Ok(())
@@ -922,8 +962,18 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8> {
                         return fail(&format!("zola.{key} 必须是字符串数组"));
                     };
                     for entry in items {
-                        if entry.as_str().is_none() {
+                        let Some(text) = entry.as_str() else {
                             return fail(&format!("zola.{key} 的每一项必须是字符串"));
+                        };
+                        let safe = if key.as_str() == "feed_filenames" {
+                            is_safe_feed_file_name(text)
+                        } else {
+                            is_safe_content_glob(text)
+                        };
+                        if !safe {
+                            return fail(&format!(
+                                "zola.{key} 含不安全的路径形态：{text}"
+                            ));
                         }
                     }
                 } else if item.as_object().is_none() {
