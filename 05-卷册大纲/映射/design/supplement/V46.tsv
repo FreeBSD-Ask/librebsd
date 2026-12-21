@@ -94,3 +94,4 @@ V46.4.4.3	corpus_gap	12562	CL-RM-502569	official_doc	primary	D2	supp-V46-b069	su
 V46.1.7.3	corpus_gap	12562	CL-RM-502582	official_doc	primary	D2	supp-V46-b070	supplemented	联网逐字取证；3 块（均锚 ref12562）；题面微调（原“名单与地图估算”中的地图页已 404，改按黑客松页可证事实）
 V46.5.1.1	corpus_gap	12571	CL-RM-502602	official_doc	primary	D2	supp-V46-b071	supplemented	联网逐字取证；3 块（锚 ref12571#url、ref12572#url×2）；新登记 ref12571 OpenBSD 7.9 发行页、ref12572 7.9 发行公告；题面微调（公告正文实列构建者，原“作者群不逐一列名”不成立）
 V46.1.4.2	corpus_gap	12573	CL-RM-502606	magazine-article	secondary_authoritative	D2	supp-V46-b072	supplemented	联网逐字取证；3 块（锚 ref12573#url×2、ref12574#url）；新登记 ref12573 InfoWorld、ref12574 Wired；题面订正（无 SELinux 成熟度一说，改为官方世界局势说与言论说并存）
+V46.3.3.4	corpus_gap	12575	CL-RM-502609	mailing_list	primary	D2	supp-V46-b073	supplemented	联网逐字取证；3 块（锚 ref12575#url×2、ref12576#url）；新登记 ref12575 freebsd-hackers 线程、ref12576 tech-net 移植帖；题面微调（改队列头→自带队列宏）
