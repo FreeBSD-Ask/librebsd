@@ -18,6 +18,7 @@ use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
 use crate::duck;
+use crate::judge::tbl;
 
 pub const RECON_VER: &str = "claimaudit-0.3.0-recon-v1";
 
@@ -124,8 +125,8 @@ pub fn run(cfg: &ReconCfg) -> Result<()> {
 
     if !cfg.apply {
         eprintln!(
-            "[recon] dry-run；加 --apply 写 source_reconciliation_g{}",
-            cfg.table_suffix
+            "[recon] dry-run；加 --apply 写 {}",
+            tbl("source_reconciliation", &cfg.table_suffix)
         );
         return Ok(());
     }
@@ -156,12 +157,12 @@ SELECT s.claim_id, ce.evidence_id, e.source_id,
        coalesce(rs.source_table,'') AS source_table,
        coalesce(rs.text_hash,'') AS expected_hash,
        length(coalesce(e.quote,'')) AS quote_len
-FROM slot_assignment_g{grp} s
+FROM {slot} s
 JOIN hc.claim_evidence ce ON ce.claim_id = s.claim_id
 JOIN hc.evidence e ON e.evidence_id = ce.evidence_id
 LEFT JOIN hc.raw_source rs ON rs.source_id = e.source_id
 "#,
-        grp = cfg.table_suffix
+        slot = tbl("slot_assignment", &cfg.table_suffix)
     );
     let script = format!(
         "ATTACH {claim} AS hc (READ_ONLY);\n{sql}",
@@ -230,7 +231,7 @@ ATTACH {src} AS r (READ_ONLY);
 CREATE TEMP TABLE ri AS
   SELECT s.claim_id, ce.evidence_id, rs.local_pk AS pk, e.quote AS quote,
          rs.text_hash AS expected_hash
-  FROM slot_assignment_g{grp} s
+  FROM {slot} s
   JOIN hc.claim_evidence ce ON ce.claim_id = s.claim_id
   JOIN hc.evidence e ON e.evidence_id = ce.evidence_id
   JOIN hc.raw_source rs ON rs.source_id = e.source_id
@@ -244,7 +245,7 @@ FROM ri JOIN r.{t} r_ ON r_.{pk}::VARCHAR = ri.pk;
 "#,
         claim = duck::quote_literal(&cfg.claim_db.to_string_lossy()),
         src = duck::quote_literal(path),
-        grp = cfg.table_suffix,
+        slot = tbl("slot_assignment", &cfg.table_suffix),
         path = duck::quote_literal(path),
         table_lit = duck::quote_literal(table),
         col_lit = duck::quote_literal(text_col),
@@ -356,7 +357,7 @@ fn make_diff(
 }
 
 fn write_rows(cfg: &ReconCfg, diffs: &[Diff]) -> Result<()> {
-    let table = format!("source_reconciliation_g{}", cfg.table_suffix);
+    let table = tbl("source_reconciliation", &cfg.table_suffix);
     let ddl = format!(
         r#"
 CREATE TABLE IF NOT EXISTS "{table}" (
@@ -433,8 +434,8 @@ fn backfill_e(cfg: &ReconCfg, diffs: &[Diff]) -> Result<()> {
     if diffs.is_empty() {
         return Ok(());
     }
-    let table = format!("slot_assignment_g{}", cfg.table_suffix);
-    let recon_t = format!("source_reconciliation_g{}", cfg.table_suffix);
+    let table = tbl("slot_assignment", &cfg.table_suffix);
+    let recon_t = tbl("source_reconciliation", &cfg.table_suffix);
     let slurp = format!(
         r#"
 CREATE TEMP TABLE efix AS

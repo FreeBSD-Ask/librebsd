@@ -1,6 +1,6 @@
-008 v3.0 可追溯双射版公理化重算输出 (Alloy 6.2.0 / SAT4J / Java 25)
-generated_at: 2026-12-02（v3.0-traceable）
-domain: claim+疑库+05大纲骨架填充+子节改题+卷域划分（可追溯双射版）
+008 v3.2 可追溯双射版公理化重跑输出 (Alloy 6.2.0 / SAT4J / Java 25)
+generated_at: 2026-12-21（v3.2-wave2；模型未变，绑定 quality-rubric v2.2 与 Wave 2 20 组口径）
+domain: claim+疑库+05大纲骨架填充+子节改题+卷域划分（可追溯双射版；基座 008-0／Wave 2 008-1—008-20／收尾 008-99）
 
 axioms008.als  sha256=02c61151e3f80a43…  cmds=15 hold=7 viol=2 reachable=6 unreachable=0
 correspondence.als  sha256=b2002fa3d5bf3ec0…  cmds=11 hold=7 viol=0 reachable=4 unreachable=0
@@ -11,6 +11,7 @@ TOTAL cmds=30 hold=14 expected_violations=5 reachable=10 unreachable=1 MISMATCH=
 
 判定：v3.0 硬失败增 A<2；合格增 A>=4 与 P>=4；待补证据增 P<4 分支。
 对应：v3.0 取消“每小节至多一条”，改为 claim 侧单射、target 侧可多；新增容量界与多链接可达性见证。
-Lean：v1.2 基线 7 jobs success；v3.0 定义未移植（elan 缺失），待重装后补建。
+Lean：v3.0 lake build 7 jobs success；本批沿用，未重建。
+v3.2 口径：Wave 1 008-2—008-11 收尾；Wave 2 008-1—008-20 二十组；基座 008-0；收尾 008-99；FR-017 单评＋抽检；FR-031 分层验收（运行期门禁对象，不改变模型）。
 
 VERDICT: PASS

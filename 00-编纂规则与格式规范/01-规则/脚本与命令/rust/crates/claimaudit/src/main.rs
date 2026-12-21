@@ -38,11 +38,14 @@ enum Commands {
         #[arg(long = "out")]
         out: Option<PathBuf>,
     },
-    /// 落位判定（T301：六维五态精判）→ 写本组输出库 slot_assignment_g{N}
+    /// 落位判定（T301：六维五态精判）→ 写本组输出库 slot_assignment_{gN|w2gN}
     Judge {
-        /// 卷域组号（卷域划分.tsv 的 domain_group，2—11）
+        /// 卷域组号（缺省旧 domain_group 2—11；--wave2 时为 Wave 2 的 1—20）
         #[arg(long, default_value_t = 2)]
         group: u32,
+        /// Wave 2 模式：按 `卷域划分-wave2-20组.tsv` 的 `group_no=008-{N}` 取卷，缺省输出库/表后缀用 w2g
+        #[arg(long = "wave2")]
+        wave2: bool,
         /// 批次标签
         #[arg(long)]
         batch: Option<String>,
@@ -65,11 +68,14 @@ enum Commands {
         #[arg(long = "table-suffix")]
         table_suffix: Option<String>,
     },
-    /// 原始库哈希对账（T303）→ 写 source_reconciliation_g{N}
+    /// 原始库哈希对账（T303）→ 写 source_reconciliation_{gN|w2gN}
     Reconcile {
-        /// 卷域组号（2—11）
+        /// 卷域组号（缺省旧 2—11；--wave2 时为 Wave 2 的 1—20）
         #[arg(long, default_value_t = 2)]
         group: u32,
+        /// Wave 2 模式：缺省输出库/表后缀用 w2g
+        #[arg(long = "wave2")]
+        wave2: bool,
         #[arg(long)]
         batch: Option<String>,
         /// 本组输出库；缺省 04-现代研究文献/historical_claims_audit_g{N}.duckdb
@@ -137,6 +143,7 @@ fn run(cli: Cli) -> Result<()> {
         Commands::Targets { out } => cmd_targets(&root, out.as_deref(), cli.apply),
         Commands::Judge {
             group,
+            wave2,
             batch,
             limit,
             out_db,
@@ -154,13 +161,22 @@ fn run(cli: Cli) -> Result<()> {
                     .join("historical_claims.duckdb")
             });
             let out = out_db.map(|p| p.to_path_buf()).unwrap_or_else(|| {
-                root.join("04-现代研究文献")
-                    .join(format!("historical_claims_audit_g{group}.duckdb"))
+                root.join("04-现代研究文献").join(if wave2 {
+                    format!("historical_claims_audit_w2g{group}.duckdb")
+                } else {
+                    format!("historical_claims_audit_g{group}.duckdb")
+                })
             });
             let batch = batch.unwrap_or_else(|| format!("008-{group}-b001"));
+            let default_suffix = if wave2 {
+                format!("w2g{group}")
+            } else {
+                group.to_string()
+            };
             let cfg = judge::JudgeCfg {
                 root: root.clone(),
                 group,
+                wave2,
                 batch,
                 limit,
                 out_db: out,
@@ -168,12 +184,13 @@ fn run(cli: Cli) -> Result<()> {
                 claim_db: claim,
                 apply: cli.apply,
                 sample,
-                table_suffix: table_suffix.unwrap_or_else(|| group.to_string()),
+                table_suffix: table_suffix.unwrap_or(default_suffix),
             };
             judge::run(&cfg)
         }
         Commands::Reconcile {
             group,
+            wave2,
             batch,
             out_db,
             audit_db,
@@ -189,18 +206,26 @@ fn run(cli: Cli) -> Result<()> {
                     .join("historical_claims.duckdb")
             });
             let out = out_db.map(|p| p.to_path_buf()).unwrap_or_else(|| {
-                root.join("04-现代研究文献")
-                    .join(format!("historical_claims_audit_g{group}.duckdb"))
+                root.join("04-现代研究文献").join(if wave2 {
+                    format!("historical_claims_audit_w2g{group}.duckdb")
+                } else {
+                    format!("historical_claims_audit_g{group}.duckdb")
+                })
             });
             let batch = batch.unwrap_or_else(|| format!("008-{group}-recon-b001"));
             let _ = audit; // reconcile 只读 claim 库与组库
+            let default_suffix = if wave2 {
+                format!("w2g{group}")
+            } else {
+                group.to_string()
+            };
             let cfg = reconcile::ReconCfg {
                 group,
                 batch,
                 claim_db: claim,
                 out_db: out,
                 apply: cli.apply,
-                table_suffix: table_suffix.unwrap_or_else(|| group.to_string()),
+                table_suffix: table_suffix.unwrap_or(default_suffix),
             };
             reconcile::run(&cfg)
         }

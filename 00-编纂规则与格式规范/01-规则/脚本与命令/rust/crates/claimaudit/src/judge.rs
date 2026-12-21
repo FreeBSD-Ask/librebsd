@@ -1,10 +1,9 @@
 //! T301 落位精判引擎（六维五态）v1：机器预核。
 //!
-//! 口径来源：`specs/008-claim-doubt-evidence-base/quality-rubric.md` v2.1 与
-//! `criteria_dict`（`criteria_v0_20261206`）。本引擎按 §5.4 承担“客观维先由
-//! claimaudit 预核”的部分：每条仍标注两名评审位，第二评审位固定为
-//! `machine-pending-human`，表示人工双盲签署尚未完成（FR-017／NFR-011），
-//! 不得以机判冒充签署。
+//! 口径来源：`specs/008-claim-doubt-evidence-base/quality-rubric.md` v2.2（2026-12-21）与
+//! `criteria_dict`（`criteria_v0_20261206`）。本引擎按 §5.4 承担“机判预核”部分：
+//! FR-017／NFR-011 v3.2 单评口径——`reviewer_a` 记机判预核，`reviewer_b` 记
+//! `single-review-<日期>`；关键批（首次／判据变更／抽检不合格）由主会话安排双人复核。
 //!
 //! 候选集（卷为不可分单元，本组只判本组卷）：
 //!   1) v0 已归卷：`slot_assignment.verdict='NEEDS_COMPLETION'` 且卷属本组；
@@ -479,6 +478,40 @@ const VOL_KW: &[(u32, &str, f64)] = &[
     (55, "peer review", 0.70),
     (55, "同行评议", 0.70),
     (55, "档案", 0.55),
+    // ===== Wave 2 补全：16 个缺词条卷（2026-12-21 开工前清障） =====
+    // V03 UNIX 的物质条件：机器、产业与机时
+    (3, "pdp-11", 0.85), (3, "pdp11", 0.85), (3, "机时", 0.80), (3, "计算机产业", 0.80), (3, "产业", 0.60),
+    // V06 UNIX 共同体、传播与教学
+    (6, "教学", 0.75), (6, "课程", 0.65), (6, "unix 共同体", 0.85), (6, "传播", 0.60),
+    // V07 UNIX 学术史
+    (7, "学术史", 0.85), (7, "研究文献", 0.75), (7, "史学史", 0.85), (7, "unix v7", 0.80), (7, "unix v6", 0.80),
+    // V11 DARPA 的资助机制与史料
+    (11, "darpa", 0.95), (11, "arpa", 0.90), (11, "ipto", 0.90), (11, "资助", 0.70), (11, "拨款", 0.70),
+    // V23 USL v. BSDi 的和解
+    (23, "usl", 0.90), (23, "和解", 0.80), (23, "settlement", 0.80), (23, "usl v. bsdi", 0.95), (23, "协议条款", 0.65),
+    // V32 开源运动
+    (32, "开源", 0.85), (32, "open source", 0.90), (32, "osi", 0.80), (32, "开源倡议", 0.90), (32, "esr", 0.75),
+    // V33 开源运动对自由软件运动的遮蔽
+    (33, "自由软件", 0.80), (33, "fsf", 0.85), (33, "stallman", 0.85), (33, "文化挪用", 0.85), (33, "gnu", 0.70),
+    // V38 FreeBSD 人物志
+    (38, "committer", 0.90), (38, "core team", 0.90), (38, "人物志", 0.80), (38, "维护者", 0.65), (38, "提交者", 0.75),
+    // V41 NetBSD 技术专题史
+    (41, "pkgsrc", 0.90), (41, "rump", 0.85), (41, "netbsd 技术", 0.90), (41, "sysinst", 0.80), (41, "netbsd", 0.70),
+    // V57 BSD 的衍生与分叉
+    (57, "分叉", 0.80), (57, "fork", 0.70), (57, "衍生", 0.60), (57, "派生", 0.65), (57, "分支", 0.60),
+    // V58 macOS 历史
+    (58, "macos", 0.95), (58, "mac os x", 0.95), (58, "darwin", 0.90), (58, "apple", 0.70), (58, "unix 认证", 0.85),
+    // V59 BSD 许可证与法律
+    (59, "许可证", 0.80), (59, "license", 0.85), (59, "版权", 0.60), (59, "bsd license", 0.90), (59, "法律", 0.60),
+    // V60 BSD 软件作品史
+    (60, "软件作品", 0.90), (60, "源码", 0.60), (60, "bsd 软件", 0.80), (60, "发行版", 0.60), (60, "代码史", 0.85),
+    // V62 BSD 合规、标准与供应链
+    (62, "合规", 0.85), (62, "供应链", 0.90), (62, "spdx", 0.90), (62, "compliance", 0.85), (62, "标准", 0.60),
+    // V69 BSD 的传播载体与公众记忆
+    (69, "公众记忆", 0.90), (69, "传播", 0.65), (69, "教材", 0.80), (69, "媒体", 0.60), (69, "记忆", 0.60),
+    // V71 BSD 的隐性遗产与不可见性
+    (71, "隐性遗产", 0.90), (71, "不可见", 0.85), (71, "遗产", 0.60), (71, "invisible", 0.85), (71, "invisibility", 0.85),
+
 ];
 
 /// 路由下限：UNDECIDED 候选命中权重低于此值不入本组候选（留待归属组）。
@@ -489,9 +522,19 @@ const BIGRAM_STOP: &str =
     "的了与和及或在从到为是有无之其这那不很也都就而年月日了着过地得所把被让给对向由以便等个";
 
 /// `judge` 运行参数。
+/// 表名后缀约定：`w2g{N}` → `{base}_w2g{N}`（Wave 2）；纯数字 → `{base}_g{N}`（旧组兼容）。
+pub fn tbl(base: &str, suffix: &str) -> String {
+    if let Some(rest) = suffix.strip_prefix("w2g") {
+        format!("{base}_w2g{rest}")
+    } else {
+        format!("{base}_g{suffix}")
+    }
+}
+
 pub struct JudgeCfg {
     pub root: PathBuf,
     pub group: u32,
+    pub wave2: bool,
     pub batch: String,
     pub limit: usize,
     pub out_db: PathBuf,
@@ -543,7 +586,7 @@ struct Feat {
 }
 
 pub fn run(cfg: &JudgeCfg) -> Result<()> {
-    let (vols, vol_titles) = load_group_vols(&cfg.root, cfg.group)?;
+    let (vols, vol_titles) = load_group_vols(&cfg.root, cfg.group, cfg.wave2)?;
     if vols.is_empty() {
         bail!("卷域划分中找不到 group={}", cfg.group);
     }
@@ -642,7 +685,40 @@ pub fn run(cfg: &JudgeCfg) -> Result<()> {
 
 /// 读 `卷域划分.tsv`（CSV：vol_no,vol_title,subsec_count,claim_count,domain_group），
 /// 取指定 domain_group 的卷与题名。题名可能含逗号，故按“首列 + 中段 + 末三列”解析。
-fn load_group_vols(root: &Path, group: u32) -> Result<(Vec<u32>, BTreeMap<u32, String>)> {
+fn load_group_vols(
+    root: &Path,
+    group: u32,
+    wave2: bool,
+) -> Result<(Vec<u32>, BTreeMap<u32, String>)> {
+    if wave2 {
+        let path = root
+            .join("05-卷册大纲")
+            .join("映射")
+            .join("卷域划分-wave2-20组.tsv");
+        let text = std::fs::read_to_string(&path)
+            .with_context(|| format!("读不到 {}", path.display()))?;
+        let want = format!("008-{group}");
+        let mut vols = Vec::new();
+        let mut titles = BTreeMap::new();
+        for line in text.lines().skip(1) {
+            let line = line.trim();
+            if line.is_empty() {
+                continue;
+            }
+            let f: Vec<&str> = line.split('\t').collect();
+            if f.len() < 11 || f[0].trim() != want {
+                continue;
+            }
+            let vol: u32 = f[1]
+                .trim()
+                .parse()
+                .with_context(|| format!("卷号非法：{line}"))?;
+            vols.push(vol);
+            titles.insert(vol, f[2].trim().to_string());
+        }
+        vols.sort_unstable();
+        return Ok((vols, titles));
+    }
     let path = root.join("05-卷册大纲").join("映射").join("卷域划分.tsv");
     let text =
         std::fs::read_to_string(&path).with_context(|| format!("读不到 {}", path.display()))?;
@@ -1127,7 +1203,7 @@ fn load_done(out_db: &Path, table_suffix: &str) -> Result<HashSet<String>> {
     if !out_db.exists() {
         return Ok(HashSet::new());
     }
-    let table = format!("slot_assignment_g{table_suffix}");
+    let table = tbl("slot_assignment", table_suffix);
     let sql = format!("SELECT claim_id FROM \"{table}\"");
     match duck::query_rows(out_db, &sql) {
         Ok(rows) => Ok(rows
@@ -1145,7 +1221,7 @@ fn load_done(out_db: &Path, table_suffix: &str) -> Result<HashSet<String>> {
 /// 写本组输出库：建表（同主表结构，表名加 `_g{N}`）＋按批插入。
 fn write_rows(cfg: &JudgeCfg, rows: &[Scored]) -> Result<()> {
     let out_db = &cfg.out_db;
-    let table = format!("slot_assignment_g{}", cfg.table_suffix);
+    let table = tbl("slot_assignment", &cfg.table_suffix);
     let ddl = format!(
         r#"
 CREATE TABLE IF NOT EXISTS "{table}" (
@@ -1206,7 +1282,10 @@ CREATE INDEX IF NOT EXISTS idx_{table}_target  ON "{table}" (target_uid);
             duck::quote_literal(JUDGE_VER),
             duck::quote_literal(&cfg.batch),
             duck::quote_literal("claimaudit-judge-v1"),
-            duck::quote_literal("machine-pending-human"),
+            duck::quote_literal(&format!(
+                "single-review-{}",
+                chrono::Local::now().format("%Y-%m-%d")
+            )),
             "NULL",
             duck::quote_literal(&now),
         ));

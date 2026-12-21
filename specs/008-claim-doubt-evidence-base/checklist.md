@@ -1,9 +1,9 @@
-# 验收检查点：claim 库与释疑库证据基座重建＋大纲填充（008，v3.1 十二组版）
+# 验收检查点：claim 库与释疑库证据基座重建＋大纲填充（008，v3.2 二十组版）
 
 **规格**：`specs/008-claim-doubt-evidence-base/spec.md`
 **任务**：`specs/008-claim-doubt-evidence-base/tasks.md`
 **建议书**：`01-项目管理/01-编纂规划与报告归档/008-claim库与释疑库证据基座重建建议书-20261202.md`
-**日期**：2026-12-02
+**日期**：2026-12-02（2026-12-21 升版 v3.2／v1.7.1 20 线轮转注记）
 
 语义：每项二值判定；`[x]` 表示经复核通过；未执行项一律 `[ ]`。
 
@@ -25,7 +25,7 @@
 - [x] Check 014：162 号文加“剩余任务已并入 008”指针注，正文未改未删（来源：FR-027）
 - [x] Check 015：v2.1（FR-029—034）与 v3.0 四项裁定均经 ykla 2026-12-02 批准，执行待启动明示（来源：FR-029—FR-034）
 
-## 2. 008-1 基座与判据
+## 2. 008-0 基座与判据
 
 - [ ] Check 101：`target_set` 覆盖全部 active 小节，`target_id` 唯一（来源：FR-001）
 - [ ] Check 102：`target_set` 行数与 `doc-metrics`／`title-design`／`outline.txt` 三方一致（19 363），差异有解释（来源：FR-001）
@@ -37,16 +37,17 @@
 - [ ] Check 108：`target_uid` 唯一且不可变；`title`／`path` 变更不改 uid；同版本 `target_set` 与 `target_identity` 行集一一对应（来源：FR-022）
 - [ ] Check 109：`fill_link` 为 claim_id 唯一、target_uid 可多（≤12 块），含 filled 与审计戳（来源：FR-021）
 - [ ] Check 110：导入 162 S0 状态机与 P0 前置，`closed`／`surplus` 台账对齐（来源：FR-025、FR-027）
-- [ ] Check 111：卷域划分表冻结，10 组卷域覆盖 75 卷、互斥、卷不跨组、LPT 均衡（来源：FR-014、FR-024）
+- [ ] Check 111：卷域划分表冻结，Wave 2 二十组覆盖 75 卷、互斥、卷不跨组、剩余工作量 LPT 均衡（负载 901—913，极差 1.32%）；旧 Wave 1 十组已收尾结转（来源：FR-014、FR-024）
 - [ ] Check 112：全局初判归卷 100% 覆盖 49.8 万 claim（赋卷或入出范围候选），无静默跳过（来源：FR-024、NFR-001）
 - [ ] Check 113：合并域公理化 PASS，`certificate.json` 与模型哈希一致，mismatch 0（来源：FR-028）
 - [x] Check 114：Lean v3.0 已移植并 `lake build` 7 jobs success，工具链与文件哈希入证书（来源：FR-023、FR-028）
 - [ ] Check 115：`doubt_claim_link` schema 与 `outline_path` 归一规则冻结（来源：FR-006）
 - [ ] Check 116：两库 `schema_meta`／字段口径／证据等级／命名／`claim_type` 统一并登记，改 schema 有 ADR（来源：FR-009）
 - [ ] Check 117：元数据路由与语义精化两段产出 v0a／v0b，49.8 万 100% 赋卷或入出范围候选（来源：FR-003、FR-024）
-- [ ] Check 118：卷域划分按 claim 数等量，十组负载极差 ≤1.15，卷不跨组（来源：FR-014、FR-024）
+- [ ] Check 118：卷域划分按剩余工作量等量（Wave 2 二十组极差 1.32%）；`claim_count` 已回填 v0 归卷 92,897 条（13 卷）；UNDECIDED 405,562 条待 T301 归卷，claim 复平衡结构性推迟至 T301 后一次（不阻塞开工）；卷不跨组（来源：FR-014、FR-024）
+- [ ] Check 120：Wave 0 基座 008-0／Wave 2 二十卷域组 008-1—008-20／最终收尾 008-99 编号自洽无同号冲突；20 本任务书与 `卷域划分-wave2-20组.tsv` 一一对应（来源：FR-014）
 
-## 3. 卷域综合组标准包（008-2—008-11）
+## 3. 卷域综合组标准包（Wave 2 008-1—008-20；Wave 1 旧组留档）
 
 - [ ] Check 301：本卷域 claim 有且仅有 `slot_assignment`，五态计数＝总数（来源：FR-003、FR-024）
 - [ ] Check 302：本卷域每 rows 含 `criteria` 版本与 `target_set` 版本（来源：NFR-002）
@@ -72,12 +73,15 @@
 - [ ] Check 322：`non_doubt_markers`（1 302）与 `doubts_archive_20260924`（64）逐条核验并与四态交叉（来源：FR-005）
 - [ ] Check 323：每 3 章完成即提交 ykla 验收请求，未验收不开下一批，记录在案（来源：162 §15.3.3）
 - [ ] Check 324：本组输出库对账 0 差异（行数守恒、主键唯一、无孤儿、无重复哈希）（来源：FR-011、FR-014）
-- [ ] Check 325：入纲块正文（素材叙述与引文，不含题注与文献）≥1 200 字，且 ≥2 段完整长引文（来源：FR-031）
-- [ ] Check 326：全量评审、按 claim 数等量拆分、无抽样替代；每批有分维 Kappa（来源：FR-017、NFR-011）
+- [ ] Check 325：入纲块正文（素材叙述与引文，不含题注与文献）≥1 200 字，且 ≥2 段完整长引文；A 档按此严格验收，B／C 档按 FR-031 分层验收（T306 补证→仍不足走 `exceptions`→`unresolvable／closed`）（来源：FR-031）
+- [ ] Check 326：全量评审：机判预核＋单评（`reviewer_b=single-review-<日期>`）＋每批 ≥10% 人工抽检；关键批双人复核 Kappa ≥0.80（来源：FR-017、NFR-011）
+- [ ] Check 327：FR-031 分层验收生效：A／B／C 分诊、B／C 档 T306 补证与 `exceptions`→`unresolvable／closed` 逐节留痕（来源：FR-031、T318b）
+- [ ] Check 328：单评口径生效：`reviewer_b=single-review-<日期>`，每批 ≥10% 抽检并留痕，关键批双人复核（来源：FR-017、NFR-011）
+- [ ] Check 329：Wave 2 二十组任务书／划分表／组库 `w2g` 命名一致；旧 `g2..g11` 库只读继承不复用（来源：FR-014）
 
-## 4. 008-12 收尾
+## 4. 008-99 最终收尾（Wave 3）
 
-- [ ] Check 401：交叉复验 1—11 全量自我复核，FAIL 已退回补正（来源：FR-024）
+- [ ] Check 401：交叉复验 Wave 1／Wave 2 各组（008-2—008-11 与 008-1—008-20）全量自我复核，FAIL 已退回补正（来源：FR-024）
 - [ ] Check 402：总闸门——五态 100% 覆盖、可填充集 100% 可追溯、可追溯双向闭合（来源：FR-021）
 - [ ] Check 403：硬删批次有备份槽与逐条台账（来源：FR-004、FR-015）
 - [ ] Check 404：全库 `skeleton`＝0、改题与 alias 一致性终检通过（来源：FR-025、FR-026）
@@ -88,8 +92,8 @@
 ## 5. 质量评价体系与工具链
 
 - [ ] Check 501：`quality-rubric.md` 冻结六维权重、1／3／5 锚点、五态阈值（来源：FR-016）
-- [ ] Check 502：每条 claim／doubt 有 `quality_score`，含两名评审 id 与 Q（来源：FR-017、FR-016）
-- [ ] Check 503：每批加权 Kappa ≥0.80，未达标有重评记录（来源：FR-017、NFR-011）
+- [ ] Check 502：每条 claim／doubt 有 `quality_score`，含评审 id（单评；关键批双评审）与 Q（来源：FR-017、FR-016）
+- [ ] Check 503：每批抽检一致率 ≥0.80（关键批加权 Kappa ≥0.80），未达标有重评记录（来源：FR-017、NFR-011）
 - [ ] Check 504：既有 `resolved` 2 415 条逐条重评，差异有裁定清单（来源：FR-018）
 - [ ] Check 505：补全条目重评 F≥4、A≥4、P≥4 方可转合格（来源：FR-019）
 - [ ] Check 506：`claimaudit` 为 Rust crate，`unsafe_code = "forbid"`，第五十件 PASS（来源：FR-020、NFR-009）

@@ -1683,6 +1683,67 @@ fn probe_claim008(c: &Ctx) -> Result<Option<Probe>> {
     let t_all = count(r"(?m)^- \[[ x]\] T\d+", &t);
     let c_done = count(r"(?m)^- \[x\] Check \d{3}", &ck);
     let c_all = count(r"(?m)^- \[[ x]\] Check \d{3}", &ck);
+    // Wave 1 收尾与 Wave 2 二十组：状态从任务书／收尾记录派生
+    let w1_dir = spec_dir.join("wave1");
+    let w2_dir = spec_dir.join("wave2");
+    let mut w1_closed: i64 = 0;
+    if let Ok(rd) = fs::read_dir(&w1_dir) {
+        for e in rd.flatten() {
+            let name = e.file_name().to_string_lossy().to_string();
+            if name.starts_with("008-") && name.ends_with("-卷域综合组任务书.md") {
+                if fs::read_to_string(e.path())
+                    .map(|s| s.contains("**状态**：CLOSED"))
+                    .unwrap_or(false)
+                {
+                    w1_closed += 1;
+                }
+            }
+        }
+    }
+    if fs::read_to_string(c.p(&[
+        "05-卷册大纲",
+        "映射",
+        "parallel",
+        "content",
+        "00-008-3-批记-T301-20261206.md",
+    ]))
+    .map(|s| s.contains("**状态**：CLOSED"))
+    .unwrap_or(false)
+    {
+        w1_closed += 1;
+    }
+    if fs::read_to_string(c.p(&[
+        "01-项目管理",
+        "01-编纂规划与报告归档",
+        "008-5-卷域组台账-20261206.md",
+    ]))
+    .map(|s| s.contains("`CLOSED`（2026-12-21 Wave 1 收尾"))
+    .unwrap_or(false)
+    {
+        w1_closed += 1;
+    }
+    let mut w2_total: i64 = 0;
+    let mut w2_active: i64 = 0;
+    let mut w2_ready: i64 = 0;
+    if let Ok(rd) = fs::read_dir(&w2_dir) {
+        for e in rd.flatten() {
+            let name = e.file_name().to_string_lossy().to_string();
+            if name.starts_with("008-") && name.ends_with("-卷域综合组任务书.md") {
+                w2_total += 1;
+                if let Ok(t) = fs::read_to_string(e.path()) {
+                    if t.contains("**状态**：ACTIVE") {
+                        w2_active += 1;
+                    }
+                    if t.contains("**状态**：READY") {
+                        w2_ready += 1;
+                    }
+                }
+            }
+        }
+    }
+    let rotation_ok = fs::read_to_string(w2_dir.join("00-总览与卷域划分-20261221.md"))
+        .map(|s| s.contains("20 线并行轮转支持"))
+        .unwrap_or(false);
     let hc = c.p(&["04-现代研究文献", "historical_claims.duckdb"]);
     let db = c.p(&[
         "04-现代研究文献",
@@ -1705,10 +1766,16 @@ fn probe_claim008(c: &Ctx) -> Result<Option<Probe>> {
         Some(n) => comma(n),
         None => "?".to_string(),
     };
+    let status = if w2_total > 0 { "ACTIVE" } else { "DORMANT" };
     Ok(probe(
-        "DORMANT",
+        status,
         format!(
-            "未开工（执行待明示）｜tasks {}/{}｜checklist {}/{}｜claim {}｜doubts {}",
+            "Wave 1 收尾 {}/10｜Wave 2 二十组 008-1—008-20（已建账 {}，READY {}，ACTIVE {}）｜20 线轮转支持{}｜tasks {}/{}｜checklist {}/{}｜claim {}｜doubts {}",
+            w1_closed,
+            w2_total,
+            w2_ready,
+            w2_active,
+            if rotation_ok { "已批准" } else { "未批准" },
             t_done,
             t_all,
             c_done,
@@ -1717,6 +1784,11 @@ fn probe_claim008(c: &Ctx) -> Result<Option<Probe>> {
             fmt_opt(doubts)
         ),
         obj(vec![
+            ("wave1_closed", J::Int(w1_closed)),
+            ("wave2_groups", J::Int(w2_total)),
+            ("wave2_ready", J::Int(w2_ready)),
+            ("wave2_active", J::Int(w2_active)),
+            ("rotation_approved", J::Int(if rotation_ok { 1 } else { 0 })),
             ("tasks_done", J::Int(t_done)),
             ("tasks_total", J::Int(t_all)),
             ("checks_done", J::Int(c_done)),
@@ -1724,7 +1796,14 @@ fn probe_claim008(c: &Ctx) -> Result<Option<Probe>> {
             ("claims", claims.map(J::Int).unwrap_or(J::Null)),
             ("doubts", doubts.map(J::Int).unwrap_or(J::Null)),
         ]),
-        vec![tasks_p, chk_p, hc, db],
+        vec![
+            tasks_p.clone(),
+            chk_p.clone(),
+            hc.clone(),
+            db.clone(),
+            w2_dir.join("00-总览与卷域划分-20261221.md"),
+            w1_dir.join("00-008-wave1-收尾与进度复核-20261221.md"),
+        ],
     ))
 }
 

@@ -1,9 +1,9 @@
 {
   "spec": "008",
   "kind": "axiomatic-computation",
-  "version": "v3.0-traceable",
-  "domain": "claim+疑库+05大纲骨架填充+子节改题+卷域划分（可追溯双射版）",
-  "generated_at": "2026-12-02T10:16:53.121032+08:00",
+  "version": "v3.2-wave2",
+  "domain": "claim+疑库+05大纲骨架填充+子节改题+卷域划分（可追溯双射版；v3.2 Wave 2 二十组 008-1—008-20／基座 008-0／收尾 008-99）",
+  "generated_at": "2026-12-21T18:28:51.847496+08:00",
   "tool": {
     "alloy": "6.2.0",
     "solver": "sat4j",
@@ -58,20 +58,20 @@
     "built_at": "2026-12-02T11:10:11.049559+08:00"
   },
   "quality_rubric": {
-    "sha256": "501fb0e8b0bcd38731ee9ec85a7d28541c5a18e2567e7965694bc55650b5baca",
-    "version": "v2.1",
-    "bound_at": "2026-12-02T11:51:49.140780+08:00"
+    "sha256": "672fa9cb62279d7e1b5ed4347b15fd7d62546870831b3ac7d075462b6182b692",
+    "version": "v2.2",
+    "bound_at": "2026-12-21T18:28:51.847496+08:00"
   },
   "corpus": {
     "historical_claims.duckdb": {
-      "sha256": "f45891467a22ee1c003df1aae6e8828811d2ba31996a0365256b098b1b2fd39b",
-      "bytes": 1210331136
+      "sha256": "3acdd80475b7ab541d0fd175e7a4ec87ab6d58ee2c086554d199ea84e214f58f",
+      "bytes": 1209806848
     },
     "doubts_standalone.duckdb": {
-      "sha256": "d2f5376a0faef7cbf780e4fbd977a6ea97874d7bec2813c73d093c93b6bfafd3",
-      "bytes": 32518144
+      "sha256": "947b796ac85a70ea76eaf5cfcdc30d9bc74ad96b589a0b8de26b98bb82744879",
+      "bytes": 31993856
     },
-    "note": "批次快照；不作为证书有效性主体；008 写入后按批记录新快照哈希"
+    "note": "v3.2 批次快照（2026-12-21）；不作为证书有效性主体；008 写入后按批记录新快照哈希"
   },
   "summary": {
     "commands_total": 30,
@@ -94,5 +94,6 @@
     "G5_multi_claim_per_target": "SAT witness; v3.0 allows multiple claims per subsection subject to <=12 blocks"
   },
   "verdict": "PASS",
-  "boundary": "Alloy 为有界检验（scope 3—5），非全称证明；Lean 层本批未重建（elan 缺失），沿用 v1.2 基线；v3.0 定义待重装后补建；合并域运行期不变量由门禁承担。"
+  "boundary": "Alloy 为有界检验（scope 3—5），非全称证明；Lean 层沿用 v3.0（lake build 7 jobs success），本批未重建；卷域划分、清障与 Wave 2 20 组分派为运行期门禁对象，非形式模型重证对象。",
+  "recomputed": "2026-12-21 v3.2 重跑：四模型未变，30 命令 hold 14／预期反例 5／reachable 10／unreachable 1／MISMATCH 0；绑定 quality-rubric v2.2 与新语料快照。"
 }
