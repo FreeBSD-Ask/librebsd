@@ -404,9 +404,26 @@ fn py_sss3(a: &str, b: &str, c: &str) -> String {
     format!("({}, {}, {})", py_str(a), py_str(b), py_str(c))
 }
 
-/// 按字符区间切片（对应 Python str[start:end]）。
+/// 按字符区间切片（对应 Python str[start:end]）。卷偏移是字符数——见 vols 构造处
+/// `h.chars().count()` 的 END 哨兵；勿改成字节切片，否则卷段错位（2026-12-21 审计 A1 实测）。
 fn slice(s: &str, a: usize, b: usize) -> String {
     s.chars().skip(a).take(b - a).collect()
+}
+
+/// 按字节区间切片。regex match 的 start()／end() 是字节偏移，此类调用点须用本函数。
+fn slice_bytes(s: &str, a: usize, b: usize) -> &str {
+    if a >= b || a >= s.len() {
+        return "";
+    }
+    let mut a = a;
+    let mut b = b.min(s.len());
+    while a < s.len() && !s.is_char_boundary(a) {
+        a += 1;
+    }
+    while b > a && !s.is_char_boundary(b) {
+        b -= 1;
+    }
+    &s[a..b]
 }
 
 /// 复刻章节体正则（含 lookahead）：配对 sections 的 `</ul>` 后须随 `<h3` 或 `</section>`。
@@ -1924,7 +1941,8 @@ fn run_n_o_p_q_r(h: &str, vols: &[(String, String, usize)]) -> NRes {
     let mut ms: Vec<usize> = sec_re.find_iter(h).map(|m| m.start()).collect();
     ms.push(h.len());
     for w in ms.windows(2) {
-        let blk = &slice(h, w[0], w[1]);
+        // w 来自 sec_re.find_iter 的字节偏移，必须按字节切（2026-12-21 审计 A1）。
+        let blk = slice_bytes(h, w[0], w[1]);
         let v = match sec_re.captures(blk) {
             Some(m) => m[1].parse::<i32>().unwrap(),
             None => continue,
@@ -1981,4 +1999,36 @@ fn vno_max(vols: &[(String, String, usize)]) -> i32 {
         .filter_map(|v| v.0.split('-').nth(1).and_then(|x| x.parse::<i32>().ok()))
         .max()
         .unwrap_or(0)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{slice, slice_bytes};
+
+    /// 卷段偏移是字符数（vols END 哨兵为 chars().count()），字符切片语义不得改。
+    #[test]
+    fn slice_is_char_based_for_volume_offsets() {
+        let s = "中a文b";
+        assert_eq!(slice(s, 0, 2), "中a");
+        assert_eq!(slice(s, 2, 4), "文b");
+    }
+
+    /// A1 回归：R 判据的偏移来自正则 match（字节），CJK 文本下不得按字符错位。
+    #[test]
+    fn slice_bytes_takes_regex_byte_offsets_on_cjk() {
+        let s = "中a文b";
+        assert_eq!(slice_bytes(s, 0, 3), "中");
+        assert_eq!(slice_bytes(s, 3, 4), "a");
+        assert_eq!(slice_bytes(s, 4, 7), "文");
+        assert_eq!(slice_bytes(s, 7, 8), "b");
+    }
+
+    #[test]
+    fn slice_bytes_clamps_and_handles_empty_ranges() {
+        assert_eq!(slice_bytes("abc", 2, 2), "");
+        assert_eq!(slice_bytes("abc", 3, 99), "");
+        assert_eq!(slice_bytes("abc", 1, 99), "bc");
+        // 非字符边界起点被推到下一合法边界，不 panic。
+        assert_eq!(slice_bytes("中a", 1, 4), "a");
+    }
 }

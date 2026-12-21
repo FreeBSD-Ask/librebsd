@@ -30,7 +30,8 @@
 
 ── commit-msg 阶段（阻断，除非提交说明含批准标记）──
 
-  G1  新增（A）路径命中 `.gitignore`（`git check-ignore --no-index`）→ 拒；`APPROVED-IGNORED:` 放行
+  G1  新增（A）路径命中 `.gitignore`（`git check-ignore --no-index`）→ 拒；`APPROVED-IGNORED:` 放行；
+      已登记于 tracked-ignored-allowlist.tsv 的历史在库件免标记（--audit-tracked-ignored 验全量）
   G2  暂存 blob 单个 > 5 MB（5,242,880 字节）→ 拒；`APPROVED-BIGFILE:` 放行
   B2  根目录新增一级条目不在白名单 → 拒；`APPROVED-BY-OWNER:` 放行
   B3  删除 `12-数据库备份/**` → 拒；`APPROVED-BY-OWNER:` 放行
@@ -55,6 +56,7 @@
 用法：
   git_commit_gate.py --stage pre-commit            # pre-commit 调用形态（CWD＝仓库根）
   git_commit_gate.py --stage commit-msg <msgpath>  # commit-msg 调用形态
+  git_commit_gate.py --audit-tracked-ignored       # D1 全量门禁：在库忽略件须全数登记 allowlist
   git_commit_gate.py --selftest                    # 隔离临时仓库全用例自检
 
 退出码：0 放行；1 拒收（stdout 列违规件）；2 依赖缺失或运行错误。
@@ -72,6 +74,8 @@ os.environ.setdefault("NoDefaultCurrentDirectoryInExePath", "1")
 _GIT = shutil.which("git") or "git"
 
 THRESHOLD = 5242880  # 5 MB
+# D1（2026-12-21 审计）：在库却被 .gitignore 命中的历史件批准台账；新条目须 ykla 批准。
+ALLOWLIST_REL = "00-编纂规则与格式规范/01-规则/脚本与命令/tracked-ignored-allowlist.tsv"
 TAG_IGNORED = "APPROVED-IGNORED:"
 TAG_BIGFILE = "APPROVED-BIGFILE:"
 TAG_OWNER = "APPROVED-BY-OWNER:"
@@ -352,6 +356,57 @@ def _batch_ignored(paths):
     return {x.decode("utf-8", "surrogateescape") for x in p.stdout.split(b"\0") if x}
 
 
+def _repo_root():
+    """仓库根：本脚本位于 <root>/00-…/01-规则/脚本与命令/ 下，向上四级。"""
+    here = os.path.abspath(__file__)
+    for _ in range(4):
+        here = os.path.dirname(here)
+    return here
+
+
+def load_tracked_ignored_allowlist(root=None):
+    """读 allowlist，返回 {path: (category, reason)}；文件缺失＝空（临时仓库／旧检出）。"""
+    root = root or _repo_root()
+    path = os.path.join(root, *ALLOWLIST_REL.split("/"))
+    rules = {}
+    try:
+        with open(path, encoding="utf-8") as f:
+            for line in f:
+                line = line.rstrip("\n")
+                if not line or line.startswith("#") or line.startswith("path\t"):
+                    continue
+                parts = line.split("\t")
+                if parts[0]:
+                    rules[parts[0]] = (parts[1] if len(parts) > 1 else "",
+                                      parts[2] if len(parts) > 2 else "")
+    except OSError:
+        return {}
+    return rules
+
+
+def _allowed_ignored(path, rules):
+    """精确路径命中，或以 / 结尾的前缀命中。"""
+    return path in rules or any(path.startswith(r) for r in rules if r.endswith("/"))
+
+
+def audit_tracked_ignored():
+    """D1 门禁：在库却被 .gitignore 命中的路径必须全部登记 allowlist（只读）。"""
+    rules = load_tracked_ignored_allowlist()
+    p = run_git(["ls-files", "-ci", "--exclude-standard", "-z"])
+    tracked = {x.decode("utf-8", "surrogateescape") for x in p.stdout.split(b"\0") if x}
+    unlisted = sorted(x for x in tracked if not _allowed_ignored(x, rules))
+    stale = sorted(r for r in rules if not r.endswith("/") and r not in tracked)
+    print("tracked-ignored：在库 %d 件；allowlist %d 条；未登记 %d；失效 %d"
+          % (len(tracked), len(rules), len(unlisted), len(stale)))
+    for x in unlisted[:20]:
+        print("  ✗ 未登记：%s" % x)
+    for x in stale[:20]:
+        print("  ⚠ 失效条目（不再被忽略或已不在库）：%s" % x)
+    if unlisted:
+        print("处置：经 ykla 批准后登记到 %s，或从索引移除该件。" % ALLOWLIST_REL)
+        return 1
+    return 0
+
 
 def check_msg_quality(msg):
     """H1：提交说明质量（2026-10-17 ykla 批准批；无放行标记——改写消息零成本）。
@@ -408,7 +463,8 @@ def stage_commitmsg(msg):
     new_paths = [path for st, path, old in items
                  if st == "A" and not st.startswith("R100")]
     ignored = _batch_ignored(new_paths)
-    bad_ignored = [p for p in new_paths if p in ignored]
+    allowed = load_tracked_ignored_allowlist()
+    bad_ignored = [p for p in new_paths if p in ignored and not _allowed_ignored(p, allowed)]
     bad_root = [p for p in new_paths if "/" not in p and p not in ROOT_FILE_WHITELIST]
     sizes = _git_batch_check([p for st, p in adds])
     bad_big = ["%s（%d 字节）" % (p, sizes[p]) for st, p in adds
@@ -728,6 +784,11 @@ def selftest():
     if not okf:
         print("  ✗ F1_半角形改正正确 " + repr(fixed[:120]))
 
+    rules = ["a/b.md", "dir/"]
+    okm = (_allowed_ignored("a/b.md", rules) and _allowed_ignored("dir/x.md", rules)
+           and not _allowed_ignored("a/c.md", rules) and not _allowed_ignored("dirx/y.md", rules))
+    results.append(("AUDIT_allowlist匹配", 1, 0 if okm else 1, okm))
+
     shutil.rmtree(base, ignore_errors=True)
     bad = [r for r in results if not r[3]]
     for name, expect, got, ok in results:
@@ -740,6 +801,8 @@ def selftest():
 def main(argv):
     if "--selftest" in argv:
         return selftest()
+    if "--audit-tracked-ignored" in argv:
+        return audit_tracked_ignored()
     if len(argv) >= 3 and argv[1] == "--stage":
         stage = argv[2]
         if stage == "pre-commit":

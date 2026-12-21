@@ -904,7 +904,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8> {
             .and_then(|map| map.get(key))
             .and_then(serde_json::Value::as_str)
             .map(|text| text.to_string())
-            .unwrap_or_else(|| String::new())
+            .unwrap_or_default()
     };
     let volume_heading = content_text("volume_heading");
     let chapter_heading = content_text("chapter_heading");
@@ -1074,7 +1074,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8> {
     ] {
         let src = theme.join(name);
         if src.is_file() {
-            fs::copy(&src, &theme_dest.join(name))?;
+            fs::copy(&src, theme_dest.join(name))?;
         }
     }
 

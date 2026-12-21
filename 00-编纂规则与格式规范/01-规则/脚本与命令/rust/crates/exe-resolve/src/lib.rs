@@ -25,7 +25,19 @@ pub fn resolve(name: &str) -> PathBuf {
     std::env::current_exe()
         .ok()
         .and_then(|e| e.parent().map(|d| d.join(name)))
-        .unwrap_or_else(|| std::env::temp_dir().join("exe-resolve-missing").join(name))
+        // 该目录从不创建：名字含 pid＋纳秒，保证不会命中他人预置的可执行文件。
+        .unwrap_or_else(|| {
+            std::env::temp_dir()
+                .join(format!(
+                    "exe-resolve-missing-{}-{}",
+                    std::process::id(),
+                    std::time::SystemTime::now()
+                        .duration_since(std::time::UNIX_EPOCH)
+                        .map(|d| d.as_nanos())
+                        .unwrap_or(0)
+                ))
+                .join(name)
+        })
 }
 
 fn search_path(name: &str) -> Option<PathBuf> {

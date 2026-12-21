@@ -155,6 +155,11 @@ def sha256_hex(data: bytes) -> str:
 
 
 def sha1_hex(text: str) -> str:
+    """命名用短指纹（文件名后缀、ext: 键），不是安全摘要。
+
+    保留 SHA-1 是为了兼容已落盘的文件名与 TUHS 库中的既有键；此处不承担
+    签名或防伪语义（防伪用 sha256_hex）。换算法会改变既有键，须单独迁移。
+    """
     return hashlib.sha1(text.encode("utf-8")).hexdigest()
 
 

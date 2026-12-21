@@ -569,8 +569,16 @@ fn cmd_show(base: &Path) -> Result<i32> {
 }
 
 fn cmd_selftest() -> Result<i32> {
-    let base = std::env::temp_dir().join(format!("wl_selftest_{}", std::process::id()));
-    let _ = fs::remove_dir_all(&base);
+    // 唯一临时目录并以 create_dir 原子占位：不预先删除可预测路径，避免符号链接/竞态。
+    let base = std::env::temp_dir().join(format!(
+        "wl_selftest_{}_{}",
+        std::process::id(),
+        std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|d| d.as_nanos())
+            .unwrap_or(0)
+    ));
+    fs::create_dir(&base)?;
     fs::create_dir_all(base.join("04-现代研究文献"))?;
     fs::create_dir_all(base.join("12-数据库备份"))?;
     let db = base.join("04-现代研究文献/historical_claims.duckdb");
@@ -747,7 +755,10 @@ mod tests {
 
     #[test]
     fn lock_path_scope_db_is_global() {
-        let base = std::env::temp_dir().join("wl_lock_path_test");
+        // 只构造路径、不做 IO：用构建目录下的确定路径即可，无需系统临时目录。
+        let base = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+            .join("target")
+            .join("wl_lock_path_test");
         let p = lock_path(&base, "historical_claims", "b081", "db").unwrap();
         assert_eq!(
             p.file_name().and_then(|s| s.to_str()),

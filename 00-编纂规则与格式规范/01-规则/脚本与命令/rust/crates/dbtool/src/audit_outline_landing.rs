@@ -292,6 +292,9 @@ fn scan_tree(root: &Path) -> Tree {
         t.vols.push(vname.clone());
         for cname in listdir_sorted(&vfull) {
             let cfull = vfull.join(&cname);
+            if is_tool_cache(&cname) {
+                continue;
+            }
             if cname == "00-总览.md" && cfull.is_file() {
                 continue;
             }
@@ -314,6 +317,9 @@ fn scan_tree(root: &Path) -> Tree {
             t.chs.push(join(&[&vname, &cname]));
             for sname in listdir_sorted(&cfull) {
                 let sfull = cfull.join(&sname);
+                if is_tool_cache(&sname) {
+                    continue;
+                }
                 if !sfull.is_dir() {
                     t.anomalies.push((
                         "ch_file".into(),
@@ -334,6 +340,9 @@ fn scan_tree(root: &Path) -> Tree {
                 t.secs.push(sec_rel.clone());
                 for f in listdir_sorted(&sfull) {
                     let ff = sfull.join(&f);
+                    if is_tool_cache(&f) {
+                        continue;
+                    }
                     if ff.is_dir() {
                         t.anomalies.push((
                             "sec_dir".into(),
@@ -359,6 +368,11 @@ fn scan_tree(root: &Path) -> Tree {
         }
     }
     t
+}
+
+/// 工具缓存目录（如 Mimosa 的 hook-state）：被 .gitignore 忽略，不属大纲内容。
+fn is_tool_cache(name: &str) -> bool {
+    name == ".mimosa"
 }
 
 fn count_active(targets: &[Tsv]) -> (i64, i64, i64, i64, Vec<Tsv>) {
@@ -1960,6 +1974,16 @@ fn selftest_impl() -> i32 {
         g().get("L10").map(|v| v.0 == "PASS").unwrap_or(false),
         ""
     );
+    // 工具缓存（.mimosa）不属大纲内容，不得判 stray。
+    let tool_dir = root.join("第01卷-合成甲/.mimosa/hook-status");
+    let _ = std::fs::create_dir_all(&tool_dir);
+    mk(&tool_dir.join("sess.json"), "{}\n");
+    chk!(
+        "正向 L10 工具缓存 .mimosa 放行",
+        g().get("L10").map(|v| v.0 == "PASS").unwrap_or(false),
+        ""
+    );
+    let _ = std::fs::remove_dir_all(root.join("第01卷-合成甲/.mimosa"));
     mk(&root.join("第01卷-合成甲/stray.txt"), "x\n");
     chk!(
         "负向 L10 卷层散件",

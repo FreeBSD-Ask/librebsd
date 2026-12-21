@@ -2943,6 +2943,18 @@ impl HttpClient {
             );
             let hdr = std::env::temp_dir().join(format!(".tuhs_h_{stamp}"));
             let body = std::env::temp_dir().join(format!(".tuhs_b_{stamp}"));
+            // O_EXCL 原子占位：curl 只会写入我们刚创建的普通文件，不跟随预置符号链接。
+            let prep = (|| -> std::io::Result<()> {
+                std::fs::OpenOptions::new().write(true).create_new(true).open(&hdr)?;
+                std::fs::OpenOptions::new().write(true).create_new(true).open(&body)?;
+                Ok(())
+            })();
+            if let Err(e) = prep {
+                let _ = fs::remove_file(&hdr);
+                let _ = fs::remove_file(&body);
+                last = Some(format!("临时文件创建失败：{e}"));
+                continue;
+            }
             let mut cmd = Command::new("curl");
             cmd.arg("-s").arg("-S")
                 .arg("--noproxy").arg("*")

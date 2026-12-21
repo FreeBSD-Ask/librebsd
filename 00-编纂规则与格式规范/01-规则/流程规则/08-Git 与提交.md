@@ -85,9 +85,11 @@ exec python "00-编纂规则与格式规范/01-规则/脚本与命令/git_commit
 exec python "00-编纂规则与格式规范/01-规则/脚本与命令/git_commit_gate.py" --stage commit-msg "$@"
 ```
 
-**判据非空**：`--selftest` 隔离临时仓库 **30 用例**（含 H1 四例、H3 直角引号四例——散文拒／批准放行／内容层面拒／代码上下文拒——与 F1 半角形两例（U+FF62/FF63））（F 改正放行＋改正内容正确；F2 全口径放行＋内容钉死——Cf 全删／Zs 归一／行首行尾删除／围栏与行内代码一并清理／U+FFFD 保留；B4 链路改正后复检放行；FIX_EXCLUDE 边界三例——pre-commit 跳过／内容原样／提交放行〔内容层文件 fix 与 B4 均不涉，存量由批量工具覆盖〕；G1 忽略拒／撤回放行；G2 拒／批准放行；B2 拒／批准放行／白名单放行；B3 拒／批准放行；B4 拒／批准放行）。**三条假绿教训**：①`git check-ignore` 对暂存区中的路径默认不按 ignore 规则评估，应 `--no-index`；②`--` 终止选项解析，`--no-index` 应前置；③临时仓库应 `commit.gpgsign=false`——全局签名配置使 `git commit` 以 No secret key 失败（rc 128），后续 add 把 index 清空，夹具全空。夹具应 `git add -f` 构造忽略条目入库场景。
+**判据非空**：`--selftest` 隔离临时仓库 **40 用例**（含 H1 四例、H3 直角引号四例——散文拒／批准放行／内容层面拒／代码上下文拒——与 F1 半角形两例（U+FF62/FF63））（F 改正放行＋改正内容正确；F2 全口径放行＋内容钉死——Cf 全删／Zs 归一／行首行尾删除／围栏与行内代码一并清理／U+FFFD 保留；B4 链路改正后复检放行；FIX_EXCLUDE 边界三例——pre-commit 跳过／内容原样／提交放行〔内容层文件 fix 与 B4 均不涉，存量由批量工具覆盖〕；G1 忽略拒／撤回放行；G2 拒／批准放行；B2 拒／批准放行／白名单放行；B3 拒／批准放行；B4 拒／批准放行）。**三条假绿教训**：①`git check-ignore` 对暂存区中的路径默认不按 ignore 规则评估，应 `--no-index`；②`--` 终止选项解析，`--no-index` 应前置；③临时仓库应 `commit.gpgsign=false`——全局签名配置使 `git commit` 以 No secret key 失败（rc 128），后续 add 把 index 清空，夹具全空。夹具应 `git add -f` 构造忽略条目入库场景。
 
 用 `--no-verify` 绕过应 ykla 显式指示并留痕 changelog。
+
+**D1 在库忽略件 allowlist（2026-12-21 安全审计立）**：`01-规则/脚本与命令/tracked-ignored-allowlist.tsv` 登记全部“在库却被 `.gitignore` 命中”的历史件（冻结目录审计档案、`review_logs` 正式报告、3B 审阅服务脚本），每条含 category 与 reason。G1 对已登记路径免 `APPROVED-IGNORED:` 标记；`git_commit_gate.py --audit-tracked-ignored`（CI 常跑）做全量比对：未登记件 exit 1，失效条目报 WARN。新增条目须 ykla 批准，不得以改 `.gitignore` 的方式绕过。
 
 ### 提交期 Mimosa 安全门与放行（2026-12-01 ykla 批准补登）
 

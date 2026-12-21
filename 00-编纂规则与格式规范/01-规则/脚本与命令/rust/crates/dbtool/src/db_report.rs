@@ -25,14 +25,6 @@ const FUNCTIONAL: &[(&str, &str)] = &[
         "资料数据库",
         "03-原始史料库/01-代码仓库史料/01-数据库本体/资料数据库.duckdb",
     ),
-    (
-        "bsdnow_podcast",
-        "03-原始史料库/14-播客史料/bsdnow_podcast.duckdb",
-    ),
-    (
-        "bsd_podcasts_external",
-        "03-原始史料库/14-播客史料/bsd_podcasts_external.duckdb",
-    ),
     ("original_sources", "03-原始史料库/original_sources.duckdb"),
     (
         "tuhs_wiki",
@@ -533,7 +525,8 @@ mod tests {
 
     #[test]
     fn db_lists_have_expected_sizes() {
-        assert_eq!(FUNCTIONAL.len(), 17);
+        // 2026-12-21 审计 A4：两播客库已随 per-show 拆分退出工作区，从清单移除。
+        assert_eq!(FUNCTIONAL.len(), 15);
         assert_eq!(CODE_REPO.len(), 11);
         assert_eq!(MAIL_MERGE.len(), 4);
     }
