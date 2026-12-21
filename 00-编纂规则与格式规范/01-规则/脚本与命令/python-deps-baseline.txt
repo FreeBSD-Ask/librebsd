@@ -2,7 +2,7 @@
 # 解释器唯一声明源仍是 duckdb-version-baseline.txt 的“解释器”行；本件只管 Python 第三方依赖。
 # 变更纪律：改本件 → 钉定解释器安装 → 同批复跑受影响门禁（列于“守护”列）。
 
-解释器：C:/Program Files/Python315/python.exe（Python 3.15.2）
+解释器：C:/Program Files/Python315/python.exe（Python 3.15.3）
 
 | 依赖 | 钉定版本 | 安装通道 | 安装位置 | 守护门禁 |
 | ---- | -------- | -------- | -------- | -------- |
@@ -18,4 +18,4 @@
 | playwright（JS） | 随 tests/node_modules 树 | bun（禁 npm，见 流程规则/02） | 05-卷册大纲/目录/tests/node_modules | 第二十二件 audit_a11y |
 
 注：fonttools 装在用户 site，故 `python -I` 模式下不可见；audit_page_assets 不以 -I 启动，判据不受影响。若日后需 -I 运行，应先迁全局 site（参照 duckdb 2026-11-10 处置）。
-注：CI runner（Python 3.14）的 fonttools／brotli 仍取 4.62.1／1.2.0（当机只验证过该组合的 woff2 解析；本机 4.69.1／1.2.1 的 wheel 为 cp315，不能证明 3.14 可装）。duckdb 的 CI 安装已对齐 2.0.1（其 wheel 为 cp312-abi3）。
+注：CI runner（Python 3.15）的 fonttools／brotli 仍取 4.62.1／1.2.0（当机只验证过该组合的 woff2 解析；本机 4.69.1／1.2.1 的 wheel 为 cp315，不能证明 3.15 可装）。duckdb 的 CI 安装已对齐 2.0.1（其 wheel 为 cp312-abi3）。

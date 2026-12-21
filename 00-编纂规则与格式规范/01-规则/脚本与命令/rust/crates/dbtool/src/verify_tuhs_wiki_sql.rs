@@ -1666,8 +1666,11 @@ fn check_v12(db: &Db, root: &Path) -> CheckResult {
     if total == 0 {
         return fail(cid, name, "至少 1 页", "0 页", "判据为空：pages 无行");
     }
+    // schema_meta 有两种形态：R1-2 统一后的宽表（单行多列）与规范的键值式
+    // （folder_db_common_schema.sql: key/value）。宽表优先，列不存在时回退键值式。
     let meta = db
-        .query("SELECT value FROM schema_meta WHERE key = 'converter_version'")
+        .query("SELECT converter_version AS value FROM schema_meta WHERE converter_version IS NOT NULL LIMIT 1")
+        .or_else(|_| db.query("SELECT value FROM schema_meta WHERE key = 'converter_version'"))
         .unwrap_or_default();
     let expected_version = meta.first().map(|r| v_str(r.get("value")));
     let missing: Vec<String> = db
