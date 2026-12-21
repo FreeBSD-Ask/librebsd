@@ -95,6 +95,8 @@ jobs:
           "$DBTOOL" audit-disk-terminology
           "$DBTOOL" fixture-check
           "$DBTOOL" audit-sidecar-backup
+          # 第四十件：临时残留＋根目录清单双向核对（scope=repo；010 批 2026-12-21 接线）。
+          "$DBTOOL" audit-temp-residue --scope repo
           # D1（2026-12-21 审计）：在库却被 .gitignore 命中的路径须全数登记 allowlist。
           python "$GATES/git_commit_gate.py" --audit-tracked-ignored
           # 索引是派生件：先在 CI 内重建再校验（A–G 判据全部生效）；已提交件的新鲜度由内容线收口时重建。

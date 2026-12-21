@@ -1,0 +1,7 @@
+# script/ 临时区配额（010 存储与运行时治理 v1；dbtool audit-temp-residue --scope all 的唯一机读源）
+# 2026-12-21 实测 618.7 MiB；过渡上限 650 MiB，存量由其他会话处置后收紧至 target 300 MiB。
+total_mb=650
+target_mb=300
+session_ttl_hours=24
+cache_ttl_days=7
+quarantine_ttl_days=30

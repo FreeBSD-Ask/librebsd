@@ -2,8 +2,10 @@
 //! （替代 `audit_temp_residue.py`；工程实践规则 §12）。
 //!
 //! 判据：①备份后缀族（.bak/.prebak/.orig/.rej/~ 等）②`__pycache__`/.pyc ③错名目录
-//! （…/零宽/BOM/[MASKED]/[path]/前导 `._` /尾部 `~`）④任务临时目录（`_audit_tmp`/`_tmp_*`）。
-//! 作用域：`--scope repo`（默认，只扫 Git 跟踪树）｜`all`（含 script/_tmp/review_logs）。
+//! （…/零宽/BOM/[MASKED]/[path]/前导 `._` /尾部 `~`）④任务临时目录（`_audit_tmp`/`_tmp_*`）
+//! ⑤根目录物理条目与 `root-manifest.tsv` 双向一致（2026-12-21 010 批）
+//! ⑥`--scope all` 时 `script/` 总占用不超过 `script-quota.txt` 的 `total_mb`。
+//! 作用域：`--scope repo`（默认，只扫 Git 跟踪树＋根清单）｜`all`（含 script/_tmp/review_logs＋配额）。
 //! 退出码：0 干净；1 有残留；2 环境/用法错误。
 //!
 //! 用法：`audit-temp-residue [--scope repo|all] [--json] [--limit N] [--selftest]`。
@@ -24,6 +26,8 @@ const HELP: &str = "usage: audit_temp_residue.py [-h] [--scope {repo,all}] [--se
 
 const MALFORMED: [&str; 5] = ["…", "\u{200b}", "\u{feff}", "[MASKED]", "[path]"];
 const LOCAL_TOPS: [&str; 3] = ["script", "_tmp", "review_logs"];
+const ROOT_MANIFEST_REL: &str = "00-编纂规则与格式规范/01-规则/脚本与命令/root-manifest.tsv";
+const SCRIPT_QUOTA_REL: &str = "00-编纂规则与格式规范/01-规则/脚本与命令/script-quota.txt";
 const SKIP_TOPS: [&str; 8] = [
     ".git",
     "12-数据库备份",
@@ -178,6 +182,133 @@ fn walk_dir(
     }
 }
 
+fn check_root_manifest(root: &Path, out: &mut Vec<Residue>) {
+    let full = root.join(ROOT_MANIFEST_REL);
+    let Ok(text) = fs::read_to_string(&full) else {
+        push(
+            out,
+            ROOT_MANIFEST_REL.to_string(),
+            "根清单缺失",
+            "root-manifest.tsv 不可读".to_string(),
+        );
+        return;
+    };
+    let mut entries: HashSet<String> = HashSet::new();
+    let mut required: HashSet<String> = HashSet::new();
+    for (i, line) in text.lines().enumerate() {
+        let line = line.trim_end_matches('\r');
+        if line.is_empty() || line.starts_with('#') {
+            continue;
+        }
+        let cols: Vec<&str> = line.split('\t').collect();
+        if i == 0 && cols.first().copied() == Some("entry") {
+            continue;
+        }
+        if let Some(name) = cols.first() {
+            if name.is_empty() {
+                continue;
+            }
+            entries.insert((*name).to_string());
+            let status = cols.get(2).copied().unwrap_or("");
+            if !matches!(status, "ignored" | "runtime" | "temp") {
+                required.insert((*name).to_string());
+            }
+        }
+    }
+    let mut physical: HashSet<String> = HashSet::new();
+    if let Ok(rd) = fs::read_dir(root) {
+        for e in rd.flatten() {
+            physical.insert(e.file_name().to_string_lossy().into_owned());
+        }
+    }
+    let mut extra: Vec<String> = physical.difference(&entries).cloned().collect();
+    extra.sort();
+    for name in extra {
+        push(
+            out,
+            name.clone(),
+            "根目录未登记",
+            "root-manifest.tsv 中不存在该根条目".to_string(),
+        );
+    }
+    let mut missing: Vec<String> = required.difference(&physical).cloned().collect();
+    missing.sort();
+    for name in missing {
+        push(
+            out,
+            name.clone(),
+            "根目录缺登记项",
+            "root-manifest.tsv 登记为必需但磁盘不存在".to_string(),
+        );
+    }
+}
+
+fn dir_size_bytes(p: &Path) -> u64 {
+    let Ok(rd) = fs::read_dir(p) else {
+        return 0;
+    };
+    let mut total = 0u64;
+    for e in rd.flatten() {
+        let ft = match e.file_type() {
+            Ok(t) => t,
+            Err(_) => continue,
+        };
+        if ft.is_dir() {
+            total += dir_size_bytes(&e.path());
+        } else if ft.is_file() {
+            total += e.metadata().map(|m| m.len()).unwrap_or(0);
+        }
+    }
+    total
+}
+
+fn check_script_quota(root: &Path, out: &mut Vec<Residue>) {
+    let full = root.join(SCRIPT_QUOTA_REL);
+    let Ok(text) = fs::read_to_string(&full) else {
+        push(
+            out,
+            SCRIPT_QUOTA_REL.to_string(),
+            "配额文件缺失",
+            "script-quota.txt 不可读".to_string(),
+        );
+        return;
+    };
+    let mut total_mb: Option<u64> = None;
+    for line in text.lines() {
+        let line = line.trim();
+        if line.is_empty() || line.starts_with('#') {
+            continue;
+        }
+        if let Some(v) = line.strip_prefix("total_mb=") {
+            total_mb = v.trim().parse::<u64>().ok();
+        }
+    }
+    let Some(limit_mb) = total_mb else {
+        push(
+            out,
+            SCRIPT_QUOTA_REL.to_string(),
+            "配额文件缺键",
+            "缺 total_mb".to_string(),
+        );
+        return;
+    };
+    let script_dir = root.join("script");
+    if !script_dir.is_dir() {
+        return;
+    }
+    let used = dir_size_bytes(&script_dir);
+    let limit = limit_mb * 1024 * 1024;
+    if used > limit {
+        let used_mib = used as f64 / 1048576.0;
+        push(
+            out,
+            "script".to_string(),
+            "script 配额超限",
+            format!("实际 {used_mib:.1} MiB > 上限 {limit_mb} MiB"),
+        );
+    }
+}
+
 fn json_escape(s: &str) -> String {
     let mut o = String::with_capacity(s.len() + 2);
     for c in s.chars() {
@@ -272,6 +403,49 @@ fn selftest(out: &mut String) -> u8 {
     }
     let _ = fs::remove_dir_all(&td2);
 
+    // ⑤ 根清单：未登记根条目须命中；缺失必需项须命中；可选运行态缺失不误报
+    let td3 = unique_temp("temp_residue_st3");
+    let _ = fs::remove_dir_all(&td3);
+    let _ = fs::create_dir_all(td3.join("00-编纂规则与格式规范/01-规则/脚本与命令"));
+    let _ = fs::create_dir_all(td3.join("script"));
+    let _ = fs::write(td3.join("keep.txt"), "x");
+    let _ = fs::write(td3.join("intruder.md"), "x");
+    let manifest = "entry\ttype\tstatus\towner\tpurpose\tlifecycle\tretention\nkeep.txt\tfile\ttracked\tx\tx\tcanonical\tx\nscript\tdir\tignored\tx\tx\ttemp\tx\n.missing_required\tfile\ttracked\tx\tx\tcanonical\tx\n.missing_optional\tdir\tignored\tx\tx\truntime\tx\n";
+    let _ = fs::write(td3.join(ROOT_MANIFEST_REL), manifest);
+    let mut got3: Vec<Residue> = Vec::new();
+    check_root_manifest(&td3, &mut got3);
+    let kinds3: HashSet<&str> = got3.iter().map(|r| r.kind).collect();
+    if !kinds3.contains("根目录未登记") {
+        failures.push("根清单未检出未登记根条目".to_string());
+    }
+    if !got3.iter().any(|r| r.path == ".missing_required") {
+        failures.push("根清单未检出缺失必需项".to_string());
+    }
+    if got3.iter().any(|r| r.path == ".missing_optional") {
+        failures.push("根清单误报可选运行态缺失".to_string());
+    }
+    let _ = fs::remove_dir_all(&td3);
+
+    // ⑥ script 配额：超限须命中，放宽后应放行
+    let td4 = unique_temp("temp_residue_st4");
+    let _ = fs::remove_dir_all(&td4);
+    let _ = fs::create_dir_all(td4.join("00-编纂规则与格式规范/01-规则/脚本与命令"));
+    let _ = fs::create_dir_all(td4.join("script"));
+    let _ = fs::write(td4.join("script/big.bin"), vec![0u8; 2 * 1024 * 1024]);
+    let _ = fs::write(td4.join(SCRIPT_QUOTA_REL), "total_mb=1\n");
+    let mut got4: Vec<Residue> = Vec::new();
+    check_script_quota(&td4, &mut got4);
+    if !got4.iter().any(|r| r.kind == "script 配额超限") {
+        failures.push("script 配额未检出超限".to_string());
+    }
+    let _ = fs::write(td4.join(SCRIPT_QUOTA_REL), "total_mb=10\n");
+    let mut got4b: Vec<Residue> = Vec::new();
+    check_script_quota(&td4, &mut got4b);
+    if !got4b.is_empty() {
+        failures.push("script 配额放宽后仍误报".to_string());
+    }
+    let _ = fs::remove_dir_all(&td4);
+
     if !failures.is_empty() {
         out.push_str("SELFTEST FAIL\n");
         for f in &failures {
@@ -279,7 +453,7 @@ fn selftest(out: &mut String) -> u8 {
         }
         return 1;
     }
-    out.push_str("SELFTEST PASS：正例四类全检出＋净目录零误报\n");
+    out.push_str("SELFTEST PASS：正例四类全检出＋净目录零误报＋根清单正负例＋script 配额正负例\n");
     0
 }
 
@@ -406,7 +580,11 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
     }
 
     let tracked = git_tracked(root);
-    let residues = scan(root, &opts.scope, &tracked, false);
+    let mut residues = scan(root, &opts.scope, &tracked, false);
+    check_root_manifest(root, &mut residues);
+    if opts.scope == "all" {
+        check_script_quota(root, &mut residues);
+    }
     out.push_str(&format!(
         "临时文件残留门禁（第四十件）｜scope={}｜残留 {} 项\n",
         opts.scope,

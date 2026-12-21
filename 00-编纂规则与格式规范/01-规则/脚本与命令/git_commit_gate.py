@@ -33,7 +33,8 @@
   G1  新增（A）路径命中 `.gitignore`（`git check-ignore --no-index`）→ 拒；`APPROVED-IGNORED:` 放行；
       已登记于 tracked-ignored-allowlist.tsv 的历史在库件免标记（--audit-tracked-ignored 验全量）
   G2  暂存 blob 单个 > 5 MB（5,242,880 字节）→ 拒；`APPROVED-BIGFILE:` 放行
-  B2  根目录新增一级条目不在白名单 → 拒；`APPROVED-BY-OWNER:` 放行
+  B2  根目录新增一级条目（根级文件或新根目录下的任意路径）不在 root-manifest.tsv → 拒；
+      `APPROVED-BY-OWNER:` 放行（2026-12-21 010 批：目录首段也须在清单内）
   B3  删除 `12-数据库备份/**` → 拒；`APPROVED-BY-OWNER:` 放行
   B4  文档类文件含全角空格 U+3000 → 拒；`APPROVED-BY-OWNER:` 放行
   B5  暂存路径为旁路备份副本（`.bak`／`.bak-*`／`.bak_*`／`.bak.<数字>`／`.prebak*`／
@@ -126,6 +127,7 @@ FIX_EXCLUDE_PREFIX = (
     "05-卷册大纲/", "02-sacred源材料/", "03-原始史料库/", "12-数据库备份/",
     "05-卷册大纲/目录/data/", "08-核查报告与多轮复核/12-重构大纲书目述评/",
 )
+ROOT_MANIFEST_REL = "00-编纂规则与格式规范/01-规则/脚本与命令/root-manifest.tsv"
 ROOT_FILE_WHITELIST = {
     ".autocorrectrc", ".gitattributes", ".gitignore", ".zcodeignore", ".markdownlint.json",
     ".textlintrc", ".textlintrc.json", "LICENSE", "AGENTS.md",
@@ -134,6 +136,37 @@ ROOT_FILE_WHITELIST = {
     # 07-附录-谱系与术语.md 与 115 号文引用；已在库，列入白名单以免删除后重建被 B2 拦。
     "bsd-family-tree.txt", "bsd-family-tree-zh.txt",
 }
+ROOT_DIR_WHITELIST = {
+    ".github", "00-编纂规则与格式规范", "01-项目管理", "02-sacred源材料", "03-原始史料库",
+    "04-现代研究文献", "05-卷册大纲", "07-事实核查记录", "08-核查报告与多轮复核",
+    "10-交叉索引", "11-元数据接口", "12-数据库备份", "13-软件工程",
+    "specs", "review_logs", "旧大纲-20261023", "script",
+    ".codebuddy", ".mimosa", ".screenshots", ".trae", ".workbuddy", ".workbuddy-ai", ".zcode",
+}
+
+
+def _resolve_repo_root():
+    here = os.path.dirname(os.path.abspath(__file__))
+    return os.path.dirname(os.path.dirname(os.path.dirname(here)))
+
+
+def load_root_entries():
+    """根目录允许条目集（单源＝root-manifest.tsv；缺失时退回内置兜底表，仅自检用）。"""
+    path = os.path.join(_resolve_repo_root(), *ROOT_MANIFEST_REL.split("/"))
+    entries = set()
+    try:
+        with open(path, encoding="utf-8") as fh:
+            for i, raw in enumerate(fh):
+                line = raw.rstrip("\r\n")
+                if not line or line.startswith("#"):
+                    continue
+                if i == 0 and line.split("\t")[0] == "entry":
+                    continue
+                entries.add(line.split("\t")[0])
+    except OSError:
+        return set(ROOT_FILE_WHITELIST) | set(ROOT_DIR_WHITELIST)
+    entries.add(".git")
+    return entries
 
 
 def run_git(args, cwd=None):
@@ -465,7 +498,14 @@ def stage_commitmsg(msg):
     ignored = _batch_ignored(new_paths)
     allowed = load_tracked_ignored_allowlist()
     bad_ignored = [p for p in new_paths if p in ignored and not _allowed_ignored(p, allowed)]
-    bad_root = [p for p in new_paths if "/" not in p and p not in ROOT_FILE_WHITELIST]
+    allowed_root = load_root_entries()
+    bad_root = []
+    seen_root = set()
+    for p in new_paths:
+        top = p.split("/", 1)[0]
+        if top not in allowed_root and top not in seen_root:
+            seen_root.add(top)
+            bad_root.append(top if "/" not in p else "%s/（%s）" % (top, p))
     sizes = _git_batch_check([p for st, p in adds])
     bad_big = ["%s（%d 字节）" % (p, sizes[p]) for st, p in adds
                if sizes.get(p, -1) > THRESHOLD]
@@ -488,7 +528,8 @@ def stage_commitmsg(msg):
     if bad_big:
         errs.append("G2 单个文件超过 5 MB（%d 字节）进入了暂存区：\n  " % THRESHOLD + "\n  ".join(bad_big))
     if bad_root:
-        errs.append("B2 根目录新增一级条目不在白名单：\n  " + "\n  ".join(bad_root))
+        errs.append("B2 根目录新增一级条目不在 root-manifest.tsv（含新根目录及其内文件）：\n  "
+                    + "\n  ".join(bad_root))
     if bad_bakdel:
         errs.append("B3 暂存区包含 12-数据库备份/ 的删除：\n  " + "\n  ".join(bad_bakdel))
     if bad_space:
@@ -617,8 +658,8 @@ def selftest():
 
     # B4 与 pre-commit 链路一致性：自动改正后 B4 不再触发
     repo, g = newrepo("t_b4chain")
-    os.makedirs(os.path.join(repo, "docs"))
-    with open(os.path.join(repo, "docs", "note.md"), "wb") as f:
+    os.makedirs(os.path.join(repo, "01-项目管理", "docs"))
+    with open(os.path.join(repo, "01-项目管理", "docs", "note.md"), "wb") as f:
         f.write("甲\u3000乙\n".encode("utf-8"))
     g("add", "-A")
     check("B4_链路改正放行", 0, run_gate(repo, "pre-commit"))
@@ -650,8 +691,8 @@ def selftest():
     g("reset", "-q", "secret.txt")
     check("G1_撤回后放行", 0, run_gate(repo, "commit-msg", "正常提交说明文本\n"))
     repo, g = newrepo("t_g2")
-    os.makedirs(os.path.join(repo, "data"))
-    open(os.path.join(repo, "data", "big.bin"), "wb").write(b"x" * (THRESHOLD + 1))
+    os.makedirs(os.path.join(repo, "01-项目管理", "data"))
+    open(os.path.join(repo, "01-项目管理", "data", "big.bin"), "wb").write(b"x" * (THRESHOLD + 1))
     g("add", "-A")
     check("G2_大文件拒", 1, run_gate(repo, "commit-msg", "正常提交说明文本\n"))
     check("G2_批准放行", 0, run_gate(repo, "commit-msg", TAG_BIGFILE + " m\n"))
@@ -666,6 +707,14 @@ def selftest():
     open(os.path.join(repo, ".autocorrectrc"), "w", encoding="utf-8").write("rules: {}\n")
     g("add", "-A")
     check("B2_白名单放行", 0, run_gate(repo, "commit-msg", "正常提交说明文本\n"))
+    # 2026-12-21：新根目录（即使根级无文件）同样受 B2 约束
+    repo, g = newrepo("t_b2dir")
+    os.makedirs(os.path.join(repo, "newrootdir"))
+    with open(os.path.join(repo, "newrootdir", "x.md"), "w", encoding="utf-8") as f:
+        f.write("x\n")
+    g("add", "-A")
+    check("B2_新根目录拒", 1, run_gate(repo, "commit-msg", "正常提交说明文本\n"))
+    check("B2_新根目录批准放行", 0, run_gate(repo, "commit-msg", TAG_OWNER + " m\n"))
 
     # B3 备份删除
     repo, g = newrepo("t_b3")
@@ -721,8 +770,8 @@ def selftest():
     check("B5_变体命名拒", 1, run_gate(repo, "commit-msg", "正常提交说明文本\n"))
     # 版本号题名（`1.1.3-pre-v1` 一类）不是旁路副本：2026-10-29 收窄后须放行
     repo, g = newrepo("t_b5ver")
-    os.makedirs(os.path.join(repo, "docs"))
-    open(os.path.join(repo, "docs", "10.10.61-实测-JDK-1.1.3-pre-v1-pause.md"),
+    os.makedirs(os.path.join(repo, "01-项目管理", "docs"))
+    open(os.path.join(repo, "01-项目管理", "docs", "10.10.61-实测-JDK-1.1.3-pre-v1-pause.md"),
          "w", encoding="utf-8").write("x\n")
     g("add", "-A")
     check("B5_版本号题名放行", 0, run_gate(repo, "commit-msg", "正常提交说明文本\n"))
@@ -738,15 +787,15 @@ def selftest():
     g("add", "-A")
     check("B5_删遗留副本放行", 0, run_gate(repo, "commit-msg", "清除遗留旁路备份副本\n"))
     repo, g = newrepo("t_b5ok")
-    os.makedirs(os.path.join(repo, "docs"))
-    open(os.path.join(repo, "docs", "note.md"), "w", encoding="utf-8").write("x\n")
+    os.makedirs(os.path.join(repo, "01-项目管理", "docs"))
+    open(os.path.join(repo, "01-项目管理", "docs", "note.md"), "w", encoding="utf-8").write("x\n")
     g("add", "-A")
     check("B5_正常件放行", 0, run_gate(repo, "commit-msg", "正常提交说明文本\n"))
 
     # H1 提交说明质量（无放行标记）
     repo, g = newrepo("t_h1")
-    os.makedirs(os.path.join(repo, "docs"))
-    open(os.path.join(repo, "docs", "note.md"), "w", encoding="utf-8").write("x\n")
+    os.makedirs(os.path.join(repo, "01-项目管理", "docs"))
+    open(os.path.join(repo, "01-项目管理", "docs", "note.md"), "w", encoding="utf-8").write("x\n")
     g("add", "-A")
     check("H1_占位拒", 1, run_gate(repo, "commit-msg", "1\n"))
     check("H1_过短拒", 1, run_gate(repo, "commit-msg", "fix\n"))

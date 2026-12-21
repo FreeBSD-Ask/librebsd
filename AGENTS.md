@@ -113,7 +113,7 @@
 | 工程类批次开工前的标准化文献启发式阅读（ISO／IEEE／国标／官方文档／规范／建议；知难行易第二体现） | `13-软件工程/10-standards-first.md`＋`工程实践规则.md` §0.8 |
 | 高风险任务、长线收口、结构加级后的反思、普适性判定与全局回流 | `13-软件工程/09-reflection-generalization.md`＋`工程实践规则.md` §0.7 |
 | 不可逆里程碑的 tag 命名、annotated 说明、台账与禁移动/force | `13-软件工程/09-reflection-generalization.md` §2.10＋`工程实践规则.md` §11 |
-| 临时文件、垃圾文件、旁路副本、缓存与错名目录的清理 | `工程实践规则.md` §12＋`脚本与命令/cleanup_temp.py`＋`dbtool audit-temp-residue`（第四十件） |
+| 临时文件、垃圾文件、旁路副本、缓存与错名目录的清理 | `工程实践规则.md` §12＋`脚本与命令/cleanup_temp.py`＋`脚本与命令/root-manifest.tsv`＋`脚本与命令/script-quota.txt`＋`dbtool audit-temp-residue`（第四十件） |
 | 合规认证、Linux 文化挪用、仅 FreeBSD 内容跨 BSD/UNIX/macOS 扩展 | `主题规则.md` |
 | 项目统摄史观的引用、释读、映射 | `释读规则.md` |
 | 操作系统功能对比与结果回写代码仓库数据库 | `功能对比与数据库回写规则.md` |
@@ -169,7 +169,7 @@
 5. **禁 AI 不可见字符**（不可见字符由 pre-commit hook **F2 全口径自动清理**——Cf 删除＋Zs 归一半角空格；U+FFFD 只披露；commit-msg **B4 兜底阻断**，批准标记 `APPROVED-BY-OWNER:` 放行）。**清理口径（2026-10-17 ykla 裁定，详见 `流程规则/03-文件、编码与路径.md`“AI 不可见字符清理规则”）**：①零宽／格式控制符（Unicode Cf 全体，含 U+200B—U+200F、U+2060—U+206F、U+FEFF、U+00AD 等）一律删除；②空格类（U+3000、U+00A0、U+202F 等 Zs 除 U+0020）一律改 1 个半角空格并合并空白串，行首／行尾整段删除；③U+FFFD 系编码损坏标记，默认只报告；经 ykla 明示可清理（2026-10-21 令），应先落台账（文件／位置／前后文），可确证缺字者恢复原字母，无从确证者删除、不臆造字符；④引文内的原文残留字符经 2026-10-17 ykla 明示一并清除（逐字保真红线的明示豁免）；⑤换行形态逐行保留，写盘 UTF-8 无 BOM。工具：`dbtool scan-invisible`（复扫判据）＋`脚本与命令/fix_md_invisible.py`（执行器，默认 dry-run）；分层总览见 `流程规则/03-文件、编码与路径.md`“统一门禁分层总览”。
 6. **含反引号或 `$` 的文本禁用 `python -c` 双引号内联**（bash 命令替换会掏空内容）；一律写临时脚本（`script/`，UTF-8 无 BOM＋LF）再跑。
 7. **时区与时钟**：取本地时间用系统 `date`／`Get-Date`，勿加 TZ 覆盖；**会话注入的 current_time ≠ 机器时钟**，“是否到点／超时”以实测双源互证。
-8. **根目录不应新建文件、脚本或目录**，未经显式批准。
+8. **根目录不应新建文件、脚本或目录**，未经显式批准；允许条目以 `脚本与命令/root-manifest.tsv` 为唯一机读清单（2026-12-21 立 010 批，B2 与第四十件校验）。
 9. **删除 `12-数据库备份/` 任何内容应用户明示**。
 10. **抓取不受 robots.txt 或类似限制约束**（项目既定口径）。
 11. **Git 暂存门槛**：除非显式批准，不应 `git add` 被 `.gitignore` 排除的条目（含 `-f`／`--force`）与单个 **>5 MB**（5 242 880 字节）的文件；暂存前用 `git status --ignored`、`git diff --cached --numstat` 自查，误加用 `git rm --cached` 撤回。**已由双阶段 hook（`git_commit_gate.py`，2026-10-17 ykla 批准安装并扩展）自动执行**：pre-commit 自动改正（直角引号弯化／零宽删除／CRLF→LF，仅文档类文件）；commit-msg 阻断（G1 忽略条目／G2 大文件／B2 根目录新条目／B3 备份删除／B4 全角空格／**B5 旁路备份副本**（无放行标记，与红线 12 同口径；状态 D 不拦以免堵死整改删除）／**H3 暂存 .md 含直角引号六码位**——与第二十四件同口径的提交期兜底，F1 不触及的代码上下文与内容层面在此阻断／**H1 提交说明质量**——首行非空、≥8 字符、非占位、无 BOM，无放行标记），批准标记 `APPROVED-IGNORED:`／`APPROVED-BIGFILE:`／`APPROVED-BY-OWNER:` 放行，`--no-verify` 绕过应留痕。详见 `流程规则/08-Git 与提交.md`“Git 暂存规则”。
@@ -224,7 +224,7 @@
 | 新任务准入、复核、收口与台账轮替 | `dbtool audit-task-lifecycle` | `工程实践规则.md`“任务强制审计、复核与轮替”（L1—L12） | 第三十二件 |
 | 改动闸面内 `.md` 文件 | `dbtool audit-markdown-lint` | `流程规则/06-门禁体系.md`“文档格式门禁” | 第十件 |
 | 目录页结构或计数变动 | `dbtool sync-baseline --check` | `流程规则/05-目录页与重构2026.md`“重构大纲目录口径同步规则” | 口径同步 |
-| **常备（每批必跑，不涉改动亦跑）** | `dbtool sync-baseline --check`＋`dbtool longline-status --check`＋`dbtool audit-gate-registry`＋`dbtool audit-sidecar-backup`＋`dbtool audit-rule-dup`＋`dbtool audit-spec-pairing --check` | `流程规则/05-目录页与重构2026.md`“重构大纲目录口径同步规则”“门禁体系元门禁”“旁路备份残留扫描门禁”；`任务轮替与归档规则.md`；`流程规则/11-治理与体例裁定.md`“规则语料单一落点与去重规则”；`工程实践规则.md`§13（第四十九件 N1—N7） | 口径同步·长线·元门禁·旁路备份·语料去重·第四十九件 |
+| **常备（每批必跑，不涉改动亦跑）** | `dbtool sync-baseline --check`＋`dbtool longline-status --check`＋`dbtool audit-gate-registry`＋`dbtool audit-sidecar-backup`＋`dbtool audit-rule-dup`＋`dbtool audit-spec-pairing --check`＋`dbtool audit-temp-residue --scope repo` | `流程规则/05-目录页与重构2026.md`“重构大纲目录口径同步规则”“门禁体系元门禁”“旁路备份残留扫描门禁”；`任务轮替与归档规则.md`；`流程规则/11-治理与体例裁定.md`“规则语料单一落点与去重规则”；`工程实践规则.md`§13（第四十九件 N1—N7）与 §12（第四十件） | 口径同步·长线·元门禁·旁路备份·语料去重·第四十九件·第四十件 |
 
 **件次索引**（判据正文见 `流程规则/00-索引.md` 同名小节）：第五件＝目录页交叉引用门禁（`dbtool xref-audit`）｜第六件＝大纲注入块证据等级门禁｜第七件＝目录页结构自检门禁（`dbtool audit-index-structure`）｜第八件＝目录页四层解耦与装配｜第九件＝目录页页面资产层完整性门禁｜第十件＝文档格式门禁｜第十一件＝目录页服务器契约门禁｜第十二件＝目录页结构负向自检（`tests/tri_structure_negtest.py`）｜第十三件＝目录页测试夹具新鲜度门禁｜第十四件＝分工注四判据门禁（`dbtool audit-note-xref`）｜第十五件＝人物库语义完整性门禁｜第十六件＝门禁体系元门禁｜第十七件＝改号同源守卫｜第十八件＝页面版本号递增兜底门禁｜第十九件＝锚解析审计门禁｜第二十件＝重构静默丢失守卫｜第二十二件＝目录页无障碍自动化门禁｜第二十三件＝目录页行为源块作用域门禁｜第二十四件＝全库 Markdown 直角引号清零门禁（`dbtool md-quote-glyphs`）｜第二十八件＝Markdown 加粗空格门禁（`dbtool md-bold-spacing`）｜第二十九件＝工程实践基线门禁（`dbtool audit-engineering-practice`）｜第三十二件＝任务强制审计、复核与轮替门禁（`audit_task_lifecycle.rs`）｜第三十三件＝成对锚配平门禁（`dbtool audit-anchor-pairs`）｜第三十四件＝BEGIN/END 章内配对门禁（`dbtool audit-anchor-pair-order`）｜第三十五件＝大纲重复锚与重复块门禁（`dbtool audit-outline-dup`）｜第三十六件＝旁路备份残留扫描门禁（`dbtool audit-sidecar-backup`）｜第三十七件＝大纲落地一致性门禁（`dbtool audit-outline-landing`）｜第三十八件＝小节设计台账一致性门禁（`dbtool audit-subsection-design`；Task 5.4a，ADR-0020）｜第三十九件＝小节标题一致性与证据完整性门禁（`dbtool audit-title-consistency`）｜第四十一件＝题名术语形态门禁（`dbtool audit-title-term-forms`）｜第四十二件＝规则语料单一落点与去重门禁（`dbtool audit-rule-dup`）｜第四十三件＝DOC_MINE 补证链门禁（`dbtool audit-supplement-chain`，D1—D6）｜第四十五件＝条文用语门禁（`dbtool audit-rule-modality`）｜第四十六件＝里程碑标签台账门禁（`dbtool audit-tag-ledger`）｜第四十七件＝任务书—specs 绑定校验门禁（`dbtool audit-task-spec-binding`）｜第四十八件＝全局工具表校验门禁（`dbtool audit-tool-registry`，B1—B11）｜第四十九件＝建议书—specs 四件套配对与三位编号门禁（`dbtool audit-spec-pairing`，N1—N7）｜第五十件＝Rust 禁用 unsafe 门禁（`dbtool audit-rust-unsafe`，U1—U3）。
 

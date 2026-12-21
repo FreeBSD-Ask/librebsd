@@ -1,0 +1,39 @@
+entry	type	status	owner	purpose	lifecycle	retention
+.git	dir	vcs	git	版本库内部数据	persistent	随仓库
+.github	dir	tracked	运维	GitHub Actions、Issue 模板与 PR 模板	canonical	随仓库
+00-编纂规则与格式规范	dir	tracked	规则	规则唯一真相源、操作手册、叙事参照与固定脚本	canonical	随仓库
+01-项目管理	dir	tracked	管理	变更记录、规划归档、工程决策与技术债、架构文档	canonical	随仓库
+02-sacred源材料	dir	tracked	指导	编纂指导思想源材料与 sacred_sources 库	canonical	随仓库
+03-原始史料库	dir	tracked	史料	一手史料、代码仓库、邮件列表、考据记录	canonical	随仓库
+04-现代研究文献	dir	tracked	研究	研究产出、claim 唯一真值、参考文献	canonical	随仓库
+05-卷册大纲	dir	tracked	大纲	大纲目录页、映射台账、卷章节目录	canonical	随仓库
+07-事实核查记录	dir	tracked	核查	原子事实核查记录	canonical	随仓库
+08-核查报告与多轮复核	dir	tracked	核查	汇总报告、多轮复核与目录审计	canonical	随仓库
+10-交叉索引	dir	tracked	索引	八类交叉索引与历史对象登记	canonical	随仓库
+11-元数据接口	dir	tracked	接口	章节元数据、交叉引用与引文记录	canonical	随仓库
+12-数据库备份	dir	tracked	备份	数据库与大纲备份归档层（删除须 ykla 明示）	archival	按备份策略
+13-软件工程	dir	tracked	方法论	工程实践方法论基线与模板	canonical	随仓库
+specs	dir	tracked	治理	工程批次建议书配套 spec 四件套	canonical	随仓库
+review_logs	dir	tracked	归档	评审日志冻结层	archival	冻结
+旧大纲-20261023	dir	tracked	归档	迁移前旧大纲全文（只减不增）	archival	消化至零
+script	dir	ignored	工作区	唯一临时脚本与中间产物区（配额见 script-quota.txt）	temp	按配额与 TTL 清理
+.codebuddy	dir	ignored	工具	IDE 扩展运行态（可选）	runtime	可随时清空
+.mimosa	dir	ignored	工具	Mimosa 插件 hook-state 与扫描缓存（可选，存量候清）	runtime	7 日 TTL
+.screenshots	dir	ignored	工具	浏览器测试截图输出（可选）	runtime	7 日 TTL
+.trae	dir	ignored	工具	Trae 工作区（.trae/specs 不入库，可选）	runtime	随会话
+.workbuddy	dir	ignored	工具	WorkBuddy 状态与记忆（历史工具，可选）	runtime	择期归档或清理
+.workbuddy-ai	dir	ignored	工具	WorkBuddy AI 状态与记忆（历史工具，可选）	runtime	择期归档或清理
+.zcode	dir	ignored	工具	ZCode 工作区状态（历史工具，可选）	runtime	择期归档或清理
+.autocorrectrc	file	tracked	规则	AutoCorrect 配置	canonical	随仓库
+.gitattributes	file	tracked	版本	Git 属性与换行策略	canonical	随仓库
+.gitignore	file	tracked	版本	Git 忽略规则	canonical	随仓库
+.markdownlint.json	file	tracked	规则	markdownlint 配置	canonical	随仓库
+AGENTS.md	file	tracked	规则	项目协作指南（根目录唯一权威）	canonical	随仓库
+CODE_OF_CONDUCT.md	file	tracked	社区	行为准则	canonical	随仓库
+CONTRIBUTING.md	file	tracked	社区	参与指引	canonical	随仓库
+LICENSE	file	tracked	法律	许可证	canonical	随仓库
+README.md	file	tracked	入口	仓库入口与质量设施说明	canonical	随仓库
+SECURITY.md	file	tracked	安全	安全策略与漏洞报告渠道	canonical	随仓库
+favicon.ico	file	tracked	品牌	根级站点图标（历史根件）	canonical	随仓库
+logo.svg	file	tracked	品牌	根级站点标识（历史根件）	canonical	随仓库
+mckusick.html	file	tracked	史料	McKusick 主页快照（历史根件，待迁 03）	canonical	待迁移
