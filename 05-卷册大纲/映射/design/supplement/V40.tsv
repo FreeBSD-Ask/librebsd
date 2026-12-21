@@ -97,3 +97,6 @@ V40.3.3.1	corpus_gap		CL-RM-502471	mailing_list	primary	ROW_MINE	008-9-fill-f078
 V40.3.3.4	corpus_gap		CL-RM-502492	mailing_list	primary	ROW_MINE	008-9-fill-f079	supplemented	调度器扩展：209819 sched_lock 释放过早曾在 i386／alpha 破坏 MP 系统
 V40.3.3.5	corpus_gap		CL-RM-502493	mailing_list	primary	ROW_MINE	008-9-fill-f079	supplemented	历史包袱：209867 LWP 基础设施可撑 M:N 与 1:1、342407 2.0 后 SA 接口成永久 COMPAT 义务
 V40.3.3.6	corpus_gap		CL-RM-502494	mailing_list	primary	ROW_MINE	008-9-fill-f079	supplemented	迁移代价：215993 内核与 libpthread 同时改动、须重编内核与 userland
+V40.3.4.2	corpus_gap		CL-RM-502523	mailing_list	primary	ROW_MINE	008-9-fill-f080	supplemented	锁竞争实测：336260 MP 硬件跑 UP 内核须标核数、228253 cli/sti 逾 70 周期但无基准
+V40.3.4.3	corpus_gap		CL-RM-502524	mailing_list	primary	ROW_MINE	008-9-fill-f080	supplemented	中断分发：228555 中断仍集中单 CPU（时钟／核间除外）、342567 每 CPU SPL 回归
+V40.3.4.4	corpus_gap		CL-RM-502525	mailing_list	primary	ROW_MINE	008-9-fill-f080	supplemented	多核计时：228804 计时与周期计数器勿混、230451 timecounter 移植入工作树；timecounter 主题提交 2006-02 首现
