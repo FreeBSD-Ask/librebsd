@@ -814,11 +814,13 @@ fn load_candidates(cfg: &JudgeCfg, vols: &[u32]) -> Result<Vec<Value>> {
         .map(|v| duck::quote_literal(&format!("V-{v:03}")))
         .collect::<Vec<_>>()
         .join(",");
+    let vol_nums = vols
+        .iter()
+        .map(|v| v.to_string())
+        .collect::<Vec<_>>()
+        .join(",");
     let mut kw_values = String::new();
     for (vol, kw, w) in VOL_KW {
-        if !vols.contains(vol) {
-            continue;
-        }
         if !kw_values.is_empty() {
             kw_values.push(',');
         }
@@ -839,15 +841,21 @@ CREATE TEMP TABLE cand AS
   FROM slot_assignment s
   WHERE s.verdict='NEEDS_COMPLETION' AND s.target_uid IN ({vol_uids})
   UNION
-  SELECT s.claim_id, '' AS cur_uid, s.verdict AS v0
-  FROM slot_assignment s
-  JOIN hc.claim c ON c.claim_id = s.claim_id
-  WHERE s.verdict='UNDECIDED'
-    AND EXISTS (
-      SELECT 1 FROM vkw k
-      WHERE lower(coalesce(c.claim_text,'')) LIKE '%' || k.kw || '%'
-        AND k.w >= 0.60 -- 与 ROUTE_MIN_W 同步：低于路由阈值的泛词不拉候选
-    );
+  SELECT r.claim_id, '' AS cur_uid, 'UNDECIDED' AS v0
+  FROM (
+    SELECT kh.claim_id, kh.vol,
+           row_number() OVER (PARTITION BY kh.claim_id ORDER BY kh.mw DESC, kh.vol ASC) AS rn
+    FROM (
+      SELECT s.claim_id, k.vol, max(k.w) AS mw
+      FROM slot_assignment s
+      JOIN hc.claim c ON c.claim_id = s.claim_id
+      JOIN vkw k ON k.w >= 0.60
+                AND lower(coalesce(c.claim_text,'')) LIKE '%' || k.kw || '%'
+      WHERE s.verdict='UNDECIDED'
+      GROUP BY 1, 2
+    ) kh
+  ) r
+  WHERE r.rn = 1 AND r.vol IN ({vol_nums});
 SELECT
   c.claim_id, cand.cur_uid, cand.v0,
   coalesce(c.claim_text,'') AS claim_text,

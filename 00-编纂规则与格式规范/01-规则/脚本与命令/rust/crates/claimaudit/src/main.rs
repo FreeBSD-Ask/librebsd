@@ -167,7 +167,13 @@ fn run(cli: Cli) -> Result<()> {
                     format!("historical_claims_audit_g{group}.duckdb")
                 })
             });
-            let batch = batch.unwrap_or_else(|| format!("008-{group}-b001"));
+            let batch = batch.unwrap_or_else(|| {
+                if wave2 {
+                    format!("w2g{group}-b001")
+                } else {
+                    format!("008-{group}-b001")
+                }
+            });
             let default_suffix = if wave2 {
                 format!("w2g{group}")
             } else {
@@ -212,7 +218,13 @@ fn run(cli: Cli) -> Result<()> {
                     format!("historical_claims_audit_g{group}.duckdb")
                 })
             });
-            let batch = batch.unwrap_or_else(|| format!("008-{group}-recon-b001"));
+            let batch = batch.unwrap_or_else(|| {
+                if wave2 {
+                    format!("w2g{group}-recon-b001")
+                } else {
+                    format!("008-{group}-recon-b001")
+                }
+            });
             let _ = audit; // reconcile 只读 claim 库与组库
             let default_suffix = if wave2 {
                 format!("w2g{group}")
