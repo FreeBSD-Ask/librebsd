@@ -24,6 +24,15 @@ pub fn cli_exe() -> String {
         .into_owned()
 }
 
+/// 构造只读数据库命令行参数：既有库加 `-readonly`（允许多进程并发读，避免读批互斥锁）；
+/// 尚不存在的库不加该旗标，保持调用方既有行为（空库可被创建）。
+fn readonly_args(cmd: &mut Command, db: &Path) {
+    if db.exists() {
+        cmd.arg("-readonly");
+    }
+    cmd.arg(db);
+}
+
 /// 在指定库执行 SQL（不返回值），stdin 传入。
 pub fn run_sql_db(db: &Path, sql: &str) -> Result<()> {
     let mut child = Command::new(cli_exe())
@@ -50,10 +59,36 @@ pub fn run_sql_db(db: &Path, sql: &str) -> Result<()> {
     Ok(())
 }
 
+/// 在内存库执行多语句脚本（stdin），不落盘（用于 ATTACH 只读源库的候选查询／快照构建）。
+pub fn run_sql_memory(sql: &str) -> Result<()> {
+    let mut child = Command::new(cli_exe())
+        .stdin(Stdio::piped())
+        .stdout(Stdio::null())
+        .stderr(Stdio::piped())
+        .spawn()
+        .with_context(|| format!("无法执行 {}", cli_exe()))?;
+    child
+        .stdin
+        .as_mut()
+        .context("stdin 不可用")?
+        .write_all(sql.as_bytes())
+        .context("写入 SQL 失败")?;
+    let out = child.wait_with_output().context("等待 duckdb 失败")?;
+    if !out.status.success() {
+        bail!(
+            "duckdb 内存脚本执行失败（{}）：{}",
+            out.status,
+            String::from_utf8_lossy(&out.stderr)
+        );
+    }
+    Ok(())
+}
+
 /// 查询并把结果按 JSON 行返回（每行一个对象）。调用方负责控制结果规模。
 pub fn query_rows(db: &Path, sql: &str) -> Result<Vec<Value>> {
-    let child = Command::new(cli_exe())
-        .arg(db)
+    let mut cmd = Command::new(cli_exe());
+    readonly_args(&mut cmd, db);
+    let child = cmd
         .args(["-json", "-c", sql])
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
@@ -67,20 +102,16 @@ pub fn query_rows(db: &Path, sql: &str) -> Result<Vec<Value>> {
             String::from_utf8_lossy(&out.stderr)
         );
     }
-    let text = String::from_utf8_lossy(&out.stdout);
-    let trimmed = text.trim();
-    if trimmed.is_empty() {
-        return Ok(Vec::new());
-    }
-    let parsed: Value = serde_json::from_str(trimmed).context("解析 duckdb JSON 输出失败")?;
-    Ok(parsed.as_array().cloned().unwrap_or_default())
+    parse_json_rows(&out.stdout)
 }
 
 /// 执行多语句脚本（stdin），返回最后一条 SELECT 的 JSON 行。
 /// 用于需要 ATTACH／TEMP TABLE 的复杂查询；非 SELECT 语句不产生结果集。
+/// 既有库以 `-readonly` 打开，允许多进程并发读；临时表仍可创建。
 pub fn query_rows_script(db: &Path, sql: &str) -> Result<Vec<Value>> {
-    let mut child = Command::new(cli_exe())
-        .arg(db)
+    let mut cmd = Command::new(cli_exe());
+    readonly_args(&mut cmd, db);
+    let mut child = cmd
         .arg("-json")
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
@@ -101,7 +132,37 @@ pub fn query_rows_script(db: &Path, sql: &str) -> Result<Vec<Value>> {
             String::from_utf8_lossy(&out.stderr)
         );
     }
-    let text = String::from_utf8_lossy(&out.stdout);
+    parse_json_rows(&out.stdout)
+}
+
+/// 在内存库执行多语句脚本，返回 JSON 行（不落盘、不取得任何库文件锁）。
+pub fn query_rows_memory_script(sql: &str) -> Result<Vec<Value>> {
+    let mut child = Command::new(cli_exe())
+        .arg("-json")
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn()
+        .with_context(|| format!("无法执行 {}", cli_exe()))?;
+    child
+        .stdin
+        .as_mut()
+        .context("stdin 不可用")?
+        .write_all(sql.as_bytes())
+        .context("写入 SQL 失败")?;
+    let out = child.wait_with_output().context("等待 duckdb 失败")?;
+    if !out.status.success() {
+        bail!(
+            "duckdb 内存查询失败（{}）：{}",
+            out.status,
+            String::from_utf8_lossy(&out.stderr)
+        );
+    }
+    parse_json_rows(&out.stdout)
+}
+
+fn parse_json_rows(stdout: &[u8]) -> Result<Vec<Value>> {
+    let text = String::from_utf8_lossy(stdout);
     let trimmed = text.trim();
     if trimmed.is_empty() {
         return Ok(Vec::new());

@@ -544,6 +544,28 @@ pub struct JudgeCfg {
     pub sample: usize,
     /// 组表后缀（缺省同 group；任务组号与 domain_group 号不同时显式指定）
     pub table_suffix: String,
+    /// 显式候选快照路径；缺省自动探测 `script/_claimaudit_snapshots/<suffix>.duckdb`
+    pub snapshot: Option<PathBuf>,
+    /// 禁用候选快照，强制实时归卷 SQL
+    pub no_snapshot: bool,
+}
+
+/// 候选快照构建参数（T301 加速，2026-12-21 010 批决策 D-W2-04）。
+pub struct SnapshotCfg {
+    pub root: PathBuf,
+    pub group: u32,
+    pub wave2: bool,
+    pub out: PathBuf,
+    pub audit_db: PathBuf,
+    pub claim_db: PathBuf,
+    pub apply: bool,
+}
+
+/// 候选快照默认落点：`script/_claimaudit_snapshots/<表后缀>.duckdb`（可再生临时缓存）。
+pub fn default_snapshot_path(root: &Path, table_suffix: &str) -> PathBuf {
+    root.join("script")
+        .join("_claimaudit_snapshots")
+        .join(format!("{table_suffix}.duckdb"))
 }
 
 /// 单条判定结果。
@@ -607,8 +629,36 @@ pub fn run(cfg: &JudgeCfg) -> Result<()> {
         subsecs.len()
     );
 
-    // 候选取数（NEEDS_COMPLETION 本组卷 + UNDECIDED 命中本组强特征词）
-    let rows = load_candidates(cfg, &vols)?;
+    // 候选取数：优先使用候选快照（一次归卷、逐批复用）；无快照回退实时归卷 SQL。
+    let default_snap = default_snapshot_path(&cfg.root, &cfg.table_suffix);
+    let snapshot_path = if cfg.no_snapshot {
+        None
+    } else if let Some(p) = &cfg.snapshot {
+        if !p.is_file() {
+            bail!(
+                "候选快照不存在：{}；先跑 `claimaudit snapshot --wave2 --group {} --apply` 或改用 --no-snapshot",
+                p.display(),
+                cfg.group
+            );
+        }
+        Some(p.clone())
+    } else if default_snap.is_file() {
+        Some(default_snap.clone())
+    } else {
+        eprintln!(
+            "[judge] 未发现候选快照（{}）；回退实时归卷 SQL（可先跑 claimaudit snapshot --wave2 --group {} --apply 建快照）",
+            default_snap.display(),
+            cfg.group
+        );
+        None
+    };
+    let rows = match snapshot_path {
+        Some(p) => {
+            eprintln!("[judge] 使用候选快照：{}", p.display());
+            load_candidates_from_snapshot(cfg, &p)?
+        }
+        None => load_candidates(cfg, &vols)?,
+    };
     let total = rows.len();
     eprintln!("[judge] 候选 claim={total}（limit={}）", cfg.limit);
 
@@ -807,8 +857,8 @@ fn build_subsec_index(subsecs: &[(String, u32, String)]) -> SubsecIndex {
     idx
 }
 
-/// 候选 SQL：ATTACH claim 库（只读）与 audit 库（只读），聚合证据特征。
-fn load_candidates(cfg: &JudgeCfg, vols: &[u32]) -> Result<Vec<Value>> {
+/// 候选归卷 TEMP 表构建 SQL（`slot_table` 为主库／ATTACH 别名限定后的 `slot_assignment`）。
+fn candidate_cte_sql(vols: &[u32], slot_table: &str) -> String {
     let vol_uids = vols
         .iter()
         .map(|v| duck::quote_literal(&format!("V-{v:03}")))
@@ -831,14 +881,13 @@ fn load_candidates(cfg: &JudgeCfg, vols: &[u32]) -> Result<Vec<Value>> {
         // 仅候选池 UNDECIDED 不路由（哑行使 EXISTS 恒假，不越组）。待补特征词后复跑候选池。
         kw_values.push_str("(NULL,NULL,0)");
     }
-    let sql = format!(
+    format!(
         r#"
-ATTACH {claim_db} AS hc (READ_ONLY);
 CREATE TEMP TABLE vkw(vol INT, kw VARCHAR, w DOUBLE);
 INSERT INTO vkw VALUES {kw_values};
 CREATE TEMP TABLE cand AS
   SELECT s.claim_id, s.target_uid AS cur_uid, s.verdict AS v0
-  FROM slot_assignment s
+  FROM {slot_table} s
   WHERE s.verdict='NEEDS_COMPLETION' AND s.target_uid IN ({vol_uids})
   UNION
   SELECT r.claim_id, '' AS cur_uid, 'UNDECIDED' AS v0
@@ -847,7 +896,7 @@ CREATE TEMP TABLE cand AS
            row_number() OVER (PARTITION BY kh.claim_id ORDER BY kh.mw DESC, kh.vol ASC) AS rn
     FROM (
       SELECT s.claim_id, k.vol, max(k.w) AS mw
-      FROM slot_assignment s
+      FROM {slot_table} s
       JOIN hc.claim c ON c.claim_id = s.claim_id
       JOIN vkw k ON k.w >= 0.60
                 AND lower(coalesce(c.claim_text,'')) LIKE '%' || k.kw || '%'
@@ -856,6 +905,13 @@ CREATE TEMP TABLE cand AS
     ) kh
   ) r
   WHERE r.rn = 1 AND r.vol IN ({vol_nums});
+"#
+    )
+}
+
+/// 证据特征聚合 SELECT（从 TEMP 表 `cand` 取候选，JOIN `hc` 的 claim／evidence／raw_source）。
+fn feature_select_sql() -> &'static str {
+    r#"
 SELECT
   c.claim_id, cand.cur_uid, cand.v0,
   coalesce(c.claim_text,'') AS claim_text,
@@ -883,10 +939,135 @@ GROUP BY c.claim_id, cand.cur_uid, cand.v0, c.claim_text, c.claim_type,
          c.evidence_level, c.status, c.time_start, c.date_display,
          c.controversy_id, c.quality_note
 ORDER BY c.claim_id
-"#,
-        claim_db = duck::quote_literal(&cfg.claim_db.to_string_lossy()),
+"#
+}
+
+/// 实时候选查询：内存 DuckDB ATTACH audit／claim（只读），不取得任何库写锁。
+/// 与旧实现（主库打开 audit_db）语义逐行等价，供无快照回退与快照构建共用。
+fn load_candidates(cfg: &JudgeCfg, vols: &[u32]) -> Result<Vec<Value>> {
+    let sql = format!(
+        "ATTACH {audit} AS aud (READ_ONLY);\nATTACH {claim} AS hc (READ_ONLY);\n{cte}\n{feat}\n",
+        audit = duck::quote_literal(&cfg.audit_db.to_string_lossy()),
+        claim = duck::quote_literal(&cfg.claim_db.to_string_lossy()),
+        cte = candidate_cte_sql(vols, "aud.slot_assignment"),
+        feat = feature_select_sql(),
     );
-    duck::query_rows_script(&cfg.audit_db, &sql)
+    duck::query_rows_memory_script(&sql)
+}
+
+/// 候选快照读取：校验组别与来源新鲜度后整表读出（小文件，毫秒—亚秒级）。
+fn load_candidates_from_snapshot(cfg: &JudgeCfg, snap: &Path) -> Result<Vec<Value>> {
+    let meta = duck::query_rows(snap, "SELECT * FROM snapshot_meta LIMIT 1")?;
+    let Some(m) = meta.first() else {
+        bail!("候选快照缺 snapshot_meta：{}", snap.display());
+    };
+    let sg = m.get("group_no").and_then(Value::as_i64).unwrap_or(-1);
+    let sw = m
+        .get("is_wave2")
+        .map(|v| v.as_bool().unwrap_or_else(|| v.as_i64().unwrap_or(0) != 0))
+        .unwrap_or(false);
+    if sg != cfg.group as i64 || sw != cfg.wave2 {
+        bail!(
+            "候选快照与目标组不匹配（快照 group={} wave2={}；本次 group={} wave2={}）：{}",
+            sg,
+            sw,
+            cfg.group,
+            cfg.wave2,
+            snap.display()
+        );
+    }
+    if let Ok(sm) = std::fs::metadata(snap).and_then(|m| m.modified()) {
+        for (label, p) in [("claim_db", &cfg.claim_db), ("audit_db", &cfg.audit_db)] {
+            if let Ok(mm) = std::fs::metadata(p).and_then(|m| m.modified()) {
+                if mm > sm {
+                    eprintln!(
+                        "[judge] 警告：{label} mtime 晚于候选快照；若全库归卷已变，先重跑 `claimaudit snapshot --wave2 --group {} --apply`",
+                        cfg.group
+                    );
+                }
+            }
+        }
+    }
+    duck::query_rows(snap, "SELECT * FROM candidates ORDER BY claim_id")
+}
+
+fn fs_mtime_secs(p: &Path) -> u64 {
+    std::fs::metadata(p)
+        .and_then(|m| m.modified())
+        .ok()
+        .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
+        .map(|d| d.as_secs())
+        .unwrap_or(0)
+}
+
+/// 构建候选快照（T301 加速）：一次归卷 SQL 落 `<out>`（表 `candidates`＋`snapshot_meta`），
+/// 后续各批判定直接读快照，避免每批重扫 1.2 GB claim 库。`--apply` 才写盘。
+pub fn build_snapshot(cfg: &SnapshotCfg) -> Result<()> {
+    let (vols, _titles) = load_group_vols(&cfg.root, cfg.group, cfg.wave2)?;
+    if vols.is_empty() {
+        bail!("卷域划分中找不到 group={}", cfg.group);
+    }
+    if !cfg.apply {
+        eprintln!(
+            "[snapshot] dry-run；将构建 group={} 卷={:?} 的候选快照 -> {}",
+            cfg.group,
+            vols,
+            cfg.out.display()
+        );
+        eprintln!("[snapshot] dry-run 不写盘；加 --apply 落盘（首建约 30 秒，后续批次毫秒级读取）");
+        return Ok(());
+    }
+    if let Some(parent) = cfg.out.parent() {
+        std::fs::create_dir_all(parent)
+            .with_context(|| format!("建快照目录失败：{}", parent.display()))?;
+    }
+    let tmp = cfg.out.with_extension("duckdb.tmp");
+    let _ = std::fs::remove_file(&tmp);
+    let claim_mtime = fs_mtime_secs(&cfg.claim_db);
+    let audit_mtime = fs_mtime_secs(&cfg.audit_db);
+    let vols_lit = duck::quote_literal(
+        &vols
+            .iter()
+            .map(|v| v.to_string())
+            .collect::<Vec<_>>()
+            .join(","),
+    );
+    let wave_int = if cfg.wave2 { 1 } else { 0 };
+    let sql = format!(
+        "ATTACH {audit} AS aud (READ_ONLY);\nATTACH {claim} AS hc (READ_ONLY);\nATTACH {snap} AS snap;\n{cte}\n\
+         CREATE TABLE snap.candidates AS {feat};\n\
+         CREATE TABLE snap.snapshot_meta AS SELECT {group} AS group_no, {wave_int} AS is_wave2, {vols_lit} AS vols, count(*) AS candidate_count, strftime(current_timestamp, '%Y-%m-%dT%H:%M:%S') AS built_at, {claim_mtime} AS claim_db_mtime, {audit_mtime} AS audit_db_mtime FROM snap.candidates;\n\
+         DETACH snap;\n",
+        audit = duck::quote_literal(&cfg.audit_db.to_string_lossy()),
+        claim = duck::quote_literal(&cfg.claim_db.to_string_lossy()),
+        snap = duck::quote_literal(&tmp.to_string_lossy()),
+        cte = candidate_cte_sql(&vols, "aud.slot_assignment"),
+        feat = feature_select_sql(),
+        group = cfg.group,
+        wave_int = wave_int,
+        vols_lit = vols_lit,
+        claim_mtime = claim_mtime,
+        audit_mtime = audit_mtime,
+    );
+    if let Err(e) = duck::run_sql_memory(&sql) {
+        let _ = std::fs::remove_file(&tmp);
+        return Err(e);
+    }
+    if cfg.out.exists() {
+        std::fs::remove_file(&cfg.out)
+            .with_context(|| format!("移除旧快照失败：{}", cfg.out.display()))?;
+    }
+    std::fs::rename(&tmp, &cfg.out)
+        .with_context(|| format!("收尾候选快照失败：{}", cfg.out.display()))?;
+    eprintln!(
+        "[snapshot] 已写出候选快照 -> {}（group={} 卷={:?}；源库 mtime claim={} audit={}）",
+        cfg.out.display(),
+        cfg.group,
+        vols,
+        claim_mtime,
+        audit_mtime
+    );
+    Ok(())
 }
 
 fn parse_feat(r: &Value) -> Result<Feat> {
@@ -1369,5 +1550,17 @@ mod tests {
         assert_eq!(l_volume_level(4), 4);
         assert_eq!(l_volume_level(3), 3);
         assert_eq!(l_volume_level(2), 1);
+    }
+
+    #[test]
+    fn snapshot_default_path_under_script() {
+        let p = default_snapshot_path(Path::new("repo"), "w2g3");
+        assert!(
+            p.ends_with(
+                Path::new("script")
+                    .join("_claimaudit_snapshots")
+                    .join("w2g3.duckdb")
+            )
+        );
     }
 }

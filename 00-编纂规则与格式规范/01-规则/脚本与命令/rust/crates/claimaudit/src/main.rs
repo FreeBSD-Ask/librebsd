@@ -67,6 +67,33 @@ enum Commands {
         /// 组表后缀（缺省同 group；任务组号与 domain_group 号不同时显式指定）
         #[arg(long = "table-suffix")]
         table_suffix: Option<String>,
+        /// 候选快照库路径；缺省自动探测 script/_claimaudit_snapshots/<表后缀>.duckdb
+        #[arg(long)]
+        snapshot: Option<PathBuf>,
+        /// 禁用候选快照，强制实时归卷 SQL
+        #[arg(long = "no-snapshot")]
+        no_snapshot: bool,
+    },
+    /// 构建候选快照（T301 加速）：一次归卷落快照，后续 judge 批次免重复 LIKE 全库扫描
+    Snapshot {
+        /// 卷域组号（缺省旧 domain_group 2—11；--wave2 时为 Wave 2 的 1—20）
+        #[arg(long, default_value_t = 2)]
+        group: u32,
+        /// Wave 2 模式：按 `卷域划分-wave2-20组.tsv` 的 `group_no=008-{N}` 取卷
+        #[arg(long = "wave2")]
+        wave2: bool,
+        /// 快照输出路径；缺省 script/_claimaudit_snapshots/<表后缀>.duckdb
+        #[arg(long = "out")]
+        out: Option<PathBuf>,
+        /// 目标库（读 slot_assignment 与 target_set）；缺省独立库
+        #[arg(long = "audit-db")]
+        audit_db: Option<PathBuf>,
+        /// claim 库；缺省 historical_claims.duckdb
+        #[arg(long = "claim-db")]
+        claim_db: Option<PathBuf>,
+        /// 组表后缀（缺省 w2g{N} 或 group）
+        #[arg(long = "table-suffix")]
+        table_suffix: Option<String>,
     },
     /// 原始库哈希对账（T303）→ 写 source_reconciliation_{gN|w2gN}
     Reconcile {
@@ -151,6 +178,8 @@ fn run(cli: Cli) -> Result<()> {
             claim_db,
             sample,
             table_suffix,
+            snapshot,
+            no_snapshot,
         } => {
             let audit = audit_db.map(|p| p.to_path_buf()).unwrap_or_else(|| {
                 root.join("04-现代研究文献")
@@ -191,8 +220,47 @@ fn run(cli: Cli) -> Result<()> {
                 apply: cli.apply,
                 sample,
                 table_suffix: table_suffix.unwrap_or(default_suffix),
+                snapshot,
+                no_snapshot,
             };
             judge::run(&cfg)
+        }
+        Commands::Snapshot {
+            group,
+            wave2,
+            out,
+            audit_db,
+            claim_db,
+            table_suffix,
+        } => {
+            let audit = audit_db.map(|p| p.to_path_buf()).unwrap_or_else(|| {
+                root.join("04-现代研究文献")
+                    .join("historical_claims_audit.duckdb")
+            });
+            let claim = claim_db.map(|p| p.to_path_buf()).unwrap_or_else(|| {
+                root.join("04-现代研究文献")
+                    .join("historical_claims.duckdb")
+            });
+            let suffix = table_suffix.unwrap_or_else(|| {
+                if wave2 {
+                    format!("w2g{group}")
+                } else {
+                    group.to_string()
+                }
+            });
+            let out = out
+                .map(|p| p.to_path_buf())
+                .unwrap_or_else(|| judge::default_snapshot_path(&root, &suffix));
+            let cfg = judge::SnapshotCfg {
+                root: root.clone(),
+                group,
+                wave2,
+                out,
+                audit_db: audit,
+                claim_db: claim,
+                apply: cli.apply,
+            };
+            judge::build_snapshot(&cfg)
         }
         Commands::Reconcile {
             group,
