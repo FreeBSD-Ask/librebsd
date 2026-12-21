@@ -28,3 +28,4 @@ V06.2.5.5	corpus_gap	11005	CL-RM-496860	official_doc	primary	D1	supp-V06-b005	su
 V06.2.5.5	corpus_gap	11006	CL-RM-496861	news	secondary_nonauthoritative	D2	supp-V06-b005	supplemented	tuhs1990 帖（D2 L3 新闻报道）；TUHS 镜像直取，正文 PRE 标签
 V06.2.5.4	corpus_gap	11005	CL-RM-496862	official_doc	primary	D1	supp-V06-b005	supplemented	rfc1855#1（D1 L3 官方文档）；省略号跳 flames 直引号短语
 V06.2.5.4	corpus_gap	11007	CL-RM-496863	news	secondary_nonauthoritative	D2	supp-V06-b005	supplemented	emily 帖（D2 L3 新闻报道）；templetons.com 直取；讽刺性质披露见卡
+V06.2.6.1	corpus_gap	11526	CL-RM-499869;CL-RM-499981	reference_book	secondary_authoritative	D1	supp-V06-w2g6-b001	supplemented	ref11526#2（D1 L2，复用 EV-SUP-005801）；#1（EV-SUP-005897）；2026-12-22 严格填充 1285 字
