@@ -1,6 +1,6 @@
 group_no	vols	vol_count	remaining_workload	skeleton	skeleton_pct	strict_v2	t301_candidates	t301_nc	t301_und	t301_batches	ykla_gates	state	t301_snapshot	t301_lane	pending_acceptance	last_acceptance	next_action	blocker
 008-1	V01,V25,V32,V36	4	909	234	21.1	197	46778	42932	3846	24	13	READY	未建	专职线L1	0	—	待启动令；先 claimaudit snapshot 建快照，再按 ≤2000 批推进 T301	T301 候选 46,778（占 29%，24 批）
-008-2	V02,V62,V64	3	907	216	23.4	6	3318	0	3318	2	6	READY	未建	轮转线	0	—	待启动令；快照后快速完成 T301，转 T306/T318	严格复填 691 节
+008-2	V02,V62,V64	3	907	216	23.4	6	3318	0	3318	2	6	ACTIVE	已建（script/_claimaudit_snapshots/w2g2.duckdb）	轮转线	0	—	T301 两批已完成（w2g2-b001/b002，3,318 行：NC 542／NE 443／UND 2,333）；转 T303 对账与 T306／T318 填充	严格复填 691 节
 008-3	V03,V51,V53,V54	4	907	613	65.8	25	734	0	734	1	9	READY	未建	轮转线	0	—	待启动令；快照后快速完成 T301，转 T306/T318	骨架 613 节（65.8%，T306 重）
 008-4	V04,V18,V31	3	903	529	54.0	77	10370	8175	2195	6	8	READY	未建	专职线L2	0	—	待启动令；先 claimaudit snapshot 建快照，再按 ≤2000 批推进 T301	T301 候选 10,370（6 批）
 008-5	V05,V33,V43,V61	4	909	491	54.0	1	3024	0	3024	2	8	READY	未建	轮转线	0	—	待启动令；快照后完成 T301，转 T306/T318	骨架 491 节（54.0%）
