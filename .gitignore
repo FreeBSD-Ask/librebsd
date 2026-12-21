@@ -195,11 +195,6 @@ cnki*
 05-卷册大纲/**/*.b050pre.*
 
 /_tmp
-/dvd6
-/login-db/online
-/login-db/txt
-/login-db/txt_ia
-/login-db/txt_online
 # specs 入库跟踪（2026-11-27 ykla 令：specs 不排除，进行跟踪；.trae/specs 仍为工作区）
 !/specs/**
 /.tmp

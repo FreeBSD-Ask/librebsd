@@ -37,12 +37,12 @@ dragonfly_mail	messages	mailing_list	2042	03-原始史料库/11-邮件列表史�
 freebsd-acpi	messages	mailing_list	1891	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-acpi.duckdb	db_text	id	messages	body	db_text
 freebsd-smp	messages	mailing_list	1850	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-smp.duckdb	db_text	id	messages	body	db_text
 freebsd-gecko	messages	mailing_list	1778	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-gecko.duckdb	db_text	id	messages	body	db_text
-ddj	articles	magazine-article	1739	dvd6/ddj/ddj.duckdb	db_text	article_id	articles	body_text	db_text
+ddj	articles	magazine-article	1739	03-原始史料库/17-DDJ期刊史料/dvd6/ddj/ddj.duckdb	db_text	article_id	articles	body_text	db_text
 freebsd-python	messages	mailing_list	1675	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-python.duckdb	db_text	id	messages	body	db_text
 cu	messages	mailing_list	1636	03-原始史料库/11-邮件列表史料/01-freebsd/db/cu.duckdb	db_text	id	messages	body	db_text
 04-现代研究文献/05-参考文献全文数据库/references_fulltext.duckdb	references	academic_work	1578	04-现代研究文献/05-参考文献全文数据库/references_fulltext.duckdb	db_fulltext	reference_id	fulltext	content	db_fulltext
 youtube	episodes	podcast	1422	03-原始史料库/14-播客史料/youtube.duckdb	catalog_only	id	episodes	description	catalog_only
-cuj	articles	magazine-article	1383	dvd6/ddj/cuj.duckdb	db_text	article_id	articles	body_text	db_text
+cuj	articles	magazine-article	1383	03-原始史料库/17-DDJ期刊史料/dvd6/ddj/cuj.duckdb	db_text	article_id	articles	body_text	db_text
 login-zazhi	articles	magazine-article	1367	03-原始史料库/15-login杂志史料/login-zazhi.duckdb	db_text	article_id	articles	body_text	db_text
 freebsd-isdn	messages	mailing_list	1181	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-isdn.duckdb	db_text	id	messages	body	db_text
 tech-userlevel	messages	mailing_list	1177	03-原始史料库/11-邮件列表史料/02-netbsd/db/tech-userlevel.duckdb	db_text	id	messages	body	db_text
@@ -63,10 +63,10 @@ freebsd-geom	messages	mailing_list	638	03-原始史料库/11-邮件列表史料/
 freebsd-apache	messages	mailing_list	568	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-apache.duckdb	db_text	id	messages	body	db_text
 freebsd-chromium	messages	mailing_list	525	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-chromium.duckdb	db_text	id	messages	body	db_text
 freebsd-x11	messages	mailing_list	498	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-x11.duckdb	db_text	id	messages	body	db_text
-tpj	articles	magazine-article	491	dvd6/ddj/tpj.duckdb	db_text	article_id	articles	body_text	db_text
+tpj	articles	magazine-article	491	03-原始史料库/17-DDJ期刊史料/dvd6/ddj/tpj.duckdb	db_text	article_id	articles	body_text	db_text
 freebsd-ia64	messages	mailing_list	486	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-ia64.duckdb	db_text	id	messages	body	db_text
 freebsd-openoffice	messages	mailing_list	470	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-openoffice.duckdb	db_text	id	messages	body	db_text
-sa	articles	magazine-article	466	dvd6/ddj/sa.duckdb	db_text	article_id	articles	body_text	db_text
+sa	articles	magazine-article	466	03-原始史料库/17-DDJ期刊史料/dvd6/ddj/sa.duckdb	db_text	article_id	articles	body_text	db_text
 freebsd-mips	messages	mailing_list	438	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-mips.duckdb	db_text	id	messages	body	db_text
 03-原始史料库/01-代码仓库史料/01-数据库本体/资料数据库.db	materials	academic_work	427	03-原始史料库/01-代码仓库史料/01-数据库本体/资料数据库.duckdb	catalog_only	id	materials		catalog_only
 freebsd-office	messages	mailing_list	346	03-原始史料库/11-邮件列表史料/01-freebsd/db/freebsd-office.duckdb	db_text	id	messages	body	db_text

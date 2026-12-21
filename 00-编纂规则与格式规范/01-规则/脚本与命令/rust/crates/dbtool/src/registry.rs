@@ -8,7 +8,7 @@ use crate::catalog;
 use crate::duck::{query_rows, quote_ident, quote_literal};
 use crate::paths::registry_path;
 
-const SKIP: &[&str] = &["12-数据库备份", "script", "dvd6", ".git"];
+const SKIP: &[&str] = &["12-数据库备份", "script", "dvd6", "17-DDJ期刊史料", ".git"];
 
 pub fn scan_dbs(root: &Path) -> Vec<PathBuf> {
     let mut out = Vec::new();

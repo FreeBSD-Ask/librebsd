@@ -1,16 +1,16 @@
 path	category	size_kb	connects	write_hits	priority	status	superseded_by	doc
 00-编纂规则与格式规范/01-规则/脚本与命令/_fill_fulltext_final.py	fixed_script	9.6	Y	Y	P3	retired	dbtool fill-fulltext（2026-12-03 实现）	final 补齐 fulltext v2：子进程隔离 + 30 秒超时，处理剩余无 fulltext 记录
-00-编纂规则与格式规范/01-规则/脚本与命令/_full_ingest_all.py	fixed_script	15.9	Y	Y	P3	pending		全量入库：04-现代研究文献/03-文献下载/ 下所有未入库文件
-00-编纂规则与格式规范/01-规则/脚本与命令/_longline_status.py	fixed_script	63.0	Y	N	P2	pending		全项目长线任务状态聚合器（**只读**）。
+00-编纂规则与格式规范/01-规则/脚本与命令/_full_ingest_all.py	fixed_script	15.9	Y	Y	P3	retired	dbtool ingest-all（2026-12-03 实现）	全量入库：04-现代研究文献/03-文献下载/ 下所有未入库文件
+00-编纂规则与格式规范/01-规则/脚本与命令/_longline_status.py	fixed_script	63.0	Y	N	P2	retired	dbtool longline-status（2026-12-03 实现）	全项目长线任务状态聚合器（**只读**）。
 00-编纂规则与格式规范/01-规则/脚本与命令/analyze_all_databases.py	fixed_script	15.2	Y	N	P0	retired	能力由 dbtool db-report/contract/registry 覆盖，无 Rust 等价物	全项目数据库清单与 Schema 分析脚本。
 00-编纂规则与格式规范/01-规则/脚本与命令/audit_anchor_resolution.py	fixed_script	4.1	Y	N	P1	retired	dbtool anchors (rust/crates/dbtool/src/anchors.rs)	第十九件门禁：锚解析审计（audit_anchor_resolution.py）
 00-编纂规则与格式规范/01-规则/脚本与命令/audit_databases.py	fixed_script	11.7	Y	N	P0	retired	dbtool db-report (rust/crates/dbtool/src/db_report.rs)	Comprehensive database audit for 05-卷册大纲/目录 plan enhancement.
 00-编纂规则与格式规范/01-规则/脚本与命令/audit_evidence_level_labels.py	fixed_script	4.3	Y	N	P1	retired	dbtool evidence-labels (rust/crates/dbtool/src/evidence_labels.rs)	大纲注入块「证据等级」门禁（2026-09-14 立，第六件改后必跑门禁）
 00-编纂规则与格式规范/01-规则/脚本与命令/audit_fixture_freshness.py	fixed_script	44.3	Y	Y	P1	retired	dbtool fixture-check（2026-12-03 实现；默认面）	audit_fixture_freshness.py —— 第十三件门禁：测试夹具新鲜度。
-00-编纂规则与格式规范/01-规则/脚本与命令/audit_mail2d_batch.py	fixed_script	44.4	Y	Y	P1	pending		audit_mail2d_batch.py —— 第三十一件门禁：mail2d 批次收口对账。
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_mail2d_batch.py	fixed_script	44.4	Y	Y	P1	retired	dbtool audit-mail2d-batch（2026-12-03 实现）	audit_mail2d_batch.py —— 第三十一件门禁：mail2d 批次收口对账。
 00-编纂规则与格式规范/01-规则/脚本与命令/audit_person_bio_integrity.py	fixed_script	5.3	Y	Y	P1	retired	dbtool person-bio (rust/crates/dbtool/src/person_bio.rs)	第十五件·人物库语义完整性门禁（2026-10-06 立，120 批 ★4）。
 00-编纂规则与格式规范/01-规则/脚本与命令/audit_provenance_dupes.py	fixed_script	18.3	Y	Y	P1	retired	dbtool provenance (rust/crates/dbtool/src/provenance.rs)	provenance_history 审计表完整性门禁（数据库层，独立计数）。
-00-编纂规则与格式规范/01-规则/脚本与命令/audit_supplement_chain.py	fixed_script	31.6	Y	Y	P1	pending		audit_supplement_chain.py — DOC_MINE 补证链门禁（第四十三件，2026-11-10 立）
+00-编纂规则与格式规范/01-规则/脚本与命令/audit_supplement_chain.py	fixed_script	31.6	Y	Y	P1	retired	dbtool audit-supplement-chain（2026-12-03 实现）	audit_supplement_chain.py — DOC_MINE 补证链门禁（第四十三件，2026-11-10 立）
 00-编纂规则与格式规范/01-规则/脚本与命令/backup_databases.py	fixed_script	31.7	Y	Y	P0	superseded	dbtool backup	数据库常设备份与轮换脚本（固定脚本）——DuckDB 适配版（2026-08-25 修订）
 00-编纂规则与格式规范/01-规则/脚本与命令/backup_outline.py	fixed_script	8.7	N	N	P0	superseded	dbtool backup-outline	05-卷册大纲 目录压缩备份与轮换脚本（固定脚本）
 00-编纂规则与格式规范/01-规则/脚本与命令/bsdnow_igpu_transcribe.py	fixed_script	10.4	Y	Y	P2	exempt	exempt:播客音频转录线专属驱动，删除断线；DB访问经CLI或登记豁免	bsdnow_igpu_transcribe.py —— 播客音频转录并写入 DuckDB（固定脚本，2026-10-22 重建）。
@@ -25,14 +25,14 @@ path	category	size_kb	connects	write_hits	priority	status	superseded_by	doc
 00-编纂规则与格式规范/01-规则/脚本与命令/mail2d_merge_cand.py	fixed_script	6.1	Y	N	P2	exempt	exempt:邮件线候选分件合并器，非每批门禁	通用候选分件合并器（参数化 fpa_b127 版）。
 00-编纂规则与格式规范/01-规则/脚本与命令/mail2d_run_batch.py	fixed_script	32.8	Y	N	P2	exempt	exempt:邮件线单批运行器，线内参数化工具	邮件线单批运行器（参数化）：把每批 3—4 个一次性脚本合并为一个工具。
 00-编纂规则与格式规范/01-规则/脚本与命令/oaa_fetch.py	fixed_script	14.0	Y	N	P2	exempt	exempt:OAA线素材审计·块提取工具（只读）	oaa_fetch.py — 大纲邮件素材审计·块提取与数据库反查工具（只读）
-00-编纂规则与格式规范/01-规则/脚本与命令/oaa_verify.py	fixed_script	17.0	Y	Y	P1	exempt	exempt:OAA线后验门禁，线内每批收尾	oaa_verify.py — 大纲邮件素材审计·后验门禁（每批收尾必跑，全绿 exit 0）
-00-编纂规则与格式规范/01-规则/脚本与命令/outline_writer.py	fixed_script	55.7	Y	N	P1	exempt	exempt:入纲写入器唯一实现（ADR-0010），线专属，删除断线	outline_writer.py —— 入纲写入器（唯一实现；ADR-0010 执行件）
+00-编纂规则与格式规范/01-规则/脚本与命令/oaa_verify.py	fixed_script	17.0	Y	Y	P1	retired	dbtool oaa-verify（2026-12-10 退役）	oaa_verify.py — 大纲邮件素材审计·后验门禁（每批收尾必跑，全绿 exit 0）
+00-编纂规则与格式规范/01-规则/脚本与命令/outline_writer.py	fixed_script	55.7	Y	N	P1	retired	dbtool outline-writer（2026-12-08 退役）	outline_writer.py —— 入纲写入器（唯一实现；ADR-0010 执行件）
 00-编纂规则与格式规范/01-规则/脚本与命令/podcast_db_final_sync.py	fixed_script	9.8	Y	Y	P2	retired	历史工具，2026-12-02 删除	播客两库 SQLite → DuckDB 收尾脚本（2026-08-26 登记，流程规则.md“播客库收尾流程”执行工具）
 00-编纂规则与格式规范/01-规则/脚本与命令/register_waterlock.py	fixed_script	31.5	Y	Y	P0	superseded	dbtool lock（2026-12-01 删除）	register 跨会话水位锁（water-level lock）——2026-10-16 立，H3 线用。
 00-编纂规则与格式规范/01-规则/脚本与命令/sqlite12_to_duckdb_20260825.py	fixed_script	8.2	Y	Y	P2	retired	历史一次性转换，2026-12-02 删除	12 个 SQLite 数据库 → DuckDB 转换脚本（2026-08-25 用户决策）
 00-编纂规则与格式规范/01-规则/脚本与命令/sqlite2duckdb.py	fixed_script	16.5	Y	Y	P2	retired	dbtool verify-db／optimize（2026-12-03 实现）	SQLite → DuckDB 转换、优化与主存储层管理脚本（固定脚本）
 00-编纂规则与格式规范/01-规则/脚本与命令/task82_s1_crosscheck.py	fixed_script	10.2	Y	N	P2	exempt	exempt:Task8.2 G1-S1交叉复核，线专属	Task 8.2 · G1-S1：V01–V10 四库交叉复核，产出逐卷「库内可用未用」清单。
 00-编纂规则与格式规范/01-规则/脚本与命令/tuhs_wiki_crawl.py	fixed_script	115.6	Y	Y	P2	exempt	exempt:TUHS Wiki抓取线专属，115KB复杂管线	TUHS Wiki 全量抓取、Markdown 归一与入库（tuhs_wiki_crawl.py）。
-00-编纂规则与格式规范/01-规则/脚本与命令/verify_tuhs_wiki.py	fixed_script	85.6	Y	Y	P1	exempt	exempt:TUHS Wiki验证线专属，85KB复杂管线	TUHS Wiki 史料库 V1–V12 完整性与保真验证（verify_tuhs_wiki.py）。
-00-编纂规则与格式规范/01-规则/脚本与命令/verify_tuhs_wiki_sql.py	fixed_script	60.8	Y	Y	P1	exempt	exempt:TUHS Wiki独立SQL复核线专属，60KB	TUHS Wiki 独立 SQL 复核器（verify_tuhs_wiki_sql.py）。
+00-编纂规则与格式规范/01-规则/脚本与命令/verify_tuhs_wiki.py	fixed_script	85.6	Y	Y	P1	retired	dbtool verify-tuhs-wiki（2026-12-08 退役）	TUHS Wiki 史料库 V1–V12 完整性与保真验证（verify_tuhs_wiki.py）。
+00-编纂规则与格式规范/01-规则/脚本与命令/verify_tuhs_wiki_sql.py	fixed_script	60.8	Y	Y	P1	retired	dbtool verify-tuhs-wiki-sql（2026-12-08 退役）	TUHS Wiki 独立 SQL 复核器（verify_tuhs_wiki_sql.py）。
 00-编纂规则与格式规范/01-规则/脚本与命令/mail_core_build.py	fixed_script	12.6	Y	Y	P2	exempt	ADR-0026 邮件派生链唯一写者（E-1升固定脚本）	mail_core_build.py —— E-1 方案C邮件族派生链唯一写者（Parquet→core，可重跑）

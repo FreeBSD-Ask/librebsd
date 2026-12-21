@@ -1592,10 +1592,10 @@ fn probe_title_design(c: &Ctx) -> Result<Option<Probe>> {
 }
 
 fn probe_ddj(c: &Ctx) -> Result<Option<Probe>> {
-    let base = c.p(&["dvd6", "ddj"]);
+    let base = c.p(&["03-原始史料库", "17-DDJ期刊史料", "dvd6", "ddj"]);
     if !base.is_dir() {
         return Ok(manual(
-            "dvd6/ddj 落点不可达（D: 与 UNC 均打不开）".to_string(),
+            "03-原始史料库/17-DDJ期刊史料/dvd6/ddj 落点不可达（D: 与 UNC 均打不开）".to_string(),
         ));
     }
     let work = base.join("ddj_fill_work");

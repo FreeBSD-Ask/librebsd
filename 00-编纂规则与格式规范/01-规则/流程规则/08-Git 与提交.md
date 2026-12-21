@@ -93,7 +93,7 @@ exec python "00-编纂规则与格式规范/01-规则/脚本与命令/git_commit
 
 ### 提交期 Mimosa 安全门与放行（2026-12-01 ykla 批准补登）
 
-**背景**：`git push` 经 ZCode Bash 工具时，Mimosa 的 `git-gate` hook（PreToolUse）会**全工作区扫描**后按高危条数硬拦（命中常在未跟踪的 `script/`／`dvd6/` 等 scratch 树，与本次提交是否含命中项无关）；`.git/hooks/` 无 pre-push，`--no-verify` 不触发该 hook。命中报告同时声明“本次覆盖不完整”，不据此宣称项目安全。
+**背景**：`git push` 经 ZCode Bash 工具时，Mimosa 的 `git-gate` hook（PreToolUse）会**全工作区扫描**后按高危条数硬拦（命中常在未跟踪的 `script/` 等 scratch 树，与本次提交是否含命中项无关）；`.git/hooks/` 无 pre-push，`--no-verify` 不触发该 hook。命中报告同时声明“本次覆盖不完整”，不据此宣称项目安全。
 
 **放行开关**：`MIMOSA_NO_GIT_GATE=1`（关闭 L3 深扫）／`MIMOSA_GIT_GATE_MODE=warn|ask`（`warn` 降级为告警）。**该开关只在 ZCode 进程启动时的环境生效**：命令内联 `MIMOSA_NO_GIT_GATE=1 git push`、`--no-verify`、`~/.zcode/cli/config.json` 的 `hooks` 段（无 `env` 字段）均无效。
 

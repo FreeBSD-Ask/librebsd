@@ -1,216 +1,331 @@
 path	ext	bytes	as_of	date_asof	date_source	age_days	ttl	tracked	purpose
-script/008_g10_init_group_db.sql	.sql	3803	2026-12-19	2026-12-06	content	13	fresh	false	
-script/008_g3_full_load.sql	.sql	2881	2026-12-19	2026-12-06	content	13	fresh	false	
-script/008_g3_migrate_to_g3db.sql	.sql	3448	2026-12-19	2026-12-06	content	13	fresh	false	
-script/008_g3_pilot_export.sql	.sql	2456	2026-12-19	2026-12-06	content	13	fresh	false	
-script/008_g3_pilot_export_full.sql	.sql	1122	2026-12-19	2026-12-06	content	13	fresh	false	
-script/008_g3_pilot_load.sql	.sql	740	2026-12-19	2026-12-06	content	13	fresh	false	
-script/008_g3_pilot_reviews.sql	.sql	7667	2026-12-19	2026-12-06	content	13	fresh	false	
-script/008_g3_pool_load.sql	.sql	4060	2026-12-19	2026-12-06	content	13	fresh	false	
-script/008_g3_t303_misc.sql	.sql	4293	2026-12-19	2026-12-06	content	13	fresh	false	
-script/008_g3_t303_usenet.sql	.sql	1430	2026-12-19	2026-12-06	content	13	fresh	false	
-script/008_g4_b002_export.sql	.sql	5013	2026-12-19	2026-12-07	content	12	fresh	false	
-script/008_g4_doubt_export.sql	.sql	1404	2026-12-19	2026-12-07	mtime-suspect	-1	unknown	false	
-script/008_g4_doubt_map2.sql	.sql	1398	2026-12-19	2026-12-07	mtime-suspect	-1	unknown	false	
-script/008_g4_doubt_map_diag.sql	.sql	1155	2026-12-19	2026-12-07	mtime-suspect	-1	unknown	false	
-script/008_g4_init_group_db.sql	.sql	3777	2026-12-19	2026-12-06	content	13	fresh	false	
-script/008_g4_insert_b002.sql	.sql	47109	2026-12-19	2026-12-07	content	12	fresh	false	
-script/008_g4_insert_doubt.sql	.sql	66293	2026-12-19	2026-12-07	content	12	fresh	false	
-script/008_g4_insert_pilot.sql	.sql	9711	2026-12-19	2026-12-06	content	13	fresh	false	
-script/008_g4_pilot_export.sql	.sql	4928	2026-12-19	2026-12-06	content	13	fresh	false	
-script/008_g8_init_group_db.sql	.sql	3912	2026-12-19	2026-12-06	content	13	fresh	false	
-script/008_g8_pilot_export.sql	.sql	3283	2026-12-19	2026-12-06	content	13	fresh	false	
-script/_008_g2_changelog.sql	.sql	1759	2026-12-19	2026-12-06	content	13	fresh	false	
-script/_008_g2_changelog_final.sql	.sql	1236	2026-12-19	2026-12-13	content	6	fresh	false	
-script/_008_g2_changelog_t302.sql	.sql	1193	2026-12-19	2026-12-13	content	6	fresh	false	
-script/_008_g2_changelog_t302_shenyue.sql	.sql	1409	2026-12-19	2026-12-13	content	6	fresh	false	
-script/_008_g2_changelog_t314.sql	.sql	1075	2026-12-19	2026-12-13	content	6	fresh	false	
-script/_008_g2_recon_changelog.sql	.sql	1869	2026-12-19	2026-12-07	content	12	fresh	false	
-script/_008_g2_t311_changelog.sql	.sql	1272	2026-12-19	2026-12-07	content	12	fresh	false	
-script/_008_g2_t311c2_changelog.sql	.sql	1285	2026-12-19	2026-12-07	content	12	fresh	false	
-script/_008_g2_t311c3_changelog.sql	.sql	1157	2026-12-19	2026-12-07	content	12	fresh	false	
-script/_008_g2_t311c4_changelog.sql	.sql	1288	2026-12-19	2026-12-07	content	12	fresh	false	
-script/_008_g2_t312_changelog.sql	.sql	1842	2026-12-19	2026-12-07	content	12	fresh	false	
-script/_008_g2_t317_changelog.sql	.sql	1679	2026-12-19	2026-12-07	content	12	fresh	false	
-script/_008_g2_v18c1_changelog.sql	.sql	1025	2026-12-19	2026-12-07	content	12	fresh	false	
-script/_008_g2_v18c2_changelog.sql	.sql	849	2026-12-19	2026-12-07	content	12	fresh	false	
-script/_008_g2_v18c3_changelog.sql	.sql	777	2026-12-19	2026-12-07	content	12	fresh	false	
-script/_008_g3_adj.py	.py	2876	2026-12-19	2026-12-17	mtime-suspect	-1	unknown	false	008-3 第三人裁决工单：从 A/B 五态分歧中均匀抽 n 条（只读）。
-script/_008_g3_b049.py	.py	8925	2026-12-19	2026-12-15	content	4	fresh	false	008-3 V64 b049 S3＋S4：ch1 §1.1 五节（ref1579 库内全文，D1 块）。
-script/_008_g3_brief.py	.py	3162	2026-12-19	2026-12-16	mtime-suspect	-1	unknown	false	008-3 余量简报器（只读）：为每卷余量生成 sub/路径/thesis/最近 dossier 判定。
-script/_008_g3_changelog.py	.py	2482	2026-12-19	2026-12-17	mtime-suspect	-1	unknown	false	008-3 changelog 写入（Check 318）：本日两条收口条目，动态取号并断言。
-script/_008_g3_chapter.py	.py	2054	2026-12-19	2026-12-15	mtime-suspect	-1	unknown	false	008-3 章批一键流水线：ref 行 → 网页行（抓取/S2 登记）→ 写库 → 落树。
-script/_008_g3_check310_316.py	.py	3371	2026-12-19	2026-12-17	mtime-suspect	-1	unknown	false	008-3 Check 310／316 机判（只读）：
-script/_008_g3_check322.py	.py	4122	2026-12-19	2026-09-24	content	86	stale	false	008-3 Check 322 核验（只读）：non_doubt_markers 1 302 与 doubts_archive_20260924 64
-script/_008_g3_close_nosource.py	.py	4002	2026-12-19	2026-12-17	mtime-suspect	-1	unknown	false	008-3 S5 关闭：CONFIRMED_NONE 且仍 skeleton 的小节 → closed/unresolvable。
-script/_008_g3_diag.py	.py	2740	2026-12-19	2026-12-16	mtime-suspect	-1	unknown	false	008-3 余量诊断器（只读，除 webref 缓存）：对指定 dossier 重跑计划器与网页计划器，
-script/_008_g3_diag_quote.py	.py	1999	2026-12-19	2026-12-16	mtime-suspect	-1	unknown	false	诊断 dossier 中与库内全文不匹配的引文：去空白后比对，报最长公共前缀/相似度与库内最接近块。
-script/_008_g3_dimdiag.py	.py	1309	2026-12-19	2026-12-17	mtime-suspect	-1	unknown	false	008-3 E／F 分歧模式：按证据等级交叉两份评审的 E/F 取值。
-script/_008_g3_driver.py	.py	6337	2026-12-19	2026-12-16	content	3	fresh	false	008-3 通用批驱动器：读 plan.tsv 做 S3（claim/evidence/ce）与 S4（块+台账）。
-script/_008_g3_export_review.py	.py	3047	2026-12-19	2026-12-17	mtime-suspect	-1	unknown	false	008-3 第二评审导单：从主库与组库抽 claim 供 reviewer B 盲评（不含 A 分数）。
-script/_008_g3_fetch.py	.py	5917	2026-12-19	2026-12-17	mtime-suspect	-1	unknown	false	008-3 网页来源抓取＋引文核验：对 dossier 中 URL 行抓原文存 _tmp webref，核引文。
-script/_008_g3_fill_link_backfill.py	.py	3534	2026-12-19	2026-12-07	content	12	fresh	false	008-3 T313 补记：为本会话已入纲块回填 fill_link（幂等）。
-script/_008_g3_fixrow.py	.py	813	2026-12-19	2026-12-16	mtime-suspect	-1	unknown	false	008-3 dossier 行字段订正器：按 sub_id 替换指定列。
-script/_008_g3_inv.py	.py	1702	2026-12-19	2026-12-14	mtime-suspect	-1	unknown	false	008-3 临时清点器：列七卷 skeleton 小节（status/thesis/H1），供填充派单与核对。
-script/_008_g3_isolate.py	.py	3181	2026-12-19	2026-12-17	mtime-suspect	-1	unknown	false	008-3 噪声隔离：E/F/P 固定为 judge v2 机器值，仅用各评审的 T/A/L 重算五态并比较。
-script/_008_g3_kappa.py	.py	2270	2026-12-19	2026-12-17	mtime-suspect	-1	unknown	false	008-3 双评一致性：分维二次加权 Kappa 与五态 Cohen's kappa。
-script/_008_g3_kappa_pair.py	.py	2107	2026-12-19	2026-12-17	mtime-suspect	-1	unknown	false	008-3 双评审一致性：两份同格式评审 TSV（claim_id target t e a f p l verdict ...）。
-script/_008_g3_kappa_slot.py	.py	2859	2026-12-19	2026-12-17	mtime-suspect	-1	unknown	false	008-3 双评一致性（第二批评审 B 对 slot_assignment_g3 的 reviewer A 分数）。
-script/_008_g3_padfix.py	.py	577	2026-12-19	2026-12-17	mtime-suspect	-1	unknown	false	008-3 台账卷号补零器：把行首 V<n>. 规范为 V0<n>.（仅单卷号，幂等）。
-script/_008_g3_pick.py	.py	1701	2026-12-19	2026-12-16	mtime-suspect	-1	unknown	false	008-3 余量归属选择器（只读）：每条余量选最近的 dossier（按 mtime），按归属分组。
-script/_008_g3_plan.py	.py	7216	2026-12-19	2026-12-16	mtime-suspect	-1	unknown	false	008-3 计划器：把 dossier 行转为可执行 plan（校验+定位树文件+过滤已 filled）。
-script/_008_g3_plan_url.py	.py	8296	2026-12-19	2026-12-16	mtime-suspect	-1	unknown	false	008-3 网页行计划器：dossier URL 行（已由 _008_g3_fetch.py 核验）→ plan_url.jsonl。
-script/_008_g3_precheck.py	.py	1580	2026-12-19	2026-12-15	mtime-suspect	-1	unknown	false	写前预检：plan 的抬头/来源类型对齐 raw_source 真值（D2 前置），并重写 plan。
-script/_008_g3_s2_register.py	.py	4232	2026-12-19	2026-12-16	content	3	fresh	false	008-3 S2：为 urlplan 中的 NEW 网页来源登记 references＋raw_source，并回填 ref id。
-script/_008_g3_scope.py	.py	1928	2026-12-19	2026-12-16	mtime-suspect	-1	unknown	false	008-3 余量覆盖清单器（只读）：余量 sub_id 对 dossier 文件的覆盖统计。
-script/_008_g3_second_src_apply.py	.py	10704	2026-12-19	2026-12-18	mtime-suspect	-1	unknown	false	008-3 第二来源并入：出件行（FOUND）→ 校验引文 → 必要时登记来源 → 追加 evidence 与 claim_evidence。
-script/_008_g3_second_src_brief.py	.py	2388	2026-12-19	2026-12-18	mtime-suspect	-1	unknown	false	008-3 第二来源简报：本组 fill_link claim 按 md5 序切片。
-script/_008_g3_sens.py	.py	2278	2026-12-19	2026-12-17	mtime-suspect	-1	unknown	false	008-3 判据对齐敏感性：对同一批 200 条，逐维用 B 的分数替换 A 的分数，
-script/_008_g3_t321.py	.py	2320	2026-12-19	2026-12-08	content	11	fresh	false	008-3 Check 321 重看清单：T322 裁定清单中需人工重看的 77 条，附证据原文。
-script/_008_g3_url_dedup.py	.py	1484	2026-12-19	2026-12-15	mtime-suspect	-1	unknown	false	对 dossier 中的网页来源做 S1 四键之 URL 归一比对：已登记则复用 ref id。
-script/_008_g3_validate.py	.py	4034	2026-12-19	2026-12-15	mtime-suspect	-1	unknown	false	008-3 取源 dossier 校验器（只读）：列数、禁引来源、直角引号/不可见字符、
-script/_008_g3_why.py	.py	2525	2026-12-19	2026-12-17	mtime-suspect	-1	unknown	false	008-3 引文失配根因核对器（只读）：对 diag.tsv 中的行，比对多种候选文本。
-script/_008_g4_fix_created_by.py	.py	3883	2026-12-19	2026-12-15	mtime-suspect	-1	unknown	false	008-4 created_by 卷前缀修正（一次性受控修库）。
-script/_008_group_summary_20261215.py	.py	2338	2026-12-19	2026-12-15	filename	4	fresh	false	按 008 组汇总卷域进度（读 _008_progress_20261215.tsv）。
-script/_008_progress_20261215.py	.py	6815	2026-12-19	2026-12-15	filename	4	fresh	false	008 进度实测（只读）：大纲树状态、严格填充合规、title-design 落账与五候选覆盖。
-script/_008_progress_by_group_20261217.py	.py	2413	2026-12-19	2026-12-17	filename	2	fresh	false	按 008 卷域组聚合进度：读 _008_progress_20261217.tsv ＋ 卷域划分.tsv（只读）。
-script/_008_progress_wide_20261217.py	.py	1706	2026-12-19	2026-12-17	filename	2	fresh	false	008 宽口径（组台帐 state 口径）严格计数：body CJK>=1200 且 ^> 行数>=2，按卷域组聚合。
-script/_audit_fill_008_10.py	.py	1611	2026-12-19	2026-12-14	mtime-suspect	-1	unknown	false	只读统计：008-10 八卷 filled/skeleton 树件的正文汉字数（去 YAML frontmatter）。
-script/_b227_fix_tail.py	.py	714	2026-12-19	2026-12-16	mtime-suspect	-1	unknown	false	b227 修复：给 V14 第5章缺末尾空行的树件补一个换行，使补证块恰好 5 行。
-script/_b227_land.py	.py	1251	2026-12-19	2026-12-16	mtime-suspect	-1	unknown	false	b227 落树：5.4.4 / 5.7.4 写入树件并校验（UTF-8 无 BOM、LF、末尾空行、无 FFFD、无直角引号）。
-script/_b227_register.sql	.sql	3711	2026-12-19	2026-12-16	mtime-suspect	-1	unknown	false	
-script/_b228_land.py	.py	1299	2026-12-19	2026-12-16	mtime-suspect	-1	unknown	false	b228 落树：5.4.1 / 5.4.3 写入树件并校验（UTF-8 无 BOM、LF、尾空行、无 FFFD、无直角引号、H1 与题名）。
-script/_b228_register.sql	.sql	3509	2026-12-19	2026-12-16	mtime-suspect	-1	unknown	false	
-script/_b229_register.sql	.sql	2624	2026-12-19	2026-12-16	mtime-suspect	-1	unknown	false	
-script/_b230_land.py	.py	1338	2026-12-19	2026-12-16	mtime-suspect	-1	unknown	false	b230 落树：5.1.5 / 5.6.4 写入树件并校验。
-script/_b230_register.sql	.sql	2918	2026-12-19	2026-12-16	mtime-suspect	-1	unknown	false	
-script/_b231_register.sql	.sql	3537	2026-12-19	2026-12-16	mtime-suspect	-1	unknown	false	
-script/_b233_register.sql	.sql	2812	2026-12-19	2026-12-16	mtime-suspect	-1	unknown	false	
-script/_b235_rawsource.py	.py	2244	2026-12-19	2026-12-16	mtime-suspect	-1	unknown	false	b235：为 usenet 683/697/721 注册 raw_source 行（FK 前置），格式照 39251 行。
-script/_b235_register.sql	.sql	3589	2026-12-19	2026-12-16	mtime-suspect	-1	unknown	false	
-script/_b238_register.sql	.sql	3755	2026-12-19	2026-12-17	mtime-suspect	-1	unknown	false	
-script/_b239_register.sql	.sql	2802	2026-12-19	2026-12-17	mtime-suspect	-1	unknown	false	
-script/_b240_register.sql	.sql	2696	2026-12-19	2026-12-17	mtime-suspect	-1	unknown	false	
-script/_b241_register.sql	.sql	2598	2026-12-19	2026-12-17	mtime-suspect	-1	unknown	false	
-script/_b242_register.sql	.sql	2551	2026-12-19	2026-12-17	mtime-suspect	-1	unknown	false	
-script/_b244_register.sql	.sql	2704	2026-12-19	2026-12-17	mtime-suspect	-1	unknown	false	
-script/_b246_register.sql	.sql	2867	2026-12-19	2026-12-17	mtime-suspect	-1	unknown	false	
-script/_b247_register.sql	.sql	2738	2026-12-19	2026-12-17	mtime-suspect	-1	unknown	false	
-script/_b248_register.sql	.sql	2754	2026-12-19	2026-12-17	mtime-suspect	-1	unknown	false	
-script/_b249_register.sql	.sql	2737	2026-12-19	2026-12-17	mtime-suspect	-1	unknown	false	
-script/_b258_register.sql	.sql	2767	2026-12-19	2026-12-18	mtime-suspect	-1	unknown	false	
-script/_b259_register.sql	.sql	2542	2026-12-19	2026-12-18	mtime-suspect	-1	unknown	false	
-script/_b262_register.sql	.sql	2581	2026-12-19	2026-12-18	mtime-suspect	-1	unknown	false	
-script/_changelog_20261215.sql	.sql	2817	2026-12-19	2026-12-15	filename	4	fresh	false	
-script/_changelog_20261215b.sql	.sql	2489	2026-12-19	2026-12-15	filename	4	fresh	false	
-script/_chlog16_rule.sql	.sql	1907	2026-12-19	2026-12-19	content	0	fresh	false	
-script/_d3_unify.py	.py	3269	2026-12-19	2026-12-14	mtime-suspect	-1	unknown	false	把 18 个块的锚 ref2007 → ref3778，并同步 supplement 台账（依据诊断报告 §2.1.3）。
-script/_d4_collision_cleanup.sql	.sql	735	2026-12-19	2026-12-14	content	5	fresh	false	
-script/_d4_register.sql	.sql	1402	2026-12-19	2026-12-14	content	5	fresh	false	
-script/_fill_008_10_inventory.py	.py	2367	2026-12-19	2026-12-14	mtime-suspect	-1	unknown	false	只读清单：008-10 八卷全部小节 status + 正文汉字数，输出 TSV 供分诊。
-script/_fix_d2_mail_blocktype.sql	.sql	6011	2026-12-19	2026-12-15	content	4	fresh	false	
-script/_fix_d2_ref_source_type.sql	.sql	3050	2026-12-19	2026-12-15	content	4	fresh	false	
-script/_fix_evidence_source.sql	.sql	799	2026-12-19	2026-12-14	content	5	fresh	false	
-script/_list_v14_ch5_state.py	.py	701	2026-12-19	2026-12-15	content	4	fresh	false	只读：列出 V14 第5章各小节状态与正文汉字数（2026-12-15 b227 前核对用）。
-script/_rebuild_ce_fix_source.sql	.sql	1117	2026-12-19	2026-12-14	mtime-suspect	-1	unknown	false	
-script/_rebuild_psd.py	.py	2609	2026-12-19	2026-12-14	mtime-suspect	-1	unknown	false	重建 6 个损坏的 44doc psd/paper.html（据库内 fulltext_blocks 权威文本）。
-script/_register_and_fix_sources.sql	.sql	2963	2026-12-19	2026-12-14	content	5	fresh	false	
-script/_scan_v14_ch5_blocks.py	.py	1096	2026-12-19	2026-12-16	mtime-suspect	-1	unknown	false	只读：扫描 V14 第5章树件，报告块形（DOC_MINE/ROW_MINE 块是否恰好 5 行）与末尾空行。
-script/_t302_lower_batch.sql	.sql	1796	2026-12-19	2026-12-13	mtime-suspect	-1	unknown	false	
-script/_t302_shenyue_probe.sql	.sql	1326	2026-12-19	2026-12-13	content	6	fresh	false	
-script/_t302_shenyue_write.sql	.sql	1718	2026-12-19	2026-12-13	content	6	fresh	false	
-script/_t304_probe.sql	.sql	1086	2026-12-19	2026-12-13	mtime-suspect	-1	unknown	false	
-script/_t304_probe2.sql	.sql	1288	2026-12-19	2026-12-13	mtime-suspect	-1	unknown	false	
-script/_t304_probe3.sql	.sql	1135	2026-12-19	2026-12-13	mtime-suspect	-1	unknown	false	
-script/_t314_t325_g2_check.sql	.sql	1309	2026-12-19	2026-12-13	mtime-suspect	-1	unknown	false	
-script/_tmp_g10_b212_insert.sql	.sql	1999	2026-12-19	2026-12-15	mtime-suspect	-1	unknown	false	
-script/_tmp_g10_b212_ledger.py	.py	1361	2026-12-19	2026-12-15	content	4	fresh	false	试点台账回填：exceptions/V14.tsv 的 V14.5.2.2 行 open->supplemented，supplement/V14.tsv 加行
-script/_tmp_g10_b213_exc_fix.py	.py	1037	2026-12-19	2026-12-15	content	4	fresh	false	b213 exceptions 回填修正：行前缀为 V14.5.1.x。
-script/_tmp_g10_b213_fixtext.sql	.sql	966	2026-12-19	2026-12-15	mtime-suspect	-1	unknown	false	
-script/_tmp_g10_b213_insert.sql	.sql	4948	2026-12-19	2026-12-15	mtime-suspect	-1	unknown	false	
-script/_tmp_g10_b213_insert2.sql	.sql	5004	2026-12-19	2026-12-15	mtime-suspect	-1	unknown	false	
-script/_tmp_g10_b213_land.py	.py	2477	2026-12-19	2026-12-15	content	4	fresh	false	b213 落树：4 节草稿替换 CID 写入树件，并回填 exceptions/supplement。
-script/_tmp_g10_b214_insert.sql	.sql	4325	2026-12-19	2026-12-15	mtime-suspect	-1	unknown	false	
-script/_tmp_g10_b214_land.py	.py	2098	2026-12-19	2026-12-15	content	4	fresh	false	b214 落树：4 节草稿替换 CID 写入树件，回填 exceptions/supplement（前缀 V14.{sub}）。
-script/_tmp_g10_b215_insert.sql	.sql	2109	2026-12-19	2026-12-15	mtime-suspect	-1	unknown	false	
-script/_tmp_g10_b216_insert.sql	.sql	3652	2026-12-19	2026-12-15	mtime-suspect	-1	unknown	false	
-script/_tmp_g10_b217_insert.sql	.sql	2522	2026-12-19	2026-12-15	mtime-suspect	-1	unknown	false	
-script/_tmp_g10_b219_insert.sql	.sql	2204	2026-12-19	2026-12-15	mtime-suspect	-1	unknown	false	
-script/_tmp_g10_b220_insert.sql	.sql	2246	2026-12-19	2026-12-15	mtime-suspect	-1	unknown	false	
-script/_tmp_g10_b221_insert.sql	.sql	2434	2026-12-19	2026-12-15	mtime-suspect	-1	unknown	false	
-script/_tmp_g10_b222_insert.sql	.sql	2142	2026-12-19	2026-12-15	mtime-suspect	-1	unknown	false	
-script/append_title_batch.py	.py	1592	2026-12-19	2026-12-15	mtime-suspect	-1	unknown	false	把批次候选 TSV 追加进某卷候选表（临时脚本，不提交）。
-script/append_v55_b178.py	.py	1420	2026-12-19	2026-12-14	mtime-suspect	-1	unknown	false	把 script/v55_b178_candidates.tsv 追加进 V55 候选表（临时脚本，不提交）。
-script/append_v55_batch.py	.py	1548	2026-12-19	2026-12-15	mtime-suspect	-1	unknown	false	把批次候选 TSV 追加进 V55 候选表（临时脚本，不提交）。
-script/changelog_20261215_backup_s4u.py	.py	4131	2026-12-19	2026-12-15	filename	4	fresh	false	写入 2026-12-15 备份任务 S4U 改造批的 changelog 条目（参数绑定，单条插入）。
-script/check_titles.py	.py	2939	2026-12-19	2026-12-13	content	6	fresh	false	题名自检（临时脚本，不提交）：按 2026-12-13 新长度口径复算 C8d／C8e／尾簇／重复。
-script/check_u8_tsv.py	.py	1817	2026-12-19	2026-12-18	mtime-suspect	-1	unknown	false	Validate u8.out.tsv column count, hidden chars, and quote presence in saved webr
-script/check_v55_titles.py	.py	2904	2026-12-19	2026-12-13	content	6	fresh	false	V55 题名自检（临时脚本，不提交）：按 2026-12-13 新长度口径复算 C8d／C8e／尾簇／重复。
-script/cjk_count_20261214.py	.py	241	2026-12-19	2026-12-14	filename	5	fresh	false	临时：统计文件汉字数（U+4E00—U+9FFF），用于 008-8 批次台账补记。
-script/cjk_count_body_20261214.py	.py	718	2026-12-19	2026-12-14	filename	5	fresh	false	临时：分段统计 008-8 已填节的汉字数（frontmatter / 正文分别计）。
-script/cl_b157.sql	.sql	2350	2026-12-19	2026-12-15	content	4	fresh	false	
-script/cl_b158.sql	.sql	1934	2026-12-19	2026-12-15	content	4	fresh	false	
-script/cl_b159.sql	.sql	1962	2026-12-19	2026-12-15	content	4	fresh	false	
-script/cl_b160.sql	.sql	1999	2026-12-19	2026-12-16	content	3	fresh	false	
-script/cl_b161.sql	.sql	1211	2026-12-19	2026-12-16	content	3	fresh	false	
-script/cl_b162.sql	.sql	1792	2026-12-19	2026-12-16	content	3	fresh	false	
-script/cl_b163.sql	.sql	1460	2026-12-19	2026-12-16	content	3	fresh	false	
-script/cl_b164.sql	.sql	1356	2026-12-19	2026-12-16	content	3	fresh	false	
-script/cl_b165.sql	.sql	1382	2026-12-19	2026-12-16	content	3	fresh	false	
-script/cl_b166.sql	.sql	1476	2026-12-19	2026-12-16	content	3	fresh	false	
-script/cl_b167.sql	.sql	1590	2026-12-19	2026-12-16	content	3	fresh	false	
-script/dg2_candidate_detail.py	.py	1956	2026-12-19	2026-12-15	mtime-suspect	-1	unknown	false	008-2 P1：18.4.1.1 的 B 类候选详情（claim 文本＋首条长引文＋来源），只读。
-script/dg2_check_results.py	.py	1825	2026-12-19	2026-12-15	mtime-suspect	-1	unknown	false	008-2 T302：校验 8 份子代理判读结果与任务文件的 doubt_id 覆盖。只读。
-script/dg2_cluster_export.py	.py	4638	2026-12-19	2026-12-13	content	6	fresh	false	008-2 T302：多候选簇导出 → 子代理判读任务文件（只读盘点，不写库）。
-script/dg2_p1_triage_v18.py	.py	3479	2026-12-19	2026-12-15	mtime-suspect	-1	unknown	false	008-2 P1 triage：18.4.1.1／18.3.3.1 已判 claim 的证据面分档（只读）。
-script/dg2_s3_register_5_10a.py	.py	8190	2026-12-19	2026-12-16	content	3	fresh	false	008-2 第 5.10 节补证登记（b027／b028）：ksummit 邮件 → raw_source → evidence → claim → claim
-script/dg2_s3_register_5_10b.py	.py	9055	2026-12-19	2026-12-16	content	3	fresh	false	008-2 第 5.10 节补证登记（b029／b030）：邮件 → raw_source → evidence → claim → claim_evidenc
-script/dg2_s3_register_5_10c.py	.py	6316	2026-12-19	2026-12-16	content	3	fresh	false	008-2 V18.5.10.5 补证登记（b031）：lkml 邮件 → raw_source（可复用）→ evidence → claim → claim_
-script/dg2_s3_register_5_11a.py	.py	6153	2026-12-19	2026-12-16	content	3	fresh	false	008-2 V18.5.11.2 补证登记（b032）：lkml 邮件 → raw_source → evidence → claim → claim_evid
-script/dg2_s3_register_5_11b.py	.py	6195	2026-12-19	2026-12-16	content	3	fresh	false	008-2 V18.5.11.5 补证登记（b033）：ksummit 邮件 → raw_source → evidence → claim → claim_e
-script/dg2_s3_register_5_11c.py	.py	7297	2026-12-19	2026-12-16	content	3	fresh	false	008-2 V18.5.11.6 补证登记（b034）：邮件 → raw_source（可复用）→ evidence → claim → claim_evide
-script/dg2_s3_register_5_11d.py	.py	6283	2026-12-19	2026-12-16	content	3	fresh	false	008-2 V18.5.11.1 补证登记（b035）：linux-mm／ksummit 邮件 → raw_source → evidence → claim 
-script/dg2_s3_register_5_11e.py	.py	6809	2026-12-19	2026-12-16	content	3	fresh	false	008-2 V18.5.11.4 补证登记（b036）：lkml／ksummit 邮件 → raw_source（可复用）→ evidence → claim 
-script/dg2_s3_register_5_12a.py	.py	6378	2026-12-19	2026-12-16	content	3	fresh	false	008-2 V18.5.12.2 补证登记（b037）：ksummit／lkml 邮件 → raw_source → evidence → claim → cl
-script/dg2_s3_register_5_12b.py	.py	5861	2026-12-19	2026-12-16	content	3	fresh	false	008-2 V18.5.12.3 补证登记（b038）：lkml 邮件 → raw_source → evidence → claim → claim_evid
-script/dg2_s3_register_5_12c.py	.py	5500	2026-12-19	2026-12-16	content	3	fresh	false	008-2 V18.5.12.4 补证登记（b039）：lkml 邮件 → raw_source → evidence → claim → claim_evid
-script/dg2_s3_register_5_12d.py	.py	6550	2026-12-19	2026-12-16	content	3	fresh	false	008-2 V18.5.12.5 补证登记（b040）：lkml（复用）／linux-mm → evidence → claim → claim_evidenc
-script/dg2_s3_register_5_12e.py	.py	5769	2026-12-19	2026-12-16	content	3	fresh	false	008-2 V18.5.12.6 补证登记（b041）：lkml／ksummit 邮件 → raw_source → evidence → claim → cl
-script/dg2_s3_register_5_13.py	.py	13684	2026-12-19	2026-12-16	content	3	fresh	false	008-2 第 5.13 节六小节补证登记（b020—b025）：lkml 邮件 → raw_source → evidence → claim → claim
-script/dg2_s3_register_b010.py	.py	3831	2026-12-19	2026-12-15	mtime-suspect	-1	unknown	false	008-2 V18.4.1.2 S3 登记（b010）：ref2554 GPL v2 文本 → evidence ×2 → claim ×2 → claim_e
-script/dg2_s3_register_b011.py	.py	5319	2026-12-19	2026-12-15	mtime-suspect	-1	unknown	false	008-2 V18.5.1.x S3 登记（b011）：lkml 两帖 → raw_source ×2 → evidence ×2 → claim ×2 → c
-script/dg2_s3_register_b016.py	.py	4680	2026-12-19	2026-12-15	content	4	fresh	false	008-2 V18.5.10.1 S3 登记（b016）：ksummit 首帖 10430 → raw_source → evidence → claim → 
-script/dg2_s3_register_b018.py	.py	4324	2026-12-19	2026-12-16	mtime-suspect	-1	unknown	false	008-2 V18.5.1.5 S3 登记（b018）：lkml 2649511 → raw_source → evidence → claim → claim
-script/dg2_s3_register_b019.py	.py	4681	2026-12-19	2026-12-16	mtime-suspect	-1	unknown	false	008-2 V18.5.1.3 S3 登记（b019）：ksummit 6461 → raw_source → evidence → claim → claim
-script/dg2_skeleton_claim_inventory.py	.py	3241	2026-12-19	2026-12-15	mtime-suspect	-1	unknown	false	008-2：本组七卷 skeleton 小节 × 组库已判 claim 覆盖盘点（只读）。
-script/dg2_supplement_candidates_map.py	.py	2581	2026-12-19	2026-12-15	mtime-suspect	-1	unknown	false	008-2：V18 skeleton 节 × reference 库标题的四字 n-gram 匹配地图（只读，启发式）。
-script/dg2_t302_export_undecided.py	.py	2880	2026-12-19	2026-12-13	content	6	fresh	false	008-2 T302：导出“无候选路径”疑点（只读），供分批判读。
-script/dg2_t302_land_low.py	.py	2057	2026-12-19	2026-12-16	content	3	fresh	false	008-2 T302 低置信重判落库：把四份判读结果中归入本组七卷者写入 doubt_review_008_g2。
-script/dg2_t302_map.py	.py	7318	2026-12-19	2026-12-13	content	6	fresh	false	008-2 T302/T304：疑库旧路径 → 75 卷归卷（只读盘点，不写库）。
-script/dg2_t302_write.py	.py	3525	2026-12-19	2026-12-15	mtime-suspect	-1	unknown	false	008-2 T302：多候选簇判读结果 → doubt_review_008_g2（默认 dry-run，--apply 写库）。
-script/dg2_t302_write_low.py	.py	2676	2026-12-19	2026-12-15	mtime-suspect	-1	unknown	false	008-2 T302：多候选簇低置信条目（子代理判 low 或无卷）→ doubt_review_008_g2。
-script/dg2_t302_write_path.py	.py	1980	2026-12-19	2026-12-16	mtime-suspect	-1	unknown	false	008-2 T302：非卷路径疑点（7 条）→ doubt_review_008_g2（不落 target_uid）。
-script/dg2_theme_match.py	.py	2525	2026-12-19	2026-12-15	mtime-suspect	-1	unknown	false	008-2 P1：18.4.1.1 已判 claim 与本节主题（1992 年 Linux 内核改用 GPL v2 的时点自述）的相关性粗筛。只读。
-script/dg8_fill_cjk_audit_20261215.py	.py	2076	2026-12-19	2026-12-15	filename	4	fresh	false	临时：统计 dg8 八卷 filled/skeleton 节的正文汉字分布（只读）。
-script/fix_quotes_dg2.py	.py	754	2026-12-19	2026-12-15	mtime-suspect	-1	unknown	false	把 008-2 本批两个 md 文件中的直角引号“”换成弯引号 “”（一次性执行器）。
-script/fix_v06_exception_231_20261215.py	.py	946	2026-12-19	2026-12-15	filename	4	fresh	false	临时：更新 V06 例外台账 2.3.1 行为 supplemented（b156）。
-script/html2text_008u8.py	.py	1076	2026-12-19	2026-12-18	mtime-suspect	-1	unknown	false	Convert a local HTML file to plain text (UTF-8, no BOM, LF) for 008-3 webref cap
-script/html_text_local_20261215.py	.py	611	2026-12-19	2026-12-15	filename	4	fresh	false	临时：从本地 HTML 提取可见文本（去标签、实体归一），供 008-8 联网补证。
-script/html_to_text.py	.py	2122	2026-12-19	2026-12-18	mtime-suspect	-1	unknown	false	Temporary helper: convert an HTML file to plain text on stdout.
-script/reg_g8_b156_v06_231.sql	.sql	4497	2026-12-19	2026-12-15	content	4	fresh	false	
-script/reg_g8_b157_claims.sql	.sql	4659	2026-12-19	2026-12-15	content	4	fresh	false	
-script/reg_g8_b157_ref.sql	.sql	1414	2026-12-19	2026-12-15	content	4	fresh	false	
-script/reg_g8_b158_claims.sql	.sql	2958	2026-12-19	2026-12-15	content	4	fresh	false	
-script/reg_g8_b160_claims.sql	.sql	4597	2026-12-19	2026-12-15	content	4	fresh	false	
-script/reg_g8_b160_ref.sql	.sql	1400	2026-12-19	2026-12-15	content	4	fresh	false	
-script/reg_g8_b162_claims.sql	.sql	4871	2026-12-19	2026-12-16	content	3	fresh	false	
-script/reg_g8_b162_ref.sql	.sql	1404	2026-12-19	2026-12-16	content	3	fresh	false	
-script/reg_g8_b163.sql	.sql	6566	2026-12-19	2026-12-16	content	3	fresh	false	
-script/reg_g8_b163_claims.sql	.sql	5244	2026-12-19	2026-12-16	content	3	fresh	false	
-script/reg_g8_b163_ref.sql	.sql	1337	2026-12-19	2026-12-16	content	3	fresh	false	
-script/reg_g8_b165_claims.sql	.sql	4700	2026-12-19	2026-12-16	content	3	fresh	false	
-script/reg_g8_b165_ref.sql	.sql	1302	2026-12-19	2026-12-16	content	3	fresh	false	
-script/reg_g8_b166.sql	.sql	3165	2026-12-19	2026-12-16	content	3	fresh	false	
-script/reg_g8_b167.sql	.sql	3664	2026-12-19	2026-12-16	content	3	fresh	false	
-script/seg_extract_20261215.py	.py	523	2026-12-19	2026-12-15	filename	4	fresh	false	临时：从抓取 HTML 中按起止标记抽取逐字段落（保留原文，仅压空白）。
-script/verify_s3_quotes.py	.py	2296	2026-12-19	2026-12-18	mtime-suspect	-1	unknown	false	Temporary checker for _tmp/008_g3_now/second-src/s3.out.tsv.
+script/008_fossda_extract.py	.py	1364	2026-12-21	2026-12-19	mtime-suspect	-1	unknown	false	Extract plain transcript text from the FOSSDA page HTML and show context around 
+script/008_g10_init_group_db.sql	.sql	3803	2026-12-21	2026-12-06	content	15	fresh	false	
+script/008_g3_full_load.sql	.sql	2881	2026-12-21	2026-12-06	content	15	fresh	false	
+script/008_g3_migrate_to_g3db.sql	.sql	3448	2026-12-21	2026-12-06	content	15	fresh	false	
+script/008_g3_pilot_export.sql	.sql	2456	2026-12-21	2026-12-06	content	15	fresh	false	
+script/008_g3_pilot_export_full.sql	.sql	1122	2026-12-21	2026-12-06	content	15	fresh	false	
+script/008_g3_pilot_load.sql	.sql	740	2026-12-21	2026-12-06	content	15	fresh	false	
+script/008_g3_pilot_reviews.sql	.sql	7667	2026-12-21	2026-12-06	content	15	fresh	false	
+script/008_g3_pool_load.sql	.sql	4060	2026-12-21	2026-12-06	content	15	fresh	false	
+script/008_g3_t303_misc.sql	.sql	4293	2026-12-21	2026-12-06	content	15	fresh	false	
+script/008_g3_t303_usenet.sql	.sql	1430	2026-12-21	2026-12-06	content	15	fresh	false	
+script/008_g4_b002_export.sql	.sql	5013	2026-12-21	2026-12-07	content	14	fresh	false	
+script/008_g4_doubt_export.sql	.sql	1404	2026-12-21	2026-12-07	mtime-suspect	-1	unknown	false	
+script/008_g4_doubt_map2.sql	.sql	1398	2026-12-21	2026-12-07	mtime-suspect	-1	unknown	false	
+script/008_g4_doubt_map_diag.sql	.sql	1155	2026-12-21	2026-12-07	mtime-suspect	-1	unknown	false	
+script/008_g4_indb.sql	.sql	6451	2026-12-21	2026-12-19	mtime-suspect	-1	unknown	false	
+script/008_g4_indb_ctx.sql	.sql	1213	2026-12-21	2026-12-19	mtime-suspect	-1	unknown	false	
+script/008_g4_init_group_db.sql	.sql	3777	2026-12-21	2026-12-06	content	15	fresh	false	
+script/008_g4_insert_b002.sql	.sql	47109	2026-12-21	2026-12-07	content	14	fresh	false	
+script/008_g4_insert_doubt.sql	.sql	66293	2026-12-21	2026-12-07	content	14	fresh	false	
+script/008_g4_insert_pilot.sql	.sql	9711	2026-12-21	2026-12-06	content	15	fresh	false	
+script/008_g4_pilot_export.sql	.sql	4928	2026-12-21	2026-12-06	content	15	fresh	false	
+script/008_g8_init_group_db.sql	.sql	3912	2026-12-21	2026-12-06	content	15	fresh	false	
+script/008_g8_pilot_export.sql	.sql	3283	2026-12-21	2026-12-06	content	15	fresh	false	
+script/008_verify_g4.py	.py	2255	2026-12-21	2026-12-19	mtime-suspect	-1	unknown	false	Validate the g4.out.tsv shard: field count, forbidden characters, quote presence
+script/_008_g2_changelog.sql	.sql	1759	2026-12-21	2026-12-06	content	15	fresh	false	
+script/_008_g2_changelog_final.sql	.sql	1236	2026-12-21	2026-12-13	content	8	fresh	false	
+script/_008_g2_changelog_t302.sql	.sql	1193	2026-12-21	2026-12-13	content	8	fresh	false	
+script/_008_g2_changelog_t302_shenyue.sql	.sql	1409	2026-12-21	2026-12-13	content	8	fresh	false	
+script/_008_g2_changelog_t314.sql	.sql	1075	2026-12-21	2026-12-13	content	8	fresh	false	
+script/_008_g2_recon_changelog.sql	.sql	1869	2026-12-21	2026-12-07	content	14	fresh	false	
+script/_008_g2_t311_changelog.sql	.sql	1272	2026-12-21	2026-12-07	content	14	fresh	false	
+script/_008_g2_t311c2_changelog.sql	.sql	1285	2026-12-21	2026-12-07	content	14	fresh	false	
+script/_008_g2_t311c3_changelog.sql	.sql	1157	2026-12-21	2026-12-07	content	14	fresh	false	
+script/_008_g2_t311c4_changelog.sql	.sql	1288	2026-12-21	2026-12-07	content	14	fresh	false	
+script/_008_g2_t312_changelog.sql	.sql	1842	2026-12-21	2026-12-07	content	14	fresh	false	
+script/_008_g2_t317_changelog.sql	.sql	1679	2026-12-21	2026-12-07	content	14	fresh	false	
+script/_008_g2_v18c1_changelog.sql	.sql	1025	2026-12-21	2026-12-07	content	14	fresh	false	
+script/_008_g2_v18c2_changelog.sql	.sql	849	2026-12-21	2026-12-07	content	14	fresh	false	
+script/_008_g2_v18c3_changelog.sql	.sql	777	2026-12-21	2026-12-07	content	14	fresh	false	
+script/_008_g3_adj.py	.py	2876	2026-12-21	2026-12-17	mtime-suspect	-1	unknown	false	008-3 第三人裁决工单：从 A/B 五态分歧中均匀抽 n 条（只读）。
+script/_008_g3_b049.py	.py	8925	2026-12-21	2026-12-15	content	6	fresh	false	008-3 V64 b049 S3＋S4：ch1 §1.1 五节（ref1579 库内全文，D1 块）。
+script/_008_g3_brief.py	.py	3162	2026-12-21	2026-12-16	mtime-suspect	-1	unknown	false	008-3 余量简报器（只读）：为每卷余量生成 sub/路径/thesis/最近 dossier 判定。
+script/_008_g3_changelog.py	.py	2482	2026-12-21	2026-12-17	mtime-suspect	-1	unknown	false	008-3 changelog 写入（Check 318）：本日两条收口条目，动态取号并断言。
+script/_008_g3_chapter.py	.py	2054	2026-12-21	2026-12-15	mtime-suspect	-1	unknown	false	008-3 章批一键流水线：ref 行 → 网页行（抓取/S2 登记）→ 写库 → 落树。
+script/_008_g3_check310_316.py	.py	3371	2026-12-21	2026-12-17	mtime-suspect	-1	unknown	false	008-3 Check 310／316 机判（只读）：
+script/_008_g3_check322.py	.py	4122	2026-12-21	2026-09-24	content	88	stale	false	008-3 Check 322 核验（只读）：non_doubt_markers 1 302 与 doubts_archive_20260924 64
+script/_008_g3_close_nosource.py	.py	4002	2026-12-21	2026-12-17	mtime-suspect	-1	unknown	false	008-3 S5 关闭：CONFIRMED_NONE 且仍 skeleton 的小节 → closed/unresolvable。
+script/_008_g3_diag.py	.py	2740	2026-12-21	2026-12-16	mtime-suspect	-1	unknown	false	008-3 余量诊断器（只读，除 webref 缓存）：对指定 dossier 重跑计划器与网页计划器，
+script/_008_g3_diag_quote.py	.py	1999	2026-12-21	2026-12-16	mtime-suspect	-1	unknown	false	诊断 dossier 中与库内全文不匹配的引文：去空白后比对，报最长公共前缀/相似度与库内最接近块。
+script/_008_g3_dimdiag.py	.py	1309	2026-12-21	2026-12-17	mtime-suspect	-1	unknown	false	008-3 E／F 分歧模式：按证据等级交叉两份评审的 E/F 取值。
+script/_008_g3_driver.py	.py	6337	2026-12-21	2026-12-16	content	5	fresh	false	008-3 通用批驱动器：读 plan.tsv 做 S3（claim/evidence/ce）与 S4（块+台账）。
+script/_008_g3_export_review.py	.py	3047	2026-12-21	2026-12-17	mtime-suspect	-1	unknown	false	008-3 第二评审导单：从主库与组库抽 claim 供 reviewer B 盲评（不含 A 分数）。
+script/_008_g3_export_sample.py	.py	3280	2026-12-21	2026-12-20	mtime-suspect	-1	unknown	false	008-3 NFR-011：按 sample.tsv 导出盲评表（不含 A 路分数）。
+script/_008_g3_fetch.py	.py	5917	2026-12-21	2026-12-17	mtime-suspect	-1	unknown	false	008-3 网页来源抓取＋引文核验：对 dossier 中 URL 行抓原文存 _tmp webref，核引文。
+script/_008_g3_fill_link_backfill.py	.py	3534	2026-12-21	2026-12-07	content	14	fresh	false	008-3 T313 补记：为本会话已入纲块回填 fill_link（幂等）。
+script/_008_g3_fix_row.py	.py	792	2026-12-21	2026-12-20	mtime-suspect	-1	unknown	false	一次性：按 claim_id 改 out.tsv 的某一列（0 基），保留其余列原样。
+script/_008_g3_fixrow.py	.py	813	2026-12-21	2026-12-16	mtime-suspect	-1	unknown	false	008-3 dossier 行字段订正器：按 sub_id 替换指定列。
+script/_008_g3_html2text.py	.py	790	2026-12-21	2026-12-20	mtime-suspect	-1	unknown	false	一次性：HTML 存档转纯文本（bs4），供第二来源 webref 使用。
+script/_008_g3_inv.py	.py	1702	2026-12-21	2026-12-14	mtime-suspect	-1	unknown	false	008-3 临时清点器：列七卷 skeleton 小节（status/thesis/H1），供填充派单与核对。
+script/_008_g3_isolate.py	.py	3181	2026-12-21	2026-12-17	mtime-suspect	-1	unknown	false	008-3 噪声隔离：E/F/P 固定为 judge v2 机器值，仅用各评审的 T/A/L 重算五态并比较。
+script/_008_g3_kappa.py	.py	2270	2026-12-21	2026-12-17	mtime-suspect	-1	unknown	false	008-3 双评一致性：分维二次加权 Kappa 与五态 Cohen's kappa。
+script/_008_g3_kappa_pair.py	.py	2107	2026-12-21	2026-12-17	mtime-suspect	-1	unknown	false	008-3 双评审一致性：两份同格式评审 TSV（claim_id target t e a f p l verdict ...）。
+script/_008_g3_kappa_slot.py	.py	2859	2026-12-21	2026-12-17	mtime-suspect	-1	unknown	false	008-3 双评一致性（第二批评审 B 对 slot_assignment_g3 的 reviewer A 分数）。
+script/_008_g3_padfix.py	.py	577	2026-12-21	2026-12-17	mtime-suspect	-1	unknown	false	008-3 台账卷号补零器：把行首 V<n>. 规范为 V0<n>.（仅单卷号，幂等）。
+script/_008_g3_pick.py	.py	1701	2026-12-21	2026-12-16	mtime-suspect	-1	unknown	false	008-3 余量归属选择器（只读）：每条余量选最近的 dossier（按 mtime），按归属分组。
+script/_008_g3_plan.py	.py	7216	2026-12-21	2026-12-16	mtime-suspect	-1	unknown	false	008-3 计划器：把 dossier 行转为可执行 plan（校验+定位树文件+过滤已 filled）。
+script/_008_g3_plan_url.py	.py	8296	2026-12-21	2026-12-16	mtime-suspect	-1	unknown	false	008-3 网页行计划器：dossier URL 行（已由 _008_g3_fetch.py 核验）→ plan_url.jsonl。
+script/_008_g3_precheck.py	.py	1580	2026-12-21	2026-12-15	mtime-suspect	-1	unknown	false	写前预检：plan 的抬头/来源类型对齐 raw_source 真值（D2 前置），并重写 plan。
+script/_008_g3_quote_check.py	.py	1986	2026-12-21	2026-12-21	mtime-suspect	-1	unknown	false	A 型引文逐字校验：抽取树件中的长弯引号段（支持嵌套），
+script/_008_g3_s2_register.py	.py	4232	2026-12-21	2026-12-16	content	5	fresh	false	008-3 S2：为 urlplan 中的 NEW 网页来源登记 references＋raw_source，并回填 ref id。
+script/_008_g3_sample.py	.py	2523	2026-12-21	2026-12-20	mtime-suspect	-1	unknown	false	008-3 NFR-011 抽样：按卷×五态分层，比例分配，层内按 md5(claim_id) 截取。
+script/_008_g3_scope.py	.py	1928	2026-12-21	2026-12-16	mtime-suspect	-1	unknown	false	008-3 余量覆盖清单器（只读）：余量 sub_id 对 dossier 文件的覆盖统计。
+script/_008_g3_second_src_apply.py	.py	11496	2026-12-21	2026-12-20	mtime-suspect	-1	unknown	false	008-3 第二来源并入：出件行（FOUND）→ 校验引文 → 必要时登记来源 → 追加 evidence 与 claim_evidence。
+script/_008_g3_second_src_brief.py	.py	2388	2026-12-21	2026-12-18	mtime-suspect	-1	unknown	false	008-3 第二来源简报：本组 fill_link claim 按 md5 序切片。
+script/_008_g3_second_src_retry.py	.py	2523	2026-12-21	2026-12-20	mtime-suspect	-1	unknown	false	008-3 第二来源补证·单源重试切片：对仍单源的 fill_link claim 切片。
+script/_008_g3_sens.py	.py	2278	2026-12-21	2026-12-17	mtime-suspect	-1	unknown	false	008-3 判据对齐敏感性：对同一批 200 条，逐维用 B 的分数替换 A 的分数，
+script/_008_g3_t321.py	.py	2320	2026-12-21	2026-12-08	content	13	fresh	false	008-3 Check 321 重看清单：T322 裁定清单中需人工重看的 77 条，附证据原文。
+script/_008_g3_url_dedup.py	.py	1484	2026-12-21	2026-12-15	mtime-suspect	-1	unknown	false	对 dossier 中的网页来源做 S1 四键之 URL 归一比对：已登记则复用 ref id。
+script/_008_g3_validate.py	.py	4034	2026-12-21	2026-12-15	mtime-suspect	-1	unknown	false	008-3 取源 dossier 校验器（只读）：列数、禁引来源、直角引号/不可见字符、
+script/_008_g3_why.py	.py	2525	2026-12-21	2026-12-17	mtime-suspect	-1	unknown	false	008-3 引文失配根因核对器（只读）：对 diag.tsv 中的行，比对多种候选文本。
+script/_008_g4_fix_created_by.py	.py	3883	2026-12-21	2026-12-15	mtime-suspect	-1	unknown	false	008-4 created_by 卷前缀修正（一次性受控修库）。
+script/_008_g67_overlap_20261220.py	.py	1682	2026-12-21	2026-12-20	filename	1	fresh	false	核对组库 008-6/7 title_candidate selected 与主候选目录 selected 是否重叠（只读）。
+script/_008_g8_triage_step1.py	.py	2214	2026-12-21	2026-12-20	mtime-suspect	-1	unknown	false	008-8 skeleton 材料可得性盘点 步骤1（只读）：扫八卷树内 skeleton 节，
+script/_008_group_agg_20261220.py	.py	2177	2026-12-21	2026-12-20	filename	1	fresh	false	把 008 进度 TSV 按卷域划分聚合到 008 任务组（只读）。
+script/_008_group_compare_20261220.py	.py	2246	2026-12-21	2026-12-20	filename	1	fresh	false	对比 12-17 与 12-20 的 008 组进度（只读）。
+script/_008_group_summary_20261215.py	.py	2338	2026-12-21	2026-12-15	filename	6	fresh	false	按 008 组汇总卷域进度（读 _008_progress_20261215.tsv）。
+script/_008_progress_20261215.py	.py	6815	2026-12-21	2026-12-15	filename	6	fresh	false	008 进度实测（只读）：大纲树状态、严格填充合规、title-design 落账与五候选覆盖。
+script/_008_progress_by_group_20261217.py	.py	2413	2026-12-21	2026-12-17	filename	4	fresh	false	按 008 卷域组聚合进度：读 _008_progress_20261217.tsv ＋ 卷域划分.tsv（只读）。
+script/_008_progress_wide_20261217.py	.py	1706	2026-12-21	2026-12-17	filename	4	fresh	false	008 宽口径（组台帐 state 口径）严格计数：body CJK>=1200 且 ^> 行数>=2，按卷域组聚合。
+script/_008_webref.py	.py	2171	2026-12-21	2026-12-19	mtime-suspect	-1	unknown	false	Save a web page (HTML or PDF) as plain UTF-8 text for second-source verification
+script/_append_v49_ch3.py	.py	12368	2026-12-21	2026-12-21	mtime-suspect	-1	unknown	false	追加 V49 第 3 章（HAMMER／HAMMER2 文件系统）P2 联网检索记录 27 行到 TSV。
+script/_append_v49_ch4.py	.py	14094	2026-12-21	2011-05-15	content	5699	stale	false	追加 V49 第 4 章（集群与虚拟内核构想）P2 联网检索记录 30 行到 TSV。
+script/_append_v49_ch5.py	.py	12072	2026-12-21	2026-12-21	mtime-suspect	-1	unknown	false	追加 V49 第 5 章（用户空间与包体系）P2 联网检索记录 27 行到 TSV。
+script/_append_v49_ch6.py	.py	9433	2026-12-21	2026-12-21	mtime-suspect	-1	unknown	false	追加 V49 第 6 章（硬件与驱动支持）P2 联网检索记录 20 行到 TSV。
+script/_append_v49_ch7a.py	.py	9685	2026-12-21	2026-12-21	mtime-suspect	-1	unknown	false	追加 V49 第 7 章前半（虚拟化、Jail、云部署）P2 联网检索记录 20 行到 TSV。
+script/_append_v49_ch7b.py	.py	8199	2026-12-21	2006-09-02	content	7415	stale	false	追加 V49 第 7 章后半（定位、vkernel、比较、调试教学）P2 联网检索记录 17 行到 TSV。
+script/_append_v49_ch8a.py	.py	10356	2026-12-21	2004-07-12	content	8197	stale	false	追加 V49 第 8 章前半（评价与编年 8.1—8.4）P2 联网检索记录 20 行到 TSV。
+script/_append_v49_ch8b.py	.py	9115	2026-12-21	2026-12-21	mtime-suspect	-1	unknown	false	追加 V49 第 8 章后半（8.5—8.8 维护、评价、安全、发行）P2 联网检索记录 20 行到 TSV。
+script/_append_v49_ch9a.py	.py	9759	2026-12-21	2008-11-28	content	6597	stale	false	追加 V49 第 9 章前半（9.1—9.5 版本控制、评审、发布、构建、快照）P2 记录 18 行。
+script/_append_v49_ch9b.py	.py	7131	2026-12-21	2026-12-21	mtime-suspect	-1	unknown	false	追加 V49 第 9 章后半（9.5—9.7 快照制品、测试、文档）P2 记录 15 行。
+script/_append_v55_ch1.py	.py	5729	2026-12-21	2024-07-20	content	884	stale	false	追加 V55 第 1 章 P2 联网检索记录 7 行。
+script/_append_v55_ch2.py	.py	11689	2026-12-21	2026-12-21	mtime-suspect	-1	unknown	false	追加 V55 第 2 章 P2 联网检索记录 22 行。
+script/_append_v55_ch3.py	.py	10816	2026-12-21	2024-07-20	content	884	stale	false	追加 V55 第 3 章 P2 联网检索记录 20 行。
+script/_append_v55_ch4.py	.py	10761	2026-12-21	2025-10-02	content	445	stale	false	追加 V55 第 4 章 P2 联网检索记录 21 行。
+script/_append_v55_ch5.py	.py	10700	2026-12-21	2018-12-27	content	2916	stale	false	追加 V55 第 5 章 P2 联网检索记录 19 行。
+script/_append_v55_ch6.py	.py	11047	2026-12-21	2022-02-28	content	1757	stale	false	追加 V55 第 6 章 P2 联网检索记录 19 行。
+script/_append_v55_ch7.py	.py	10468	2026-12-21	2025-01-20	content	700	stale	false	追加 V55 第 7 章 P2 联网检索记录 19 行。
+script/_audit_fill_008_10.py	.py	1611	2026-12-21	2026-12-14	mtime-suspect	-1	unknown	false	只读统计：008-10 八卷 filled/skeleton 树件的正文汉字数（去 YAML frontmatter）。
+script/_b227_fix_tail.py	.py	714	2026-12-21	2026-12-16	mtime-suspect	-1	unknown	false	b227 修复：给 V14 第5章缺末尾空行的树件补一个换行，使补证块恰好 5 行。
+script/_b227_land.py	.py	1251	2026-12-21	2026-12-16	mtime-suspect	-1	unknown	false	b227 落树：5.4.4 / 5.7.4 写入树件并校验（UTF-8 无 BOM、LF、末尾空行、无 FFFD、无直角引号）。
+script/_b227_register.sql	.sql	3711	2026-12-21	2026-12-16	mtime-suspect	-1	unknown	false	
+script/_b228_land.py	.py	1299	2026-12-21	2026-12-16	mtime-suspect	-1	unknown	false	b228 落树：5.4.1 / 5.4.3 写入树件并校验（UTF-8 无 BOM、LF、尾空行、无 FFFD、无直角引号、H1 与题名）。
+script/_b228_register.sql	.sql	3509	2026-12-21	2026-12-16	mtime-suspect	-1	unknown	false	
+script/_b229_register.sql	.sql	2624	2026-12-21	2026-12-16	mtime-suspect	-1	unknown	false	
+script/_b230_land.py	.py	1338	2026-12-21	2026-12-16	mtime-suspect	-1	unknown	false	b230 落树：5.1.5 / 5.6.4 写入树件并校验。
+script/_b230_register.sql	.sql	2918	2026-12-21	2026-12-16	mtime-suspect	-1	unknown	false	
+script/_b231_register.sql	.sql	3537	2026-12-21	2026-12-16	mtime-suspect	-1	unknown	false	
+script/_b233_register.sql	.sql	2812	2026-12-21	2026-12-16	mtime-suspect	-1	unknown	false	
+script/_b235_rawsource.py	.py	2244	2026-12-21	2026-12-16	mtime-suspect	-1	unknown	false	b235：为 usenet 683/697/721 注册 raw_source 行（FK 前置），格式照 39251 行。
+script/_b235_register.sql	.sql	3589	2026-12-21	2026-12-16	mtime-suspect	-1	unknown	false	
+script/_b238_register.sql	.sql	3755	2026-12-21	2026-12-17	mtime-suspect	-1	unknown	false	
+script/_b239_register.sql	.sql	2802	2026-12-21	2026-12-17	mtime-suspect	-1	unknown	false	
+script/_b240_register.sql	.sql	2696	2026-12-21	2026-12-17	mtime-suspect	-1	unknown	false	
+script/_b241_register.sql	.sql	2598	2026-12-21	2026-12-17	mtime-suspect	-1	unknown	false	
+script/_b242_register.sql	.sql	2551	2026-12-21	2026-12-17	mtime-suspect	-1	unknown	false	
+script/_b244_register.sql	.sql	2704	2026-12-21	2026-12-17	mtime-suspect	-1	unknown	false	
+script/_b246_register.sql	.sql	2867	2026-12-21	2026-12-17	mtime-suspect	-1	unknown	false	
+script/_b247_register.sql	.sql	2738	2026-12-21	2026-12-17	mtime-suspect	-1	unknown	false	
+script/_b248_register.sql	.sql	2754	2026-12-21	2026-12-17	mtime-suspect	-1	unknown	false	
+script/_b249_register.sql	.sql	2737	2026-12-21	2026-12-17	mtime-suspect	-1	unknown	false	
+script/_b258_register.sql	.sql	2767	2026-12-21	2026-12-18	mtime-suspect	-1	unknown	false	
+script/_b259_register.sql	.sql	2542	2026-12-21	2026-12-18	mtime-suspect	-1	unknown	false	
+script/_b262_register.sql	.sql	2581	2026-12-21	2026-12-18	mtime-suspect	-1	unknown	false	
+script/_changelog_20261215.sql	.sql	2817	2026-12-21	2026-12-15	filename	6	fresh	false	
+script/_changelog_20261215b.sql	.sql	2489	2026-12-21	2026-12-15	filename	6	fresh	false	
+script/_chlog16_rule.sql	.sql	1907	2026-12-21	2026-12-19	content	2	fresh	false	
+script/_d3_unify.py	.py	3269	2026-12-21	2026-12-14	mtime-suspect	-1	unknown	false	把 18 个块的锚 ref2007 → ref3778，并同步 supplement 台账（依据诊断报告 §2.1.3）。
+script/_d4_collision_cleanup.sql	.sql	735	2026-12-21	2026-12-14	content	7	fresh	false	
+script/_d4_register.sql	.sql	1402	2026-12-21	2026-12-14	content	7	fresh	false	
+script/_dbg_pilot.py	.py	820	2026-12-21	2026-12-15	content	6	fresh	false	一次性诊断：用官方进度脚本的函数复算单个 008-3 试点小节。
+script/_dbg_quote_diff.py	.py	1138	2026-12-21	2026-12-21	mtime-suspect	-1	unknown	false	一次性：定位 A 型引文与源文的差异点。
+script/_dump_theses.py	.py	1491	2026-12-21	2026-12-21	mtime-suspect	-1	unknown	false	打印指定卷/章的 P2 缺口小节论点（只读）。
+script/_e2_second_src_build.py	.py	7305	2026-12-21	2013-09-27	content	4833	stale	false	008-3 第二来源 e2 片：组装 webref 文本并写出 e2.out.tsv，逐条断言引文命中。
+script/_e2_second_src_check.py	.py	2080	2026-12-21	2026-12-19	mtime-suspect	-1	unknown	false	e2.out.tsv 自检：编码、列数、状态、禁字符、引文对 webref 逐字命中。
+script/_e4_validate.py	.py	3490	2026-12-21	2026-12-19	mtime-suspect	-1	unknown	false	Temp validator for _tmp/008_g3_now/second-src/e4.out.tsv (008-3 second source).
+script/_fill_008_10_inventory.py	.py	2367	2026-12-21	2026-12-14	mtime-suspect	-1	unknown	false	只读清单：008-10 八卷全部小节 status + 正文汉字数，输出 TSV 供分诊。
+script/_fix_d2_mail_blocktype.sql	.sql	6011	2026-12-21	2026-12-15	content	6	fresh	false	
+script/_fix_d2_ref_source_type.sql	.sql	3050	2026-12-21	2026-12-15	content	6	fresh	false	
+script/_fix_evidence_source.sql	.sql	799	2026-12-21	2026-12-14	content	7	fresh	false	
+script/_g2_fill.sql	.sql	525	2026-12-21	2026-12-20	mtime-suspect	-1	unknown	false	
+script/_g2_h1check.py	.py	2148	2026-12-21	2026-12-20	mtime-suspect	-1	unknown	false	008-2 树内状态与题名落账核对（只读）。
+script/_g2_strict_v2.py	.py	4629	2026-12-21	2026-12-15	content	6	fresh	false	008-2 严格填充复核（只读，v2 口径）。
+script/_g2_verify.sql	.sql	1691	2026-12-21	2026-12-20	mtime-suspect	-1	unknown	false	
+script/_g8_b240_bookkeep.py	.py	2748	2026-12-21	2026-12-21	content	0	fresh	false	008-8 g8-b240：向任务书追加批次台账行与变更记录（UTF-8 无 BOM，LF）。
+script/_g8_b240_check.py	.py	1705	2026-12-21	2026-12-21	mtime-suspect	-1	unknown	false	
+script/_g8_b240_fill_link.py	.py	1036	2026-12-21	2026-12-21	content	0	fresh	false	008-8 g8-b240：向 fill_link_g8 写入 V69.1.6.4（SS-0017157）两行填充链接。
+script/_g8_b240_fix_claims.py	.py	2348	2026-12-21	2026-12-21	content	0	fresh	false	008-8 g8-b240 订正（claims 侧，分三段提交）：
+script/_g8_b240_fix_ref.py	.py	3577	2026-12-21	2026-12-21	content	0	fresh	false	008-8 g8-b240 订正：ref12567 与 ref11641 同 URL 重复——删 12567、复用 11641，
+script/_g8_count_calib.py	.py	1035	2026-12-21	2026-12-21	mtime-suspect	-1	unknown	false	
+script/_g8_linecount.py	.py	397	2026-12-21	2026-12-21	mtime-suspect	-1	unknown	false	
+script/_g8_tree_vs_targets.py	.py	685	2026-12-21	2026-12-21	mtime-suspect	-1	unknown	false	
+script/_g8_verify_ledger.py	.py	1580	2026-12-21	2026-12-21	mtime-suspect	-1	unknown	false	
+script/_g8_verify_status.py	.py	786	2026-12-21	2026-12-21	mtime-suspect	-1	unknown	false	
+script/_list_v14_ch5_state.py	.py	701	2026-12-21	2026-12-15	content	6	fresh	false	只读：列出 V14 第5章各小节状态与正文汉字数（2026-12-15 b227 前核对用）。
+script/_mem_batch_changelog.py	.py	3028	2026-12-21	2026-12-19	content	2	fresh	false	临时件：向 changelog.duckdb 插入记忆轮替第十六轮机检固化批条目（id 动态取 max+1）。
+script/_prep_511_webrefs.py	.py	1457	2026-12-21	2026-12-21	mtime-suspect	-1	unknown	false	V46.5.1.1 两件 webref 正文准备（79.html 与 7.9 ANNOUNCEMENT）。只写 script/ 临时文件。
+script/_rebuild_ce_fix_source.sql	.sql	1117	2026-12-21	2026-12-14	mtime-suspect	-1	unknown	false	
+script/_rebuild_psd.py	.py	2609	2026-12-21	2026-12-14	mtime-suspect	-1	unknown	false	重建 6 个损坏的 44doc psd/paper.html（据库内 fulltext_blocks 权威文本）。
+script/_register_and_fix_sources.sql	.sql	2963	2026-12-21	2026-12-14	content	7	fresh	false	
+script/_scan_v14_ch5_blocks.py	.py	1096	2026-12-21	2026-12-16	mtime-suspect	-1	unknown	false	只读：扫描 V14 第5章树件，报告块形（DOC_MINE/ROW_MINE 块是否恰好 5 行）与末尾空行。
+script/_t302_lower_batch.sql	.sql	1796	2026-12-21	2026-12-13	mtime-suspect	-1	unknown	false	
+script/_t302_shenyue_probe.sql	.sql	1326	2026-12-21	2026-12-13	content	8	fresh	false	
+script/_t302_shenyue_write.sql	.sql	1718	2026-12-21	2026-12-13	content	8	fresh	false	
+script/_t304_probe.sql	.sql	1086	2026-12-21	2026-12-13	mtime-suspect	-1	unknown	false	
+script/_t304_probe2.sql	.sql	1288	2026-12-21	2026-12-13	mtime-suspect	-1	unknown	false	
+script/_t304_probe3.sql	.sql	1135	2026-12-21	2026-12-13	mtime-suspect	-1	unknown	false	
+script/_t314_t325_g2_check.sql	.sql	1309	2026-12-21	2026-12-13	mtime-suspect	-1	unknown	false	
+script/_tmp_g10_b212_insert.sql	.sql	1999	2026-12-21	2026-12-15	mtime-suspect	-1	unknown	false	
+script/_tmp_g10_b212_ledger.py	.py	1361	2026-12-21	2026-12-15	content	6	fresh	false	试点台账回填：exceptions/V14.tsv 的 V14.5.2.2 行 open->supplemented，supplement/V14.tsv 加行
+script/_tmp_g10_b213_exc_fix.py	.py	1037	2026-12-21	2026-12-15	content	6	fresh	false	b213 exceptions 回填修正：行前缀为 V14.5.1.x。
+script/_tmp_g10_b213_fixtext.sql	.sql	966	2026-12-21	2026-12-15	mtime-suspect	-1	unknown	false	
+script/_tmp_g10_b213_insert.sql	.sql	4948	2026-12-21	2026-12-15	mtime-suspect	-1	unknown	false	
+script/_tmp_g10_b213_insert2.sql	.sql	5004	2026-12-21	2026-12-15	mtime-suspect	-1	unknown	false	
+script/_tmp_g10_b213_land.py	.py	2477	2026-12-21	2026-12-15	content	6	fresh	false	b213 落树：4 节草稿替换 CID 写入树件，并回填 exceptions/supplement。
+script/_tmp_g10_b214_insert.sql	.sql	4325	2026-12-21	2026-12-15	mtime-suspect	-1	unknown	false	
+script/_tmp_g10_b214_land.py	.py	2098	2026-12-21	2026-12-15	content	6	fresh	false	b214 落树：4 节草稿替换 CID 写入树件，回填 exceptions/supplement（前缀 V14.{sub}）。
+script/_tmp_g10_b215_insert.sql	.sql	2109	2026-12-21	2026-12-15	mtime-suspect	-1	unknown	false	
+script/_tmp_g10_b216_insert.sql	.sql	3652	2026-12-21	2026-12-15	mtime-suspect	-1	unknown	false	
+script/_tmp_g10_b217_insert.sql	.sql	2522	2026-12-21	2026-12-15	mtime-suspect	-1	unknown	false	
+script/_tmp_g10_b219_insert.sql	.sql	2204	2026-12-21	2026-12-15	mtime-suspect	-1	unknown	false	
+script/_tmp_g10_b220_insert.sql	.sql	2246	2026-12-21	2026-12-15	mtime-suspect	-1	unknown	false	
+script/_tmp_g10_b221_insert.sql	.sql	2434	2026-12-21	2026-12-15	mtime-suspect	-1	unknown	false	
+script/_tmp_g10_b222_insert.sql	.sql	2142	2026-12-21	2026-12-15	mtime-suspect	-1	unknown	false	
+script/_triage.sql	.sql	826	2026-12-21	2026-12-20	mtime-suspect	-1	unknown	false	
+script/_v46_b071_db.py	.py	7569	2026-12-21	2026-12-21	content	0	fresh	false	V46.5.1.1（批 b071）写库：登记 ref79.html 与 7.9 ANNOUNCEMENT，写 claim/evidence/claim_evid
+script/_v46_b072_db.py	.py	7737	2026-12-21	2026-12-21	content	0	fresh	false	V46.1.4.2（批 b072）写库：登记 InfoWorld 与 Wired 两件，写 claim/evidence/claim_evidence。
+script/_v46_b073_db.py	.py	7498	2026-12-21	2026-12-21	content	0	fresh	false	V46.3.3.4（批 b073）写库：登记 freebsd-hackers 与 tech-net 两件存档，写 claim/evidence/claim_ev
+script/append_title_batch.py	.py	1592	2026-12-21	2026-12-15	mtime-suspect	-1	unknown	false	把批次候选 TSV 追加进某卷候选表（临时脚本，不提交）。
+script/append_v55_b178.py	.py	1420	2026-12-21	2026-12-14	mtime-suspect	-1	unknown	false	把 script/v55_b178_candidates.tsv 追加进 V55 候选表（临时脚本，不提交）。
+script/append_v55_batch.py	.py	1548	2026-12-21	2026-12-15	mtime-suspect	-1	unknown	false	把批次候选 TSV 追加进 V55 候选表（临时脚本，不提交）。
+script/b054_3_2_3.sql	.sql	2094	2026-12-21	2026-12-20	content	1	fresh	false	
+script/changelog_20261215_backup_s4u.py	.py	4131	2026-12-21	2026-12-15	filename	6	fresh	false	写入 2026-12-15 备份任务 S4U 改造批的 changelog 条目（参数绑定，单条插入）。
+script/check_titles.py	.py	2939	2026-12-21	2026-12-13	content	8	fresh	false	题名自检（临时脚本，不提交）：按 2026-12-13 新长度口径复算 C8d／C8e／尾簇／重复。
+script/check_u8_tsv.py	.py	1817	2026-12-21	2026-12-18	mtime-suspect	-1	unknown	false	Validate u8.out.tsv column count, hidden chars, and quote presence in saved webr
+script/check_v55_titles.py	.py	2904	2026-12-21	2026-12-13	content	8	fresh	false	V55 题名自检（临时脚本，不提交）：按 2026-12-13 新长度口径复算 C8d／C8e／尾簇／重复。
+script/cjk_count_20261214.py	.py	241	2026-12-21	2026-12-14	filename	7	fresh	false	临时：统计文件汉字数（U+4E00—U+9FFF），用于 008-8 批次台账补记。
+script/cjk_count_body_20261214.py	.py	718	2026-12-21	2026-12-14	filename	7	fresh	false	临时：分段统计 008-8 已填节的汉字数（frontmatter / 正文分别计）。
+script/cl_b157.sql	.sql	2350	2026-12-21	2026-12-15	content	6	fresh	false	
+script/cl_b158.sql	.sql	1934	2026-12-21	2026-12-15	content	6	fresh	false	
+script/cl_b159.sql	.sql	1962	2026-12-21	2026-12-15	content	6	fresh	false	
+script/cl_b160.sql	.sql	1999	2026-12-21	2026-12-16	content	5	fresh	false	
+script/cl_b161.sql	.sql	1211	2026-12-21	2026-12-16	content	5	fresh	false	
+script/cl_b162.sql	.sql	1792	2026-12-21	2026-12-16	content	5	fresh	false	
+script/cl_b163.sql	.sql	1460	2026-12-21	2026-12-16	content	5	fresh	false	
+script/cl_b164.sql	.sql	1356	2026-12-21	2026-12-16	content	5	fresh	false	
+script/cl_b165.sql	.sql	1382	2026-12-21	2026-12-16	content	5	fresh	false	
+script/cl_b166.sql	.sql	1476	2026-12-21	2026-12-16	content	5	fresh	false	
+script/cl_b167.sql	.sql	1590	2026-12-21	2026-12-16	content	5	fresh	false	
+script/dg2_b047_close.py	.py	3174	2026-12-21	2026-12-20	content	1	fresh	false	008-2 b047 收口：回填 supplement／exceptions 台账与 fill_link_g2（幂等断言）。
+script/dg2_b048.py	.py	28407	2026-12-21	2026-12-20	content	1	fresh	false	008-2 b048 生成与登记：V18.5.5.1／5.5.2／5.5.3（Linus 2024-06-16 尾注立场声明）。
+script/dg2_b049.py	.py	16227	2026-12-21	2026-12-20	content	1	fresh	false	008-2 b049：V18.5.5.5 声明对尾注惯例的影响判定（3 claim／3 块）。
+script/dg2_b050.py	.py	12787	2026-12-21	2026-12-20	content	1	fresh	false	008-2 b050：V18.5.5.6 声明文本的存档所出（1 claim／1 块）。
+script/dg2_b051.py	.py	21594	2026-12-21	2026-12-20	content	1	fresh	false	008-2 b051：V18.5.3.1／5.3.3（Change-Id 之争：由来与终审表态）。
+script/dg2_b052.py	.py	13088	2026-12-21	2026-12-20	content	1	fresh	false	008-2 b052：V18.5.3.6 标识之争按时段的收口考订（1 claim／1 块）。
+script/dg2_b053.py	.py	13278	2026-12-21	2026-12-20	content	1	fresh	false	008-2 b053：V18.5.3.4 标识方案退场的文档修订界限（1 claim／1 块）。
+script/dg2_b054.py	.py	12285	2026-12-21	2026-12-21	content	0	fresh	false	008-2 b054：V18.5.3.5 表态叙述原文引用的截取规则（1 claim／1 块）。
+script/dg2_b055.py	.py	20777	2026-12-21	2026-12-21	content	0	fresh	false	008-2 b055：V18.5.2.1 强制链接标签提案的具体内容／5.2.2 元数据承载信息的平行路线。
+script/dg2_b056.py	.py	21220	2026-12-21	2026-12-21	content	0	fresh	false	008-2 b056：V18.5.2.3 两案合流终局安排的文档所本／5.2.4 强制力实施细则与分界。
+script/dg2_b057.py	.py	21191	2026-12-21	2026-12-21	content	0	fresh	false	008-2 b057：V18.5.2.5 终局叙述的提交锚定核对／5.2.6 路线比较基准的先行声明。
+script/dg2_b058.py	.py	13617	2026-12-21	2026-12-21	content	0	fresh	false	008-2 b058：V18.5.1.6 缘起叙述的帖子序列复原（1 claim／1 块）。
+script/dg2_b059.py	.py	20189	2026-12-21	2026-12-21	content	0	fresh	false	008-2 b059：V18.5.6.2 缺席投票的章程之辩争点／5.6.3 公共卫生事件冲击聚会的前瞻。
+script/dg2_b060.py	.py	26814	2026-12-21	2026-12-21	content	0	fresh	false	008-2 b060：V18 5.6.4 工具与章程议题交织的文本佐证／5.6.5 章程之辩收束状态的后续修订／5.6.6 前瞻叙述所守的时点截断边界。
+script/dg2_b061.py	.py	21461	2026-12-21	2026-12-21	content	0	fresh	false	008-2 b061：V18 5.7.1 归档链接格式之争的收束落处／5.7.2 峰会筹备议程征集的帖子链／5.7.4 链接收束文档落点的提交凭证。
+script/dg2_candidate_detail.py	.py	1956	2026-12-21	2026-12-15	mtime-suspect	-1	unknown	false	008-2 P1：18.4.1.1 的 B 类候选详情（claim 文本＋首条长引文＋来源），只读。
+script/dg2_check_results.py	.py	1825	2026-12-21	2026-12-15	mtime-suspect	-1	unknown	false	008-2 T302：校验 8 份子代理判读结果与任务文件的 doubt_id 覆盖。只读。
+script/dg2_cluster_export.py	.py	4638	2026-12-21	2026-12-13	content	8	fresh	false	008-2 T302：多候选簇导出 → 子代理判读任务文件（只读盘点，不写库）。
+script/dg2_p1_triage_v18.py	.py	3479	2026-12-21	2026-12-15	mtime-suspect	-1	unknown	false	008-2 P1 triage：18.4.1.1／18.3.3.1 已判 claim 的证据面分档（只读）。
+script/dg2_s3_register_5_10a.py	.py	8190	2026-12-21	2026-12-16	content	5	fresh	false	008-2 第 5.10 节补证登记（b027／b028）：ksummit 邮件 → raw_source → evidence → claim → claim
+script/dg2_s3_register_5_10b.py	.py	9055	2026-12-21	2026-12-16	content	5	fresh	false	008-2 第 5.10 节补证登记（b029／b030）：邮件 → raw_source → evidence → claim → claim_evidenc
+script/dg2_s3_register_5_10c.py	.py	6316	2026-12-21	2026-12-16	content	5	fresh	false	008-2 V18.5.10.5 补证登记（b031）：lkml 邮件 → raw_source（可复用）→ evidence → claim → claim_
+script/dg2_s3_register_5_11a.py	.py	6153	2026-12-21	2026-12-16	content	5	fresh	false	008-2 V18.5.11.2 补证登记（b032）：lkml 邮件 → raw_source → evidence → claim → claim_evid
+script/dg2_s3_register_5_11b.py	.py	6195	2026-12-21	2026-12-16	content	5	fresh	false	008-2 V18.5.11.5 补证登记（b033）：ksummit 邮件 → raw_source → evidence → claim → claim_e
+script/dg2_s3_register_5_11c.py	.py	7297	2026-12-21	2026-12-16	content	5	fresh	false	008-2 V18.5.11.6 补证登记（b034）：邮件 → raw_source（可复用）→ evidence → claim → claim_evide
+script/dg2_s3_register_5_11d.py	.py	6283	2026-12-21	2026-12-16	content	5	fresh	false	008-2 V18.5.11.1 补证登记（b035）：linux-mm／ksummit 邮件 → raw_source → evidence → claim 
+script/dg2_s3_register_5_11e.py	.py	6809	2026-12-21	2026-12-16	content	5	fresh	false	008-2 V18.5.11.4 补证登记（b036）：lkml／ksummit 邮件 → raw_source（可复用）→ evidence → claim 
+script/dg2_s3_register_5_12a.py	.py	6378	2026-12-21	2026-12-16	content	5	fresh	false	008-2 V18.5.12.2 补证登记（b037）：ksummit／lkml 邮件 → raw_source → evidence → claim → cl
+script/dg2_s3_register_5_12b.py	.py	5861	2026-12-21	2026-12-16	content	5	fresh	false	008-2 V18.5.12.3 补证登记（b038）：lkml 邮件 → raw_source → evidence → claim → claim_evid
+script/dg2_s3_register_5_12c.py	.py	5500	2026-12-21	2026-12-16	content	5	fresh	false	008-2 V18.5.12.4 补证登记（b039）：lkml 邮件 → raw_source → evidence → claim → claim_evid
+script/dg2_s3_register_5_12d.py	.py	6550	2026-12-21	2026-12-16	content	5	fresh	false	008-2 V18.5.12.5 补证登记（b040）：lkml（复用）／linux-mm → evidence → claim → claim_evidenc
+script/dg2_s3_register_5_12e.py	.py	5769	2026-12-21	2026-12-16	content	5	fresh	false	008-2 V18.5.12.6 补证登记（b041）：lkml／ksummit 邮件 → raw_source → evidence → claim → cl
+script/dg2_s3_register_5_13.py	.py	13684	2026-12-21	2026-12-16	content	5	fresh	false	008-2 第 5.13 节六小节补证登记（b020—b025）：lkml 邮件 → raw_source → evidence → claim → claim
+script/dg2_s3_register_5_4a.py	.py	5952	2026-12-21	2026-12-16	content	5	fresh	false	008-2 V18.5.4.1 补证登记（b042）。
+script/dg2_s3_register_5_4b.py	.py	5507	2026-12-21	2026-12-16	content	5	fresh	false	008-2 V18.5.4.5 补证登记（b046）：ksummit 邮件 → raw_source → evidence → claim → claim_ev
+script/dg2_s3_register_5_4c.py	.py	5977	2026-12-21	2026-12-16	content	5	fresh	false	008-2 V18.5.4.3 补证登记（b044）：ksummit／lkml 邮件 → raw_source → evidence → claim → cla
+script/dg2_s3_register_5_4d.py	.py	5730	2026-12-21	2026-12-16	content	5	fresh	false	008-2 V18.5.4.4 补证登记（b045）：lkml 邮件 → raw_source（可复用）→ evidence → claim → claim_e
+script/dg2_s3_register_b010.py	.py	3831	2026-12-21	2026-12-15	mtime-suspect	-1	unknown	false	008-2 V18.4.1.2 S3 登记（b010）：ref2554 GPL v2 文本 → evidence ×2 → claim ×2 → claim_e
+script/dg2_s3_register_b011.py	.py	5319	2026-12-21	2026-12-15	mtime-suspect	-1	unknown	false	008-2 V18.5.1.x S3 登记（b011）：lkml 两帖 → raw_source ×2 → evidence ×2 → claim ×2 → c
+script/dg2_s3_register_b016.py	.py	4680	2026-12-21	2026-12-15	content	6	fresh	false	008-2 V18.5.10.1 S3 登记（b016）：ksummit 首帖 10430 → raw_source → evidence → claim → 
+script/dg2_s3_register_b018.py	.py	4324	2026-12-21	2026-12-16	mtime-suspect	-1	unknown	false	008-2 V18.5.1.5 S3 登记（b018）：lkml 2649511 → raw_source → evidence → claim → claim
+script/dg2_s3_register_b019.py	.py	4681	2026-12-21	2026-12-16	mtime-suspect	-1	unknown	false	008-2 V18.5.1.3 S3 登记（b019）：ksummit 6461 → raw_source → evidence → claim → claim
+script/dg2_skeleton_claim_inventory.py	.py	3241	2026-12-21	2026-12-15	mtime-suspect	-1	unknown	false	008-2：本组七卷 skeleton 小节 × 组库已判 claim 覆盖盘点（只读）。
+script/dg2_supplement_candidates_map.py	.py	2581	2026-12-21	2026-12-15	mtime-suspect	-1	unknown	false	008-2：V18 skeleton 节 × reference 库标题的四字 n-gram 匹配地图（只读，启发式）。
+script/dg2_t302_export_undecided.py	.py	2880	2026-12-21	2026-12-13	content	8	fresh	false	008-2 T302：导出“无候选路径”疑点（只读），供分批判读。
+script/dg2_t302_land_low.py	.py	2057	2026-12-21	2026-12-16	content	5	fresh	false	008-2 T302 低置信重判落库：把四份判读结果中归入本组七卷者写入 doubt_review_008_g2。
+script/dg2_t302_map.py	.py	7318	2026-12-21	2026-12-13	content	8	fresh	false	008-2 T302/T304：疑库旧路径 → 75 卷归卷（只读盘点，不写库）。
+script/dg2_t302_write.py	.py	3525	2026-12-21	2026-12-15	mtime-suspect	-1	unknown	false	008-2 T302：多候选簇判读结果 → doubt_review_008_g2（默认 dry-run，--apply 写库）。
+script/dg2_t302_write_low.py	.py	2676	2026-12-21	2026-12-15	mtime-suspect	-1	unknown	false	008-2 T302：多候选簇低置信条目（子代理判 low 或无卷）→ doubt_review_008_g2。
+script/dg2_t302_write_path.py	.py	1980	2026-12-21	2026-12-16	mtime-suspect	-1	unknown	false	008-2 T302：非卷路径疑点（7 条）→ doubt_review_008_g2（不落 target_uid）。
+script/dg2_theme_match.py	.py	2525	2026-12-21	2026-12-15	mtime-suspect	-1	unknown	false	008-2 P1：18.4.1.1 已判 claim 与本节主题（1992 年 Linux 内核改用 GPL v2 的时点自述）的相关性粗筛。只读。
+script/dg8_fill_cjk_audit_20261215.py	.py	2076	2026-12-21	2026-12-15	filename	6	fresh	false	临时：统计 dg8 八卷 filled/skeleton 节的正文汉字分布（只读）。
+script/fix_quotes_dg2.py	.py	754	2026-12-21	2026-12-15	mtime-suspect	-1	unknown	false	把 008-2 本批两个 md 文件中的直角引号“”换成弯引号 “”（一次性执行器）。
+script/fix_v06_exception_231_20261215.py	.py	946	2026-12-21	2026-12-15	filename	6	fresh	false	临时：更新 V06 例外台账 2.3.1 行为 supplemented（b156）。
+script/html2text_008u8.py	.py	1076	2026-12-21	2026-12-18	mtime-suspect	-1	unknown	false	Convert a local HTML file to plain text (UTF-8, no BOM, LF) for 008-3 webref cap
+script/html_text_local_20261215.py	.py	611	2026-12-21	2026-12-15	filename	6	fresh	false	临时：从本地 HTML 提取可见文本（去标签、实体归一），供 008-8 联网补证。
+script/html_to_text.py	.py	2122	2026-12-21	2026-12-18	mtime-suspect	-1	unknown	false	Temporary helper: convert an HTML file to plain text on stdout.
+script/rawsrc_register_fwhb.sql	.sql	1007	2026-12-21	2026-12-21	mtime-suspect	-1	unknown	false	
+script/rawsrc_register_hack.sql	.sql	918	2026-12-21	2026-12-21	mtime-suspect	-1	unknown	false	
+script/rawsrc_register_mgp27.sql	.sql	995	2026-12-21	2026-12-21	mtime-suspect	-1	unknown	false	
+script/ref_register_fwhb.sql	.sql	806	2026-12-21	2026-12-21	content	0	fresh	false	
+script/ref_register_hack.sql	.sql	746	2026-12-21	2026-12-21	content	0	fresh	false	
+script/ref_register_mgp27.sql	.sql	923	2026-12-21	2026-12-21	content	0	fresh	false	
+script/reg_g8_b156_v06_231.sql	.sql	4497	2026-12-21	2026-12-15	content	6	fresh	false	
+script/reg_g8_b157_claims.sql	.sql	4659	2026-12-21	2026-12-15	content	6	fresh	false	
+script/reg_g8_b157_ref.sql	.sql	1414	2026-12-21	2026-12-15	content	6	fresh	false	
+script/reg_g8_b158_claims.sql	.sql	2958	2026-12-21	2026-12-15	content	6	fresh	false	
+script/reg_g8_b160_claims.sql	.sql	4597	2026-12-21	2026-12-15	content	6	fresh	false	
+script/reg_g8_b160_ref.sql	.sql	1400	2026-12-21	2026-12-15	content	6	fresh	false	
+script/reg_g8_b162_claims.sql	.sql	4871	2026-12-21	2026-12-16	content	5	fresh	false	
+script/reg_g8_b162_ref.sql	.sql	1404	2026-12-21	2026-12-16	content	5	fresh	false	
+script/reg_g8_b163.sql	.sql	6566	2026-12-21	2026-12-16	content	5	fresh	false	
+script/reg_g8_b163_claims.sql	.sql	5244	2026-12-21	2026-12-16	content	5	fresh	false	
+script/reg_g8_b163_ref.sql	.sql	1337	2026-12-21	2026-12-16	content	5	fresh	false	
+script/reg_g8_b165_claims.sql	.sql	4700	2026-12-21	2026-12-16	content	5	fresh	false	
+script/reg_g8_b165_ref.sql	.sql	1302	2026-12-21	2026-12-16	content	5	fresh	false	
+script/reg_g8_b166.sql	.sql	3165	2026-12-21	2026-12-16	content	5	fresh	false	
+script/reg_g8_b167.sql	.sql	3664	2026-12-21	2026-12-16	content	5	fresh	false	
+script/seg_extract_20261215.py	.py	523	2026-12-21	2026-12-15	filename	6	fresh	false	临时：从抓取 HTML 中按起止标记抽取逐字段落（保留原文，仅压空白）。
+script/v46_b059.sql	.sql	2578	2026-12-21	2026-12-21	mtime-suspect	-1	unknown	false	
+script/v46_b059_apply.py	.py	3509	2026-12-21	2026-12-21	content	0	fresh	false	V46.2.3.3 批 b059 落盘：树内 DOC_MINE 两块 + supplement/exceptions 台账 + 任务书 §五 行。
+script/v46_b060.sql	.sql	2713	2026-12-21	2001-06-24	content	9311	stale	false	
+script/v46_b060_apply.py	.py	3649	2026-12-21	2026-12-21	content	0	fresh	false	V46.2.4.1 批 b060 落盘：树内 DOC_MINE 两块 + 两本台账 + 任务书 §五 行。
+script/v46_b061.sql	.sql	2709	2026-12-21	2026-12-21	mtime-suspect	-1	unknown	false	
+script/v46_b061_add.sql	.sql	1137	2026-12-21	2026-12-21	mtime-suspect	-1	unknown	false	
+script/v46_b061_apply.py	.py	3468	2026-12-21	2026-12-21	content	0	fresh	false	V46.3.2.5 批 b061 落盘：树内 DOC_MINE 三块 + 两本台账 + 任务书 §五 行。
+script/v46_b062.sql	.sql	1569	2026-12-21	2026-12-21	mtime-suspect	-1	unknown	false	
+script/v46_b062_apply.py	.py	2945	2026-12-21	2026-12-21	content	0	fresh	false	V46.3.2.3 批 b062 落盘：树内 DOC_MINE 一块 + 两本台账 + 任务书 §五 行。
+script/v46_b063.sql	.sql	2352	2026-12-21	2026-12-21	mtime-suspect	-1	unknown	false	
+script/v46_b063_apply.py	.py	3485	2026-12-21	2026-12-21	content	0	fresh	false	V46.5.2.2 批 b063 落盘：树内 DOC_MINE 两块 + 两本台账 + 任务书 §五 行。
+script/v46_b064.sql	.sql	2292	2026-12-21	2026-12-21	mtime-suspect	-1	unknown	false	
+script/v46_b064_apply.py	.py	3560	2026-12-21	2026-12-21	content	0	fresh	false	V46.2.4.3 批 b064：题面按证据微调 + 树内两链 + 台账 + 任务书 §五。
+script/v46_b065.sql	.sql	3105	2026-12-21	2001-06-24	content	9311	stale	false	
+script/v46_b065_apply.py	.py	3961	2026-12-21	2026-12-21	content	0	fresh	false	V46.2.4.4 批 b065：题面按证据微调 + 树内三块 + 台账 + 任务书 §五。
+script/v46_b066.sql	.sql	2718	2026-12-21	2006-12-16	content	7310	stale	false	
+script/v46_b066_apply.py	.py	3600	2026-12-21	2026-12-21	content	0	fresh	false	V46.2.4.5 批 b066：题面按证据微调 + 树内两块 + 台账 + 任务书 §五。
+script/v46_b067.sql	.sql	2695	2026-12-21	2019-06-17	content	2744	stale	false	
+script/v46_b067_apply.py	.py	3583	2026-12-21	2026-12-21	content	0	fresh	false	V46.3.3.5 批 b067：题面按证据微调 + 树内两块 + 台账 + 任务书 §五。
+script/v46_b068.sql	.sql	2379	2026-12-21	2026-12-21	mtime-suspect	-1	unknown	false	
+script/v46_b068_apply.py	.py	3662	2026-12-21	2026-12-21	content	0	fresh	false	V46.3.5.5 批 b068：题面按证据微调 + 树内两块 + 台账 + 任务书 §五。
+script/v46_b069.sql	.sql	2852	2026-12-21	2026-12-21	mtime-suspect	-1	unknown	false	
+script/v46_b069_apply.py	.py	3529	2026-12-21	2026-12-21	content	0	fresh	false	V46.4.4.3 批 b069：题面按证据微调 + 树内三块 + 台账 + 任务书 §五。
+script/v46_b070.sql	.sql	2845	2026-12-21	2026-12-21	mtime-suspect	-1	unknown	false	
+script/v46_b070_apply.py	.py	3504	2026-12-21	2026-12-21	content	0	fresh	false	V46.1.7.3 批 b070：题面按证据微调 + 树内三块 + 台账 + 任务书 §五。
+script/v46_b071_apply.py	.py	4128	2026-12-21	2026-12-21	content	0	fresh	false	V46.5.1.1 批 b071：树内三块 + supplement/exceptions 回填 + 任务书 §五。
+script/v46_b072_apply.py	.py	4266	2026-12-21	2026-12-21	content	0	fresh	false	V46.1.4.2 批 b072：树内三块 + supplement/exceptions 回填 + 任务书 §五。
+script/v46_b073_apply.py	.py	3965	2026-12-21	2026-12-21	content	0	fresh	false	V46.3.3.4 批 b073：树内三块 + supplement/exceptions 回填 + 任务书 §五。
+script/v46_unresolvable.py	.py	4355	2026-12-21	2026-12-21	content	0	fresh	false	V46 方法／收束性 11 节：疑库记录 + 树内 closed + exceptions 改 unresolvable。
+script/v46_unresolvable.sql	.sql	8547	2026-12-21	2026-12-21	content	0	fresh	false	
+script/verify_008_11_landing.py	.py	3129	2026-12-21	2026-12-20	mtime-suspect	-1	unknown	false	008-11 落账核对：候选表 selected 题 vs 台账 title 逐条比对（只读）。
+script/verify_s3_quotes.py	.py	2296	2026-12-21	2026-12-18	mtime-suspect	-1	unknown	false	Temporary checker for _tmp/008_g3_now/second-src/s3.out.tsv.
