@@ -91,3 +91,5 @@ V46.2.4.5	corpus_gap	11657	CL-RM-502547	official_doc	primary	D2	supp-V46-b066	su
 V46.3.3.5	corpus_gap	11657	CL-RM-502554	official_doc	primary	D2	supp-V46-b067	supplemented	联网逐字取证；2 块（均锚 ref11657；OpenBGPD 2003／rpki-client 2019）；题面微调（改为两条署名事实）
 V46.3.5.5	corpus_gap	11822	CL-RM-502555	official_doc	primary	D2	supp-V46-b068	supplemented	联网逐字取证；2 块（锚 ref11822#url、ref11657#url）；题面微调（去“最稳定”比较判断，改为载体性质差异）
 V46.4.4.3	corpus_gap	12562	CL-RM-502569	official_doc	primary	D2	supp-V46-b069	supplemented	联网逐字取证；3 块（均锚 ref12562）；新登记 ref12562 OpenBSD Hackathons 页；题面微调（原“两份记录互证”无源）
+V46.1.7.3	corpus_gap	12562	CL-RM-502582	official_doc	primary	D2	supp-V46-b070	supplemented	联网逐字取证；3 块（均锚 ref12562）；题面微调（原“名单与地图估算”中的地图页已 404，改按黑客松页可证事实）
+V46.5.1.1	corpus_gap	12571	CL-RM-502602	official_doc	primary	D2	supp-V46-b071	supplemented	联网逐字取证；3 块（锚 ref12571#url、ref12572#url×2）；新登记 ref12571 OpenBSD 7.9 发行页、ref12572 7.9 发行公告；题面微调（公告正文实列构建者，原“作者群不逐一列名”不成立）
