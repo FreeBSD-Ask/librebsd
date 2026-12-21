@@ -1,1 +1,5 @@
 subsection_id	kind	ref_id	claim_id	source_type	tier	block_type	batch	status	note
+V62.1.1.1	corpus_gap	10672	CL-RM-502620	official_doc	primary	D2	w2g2-b003	supplemented	V62.1.1.1：OpenBSD 版权政策权利判准（ref10672）
+V62.1.1.1	corpus_gap	12581	CL-RM-502621	official_doc	primary	D2	w2g2-b003	supplemented	V62.1.1.1：OpenChain 3.1.5 审读义务（ref12581）
+V62.1.1.2	corpus_gap	12581	CL-RM-502622	official_doc	primary	D2	w2g2-b003	supplemented	V62.1.1.2：OpenChain 3.2.2 问责与资源（ref12581）
+V62.1.1.2	corpus_gap	10618	CL-RM-502623	official_doc	primary	D2	w2g2-b003	supplemented	V62.1.1.2：OSPO 定义（ref10618）
