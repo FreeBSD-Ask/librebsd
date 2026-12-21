@@ -103,3 +103,6 @@ V40.3.4.4	corpus_gap		CL-RM-502525	mailing_list	primary	ROW_MINE	008-9-fill-f080
 V40.3.4.5	corpus_gap		CL-RM-502564	mailing_list	primary	ROW_MINE	008-9-fill-f081	supplemented	瓶颈定位：226641 MySQL 调优中关闭设置反而更慢、结论反直觉
 V40.3.4.6	corpus_gap		CL-RM-502565	mailing_list	primary	ROW_MINE	008-9-fill-f081	supplemented	平台适配成本：223031 per-cpu MI/MD 混在 cpu_info、231510 spl 层级次序不一；2002-2005 sys/arch 变更 389 734 处
 V40.3.5.1	corpus_gap		CL-RM-502566	mailing_list	primary	ROW_MINE	008-9-fill-f081	supplemented	路线分歧：341840 无官方发行日、pthreads 稳定故求快；213862 pthreads 为 2.0 必备（复用 EV-SUP-102069）
+V40.3.5.2	corpus_gap	2788	CL-RM-502596	academic_work	primary	D1	008-9-fill-f082	supplemented	core 裁决：ref2788#40 一致投票除名、须三人中两人；223154 core ratified 版本号方案（无决议编号）
+V40.3.5.3	corpus_gap		CL-RM-502597	mailing_list	primary	ROW_MINE	008-9-fill-f082	supplemented	技术权威：342554 指名询问 thorpej 的 SMP 分支；SMP／锁提交前五作者占 55.05%（基线 24.54%）
+V40.3.5.4	corpus_gap		CL-RM-502598	mailing_list	primary	ROW_MINE	008-9-fill-f082	supplemented	技术债：221666 发布前夜非可执行映射妥协、须写入发行说明；2.0 分支 2005 年 pullup 297 条（2.06%）
