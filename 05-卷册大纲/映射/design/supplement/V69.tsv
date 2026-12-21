@@ -17,3 +17,5 @@ V69.1.5.3	corpus_gap	1993	CL-RM-502530	official_doc	primary	D2	supp-V69-b008	sup
 V69.1.5.3	corpus_gap	1993	CL-RM-502531	official_doc	primary	D2	supp-V69-b008	supplemented	ref1993#2｜取源码章：tarball＋cvs(1) 更新为首选。
 V69.1.6.2	corpus_gap	12561	CL-RM-502548	official_doc	primary	D2	supp-V69-b009	supplemented	ref12561#url｜FAQ 覆盖最新发行版，-current 改动可能未收。
 V69.1.6.2	corpus_gap	12561	CL-RM-502549	official_doc	primary	D2	supp-V69-b009	supplemented	ref12561#2｜FAQ 是 man pages 的补充文档。
+V69.1.6.3	corpus_gap	12563	CL-RM-502567	official_doc	primary	D2	supp-V69-b010	supplemented	ref12563#url｜改代码须同步改 man pages，用户先查。
+V69.1.6.3	corpus_gap	12563	CL-RM-502568	official_doc	primary	D2	supp-V69-b010	supplemented	ref12563#2｜man pages 在网页与 man80.tgz 都有。
