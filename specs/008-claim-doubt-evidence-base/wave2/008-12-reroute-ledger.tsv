@@ -1,0 +1,3 @@
+claim_id	orig_target_uid	orig_batch	origin	class	target_vol	suggested_group	best_w	subsec_uid	source_db
+CL-RM-016241	V-063	w2g12-b001	REJECTED	REROUTE	V-043	008-5	0.95	-	tech-net
+CL-RM-057915	V-063	w2g12-b001	REJECTED	REROUTE	V-043	008-5	0.95	-	freebsd-ppc

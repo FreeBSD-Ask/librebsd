@@ -1,0 +1,153 @@
+claim_id	v0	evidence_level	strength	text_head
+CL-15-925	UNDECIDED	L1	0	据〔来源不详〕讲者口述：上海交大学者 Shuaixue 与阿里云合研可靠虚拟化 NVMe 存储系统，其分析基于 V-NAND 技术带来的 IOPS 提升。
+CL-21-02569	UNDECIDED	L2	4	OpenSolaris 2008.05 于 2008 年 5 月发布并获 Sun 完全支持，其源码采用 CDDL 许可，ZFS 为默认文件系统，社区注册成员已超 15 万。
+CL-RM-013665	UNDECIDED	L4	4	SACK/NewReno/TSACK 等 TCP 性能修改包发布（alpha）
+CL-RM-016100	UNDECIDED	L3	4	Mihai Chelaru 提交 CUBIC 拥塞控制算法实现（默认仍为 newreno）并邀请测试
+CL-RM-016554	UNDECIDED	L3	4	joerg 通报pkg_install-renovation：pkg_add、pkg_info改用libfetch和libarchive，可选OpenSSL验签
+CL-RM-029950	UNDECIDED	L4	4	Robert Berlinger 报告 System Vr2 的 volcopy 在非回绕设备上会跳过 labelit 创建的文件另建第二个文件且不报错
+CL-RM-029964	UNDECIDED	L4	4	Rick Richardson 指出 System Vr2 的 login 在验证口令前就按 gcos 字段中 pri= 后的整数调 nice
+CL-RM-029992	UNDECIDED	L4	4	Robert Berlinger 报告 System Vr2 的 cron 在命令前加 ulimit 保存限制，非 root 提高 ulimit 后任务报错
+CL-RM-030094	UNDECIDED	L4	4	Tony Hansen 检查 vi 3.10 beta（将随 System Vr3 发布）发现 ^^ 与 autowrite 的缺陷仍在
+CL-RM-033992	UNDECIDED	L3	4	Calvin Hayden 说明把 ipc_att 改为 ipc_ucb 并取消 SVR4_LOCKS 后 pcomm 编译成功
+CL-RM-040017	UNDECIDED	L4	4	自述无 SysVr4 源码，据 perl 版 sum(1) 仿真程序逆向出校验算法：do_unpack 按 31 位掩码逐字节求和再模 65535
+CL-RM-056505	UNDECIDED	L3	4	Marek Zarychta 报告 RACK 配 HTCP 时出现 cc_algo:htcp is not NEWRENO 内核消息
+CL-RM-056506	UNDECIDED	L4	4	Michael Tuexen 解释 RACK 部分功能依赖 newreno 因而给出该提示
+CL-RM-061640	UNDECIDED	L4	4	我从 4.1dump 改出能用于 System Vr3 的版本，同事加了网络支持，性能与 tar、cpio 相仿，1K 块拖慢了它；3B2 上的备份设备慢得惊人
+CL-RM-076954	UNDECIDED	L4	4	Luis Moreno 自述在 2.2.6 上跑 Apache 1.3.0 加 SSL、FrontPage、PHP 3.0.6 并附 top 数据
+CL-RM-081472	UNDECIDED	L4	4	James Van Artsdalen 分析 System Vr3 上 mkdir 未设 setuid 时，setuid 程序如何让新目录归属真实用户。
+CL-RM-083444	UNDECIDED	L4	4	询问系统能否配置多个交换设备，并讨论 SysVR4 下交换分区的管理方式。
+CL-RM-085281	UNDECIDED	L4	4	作者报告 System Vr3 系统在端口选择器断开线路时未向进程发送挂起信号，并怀疑与 clocal 位设置有关。
+CL-RM-095543	UNDECIDED	L4	4	Michael Elbel 自述前公司只造 i860 工作站，Intel 亲自提供 i860 的 SYSVR4 移植，成为其自研版本的基础
+CL-RM-105874	UNDECIDED	L4	4	Marley 续报重建内核去掉 COMPAT_SVR4 后仍失败，agent.be 在未实现系统调用上收 SIGSYS
+CL-RM-121315	UNDECIDED	L4	4	Noritoshi Demizu 依据报文跟踪指出 tcp_newreno_partial_ack() 计算 snd_cwnd 存在缺陷，会引发突发
+CL-RM-123019	UNDECIDED	L4	4	Rick Macklem 自述评估 Apple 的 smbfs 代码后认为移植工作量过大，转向考察 OpenSolaris 版本
+CL-RM-123024	UNDECIDED	L4	4	Rick Macklem 自述已下载 opensolaris 最终版 smbfs，认为更易移植并开始着手
+CL-RM-133333	UNDECIDED	L4	4	Alexander Egorenkov 参考 OpenSolaris 的 802.11n 栈，称其会给 A-MPDU 帧分配序列号，并在自己驱动中照此实现
+CL-RM-135065	UNDECIDED	L4	4	Richard Scheffenegger 说明 RFC3517bis 修复 SACK 丢失恢复的边角情况，称流末时 SACK 可能不如 NewReno
+CL-RM-138910	UNDECIDED	L3	4	Breno Colom 查证 5.2.1 自带 bsnmpd，为 Harti Brandt 编写并刚并入 base 的精简 SNMP 实现
+CL-RM-139249	UNDECIDED	L4	4	Andriy Gapon 提议给 uma_zcreate 增加参数并传给 uminit 与 fini，供 OpenSolaris 兼容代码用
+CL-RM-140593	UNDECIDED	L4	4	Peter Grehan 指出 pjd 在 opensolaris_atomic.c 用单互斥锁绕过 64 位原子操作
+CL-RM-140599	UNDECIDED	L4	4	Peter Grehan 自述已在 PowerPC 上验证 zfs 与 opensolaris 内核模块可正常构建
+CL-RM-147284	UNDECIDED	L3	4	Emmanuel Dreyfus 询问 COMPAT_IRIX 中映射内存区的更简做法，并称用 ktrace 时会崩溃
+CL-RM-147585	UNDECIDED	L3	4	Emmanuel Dreyfus 求助 COMPAT_IRIX 下库加载地址冲突，问能否让 ELF 段载入任意空闲地址
+CL-RM-148128	UNDECIDED	L4	4	Best 用 clang 编内核时注意到 kern.pre.mk 里 OpenSolaris 包含路径指向不存在目录，疑应改指 cddl 下的路径
+CL-RM-149837	UNDECIDED	L4	4	David Xu 表示其 libthr 补丁借鉴 OpenSolaris 思路，并额外防 vfork 子进程破坏父进程数据
+CL-RM-150653	UNDECIDED	L4	4	Roman Divacky 指出可变参数处理在 TargetInfo.cpp 的 PPC32_SVR4_ABIInfo::EmitVAArg，让其自行排查
+CL-RM-151018	UNDECIDED	L3	4	Breno Leitao 报告新内核启动时停在 loader 要求手动指定根文件系统的界面，并列出了提示
+CL-RM-151290	UNDECIDED	L3	4	Breno Leitao 问 Nathan 是否可借助 OpenPower I/O Design Architecture 文档并附上 IODA2 规范链接
+CL-RM-151308	UNDECIDED	L3	4	Millard 补充 SysVR4 powerpc ABI 文档中 r30 与 _GLOBAL_OFFSET_TABLE_ 的对照说明
+CL-RM-151324	UNDECIDED	L3	4	Breno Leitao 转述 Wojciech Macek 宣布 r330240 起 Power8 的 PowerNV 可运行，并问 petitboot 文档
+CL-RM-152309	UNDECIDED	L4	4	Millard 在 PowerMac3,6 上验证 32 位 powerpc 的 C ABI 不一致，clang 走 -maix-struct-return
+CL-RM-153762	UNDECIDED	L4	4	Erik Cederstrand 分析 Clang 静态分析报告称分析器找不到 opensolaris 的 B_TRUE 与 B_FALSE 宏定义
+CL-RM-155976	UNDECIDED	L4	4	Roy Marples 表示无 OpenSolaris 机器，猜测 termcap.h 未定义正确原型而它们在 curses.h
+CL-RM-162006	UNDECIDED	L4	4	Alexander 用 find . -empty 扫出 ports 树里一堆空文件，如 patch-e 与 svr4_base/distinfo
+CL-RM-162701	UNDECIDED	L4	4	Pawel Jakub Dawidek 说 dirtying dbuf bug 在 OpenSolaris 已修复并给补丁链接
+CL-RM-163766	UNDECIDED	L4	4	Moreno-Socias 手动抓取 bash31-010 补丁到 distfiles 使 bash 升级成功
+CL-RM-166286	UNDECIDED	L4	4	Guillermo Moreno-Socias报告devel/gconf2 2.12.1构建失败并贴出完整make日志
+CL-RM-170589	UNDECIDED	L4	4	Guillermo MORENO-SOCIAS报告portupgrade -av升级openoffice.org-2.0.4.rc3后启动约25%进度即段错误
+CL-RM-182199	UNDECIDED	L4	4	Emmanuel Dreyfus 自述已提交 irix_swap.c 假设交换块大小 512 的工作并自认做法不当，求懂交换者审查
+CL-RM-182204	UNDECIDED	L3	4	Emmanuel Dreyfus 补充称在 irix_swap.c 中被 notyet 屏蔽的代码里可看到各种非 512 的字节数
+CL-RM-182212	UNDECIDED	L3	4	Emmanuel Dreyfus 求助，称在 sgimips 上跑 COMPAT_IRIX 的 Photoshop 时进程挂死且信号处理不返回
+CL-RM-184672	UNDECIDED	L4	4	mister.olli 报 zfs.ko 加载失败并给出 kldload opensolaris.ko 复现步骤
+CL-RM-189051	UNDECIDED	L4	4	Nicolas Williams 推测把 UID 与 GID 做成不透明意在支持 Windows SID 等其他标识，建议参考 OpenSolaris
+CL-RM-194388	UNDECIDED	L4	4	Mark Millard补充SysVR4 powerpc ABI文档中r30与全局偏移表用途的说明，已附入Bugzilla 206123
+CL-RM-194816	UNDECIDED	L4	4	Artem Belevich 报 r191915 后 opensolaris.ko 引用 zfs.ko 的 utsname，循环依赖致 zfs.ko 加载失败
+CL-RM-200908	UNDECIDED	L4	4	avg 的 ZFS 根用 gptzfsboot，loader 里 unload 后换内核加 opensolaris.ko 与 zfs.ko 则挂载根必失败
+CL-RM-203087	UNDECIDED	L4	4	指出引导器不支持读 gang block 并比对 OpenSolaris grub 的 zio_read_data 实现
+CL-RM-207643	UNDECIDED	L4	4	William Moreno报python33-3.3.2在Parser/pgen阶段报Permission denied并附上游issue18008
+CL-RM-207705	UNDECIDED	L4	4	发帖人提交 ZFS ACL 与 rrwlock 加速补丁,称读侧改进可移植自 OpenSolaris,提升幅度远不如 metaslab 补丁
+CL-RM-208074	UNDECIDED	L4	4	Martin Matuska 指 OpenSolaris 9701 的 cc5b64682e64 可离线 log device，另涉 6726045
+CL-RM-211459	UNDECIDED	L4	4	Joerg 称 pkg_install-renovation 主要工作已完成，pkg_add、pkg_info 改用 libfetch、libarchive
+CL-RM-211794	UNDECIDED	L4	4	Jens Rehsack报告OpenSolaris上libxml2用sunpro链接失败 卡在libtool阶段
+CL-RM-214151	UNDECIDED	L4	4	Daniel Hagerty 指 ZFS 自第四版卷格式起即支持配额，并给出 OpenSolaris 相关页面链接
+CL-RM-225238	UNDECIDED	L3	4	听说 OpenSolaris 的 autofs 口碑不错，认为值得有人把它移植过来当项目做
+CL-RM-231081	UNDECIDED	L4	4	Luigi Rizzo 称修改快速重传在易丢包链路上确有帮助且无需接收端改动，NEWRENO 亦然；SACK/TSACK 配合修改快速重传可大幅提升吞吐。
+CL-RM-232086	UNDECIDED	L4	4	zfs(1M) 手册源自上游 OpenSolaris 文档，zfs diff 一节在上游文档中亦缺失
+CL-RM-233510	UNDECIDED	L3	4	OpenSolaris 中 ZIL 设备故障与替换自该特性第一天起就受支持
+CL-RM-233528	UNDECIDED	L3	4	指向 OpenSolaris PSARC 2010/029 记录解释 cp 后 ACL 出现额外 deny 条目
+CL-RM-235542	UNDECIDED	L4	4	David Holland 提醒删除兼容层代码时须排查主内核是否残留悬空钩子，并举 namei 中曾存 COMPAT_SVR4 特判为前车之鉴
+CL-RM-236426	UNDECIDED	L4	4	coypu 提议删除 struct emul 的 e_fault，称 COMPAT_IRIX 已移除，uvm_fault 仅剩 mips trap 一处使用
+CL-RM-238366	UNDECIDED	L4	4	多年沿用的一则 hack：给 opensolaris 的 cpuvar.h 加定义，使 ZFS 能在 ARM 上工作
+CL-RM-239473	UNDECIDED	L4	4	Ed Gould报OpenSolaris下mail/spamassassin因p5-IO-Socket-SSL报RAND_seed未定义符号
+CL-RM-240653	UNDECIDED	L4	4	指出sunfreeware.saix.net镜像仍可用可整批从FTP取包但内容较旧最新只到2012年3月
+CL-RM-244808	UNDECIDED	L4	4	Jaromir Dolecdek 支持移除 COMPAT_SVR4 并指出有 attic 兜底，自述曾在该区域做机械修改时偶遇破损之处
+CL-RM-244835	UNDECIDED	L4	4	Jason Thorpe 认为基于与 COMPAT_SVR4 相同的理由移除 COMPAT_IBCS2 是合理的
+CL-RM-245559	UNDECIDED	L4	4	Jason Thorpe 回答 COMPAT_IRIX 追问，指原实现从未使用 FIXED 装载，能工作纯属侥幸，必须固定地址装载者须显式使用 FIXED
+CL-RM-249179	UNDECIDED	L4	4	补丁使 C++ 程序可调用 libzfs，为 SpectraLogic 的 zfsd 做 C++ 故障处理，改动落在 OpenSolaris 文件上
+CL-RM-249184	UNDECIDED	L3	4	认为补丁合理，并指出 OpenSolaris 一方用了与 C++ 保留字冲突的变量名 class 与 private
+CL-RM-249208	UNDECIDED	L3	4	给出 cleanenv 脚本用 env -i 清空环境再保留 PATH TERM 等变量，以减少 OpenSolaris 等环境下的 make 混乱
+CL-RM-249900	UNDECIDED	L3	4	Lee Brown 报 Handbook 19.7 两个 ZFS 指南链接失效，www.solarisinternals.com 已无响应
+CL-RM-251996	UNDECIDED	L4	4	mesa-dri 装好 py-mako 后仍报 freedreno_fence.c ETIME 未声明
+CL-RM-252001	UNDECIDED	L4	4	Pine64 手动加载 opensolaris 可解决 zfs 使 loader.efi 提供 DTB 失效问题
+CL-RM-255099	UNDECIDED	L3	4	PR记录arm64的opensolaris.ko未作为zfs.ko依赖自动加载于Ampere eMAG
+CL-RM-262882	UNDECIDED	L4	4	Joerg 声明 pkg_install-renovation 分支待合并并列剩余工作
+CL-RM-263346	UNDECIDED	L4	4	重村发现kmacy改动sleepq后ZFS无法编译,opensolaris_condvar.c报sleepq_add与broadcast参数过少
+CL-RM-263428	UNDECIDED	L4	4	Romain Le Disez 拷源码树到 OpenSolaris 建的 raidz 池，报 SET TRANSFER MODE taskqueue 超时
+CL-RM-263532	UNDECIDED	L4	4	Pawel 发布 ZFS 移植第二补丁集，加入完整 NFS 支持与来自 OpenSolaris 的原子操作
+CL-RM-264420	UNDECIDED	L4	4	Sheldon Hearn：提议 ftpd(8) 增加 -n 选项，因不理会 login_cap(3) 的 nologin 与 ignorenologin 能力
+CL-RM-267602	UNDECIDED	L4	4	Michael 就 compat_solaris 线程中 ELF e_shnum 字段与 elf(5) 文档对照,发现内核存在 1024 的阈值检查并尝试解除
+CL-RM-270727	UNDECIDED	L4	4	pjd 提供 dirtying_dbuf 补丁 说明该 bug 已在 OpenSolaris 修复
+CL-RM-270728	UNDECIDED	L4	4	Thomas Backman 压力测试 750 次增量收发仍无法复现 panic 但遇到 OpenSolaris assert panic
+CL-RM-270803	UNDECIDED	L4	4	pjd 说明在 perforce 中跟踪 opensolaris ZFS 但简单修复与侵入性变更混杂 难以安全回移
+CL-RM-271085	UNDECIDED	L3	4	Martin Matuska 说明 ZFS 数据丢失在 OpenSolaris r10800 已修复，尚待导入
+CL-RM-271180	UNDECIDED	L4	4	Pawel Jakub Dawidek 指 OpenSolaris 缺陷 6435666，绕路是删 /boot/zfs/zpool.cache 后重新导入池
+CL-RM-271403	UNDECIDED	L4	4	Nagy确认tmpfs显示零字节无空间问题，建议写入tmpfs手册BUGS段，附OpenSolaris相关bug链接
+CL-RM-271424	UNDECIDED	L4	4	Kurtsou提交tmpfs补丁，请其他人在OpenSolaris相关bug上测试
+CL-RM-271473	UNDECIDED	L4	4	Attila Nagy 在测试 v28 补丁时遭遇 taskq 魔数断言崩溃，panic 位于 opensolaris_taskq.c 150 行
+CL-RM-271480	UNDECIDED	L3	4	Martin Matuska 复查 OpenSolaris 后称 long 是 int32_t，同意在本项目改用 int64_t
+CL-RM-274803	UNDECIDED	L4	4	jhellenthal at dataix.net (Jason Hellenthal) on net/asterisk & sqlite* usage...
+CL-RM-274805	UNDECIDED	L4	4	jhellenthal at dataix.net (Jason Hellenthal) on net/asterisk & sqlite* usage...
+CL-RM-274834	UNDECIDED	L4	4	jhellenthal at dataix.net (Jason Hellenthal) on Your PayPal account has been limited! RX54872G
+CL-RM-274835	UNDECIDED	L4	4	jhellenthal at dataix.net (Jason Hellenthal) on named/bind98... rather ports usage and base interaction.
+CL-RM-274838	UNDECIDED	L4	4	jhellenthal at dataix.net (Jason Hellenthal) on named/bind98... rather ports usage and base interaction.
+CL-RM-274861	UNDECIDED	L4	4	jhellenthal at dataix.net (Jason Hellenthal) on named/bind98... rather ports usage and base interaction.
+CL-RM-274866	UNDECIDED	L4	4	jhellenthal at dataix.net (Jason Hellenthal) on named/bind98... rather ports usage and base interaction.
+CL-RM-274902	UNDECIDED	L4	4	jhellenthal at dataix.net (Jason Hellenthal) on new port request
+CL-RM-274966	UNDECIDED	L4	4	jhellenthal at dataix.net (Jason Hellenthal) on FW: [ast-users] Feature request: AST grep as shell built in
+CL-RM-275027	UNDECIDED	L4	4	jhellenthal at dataix.net (Jason Hellenthal) on ksh93 build failure
+CL-RM-275106	UNDECIDED	L4	4	jhellenthal at dataix.net (Jason Hellenthal) on [jhellenthal@DataIX.net: database/rrdtool >= 1.4.6]
+CL-RM-275107	UNDECIDED	L4	4	jhellenthal at dataix.net (Jason Hellenthal) on textproc/p5-XML-SAX: prerequisite XML::SAX::Base 1.05 not found
+CL-RM-275171	UNDECIDED	L4	4	jhellenthal at dataix.net (Jason Hellenthal) on problem running pkg_delete
+CL-RM-275179	UNDECIDED	L4	4	jhellenthal at dataix.net (Jason Hellenthal) on problem running pkg_delete
+CL-RM-275211	UNDECIDED	L4	4	jhellenthal at dataix.net (Jason Hellenthal) on Smokeping failure
+CL-RM-275232	UNDECIDED	L4	4	joanna at renown-image.com (Joanna-Renown) on Renown-Image/printer chip/1.98USD per pc for Samsung 104
+CL-RM-275391	UNDECIDED	L4	4	jhellenthal at dataix.net (Jason Hellenthal) on PHP 5.4.0 : lang/php54
+CL-RM-275395	UNDECIDED	L4	4	jhellenthal at dataix.net (Jason Hellenthal) on PHP 5.4.0 : lang/php54
+CL-RM-275407	UNDECIDED	L4	4	jhellenthal at dataix.net (Jason Hellenthal) on devel/git-subversion needed fix
+CL-RM-275413	UNDECIDED	L4	4	jhellenthal at dataix.net (Jason Hellenthal) on devel/git-subversion needed fix
+CL-RM-279031	UNDECIDED	L4	4	Jason Thorpe 以 id-utils 的实际使用反驳兼容 stat 结构都使用 svr4_ino_t 的说法
+CL-RM-283873	UNDECIDED	L4	4	Harsh Jain 报告 newreno 在 TCP 流量下内存泄漏约 6.1GB 并指向 newreno_cb_init
+CL-RM-283878	UNDECIDED	L4	4	Tom Jones 循环跑 nc 观察内存持续增长 确认 newreno_cb_init 泄漏并提交 D15358
+CL-RM-283909	UNDECIDED	L4	4	Lawrence Stewart承认r331214漏提工作副本并回贴r333699修复newreno连接泄漏
+CL-RM-289105	UNDECIDED	L4	4	Oberman 提醒默认内核只编 newreno，其它算法需加载模块，指 mod_cc 手册
+CL-RM-290684	UNDECIDED	L3	4	Volker A. Brandt 关注 FFS 日志化思路，询问能否改编 OpenSolaris ufs 代码及 Sun 许可是否允许
+CL-RM-290685	UNDECIDED	L3	4	Martin Husemann 认为借鉴其设计自行实现比直接移植 OpenSolaris 代码更稳妥
+CL-RM-294483	UNDECIDED	L3	4	Sereno Ternullo发现根默认shell并非静态链接,列出其对终端库加密库与标准C库的依赖并追问这些失效后能否登录
+CL-RM-299392	UNDECIDED	L4	4	Mark Johnston: ctfdump 因 NO_SHARED 静态链接才撞上 libc 的 vwarn，建议直接删掉 OpenSolaris 那份
+CL-RM-301874	UNDECIDED	L4	4	Emmanuel Dreyfus 想在 irix_e_proc_exit 里调 lockmgr 但该处不能睡眠, 问 LK_SPIN 是否合适
+CL-RM-301876	UNDECIDED	L4	4	Jason R Thorpe 就 irix_e_proc_exit() 中调用 lockmgr() 可能睡眠的问题否定用 LK_SPIN，指出从睡眠态转自旋态是不被允许的，并建议把 exit hook 移到 systrace_sys_exi
+CL-RM-302168	UNDECIDED	L4	4	Jaromir Dolecek 建议以 COMPAT_IRIX 条件编译调用 irix_vm_fault 作为替代方案
+CL-RM-303474	UNDECIDED	L4	4	David Laight 提出用 ptmopen() 取代 svr4_ptm_alloc()，并询问应使用 minor 0 还是 2
+CL-RM-308452	UNDECIDED	L4	4	Mike Silbersack 说这与 newreno 无关是修 mbuf 耗尽时套接字卡 LAST_ACK 补丁已 mfc 到 3 与 4
+CL-RM-314784	UNDECIDED	L4	4	Andriy Gapon 分析帧显示 vtozoneslab 与 free 于 uma_int.h 处含虚假指针地址，M_SOLARIS 出现
+CL-RM-315871	UNDECIDED	L4	4	Alan Somers 确认 zpool feature flags 与旧 filesystem version 组合有问题 建议向 GitHub 上报
+CL-RM-324034	UNDECIDED	L4	4	Luigi Rizzo 直言 tcp_input 在软件工程上是段糟糕的代码，也指历年的 TTCP 与 newreno 等修改本就可能有微妙 bug；被引的 Jonathan 认为代码原为刻意避免函数调用、由几段大 switch 构成且流程
+CL-RM-324041	UNDECIDED	L4	4	jayanth 指出破坏快速重传的是 newreno 下对 t_dupacks 的处理，建议把 tp->t_dupacks 清零的条件加上 tcp_do_newreno 判断，仅在开启 newreno 且重复确认数小于 tcprexmtth
+CL-RM-324042	UNDECIDED	L4	4	Garrett Wollman 回答 Bruce A. Mah：他的 4.4-STABLE 内核在 tcp_input.c 第 1.107.2.18 版之前，抓包在发送端做；他又放出同两机但关闭发送端 newreno 的新抓包，40 包突发
+CL-RM-324627	UNDECIDED	L4	4	Brian White 报告 4.3 的 NewReno 快速重传最长延迟 1 秒，他用 dummynet 丢第 10 个数据包并设 slowstart_flightsize 为 2 复现
+CL-RM-325166	UNDECIDED	L4	4	查丢包为何如此灾难时发现 NewReno 代码怪异：只要对端来的是非纯 ack 流量就把 t_dupacks 清零从而退出快速恢复，与是否已成功完成恢复无关，打算再核对 RFC 2852 确认是否为规定行为
+CL-RM-325495	UNDECIDED	L4	4	Markus Stumpf 的 4.4-RELEASE 经 PIX 防火墙发 3374 字节邮件时卡住，分界落在终止符上，某包以 CR LF 点 CR 结尾而下一包只剩 LF，PIX 从不回 ACK，下一包按窗口可发却发不出去，sysctl
+CL-RM-347166	UNDECIDED	L4	4	bob prohaska 按 UPDATING 20170316 装 py-mako 后 mesa-dri 构建在 freedreno_fence.c 报 libsync.h ETIME 未声明标识符
+CL-RM-362029	UNDECIDED	L4	4	发帖人确认最终已在 OpenSolaris 上成功导入该 ZFS 存储池
+CL-RM-364291	UNDECIDED	L4	4	在 amdgpu on Ryzen 4700 w. Vega10 Renoir Graphics 线程里自承这封既 top-posting 又 cross-posting 请人多包涵，随后贴出 7 月 15 日 Niclas Zeising
+CL-RM-388772	UNDECIDED	L3	4	Tobias Ulmer 转引 Kenneth Westerback 的补丁指 DHCP overload 选项值为 0 时应改填 DHO_PAD，自述在 OpenSolaris 2008.05 客户端配 4.4-stable 服务的 i3
+CL-RM-408419	UNDECIDED	L4	4	Sean Eric Fagan称该课远比SysVr4实务课有用且是本人开始写procfs的缘由
+CL-RM-410147	UNDECIDED	L4	4	发件人把两个 NFS 共享从只读改为读写后，OpenSolaris 客户端无法再挂载，改回只读即可正常自动挂载
+CL-RM-418172	UNDECIDED	L4	4	在两块一太字节盘上装 ZFS，fdisk 提示 GPT 主表损坏并建议改用备份表，盘曾在 opensolaris 下做 EFI 分区
+CL-RM-418202	UNDECIDED	L4	4	Dick在8.1上建镜像池可读写，一执行刮擦即报设备坏标签，整个池无法导出也无法销毁，十块不同硬盘次次复现，同批盘在OpenSolaris下刮擦正常
+CL-RM-435301	UNDECIDED	L3	4	Guillermo Moreno 询问 WordPerfect 套件所在，称查询工具给出的取件地址实际不存在。
+CL-RM-445451	UNDECIDED	L3	4	JacquesVidrine审KDE2补丁要求ksock.cpp改用ifdefsolaris并说明ldconfig搜索序
+CL-RM-445769	UNDECIDED	L4	4	Niles转Glen Barber报7.3 ZFS loader无法加载内核，load zfs与opensolaris均can't find，疑根文件系统未载
+CL-RM-451703	UNDECIDED	L4	4	James Halstead 报 ports/19591 指 ssh2 端口在 /var/run/nologin 存在时不尊重 login class 的 ignorenologin 设置，致该类用户也被拒，可在 sshd_config 加
+CL-RM-466628	UNDECIDED	L3	4	追问 COMPAT_SVR4 下 i386 a.out 是否在 elf 环境上透明运行
+CL-RM-466943	UNDECIDED	L3	4	Sourabh Ladha 报在 3.2 上仿真 SACK 与 FACK 未优于 newreno 并询问代码来源
