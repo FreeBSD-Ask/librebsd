@@ -63,3 +63,7 @@ V26.2.5.2	corpus_gap	119637	CL-RM-087735	usenet_mail	primary	ROW_MINE	w2g17-fill
 V26.2.5.2	corpus_gap	146608	CL-RM-033643	usenet_mail	primary	ROW_MINE	w2g17-fill-b003	supplemented	复用块：usenet_mail.messages.146608（L4 Rolinson 1997-01-01 RAID5 反例）；2026-12-23 008-17 严格填充 b003
 V26.2.6.4	corpus_gap	33981	CL-RM-047129	usenet_mail	primary	ROW_MINE	w2g17-fill-b003	supplemented	复用块：usenet_mail.messages.33981（L4 Lau-Kee 1990-12-03 MachTen 详述）；2026-12-23 008-17 严格填充 b003（cjk 1226）
 V26.2.6.4	corpus_gap	33940	CL-RM-047089	usenet_mail	primary	ROW_MINE	w2g17-fill-b003	supplemented	复用块：usenet_mail.messages.33940（L4 Kullmann 1990-12-04 A/UX 反驳）；2026-12-23 008-17 严格填充 b003
+V26.1.1.1	corpus_gap	126024	CL-RM-011910	usenet_mail	primary	ROW_MINE	w2g17-fill-b004	supplemented	扩写块（保留）：usenet_mail.messages.126024（L4 Bass 多重收费）；2026-12-23 008-17 严格填充 b004
+V26.1.1.1	corpus_gap	33453	CL-RM-045547	usenet_mail	primary	ROW_MINE	w2g17-fill-b004	supplemented	扩写块（保留）：usenet_mail.messages.33453（L3 Kane 手册页源文件）；2026-12-23 008-17 严格填充 b004
+V26.1.1.1	corpus_gap	144793	CL-RM-026742	usenet_mail	primary	ROW_MINE	w2g17-fill-b004	supplemented	复用块：usenet_mail.messages.144793（L3 Vassos-Libove 1997 BSD/OS 64 用户 $3995）；2026-12-23 008-17 严格填充 b004
+V26.1.1.1	corpus_gap	144332	CL-RM-024547	usenet_mail	primary	ROW_MINE	w2g17-fill-b004	supplemented	复用块：usenet_mail.messages.144332（L3 Vassos-Libove 1998 BSD/OS 无限用户 $4995）；2026-12-23 008-17 严格填充 b004
