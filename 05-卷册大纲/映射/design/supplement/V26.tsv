@@ -43,3 +43,8 @@ V26.4.3.1	corpus_gap	619	CL-5-015	academic_work	primary	D2	supp-V26-b007	supplem
 V26.4.3.4	corpus_gap	1575	CL-RM-498967	academic_work	primary	D2	supp-V26-b007	supplemented	复用块（CL-RM-498967，零新建；G5 全责线）
 V26.2.3.5	corpus_gap	11420	CL-RM-499190	web_archive	primary	D2	supplement:V26-b009	supplemented	联网补证：https://fsck.technology/software/DEC-Compaq/Digital%20Ultrix/Ultrix%204.5（2026-11-28 V26 联网补证批 b009（G5 全责线，c2 收尾））
 V26.2.4.1	corpus_gap	11421	CL-RM-499191	web_archive	primary	D2	supplement:V26-b009	supplemented	联网补证：https://www.ricomputermuseum.org/collections-gallery/equipment/sequent-5000（2026-11-28 V26 联网补证批 b009（G5 全责线，c2 收尾））
+V26.2.1.2	corpus_gap	110479	CL-RM-083672	usenet_mail	primary	ROW_MINE	w2g17-fill-b001	supplemented	复用块：usenet_mail.messages.110479（L4 Peterson 1988-09-19 问移植驱动）；2026-12-22 008-17 严格填充 b001（cjk 1875）
+V26.2.1.2	corpus_gap	107759	CL-RM-082224	usenet_mail	primary	ROW_MINE	w2g17-fill-b001	supplemented	复用块：usenet_mail.messages.107759（L3 brian 1988-05-13 uw 原样编译）；2026-12-22 008-17 严格填充 b001
+V26.2.1.2	corpus_gap	28975	CL-RM-032059	usenet_mail	primary	ROW_MINE	w2g17-fill-b001	supplemented	复用块：usenet_mail.messages.28975（L3 Gilg 1990-12-10 Domain/OS stat 语义）；2026-12-22 008-17 严格填充 b001
+V26.2.1.2	corpus_gap	103836	CL-RM-080337	usenet_mail	primary	ROW_MINE	w2g17-fill-b001	supplemented	复用块：usenet_mail.messages.103836（L4 Gutekunst 1986-10-31 授权与发布带之分）；2026-12-22 008-17 严格填充 b001
+V26.2.1.2	corpus_gap	45817	CL-RM-025565	usenet_mail	primary	ROW_MINE	w2g17-fill-b001	supplemented	复用块：usenet_mail.messages.45817（L3 Kouloures 1991-04-02 License Server）；2026-12-22 008-17 严格填充 b001

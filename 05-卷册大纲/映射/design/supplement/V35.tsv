@@ -125,3 +125,14 @@ V35.1.7.5	corpus_gap	10730	CL-RM-496674	official_doc	primary	D2	supp-V35-p2-b032
 V35.3.5.6	corpus_gap	10957	CL-RM-496675	official_doc	primary	D2	supp-V35-p2-b032	supplemented	联网新建：逐字取证
 V35.1.12.1	corpus_gap	10950	CL-RM-496706	official_doc	primary	D2	supp-V35-p2-b033	supplemented	联网新建：逐字取证
 V35.3.7.5	corpus_gap	10959	CL-RM-496707	official_doc	primary	D2	supp-V35-p2-b033	supplemented	联网新建：逐字取证
+V35.1.1.3	corpus_gap	12577	CL-RM-502615	official_doc	primary	D2	supp-V35-w2g19-b001	supplemented	联网新建：UCB 反诉状 webref 节录（Nokia/Ritchie 存档）
+V35.1.1.3	corpus_gap	12578	CL-RM-502616	official_doc	primary	D2	supp-V35-w2g19-b001	supplemented	联网新建：UCB amicus 状 webref 节录（Nokia/Ritchie 存档）
+V35.1.1.4	corpus_gap	3332	CL-RM-502626	academic_work	primary	D2	supp-V35-w2g19-b002	supplemented	库内复用：Life with UNIX 工具书（ref3332）
+V35.1.1.4	corpus_gap	12477	CL-RM-502627	reference_book	secondary	D2	supp-V35-w2g19-b002	supplemented	库内复用：A Quarter Century of UNIX TUHS 扫描版（ref12477）
+V35.1.1.5	corpus_gap	2007	CL-RM-502637	academic_work	primary	D2	supp-V35-w2g19-b003	supplemented	库内复用：Twenty Years of Berkeley Unix（ref2007）
+V35.1.1.6	corpus_gap	12584	CL-RM-502643	academic_work	secondary	D2	supp-V35-w2g19-b004	supplemented	联网新建：University of Michigan 教学案例（ref12584）
+
+V35.1.4.6	corpus_gap	11528	CL-RM-502707	official_doc	primary	D1	w2g19-b006	supplemented	联网新建：Open Group SUS FAQ v1.12 商标受托句与 Q0（Novell 1994 析产，名号归 X/Open、代码售 SCO）
+V35.1.4.6	corpus_gap	11528	CL-RM-502708	official_doc	primary	D1	w2g19-b006	supplemented	联网新建：Open Group SUS FAQ v1.12 Q7（商标与代码流分离，符合性由规范而非血统判定）
+V35.1.3.3	corpus_gap	2007	CL-RM-502656	academic_work	secondary	D2	w2g19-b005	supplemented	库内复用：McKusick Twenty Years of Berkeley Unix（ref2007，Networking Release 1 许可条款）
+V35.1.3.3	corpus_gap	10680	CL-RM-502657	official_doc	primary	D2	w2g19-b005	supplemented	库内复用：Open Group UNIX 认证页（ref10680，1995 起正式认证）
