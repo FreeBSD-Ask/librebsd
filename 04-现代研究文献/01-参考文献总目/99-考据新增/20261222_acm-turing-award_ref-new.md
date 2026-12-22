@@ -1,0 +1,9 @@
+# A.M. Turing Award 引用卡
+
+- **性质**：ACM 图灵奖官方网站；页面无出版年，记 n.d.；经 WebFetch 通道核对。
+- **source_url**：<https://amturing.acm.org/>
+- **访问**：2026-12-22；WebFetch 通道核对
+- **quote（逐字）**：
+  1. “This site celebrates all the winners since the award's creation in 1966.”
+- **本批落点**：V09.3.3.3
+- **考据日期**：2026-12-22（008-9 补证批 supp-V09-b015；official_doc）
