@@ -430,6 +430,8 @@ CREATE INDEX IF NOT EXISTS idx_{table}_claim ON "{table}" (claim_id);
 
 /// E 回填：按对账差异下调 slot_assignment_gN 的 E，并按新 E 重导五态（守序链）。
 /// HASH_MISMATCH→E≤2、QUOTE_ANOMALY→E≤3、MISSING→E=1；LOCATOR_GAP 不动 E（归 P）。
+/// 重导五态只限差异集内的 claim，并保留 reroute 已定的 REROUTE_VOLUME 路由结论
+/// （008-18 实测：全表重导曾把 16 634 条 reroute 终态打回 REJECTED，2026-12-22 修复）。
 fn backfill_e(cfg: &ReconCfg, diffs: &[Diff]) -> Result<()> {
     if diffs.is_empty() {
         return Ok(());
@@ -470,7 +472,10 @@ SELECT claim_id,
     ELSE 'COMPLETE_FIELDS' END AS reason_code
 FROM "{st}";
 UPDATE "{st}" SET verdict = nv.verdict, reason_code = nv.reason_code
-FROM nv WHERE "{st}".claim_id = nv.claim_id;
+FROM nv
+WHERE "{st}".claim_id = nv.claim_id
+  AND nv.claim_id IN (SELECT claim_id FROM efix)
+  AND "{st}".reason_code IS DISTINCT FROM 'REROUTE_VOLUME';
 "#,
         rt = recon_t,
         st = table
@@ -485,4 +490,16 @@ FROM nv WHERE "{st}".claim_id = nv.claim_id;
         n
     );
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    /// 护栏回归：E 回填只重导差异集内的 claim，且不改写 reroute 的路由结论。
+    /// （SQL 为字符串，只能作源码契约断言；行为验证见 008-18 批次报告的重跑记录。）
+    #[test]
+    fn backfill_scope_preserves_reroute() {
+        let src = include_str!("reconcile.rs");
+        assert!(src.contains("AND nv.claim_id IN (SELECT claim_id FROM efix)"));
+        assert!(src.contains("IS DISTINCT FROM 'REROUTE_VOLUME'"));
+    }
 }
