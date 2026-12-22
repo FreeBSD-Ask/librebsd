@@ -1,8 +1,8 @@
 vol	chapter	sec_no	sub_no	title	status	evidence
 62	1	1.1	1.1.1	许可证文本的人工审读起点	filled	doc_mine:w2g2-b003
 62	1	1.1	1.1.2	合规职能在组织中的独立	filled	doc_mine:w2g2-b003
-62	1	1.1	1.1.3	合规流程的关键位置	skeleton	
-62	1	1.1	1.1.4	审读范围从源码扩展到二进制	skeleton	
+62	1	1.1	1.1.3	合规流程的关键位置	filled	doc_mine:w2g2-b004
+62	1	1.1	1.1.4	审读范围从源码扩展到二进制	filled	doc_mine:w2g2-b004
 62	1	1.1	1.1.5	合规判断时点的前移	skeleton	
 62	1	1.2	1.2.1	SPDX 标识符的语法构成	skeleton	
 62	1	1.2	1.2.2	许可证表达式与例外条款	skeleton	
