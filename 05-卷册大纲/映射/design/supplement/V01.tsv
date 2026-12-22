@@ -212,3 +212,7 @@ V01.4.6.5	corpus_gap	11286	CL-RM-498686	official_doc	primary	D2	supp-V01-b044	su
 V01.4.6.5	corpus_gap	11287	CL-RM-498687	official_doc	primary	D2	supp-V01-b044	supplemented	CHM MS-DOS 新闻稿（1.1 装入 12K，D2 L2）；2 块 2 源（D2＋D2）
 V01.4.6.6	corpus_gap	11300	CL-RM-498688	academic_work	secondary_authoritative	D2	supp-V01-b044	supplemented	Tanenbaum（每一新物种重走祖先历程，D2 L2 新建 ref）；2 块 2 源（D2＋D2）
 V01.4.6.6	corpus_gap	11286	CL-RM-498689	official_doc	primary	D2	supp-V01-b044	supplemented	CHM MS-DOS 博客（IBM 委托微软供 PC DOS，D2 L2）；2 块 2 源（D2＋D2）
+V01.9.3.1	corpus_gap	3566	CL-RM-502638	academic_work	primary	D1	w2g1-b001	supplemented	Ritchie & Thompson 1974 CACM（管道机制，D1 L4）；2 块 2 源（D1 L4＋D1 L2）
+V01.9.3.1	corpus_gap	878	CL-RM-502639	academic_work		D1	w2g1-b001	supplemented	Ritchie 1984 回顾（管道归因，D1 L2）；2 块 2 源（D1 L4＋D1 L2）
+V01.9.4.1	corpus_gap	3566	CL-RM-502640	academic_work	primary	D1	w2g1-b001	supplemented	Ritchie & Thompson 1974 CACM（C 重写，D1 L4）；2 块 2 源（D1 L4＋D1 L2）
+V01.9.4.1	corpus_gap	878	CL-RM-502641	academic_work		D1	w2g1-b001	supplemented	Ritchie 1984 回顾（分水岭评价，D1 L2）；2 块 2 源（D1 L4＋D1 L2）
