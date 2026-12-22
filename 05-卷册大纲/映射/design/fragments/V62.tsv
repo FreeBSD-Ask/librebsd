@@ -4,8 +4,8 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 62	1	1.1	1.1.3	合规流程的关键位置	filled	doc_mine:w2g2-b004
 62	1	1.1	1.1.4	审读范围从源码扩展到二进制	filled	doc_mine:w2g2-b004
 62	1	1.1	1.1.5	合规判断时点的前移	filled	doc_mine:w2g2-b005
-62	1	1.2	1.2.1	SPDX 标识符的语法构成	skeleton	
-62	1	1.2	1.2.2	许可证表达式与例外条款	skeleton	
+62	1	1.2	1.2.1	SPDX 标识符的语法构成	filled	doc_mine:w2g2-b006
+62	1	1.2	1.2.2	许可证表达式与例外条款	filled	doc_mine:w2g2-b006
 62	1	1.2	1.2.3	标识符在源码文件头的落位	skeleton	
 62	1	1.2	1.2.4	标识清单的规范来源	skeleton	
 62	1	1.2	1.2.5	国际标准化的采纳路径	skeleton	
