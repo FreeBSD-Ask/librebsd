@@ -67,3 +67,13 @@ V26.1.1.1	corpus_gap	126024	CL-RM-011910	usenet_mail	primary	ROW_MINE	w2g17-fill
 V26.1.1.1	corpus_gap	33453	CL-RM-045547	usenet_mail	primary	ROW_MINE	w2g17-fill-b004	supplemented	扩写块（保留）：usenet_mail.messages.33453（L3 Kane 手册页源文件）；2026-12-23 008-17 严格填充 b004
 V26.1.1.1	corpus_gap	144793	CL-RM-026742	usenet_mail	primary	ROW_MINE	w2g17-fill-b004	supplemented	复用块：usenet_mail.messages.144793（L3 Vassos-Libove 1997 BSD/OS 64 用户 $3995）；2026-12-23 008-17 严格填充 b004
 V26.1.1.1	corpus_gap	144332	CL-RM-024547	usenet_mail	primary	ROW_MINE	w2g17-fill-b004	supplemented	复用块：usenet_mail.messages.144332（L3 Vassos-Libove 1998 BSD/OS 无限用户 $4995）；2026-12-23 008-17 严格填充 b004
+V26.1.2.1	corpus_gap	128979	CL-RM-011946	usenet_mail	primary	ROW_MINE	w2g17-fill-b005	supplemented	扩写块（保留）：usenet_mail.messages.128979（L4 Karels Reno 封面信）；2026-12-23 008-17 严格填充 b005
+V26.1.2.1	corpus_gap	831	CL-RM-010664	usenet_mail	primary	ROW_MINE	w2g17-fill-b005	supplemented	复用块：usenet_mail.messages.831（L4 Schultz 1990 可自由分发部件）；2026-12-23 008-17 严格填充 b005
+V26.1.2.1	corpus_gap	95852	CL-RM-070102	usenet_mail	primary	ROW_MINE	w2g17-fill-b005	supplemented	复用块：usenet_mail.messages.95852（L4 Kuenning 1985 yacc 公共领域）；2026-12-23 008-17 严格填充 b005
+V26.1.2.2	corpus_gap	126829	CL-RM-015648	usenet_mail	primary	ROW_MINE	w2g17-fill-b005	supplemented	复用块：usenet_mail.messages.126829（L2 Bostic 1993 Lite 界定）；2026-12-23 008-17 严格填充 b005
+V26.1.2.2	corpus_gap	183033	CL-RM-056129	usenet_mail	primary	ROW_MINE	w2g17-fill-b005	supplemented	复用块：usenet_mail.messages.183033（L3 Watson 1997 AT&T 仍拥有源码）；2026-12-23 008-17 严格填充 b005
+V26.1.2.2	corpus_gap	121459	CL-RM-088484	usenet_mail	primary	ROW_MINE	w2g17-fill-b005	supplemented	扩写块（保留）：usenet_mail.messages.121459（L4 Torek Reno 机型）；2026-12-23 008-17 严格填充 b005
+V26.1.2.2	corpus_gap	42672	CL-RM-021326	usenet_mail	primary	ROW_MINE	w2g17-fill-b005	supplemented	扩写块（保留）：usenet_mail.messages.42672（L4 Torek VMFS）；2026-12-23 008-17 严格填充 b005
+V26.1.2.3	corpus_gap	137306	CL-RM-046211	usenet_mail	primary	ROW_MINE	w2g17-fill-b005	supplemented	扩写块（保留）：usenet_mail.messages.137306（L4 libm 公共领域）；2026-12-23 008-17 严格填充 b005
+V26.1.2.3	corpus_gap	108451	CL-RM-082680	usenet_mail	primary	ROW_MINE	w2g17-fill-b005	supplemented	复用块：usenet_mail.messages.108451（L3 Allbery 1988 4.3BSD 约 $1500）；2026-12-23 008-17 严格填充 b005
+V26.1.2.3	corpus_gap	108685	CL-RM-082793	usenet_mail	primary	ROW_MINE	w2g17-fill-b005	supplemented	复用块：usenet_mail.messages.108685（L4 Stevens 1988 源码政策分厂商）；2026-12-23 008-17 严格填充 b005
