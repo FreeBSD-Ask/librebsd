@@ -1,1 +1,9 @@
 subsection_id	kind	ref_id	claim_id	source_type	tier	block_type	batch	status	note
+V72.1.1.2	corpus_gap	810	CL-RM-496620	academic_work	secondary_authoritative	D1	w2g15-fill-b001	supplemented	块锚 ref810#286；Otis Wilson／Tannenbaum 四项条件
+V72.1.1.2	corpus_gap	55	CL-RM-496248	academic_work	secondary_authoritative	D1	w2g15-fill-b001	supplemented	块锚 ref55#490；克尼汉 2 万美元授权
+V72.1.1.3	corpus_gap	2525	CL-RM-500059	academic_work	secondary_authoritative	D1	w2g15-fill-b001	supplemented	块锚 ref2525#2；1986 协议署名条款
+V72.1.1.3	corpus_gap	1575	CL-RM-496544	academic_work	secondary_authoritative	D1	w2g15-fill-b001	supplemented	块锚 ref1575#30；4.4BSD-Lite 条款
+V72.1.1.4	corpus_gap	2525	CL-RM-498118	academic_work	secondary_authoritative	D1	w2g15-fill-b001	supplemented	块锚 ref2525#1；第 7 条再许可链
+V72.1.1.4	corpus_gap	1575	CL-RM-496544	academic_work	secondary_authoritative	D1	w2g15-fill-b001	supplemented	块锚 ref1575#30；Lite 简化
+V72.1.1.5	corpus_gap	1575	CL-RM-502644	academic_work	secondary_authoritative	D1	w2g15-fill-b002	supplemented	块锚 ref1575#470；BSDi 995 美元与 99% 折扣广告
+V72.1.1.5	corpus_gap	11044	CL-RM-497385	web_archive	secondary_authoritative	D2	w2g15-fill-b002	supplemented	块锚 ref11044#url；Klara 记源码与二进制 995 美元
