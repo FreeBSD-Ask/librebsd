@@ -136,3 +136,5 @@ V35.1.4.6	corpus_gap	11528	CL-RM-502707	official_doc	primary	D1	w2g19-b006	suppl
 V35.1.4.6	corpus_gap	11528	CL-RM-502708	official_doc	primary	D1	w2g19-b006	supplemented	联网新建：Open Group SUS FAQ v1.12 Q7（商标与代码流分离，符合性由规范而非血统判定）
 V35.1.3.3	corpus_gap	2007	CL-RM-502656	academic_work	secondary	D2	w2g19-b005	supplemented	库内复用：McKusick Twenty Years of Berkeley Unix（ref2007，Networking Release 1 许可条款）
 V35.1.3.3	corpus_gap	10680	CL-RM-502657	official_doc	primary	D2	w2g19-b005	supplemented	库内复用：Open Group UNIX 认证页（ref10680，1995 起正式认证）
+V35.1.5.3	corpus_gap	10697	CL-RM-502738	web_archive	primary	D2	w2g19-b007	supplemented	联网新建：gnu.org Linux and the GNU System 全文（用户空间先行成系统，内核填补缺口）
+V35.1.5.3	corpus_gap	10697	CL-RM-502739	web_archive	primary	D2	w2g19-b007	supplemented	联网新建：gnu.org Linux and the GNU System 全文（Linux 仅为系统一部分、内核无用而需完整系统）
