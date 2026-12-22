@@ -12,6 +12,7 @@ use std::process::ExitCode;
 mod duck;
 mod judge;
 mod reconcile;
+mod reroute;
 
 #[derive(Parser)]
 #[command(
@@ -94,6 +95,42 @@ enum Commands {
         /// 组表后缀（缺省 w2g{N} 或 group）
         #[arg(long = "table-suffix")]
         table_suffix: Option<String>,
+    },
+    /// REJECTED 跨卷可归性复算（T301 二级处置）：REROUTE 台账 + 改判/入 quarantine
+    Reroute {
+        /// 卷域组号（缺省旧 2—11；--wave2 时为 Wave 2 的 1—20）
+        #[arg(long, default_value_t = 2)]
+        group: u32,
+        /// Wave 2 模式
+        #[arg(long = "wave2")]
+        wave2: bool,
+        /// 本组输出库；缺省 04-现代研究文献/historical_claims_audit_w2g{N}.duckdb
+        #[arg(long = "out-db")]
+        out_db: Option<PathBuf>,
+        /// 目标库（读 target_set 子节索引）；缺省 04-现代研究文献/historical_claims_audit.duckdb
+        #[arg(long = "audit-db")]
+        audit_db: Option<PathBuf>,
+        /// claim 库；缺省 historical_claims.duckdb
+        #[arg(long = "claim-db")]
+        claim_db: Option<PathBuf>,
+        /// 候选快照库路径；缺省自动探测
+        #[arg(long)]
+        snapshot: Option<PathBuf>,
+        /// 禁用候选快照，强制实时归卷 SQL
+        #[arg(long = "no-snapshot")]
+        no_snapshot: bool,
+        /// 组表后缀（缺省 w2g{N} 或 group）
+        #[arg(long = "table-suffix")]
+        table_suffix: Option<String>,
+        /// reroute 台账 TSV 输出路径（--apply 时写盘）
+        #[arg(long)]
+        ledger: Option<PathBuf>,
+        /// 将 NO_MATCH（确无可容纳者）写入 quarantine 表（FR-004）
+        #[arg(long)]
+        quarantine: bool,
+        /// 二轮：一并处置 NC/NE 中 T=4 仅由跨卷共用泛词支撑者（V71 兜底泄漏）
+        #[arg(long = "include-shared-nc")]
+        include_shared_nc: bool,
     },
     /// 原始库哈希对账（T303）→ 写 source_reconciliation_{gN|w2gN}
     Reconcile {
@@ -261,6 +298,63 @@ fn run(cli: Cli) -> Result<()> {
                 apply: cli.apply,
             };
             judge::build_snapshot(&cfg)
+        }
+        Commands::Reroute {
+            group,
+            wave2,
+            out_db,
+            audit_db,
+            claim_db,
+            snapshot,
+            no_snapshot,
+            table_suffix,
+            ledger,
+            quarantine,
+            include_shared_nc,
+        } => {
+            let audit = audit_db.map(|p| p.to_path_buf()).unwrap_or_else(|| {
+                root.join("04-现代研究文献")
+                    .join("historical_claims_audit.duckdb")
+            });
+            let claim = claim_db.map(|p| p.to_path_buf()).unwrap_or_else(|| {
+                root.join("04-现代研究文献")
+                    .join("historical_claims.duckdb")
+            });
+            let out = out_db.map(|p| p.to_path_buf()).unwrap_or_else(|| {
+                root.join("04-现代研究文献").join(if wave2 {
+                    format!("historical_claims_audit_w2g{group}.duckdb")
+                } else {
+                    format!("historical_claims_audit_g{group}.duckdb")
+                })
+            });
+            let default_suffix = if wave2 {
+                format!("w2g{group}")
+            } else {
+                group.to_string()
+            };
+            let ledger_default = ledger.clone().or_else(|| {
+                Some(
+                    root.join("specs/008-claim-doubt-evidence-base")
+                        .join("wave2")
+                        .join(format!("008-{group}-reroute-ledger.tsv")),
+                )
+            });
+            let cfg = reroute::RerouteCfg {
+                root: root.clone(),
+                group,
+                wave2,
+                out_db: out,
+                audit_db: audit,
+                claim_db: claim,
+                snapshot,
+                no_snapshot,
+                table_suffix: table_suffix.unwrap_or(default_suffix),
+                ledger: ledger_default,
+                quarantine,
+                include_shared_nc,
+                apply: cli.apply,
+            };
+            reroute::run(&cfg)
         }
         Commands::Reconcile {
             group,

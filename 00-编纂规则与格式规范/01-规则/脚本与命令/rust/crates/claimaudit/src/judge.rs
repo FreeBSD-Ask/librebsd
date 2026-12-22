@@ -31,7 +31,7 @@ pub const TARGET_SET_VER: &str = "target_set_v0_20261206";
 /// w 为匹配权重：专名 ≥0.8，领域词 0.4—0.6；低于 `ROUTE_MIN_W` 不入路由。
 /// 未列入的卷不能路由 UNDECIDED 候选池（`load_candidates` 会 bail），
 /// 新增组须先补本卷词条；同词面跨组重叠由 008-12 合并复平衡（U-05）。
-const VOL_KW: &[(u32, &str, f64)] = &[
+pub(crate) const VOL_KW: &[(u32, &str, f64)] = &[
     // V15 CSRG 组织、档案、教育与学术扩散
     (15, "csrg", 0.95),
     (15, "berkeley", 0.80),
@@ -50,7 +50,8 @@ const VOL_KW: &[(u32, &str, f64)] = &[
     (27, "netbsd", 0.90),
     (27, "openbsd", 0.90),
     (27, "386bsd", 0.90),
-    (27, "分裂", 0.55),
+    // 2026-12-21 ykla 批准：V27 分立主题窄路由——v0 已归卷二次路由只取分立词，BSD-OS 通用词不二次路由
+    (27, "分裂", 0.60),
     (27, "fork", 0.55),
     // V28 分裂前人物志
     (28, "ritchie", 0.75),
@@ -480,38 +481,100 @@ const VOL_KW: &[(u32, &str, f64)] = &[
     (55, "档案", 0.55),
     // ===== Wave 2 补全：16 个缺词条卷（2026-12-21 开工前清障） =====
     // V03 UNIX 的物质条件：机器、产业与机时
-    (3, "pdp-11", 0.85), (3, "pdp11", 0.85), (3, "机时", 0.80), (3, "计算机产业", 0.80), (3, "产业", 0.60),
+    (3, "pdp-11", 0.85),
+    (3, "pdp11", 0.85),
+    (3, "机时", 0.80),
+    (3, "计算机产业", 0.80),
+    (3, "产业", 0.60),
     // V06 UNIX 共同体、传播与教学
-    (6, "教学", 0.75), (6, "课程", 0.65), (6, "unix 共同体", 0.85), (6, "传播", 0.60),
+    (6, "教学", 0.75),
+    (6, "课程", 0.65),
+    (6, "unix 共同体", 0.85),
+    (6, "传播", 0.60),
     // V07 UNIX 学术史
-    (7, "学术史", 0.85), (7, "研究文献", 0.75), (7, "史学史", 0.85), (7, "unix v7", 0.80), (7, "unix v6", 0.80),
+    (7, "学术史", 0.85),
+    (7, "研究文献", 0.75),
+    (7, "史学史", 0.85),
+    (7, "unix v7", 0.80),
+    (7, "unix v6", 0.80),
     // V11 DARPA 的资助机制与史料
-    (11, "darpa", 0.95), (11, "arpa", 0.90), (11, "ipto", 0.90), (11, "资助", 0.70), (11, "拨款", 0.70),
+    (11, "darpa", 0.95),
+    (11, "arpa", 0.90),
+    (11, "ipto", 0.90),
+    (11, "资助", 0.70),
+    (11, "拨款", 0.70),
     // V23 USL v. BSDi 的和解
-    (23, "usl", 0.90), (23, "和解", 0.80), (23, "settlement", 0.80), (23, "usl v. bsdi", 0.95), (23, "协议条款", 0.65),
+    (23, "usl", 0.90),
+    (23, "和解", 0.80),
+    (23, "settlement", 0.80),
+    (23, "usl v. bsdi", 0.95),
+    (23, "协议条款", 0.65),
     // V32 开源运动
-    (32, "开源", 0.85), (32, "open source", 0.90), (32, "osi", 0.80), (32, "开源倡议", 0.90), (32, "esr", 0.75),
+    (32, "开源", 0.85),
+    (32, "open source", 0.90),
+    (32, "osi", 0.80),
+    (32, "开源倡议", 0.90),
+    (32, "esr", 0.75),
     // V33 开源运动对自由软件运动的遮蔽
-    (33, "自由软件", 0.80), (33, "fsf", 0.85), (33, "stallman", 0.85), (33, "文化挪用", 0.85), (33, "gnu", 0.70),
+    (33, "自由软件", 0.80),
+    (33, "fsf", 0.85),
+    (33, "stallman", 0.85),
+    (33, "文化挪用", 0.85),
+    (33, "gnu", 0.70),
     // V38 FreeBSD 人物志
-    (38, "committer", 0.90), (38, "core team", 0.90), (38, "人物志", 0.80), (38, "维护者", 0.65), (38, "提交者", 0.75),
+    (38, "committer", 0.90),
+    (38, "core team", 0.90),
+    (38, "人物志", 0.80),
+    (38, "维护者", 0.65),
+    (38, "提交者", 0.75),
     // V41 NetBSD 技术专题史
-    (41, "pkgsrc", 0.90), (41, "rump", 0.85), (41, "netbsd 技术", 0.90), (41, "sysinst", 0.80), (41, "netbsd", 0.70),
+    (41, "pkgsrc", 0.90),
+    (41, "rump", 0.85),
+    (41, "netbsd 技术", 0.90),
+    (41, "sysinst", 0.80),
+    (41, "netbsd", 0.70),
     // V57 BSD 的衍生与分叉
-    (57, "分叉", 0.80), (57, "fork", 0.70), (57, "衍生", 0.60), (57, "派生", 0.65), (57, "分支", 0.60),
+    (57, "分叉", 0.80),
+    (57, "fork", 0.70),
+    (57, "衍生", 0.60),
+    (57, "派生", 0.65),
+    (57, "分支", 0.60),
     // V58 macOS 历史
-    (58, "macos", 0.95), (58, "mac os x", 0.95), (58, "darwin", 0.90), (58, "apple", 0.70), (58, "unix 认证", 0.85),
+    (58, "macos", 0.95),
+    (58, "mac os x", 0.95),
+    (58, "darwin", 0.90),
+    (58, "apple", 0.70),
+    (58, "unix 认证", 0.85),
     // V59 BSD 许可证与法律
-    (59, "许可证", 0.80), (59, "license", 0.85), (59, "版权", 0.60), (59, "bsd license", 0.90), (59, "法律", 0.60),
+    (59, "许可证", 0.80),
+    (59, "license", 0.85),
+    (59, "版权", 0.60),
+    (59, "bsd license", 0.90),
+    (59, "法律", 0.60),
     // V60 BSD 软件作品史
-    (60, "软件作品", 0.90), (60, "源码", 0.60), (60, "bsd 软件", 0.80), (60, "发行版", 0.60), (60, "代码史", 0.85),
+    (60, "软件作品", 0.90),
+    (60, "源码", 0.60),
+    (60, "bsd 软件", 0.80),
+    (60, "发行版", 0.60),
+    (60, "代码史", 0.85),
     // V62 BSD 合规、标准与供应链
-    (62, "合规", 0.85), (62, "供应链", 0.90), (62, "spdx", 0.90), (62, "compliance", 0.85), (62, "标准", 0.60),
+    (62, "合规", 0.85),
+    (62, "供应链", 0.90),
+    (62, "spdx", 0.90),
+    (62, "compliance", 0.85),
+    (62, "标准", 0.60),
     // V69 BSD 的传播载体与公众记忆
-    (69, "公众记忆", 0.90), (69, "传播", 0.65), (69, "教材", 0.80), (69, "媒体", 0.60), (69, "记忆", 0.60),
+    (69, "公众记忆", 0.90),
+    (69, "传播", 0.65),
+    (69, "教材", 0.80),
+    (69, "媒体", 0.60),
+    (69, "记忆", 0.60),
     // V71 BSD 的隐性遗产与不可见性
-    (71, "隐性遗产", 0.90), (71, "不可见", 0.85), (71, "遗产", 0.60), (71, "invisible", 0.85), (71, "invisibility", 0.85),
-
+    (71, "隐性遗产", 0.90),
+    (71, "不可见", 0.85),
+    (71, "遗产", 0.60),
+    (71, "invisible", 0.85),
+    (71, "invisibility", 0.85),
 ];
 
 /// 路由下限：UNDECIDED 候选命中权重低于此值不入本组候选（留待归属组）。
@@ -735,7 +798,7 @@ pub fn run(cfg: &JudgeCfg) -> Result<()> {
 
 /// 读 `卷域划分.tsv`（CSV：vol_no,vol_title,subsec_count,claim_count,domain_group），
 /// 取指定 domain_group 的卷与题名。题名可能含逗号，故按“首列 + 中段 + 末三列”解析。
-fn load_group_vols(
+pub(crate) fn load_group_vols(
     root: &Path,
     group: u32,
     wave2: bool,
@@ -745,8 +808,8 @@ fn load_group_vols(
             .join("05-卷册大纲")
             .join("映射")
             .join("卷域划分-wave2-20组.tsv");
-        let text = std::fs::read_to_string(&path)
-            .with_context(|| format!("读不到 {}", path.display()))?;
+        let text =
+            std::fs::read_to_string(&path).with_context(|| format!("读不到 {}", path.display()))?;
         let want = format!("008-{group}");
         let mut vols = Vec::new();
         let mut titles = BTreeMap::new();
@@ -804,7 +867,7 @@ fn load_group_vols(
 }
 
 /// 从 target_set 读本组卷的 active 子节：`path` 形如 `/18/1/1/1`，首段为卷号。
-fn load_subsecs(audit_db: &Path, vols: &[u32]) -> Result<Vec<(String, u32, String)>> {
+pub(crate) fn load_subsecs(audit_db: &Path, vols: &[u32]) -> Result<Vec<(String, u32, String)>> {
     let in_list = vols
         .iter()
         .map(|v| v.to_string())
@@ -843,9 +906,9 @@ fn load_subsecs(audit_db: &Path, vols: &[u32]) -> Result<Vec<(String, u32, Strin
 }
 
 /// 每卷的子节术语索引：term -> 子节 uid 集合。
-type SubsecIndex = HashMap<u32, HashMap<String, BTreeSet<String>>>;
+pub(crate) type SubsecIndex = HashMap<u32, HashMap<String, BTreeSet<String>>>;
 
-fn build_subsec_index(subsecs: &[(String, u32, String)]) -> SubsecIndex {
+pub(crate) fn build_subsec_index(subsecs: &[(String, u32, String)]) -> SubsecIndex {
     let mut idx: SubsecIndex = HashMap::new();
     for (uid, vol, title) in subsecs {
         let terms = extract_terms(title);
@@ -858,6 +921,13 @@ fn build_subsec_index(subsecs: &[(String, u32, String)]) -> SubsecIndex {
 }
 
 /// 候选归卷 TEMP 表构建 SQL（`slot_table` 为主库／ATTACH 别名限定后的 `slot_assignment`）。
+///
+/// 2026-12-21 ykla 批准两项路由增强（008-13 实测：V57 4 458 条全为泛词误命中、V19 666 条含
+/// `osf` ⊂ `msdosfs` 子串误命中、V27／V45 零候选）：
+/// ① `ctx` 上下文列——V57 泛词（分叉／fork／衍生／派生／分支）须同文含 BSD 家族词才命中；
+/// ② `v0kw` 二次路由——v0 已归卷 `NEEDS_COMPLETION` 的 claim 若命中本组卷二次路由词亦入候选，
+///    使 V27（大分裂，分立主题窄路由）与 V45（OpenBSD 技术专题，继承 V44 已归卷的 openbsd 文本）
+///    不至于零候选；二次路由词表按 `k.vol IN (本组卷)` 限定，不越组。
 fn candidate_cte_sql(vols: &[u32], slot_table: &str) -> String {
     let vol_uids = vols
         .iter()
@@ -874,21 +944,65 @@ fn candidate_cte_sql(vols: &[u32], slot_table: &str) -> String {
         if !kw_values.is_empty() {
             kw_values.push(',');
         }
-        kw_values.push_str(&format!("({vol},{},{w})", duck::quote_literal(kw)));
+        // V57 泛词加 BSD 上下文限定；其余词条 ctx 为空（无上下文要求）。
+        let ctx = if *vol == 57 && matches!(*kw, "分叉" | "fork" | "衍生" | "派生" | "分支")
+        {
+            "bsd"
+        } else {
+            ""
+        };
+        kw_values.push_str(&format!(
+            "({vol},{},{w},{})",
+            duck::quote_literal(kw),
+            duck::quote_literal(ctx)
+        ));
     }
     if kw_values.is_empty() {
         // 本组卷无强特征词（如 008-6 八卷）：仍判 v0 已归卷 NEEDS_COMPLETION，
         // 仅候选池 UNDECIDED 不路由（哑行使 EXISTS 恒假，不越组）。待补特征词后复跑候选池。
-        kw_values.push_str("(NULL,NULL,0)");
+        kw_values.push_str("(NULL,NULL,0,'')");
+    }
+    // v0 已归卷二次路由词表（仅 008-13 卷域有词条；`k.vol IN (本组卷)` 限定不越组）：
+    // V27 分立主题窄路由（命中实测 56 条），V45 继承 V44 的 openbsd 已归卷文本（实测 5 739 条）。
+    let mut v0kw_values = String::new();
+    for (vol, kw, w) in [
+        (27u32, "分家", 0.60f64),
+        (27, "分立", 0.60),
+        (27, "拆分", 0.60),
+        (27, "分裂", 0.60),
+        (45, "openbsd", 0.90),
+    ] {
+        if !v0kw_values.is_empty() {
+            v0kw_values.push(',');
+        }
+        v0kw_values.push_str(&format!("({vol},{},{w},'')", duck::quote_literal(kw)));
+    }
+    if v0kw_values.is_empty() {
+        v0kw_values.push_str("(NULL,NULL,0,'')");
     }
     format!(
         r#"
-CREATE TEMP TABLE vkw(vol INT, kw VARCHAR, w DOUBLE);
+CREATE TEMP TABLE vkw(vol INT, kw VARCHAR, w DOUBLE, ctx VARCHAR);
 INSERT INTO vkw VALUES {kw_values};
+CREATE TEMP TABLE v0kw(vol INT, kw VARCHAR, w DOUBLE, ctx VARCHAR);
+INSERT INTO v0kw VALUES {v0kw_values};
 CREATE TEMP TABLE cand AS
   SELECT s.claim_id, s.target_uid AS cur_uid, s.verdict AS v0
   FROM {slot_table} s
   WHERE s.verdict='NEEDS_COMPLETION' AND s.target_uid IN ({vol_uids})
+  UNION
+  SELECT r.claim_id, 'V-' || printf('%03d', r.vol) AS cur_uid, 'NEEDS_COMPLETION' AS v0
+  FROM (
+    SELECT s.claim_id, k.vol,
+           row_number() OVER (PARTITION BY s.claim_id ORDER BY k.w DESC, k.vol ASC) AS rn
+    FROM {slot_table} s
+    JOIN hc.claim c ON c.claim_id = s.claim_id
+    JOIN v0kw k ON k.vol IN ({vol_nums}) AND k.w >= 0.60
+               AND lower(coalesce(c.claim_text,'')) LIKE '%' || k.kw || '%'
+               AND (k.ctx = '' OR lower(coalesce(c.claim_text,'')) LIKE '%' || k.ctx || '%')
+    WHERE s.verdict='NEEDS_COMPLETION' AND s.target_uid NOT IN ({vol_uids})
+  ) r
+  WHERE r.rn = 1
   UNION
   SELECT r.claim_id, '' AS cur_uid, 'UNDECIDED' AS v0
   FROM (
@@ -900,6 +1014,7 @@ CREATE TEMP TABLE cand AS
       JOIN hc.claim c ON c.claim_id = s.claim_id
       JOIN vkw k ON k.w >= 0.60
                 AND lower(coalesce(c.claim_text,'')) LIKE '%' || k.kw || '%'
+                AND (k.ctx = '' OR lower(coalesce(c.claim_text,'')) LIKE '%' || k.ctx || '%')
       WHERE s.verdict='UNDECIDED'
       GROUP BY 1, 2
     ) kh
@@ -1298,19 +1413,59 @@ fn vol_of_uid(uid: &str) -> Option<u32> {
     uid.strip_prefix("V-").and_then(|s| s.parse().ok())
 }
 
+/// 词条否定上下文（只收已实证的误命中；保守生效：文本含否定短语即整词不计）。
+/// 例：V72 的“版权”不应由启动日志的“版权信息／版权行／版权输出”触发。
+const KW_NEGATIVES: &[(u32, &str, &[&str])] = &[(72, "版权", &["版权信息", "版权行", "版权输出"])];
+
+/// 特征词命中：ASCII 词按词边界匹配（前后不得接 ASCII 字母或下划线；数字、标点、
+/// 空白与 CJK 均视为边界），非 ASCII（CJK）词保持子串匹配（无词边界可依）。
+/// 2026-12-21 008-15 抽检修：`sysinst` 曾命中 `sysinstall`、`rump` 曾命中 `Trumpet`。
+fn kw_hit(text_l: &str, kw: &str) -> bool {
+    if !kw.is_ascii() {
+        return text_l.contains(kw);
+    }
+    let bytes = text_l.as_bytes();
+    let mut start = 0;
+    while let Some(rel) = text_l[start..].find(kw) {
+        let i = start + rel;
+        let before_ok = i == 0 || !is_word_byte(bytes[i - 1]);
+        let end = i + kw.len();
+        let after_ok = end >= bytes.len() || !is_word_byte(bytes[end]);
+        if before_ok && after_ok {
+            return true;
+        }
+        start = i + 1;
+    }
+    false
+}
+
+fn is_word_byte(b: u8) -> bool {
+    b.is_ascii_alphabetic() || b == b'_'
+}
+
 /// 某卷最强特征词命中：返回 (最高权重, 是否专名级 ≥0.8)。
 fn best_kw(text_l: &str, vol: u32) -> (f64, bool) {
     let mut best = 0.0f64;
     for (v, kw, w) in VOL_KW {
-        if *v == vol && text_l.contains(kw) && *w > best {
-            best = *w;
+        if *v != vol || *w <= best {
+            continue;
         }
+        if !kw_hit(text_l, kw) {
+            continue;
+        }
+        if KW_NEGATIVES
+            .iter()
+            .any(|(nv, nk, negs)| nv == v && nk == kw && negs.iter().any(|n| text_l.contains(n)))
+        {
+            continue;
+        }
+        best = *w;
     }
     (best, best >= 0.8)
 }
 
 /// 子节匹配：以 claim 术语与子节标题术语的重合计分，返回 (L 值, 最优子节 uid)。
-fn match_subsec(text: &str, vol: u32, idx: &SubsecIndex) -> (i32, Option<String>) {
+pub(crate) fn match_subsec(text: &str, vol: u32, idx: &SubsecIndex) -> (i32, Option<String>) {
     let Some(vol_idx) = idx.get(&vol) else {
         return (4, None);
     };
@@ -1350,7 +1505,7 @@ fn match_subsec(text: &str, vol: u32, idx: &SubsecIndex) -> (i32, Option<String>
 }
 
 /// 术语抽取：ASCII 词（长度≥2，权重高）+ 中文二元组（过滤停用字）。
-fn extract_terms(text: &str) -> BTreeSet<String> {
+pub(crate) fn extract_terms(text: &str) -> BTreeSet<String> {
     let mut out = BTreeSet::new();
     let lower = text.to_lowercase();
     // ASCII 词
@@ -1562,5 +1717,28 @@ mod tests {
                     .join("w2g3.duckdb")
             )
         );
+    }
+
+    #[test]
+    fn kw_boundary_blocks_substring_collisions() {
+        // 008-15 抽检实证：sysinst 命中 sysinstall、rump 命中 Trumpet 属误路由
+        assert!(!kw_hit("misc/535 sysinstall 会移除默认路由", "sysinst"));
+        assert!(!kw_hit("拨入系统跑 trumpet 正常", "rump"));
+        assert!(kw_hit("sysinst 交互式安装", "sysinst"));
+        assert!(kw_hit("rump kernel 的可移植组件", "rump"));
+        // 数字与标点算边界；CJK 词保持子串
+        assert!(kw_hit("minix3 的调度器", "minix"));
+        assert!(kw_hit("版权法的历史", "版权"));
+        assert!(kw_hit("4.4bsd-lite 发行", "4.4bsd"));
+    }
+
+    #[test]
+    fn kw_negatives_skip_boot_log_copyright() {
+        // 启动日志的“版权输出”不是 V72 法律实务
+        let boot = "启动停在 kernel entry 与版权输出之后";
+        assert!(kw_hit(boot, "版权"));
+        assert!(best_kw(boot, 72).0 < 0.8);
+        // 真正的版权法律文本仍命中
+        assert!(best_kw("版权法修订与侵权诉讼", 72).0 >= 0.8);
     }
 }
