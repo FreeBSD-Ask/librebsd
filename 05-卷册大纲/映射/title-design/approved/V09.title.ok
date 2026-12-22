@@ -1,6 +1,8 @@
 kind=title
 vol=V09
 title_count=120
-ledger_sha256=d1cdb89a4f8a38f58ff88b782794b8da4a7bffdb4eb27985d1f7d2593d677123
+ledger_sha256=a8a508129ddf97ef9dbe78be10add5c5e62d2a39fe08b7d9cf2b777910298160
 approved_by=ykla
-approved_at=2026-11-27
+approved_at=2026-12-16
+supersedes=d1cdb89a
+note=008-9 T311 V09 全卷 120 题落账（五候选择优，batch R1b0089V09）；status_pre008 存原 final；形态改写 5 处（B1 动词起首×4、F2 专名源数×1）；C8d 的题 115/120＝95.8% 披露待专项；单评口径 008-9
