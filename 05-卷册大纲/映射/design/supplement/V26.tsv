@@ -97,3 +97,8 @@ V26.2.3.3	corpus_gap	22305	CL-RM-058776	usenet_mail	primary	ROW_MINE	w2g17-fill-
 V26.2.3.1	corpus_gap	126045	CL-RM-011916	usenet_mail	primary	ROW_MINE	w2g17-fill-b010	supplemented	扩写块（保留）：usenet_mail.messages.126045（L4 Tucker V7/ULTRIX11）；2026-12-23 008-17 严格填充 b010
 V26.2.3.1	corpus_gap	104068	CL-RM-080410	usenet_mail	primary	ROW_MINE	w2g17-fill-b010	supplemented	复用块：usenet_mail.messages.104068（L4 Hantman 1986 VAX 785 uba 引导失败）；2026-12-23 008-17 严格填充 b010
 V26.2.3.1	corpus_gap	79733	CL-RM-052491	usenet_mail	primary	ROW_MINE	w2g17-fill-b010	supplemented	复用块：usenet_mail.messages.79733（L4 Barrett 1989 RISC 未对齐访问）；2026-12-23 008-17 严格填充 b010
+V26.2.2.1	corpus_gap	15268	CL-RM-026194	usenet_mail	primary	ROW_MINE	w2g17-fill-b011	supplemented	扩写块（保留）：usenet_mail.messages.15268（L4 SunOS 4.0.1 修复清单）；2026-12-23 008-17 严格填充 b011
+V26.2.2.1	corpus_gap	22501	CL-RM-058833	usenet_mail	primary	ROW_MINE	w2g17-fill-b011	supplemented	扩写块（保留）：usenet_mail.messages.22501（L4 SunOS 4.0 缓存模型）；2026-12-23 008-17 严格填充 b011
+V26.2.2.1	corpus_gap	15732	CL-RM-026827	usenet_mail	primary	ROW_MINE	w2g17-fill-b011	supplemented	扩写块（保留）：usenet_mail.messages.15732（L4 Davison 4.0.2 beta）；2026-12-23 008-17 严格填充 b011
+V26.2.2.1	corpus_gap	15950	CL-RM-026863	usenet_mail	primary	ROW_MINE	w2g17-fill-b011	supplemented	扩写块（保留）：usenet_mail.messages.15950（L4 Harris select 语义变更）；2026-12-23 008-17 严格填充 b011
+V26.2.2.1	corpus_gap	19431	CL-RM-056704	usenet_mail	primary	ROW_MINE	w2g17-fill-b011	supplemented	扩写块（保留）：usenet_mail.messages.19431（L4 mmap 返回改指针）；2026-12-23 008-17 严格填充 b011
