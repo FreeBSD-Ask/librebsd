@@ -8,3 +8,7 @@
 
 > OPTIONS
   globally tune the behaviour of the packet filtering engine.
+
+> The pf.conf file format first appeared in OpenBSD 3.0.
+
+> An anchor is a container that can hold rules, address tables, and other anchors.

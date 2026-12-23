@@ -1,6 +1,8 @@
 kind=title
 vol=V70
 title_count=171
-ledger_sha256=07419d557b2b442f7c8ccdd5721fd28d6d5c41fa7ebc073f2ee6ef626a96fca9
+ledger_sha256=9d5ef8cadbbc9849dd9651592175f5ddb2d9e6c55d86f6497e20ce32f7c756ed
 approved_by=ykla
-approved_at=2026-11-04
+approved_at=2026-12-17
+supersedes=07419d55
+note=008-9 T311 V70 全卷 171 题落账（五候选择优，batch R1b0089V70）；status_pre008 存原 final；形态改写 3 处（B2 日期起首 2、B3 转述动词 1）；单评口径 008-9

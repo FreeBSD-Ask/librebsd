@@ -1,6 +1,8 @@
 kind=title
 vol=V45
 title_count=434
-ledger_sha256=dc1c59ae1528dd545903e9974e6a487cc979c066d9be79f92fa8bcba8df83b72
+ledger_sha256=829925272f4f33bcbd9e89f1c86124ccbe60817ad49933bcb959b50dbf8ffe3c
 approved_by=ykla
-approved_at=2026-11-08
+approved_at=2026-12-17
+supersedes=69d12a6f
+note=008-9 T311 V45 全卷 434 题落账（五候选择优，batch R1b0089V45）；status_pre008 存原 final；形态改写 43 处（B2 日期起首 20、B3 1、C6 2、C7 2、C8a 1、C8b 五簇）；3 处原选中候选含 U+FFFD，回退干净候选 2；单评口径 008-9

@@ -1,7 +1,8 @@
 kind=title
 vol=V19
 title_count=150
-ledger_sha256=6ce1853867b110d22d94a3860b45c5e3258cddd0be3f55278063e16a98ba4443
+ledger_sha256=2f74e3bba39d95d711c839080c8a2a4e2b7b3ad76daff7a992a5415ec9cea548
 approved_by=ykla
-approved_at=2026-11-28
-note=第 3 章改题更正（retitle-V19-c3 两条事实更正：3.1.1 组建年、3.4.1 Novell 55% 控股）重签；ykla 2026-11-19 v4.1 拟定面免批授权；supersedes 91fc378293c6；G9 全责线 2026-11-27
+approved_at=2026-12-17
+supersedes=47bd3768
+note=008-9 T311 V19 全卷 150 题落账（五候选择优，batch R1b0089V19）；status_pre008 存原 final；形态改写 34 处（B2 日期起首 16、B3 转述动词 2、C8b 五簇、B6 长度 1）；4.2.2 原选中候选含 U+FFFD，回退干净候选 2；单评口径 008-9

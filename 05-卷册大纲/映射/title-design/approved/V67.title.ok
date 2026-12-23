@@ -1,7 +1,8 @@
 kind=title
 vol=V67
 title_count=300
-ledger_sha256=e729bd4765d0789a204984092562590ad64e084caa00a504f2b3fc6f3a9d45a3
+ledger_sha256=c92de623b60a250141e9a5aac58ce97a07b4b3d58d306def20d7dfc656703eca
 approved_by=ykla
-approved_at=2026-11-04
-note=J1 连接号统一一字线（ykla 2026-11-14 裁定）：台账仅连接号形变，ledger_sha256 随之重算，审批内容未变；重算校验为逐行去连接号后等同（2026-11-15）
+approved_at=2026-12-17
+supersedes=e729bd47
+note=008-9 T311 V67 全卷 300 题落账（五候选择优，batch R1b0089V67）；status_pre008 存原 final；形态改写 34 处（B2 日期起首 26、B6 长度 1、C8b 六簇）；单评口径 008-9

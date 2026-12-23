@@ -242,7 +242,37 @@ fn surname(a: &str) -> String {
     if let Some(pos) = a.find(',') {
         return a[..pos].trim().to_string();
     }
-    a.split_whitespace().last().unwrap_or("").to_string()
+    // 机构名不是人名：末词为机构后缀时整体保留，避免「The FreeBSD Project」与
+    // 「The OpenBSD Project」都归一成 project 而误判三元组重合（2026-12-14）。
+    const ORG_SUFFIX: &[&str] = &[
+        "project",
+        "foundation",
+        "team",
+        "group",
+        "labs",
+        "lab",
+        "inc",
+        "corp",
+        "corporation",
+        "company",
+        "institute",
+        "university",
+        "committee",
+        "consortium",
+        "association",
+        "society",
+        "office",
+        "ltd",
+        "llc",
+        "gmbh",
+    ];
+    let words: Vec<&str> = a.split_whitespace().collect();
+    if let Some(last) = words.last() {
+        if ORG_SUFFIX.contains(&last.trim_end_matches('.')) {
+            return a;
+        }
+    }
+    words.last().copied().unwrap_or("").to_string()
 }
 
 // Python repr() 近似：字符串以单引号包裹（用于与 Python 消息逐字对齐）。
@@ -1312,10 +1342,14 @@ fn check_d4(
                 // source_url 是弱键：同一集合页／发行页下常有多篇不同文献。
                 // 仅当与共享 URL 的对方也共享 sha256 或三元组（即确属同一作品）才判 FAIL，
                 // 否则只 WARN 待人工判读。避免「已登记的强重复对」连坐无关的 URL 共享。
-                let any_strong = others.iter().any(|o| {
-                    by_hash.get(&sha).map(|v| v.contains(o)).unwrap_or(false)
-                        || by_tri.get(&tri_key).map(|v| v.contains(o)).unwrap_or(false)
-                });
+                // 只看**未登记**的对方：已登记的强重复对不应连坐无关的 URL 共享。
+                let any_strong = others
+                    .iter()
+                    .filter(|o| !pairs.contains(&(rid.clone(), (*o).clone())))
+                    .any(|o| {
+                        by_hash.get(&sha).map(|v| v.contains(o)).unwrap_or(false)
+                            || by_tri.get(&tri_key).map(|v| v.contains(o)).unwrap_or(false)
+                    });
                 if !any_strong {
                     add(
                         "D4",
