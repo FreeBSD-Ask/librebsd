@@ -91,3 +91,6 @@ V26.2.3.4	corpus_gap	79392	CL-RM-043895	usenet_mail	primary	ROW_MINE	w2g17-fill-
 V26.2.3.4	corpus_gap	79540	CL-RM-052298	usenet_mail	primary	ROW_MINE	w2g17-fill-b007	supplemented	复用块：usenet_mail.messages.79540（L4 Smith 1989 苦等 3.1 补丁带）；2026-12-23 008-17 严格填充 b007
 V26.2.3.2	corpus_gap	84080	CL-RM-059966	usenet_mail	primary	ROW_MINE	w2g17-fill-b008	supplemented	扩写块（保留）：usenet_mail.messages.84080（L4 Treese sh/sh5 并置）；2026-12-23 008-17 严格填充 b008
 V26.2.3.2	corpus_gap	79949	CL-RM-057022	usenet_mail	primary	ROW_MINE	w2g17-fill-b008	supplemented	复用块：usenet_mail.messages.79949（L4 Robbins 1989 二进制兼容）；2026-12-23 008-17 严格填充 b008
+V26.2.3.3	corpus_gap	8377	CL-RM-013059	usenet_mail	primary	ROW_MINE	w2g17-fill-b009	supplemented	扩写块（保留）：usenet_mail.messages.8377（L1 DEUNA 并置，存疑）；2026-12-23 008-17 严格填充 b009
+V26.2.3.3	corpus_gap	86981	CL-RM-013861	usenet_mail	primary	ROW_MINE	w2g17-fill-b009	supplemented	扩写块（保留）：usenet_mail.messages.86981（L4 DECnet 问卷）；2026-12-23 008-17 严格填充 b009
+V26.2.3.3	corpus_gap	22305	CL-RM-058776	usenet_mail	primary	ROW_MINE	w2g17-fill-b009	supplemented	复用块：usenet_mail.messages.22305（L4 Butcher 1990 NFS 八组上限）；2026-12-23 008-17 严格填充 b009
