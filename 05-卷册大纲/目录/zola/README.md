@@ -101,11 +101,33 @@ sh build.sh
 不在每次卷树提交时部署：全书 19 363 页、产物约 588 MB，逐次提交会连续触发全量重建与
 重复上传。目录结构变动时立即部署，正文改动由每日定时任务收口；需要即时发布时手动触发。
 
-流程：检出书稿与主题仓库 → 安装 Zola 0.23.6 → 构建 `dbtool` → 运行主题
-`scripts/install-pagefind.sh` 安装扩展版 Pagefind → `dbtool build-zola` 生成站点 →
-`sh build.sh` → 上传 `public/` → 部署 GitHub Pages。
+流程：检出书稿 → 检出主题（固定到 `v1.0.3` 提交 SHA，见下节） → 安装 Zola 0.23.6 →
+构建 `dbtool` → 运行主题 `scripts/install-pagefind.sh` 安装扩展版 Pagefind →
+`dbtool build-zola` 生成站点 → `sh build.sh` → 上传 `public/` → 部署 GitHub Pages。
 `base_url` 取 `configure-pages` 的输出并归一化为 HTTPS；缺失时回退到
 `https://docs.bsdcn.org/librebsd`。工作流内所有第三方 action 按 40 位提交 SHA 钉定。
+
+## 主题版本固定 {#theme-pin}
+
+部署工作流检出主题仓库时固定到 `v1.0.3` 的完整提交 SHA
+`ec4d4e828b70b2b91a85d5f1263b90237e647201`，不使用可移动的 `main` 分支：
+标签（`v1`、`v1.x.y`）在服务端可以被移动，只有提交 SHA 与执行的渲染文件一一对应，
+可避免分支移动或误推带来的渲染漂移与供应链风险。标签只用于解析提交，核对后仍写 40 位 SHA。
+
+升级主题时：
+
+1. 阅读主题仓库的 CHANGELOG 与 GitHub Release，选定目标版本 `vX.Y.Z`。
+2. 解析并核对发布标签对应的提交 SHA（`commits/<ref>` 对轻量标签与附注标签都适用）：
+
+   ```sh
+   gh api repos/FreeBSD-Ask/zola-vitepress-theme/commits/v1.0.3 --jq .sha
+   # ec4d4e828b70b2b91a85d5f1263b90237e647201
+   ```
+
+   把 `v1.0.3` 换成目标版本，确认输出与主题仓库 Tags 页面一致；也可以用
+   `git ls-remote https://github.com/FreeBSD-Ask/zola-vitepress-theme.git refs/tags/<版本>` 复核。
+3. 修改 `.github/workflows/deploy-zola-pages.yml` 的 `ref:` 与行尾版本注释，同步更新本文件
+   与 ADR-0030 中的 SHA，提交后用 `workflow_dispatch` 手动运行一次部署工作流确认通过。
 
 ## 站点约定
 
@@ -124,8 +146,8 @@ sh build.sh
 - 规模：75 卷、539 章、3 918 节、19 363 小节，与 `outline.txt` 全量对齐，零差异。
 - 构建：Zola 生成 19 363 页与 614 个 section，约 15.6 s；Pagefind 索引约 17.8 s。
 - 浏览器验证：首页、卷页、章页、小节页、搜索、暗色模式、移动端抽屉与横向溢出检查全部通过。
-- 主题兼容：以 zola-vitepress-theme `main`（`git archive` 导出的干净副本）构建通过，
-  `zola check` 与站内链接由构建期解析保障。
+- 主题兼容：以 zola-vitepress-theme `main`（`git archive` 导出的干净副本；2026-12-23 起
+  部署固定到 `v1.0.3` 提交 `ec4d4e82…`）构建通过，`zola check` 与站内链接由构建期解析保障。
 - 线上：2026-12-09 部署到 `https://docs.bsdcn.org/librebsd/` 成功，首页、卷页、章页、
   小节页、`feed.rss` 与 Pagefind 索引均返回 200；站点经 Cloudflare 前置，自动化浏览器
   访问会被挑战页阻断，线上以状态码与产物哈希核对，交互行为用本机构建验证。
