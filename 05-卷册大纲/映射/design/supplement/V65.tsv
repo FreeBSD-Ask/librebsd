@@ -11,3 +11,4 @@ V65.1.10.1	corpus_gap	12640	CL-RM-502861	official_doc	primary	D2	w2g19-b041	supp
 V65.1.10.3	corpus_gap	11600	CL-RM-502863	official_doc	primary	D2	w2g19-b042	supplemented	联网核证：NetBSD Foundation Bylaws §3.1（会员资格向签协议开发者开放、协议由授权会员提交）＋不活跃终止须书面通知与答复期＋名誉会员档；论证两层并行（项目层／法人层）＋互为条件＋程序各异
 V65.1.10.4	corpus_gap	2097	CL-RM-502864	official_doc	primary	D2	w2g19-b043	supplemented	复用 ref2097：ASF 会员依基金会功绩提名选举、法律上为股东、有权选董事/提名会员；论证会员与提交者两套身份错位（要件/权限/范围三不同）＋三模式比较（NetBSD 延伸／ASF 独立／FreeBSD 绑定）
 V65.1.11.2	corpus_gap	11583	CL-RM-502865	official_doc	primary	D2	w2g19-b044	supplemented	复用 ref11583：core 独占授权＋repository-specific 委托（知会为条件）；论证项目边界双重标定（代码树领域＋授权者身份）＋三判准＋权限矩阵（人与仓库交叉）
+V65.1.11.4	corpus_gap	12641	CL-RM-502866	official_doc	primary	D2	w2g19-b045	supplemented	2026-12-24 新建：FreeBSD Release Engineering（Code-Freeze Status：frozen 分支提交须经联系方批准）＋Committers Guide（main/stable open、releng frozen）；论证分支权限＝状态＋主体＋时点三要件＋安全线与发布线分工
