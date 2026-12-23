@@ -89,3 +89,5 @@ V26.2.3.4	corpus_gap	11388	CL-RM-499032	web_archive	primary	DOC_MINE	w2g17-fill-
 V26.2.3.4	corpus_gap	124285	CL-RM-011619	usenet_mail	primary	ROW_MINE	w2g17-fill-b007	supplemented	扩写块（保留）：usenet_mail.messages.124285（L4 Joe Yao DEC 口径）；2026-12-23 008-17 严格填充 b007
 V26.2.3.4	corpus_gap	79392	CL-RM-043895	usenet_mail	primary	ROW_MINE	w2g17-fill-b007	supplemented	复用块：usenet_mail.messages.79392（L4 Rouch 1989 DEC 承认缺陷寄补丁带）；2026-12-23 008-17 严格填充 b007
 V26.2.3.4	corpus_gap	79540	CL-RM-052298	usenet_mail	primary	ROW_MINE	w2g17-fill-b007	supplemented	复用块：usenet_mail.messages.79540（L4 Smith 1989 苦等 3.1 补丁带）；2026-12-23 008-17 严格填充 b007
+V26.2.3.2	corpus_gap	84080	CL-RM-059966	usenet_mail	primary	ROW_MINE	w2g17-fill-b008	supplemented	扩写块（保留）：usenet_mail.messages.84080（L4 Treese sh/sh5 并置）；2026-12-23 008-17 严格填充 b008
+V26.2.3.2	corpus_gap	79949	CL-RM-057022	usenet_mail	primary	ROW_MINE	w2g17-fill-b008	supplemented	复用块：usenet_mail.messages.79949（L4 Robbins 1989 二进制兼容）；2026-12-23 008-17 严格填充 b008
