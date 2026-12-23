@@ -160,3 +160,4 @@ V35.3.1.5	corpus_gap	11528	CL-RM-502783	official_doc	primary	D2	w2g19-b026	suppl
 V35.3.1.6	corpus_gap	11528	CL-RM-502784	official_doc	primary	D2	w2g19-b027	supplemented	联网新建：Open Group FAQ Q7（商标与代码流分离）＋Q0（商标/规范权归 Open Group、代码/实现售 SCO）；据此给出软件概念分界判定规则三则：溯源、建成时刻、证据
 V35.3.2.5	corpus_gap	10878	CL-RM-502787	official_doc	primary	D2	w2g19-b028	supplemented	联网核证：Vim About（vi 径称 de-facto Unix editor，BSD 出身不在句内）＋4.4BSD ex(1)（Ex 为 edit/ex/vi 家族之根）；论证传播成本近常数、纠正成本随复制链线性增长
 V35.3.6.4	corpus_gap	2512	CL-RM-502789	academic_work	primary	D2	w2g19-b029	supplemented	库内全文核证：ISC BIND 史（原写于柏克莱研究生项目、DARPA 资助、ISC 仅 provide a home）＋4.4BSD sendmail(8) HISTORY（appeared in 4.2BSD）；四类形态（维护方替代／发行代号替代／时段截断／规范替代）＋共同机制（节点可检索性胜出）＋历时迁移
+V35.3.7.3	corpus_gap	10948	CL-RM-502791	official_doc	primary	D2	w2g19-b030	supplemented	联网逐字核证：OpenSSH 官网（OpenBSD 项目开发者开发、BSD 式许可）＋bash 官方页（GNU Project 的 Bourne Again SHell）；论证镜像结构（机制同承载面替代出处、载体异致方向相反）与成对甄别
