@@ -120,3 +120,15 @@ V26.2.4.4	corpus_gap	127134	CL-RM-015775	usenet_mail	primary	ROW_MINE	w2g17-fill
 V26.2.4.4	corpus_gap	156088b	CL-RM-025349	usenet_mail	primary	ROW_MINE	w2g17-fill-b012	supplemented	复用块：usenet_mail.messages.156088b（L4 Southworth ptx 之名标示系统五基线）；2026-12-23 b012
 V26.2.4.5	corpus_gap	98237	CL-RM-074688	usenet_mail	primary	ROW_MINE	w2g17-fill-b012	supplemented	复用块：usenet_mail.messages.98237（L4 Johnston 1985-07-23 Sequent SMP 架构讲座转述）；2026-12-23 b012（cjk 1206）
 V26.2.4.5	corpus_gap	107975	CL-RM-082311	usenet_mail	primary	ROW_MINE	w2g17-fill-b012	supplemented	复用块：usenet_mail.messages.107975（L4 Rosen 1988-05-07 六处理器机器不可杀进程）；2026-12-23 b012
+V26.2.7.1	corpus_gap	83849	CL-RM-059922	usenet_mail	primary	ROW_MINE	w2g17-fill-b013	supplemented	复用块：usenet_mail.messages.83849（L3 Morse 1991-02-15 转述 DEC 弃 BSD 改 OSF/1（cjk 1292））；2026-12-24 008-17 严格填充 b013
+V26.2.7.1	corpus_gap	83937	CL-RM-059934	usenet_mail	primary	ROW_MINE	w2g17-fill-b013	supplemented	复用块：usenet_mail.messages.83937（L3 Meyer 1991-02-20 转述 DEC 资源转向 OSF/1）；2026-12-24 008-17 严格填充 b013
+V26.2.7.1	corpus_gap	83851	CL-RM-059923	usenet_mail	primary	ROW_MINE	w2g17-fill-b013	supplemented	复用块：usenet_mail.messages.83851（L4 Avolio 1991-02-21 DEC 官方更正 dropping support 措辞）；2026-12-24 008-17 严格填充 b013
+V26.2.7.2	corpus_gap	83575	CL-RM-059565	usenet_mail	primary	ROW_MINE	w2g17-fill-b013	supplemented	复用块：usenet_mail.messages.83575（L4 Kittredge 1991-01-12 转发 DEC OSF/1 开发套件公告（cjk 1287））；2026-12-24 008-17 严格填充 b013
+V26.2.7.2	corpus_gap	84000	CL-RM-059950	usenet_mail	primary	ROW_MINE	w2g17-fill-b013	supplemented	复用块：usenet_mail.messages.84000（L4 Haxby 1991-02-22 OSF/1 与 Mach 3 的许可层次）；2026-12-24 008-17 严格填充 b013
+V26.2.7.3	corpus_gap	139559	CL-RM-040662	usenet_mail	primary	ROW_MINE	w2g17-fill-b013	supplemented	复用块：usenet_mail.messages.139559（L4 Dunn 1991-02-06 纠 Mach 2.5 非微内核、BSD 4.4 未完成（cjk 1219））；2026-12-24 008-17 严格填充 b013
+V26.2.7.3	corpus_gap	139565	CL-RM-040668	usenet_mail	primary	ROW_MINE	w2g17-fill-b013	supplemented	复用块：usenet_mail.messages.139565（L4 Patience 1991-02-07 只用 2.5 微内核部分、与 Reno 双向共享）；2026-12-24 008-17 严格填充 b013
+V26.2.7.3	corpus_gap	156924	CL-RM-028649	usenet_mail	primary	ROW_MINE	w2g17-fill-b013	supplemented	复用块：usenet_mail.messages.156924（L3 Patience 1994-08-29 自陈用 OSF/1 故可同时支持两种 ps 写法）；2026-12-24 008-17 严格填充 b013
+V26.2.7.4	corpus_gap	13910	CL-RM-012480	usenet_mail	primary	ROW_MINE	w2g17-fill-b013	supplemented	复用块：usenet_mail.messages.13910（L4 Patience 1991-02-05 1.0 于 1990-12-07 发布、多方贡献（cjk 1202））；2026-12-24 008-17 严格填充 b013
+V26.2.7.4	corpus_gap	13880	CL-RM-012467	usenet_mail	primary	ROW_MINE	w2g17-fill-b013	supplemented	复用块：usenet_mail.messages.13880（L4 Dunn 纠 OSF/1 谱系讹传：Mach 2.5 非微内核、所融乃 Reno）；2026-12-24 008-17 严格填充 b013
+V26.2.7.5	corpus_gap	46628	CL-RM-012554	usenet_mail	primary	ROW_MINE	w2g17-fill-b013	supplemented	复用块：usenet_mail.messages.46628（L4 OSF 1991-01-08 技术研讨会通知（官方材料只到培训层面）（cjk 1233））；2026-12-24 008-17 严格填充 b013
+V26.2.7.5	corpus_gap	139576	CL-RM-040679	usenet_mail	primary	ROW_MINE	w2g17-fill-b013	supplemented	复用块：usenet_mail.messages.139576（L4 Allen 1991-02-14 文档无须源码许可、快印本可购）（cjk 1300）；2026-12-24 008-17 严格填充 b013
