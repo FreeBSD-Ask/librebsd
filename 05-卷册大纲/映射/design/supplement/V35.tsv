@@ -164,3 +164,4 @@ V35.3.7.3	corpus_gap	10948	CL-RM-502791	official_doc	primary	D2	w2g19-b030	suppl
 V35.3.7.6	corpus_gap	12167	CL-RM-502798	official_doc	primary	D2	w2g19-b031	supplemented	联网核证：Stallman《Linux and the GNU System》（GNU 常被称 Linux，自述 peculiar turn of events）＋git-blame 文档（行级作者取证）；误归三型（惯性／误引／讹传）＋判据＋识别顺序＋与镜像结构的维度关系＋时间维度
 V35.3.9.4	corpus_gap	10882	CL-RM-502806	official_doc	primary	D2	w2g19-b032	supplemented	联网核证：Linux man-pages ssh(1) AUTHOR 段（OpenSSH 派生 Tatu Ylonen ssh 1.2.12、六位作者）＋Apple XNU README（BSD 层基于 FreeBSD／OpenBSD）；论证省略位置沿层级递减＋手法三型（直接省略／降格／归因转移）＋断崖计量
 V35.3.9.6	corpus_gap	10881	CL-RM-502808	official_doc	primary	D2	w2g19-b033	supplemented	联网核证：XNU README（BSD 层基于 FreeBSD／OpenBSD）＋bionic README（维护者总览）；论证外推三界（载体／层级／时间）＋同类型三判准＋未计量声明
+V35.3.11.6	corpus_gap	10862	CL-RM-502811	official_doc	primary	D2	w2g19-b034	supplemented	联网核证：The Open Group UNIX Certification Program（UNIX 注册商标）＋FreeBSD Handbook（自述记诉讼）；论证全卷证据边界三界（类型／等级／时间）＋可核判据＋与 3.9.6 适用范围互补
