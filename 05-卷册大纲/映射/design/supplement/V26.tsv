@@ -111,3 +111,12 @@ V26.2.2.4	corpus_gap	121473	CL-RM-088489	usenet_mail	primary	ROW_MINE	w2g17-fill
 V26.2.2.4	corpus_gap	20038	CL-RM-057139	usenet_mail	primary	ROW_MINE	w2g17-fill-b011	supplemented	复用块：usenet_mail.messages.20038（L4 Harris 1989-09-28 S5 共享内存 4.x 不再锁页）；2026-12-23 008-17 严格填充 b011
 V26.2.2.5	corpus_gap	176172	CL-RM-038948	usenet_mail	primary	ROW_MINE	w2g17-fill-b011	supplemented	复用块：usenet_mail.messages.176172（L4 Eggert 1999-01-01 SunOS 4.1.4 cc 仍流行）；2026-12-23 008-17 严格填充 b011（cjk 1206）
 V26.2.2.5	corpus_gap	1374622	CL-RM-072998	freebsd-isp	primary	ROW_MINE	w2g17-fill-b011	supplemented	复用块：freebsd-isp.messages.1374622（L4 Emerson 1996-02-25 拟 SunOS 4.1.4 迁 FreeBSD）；2026-12-23 008-17 严格填充 b011
+V26.2.4.1	corpus_gap	43915b	CL-RM-012871	usenet_mail	primary	ROW_MINE	w2g17-fill-b012	supplemented	复用块：usenet_mail.messages.43915b（L4 Roberts 1990-12-04 ofiles 移植与 DYNIX inpcb）；2026-12-23 b012（cjk 1286）
+V26.2.4.2	corpus_gap	106101	CL-RM-081397	usenet_mail	primary	ROW_MINE	w2g17-fill-b012	supplemented	复用块：usenet_mail.messages.106101（L4 Beck 1988-03-08 Dynix mmap 按页映射）；2026-12-23 b012（cjk 1264）
+V26.2.4.2	corpus_gap	115691	CL-RM-086121	usenet_mail	primary	ROW_MINE	w2g17-fill-b012	supplemented	复用块：usenet_mail.messages.115691（L4 Beck 1989-05-18 vfork 链与负载均值）；2026-12-23 b012
+V26.2.4.3	corpus_gap	156088	CL-RM-025349	usenet_mail	primary	ROW_MINE	w2g17-fill-b012	supplemented	复用块：usenet_mail.messages.156088（L4 Southworth 1994-12-03 ptx 2.1 兼容头）；2026-12-23 b012（cjk 1254）
+V26.2.4.3	corpus_gap	76180	CL-RM-012675	usenet_mail	primary	ROW_MINE	w2g17-fill-b012	supplemented	复用块：usenet_mail.messages.76180（L3 Burns 1990-09-05 ATT universe 残废）；2026-12-23 b012
+V26.2.4.4	corpus_gap	127134	CL-RM-015775	usenet_mail	primary	ROW_MINE	w2g17-fill-b012	supplemented	复用块：usenet_mail.messages.127134（L2 Cook 1991-07-31 DYNIX 手册自标 4.2BSD 衍生）；2026-12-23 b012（cjk 1238）
+V26.2.4.4	corpus_gap	156088b	CL-RM-025349	usenet_mail	primary	ROW_MINE	w2g17-fill-b012	supplemented	复用块：usenet_mail.messages.156088b（L4 Southworth ptx 之名标示系统五基线）；2026-12-23 b012
+V26.2.4.5	corpus_gap	98237	CL-RM-074688	usenet_mail	primary	ROW_MINE	w2g17-fill-b012	supplemented	复用块：usenet_mail.messages.98237（L4 Johnston 1985-07-23 Sequent SMP 架构讲座转述）；2026-12-23 b012（cjk 1206）
+V26.2.4.5	corpus_gap	107975	CL-RM-082311	usenet_mail	primary	ROW_MINE	w2g17-fill-b012	supplemented	复用块：usenet_mail.messages.107975（L4 Rosen 1988-05-07 六处理器机器不可杀进程）；2026-12-23 b012
