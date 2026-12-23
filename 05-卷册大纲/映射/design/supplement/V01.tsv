@@ -212,3 +212,19 @@ V01.4.6.5	corpus_gap	11286	CL-RM-498686	official_doc	primary	D2	supp-V01-b044	su
 V01.4.6.5	corpus_gap	11287	CL-RM-498687	official_doc	primary	D2	supp-V01-b044	supplemented	CHM MS-DOS 新闻稿（1.1 装入 12K，D2 L2）；2 块 2 源（D2＋D2）
 V01.4.6.6	corpus_gap	11300	CL-RM-498688	academic_work	secondary_authoritative	D2	supp-V01-b044	supplemented	Tanenbaum（每一新物种重走祖先历程，D2 L2 新建 ref）；2 块 2 源（D2＋D2）
 V01.4.6.6	corpus_gap	11286	CL-RM-498689	official_doc	primary	D2	supp-V01-b044	supplemented	CHM MS-DOS 博客（IBM 委托微软供 PC DOS，D2 L2）；2 块 2 源（D2＋D2）
+V01.9.3.1	corpus_gap	3566	CL-RM-502638	academic_work	primary	D1	w2g1-b001	supplemented	Ritchie & Thompson 1974 CACM（管道机制，D1 L4）；2 块 2 源（D1 L4＋D1 L2）
+V01.9.3.1	corpus_gap	878	CL-RM-502639	academic_work		D1	w2g1-b001	supplemented	Ritchie 1984 回顾（管道归因，D1 L2）；2 块 2 源（D1 L4＋D1 L2）
+V01.9.4.1	corpus_gap	3566	CL-RM-502640	academic_work	primary	D1	w2g1-b001	supplemented	Ritchie & Thompson 1974 CACM（C 重写，D1 L4）；2 块 2 源（D1 L4＋D1 L2）
+V01.9.4.1	corpus_gap	878	CL-RM-502641	academic_work		D1	w2g1-b001	supplemented	Ritchie 1984 回顾（分水岭评价，D1 L2）；2 块 2 源（D1 L4＋D1 L2）
+V01.5.1.4	corpus_gap	10022	CL-RM-502767	academic_work	secondary_authoritative	D1	w2g1-b002	supplemented	T318 严格填充 w2g1-b002；10022#376（L2）；2 块 2 源
+V01.5.1.4	corpus_gap	10022	CL-RM-502768	academic_work	secondary_authoritative	D1	w2g1-b002	supplemented	T318 严格填充 w2g1-b002；10022#390（L2）；2 块 2 源
+V01.5.1.5	corpus_gap	2614	CL-RM-502769	official_doc	primary	D1	w2g1-b002	supplemented	T318 严格填充 w2g1-b002；2614#6（L4）；2 块 2 源
+V01.5.1.5	corpus_gap	10018	CL-RM-502770	academic_work		D1	w2g1-b002	supplemented	T318 严格填充 w2g1-b002；10018#34（L2）；2 块 2 源
+V01.9.1.2	corpus_gap	3566	CL-RM-502771	academic_work	primary	D1	w2g1-b002	supplemented	T318 严格填充 w2g1-b002；3566#13（L4）；2 块 2 源
+V01.9.1.2	corpus_gap	878	CL-RM-502772	academic_work		D1	w2g1-b002	supplemented	T318 严格填充 w2g1-b002；878#21（L2）；2 块 2 源
+V01.9.5.1	corpus_gap	810	CL-RM-502773	academic_work		D1	w2g1-b002	supplemented	T318 严格填充 w2g1-b002；810#286（L2）；2 块 2 源
+V01.9.5.1	corpus_gap	810	CL-RM-502774	academic_work		D1	w2g1-b002	supplemented	T318 严格填充 w2g1-b002；810#290（L2）；2 块 2 源
+V01.9.6.1	corpus_gap	810	CL-RM-502775	academic_work		D1	w2g1-b002	supplemented	T318 严格填充 w2g1-b002；810#318（L2）；2 块 2 源
+V01.9.6.1	corpus_gap	810	CL-RM-502776	academic_work		D1	w2g1-b002	supplemented	T318 严格填充 w2g1-b002；810#550（L2）；2 块 2 源
+V01.5.1.1	corpus_gap	53	CL-RM-502777	academic_work		D1	w2g1-b003	supplemented	修复 b002 错挂 claim；Temin & Galambos（D1 L2）；2 块 2 源
+V01.5.1.1	corpus_gap	2614	CL-RM-502778	official_doc	primary	D1	w2g1-b003	supplemented	修复 b002 错挂 claim；1956 同意令原文（D1 L4）；2 块 2 源
