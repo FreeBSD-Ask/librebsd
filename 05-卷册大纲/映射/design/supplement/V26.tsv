@@ -85,3 +85,7 @@ V26.1.3.4	corpus_gap	1575	CL-RM-498970	academic_work	primary	DOC_MINE	w2g17-fill
 V26.1.3.4	corpus_gap	1553	CL-4-106	academic_work	primary	DOC_MINE	w2g17-fill-b006	supplemented	扩写块（保留）：ref1553（L4 FreeBSD 分叉）；2026-12-23 008-17 严格填充 b006
 V26.1.3.4	corpus_gap	127994	CL-RM-015823	usenet_mail	primary	ROW_MINE	w2g17-fill-b006	supplemented	复用块：usenet_mail.messages.127994（L4 Shapir 1988 tahoe 移植）；2026-12-23 008-17 严格填充 b006
 V26.1.3.4	corpus_gap	126925	CL-RM-015704	usenet_mail	primary	ROW_MINE	w2g17-fill-b006	supplemented	复用块：usenet_mail.messages.126925（L2 Greenman 1992 386BSD 补丁）；2026-12-23 008-17 严格填充 b006
+V26.2.3.4	corpus_gap	11388	CL-RM-499032	web_archive	primary	DOC_MINE	w2g17-fill-b007	supplemented	扩写块（保留）：ref11388（L3 Ultrix 4.5 SPD 网页存档）；2026-12-23 008-17 严格填充 b007
+V26.2.3.4	corpus_gap	124285	CL-RM-011619	usenet_mail	primary	ROW_MINE	w2g17-fill-b007	supplemented	扩写块（保留）：usenet_mail.messages.124285（L4 Joe Yao DEC 口径）；2026-12-23 008-17 严格填充 b007
+V26.2.3.4	corpus_gap	79392	CL-RM-043895	usenet_mail	primary	ROW_MINE	w2g17-fill-b007	supplemented	复用块：usenet_mail.messages.79392（L4 Rouch 1989 DEC 承认缺陷寄补丁带）；2026-12-23 008-17 严格填充 b007
+V26.2.3.4	corpus_gap	79540	CL-RM-052298	usenet_mail	primary	ROW_MINE	w2g17-fill-b007	supplemented	复用块：usenet_mail.messages.79540（L4 Smith 1989 苦等 3.1 补丁带）；2026-12-23 008-17 严格填充 b007
