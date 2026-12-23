@@ -102,3 +102,12 @@ V26.2.2.1	corpus_gap	22501	CL-RM-058833	usenet_mail	primary	ROW_MINE	w2g17-fill-
 V26.2.2.1	corpus_gap	15732	CL-RM-026827	usenet_mail	primary	ROW_MINE	w2g17-fill-b011	supplemented	扩写块（保留）：usenet_mail.messages.15732（L4 Davison 4.0.2 beta）；2026-12-23 008-17 严格填充 b011
 V26.2.2.1	corpus_gap	15950	CL-RM-026863	usenet_mail	primary	ROW_MINE	w2g17-fill-b011	supplemented	扩写块（保留）：usenet_mail.messages.15950（L4 Harris select 语义变更）；2026-12-23 008-17 严格填充 b011
 V26.2.2.1	corpus_gap	19431	CL-RM-056704	usenet_mail	primary	ROW_MINE	w2g17-fill-b011	supplemented	扩写块（保留）：usenet_mail.messages.19431（L4 mmap 返回改指针）；2026-12-23 008-17 严格填充 b011
+V26.2.2.2	corpus_gap	112410	CL-RM-084668	usenet_mail	primary	ROW_MINE	w2g17-fill-b011	supplemented	复用块：usenet_mail.messages.112410（L4 Torek 1988-12-15 BSD 无 VFS、4.4BSD 用 GVFS）；2026-12-23 008-17 严格填充 b011
+V26.2.2.2	corpus_gap	112369	CL-RM-084657	usenet_mail	primary	ROW_MINE	w2g17-fill-b011	supplemented	复用块：usenet_mail.messages.112369（L4 Harris 1988-12-14 S5R4 近 SunOS 4.0 vnodes）；2026-12-23 008-17 严格填充 b011
+V26.2.2.2	corpus_gap	16021	CL-RM-027706	usenet_mail	primary	ROW_MINE	w2g17-fill-b011	supplemented	复用块：usenet_mail.messages.16021（L3 Westerlund 1989-02-23 lofs 于 /etc/rc 失败因 PATH 未导出）；2026-12-23 008-17 严格填充 b011
+V26.2.2.3	corpus_gap	13034	CL-RM-012149	usenet_mail	primary	ROW_MINE	w2g17-fill-b011	supplemented	复用块：usenet_mail.messages.13034（L3 Quarterman 1988-04-15 转发 AT&T 稿：SVR4 纳 NFS/RPC/XDR）；2026-12-23 008-17 严格填充 b011
+V26.2.2.3	corpus_gap	4511	CL-RM-011987	usenet_mail	primary	ROW_MINE	w2g17-fill-b011	supplemented	复用块：usenet_mail.messages.4511（L3 Harris 1987-01-05 NFS 已移植 S5R3、S5R3 仅 Starlan）；2026-12-23 008-17 严格填充 b011
+V26.2.2.4	corpus_gap	121473	CL-RM-088489	usenet_mail	primary	ROW_MINE	w2g17-fill-b011	supplemented	复用块：usenet_mail.messages.121473（L4 Harris 1990-08-26 SunOS 混合 BSD 与 S5、4.x 从端 STREAMS）；2026-12-23 008-17 严格填充 b011（cjk 1234）
+V26.2.2.4	corpus_gap	20038	CL-RM-057139	usenet_mail	primary	ROW_MINE	w2g17-fill-b011	supplemented	复用块：usenet_mail.messages.20038（L4 Harris 1989-09-28 S5 共享内存 4.x 不再锁页）；2026-12-23 008-17 严格填充 b011
+V26.2.2.5	corpus_gap	176172	CL-RM-038948	usenet_mail	primary	ROW_MINE	w2g17-fill-b011	supplemented	复用块：usenet_mail.messages.176172（L4 Eggert 1999-01-01 SunOS 4.1.4 cc 仍流行）；2026-12-23 008-17 严格填充 b011（cjk 1206）
+V26.2.2.5	corpus_gap	1374622	CL-RM-072998	freebsd-isp	primary	ROW_MINE	w2g17-fill-b011	supplemented	复用块：freebsd-isp.messages.1374622（L4 Emerson 1996-02-25 拟 SunOS 4.1.4 迁 FreeBSD）；2026-12-23 008-17 严格填充 b011
