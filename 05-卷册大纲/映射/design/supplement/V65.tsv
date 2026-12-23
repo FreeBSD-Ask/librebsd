@@ -1,3 +1,5 @@
 subsection_id	kind	ref_id	claim_id	source_type	tier	block_type	batch	status	note
 V65.1.1.1	corpus_gap	10664	CL-RM-502829	official_doc	primary	D2	w2g19-b035	supplemented	联网核证：FreeBSD Committer's Guide（developer 集大于 committer 集、少数仅 PR 权限）＋NetBSD Developers（成员资格∧CVS 提交权合取）；提交者界定要件各项目不一
 V65.1.1.2	corpus_gap	12639	CL-RM-502851	official_doc	primary	D2	w2g19-b036	supplemented	2026-12-24 新建：FreeBSD Contributing to FreeBSD（贡献方式多样、年龄专长差异极大）；层级差异＝仓库写权限决定、与贡献量脱钩＋三问判定＋制度后果三＋限度三
+V65.1.1.4	corpus_gap	11412	CL-RM-502853	official_doc	primary	D2	w2g19-b038	supplemented	2026-12-24 新建：NetBSD core 定义（technical management）＋申请程序（member 决定 sponsor）；论证 NetBSD 双要件（成员资格∧提交权）、编制四类别（core/developer/port maintainer/contributor）、授予须组织程序
+V65.1.1.3	corpus_gap	12639	CL-RM-502852	official_doc	primary	D2	w2g19-b037	supplemented	复用 ref12639：FreeBSD 依赖 user base 贡献而生存、参与项目者多非程序员；论证用户为开发者来源第一位次＋三问判定＋制度含义三＋限度三
