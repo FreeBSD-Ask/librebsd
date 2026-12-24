@@ -10,3 +10,14 @@ V48.1.9.3	corpus_gap	11516	CL-RM-499978	official_doc	primary	D1	t307-g4-b088	cla
 V48.3.9.1	corpus_gap	11516	CL-RM-500318	official_doc	primary	D2	t307-g4-b128	claimed	ref11516#3
 V48.5.5.1	corpus_gap	11516	CL-RM-500331	official_doc	primary	D2	t307-g4-b129	claimed	ref11516#1
 V48.6.7.1	corpus_gap	11516	CL-RM-500356	official_doc	primary	D2	t307-g4-b130	claimed	ref11516#2
+V48.1.1.1	corpus_gap	2533265	CL-RM-502917	freebsd-hackers	primary	ROW_MINE	008-18-b001	supplemented	复用块：freebsd-hackers.messages.2533265（L4 Dillon 2000-10-26 VM pager 补丁三处改动）；2026-12-25 008-18 严格填充 b001
+V48.1.1.1	corpus_gap	2533265	CL-RM-502918	freebsd-hackers	primary	ROW_MINE	008-18-b001	supplemented	复用块：freebsd-hackers.messages.2533265（L4 Dillon 2000-10-26 MAP_NOSYNC 脏页致 syncer 冻结自测）；2026-12-25 008-18 严格填充 b001
+V48.1.1.2	corpus_gap	2533265	CL-RM-502917	freebsd-hackers	primary	ROW_MINE	008-18-b001	supplemented	复用块：freebsd-hackers.messages.2533265（L4 VM pager 补丁意图，减法式改造）；2026-12-25 008-18 严格填充 b001
+V48.1.1.2	corpus_gap	2533265	CL-RM-502918	freebsd-hackers	primary	ROW_MINE	008-18-b001	supplemented	复用块：freebsd-hackers.messages.2533265（L4 自测造场景、定路径、划边界）；2026-12-25 008-18 严格填充 b001
+V48.1.1.3	corpus_gap	1335351	CL-RM-502919	dragonfly_mail	primary	ROW_MINE	008-18-b001	supplemented	复用块：dragonfly_mail.messages.1335351（L4 Dillon 2003-07-18 MESI 首步落 VM Object 区间锁）；2026-12-25 008-18 严格填充 b001
+V48.1.1.3	corpus_gap	1335402	CL-RM-502920	dragonfly_mail	primary	ROW_MINE	008-18-b001	supplemented	复用块：dragonfly_mail.messages.1335402（L4 Dillon 2003-07-19 MESI 为 CRITICAL）；2026-12-25 008-18 严格填充 b001
+V48.1.1.3	corpus_gap	1360352	CL-RM-502921	dragonfly_mail	primary	ROW_MINE	008-18-b001	supplemented	复用块：dragonfly_mail.messages.1360352（L4 Dillon 2003-10-22 讲座接缓存一致性与 SSI）；2026-12-25 008-18 严格填充 b001
+V48.1.1.3	corpus_gap	1530011	CL-RM-502922	dragonfly_mail	primary	ROW_MINE	008-18-b001	supplemented	复用块：dragonfly_mail.messages.1530011（L4 Dillon 2006-09-03 改整内核接入集群）；2026-12-25 008-18 严格填充 b001
+V48.1.1.4	corpus_gap	1274472	CL-RM-500196	freebsd-hackers	primary	ROW_MINE	008-18-b001	supplemented	复用块：freebsd-hackers.messages.1274472（L4 分叉公告 5.x too heavily mutexed）；2026-12-25 008-18 严格填充 b001
+V48.1.1.4	corpus_gap	1335402	CL-RM-502920	dragonfly_mail	primary	ROW_MINE	008-18-b001	supplemented	复用块：dragonfly_mail.messages.1335402（L4 MESI 为 CRITICAL）；2026-12-25 008-18 严格填充 b001
+V48.1.1.4	corpus_gap	1530011	CL-RM-502922	dragonfly_mail	primary	ROW_MINE	008-18-b001	supplemented	复用块：dragonfly_mail.messages.1530011（L4 整内核单系统映像）；2026-12-25 008-18 严格填充 b001
