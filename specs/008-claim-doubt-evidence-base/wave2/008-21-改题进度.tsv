@@ -1,0 +1,76 @@
+vol	filled_scope	total	h1_drift	state	batches	pending_acceptance	last_acceptance	next_action	blocker	note
+V01	209	370	0	TR-EXCLUDED	1	1	—	仅作标准与对照	金标准参照卷，不纳入重拟（ykla 2026-12-23 裁定）	定稿 209（filled 208／closed 1）／skeleton 161；金标准参照卷
+V02	102	102	0	TR-ACCEPTED	2	0	V02 全卷（2026-12-23：保留 14／替换 88）	待 T312 全链落账（合并者单写）	—	定稿 102（filled 102／closed 0）／skeleton 0
+V03	90	90	0	TR-DRAFTING	1	0	—	第 1 章已成批（24 题），其余章续拟	—	定稿 90（filled 90／closed 0）／skeleton 0
+V04	60	168	0	TR-PENDING	0	0	—	待启动	—	定稿 60（filled 60／closed 0）／skeleton 108
+V05	120	160	0	TR-PENDING	0	0	—	待启动	—	定稿 120（filled 120／closed 0）／skeleton 40
+V06	50	70	0	TR-PENDING	0	0	—	待启动	—	定稿 50（filled 50／closed 0）／skeleton 20
+V07	270	270	1	TR-PENDING	0	0	—	待启动	—	定稿 270（filled 270／closed 0）／skeleton 0
+V08	340	340	0	TR-PENDING	0	0	—	待启动	—	定稿 340（filled 340／closed 0）／skeleton 0
+V09	66	120	61	TR-PENDING	0	0	—	待启动	—	定稿 66（filled 66／closed 0）／skeleton 54
+V10	280	280	0	TR-PENDING	0	0	—	待启动	—	定稿 280（filled 279／closed 1）／skeleton 0
+V11	204	204	0	TR-PENDING	0	0	—	待启动	—	定稿 204（filled 204／closed 0）／skeleton 0
+V12	234	234	0	TR-PENDING	0	0	—	待启动	—	定稿 234（filled 234／closed 0）／skeleton 0
+V13	35	258	0	TR-PENDING	0	0	—	待启动	—	定稿 35（filled 35／closed 0）／skeleton 223
+V14	303	306	3	TR-PENDING	0	0	—	待启动	—	定稿 303（filled 303／closed 0）／skeleton 3
+V15	109	114	106	TR-PENDING	0	0	—	待启动	—	定稿 109（filled 109／closed 0）／skeleton 5
+V16	240	240	0	TR-PENDING	0	0	—	待启动	—	定稿 240（filled 240／closed 0）／skeleton 0
+V17	59	60	0	TR-PENDING	0	0	—	待启动	—	定稿 59（filled 59／closed 0）／skeleton 1
+V18	215	608	180	TR-PENDING	0	0	—	待启动	—	定稿 215（filled 215／closed 0）／skeleton 393
+V19	94	150	84	TR-PENDING	0	0	—	待启动	—	定稿 94（filled 93／closed 1）／skeleton 56
+V20	112	114	0	TR-PENDING	0	0	—	待启动	—	定稿 112（filled 112／closed 0）／skeleton 2
+V21	114	114	0	TR-PENDING	0	0	—	待启动	—	定稿 114（filled 114／closed 0）／skeleton 0
+V22	150	150	0	TR-PENDING	0	0	—	待启动	—	定稿 150（filled 148／closed 2）／skeleton 0
+V23	77	77	0	TR-PENDING	0	0	—	待启动	—	定稿 77（filled 71／closed 6）／skeleton 0
+V24	76	76	0	TR-PENDING	0	0	—	待启动	—	定稿 76（filled 76／closed 0）／skeleton 0
+V25	57	57	0	TR-PENDING	0	0	—	待启动	—	定稿 57（filled 57／closed 0）／skeleton 0
+V26	90	90	1	TR-PENDING	0	0	—	待启动	—	定稿 90（filled 90／closed 0）／skeleton 0
+V27	162	235	60	TR-PENDING	0	0	—	待启动	—	定稿 162（filled 161／closed 1）／skeleton 73
+V28	9	135	9	TR-PENDING	0	0	—	待启动	—	定稿 9（filled 9／closed 0）／skeleton 126
+V29	7	275	6	TR-PENDING	0	0	—	待启动	—	定稿 7（filled 7／closed 0）／skeleton 268
+V30	37	208	0	TR-PENDING	0	0	—	待启动	—	定稿 37（filled 37／closed 0）／skeleton 171
+V31	204	204	129	TR-PENDING	0	0	—	待启动	—	定稿 204（filled 204／closed 0）／skeleton 0
+V32	150	150	0	TR-PENDING	0	0	—	待启动	—	定稿 150（filled 150／closed 0）／skeleton 0
+V33	90	90	0	TR-PENDING	0	0	—	待启动	—	定稿 90（filled 90／closed 0）／skeleton 0
+V34	90	90	0	TR-PENDING	0	0	—	待启动	—	定稿 90（filled 90／closed 0）／skeleton 0
+V35	156	156	0	TR-PENDING	0	0	—	待启动	—	定稿 156（filled 156／closed 0）／skeleton 0
+V36	472	531	0	TR-PENDING	0	0	—	待启动	—	定稿 472（filled 471／closed 1）／skeleton 59
+V37	443	795	0	TR-PENDING	0	0	—	待启动	—	定稿 443（filled 443／closed 0）／skeleton 352
+V38	85	198	0	TR-PENDING	0	0	—	待启动	—	定稿 85（filled 85／closed 0）／skeleton 113
+V39	87	441	0	TR-PENDING	0	0	—	待启动	—	定稿 87（filled 87／closed 0）／skeleton 354
+V40	155	468	154	TR-ACCEPTED	6	0	V40 全卷（2026-12-23：保留 129／替换 25；2026-12-24 c8-b006 追补 1 题）	待 T312 全链落账（含 H1 漂移 154 件）	—	定稿 155（filled 155／closed 0）／skeleton 313；8.1 节余 5 个 skeleton 待填充后追补
+V41	86	418	21	TR-PENDING	0	0	—	待启动	—	定稿 86（filled 86／closed 0）／skeleton 332
+V42	62	150	0	TR-PENDING	0	0	—	待启动	—	定稿 62（filled 62／closed 0）／skeleton 88
+V43	70	220	0	TR-PENDING	0	0	—	待启动	—	定稿 70（filled 70／closed 0）／skeleton 150
+V44	168	360	0	TR-PENDING	0	0	—	待启动	—	定稿 168（filled 168／closed 0）／skeleton 192
+V45	38	434	38	TR-PENDING	0	0	—	待启动	—	定稿 38（filled 38／closed 0）／skeleton 396
+V46	129	129	0	TR-PENDING	0	0	—	待启动	—	定稿 129（filled 118／closed 11）／skeleton 0
+V47	132	132	0	TR-PENDING	0	0	—	待启动	—	定稿 132（filled 132／closed 0）／skeleton 0
+V48	59	271	0	TR-PENDING	0	0	—	待启动	—	定稿 59（filled 59／closed 0）／skeleton 212
+V49	54	310	0	TR-PENDING	0	0	—	待启动	—	定稿 54（filled 54／closed 0）／skeleton 256
+V50	103	103	0	TR-PENDING	0	0	—	待启动	—	定稿 103（filled 91／closed 12）／skeleton 0
+V51	117	271	0	TR-PENDING	0	0	—	待启动	—	定稿 117（filled 117／closed 0）／skeleton 154
+V52	50	262	0	TR-PENDING	0	0	—	待启动	—	定稿 50（filled 50／closed 0）／skeleton 212
+V53	77	415	0	TR-PENDING	0	0	—	待启动	—	定稿 77（filled 77／closed 0）／skeleton 338
+V54	35	156	0	TR-PENDING	0	0	—	待启动	—	定稿 35（filled 35／closed 0）／skeleton 121
+V55	21	268	0	TR-PENDING	0	0	—	待启动	—	定稿 21（filled 21／closed 0）／skeleton 247
+V56	187	187	0	TR-PENDING	0	0	—	待启动	—	定稿 187（filled 186／closed 1）／skeleton 0
+V57	150	150	1	TR-PENDING	0	0	—	待启动	—	定稿 150（filled 137／closed 13）／skeleton 0
+V58	21	270	0	TR-PENDING	0	0	—	待启动	—	定稿 21（filled 21／closed 0）／skeleton 249
+V59	95	425	0	TR-PENDING	0	0	—	待启动	—	定稿 95（filled 95／closed 0）／skeleton 330
+V60	132	529	0	TR-PENDING	0	0	—	待启动	—	定稿 132（filled 132／closed 0）／skeleton 397
+V61	139	440	0	TR-PENDING	0	0	—	待启动	—	定稿 139（filled 139／closed 0）／skeleton 301
+V62	22	230	0	TR-PENDING	0	0	—	待启动	—	定稿 22（filled 22／closed 0）／skeleton 208
+V63	137	329	97	TR-PENDING	0	0	—	待启动	—	定稿 137（filled 137／closed 0）／skeleton 192
+V64	590	590	0	TR-PENDING	0	0	—	待启动	—	定稿 590（filled 581／closed 9）／skeleton 0
+V65	64	278	0	TR-PENDING	0	0	—	待启动	—	定稿 64（filled 64／closed 0）／skeleton 214
+V66	53	236	0	TR-PENDING	0	0	—	待启动	—	定稿 53（filled 53／closed 0）／skeleton 183
+V67	72	300	69	TR-PENDING	0	0	—	待启动	—	定稿 72（filled 72／closed 0）／skeleton 228
+V68	382	560	1	TR-DRAFTING	1	0	—	第 16 章 16.7 节已成批（4 题），余章续拟	—	定稿 382（filled 379／closed 3）／skeleton 178
+V69	132	526	0	TR-SUBMITTED	9	1	—	待 ykla 验收（132 题）	—	定稿 132（filled 132／closed 0）／skeleton 394
+V70	57	171	55	TR-SUBMITTED	5	1	—	待 ykla 验收（57 题）	—	定稿 57（filled 57／closed 0）／skeleton 114
+V71	152	225	0	TR-SUBMITTED	5	1	—	待 ykla 验收（152 题）	—	定稿 152（filled 152／closed 0）／skeleton 73
+V72	67	262	47	TR-SUBMITTED	6	1	—	待 ykla 验收（67 题：c1—c6）	—	定稿 67（filled 67／closed 0）／skeleton 195
+V73	161	196	0	TR-SUBMITTED	5	1	—	待 ykla 验收（161 题）	—	定稿 161（filled 161／closed 0）／skeleton 35
+V74	91	183	15	TR-SUBMITTED	6	1	—	待 ykla 验收（91 题）	—	定稿 91（filled 91／closed 0）／skeleton 92
+V75	351	579	0	TR-SUBMITTED	12	1	c12、c11、c10、c9（86 题）	待 ykla 验收（351 题：c1—c12；c12—c9 已批 86）	—	定稿 351（filled 351／closed 0）／skeleton 228
