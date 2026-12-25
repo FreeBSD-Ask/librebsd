@@ -129,3 +129,11 @@ V19.3.2.5	corpus_gap	12596	CL-RM-502844	official_doc	primary	D2	supp-V19-b009	su
 V19.3.2.5	corpus_gap	12595	CL-RM-502845	magazine-article	secondary_authoritative	D2	supp-V19-b009	supplemented	锚 ref12595#url；招股计划以商业计划为底本
 V19.3.2.6	corpus_gap	12596	CL-RM-502846	official_doc	primary	D2	supp-V19-b009	supplemented	锚 ref12596#url；XPG-3 合规宣称
 V19.3.2.6	corpus_gap	12593	CL-RM-502847	official_doc	primary	D2	supp-V19-b009	supplemented	锚 ref12593#url；业务单元重组
+V19.3.3.1	corpus_gap	1543	CL-RM-502888	official_doc	primary	D1	supp-V19-b010	supplemented	协议第 7 条允许 AT&T 及其子公司向第三方分许可 4.2／4.3 BSD，被分许可方可再分许可目标代码，并须纳入第 8—10 条约定（ref1543#11072）
+V19.3.3.1	corpus_gap	3860	CL-RM-502889	court_doc	secondary_authoritative	D1	supp-V19-b010	supplemented	起诉状第 31 段称 32V 及类似许可协议授权 Regents 分发衍生作品，但只可发给已获 AT&T／USL 源码许可者（ref3860#52）
+V19.3.3.2	corpus_gap	2539	CL-RM-502890	court_doc	primary	D1	supp-V19-b010	supplemented	SCO-Novell 协议附表一列约 30000 份软件与分许可协议为转让资产，客户分 OEM／终端用户／教育三类（ref2539#58）
+V19.3.3.2	corpus_gap	3365	CL-RM-502891	newsletter	secondary_authoritative	D1	supp-V19-b010	supplemented	AT&T 1988 年 2 月在达拉斯 UniForum 宣布设立 UNIX System V OEM Licensee Group，向持证商业厂商开放（ref3365#0）
+V19.3.3.4	corpus_gap	1543	CL-RM-502892	court_doc	primary	D1	supp-V19-b010	supplemented	判词更正 32V 被许可方估计为 65 家商业与 220 家教育，决定性因素是挑选标准而非数目（ref1543#8918）
+V19.3.3.4	corpus_gap	810	CL-RM-502893	book	secondary_authoritative	D1	supp-V19-b010	supplemented	Salus 记载源码许可单价从 1978 年基点涨至 1980 年代末逾 100000，1993 年约 200000（ref810#954）
+V19.3.3.6	corpus_gap	2525	CL-RM-502894	official_doc	primary	D1	supp-V19-b010	supplemented	加州大学校董会把 4.2／4.3 BSD 非独占使用与再许可权授予 AT&T 及其子公司（ref2525#0）
+V19.3.3.6	corpus_gap	2532	CL-RM-502895	official_doc	primary	D1	supp-V19-b010	supplemented	1985 年教育软件协议约定条款适用于纳入协议的软件产品（ref2532#0）

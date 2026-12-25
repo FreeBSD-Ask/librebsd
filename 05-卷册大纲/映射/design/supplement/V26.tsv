@@ -185,3 +185,13 @@ V26.3.1.3	corpus_gap	44270	CL-RM-023760	usenet_mail	primary	ROW_MINE	w2g17-fill-
 V26.3.1.4	corpus_gap	619	CL-4-003	academic_work	secondary	D2	w2g17-fill-b029	supplemented	复用块：ref:619（V26.3.1.4 严格填充 b029）；2026-12-24 008-17 严格填充 b029
 V26.4.1.1	corpus_gap	13880	CL-RM-012467	usenet_mail	primary	ROW_MINE	w2g17-fill-b030	supplemented	扩写块：usenet_mail.messages.13880（L3 Dunn OSF/1 谱系纠正）；2026-12-24 008-17 严格填充
 V26.4.1.2	corpus_gap	154500	CL-RM-022825	usenet_mail	primary	ROW_MINE	w2g17-fill-b030	supplemented	扩写块：usenet_mail.messages.154500（L3 VanLoon 平台锁定）；2026-12-24 008-17 严格填充
+V26.4.1.3	corpus_gap	157151	CL-RM-031050	usenet_mail	primary	ROW_MINE	w2g17-fill-b031	supplemented	复用块：usenet_mail.messages.157151（L4 Motif 分发权分档）；2026-12-25 008-17 严格填充
+V26.4.1.3	corpus_gap	165460	CL-RM-070813	usenet_mail	primary	ROW_MINE	w2g17-fill-b031	supplemented	扩写块：usenet_mail.messages.165460（L3 Kuoppala 辖区差异）；2026-12-25 008-17 严格填充
+V26.4.1.3	corpus_gap	150261	CL-RM-051359	usenet_mail	primary	ROW_MINE	w2g17-fill-b031	supplemented	扩写块：usenet_mail.messages.150261（L4 Hancock 转述商业秘密定性）；2026-12-25 008-17 严格填充
+V26.4.1.4	corpus_gap	1553	CL-5-010	academic_work	primary	D2	supp-V26-b007	supplemented	复用块（CL-5-010，零新建；G5 全责线）
+V26.4.1.4	corpus_gap	183829	CL-RM-056228	usenet_mail	primary	ROW_MINE	w2g17-fill-b031	supplemented	扩写块：usenet_mail.messages.183829（L4 da Silva 提案被否决）；2026-12-25 008-17 严格填充
+V26.4.1.4	corpus_gap	174463	CL-RM-026101	usenet_mail	primary	ROW_MINE	w2g17-fill-b031	supplemented	扩写块：usenet_mail.messages.174463（L4 da Silva 评审过程）；2026-12-25 008-17 严格填充
+V26.4.1.5	corpus_gap	1553	CL-4-106	academic_work	primary	D2	supp-V26-b007	supplemented	复用块（CL-4-106，零新建；G5 全责线）
+V26.4.2.2	corpus_gap	131766b	CL-RM-016880	usenet_mail	primary	ROW_MINE	w2g17-fill-b031	supplemented	复用块：usenet_mail.messages.131766b（L4 Hubbard patchkit 交接）；2026-12-25 008-17 严格填充
+V26.4.2.3	corpus_gap	1571	CL-4-119	official_doc	primary	D2	supp-V26-b007	supplemented	复用块（CL-4-119，零新建；G5 全责线）
+V26.4.2.3	corpus_gap	126680	CL-RM-015645	usenet_mail	primary	ROW_MINE	w2g17-fill-b031	supplemented	扩写块：usenet_mail.messages.126680（L4 Bostic 改动量过大）；2026-12-25 008-17 严格填充
