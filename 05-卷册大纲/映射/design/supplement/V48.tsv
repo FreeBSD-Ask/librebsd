@@ -23,3 +23,5 @@ V48.1.1.4	corpus_gap	1335402	CL-RM-502920	dragonfly_mail	primary	ROW_MINE	008-18
 V48.1.1.4	corpus_gap	1530011	CL-RM-502922	dragonfly_mail	primary	ROW_MINE	008-18-b001	supplemented	复用块：dragonfly_mail.messages.1530011（L4 整内核单系统映像）；2026-12-25 008-18 严格填充 b001
 V48.1.2.1	corpus_gap	2509780	CL-RM-502924	freebsd-smp	primary	ROW_MINE	008-18-b002	supplemented	复用块：freebsd-smp.messages.2509780（L4 Dillon 2000-06-23 Stepping on Toes 立场：BSDI mutex 无法原样照搬、须保留 legacy SPL）；2026-12-25 008-18 严格填充 b002
 V48.1.2.1	corpus_gap	2509756	CL-RM-502925	freebsd-smp	primary	ROW_MINE	008-18-b002	supplemented	复用块：freebsd-smp.messages.2509756（L4 Dillon 2000-06-21 SP 补丁集会破坏 MP 构建、待中断线程到位）；2026-12-25 008-18 严格填充 b002
+V48.2.4.1	corpus_gap	1395403	CL-RM-502946	dragonfly_mail	primary	ROW_MINE	008-18-b003	supplemented	复用块：dragonfly_mail.messages.1395403（L4 Dillon 2004-02-08 token 为 scheduler-level 串行化抽象、per-cpu LWKT 调度器与 SLAB）；2026-12-25 008-18 严格填充 b003
+V48.2.4.1	corpus_gap	1432992	CL-RM-502945	dragonfly_mail	primary	ROW_MINE	008-18-b003	supplemented	复用块：dragonfly_mail.messages.1432992（L4 Dillon 2004-03-16 回应用户态调度器所需数据、statclock 统计运行时长）；2026-12-25 008-18 严格填充 b003
