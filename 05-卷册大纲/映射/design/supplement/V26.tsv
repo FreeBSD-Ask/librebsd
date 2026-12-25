@@ -195,3 +195,4 @@ V26.4.1.5	corpus_gap	1553	CL-4-106	academic_work	primary	D2	supp-V26-b007	supple
 V26.4.2.2	corpus_gap	131766b	CL-RM-016880	usenet_mail	primary	ROW_MINE	w2g17-fill-b031	supplemented	复用块：usenet_mail.messages.131766b（L4 Hubbard patchkit 交接）；2026-12-25 008-17 严格填充
 V26.4.2.3	corpus_gap	1571	CL-4-119	official_doc	primary	D2	supp-V26-b007	supplemented	复用块（CL-4-119，零新建；G5 全责线）
 V26.4.2.3	corpus_gap	126680	CL-RM-015645	usenet_mail	primary	ROW_MINE	w2g17-fill-b031	supplemented	扩写块：usenet_mail.messages.126680（L4 Bostic 改动量过大）；2026-12-25 008-17 严格填充
+V26.4.2.1	corpus_gap	128983b	CL-RM-011947	usenet_mail	primary	ROW_MINE	w2g17-fill-b031	supplemented	复用块：usenet_mail.messages.128983b（L4 Bostic Net/2 发布公告）；2026-12-25 008-17 严格填充
