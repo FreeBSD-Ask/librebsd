@@ -16,6 +16,8 @@
 
 **划界之二·视频与播客源**（2026-11-16 增，ykla 批准）：来源为视频／播客转写（`raw_source.namespace='youtube'`，`source_type='podcast'`、`carrier='youtube_video'`，ASR／SUB 转写）的行级块，以 `<!-- VIDEO_MINE: youtube.videos.<源 ID> -->` 标记，块位与 B 型相同（锚＋抬头＋空＋摘要＋空），抬头／等级／纪律串仍按 §四 判定（现网此类块均为 L1）。**不并入 ROW_MINE 锚的缘由**：ROW_MINE 的 `<pk>` 机判面要求纯数字（`oaa_*`、`dbtool audit-mail2d-batch` 会按其取号或入待处理池），视频源 ID 为 11 位字母数字串，并入会产生不可解析的待处理项；故单立标记，不与邮件块混用。
 
+**划界之三·代码库提交源**（2026-12-25 增，ykla 批准，008-20 b010 起）：来源为代码仓库史料库（`03-原始史料库/01-代码仓库史料/` 下各项目 `db/duckdb/<项目>.duckdb` 的 `commits` 表，`raw_source.namespace='commit'`）的行级块，以 `<!-- COMMIT_MINE: <仓库名>.commits.<40 位提交哈希> -->` 标记，块位与 B 型相同（锚＋抬头＋空＋摘要＋空），抬头／等级／纪律串仍按 §四 判定：**提交本身**（树内容、作者、时间、父提交）作 L4 一手；**提交说明文字**（commit message 中的叙述与判断）作 L3 二手。**不并入 ROW_MINE 的缘由**：`<pk>` 机判面要求纯数字，提交哈希为 40 位十六进制串，并入会产生不可解析的待处理项；**亦不复用 DEEP_ANALYSIS**：该块型固定 L1（存疑材料），与提交的一手等级冲突。门禁面：`dbtool audit-anchor-pairs`（第三十三件）、`dbtool audit-anchor-pair-order`（第三十四件）与 `dbtool audit-outline-dup`（第三十五件）的锚识别已同步纳入 `COMMIT_MINE` 前缀。
+
 ---
 
 ## 二、块体结构（**恰好 5 行**）

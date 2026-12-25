@@ -16,7 +16,7 @@ use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 use std::sync::OnceLock;
 
-const SINGLE_ANCHOR: [&str; 2] = ["ROW_MINE", "DEEP_ANALYSIS"];
+const SINGLE_ANCHOR: [&str; 3] = ["ROW_MINE", "DEEP_ANALYSIS", "COMMIT_MINE"];
 
 type Markers = HashMap<(String, String, usize), &'static str>;
 type Kinds = BTreeMap<String, HashSet<&'static str>>;

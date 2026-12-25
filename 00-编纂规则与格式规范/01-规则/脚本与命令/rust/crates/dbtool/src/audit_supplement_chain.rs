@@ -44,7 +44,14 @@ fn head_map(s: &str) -> Option<&'static str> {
 
 const MAIL_HEADS: &[&str] = &["当事人自述", "二手转述", "背景性材料", "存疑材料"];
 const STATUS_OK: &[&str] = &["open", "supplemented", "unresolvable", "claimed"];
-const RESOLUTION_KIND_OK: &[&str] = &["none", "doc_mine", "row_mine", "exhausted", "structure"];
+const RESOLUTION_KIND_OK: &[&str] = &[
+    "none",
+    "doc_mine",
+    "row_mine",
+    "commit_mine",
+    "exhausted",
+    "structure",
+];
 const TREE_STATUS_OK: &[&str] = &["skeleton", "filled", "closed"];
 const CLOSED_REASON_OK: &[&str] = &["unresolvable", "merged", "retired"];
 
@@ -672,7 +679,7 @@ fn scan_tree_state(root: &Path, outline: &Path, vol: Option<&str>) -> HashMap<St
     let mut out = HashMap::new();
     let vol_re = Regex::new(r"^第(\d+)卷").unwrap();
     let anchor_re =
-        Regex::new(r"<!--\s*(ROW_MINE|MAIL_INSIGHT|DOC_MINE):\s*([^>]+?)\s*-->").unwrap();
+        Regex::new(r"<!--\s*(ROW_MINE|MAIL_INSIGHT|DOC_MINE|COMMIT_MINE):\s*([^>]+?)\s*-->").unwrap();
     let fm_re = Regex::new(r"^(\w+):\s*(.*?)\s*$").unwrap();
     let mut dirs: Vec<PathBuf> = match fs::read_dir(outline) {
         Ok(rd) => rd
@@ -882,7 +889,7 @@ fn check(outline: &Path, claim_db: &Path, ref_db: &Path, vol: Option<&str>) -> V
                             }
                         }
                     }
-                } else if (rk == "row_mine" || rk == "structure") && rr.is_empty() {
+                } else if (rk == "row_mine" || rk == "commit_mine" || rk == "structure") && rr.is_empty() {
                     add(
                         "D1",
                         "FAIL",
@@ -1586,12 +1593,12 @@ fn check_d6(
                             f,
                         );
                     }
-                    if kind == "row_mine" {
+                    if kind == "row_mine" || kind == "commit_mine" {
                         if rref.is_empty() {
                             add(
                                 "D6",
                                 "FAIL",
-                                format!("{} row_mine 缺 resolution_ref", sid),
+                                format!("{} {} 缺 resolution_ref", sid, kind),
                                 f,
                             );
                         } else if !st.anchors.contains(&rref) {

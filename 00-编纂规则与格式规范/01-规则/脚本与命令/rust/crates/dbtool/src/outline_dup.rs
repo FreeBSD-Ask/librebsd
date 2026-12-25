@@ -23,7 +23,9 @@ const ROOT_REL: &str = "05-卷册大纲";
 
 fn row_mine_re() -> &'static Regex {
     static RE: OnceLock<Regex> = OnceLock::new();
-    RE.get_or_init(|| Regex::new(r"^<!--\s*ROW_MINE:\s*([^\s>]+)\s*-->\s*$").expect("row mine"))
+    RE.get_or_init(|| {
+        Regex::new(r"^<!--\s*(?:ROW_MINE|COMMIT_MINE):\s*([^\s>]+)\s*-->\s*$").expect("row mine")
+    })
 }
 
 fn deep_anchor_re() -> &'static Regex {
