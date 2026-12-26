@@ -472,13 +472,13 @@ pub fn run(root: &Path, argv: &[String]) -> Result<ExitCode> {
 
     // 豁免防腐烂：watch 键须仍在现行。
     for (kw, watch, _reason, src) in EXEMPTS {
-        if let Some(w) = watch {
-            if !outline.contains(w) {
-                println!(
-                    "  [FAIL] 豁免腐烂：核心词“{kw}”的去向键“{w}”已在现行内容源消失——请复核该豁免（{src}）"
-                );
-                return Ok(ExitCode::from(1));
-            }
+        if let Some(w) = watch
+            && !outline.contains(w)
+        {
+            println!(
+                "  [FAIL] 豁免腐烂：核心词“{kw}”的去向键“{w}”已在现行内容源消失——请复核该豁免（{src}）"
+            );
+            return Ok(ExitCode::from(1));
         }
     }
 

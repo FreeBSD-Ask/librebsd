@@ -653,12 +653,7 @@ fn zola_error(errors: &mut Vec<String>, message: String) {
     errors.push(message);
 }
 
-fn zola_enum(
-    errors: &mut Vec<String>,
-    name: &str,
-    value: &serde_json::Value,
-    allowed: &[&str],
-) {
+fn zola_enum(errors: &mut Vec<String>, name: &str, value: &serde_json::Value, allowed: &[&str]) {
     match value.as_str() {
         Some(text) if allowed.contains(&text) => {}
         _ => zola_error(errors, format!("{name} 的取值必须是 {allowed:?} 之一")),
@@ -674,10 +669,7 @@ fn zola_bool(errors: &mut Vec<String>, name: &str, value: &serde_json::Value) {
 fn zola_string(errors: &mut Vec<String>, name: &str, value: &serde_json::Value) {
     match value.as_str() {
         Some(text) if !text.is_empty() && !has_control_char(text) => {}
-        _ => zola_error(
-            errors,
-            format!("{name} 必须是非空且无控制字符的字符串"),
-        ),
+        _ => zola_error(errors, format!("{name} 必须是非空且无控制字符的字符串")),
     }
 }
 
@@ -726,10 +718,7 @@ fn validate_zola_link_checker(value: &serde_json::Value, errors: &mut Vec<String
             "skip_prefixes" | "skip_anchor_prefixes" | "ignored_files" => {
                 zola_string_array(errors, &format!("zola.link_checker.{key}"), item)
             }
-            other => zola_error(
-                errors,
-                format!("不支持的 [zola.link_checker] 键：{other}"),
-            ),
+            other => zola_error(errors, format!("不支持的 [zola.link_checker] 键：{other}")),
         }
     }
 }
@@ -766,10 +755,7 @@ fn validate_zola_search(value: &serde_json::Value, errors: &mut Vec<String>) {
 
 fn validate_zola_highlighting(value: &serde_json::Value, errors: &mut Vec<String>) {
     let Some(table) = value.as_object() else {
-        zola_error(
-            errors,
-            "zola.markdown.highlighting 必须是对象".to_string(),
-        );
+        zola_error(errors, "zola.markdown.highlighting 必须是对象".to_string());
         return;
     };
     let mut has_theme = false;
@@ -777,11 +763,9 @@ fn validate_zola_highlighting(value: &serde_json::Value, errors: &mut Vec<String
     let mut has_dark = false;
     for (key, item) in table {
         match key.as_str() {
-            "error_on_missing_language" | "add_color_scheme" => zola_bool(
-                errors,
-                &format!("zola.markdown.highlighting.{key}"),
-                item,
-            ),
+            "error_on_missing_language" | "add_color_scheme" => {
+                zola_bool(errors, &format!("zola.markdown.highlighting.{key}"), item)
+            }
             "style" => zola_enum(
                 errors,
                 "zola.markdown.highlighting.style",
@@ -806,11 +790,9 @@ fn validate_zola_highlighting(value: &serde_json::Value, errors: &mut Vec<String
                 has_dark = true;
                 zola_string(errors, "zola.markdown.highlighting.dark_theme", item);
             }
-            "extra_grammars" | "extra_themes" => zola_string_array(
-                errors,
-                &format!("zola.markdown.highlighting.{key}"),
-                item,
-            ),
+            "extra_grammars" | "extra_themes" => {
+                zola_string_array(errors, &format!("zola.markdown.highlighting.{key}"), item)
+            }
             other => zola_error(
                 errors,
                 format!("不支持的 [zola.markdown.highlighting] 键：{other}"),
@@ -820,8 +802,7 @@ fn validate_zola_highlighting(value: &serde_json::Value, errors: &mut Vec<String
     if has_theme && (has_light || has_dark) {
         zola_error(
             errors,
-            "zola.markdown.highlighting.theme 与 light_theme/dark_theme 不能同时设置"
-                .to_string(),
+            "zola.markdown.highlighting.theme 与 light_theme/dark_theme 不能同时设置".to_string(),
         );
     }
 }
@@ -846,16 +827,13 @@ fn validate_zola_markdown(value: &serde_json::Value, errors: &mut Vec<String>) {
     for (key, item) in table {
         match key.as_str() {
             k if BOOLS.contains(&k) => zola_bool(errors, &format!("zola.markdown.{k}"), item),
-            "external_links_class" => {
-                match item.as_str() {
-                    Some(text) if !has_control_char(text) => {}
-                    _ => zola_error(
-                        errors,
-                        "zola.markdown.external_links_class 必须是无控制字符的字符串"
-                            .to_string(),
-                    ),
-                }
-            }
+            "external_links_class" => match item.as_str() {
+                Some(text) if !has_control_char(text) => {}
+                _ => zola_error(
+                    errors,
+                    "zola.markdown.external_links_class 必须是无控制字符的字符串".to_string(),
+                ),
+            },
             "insert_anchor_links" => zola_enum(
                 errors,
                 "zola.markdown.insert_anchor_links",
@@ -885,13 +863,7 @@ fn emit_highlighting_table(
     defaults.push(("error_on_missing_language", "false"));
     defaults.push(("data_attr_position", "\"pre\""));
     defaults.push(("add_color_scheme", "false"));
-    emit_cfg_table(
-        out,
-        "markdown.highlighting",
-        overrides,
-        &defaults,
-        base_url,
-    );
+    emit_cfg_table(out, "markdown.highlighting", overrides, &defaults, base_url);
 }
 
 /// 把字符串中的全部 `{base_url}` 换成命令行给定的站点基址。
@@ -921,17 +893,12 @@ fn toml_inline(value: &serde_json::Value, base_url: &str) -> String {
     match value {
         serde_json::Value::Null => "\"\"".to_string(),
         serde_json::Value::Bool(flag) => flag.to_string(),
-        serde_json::Value::Number(n) => n
-            .as_i64()
-            .map(|i| i.to_string())
-            .unwrap_or_else(|| {
-                n.as_f64()
-                    .map(|f| format!("{f}"))
-                    .unwrap_or_else(|| "0".to_string())
-            }),
-        serde_json::Value::String(text) => {
-            jkey(&replace_all_text(text, "{base_url}", base_url))
-        }
+        serde_json::Value::Number(n) => n.as_i64().map(|i| i.to_string()).unwrap_or_else(|| {
+            n.as_f64()
+                .map(|f| format!("{f}"))
+                .unwrap_or_else(|| "0".to_string())
+        }),
+        serde_json::Value::String(text) => jkey(&replace_all_text(text, "{base_url}", base_url)),
         serde_json::Value::Array(items) => {
             let parts: Vec<String> = items
                 .iter()
@@ -963,14 +930,11 @@ fn zola_value(site: &serde_json::Value, key: &str) -> Option<serde_json::Value> 
         .cloned()
 }
 
-fn cfg_object_value(
-    overrides: &Option<serde_json::Value>,
-    key: &str,
-) -> Option<serde_json::Value> {
-    if let Some(value) = overrides {
-        if let Some(map) = value.as_object() {
-            return map.get(key).cloned();
-        }
+fn cfg_object_value(overrides: &Option<serde_json::Value>, key: &str) -> Option<serde_json::Value> {
+    if let Some(value) = overrides
+        && let Some(map) = value.as_object()
+    {
+        return map.get(key).cloned();
     }
     None
 }
@@ -993,18 +957,18 @@ fn emit_cfg_table(
             .unwrap_or_else(|| (*fallback).to_string());
         out.push_str(&format!("{key} = {value}\n"));
     }
-    if let Some(value) = overrides {
-        if let Some(map) = value.as_object() {
-            for (key, item) in map.iter() {
-                if seen.iter().any(|k| k.as_str() == key.as_str()) || item.is_object() {
-                    continue;
-                }
-                out.push_str(&format!(
-                    "{} = {}\n",
-                    toml_key(key),
-                    toml_inline(item, base_url)
-                ));
+    if let Some(value) = overrides
+        && let Some(map) = value.as_object()
+    {
+        for (key, item) in map.iter() {
+            if seen.iter().any(|k| k.as_str() == key.as_str()) || item.is_object() {
+                continue;
             }
+            out.push_str(&format!(
+                "{} = {}\n",
+                toml_key(key),
+                toml_inline(item, base_url)
+            ));
         }
     }
 }
@@ -1066,20 +1030,20 @@ fn read_theme_name(theme: &Path) -> Option<String> {
         if line.starts_with('[') {
             break;
         }
-        if let Some(rest) = line.strip_prefix("name") {
-            if let Some(rest) = rest.trim().strip_prefix("=") {
-                let value = rest.trim();
-                if value.starts_with('"') && value.ends_with('"') && value.len() >= 2 {
-                    let name = &value[1..value.len() - 1];
-                    if !name.is_empty()
-                        && name != "."
-                        && name != ".."
-                        && name
-                            .chars()
-                            .all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_' || c == '.')
-                    {
-                        return Some(name.to_string());
-                    }
+        if let Some(rest) = line.strip_prefix("name")
+            && let Some(rest) = rest.trim().strip_prefix("=")
+        {
+            let value = rest.trim();
+            if value.starts_with('"') && value.ends_with('"') && value.len() >= 2 {
+                let name = &value[1..value.len() - 1];
+                if !name.is_empty()
+                    && name != "."
+                    && name != ".."
+                    && name
+                        .chars()
+                        .all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_' || c == '.')
+                {
+                    return Some(name.to_string());
                 }
             }
         }
@@ -1134,7 +1098,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8> {
             return fail(&format!(
                 "站点配置不是合法 JSON：{}",
                 site_config_path.display()
-            ))
+            ));
         }
     };
     let Some(site_map) = site.as_object() else {
@@ -1242,8 +1206,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8> {
                     if item.as_i64().is_none() {
                         return fail("zola.feed_limit 必须是整数");
                     }
-                } else if matches!(key.as_str(), "feed_filenames" | "skip_content_templating")
-                {
+                } else if matches!(key.as_str(), "feed_filenames" | "skip_content_templating") {
                     let Some(items) = item.as_array() else {
                         return fail(&format!("zola.{key} 必须是字符串数组"));
                     };
@@ -1257,9 +1220,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8> {
                             is_safe_content_glob(text)
                         };
                         if !safe {
-                            return fail(&format!(
-                                "zola.{key} 含不安全的路径形态：{text}"
-                            ));
+                            return fail(&format!("zola.{key} 含不安全的路径形态：{text}"));
                         }
                     }
                 } else if item.as_object().is_none() {
@@ -1394,13 +1355,16 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8> {
     zola_toml.push_str(&format!("base_url = {}\n", jkey(&base_url)));
     zola_toml.push_str(&format!("title = {}\n", jkey(&title)));
     zola_toml.push_str(&format!("description = {}\n", jkey(&description)));
-    zola_toml.push_str(&format!(
-        "default_language = {}\n",
-        jkey(&default_language)
-    ));
+    zola_toml.push_str(&format!("default_language = {}\n", jkey(&default_language)));
     zola_toml.push_str(&format!("theme = {}\n", jkey(&theme_name)));
-    zola_toml.push_str(&format!("compile_sass = {}\n", zola_bool("compile_sass", false)));
-    zola_toml.push_str(&format!("minify_html = {}\n", zola_bool("minify_html", true)));
+    zola_toml.push_str(&format!(
+        "compile_sass = {}\n",
+        zola_bool("compile_sass", false)
+    ));
+    zola_toml.push_str(&format!(
+        "minify_html = {}\n",
+        zola_bool("minify_html", true)
+    ));
     zola_toml.push_str(&format!(
         "build_search_index = {}\n",
         zola_bool("build_search_index", false)
@@ -1476,13 +1440,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8> {
         &base_url,
     );
     if let Some(search_over) = zola_value(&site, "search") {
-        emit_cfg_table(
-            &mut zola_toml,
-            "search",
-            &Some(search_over),
-            &[],
-            &base_url,
-        );
+        emit_cfg_table(&mut zola_toml, "search", &Some(search_over), &[], &base_url);
     }
 
     zola_toml.push_str("\n[extra]\n");
@@ -1506,10 +1464,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8> {
     let pagefind_config = theme.join("pagefind.yml");
     if pagefind_config.is_file() {
         fs::copy(&pagefind_config, out.join("pagefind.yml")).with_context(|| {
-            format!(
-                "复制主题 pagefind.yml 失败：{}",
-                pagefind_config.display()
-            )
+            format!("复制主题 pagefind.yml 失败：{}", pagefind_config.display())
         })?;
     }
 
@@ -2077,17 +2032,23 @@ mod tests {
         assert!(!errors_of("markdown", json!({"smart_punctuation": "yes"})).is_empty());
         assert!(!errors_of("markdown", json!({"insert_anchor_links": "middle"})).is_empty());
         assert!(!errors_of("markdown", json!({"highlighting": {"style": "fancy"}})).is_empty());
-        assert!(!errors_of(
-            "markdown",
-            json!({"highlighting": {"data_attr_position": "top"}})
-        )
-        .is_empty());
-        assert!(!errors_of(
-            "markdown",
-            json!({"highlighting": {"theme": "x", "light_theme": "y"}})
-        )
-        .is_empty());
-        assert!(!errors_of("markdown", json!({"highlighting": {"extra_grammars": [1]}})).is_empty());
+        assert!(
+            !errors_of(
+                "markdown",
+                json!({"highlighting": {"data_attr_position": "top"}})
+            )
+            .is_empty()
+        );
+        assert!(
+            !errors_of(
+                "markdown",
+                json!({"highlighting": {"theme": "x", "light_theme": "y"}})
+            )
+            .is_empty()
+        );
+        assert!(
+            !errors_of("markdown", json!({"highlighting": {"extra_grammars": [1]}})).is_empty()
+        );
     }
 
     #[test]

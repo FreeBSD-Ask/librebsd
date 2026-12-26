@@ -318,10 +318,10 @@ fn parse_target(url: &str) -> std::result::Result<Target, SsrfBlocked> {
         Some((u, h)) => (Some(u), h),
         None => (None, authority),
     };
-    if let Some(ui) = userinfo {
-        if !ui.is_empty() {
-            return Err(SsrfBlocked("credentials_in_url".into()));
-        }
+    if let Some(ui) = userinfo
+        && !ui.is_empty()
+    {
+        return Err(SsrfBlocked("credentials_in_url".into()));
     }
     let (host, port_str) = if hostport.starts_with('[') {
         match hostport.find(']') {
@@ -459,12 +459,11 @@ fn resolve_global(
         if !is_global(ip) {
             return Err(SsrfBlocked(format!("non_global_address:{ip}")));
         }
-        if let IpAddr::V6(v6) = ip {
-            if let Some(emb) = embedded_ipv4(v6) {
-                if !is_global_v4(emb) {
-                    return Err(SsrfBlocked(format!("non_global_embedded:{emb}")));
-                }
-            }
+        if let IpAddr::V6(v6) = ip
+            && let Some(emb) = embedded_ipv4(v6)
+            && !is_global_v4(emb)
+        {
+            return Err(SsrfBlocked(format!("non_global_embedded:{emb}")));
         }
         return Ok(vec![ip.to_string()]);
     }
@@ -488,12 +487,11 @@ fn resolve_global(
         if !is_global(ip) {
             return Err(SsrfBlocked(format!("non_global_address:{ip}")));
         }
-        if let IpAddr::V6(v6) = ip {
-            if let Some(emb) = embedded_ipv4(v6) {
-                if !is_global_v4(emb) {
-                    return Err(SsrfBlocked(format!("non_global_embedded:{emb}")));
-                }
-            }
+        if let IpAddr::V6(v6) = ip
+            && let Some(emb) = embedded_ipv4(v6)
+            && !is_global_v4(emb)
+        {
+            return Err(SsrfBlocked(format!("non_global_embedded:{emb}")));
         }
         if !addresses.contains(&ip.to_string()) {
             addresses.push(ip.to_string());
@@ -634,10 +632,10 @@ fn read_headers(path: &Path) -> (Option<u16>, Option<String>) {
                 .split_whitespace()
                 .nth(1)
                 .and_then(|x| x.parse::<u16>().ok());
-        } else if let Some((k, v)) = line.split_once(':') {
-            if k.eq_ignore_ascii_case("location") {
-                location = Some(v.trim().to_string());
-            }
+        } else if let Some((k, v)) = line.split_once(':')
+            && k.eq_ignore_ascii_case("location")
+        {
+            location = Some(v.trim().to_string());
         }
     }
     (status, location)
@@ -672,8 +670,14 @@ fn http_get_checked(
             let body = std::env::temp_dir().join(format!(".tuhs_body_{stamp}"));
             // O_EXCL 原子占位：curl 只会写入我们刚创建的普通文件，不跟随预置符号链接。
             let prep = (|| -> std::io::Result<()> {
-                std::fs::OpenOptions::new().write(true).create_new(true).open(&hdr)?;
-                std::fs::OpenOptions::new().write(true).create_new(true).open(&body)?;
+                std::fs::OpenOptions::new()
+                    .write(true)
+                    .create_new(true)
+                    .open(&hdr)?;
+                std::fs::OpenOptions::new()
+                    .write(true)
+                    .create_new(true)
+                    .open(&body)?;
                 Ok(())
             })();
             if let Err(e) = prep {
@@ -1037,14 +1041,15 @@ fn check_v1(db: &Db, derived: Option<&Derived>, derive_error: Option<&str>) -> C
             page_keys.len()
         ));
     }
-    if let Some(rb) = &run_baseline {
-        if !rb.is_null() && v_i64(Some(rb)) != v_i64(baseline.as_ref()) {
-            problems.push(format!(
-                "crawl_runs.page_baseline {} != scope.baseline {}",
-                v_disp(Some(rb)),
-                v_disp(baseline.as_ref())
-            ));
-        }
+    if let Some(rb) = &run_baseline
+        && !rb.is_null()
+        && v_i64(Some(rb)) != v_i64(baseline.as_ref())
+    {
+        problems.push(format!(
+            "crawl_runs.page_baseline {} != scope.baseline {}",
+            v_disp(Some(rb)),
+            v_disp(baseline.as_ref())
+        ));
     }
     let bsha = v_str(baseline_sha.as_ref());
     if bsha != actual_sha {

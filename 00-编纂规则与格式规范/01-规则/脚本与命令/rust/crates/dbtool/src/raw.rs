@@ -333,10 +333,10 @@ fn resolve_path(
         if alt.exists() {
             return Some(alt);
         }
-        if let Some(stem) = p.file_stem().and_then(|s| s.to_str()) {
-            if let Some(found) = index.get(stem) {
-                return Some(found.clone());
-            }
+        if let Some(stem) = p.file_stem().and_then(|s| s.to_str())
+            && let Some(found) = index.get(stem)
+        {
+            return Some(found.clone());
         }
     }
     if source_db == "catalog.json" {
@@ -346,7 +346,9 @@ fn resolve_path(
         }
     }
     if matches!(source_db, "ddj" | "cuj" | "tpj" | "sa") {
-        let p = root.join(format!("03-原始史料库/17-DDJ期刊史料/dvd6/ddj/{source_db}.duckdb"));
+        let p = root.join(format!(
+            "03-原始史料库/17-DDJ期刊史料/dvd6/ddj/{source_db}.duckdb"
+        ));
         if p.exists() {
             return Some(p);
         }

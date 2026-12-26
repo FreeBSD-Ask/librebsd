@@ -646,10 +646,10 @@ fn cmd_partition(
         for r in &rows {
             let uid = r.get("target_uid").and_then(|v| v.as_str()).unwrap_or("");
             let c = r.get("c").and_then(|v| v.as_u64()).unwrap_or(0);
-            if let Some(num) = uid.strip_prefix("V-") {
-                if let Ok(vol) = num.parse::<u32>() {
-                    vol_claim.insert(vol, c);
-                }
+            if let Some(num) = uid.strip_prefix("V-")
+                && let Ok(vol) = num.parse::<u32>()
+            {
+                vol_claim.insert(vol, c);
             }
         }
         let u = duck::query_rows(

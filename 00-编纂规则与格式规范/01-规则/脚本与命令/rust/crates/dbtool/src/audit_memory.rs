@@ -327,12 +327,11 @@ fn check(dir: &Path, archive: Option<&Path>, hot_hours: u64, max_desc: usize) ->
     // 第一遍：name 全集（供 E 判据）
     let mut card_names: BTreeSet<String> = BTreeSet::new();
     for c in &cards {
-        if let Some(kv) = &c.kv {
-            if let Some((_, v)) = kv.iter().find(|(k, _)| k == "name") {
-                if !v.is_empty() {
-                    card_names.insert(v.clone());
-                }
-            }
+        if let Some(kv) = &c.kv
+            && let Some((_, v)) = kv.iter().find(|(k, _)| k == "name")
+            && !v.is_empty()
+        {
+            card_names.insert(v.clone());
         }
     }
 
@@ -394,14 +393,14 @@ fn check(dir: &Path, archive: Option<&Path>, hot_hours: u64, max_desc: usize) ->
                         ),
                     ));
                 }
-                if let Some(name) = &name_of_card {
-                    if name != &c.stem {
-                        f.push(Finding::new(
-                            "FAIL",
-                            &c.rel,
-                            format!("name 与文件名不一致：{name} ≠ {}", c.stem),
-                        ));
-                    }
+                if let Some(name) = &name_of_card
+                    && name != &c.stem
+                {
+                    f.push(Finding::new(
+                        "FAIL",
+                        &c.rel,
+                        format!("name 与文件名不一致：{name} ≠ {}", c.stem),
+                    ));
                 }
             }
         }
@@ -487,12 +486,11 @@ fn check(dir: &Path, archive: Option<&Path>, hot_hours: u64, max_desc: usize) ->
         }
         // J 热卡（INFO）
         let p = dir.join(&c.rel);
-        if let Ok(m) = fs::metadata(&p) {
-            if let Ok(mt) = m.modified() {
-                if mt >= cutoff {
-                    f.push(Finding::new("INFO", &c.rel, "近 48 小时有写入（热卡）"));
-                }
-            }
+        if let Ok(m) = fs::metadata(&p)
+            && let Ok(mt) = m.modified()
+            && mt >= cutoff
+        {
+            f.push(Finding::new("INFO", &c.rel, "近 48 小时有写入（热卡）"));
         }
     }
 

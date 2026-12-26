@@ -68,23 +68,23 @@ fn walk(dir: &Path, cleaned: &mut usize, skipped: &mut usize, apply: bool) -> Re
                 continue;
             }
             walk(&path, cleaned, skipped, apply)?;
-        } else if let Some(name) = path.file_name().and_then(|n| n.to_str()) {
-            if RESIDUAL_SUFFIXES.iter().any(|s| name.ends_with(s)) {
-                if apply {
-                    match std::fs::remove_file(&path) {
-                        Ok(()) => {
-                            println!("  删除：{}", path.display());
-                            *cleaned += 1;
-                        }
-                        Err(e) => {
-                            println!("  跳过：{}：{e}", path.display());
-                            *skipped += 1;
-                        }
+        } else if let Some(name) = path.file_name().and_then(|n| n.to_str())
+            && RESIDUAL_SUFFIXES.iter().any(|s| name.ends_with(s))
+        {
+            if apply {
+                match std::fs::remove_file(&path) {
+                    Ok(()) => {
+                        println!("  删除：{}", path.display());
+                        *cleaned += 1;
                     }
-                } else {
-                    println!("  将删除：{}", path.display());
-                    *cleaned += 1;
+                    Err(e) => {
+                        println!("  跳过：{}：{e}", path.display());
+                        *skipped += 1;
+                    }
                 }
+            } else {
+                println!("  将删除：{}", path.display());
+                *cleaned += 1;
             }
         }
     }

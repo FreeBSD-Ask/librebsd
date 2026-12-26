@@ -310,16 +310,14 @@ fn resolve_pk(cfg: &ReconCfg, path: &str, table: &str) -> Option<String> {
         p = duck::quote_literal(path),
         t = duck::quote_literal(table)
     );
-    if let Ok(rows) = duck::query_rows_script(&cfg.out_db, &script) {
-        if let Some(pk) = rows
+    if let Ok(rows) = duck::query_rows_script(&cfg.out_db, &script)
+        && let Some(pk) = rows
             .first()
             .and_then(|r| r.get("pk"))
             .and_then(Value::as_str)
-        {
-            if !pk.is_empty() {
-                return Some(pk.to_string());
-            }
-        }
+        && !pk.is_empty()
+    {
+        return Some(pk.to_string());
     }
     let script = format!(
         "ATTACH {p} AS r (READ_ONLY);\nSELECT column_name FROM duckdb_columns() WHERE table_name = {t} AND column_name = 'id' LIMIT 1;",

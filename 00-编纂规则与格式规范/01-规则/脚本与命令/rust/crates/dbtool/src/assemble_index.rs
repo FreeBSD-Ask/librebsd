@@ -180,23 +180,25 @@ fn cn2int_robust(s: &str) -> Option<i32> {
         return s.parse::<i32>().ok();
     }
     let chars: Vec<char> = s.chars().collect();
-    if chars.len() == 1 {
-        if let Some(v) = cn_digit(chars[0]) {
-            return Some(v);
-        }
+    if chars.len() == 1
+        && let Some(v) = cn_digit(chars[0])
+    {
+        return Some(v);
     }
     if s == "十" {
         return Some(10);
     }
-    if chars.len() == 2 && chars[0] == '十' {
-        if let Some(d) = cn_digit(chars[1]) {
-            return Some(10 + d);
-        }
+    if chars.len() == 2
+        && chars[0] == '十'
+        && let Some(d) = cn_digit(chars[1])
+    {
+        return Some(10 + d);
     }
-    if chars.len() == 2 && chars[1] == '十' {
-        if let Some(d) = cn_digit(chars[0]) {
-            return Some(d * 10);
-        }
+    if chars.len() == 2
+        && chars[1] == '十'
+        && let Some(d) = cn_digit(chars[0])
+    {
+        return Some(d * 10);
     }
     if let Some(idx) = s.find('十') {
         let a = &s[..idx];
@@ -720,10 +722,10 @@ fn assemble(paths: &Paths, check: bool) -> Result<String, String> {
     };
     let mut ui_flat: Vec<(String, String)> = Vec::new();
     for (k, v) in ui_obj {
-        if !k.starts_with('_') {
-            if let crate::embed::JVal::Str(s) = v {
-                ui_flat.push((k.clone(), s.clone()));
-            }
+        if !k.starts_with('_')
+            && let crate::embed::JVal::Str(s) = v
+        {
+            ui_flat.push((k.clone(), s.clone()));
         }
     }
     for (k, v) in &ui_flat {

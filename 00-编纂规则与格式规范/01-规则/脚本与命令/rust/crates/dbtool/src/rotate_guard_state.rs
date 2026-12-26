@@ -343,44 +343,44 @@ fn verdict(claims: &Value) -> (String, Vec<String>) {
         .and_then(|v| v.as_f64());
     let dr = distinct_ratio(claims);
     let mut notes: Vec<String> = Vec::new();
-    if let Some(f) = fmp {
-        if f > S1_FAIL {
-            notes.push(format!(
-                "fact 单值占比 {} > {}（S1 FAIL）",
-                fmt_pct2(f),
-                fmt_pct0(S1_FAIL)
-            ));
-        }
+    if let Some(f) = fmp
+        && f > S1_FAIL
+    {
+        notes.push(format!(
+            "fact 单值占比 {} > {}（S1 FAIL）",
+            fmt_pct2(f),
+            fmt_pct0(S1_FAIL)
+        ));
     }
-    if let Some(u) = ump {
-        if u > S3_FAIL {
-            notes.push(format!(
-                "updated_at 单值占比 {} > {}（S3 FAIL）",
-                fmt_pct2(u),
-                fmt_pct0(S3_FAIL)
-            ));
-        }
+    if let Some(u) = ump
+        && u > S3_FAIL
+    {
+        notes.push(format!(
+            "updated_at 单值占比 {} > {}（S3 FAIL）",
+            fmt_pct2(u),
+            fmt_pct0(S3_FAIL)
+        ));
     }
     if !notes.is_empty() {
         return ("poisoned".to_string(), notes);
     }
-    if let Some(f) = fmp {
-        if f > S1_WARN {
-            notes.push(format!(
-                "fact 单值占比 {} > {}（S1 WARN）",
-                fmt_pct2(f),
-                fmt_pct0(S1_WARN)
-            ));
-        }
+    if let Some(f) = fmp
+        && f > S1_WARN
+    {
+        notes.push(format!(
+            "fact 单值占比 {} > {}（S1 WARN）",
+            fmt_pct2(f),
+            fmt_pct0(S1_WARN)
+        ));
     }
-    if let Some(d) = dr {
-        if d < DISTINCT_FLOOR {
-            notes.push(format!(
-                "distinct/rows {} < {}",
-                fmt_f3(d),
-                fmt_f2(DISTINCT_FLOOR)
-            ));
-        }
+    if let Some(d) = dr
+        && d < DISTINCT_FLOOR
+    {
+        notes.push(format!(
+            "distinct/rows {} < {}",
+            fmt_f3(d),
+            fmt_f2(DISTINCT_FLOOR)
+        ));
     }
     if !notes.is_empty() {
         return ("suspect".to_string(), notes);

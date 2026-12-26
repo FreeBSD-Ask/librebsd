@@ -240,10 +240,10 @@ pub(crate) fn atomic_write_bytes(path: &Path, data: &[u8]) -> std::io::Result<()
         f.flush()?;
         let _ = f.sync_all();
         // mkstemp 建的临时件权限较窄；沿用原权限位，免替换后权限收窄。
-        if path.exists() {
-            if let Ok(meta) = std::fs::metadata(path) {
-                let _ = std::fs::set_permissions(&tmp, meta.permissions());
-            }
+        if path.exists()
+            && let Ok(meta) = std::fs::metadata(path)
+        {
+            let _ = std::fs::set_permissions(&tmp, meta.permissions());
         }
     }
     match std::fs::rename(&tmp, path) {

@@ -331,10 +331,8 @@ fn register(
     dry_run: bool,
 ) -> std::result::Result<(usize, usize, usize), (String, i32)> {
     let proc_path = resolve_ledger(repo, ledger).map_err(|m| (m, 2))?;
-    if !dry_run {
-        if let Some(d) = proc_path.parent() {
-            let _ = fs::create_dir_all(d);
-        }
+    if !dry_run && let Some(d) = proc_path.parent() {
+        let _ = fs::create_dir_all(d);
     }
     let mut lines: Vec<String> = Vec::new();
     if proc_path.exists() {
@@ -347,10 +345,10 @@ fn register(
     }
     let mut by_key: BTreeMap<String, String> = BTreeMap::new();
     for l in &lines {
-        if let Some(r) = parse_line(l) {
-            if let Some(k) = r.get("key").and_then(|v| v.as_str()) {
-                by_key.insert(k.to_string(), l.clone());
-            }
+        if let Some(r) = parse_line(l)
+            && let Some(k) = r.get("key").and_then(|v| v.as_str())
+        {
+            by_key.insert(k.to_string(), l.clone());
         }
     }
     let orig_keys: std::collections::HashSet<String> = by_key.keys().cloned().collect();
@@ -736,11 +734,11 @@ fn main_flow(repo: &Path, o: &Opts) -> i32 {
     if o.selftest {
         return cmd_selftest();
     }
-    if let Some(l) = &o.ledger {
-        if l == "\u{0}missing" {
-            say!("--ledger 缺少参数值");
-            return 2;
-        }
+    if let Some(l) = &o.ledger
+        && l == "\u{0}missing"
+    {
+        say!("--ledger 缺少参数值");
+        return 2;
     }
     if o.paths.is_empty() {
         say!("{HELP}");

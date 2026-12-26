@@ -143,12 +143,12 @@ fn strip_rust(text: &str) -> String {
             continue;
         }
         // 字符字面量；lifetime 不匹配则原样保留
-        if c == b'\'' {
-            if let Some(m) = char_re().find(&text[i..]) {
-                i += m.end();
-                out.push(b' ');
-                continue;
-            }
+        if c == b'\''
+            && let Some(m) = char_re().find(&text[i..])
+        {
+            i += m.end();
+            out.push(b' ');
+            continue;
         }
         out.push(c);
         i += 1;

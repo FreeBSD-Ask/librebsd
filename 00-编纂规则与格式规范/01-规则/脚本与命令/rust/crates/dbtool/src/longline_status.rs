@@ -441,10 +441,10 @@ fn py_round2(x: f64) -> f64 {
 
 // ---------------------------------------------------------------- DuckDB CLI
 fn duck_bin() -> String {
-    if let Ok(v) = std::env::var("DUCKDB_BIN") {
-        if Path::new(&v).is_absolute() {
-            return v;
-        }
+    if let Ok(v) = std::env::var("DUCKDB_BIN")
+        && Path::new(&v).is_absolute()
+    {
+        return v;
     }
     exe_resolve::resolve("duckdb")
         .to_string_lossy()
@@ -482,10 +482,10 @@ fn ledger_frontier(rec: &Value) -> Option<String> {
     let records = rec.get("records").and_then(|r| r.as_array())?;
     for r in records.iter().rev() {
         let tags = r.get("tags").and_then(|t| t.as_array());
-        if let Some(tags) = tags {
-            if let Some(last) = tags.last().and_then(|x| x.as_str()) {
-                return Some(last.to_string());
-            }
+        if let Some(tags) = tags
+            && let Some(last) = tags.last().and_then(|x| x.as_str())
+        {
+            return Some(last.to_string());
         }
     }
     None
@@ -732,14 +732,14 @@ fn probe_h1(c: &Ctx) -> Result<Option<Probe>> {
     };
     let tot = to_int(tot_v.as_ref());
     let mut stale: Vec<String> = Vec::new();
-    if let Some(Value::Number(_) | Value::String(_)) = t.get("done_batches") {
-        if to_int(t.get("done_batches")) != done {
-            stale.push(format!(
-                "totals.done_batches={}≠明细 {}",
-                disp(t.get("done_batches")),
-                done
-            ));
-        }
+    if let Some(Value::Number(_) | Value::String(_)) = t.get("done_batches")
+        && to_int(t.get("done_batches")) != done
+    {
+        stale.push(format!(
+            "totals.done_batches={}≠明细 {}",
+            disp(t.get("done_batches")),
+            done
+        ));
     }
     let mut prog = format!(
         "{} 库（freebsd-questions）｜{} 行｜批 {}/{} 闭环",
@@ -821,10 +821,10 @@ fn probe_h2(c: &Ctx) -> Result<Option<Probe>> {
         if rec.get("status").and_then(|x| x.as_str()) == Some("completed") {
             closed.push(lib.to_string());
         }
-        if let Some(tag) = ledger_frontier(rec) {
-            if !tag.is_empty() {
-                last_batch.push((lib.to_string(), tag));
-            }
+        if let Some(tag) = ledger_frontier(rec)
+            && !tag.is_empty()
+        {
+            last_batch.push((lib.to_string(), tag));
         }
     }
     let pct = if tot > 0 {
@@ -920,10 +920,10 @@ fn probe_h3(c: &Ctx) -> Result<Option<Probe>> {
         if rec.get("status").and_then(|x| x.as_str()) == Some("completed") {
             closed.push(lib.to_string());
         }
-        if let Some(tag) = ledger_frontier(rec) {
-            if !tag.is_empty() {
-                last_tag.push((lib.to_string(), tag));
-            }
+        if let Some(tag) = ledger_frontier(rec)
+            && !tag.is_empty()
+        {
+            last_tag.push((lib.to_string(), tag));
         }
     }
     let n = H3_LIBS.len() as i64 - missing.len() as i64;
@@ -1013,10 +1013,10 @@ fn probe_h4(c: &Ctx) -> Result<Option<Probe>> {
         if rec.get("status").and_then(|x| x.as_str()) == Some("completed") {
             closed.push(lib.to_string());
         }
-        if let Some(tag) = ledger_frontier(rec) {
-            if !tag.is_empty() {
-                last_tag.push((lib.to_string(), tag));
-            }
+        if let Some(tag) = ledger_frontier(rec)
+            && !tag.is_empty()
+        {
+            last_tag.push((lib.to_string(), tag));
         }
     }
     let pct = if tot > 0 {
@@ -1277,14 +1277,14 @@ fn probe_landing05(c: &Ctx) -> Result<Option<Probe>> {
             match &hdr {
                 None => hdr = Some(cols.iter().map(|x| x.to_string()).collect()),
                 Some(h) => {
-                    if cols.len() == h.len() {
-                        if let Some(pos) = h.iter().position(|x| x == "status") {
-                            let k = cols[pos].to_string();
-                            if let Some(e) = counts.iter_mut().find(|(kk, _)| *kk == k) {
-                                e.1 += 1;
-                            } else {
-                                counts.push((k, 1));
-                            }
+                    if cols.len() == h.len()
+                        && let Some(pos) = h.iter().position(|x| x == "status")
+                    {
+                        let k = cols[pos].to_string();
+                        if let Some(e) = counts.iter_mut().find(|(kk, _)| *kk == k) {
+                            e.1 += 1;
+                        } else {
+                            counts.push((k, 1));
                         }
                     }
                 }
@@ -1612,10 +1612,10 @@ fn probe_ddj(c: &Ctx) -> Result<Option<Probe>> {
     let mut res: BTreeSet<String> = BTreeSet::new();
     if res_dir.is_dir() {
         for e in fs::read_dir(&res_dir)?.flatten() {
-            if let Some(name) = e.file_name().to_str() {
-                if let Some(stem) = name.strip_suffix(".jsonl") {
-                    res.insert(stem.to_string());
-                }
+            if let Some(name) = e.file_name().to_str()
+                && let Some(stem) = name.strip_suffix(".jsonl")
+            {
+                res.insert(stem.to_string());
             }
         }
     }
@@ -1690,13 +1690,13 @@ fn probe_claim008(c: &Ctx) -> Result<Option<Probe>> {
     if let Ok(rd) = fs::read_dir(&w1_dir) {
         for e in rd.flatten() {
             let name = e.file_name().to_string_lossy().to_string();
-            if name.starts_with("008-") && name.ends_with("-卷域综合组任务书.md") {
-                if fs::read_to_string(e.path())
+            if name.starts_with("008-")
+                && name.ends_with("-卷域综合组任务书.md")
+                && fs::read_to_string(e.path())
                     .map(|s| s.contains("**状态**：CLOSED"))
                     .unwrap_or(false)
-                {
-                    w1_closed += 1;
-                }
+            {
+                w1_closed += 1;
             }
         }
     }
@@ -1752,15 +1752,15 @@ fn probe_claim008(c: &Ctx) -> Result<Option<Probe>> {
     ]);
     let mut claims: Option<i64> = None;
     let mut doubts: Option<i64> = None;
-    if hc.exists() {
-        if let Ok(rows) = duck_rows(&hc, "SELECT COUNT(*) AS n FROM claim") {
-            claims = rows.first().map(|r| to_int(r.get("n")));
-        }
+    if hc.exists()
+        && let Ok(rows) = duck_rows(&hc, "SELECT COUNT(*) AS n FROM claim")
+    {
+        claims = rows.first().map(|r| to_int(r.get("n")));
     }
-    if db.exists() {
-        if let Ok(rows) = duck_rows(&db, "SELECT COUNT(*) AS n FROM doubts_to_resolve") {
-            doubts = rows.first().map(|r| to_int(r.get("n")));
-        }
+    if db.exists()
+        && let Ok(rows) = duck_rows(&db, "SELECT COUNT(*) AS n FROM doubts_to_resolve")
+    {
+        doubts = rows.first().map(|r| to_int(r.get("n")));
     }
     let fmt_opt = |v: Option<i64>| match v {
         Some(n) => comma(n),
@@ -1775,7 +1775,11 @@ fn probe_claim008(c: &Ctx) -> Result<Option<Probe>> {
             w2_total,
             w2_ready,
             w2_active,
-            if rotation_ok { "已批准" } else { "未批准" },
+            if rotation_ok {
+                "已批准"
+            } else {
+                "未批准"
+            },
             t_done,
             t_all,
             c_done,
@@ -2398,24 +2402,24 @@ fn write_block(c: &Ctx, lines: &[Line]) -> i32 {
         }
     };
     // 幂等：仅当 lines 内容变化才写盘；generated 不构成变更。
-    if let Ok((_, body_start, j)) = find_block_bounds(&old) {
-        if let Ok(old_blk) = serde_json::from_str::<Value>(old[body_start..j].trim()) {
-            let null_map = Value::Object(Map::new());
-            let old_lines = old_blk.get("lines").unwrap_or(&null_map);
-            let new_lines = blk
-                .clone()
-                .into_obj_get("lines")
-                .unwrap_or(J::Obj(Vec::new()));
-            if jeq(&new_lines, old_lines) {
-                println!(
-                    "  [write-block] 内容（lines）无变化，未写盘（幂等）；generated 保持 {}",
-                    old_blk
-                        .get("generated")
-                        .and_then(|x| x.as_str())
-                        .unwrap_or("")
-                );
-                return 0;
-            }
+    if let Ok((_, body_start, j)) = find_block_bounds(&old)
+        && let Ok(old_blk) = serde_json::from_str::<Value>(old[body_start..j].trim())
+    {
+        let null_map = Value::Object(Map::new());
+        let old_lines = old_blk.get("lines").unwrap_or(&null_map);
+        let new_lines = blk
+            .clone()
+            .into_obj_get("lines")
+            .unwrap_or(J::Obj(Vec::new()));
+        if jeq(&new_lines, old_lines) {
+            println!(
+                "  [write-block] 内容（lines）无变化，未写盘（幂等）；generated 保持 {}",
+                old_blk
+                    .get("generated")
+                    .and_then(|x| x.as_str())
+                    .unwrap_or("")
+            );
+            return 0;
         }
     }
     let bytes = old.as_bytes();
@@ -2748,32 +2752,32 @@ fn progress_report(c: &Ctx, lines: &[Line]) -> i32 {
             pct
         );
     }
-    if let (Some(q), Some(d)) = (j_int(bl, "queue_units"), j_int(bl, "done_in_queue")) {
-        if q > 0 {
-            let r = d as f64 / q as f64 * 100.0;
-            rat.push(r);
-            println!(
-                "{} {:>12} {:>12} {:>9.2}%",
-                pad("B 线 核查报告整改（队列单元口径）", 46),
-                d,
-                q,
-                r
-            );
-        }
+    if let (Some(q), Some(d)) = (j_int(bl, "queue_units"), j_int(bl, "done_in_queue"))
+        && q > 0
+    {
+        let r = d as f64 / q as f64 * 100.0;
+        rat.push(r);
+        println!(
+            "{} {:>12} {:>12} {:>9.2}%",
+            pad("B 线 核查报告整改（队列单元口径）", 46),
+            d,
+            q,
+            r
+        );
     }
     let t1 = &line_of(lines, "T1").values;
-    if let (Some(w), Some(d)) = (j_int(t1, "windows"), j_int(t1, "done")) {
-        if w > 0 {
-            let r = d as f64 / w as f64 * 100.0;
-            rat.push(r);
-            println!(
-                "{} {:>12} {:>12} {:>9.2}%",
-                pad("T1 事件窗线（九窗）", 46),
-                d,
-                w,
-                r
-            );
-        }
+    if let (Some(w), Some(d)) = (j_int(t1, "windows"), j_int(t1, "done"))
+        && w > 0
+    {
+        let r = d as f64 / w as f64 * 100.0;
+        rat.push(r);
+        println!(
+            "{} {:>12} {:>12} {:>9.2}%",
+            pad("T1 事件窗线（九窗）", 46),
+            d,
+            w,
+            r
+        );
     }
     let s64 = &line_of(lines, "s64").values;
     println!(

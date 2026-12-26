@@ -14,10 +14,10 @@ use std::process::{Command, Stdio};
 /// DuckDB 可执行文件；可用环境变量 `DUCKDB_BIN` 覆盖（仅接受绝对路径）。
 /// 否则经 `exe_resolve` 在 PATH 绝对目录中解析，绝不返回裸名（CWE-426）。
 pub fn cli_exe() -> String {
-    if let Ok(v) = std::env::var("DUCKDB_BIN") {
-        if Path::new(&v).is_absolute() {
-            return v;
-        }
+    if let Ok(v) = std::env::var("DUCKDB_BIN")
+        && Path::new(&v).is_absolute()
+    {
+        return v;
     }
     exe_resolve::resolve("duckdb")
         .to_string_lossy()

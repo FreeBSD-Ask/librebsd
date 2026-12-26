@@ -403,19 +403,19 @@ fn judge(data: &Value) -> (bool, Vec<String>) {
         );
     }
 
-    if let Some(errs) = data.get("errors").and_then(Value::as_array) {
-        if !errs.is_empty() {
-            let sub: Vec<String> = errs
-                .iter()
-                .take(3)
-                .map(|e| {
-                    e.as_str()
-                        .map(tail_chars_of_120)
-                        .unwrap_or_else(|| e.to_string())
-                })
-                .collect();
-            lines.push(format!("   INFO 页面错误: {}", sub.join("; ")));
-        }
+    if let Some(errs) = data.get("errors").and_then(Value::as_array)
+        && !errs.is_empty()
+    {
+        let sub: Vec<String> = errs
+            .iter()
+            .take(3)
+            .map(|e| {
+                e.as_str()
+                    .map(tail_chars_of_120)
+                    .unwrap_or_else(|| e.to_string())
+            })
+            .collect();
+        lines.push(format!("   INFO 页面错误: {}", sub.join("; ")));
     }
 
     (ok, lines)

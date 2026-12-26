@@ -136,13 +136,13 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
 
     // 143 批 wave5：行为层源件清单化——src/js 清单项入守卫面。
     let mf = base.join("src").join("js").join("manifest.txt");
-    if mf.exists() {
-        if let Ok(content) = fs::read_to_string(&mf) {
-            for ln in split_lines(&content) {
-                let ln = ln.trim();
-                if !ln.is_empty() && !ln.starts_with('#') {
-                    files.push(format!("src/js/{ln}"));
-                }
+    if mf.exists()
+        && let Ok(content) = fs::read_to_string(&mf)
+    {
+        for ln in split_lines(&content) {
+            let ln = ln.trim();
+            if !ln.is_empty() && !ln.starts_with('#') {
+                files.push(format!("src/js/{ln}"));
             }
         }
     }

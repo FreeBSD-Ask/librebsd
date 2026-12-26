@@ -190,10 +190,10 @@ fn dest_ok(root: &Path, rel: &str) -> bool {
         return false;
     }
     if !root.join(rel).is_file() {
-        if let Some(rest) = n.strip_prefix("05-卷册大纲/") {
-            if root.join(rest).is_file() {
-                return true;
-            }
+        if let Some(rest) = n.strip_prefix("05-卷册大纲/")
+            && root.join(rest).is_file()
+        {
+            return true;
         }
         return false;
     }
@@ -402,10 +402,10 @@ fn cn2int(s: &str) -> Option<i32> {
         return s.parse().ok();
     }
     let idx = |c: char| C_N2.chars().position(|x| x == c).map(|i| i as i32 + 1);
-    if let Some(i) = idx(s.chars().next()?) {
-        if s.chars().count() == 1 {
-            return Some(i);
-        }
+    if let Some(i) = idx(s.chars().next()?)
+        && s.chars().count() == 1
+    {
+        return Some(i);
     }
     if s == "十" {
         return Some(10);
@@ -455,15 +455,15 @@ fn outline_sub_keys(path: &Path) -> BTreeSet<(i32, i32, i32, i32)> {
                 .and_then(|c| cn2int(c.get(1).unwrap().as_str()));
             continue;
         }
-        if let Some(c) = ms.captures(&line) {
-            if let Some(v) = v {
-                keys.insert((
-                    v,
-                    c.get(1).unwrap().as_str().parse().unwrap(),
-                    c.get(2).unwrap().as_str().parse().unwrap(),
-                    c.get(3).unwrap().as_str().parse().unwrap(),
-                ));
-            }
+        if let Some(c) = ms.captures(&line)
+            && let Some(v) = v
+        {
+            keys.insert((
+                v,
+                c.get(1).unwrap().as_str().parse().unwrap(),
+                c.get(2).unwrap().as_str().parse().unwrap(),
+                c.get(3).unwrap().as_str().parse().unwrap(),
+            ));
         }
     }
     keys
@@ -488,17 +488,16 @@ fn summary_sub_keys(path: &Path) -> BTreeSet<(i32, i32, i32, i32)> {
             v = mv
                 .captures(s)
                 .and_then(|c| c.get(1).unwrap().as_str().parse().ok());
-        } else if indent >= 12 {
-            if let Some(c) = ms.captures(s) {
-                if let Some(v) = v {
-                    keys.insert((
-                        v,
-                        c.get(1).unwrap().as_str().parse().unwrap(),
-                        c.get(2).unwrap().as_str().parse().unwrap(),
-                        c.get(3).unwrap().as_str().parse().unwrap(),
-                    ));
-                }
-            }
+        } else if indent >= 12
+            && let Some(c) = ms.captures(s)
+            && let Some(v) = v
+        {
+            keys.insert((
+                v,
+                c.get(1).unwrap().as_str().parse().unwrap(),
+                c.get(2).unwrap().as_str().parse().unwrap(),
+                c.get(3).unwrap().as_str().parse().unwrap(),
+            ));
         }
     }
     keys
@@ -745,10 +744,11 @@ fn run_gate(root: &Path, mapdir: &Path) -> GR {
             continue;
         }
         let mut start = 0;
-        if !lines.is_empty() && lines[0].trim() == "---" {
-            if let Some(off) = lines.iter().skip(1).position(|ln| ln.trim() == "---") {
-                start = off + 2;
-            }
+        if !lines.is_empty()
+            && lines[0].trim() == "---"
+            && let Some(off) = lines.iter().skip(1).position(|ln| ln.trim() == "---")
+        {
+            start = off + 2;
         }
         let h1 = lines[start..]
             .iter()
@@ -790,10 +790,10 @@ fn run_gate(root: &Path, mapdir: &Path) -> GR {
     let mut unresolved: BTreeSet<String> = BTreeSet::new();
     if let Some(up) = read_tsv(&mapdir.join("ref-unresolved.tsv")) {
         for r in up {
-            if let Some(s) = r.get("source_id") {
-                if !s.is_empty() {
-                    unresolved.insert(s.clone());
-                }
+            if let Some(s) = r.get("source_id")
+                && !s.is_empty()
+            {
+                unresolved.insert(s.clone());
             }
         }
     }

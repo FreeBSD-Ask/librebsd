@@ -2030,40 +2030,40 @@ pub fn entry() -> ExitCode {
         .stack_size(512 * 1024 * 1024)
         .spawn(move || {
             let mut cli = Cli::parse_from(argv);
-            if let Cmd::AuditOutlineLanding { root, .. } = &mut cli.cmd {
-                if root.is_none() {
-                    *root = outline_root.clone();
-                }
+            if let Cmd::AuditOutlineLanding { root, .. } = &mut cli.cmd
+                && root.is_none()
+            {
+                *root = outline_root.clone();
             }
-            if let Cmd::AuditTitleConsistency { args } = &mut cli.cmd {
-                if let Some(ref p) = outline_root {
-                    args.insert(0, p.to_string_lossy().to_string());
-                    args.insert(0, "--root".to_string());
-                }
+            if let Cmd::AuditTitleConsistency { args } = &mut cli.cmd
+                && let Some(ref p) = outline_root
+            {
+                args.insert(0, p.to_string_lossy().to_string());
+                args.insert(0, "--root".to_string());
             }
-            if let Cmd::AuditPageAssets { args } = &mut cli.cmd {
-                if let Some(ref p) = outline_root {
-                    args.insert(0, p.to_string_lossy().to_string());
-                    args.insert(0, "--root".to_string());
-                }
+            if let Cmd::AuditPageAssets { args } = &mut cli.cmd
+                && let Some(ref p) = outline_root
+            {
+                args.insert(0, p.to_string_lossy().to_string());
+                args.insert(0, "--root".to_string());
             }
-            if let Cmd::MergeSubsections { args } = &mut cli.cmd {
-                if let Some(ref p) = outline_root {
-                    args.insert(0, p.to_string_lossy().to_string());
-                    args.insert(0, "--root".to_string());
-                }
+            if let Cmd::MergeSubsections { args } = &mut cli.cmd
+                && let Some(ref p) = outline_root
+            {
+                args.insert(0, p.to_string_lossy().to_string());
+                args.insert(0, "--root".to_string());
             }
-            if let Cmd::OaaRemapClaims { args } = &mut cli.cmd {
-                if let Some(ref p) = outline_root {
-                    args.insert(0, p.to_string_lossy().to_string());
-                    args.insert(0, "--root".to_string());
-                }
+            if let Cmd::OaaRemapClaims { args } = &mut cli.cmd
+                && let Some(ref p) = outline_root
+            {
+                args.insert(0, p.to_string_lossy().to_string());
+                args.insert(0, "--root".to_string());
             }
-            if let Cmd::OutlineWriter { args } = &mut cli.cmd {
-                if let Some(ref p) = outline_root {
-                    args.insert(0, p.to_string_lossy().to_string());
-                    args.insert(0, "--root".to_string());
-                }
+            if let Cmd::OutlineWriter { args } = &mut cli.cmd
+                && let Some(ref p) = outline_root
+            {
+                args.insert(0, p.to_string_lossy().to_string());
+                args.insert(0, "--root".to_string());
             }
             run(cli)
         })

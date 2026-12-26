@@ -143,10 +143,10 @@ fn discriminative_hit(
         let vol = *vols.iter().next()?;
         let w = if t.is_ascii() { 2 } else { 1 };
         *per_vol.entry(vol).or_default() += w;
-        if let Some(uid_map) = idx.get(&vol).and_then(|m| m.get(t)) {
-            if uid_map.len() == 1 {
-                best_uid.insert(vol, uid_map.iter().next().cloned());
-            }
+        if let Some(uid_map) = idx.get(&vol).and_then(|m| m.get(t))
+            && uid_map.len() == 1
+        {
+            best_uid.insert(vol, uid_map.iter().next().cloned());
         }
     }
     let (vol, score) = per_vol.iter().max_by_key(|(_, s)| **s)?;
@@ -178,12 +178,12 @@ fn vol_to_group(root: &Path) -> BTreeMap<u32, String> {
     map
 }
 
+/// 单条待重路由候选：(claim_id, target_uid, batch, judged_at, claim_text, origin_verdict)。
+type RejectedRow = (String, String, String, String, String, String);
+
 /// 候选集与文本：优先快照，回退 claim 库。`origin_verdict` 携带原始判据供台账标注。
 /// 首轮只取 REJECTED/OUT_OF_SCOPE；`include_shared_nc` 时并入 NC/NE（二轮共用泛词泄漏）。
-fn load_rejected(
-    cfg: &RerouteCfg,
-) -> Result<Vec<(String, String, String, String, String, String)>> {
-    // (claim_id, target_uid, batch, judged_at, claim_text, origin_verdict)
+fn load_rejected(cfg: &RerouteCfg) -> Result<Vec<RejectedRow>> {
     let slot_table = judge::tbl("slot_assignment", &cfg.table_suffix);
     let verdict_filter = if cfg.include_shared_nc {
         "(verdict='REJECTED' AND reason_code='OUT_OF_SCOPE') \
@@ -350,8 +350,6 @@ pub fn run(cfg: &RerouteCfg) -> Result<()> {
         } else if let Some((dvol, dscore, uid)) = &disc {
             if *dscore >= 2 {
                 ("REROUTE", *dvol, uid.clone())
-            } else if best_w >= 0.45 {
-                ("WEAK", *dvol, uid.clone())
             } else {
                 ("WEAK", *dvol, uid.clone())
             }
@@ -438,10 +436,7 @@ pub fn run(cfg: &RerouteCfg) -> Result<()> {
     if !ncne_reject.is_empty() {
         let slot_table = judge::tbl("slot_assignment", &cfg.table_suffix);
         let now = chrono::Local::now().format("%Y-%m-%d %H:%M:%S").to_string();
-        let ids: Vec<String> = ncne_reject
-            .iter()
-            .map(|c| duck::quote_literal(c))
-            .collect();
+        let ids: Vec<String> = ncne_reject.iter().map(|c| duck::quote_literal(c)).collect();
         for chunk in ids.chunks(500) {
             let sql = format!(
                 "UPDATE {slot_table} SET verdict='REJECTED', reason_code='OUT_OF_SCOPE', \

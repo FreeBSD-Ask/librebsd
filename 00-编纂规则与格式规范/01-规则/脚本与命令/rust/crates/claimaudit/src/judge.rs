@@ -1101,13 +1101,13 @@ fn load_candidates_from_snapshot(cfg: &JudgeCfg, snap: &Path) -> Result<Vec<Valu
     }
     if let Ok(sm) = std::fs::metadata(snap).and_then(|m| m.modified()) {
         for (label, p) in [("claim_db", &cfg.claim_db), ("audit_db", &cfg.audit_db)] {
-            if let Ok(mm) = std::fs::metadata(p).and_then(|m| m.modified()) {
-                if mm > sm {
-                    eprintln!(
-                        "[judge] 警告：{label} mtime 晚于候选快照；若全库归卷已变，先重跑 `claimaudit snapshot --wave2 --group {} --apply`",
-                        cfg.group
-                    );
-                }
+            if let Ok(mm) = std::fs::metadata(p).and_then(|m| m.modified())
+                && mm > sm
+            {
+                eprintln!(
+                    "[judge] 警告：{label} mtime 晚于候选快照；若全库归卷已变，先重跑 `claimaudit snapshot --wave2 --group {} --apply`",
+                    cfg.group
+                );
             }
         }
     }

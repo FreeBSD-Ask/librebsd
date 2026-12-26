@@ -164,12 +164,12 @@ fn outline_keys(root: &Path) -> std::io::Result<VolKeys> {
         if let Some(c) = vol_head_re().captures(line) {
             vol = cn2int(c.get(1).unwrap().as_str());
         }
-        if let Some(c) = outline_line_re().captures(line) {
-            if let Some(v) = vol {
-                out.entry(v)
-                    .or_default()
-                    .insert((v, c.get(1).unwrap().as_str().to_string()));
-            }
+        if let Some(c) = outline_line_re().captures(line)
+            && let Some(v) = vol
+        {
+            out.entry(v)
+                .or_default()
+                .insert((v, c.get(1).unwrap().as_str().to_string()));
         }
     }
     Ok(out)
@@ -219,10 +219,10 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
     let empty: BTreeSet<Key> = BTreeSet::new();
     let mut bad: Vec<(u32, Vec<Key>, Vec<Key>)> = Vec::new();
     for &v in &vols {
-        if let Some(w) = want {
-            if v != w {
-                continue;
-            }
+        if let Some(w) = want
+            && v != w
+        {
+            continue;
         }
         let f = fk.get(&v).unwrap_or(&empty);
         let o = ok.get(&v).unwrap_or(&empty);

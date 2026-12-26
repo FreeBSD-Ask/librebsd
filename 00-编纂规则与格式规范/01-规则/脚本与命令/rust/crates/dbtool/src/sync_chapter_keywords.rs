@@ -285,13 +285,13 @@ fn load_current(path: &Path) -> std::result::Result<Book, i32> {
             return Err(2);
         }
     };
-    if let Value::Object(m) = &doc {
-        if m.contains_key("chapters") {
-            say!(
-                "FATAL chapter_keywords.json 为结构化文档（含 meta/chapters 等顶层键），现由 sync_outline_mirror.py --write 生成；本器与之写者冲突待裁定，拒绝继续（不写盘）。"
-            );
-            return Err(2);
-        }
+    if let Value::Object(m) = &doc
+        && m.contains_key("chapters")
+    {
+        say!(
+            "FATAL chapter_keywords.json 为结构化文档（含 meta/chapters 等顶层键），现由 sync_outline_mirror.py --write 生成；本器与之写者冲突待裁定，拒绝继续（不写盘）。"
+        );
+        return Err(2);
     }
     let mut out: Book = Book::default();
     if let Value::Object(m) = doc {

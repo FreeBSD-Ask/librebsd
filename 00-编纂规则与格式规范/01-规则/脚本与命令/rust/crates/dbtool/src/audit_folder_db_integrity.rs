@@ -188,10 +188,10 @@ fn infer_unindexed_reason(
     if is_in_skip_subfolder(folder_rel, skip) {
         return "skipped_by_rules";
     }
-    if let (Some(m), Some(b)) = (mtime, built_at) {
-        if m > b {
-            return "newly_added";
-        }
+    if let (Some(m), Some(b)) = (mtime, built_at)
+        && m > b
+    {
+        return "newly_added";
     }
     "others"
 }

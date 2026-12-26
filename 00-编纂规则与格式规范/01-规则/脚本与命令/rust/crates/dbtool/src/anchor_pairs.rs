@@ -306,21 +306,21 @@ fn run_gate(root: &Path, check: bool, json_path: Option<&str>, csv_path: Option<
         g_s
     );
 
-    if let Some(csv) = csv_path {
-        if !out.rows.is_empty() {
-            let mut buf = String::from("code,family,file,detail\n");
-            for r in &out.rows {
-                buf.push_str(&format!(
-                    "{},{},{},{}\n",
-                    csv_field(r.code),
-                    csv_field(&r.family),
-                    csv_field(&r.file),
-                    csv_field(&r.detail)
-                ));
-            }
-            if fs::write(csv, buf).is_ok() {
-                println!("  文件级清单：{}（{} 行）", csv, out.rows.len());
-            }
+    if let Some(csv) = csv_path
+        && !out.rows.is_empty()
+    {
+        let mut buf = String::from("code,family,file,detail\n");
+        for r in &out.rows {
+            buf.push_str(&format!(
+                "{},{},{},{}\n",
+                csv_field(r.code),
+                csv_field(&r.family),
+                csv_field(&r.file),
+                csv_field(&r.detail)
+            ));
+        }
+        if fs::write(csv, buf).is_ok() {
+            println!("  文件级清单：{}（{} 行）", csv, out.rows.len());
         }
     }
     if let Some(jp) = json_path {

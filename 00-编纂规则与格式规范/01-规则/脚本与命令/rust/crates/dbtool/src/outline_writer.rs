@@ -684,13 +684,13 @@ fn build_plan(a: &A) -> std::result::Result<State, Abort> {
         let full = under(&input_root, &full, what)?;
         must_exist(&full, what)
     };
-    if let Some(sr) = &scan_root_fixed {
-        if !sr.is_dir() {
-            return Err(Abort::new(format!(
-                "[check] --scan-root 不是目录：{}",
-                py_path(sr)
-            )));
-        }
+    if let Some(sr) = &scan_root_fixed
+        && !sr.is_dir()
+    {
+        return Err(Abort::new(format!(
+            "[check] --scan-root 不是目录：{}",
+            py_path(sr)
+        )));
     }
     let narr_path = inp(&a.narr, "--narr")?;
     let cmap_path = match &a.claim_map {
@@ -882,11 +882,11 @@ fn build_plan(a: &A) -> std::result::Result<State, Abort> {
             continue;
         }
         let pk_i: i64 = pk.parse().unwrap_or(0);
-        if let Some((lo, hi)) = span {
-            if !(lo <= pk_i && pk_i <= hi) {
-                add_bad!(pk, format!("pk 越界（批号段 {lo}-{hi}）"));
-                continue;
-            }
+        if let Some((lo, hi)) = span
+            && !(lo <= pk_i && pk_i <= hi)
+        {
+            add_bad!(pk, format!("pk 越界（批号段 {lo}-{hi}）"));
+            continue;
         }
         let entry = match cmap.get(pk) {
             Some(e) => e,
@@ -922,11 +922,11 @@ fn build_plan(a: &A) -> std::result::Result<State, Abort> {
             add_bad!(pk, format!("等级非法：{}", py_repr(&lv)));
             continue;
         }
-        if let (Some(c), Some(d)) = (&lv_c, &lv_d) {
-            if c != d {
-                add_bad!(pk, format!("等级冲突：candidates={c}／db={d}"));
-                continue;
-            }
+        if let (Some(c), Some(d)) = (&lv_c, &lv_d)
+            && c != d
+        {
+            add_bad!(pk, format!("等级冲突：candidates={c}／db={d}"));
+            continue;
         }
         // ── 宿主权威解析
         let mut cands: Vec<String> = Vec::new();
@@ -1277,17 +1277,17 @@ fn do_write(st: &State, a: &A) -> std::result::Result<i32, Abort> {
 
     let close_ledger = |fh: &mut Option<fs::File>, failed: bool| {
         *fh = None;
-        if !ledger_existed {
-            if let Some(lp) = &ledger {
-                if lp.exists() && fs::metadata(lp).map(|m| m.len()).unwrap_or(1) == 0 {
-                    let _ = fs::remove_file(lp);
-                    say!(
-                        "[cleanup]{} 已删除本次运行新建且无记录的空台账：{}",
-                        if failed { "（失败路径）" } else { "" },
-                        lp.display()
-                    );
-                }
-            }
+        if !ledger_existed
+            && let Some(lp) = &ledger
+            && lp.exists()
+            && fs::metadata(lp).map(|m| m.len()).unwrap_or(1) == 0
+        {
+            let _ = fs::remove_file(lp);
+            say!(
+                "[cleanup]{} 已删除本次运行新建且无记录的空台账：{}",
+                if failed { "（失败路径）" } else { "" },
+                lp.display()
+            );
         }
     };
 
@@ -1740,11 +1740,9 @@ fn cmd_selftest(_repo: &Path) -> i32 {
         if bad_key {
             rows.push(format!("9999999\t{hostrel}\t坏 key 演练叙述，claim 越界。"));
         }
-        if empty_narr {
-            if let Some(last) = rows.last_mut() {
-                let pk = last.split('\t').next().unwrap_or("").to_string();
-                *last = format!("{pk}\t{hostrel}\t");
-            }
+        if empty_narr && let Some(last) = rows.last_mut() {
+            let pk = last.split('\t').next().unwrap_or("").to_string();
+            *last = format!("{pk}\t{hostrel}\t");
         }
         let _ = fs::write(inp.join("narr.tsv"), rows.join("\n") + "\n");
         let mut cands: Vec<String> = (1..=n)

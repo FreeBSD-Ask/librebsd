@@ -119,10 +119,10 @@ fn load_judgements(root: &Path) -> HashMap<String, JVal> {
             };
             let has_new = r_get(&ro, "新摘要句").is_some();
             let pan = r_str(&ro, "判定").unwrap_or_default();
-            if has_new || pan == "fix-format" || pan == "fix-text" {
-                if let Some(key) = r_str(&ro, "key") {
-                    jud.insert(key, r);
-                }
+            if (has_new || pan == "fix-format" || pan == "fix-text")
+                && let Some(key) = r_str(&ro, "key")
+            {
+                jud.insert(key, r);
             }
         }
     }
@@ -142,10 +142,10 @@ fn load_fetch(root: &Path) -> HashMap<String, JVal> {
             if l.trim().is_empty() {
                 continue;
             }
-            if let Ok(r) = parse_json(l) {
-                if let Some(key) = as_obj(&r).and_then(|o| obj_get(o, "key")).and_then(as_str) {
-                    fetch.insert(key.to_string(), r);
-                }
+            if let Ok(r) = parse_json(l)
+                && let Some(key) = as_obj(&r).and_then(|o| obj_get(o, "key")).and_then(as_str)
+            {
+                fetch.insert(key.to_string(), r);
             }
         }
     }
@@ -160,20 +160,18 @@ fn load_over22(root: &Path) -> HashMap<String, String> {
         .join("work")
         .join("_over22_fix.json");
     let mut over22: HashMap<String, String> = HashMap::new();
-    if over22p.is_file() {
-        if let Ok(text) = std::fs::read_to_string(&over22p) {
-            if let Ok(doc) = parse_json(&text) {
-                if let Some(o) = as_obj(&doc) {
-                    for (k, v) in o {
-                        if k.contains('|') {
-                            if let Some(s) = as_str(v) {
-                                over22.insert(k.clone(), s.to_string());
-                            }
-                        } else {
-                            eprintln!("  ! over22 裸 pk 键已忽略（须 db|pk 复合键）: {}", k);
-                        }
-                    }
+    if over22p.is_file()
+        && let Ok(text) = std::fs::read_to_string(&over22p)
+        && let Ok(doc) = parse_json(&text)
+        && let Some(o) = as_obj(&doc)
+    {
+        for (k, v) in o {
+            if k.contains('|') {
+                if let Some(s) = as_str(v) {
+                    over22.insert(k.clone(), s.to_string());
                 }
+            } else {
+                eprintln!("  ! over22 裸 pk 键已忽略（须 db|pk 复合键）: {}", k);
             }
         }
     }

@@ -69,10 +69,10 @@ fn star_pair_spans(s: &str) -> Vec<(usize, usize, String)> {
         if prev == Some('/') {
             continue;
         }
-        if let Some(n) = next {
-            if n.is_alphanumeric() || n == '_' {
-                continue;
-            }
+        if let Some(n) = next
+            && (n.is_alphanumeric() || n == '_')
+        {
+            continue;
         }
         out.push((ci, cj - 1, m[1].to_string()));
     }
@@ -137,10 +137,11 @@ fn violation_stars(s: &str) -> std::collections::HashSet<usize> {
         }
         let prev = if i > 0 { Some(chars[i - 1]) } else { None };
         let next = chars.get(i + 1).copied();
-        if let (Some(p), Some(n)) = (prev, next) {
-            if (p as u32) > 0x2E7F && (n as u32) > 0x2E7F {
-                vs.insert(i);
-            }
+        if let (Some(p), Some(n)) = (prev, next)
+            && (p as u32) > 0x2E7F
+            && (n as u32) > 0x2E7F
+        {
+            vs.insert(i);
         }
     }
     vs
@@ -186,10 +187,10 @@ fn load_done(aud: &Path) -> std::collections::HashSet<String> {
             if l.trim().is_empty() {
                 continue;
             }
-            if let Ok(v) = serde_json::from_str::<Value>(l) {
-                if let Some(k) = v.get("key").and_then(|x| x.as_str()) {
-                    done.insert(k.to_string());
-                }
+            if let Ok(v) = serde_json::from_str::<Value>(l)
+                && let Some(k) = v.get("key").and_then(|x| x.as_str())
+            {
+                done.insert(k.to_string());
             }
         }
     }
@@ -311,10 +312,10 @@ fn main_flow(root: &Path, o: &Opts) -> i32 {
             if l.trim().is_empty() {
                 continue;
             }
-            if let Ok(v) = serde_json::from_str::<Value>(l) {
-                if let Some(k) = v.get("key").and_then(|x| x.as_str()) {
-                    fetch.insert(k.to_string(), v.clone());
-                }
+            if let Ok(v) = serde_json::from_str::<Value>(l)
+                && let Some(k) = v.get("key").and_then(|x| x.as_str())
+            {
+                fetch.insert(k.to_string(), v.clone());
             }
         }
     }
@@ -394,10 +395,10 @@ fn main_flow(root: &Path, o: &Opts) -> i32 {
             }
             if let Some(level) = fb.and_then(|v| v.get("level").and_then(|x| x.as_str())) {
                 let next = lines.get(i + 1).copied().unwrap_or("");
-                if let Some(hm) = rx(r"证据等级：(L\d)").captures(next) {
-                    if &hm[1] != level {
-                        fails.push(format!("G4 等级不符 DB 真值 {level}: {rel}:{}", i + 2));
-                    }
+                if let Some(hm) = rx(r"证据等级：(L\d)").captures(next)
+                    && &hm[1] != level
+                {
+                    fails.push(format!("G4 等级不符 DB 真值 {level}: {rel}:{}", i + 2));
                 }
             }
         }

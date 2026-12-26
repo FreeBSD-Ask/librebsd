@@ -302,21 +302,20 @@ impl Outline {
                 ch = ch_title_re()
                     .captures(sub)
                     .and_then(|c| c[1].parse::<u32>().ok());
-                if let (Some(v), Some(c)) = (vol.filter(|v| *v != 0), ch.filter(|c| *c != 0)) {
-                    if let Some(set) = o.chapters.get_mut(&v) {
-                        set.insert(c);
-                    }
+                if let (Some(v), Some(c)) = (vol.filter(|v| *v != 0), ch.filter(|c| *c != 0))
+                    && let Some(set) = o.chapters.get_mut(&v)
+                {
+                    set.insert(c);
                 }
-            } else if let Some(body) = l.strip_prefix("- ") {
-                if let Some(c) = sec_line_re().captures(l) {
-                    if let (Some(v), Some(cn)) = (vol.filter(|v| *v != 0), ch.filter(|c| *c != 0)) {
-                        let n = c[1].parse::<u32>().unwrap_or(u32::MAX);
-                        let mm = c[2].parse::<u32>().unwrap_or(u32::MAX);
-                        o.sections.entry((v, cn)).or_default().insert((n, mm));
-                        let title = body.split("@@").next().unwrap_or("").trim().to_string();
-                        o.title.insert((v, cn, n, mm), title);
-                    }
-                }
+            } else if let Some(body) = l.strip_prefix("- ")
+                && let Some(c) = sec_line_re().captures(l)
+                && let (Some(v), Some(cn)) = (vol.filter(|v| *v != 0), ch.filter(|c| *c != 0))
+            {
+                let n = c[1].parse::<u32>().unwrap_or(u32::MAX);
+                let mm = c[2].parse::<u32>().unwrap_or(u32::MAX);
+                o.sections.entry((v, cn)).or_default().insert((n, mm));
+                let title = body.split("@@").next().unwrap_or("").trim().to_string();
+                o.title.insert((v, cn, n, mm), title);
             }
             o.vol_by_ln[i] = vol;
         }
@@ -391,14 +390,14 @@ fn scan(o: &Outline, lines: &[&str]) -> Hits {
                     continue;
                 }
                 let sec_head: String = tc[m_end..].iter().take(20).collect();
-                if let Some((n, mm)) = find_sec(&sec_head) {
-                    if !o.has_sec(*vol, ch, n, mm) {
-                        h.p2.push((
-                            i,
-                            format!("节号不存在：第{vol}卷第{ch}章 {n}.{mm}"),
-                            seg.to_string(),
-                        ));
-                    }
+                if let Some((n, mm)) = find_sec(&sec_head)
+                    && !o.has_sec(*vol, ch, n, mm)
+                {
+                    h.p2.push((
+                        i,
+                        format!("节号不存在：第{vol}卷第{ch}章 {n}.{mm}"),
+                        seg.to_string(),
+                    ));
                 }
             }
 
@@ -418,29 +417,28 @@ fn scan(o: &Outline, lines: &[&str]) -> Hits {
                     if let Some(cm) = ch_ref_re().captures(&head) {
                         let w = cm.get(0).expect("整匹配");
                         let c_end = head[..w.start()].chars().count() + w.as_str().chars().count();
-                        if live_from(&tc, c_end) {
-                            if let Ok(c) = cm[1].parse::<u32>() {
-                                if o.has_ch(*v, c) {
-                                    host = Some((*v, c));
-                                }
-                            }
+                        if live_from(&tc, c_end)
+                            && let Ok(c) = cm[1].parse::<u32>()
+                            && o.has_ch(*v, c)
+                        {
+                            host = Some((*v, c));
                         }
                     }
                 }
-                if let Some((v, c)) = host {
-                    if o.has_sec(v, c, n, mm) {
-                        let t = norm(o.sec_title(v, c, n, mm).unwrap_or(""));
-                        let q = norm(quoted);
-                        if !t.is_empty() && !q.is_empty() && !t.contains(&q) && !q.contains(&t) {
-                            h.p1.push((
-                                i,
-                                format!(
-                                    "引号节名不符：第{v}卷第{c}章 {n}.{mm} 引「{quoted}」实为「{}」",
-                                    take_chars(&t, 20)
-                                ),
-                                seg.to_string(),
-                            ));
-                        }
+                if let Some((v, c)) = host
+                    && o.has_sec(v, c, n, mm)
+                {
+                    let t = norm(o.sec_title(v, c, n, mm).unwrap_or(""));
+                    let q = norm(quoted);
+                    if !t.is_empty() && !q.is_empty() && !t.contains(&q) && !q.contains(&t) {
+                        h.p1.push((
+                            i,
+                            format!(
+                                "引号节名不符：第{v}卷第{c}章 {n}.{mm} 引「{quoted}」实为「{}」",
+                                take_chars(&t, 20)
+                            ),
+                            seg.to_string(),
+                        ));
                     }
                 }
             }

@@ -114,6 +114,7 @@
 | 高风险任务、长线收口、结构加级后的反思、普适性判定与全局回流 | `13-软件工程/09-reflection-generalization.md`＋`工程实践规则.md` §0.7 |
 | 不可逆里程碑的 tag 命名、annotated 说明、台账与禁移动/force | `13-软件工程/09-reflection-generalization.md` §2.10＋`工程实践规则.md` §11 |
 | 临时文件、垃圾文件、旁路副本、缓存与错名目录的清理 | `工程实践规则.md` §12＋`脚本与命令/cleanup_temp.py`＋`脚本与命令/root-manifest.tsv`＋`脚本与命令/script-quota.txt`＋`dbtool audit-temp-residue`（第四十件） |
+| Rust 与 C/C++ 工具链选型、LLVM 原生、不引入 GNU 工具与淘汰 MSVC | `工程实践规则.md` §17＋`脚本与命令/rust/engineering-standards.txt` |
 | 合规认证、Linux 文化挪用、仅 FreeBSD 内容跨 BSD/UNIX/macOS 扩展 | `主题规则.md` |
 | 项目统摄史观的引用、释读、映射 | `释读规则.md` |
 | 操作系统功能对比与结果回写代码仓库数据库 | `功能对比与数据库回写规则.md` |
@@ -174,6 +175,7 @@
 10. **抓取不受 robots.txt 或类似限制约束**（项目既定口径）。
 11. **Git 暂存门槛**：除非显式批准，不应 `git add` 被 `.gitignore` 排除的条目（含 `-f`／`--force`）与单个 **>5 MB**（5 242 880 字节）的文件；暂存前用 `git status --ignored`、`git diff --cached --numstat` 自查，误加用 `git rm --cached` 撤回。**已由双阶段 hook（`git_commit_gate.py`，2026-10-17 ykla 批准安装并扩展）自动执行**：pre-commit 自动改正（直角引号弯化／零宽删除／CRLF→LF，仅文档类文件）；commit-msg 阻断（G1 忽略条目／G2 大文件／B2 根目录新条目／B3 备份删除／B4 全角空格／**B5 旁路备份副本**（无放行标记，与红线 12 同口径；状态 D 不拦以免堵死整改删除）／**H3 暂存 .md 含直角引号六码位**——与第二十四件同口径的提交期兜底，F1 不触及的代码上下文与内容层面在此阻断／**H1 提交说明质量**——首行非空、≥8 字符、非占位、无 BOM，无放行标记），批准标记 `APPROVED-IGNORED:`／`APPROVED-BIGFILE:`／`APPROVED-BY-OWNER:` 放行，`--no-verify` 绕过应留痕。详见 `流程规则/08-Git 与提交.md`“Git 暂存规则”。
 12. **不应旁路备份副本**（2026-10-23 用户令）：任何目录（**含 `script/`**）不应创建 `.bak`／`.bak-`／`.bak_`／`.pre`／`.prebak*`／`-bak`／`.orig`／`.rej`／`~` 等备份副本或 `script/_bak/`、`prebak-*` 备份目录；留痕与回滚唯一靠 Git（提交、标签、`git show`），数据库快照唯一靠 `12-数据库备份/` 三计划任务＋专项正式槽。违规件按“识别→逐件记录路径/字节/sha256→删除→复扫为零”处置，第四步由第三十六件 `dbtool audit-sidecar-backup` 常态执行（`--dump` 落逐件台账）。**执行器与输出目录命名不应含被清扫模式**（实测清扫器自删致台账丢失）。详见 `流程规则/03-文件、编码与路径.md`“临时文件规则”与“旁路备份残留扫描门禁”。
+13. **LLVM 原生工具链铁律**（2026-12-26 ykla 令）：Rust 与 C/C++ 构建链一律 LLVM 原生（Windows 宿主 `x86_64-pc-windows-gnullvm`，链接与 C 编译走 LLVM clang／lld／rust-lld／llvm-*）；不引入 GNU 工具（gcc／binutils／MSYS2／MinGW-GCC），全面淘汰 MSVC（cl.exe／link.exe／Windows SDK／VS Build Tools 与 MSVC Rust 工具链）；判据正文见 `工程实践规则.md` §17，版本单点见 `脚本与命令/rust/engineering-standards.txt`。
 
 ### 二、每批必跑门禁
 

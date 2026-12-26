@@ -109,10 +109,10 @@ pub fn run(root: &Path, argv: &[String]) -> Result<ExitCode> {
     let mut primary_ids = std::collections::BTreeSet::new();
     for item in &auto {
         let reason = item["reason"].as_str().unwrap_or("");
-        if reason == "exact_duplicate" || reason == "fuzzy_duplicate" {
-            if let Some(pid) = item["primary_reference_id"].as_str() {
-                primary_ids.insert(pid.to_string());
-            }
+        if (reason == "exact_duplicate" || reason == "fuzzy_duplicate")
+            && let Some(pid) = item["primary_reference_id"].as_str()
+        {
+            primary_ids.insert(pid.to_string());
         }
         let (ok, msg) = execute_deletion(&a.db, root, item)?;
         if ok {
@@ -443,14 +443,14 @@ fn pre_deletion_checks(db: &Path, item: &serde_json::Value) -> (bool, String) {
         ),
     )
     .ok();
-    if let Some(rows) = cr_rows {
-        if !rows.is_empty() {
-            let ids: Vec<String> = rows
-                .iter()
-                .filter_map(|r| r["cid"].as_str().map(String::from))
-                .collect();
-            return (false, format!("被 chapter_reviews 引用: {:?}", ids));
-        }
+    if let Some(rows) = cr_rows
+        && !rows.is_empty()
+    {
+        let ids: Vec<String> = rows
+            .iter()
+            .filter_map(|r| r["cid"].as_str().map(String::from))
+            .collect();
+        return (false, format!("被 chapter_reviews 引用: {:?}", ids));
     }
     (true, "通过".to_string())
 }

@@ -203,7 +203,7 @@ jobs:
   #   等浮动第三方 action。键＝OS＋rustc -V（去符号）＋Cargo.lock 的 hashFiles 摘要，
   #   toolchain 换版或依赖变动即换键，避免脏命中。
   # 工具链：用 runner 自带 rustup 装 stable，不引 dtolnay/rust-toolchain；工具版本取
-  #   rust/engineering-standards.txt（cargo-deny 0.22.2／cargo-audit 0.23.0／cargo-vet 0.10.3／
+  #   rust/engineering-standards.txt（cargo-deny 0.22.3／cargo-audit 0.23.0／cargo-vet 0.10.5／
   #   cargo-sbom 0.10.0）。
   rust-quality:
     name: Rust 质量作业
@@ -229,7 +229,7 @@ jobs:
         run: |
           rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal
           rustup default "$RUST_TOOLCHAIN"
-          rustup component add rustfmt clippy
+          rustup component add rustfmt clippy llvm-tools
           rustc -V
           cargo -V
           rustfmt -V
@@ -314,8 +314,8 @@ jobs:
 
       # 依赖政策硬门禁（deny.toml 入库，ADR-0027）。版本取 engineering-standards.txt tool.cargo-deny。
       # 注：本机 cargo-deny 安装曾因 zstd-sys 缺 clang 失败，故不在本机复现，只在此 ubuntu runner 编译。
-      - name: 安装 cargo-deny 0.22.2
-        run: cargo install --locked cargo-deny@0.22.2
+      - name: 安装 cargo-deny 0.22.3
+        run: cargo install --locked cargo-deny@0.22.3
 
       - name: cargo deny check（硬门禁）
         working-directory: 00-编纂规则与格式规范/01-规则/脚本与命令/rust
@@ -331,8 +331,8 @@ jobs:
 
       # bootstrap 例外：supply-chain/imports.lock 尚未生成，首次 `cargo vet --locked` 必然失败；
       # imports.lock 落库后删除 continue-on-error，改为硬门禁（任务书 §6.7.4）。
-      - name: 安装 cargo-vet 0.10.3
-        run: cargo install --locked cargo-vet@0.10.3
+      - name: 安装 cargo-vet 0.10.5
+        run: cargo install --locked cargo-vet@0.10.5
 
       - name: cargo vet（bootstrap 例外，暂不阻断）
         continue-on-error: true

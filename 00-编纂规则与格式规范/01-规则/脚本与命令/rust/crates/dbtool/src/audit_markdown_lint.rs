@@ -326,10 +326,8 @@ fn glob_dir(dir: &Path, pats: &[String], root: &Path, out: &mut Vec<String>) {
         let is_file = e.file_type().map(|t| t.is_file()).unwrap_or(false);
         let is_dir = e.file_type().map(|t| t.is_dir()).unwrap_or(false);
         if last {
-            if is_file {
-                if let Ok(rel) = p.strip_prefix(root) {
-                    out.push(rel_posix(rel));
-                }
+            if is_file && let Ok(rel) = p.strip_prefix(root) {
+                out.push(rel_posix(rel));
             }
         } else if is_dir {
             glob_dir(&p, &pats[1..], root, out);

@@ -117,10 +117,10 @@ fn audit(html: &str) -> Vec<String> {
             }
             vol += 1;
             chs.clear();
-        } else if let Some(x) = c.get(1) {
-            if let Ok(n) = x.as_str().parse::<usize>() {
-                chs.push(n);
-            }
+        } else if let Some(x) = c.get(1)
+            && let Ok(n) = x.as_str().parse::<usize>()
+        {
+            chs.push(n);
         }
     }
     if !chs.is_empty() && chs != (1..=chs.len()).collect::<Vec<_>>() {

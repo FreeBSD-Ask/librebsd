@@ -236,12 +236,11 @@ fn build_maps(d: &str) -> Maps {
             let mut secs = HashSet::new();
             for c in sn_re().captures_iter(&area) {
                 let y = c.get(1).map(|m| m.as_str()).unwrap_or("");
-                if y.matches('.').count() == 1 {
-                    if let Some(part) = y.split('.').nth(1) {
-                        if let Ok(n) = part.parse() {
-                            secs.insert(n);
-                        }
-                    }
+                if y.matches('.').count() == 1
+                    && let Some(part) = y.split('.').nth(1)
+                    && let Ok(n) = part.parse()
+                {
+                    secs.insert(n);
                 }
             }
             vol_sec.insert((*vid, *cno), secs);
@@ -441,10 +440,10 @@ fn run_gate(d: &str, selftest: bool) -> i32 {
         if let Some(c) = b.c {
             loc.push_str(&format!(" 第{c}章"));
         }
-        if let Some(sec) = b.sec {
-            if let Some(c) = b.c {
-                loc.push_str(&format!(" {c}.{sec}"));
-            }
+        if let Some(sec) = b.sec
+            && let Some(c) = b.c
+        {
+            loc.push_str(&format!(" {c}.{sec}"));
         }
         println!("\n[悬空分工注] {loc} 形制{}：{}", b.form, b.why);
         println!("    ...{}...", b.ctx);

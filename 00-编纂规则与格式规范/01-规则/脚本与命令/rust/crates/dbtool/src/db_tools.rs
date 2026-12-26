@@ -240,13 +240,13 @@ pub fn verify(root: &Path, argv: &[String]) -> Result<ExitCode> {
         }
         i += 1;
     }
-    if let Some(n) = &name {
-        if !is_known(n) {
-            bail!(
-                "未知库名：{n}（可用：{}）",
-                SCOPE.iter().map(|(x, _)| *x).collect::<Vec<_>>().join(", ")
-            );
-        }
+    if let Some(n) = &name
+        && !is_known(n)
+    {
+        bail!(
+            "未知库名：{n}（可用：{}）",
+            SCOPE.iter().map(|(x, _)| *x).collect::<Vec<_>>().join(", ")
+        );
     }
     if list {
         return cmd_list(root);

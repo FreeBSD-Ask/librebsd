@@ -475,14 +475,14 @@ fn guard_claims_verdict(stats: &Value, state: &Value) -> (String, Vec<String>) {
     if let Some(sd) = old
         .and_then(|c| c.get("fact_distinct"))
         .and_then(Value::as_i64)
+        && sd > 0
+        && (fact_distinct as f64) < sd as f64 * 0.5
     {
-        if sd > 0 && (fact_distinct as f64) < sd as f64 * 0.5 {
-            verdict = 2;
-            reasons.push(format!(
-                "S2 fact_text distinct 骤降 {} < 快照 {} × 0.5",
-                fact_distinct, sd
-            ));
-        }
+        verdict = 2;
+        reasons.push(format!(
+            "S2 fact_text distinct 骤降 {} < 快照 {} × 0.5",
+            fact_distinct, sd
+        ));
     }
     if upd_pct > 0.5 {
         verdict = 2;
@@ -491,11 +491,12 @@ fn guard_claims_verdict(stats: &Value, state: &Value) -> (String, Vec<String>) {
             upd_pct * 100.0
         ));
     }
-    if let Some(sr) = old.and_then(|c| c.get("rows")).and_then(Value::as_i64) {
-        if sr > 0 && (rows as f64) < sr as f64 * 0.9 {
-            verdict = 2;
-            reasons.push(format!("S4 evidence 行数骤降 {} < 快照 {} × 0.9", rows, sr));
-        }
+    if let Some(sr) = old.and_then(|c| c.get("rows")).and_then(Value::as_i64)
+        && sr > 0
+        && (rows as f64) < sr as f64 * 0.9
+    {
+        verdict = 2;
+        reasons.push(format!("S4 evidence 行数骤降 {} < 快照 {} × 0.9", rows, sr));
     }
     if reasons.is_empty() {
         reasons.push("S1—S4 绝对判据与快照比值均通过".to_string());
@@ -521,11 +522,12 @@ fn guard_generic_verdict(name: &str, stats: &Value, state: &Value) -> (String, V
                 reasons.push(format!("G1 表消失：{}", missing.join("、")));
             }
         }
-        if let Some(pr) = prev.get("total_rows").and_then(Value::as_i64) {
-            if pr > 0 && (total as f64) < pr as f64 * 0.9 {
-                verdict = 2;
-                reasons.push(format!("G2 总行数骤降 {} < 快照 {} × 0.9", total, pr));
-            }
+        if let Some(pr) = prev.get("total_rows").and_then(Value::as_i64)
+            && pr > 0
+            && (total as f64) < pr as f64 * 0.9
+        {
+            verdict = 2;
+            reasons.push(format!("G2 总行数骤降 {} < 快照 {} × 0.9", total, pr));
         }
     }
     if reasons.is_empty() {

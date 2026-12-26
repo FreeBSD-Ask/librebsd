@@ -400,10 +400,13 @@ fn skip_span(
         || line[..s].iter().all(|c| c.is_whitespace())
         || pre.is_some_and(|c| c.is_whitespace() || is_punct_or_symbol(c));
     if !opener_ok {
-        if let Some(p) = pre {
-            if p.is_ascii() && is_ascii_word(p) && first.is_ascii() && is_ascii_word(first) {
-                return true;
-            }
+        if let Some(p) = pre
+            && p.is_ascii()
+            && is_ascii_word(p)
+            && first.is_ascii()
+            && is_ascii_word(first)
+        {
+            return true;
         }
         if is_punct_or_symbol(first) && !is_full_quote {
             return true;
@@ -445,35 +448,36 @@ fn check_line(line: &[char]) -> Vec<(&'static str, String)> {
             .iter()
             .collect();
         // T1 左边界
-        if s > 0 && !line[..s].iter().all(|c| c.is_whitespace()) {
-            if let Some(pre_ch) = pre {
-                if pre_ch.is_whitespace() {
-                    let mut j = s;
-                    while j > 0 && line[j - 1].is_whitespace() {
-                        j -= 1;
-                    }
-                    if !(s - j == 1 && line[j] == ' ') {
-                        out.push(("left_multi_space", snippet.clone()));
-                    }
-                } else if !is_punct_or_symbol(pre_ch) {
-                    out.push(("left_missing_space", snippet.clone()));
+        if s > 0
+            && !line[..s].iter().all(|c| c.is_whitespace())
+            && let Some(pre_ch) = pre
+        {
+            if pre_ch.is_whitespace() {
+                let mut j = s;
+                while j > 0 && line[j - 1].is_whitespace() {
+                    j -= 1;
                 }
+                if !(s - j == 1 && line[j] == ' ') {
+                    out.push(("left_multi_space", snippet.clone()));
+                }
+            } else if !is_punct_or_symbol(pre_ch) {
+                out.push(("left_missing_space", snippet.clone()));
             }
         }
         // T2 右边界（行尾空白不属本件，交 MD009）
-        if e < line.len() {
-            if let Some(post_ch) = post {
-                if post_ch.is_whitespace() {
-                    let mut k = e;
-                    while k < line.len() && line[k].is_whitespace() {
-                        k += 1;
-                    }
-                    if k < line.len() && !(k - e == 1 && line[e] == ' ') {
-                        out.push(("right_multi_space", snippet.clone()));
-                    }
-                } else if !is_punct_or_symbol(post_ch) {
-                    out.push(("right_missing_space", snippet.clone()));
+        if e < line.len()
+            && let Some(post_ch) = post
+        {
+            if post_ch.is_whitespace() {
+                let mut k = e;
+                while k < line.len() && line[k].is_whitespace() {
+                    k += 1;
                 }
+                if k < line.len() && !(k - e == 1 && line[e] == ' ') {
+                    out.push(("right_multi_space", snippet.clone()));
+                }
+            } else if !is_punct_or_symbol(post_ch) {
+                out.push(("right_missing_space", snippet.clone()));
             }
         }
     }

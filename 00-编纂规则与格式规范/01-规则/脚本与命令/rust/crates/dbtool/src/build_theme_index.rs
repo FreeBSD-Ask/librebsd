@@ -523,15 +523,16 @@ fn pick_themes(
         if *score < top * TRIM_RATIO {
             continue;
         }
-        if let Some(hc) = his_cap {
-            if domain_of(cid, by_id).as_deref() == Some(META_DOMAIN) && !mand.contains(cid) {
-                let n_his = out
-                    .iter()
-                    .filter(|o| domain_of(o, by_id).as_deref() == Some(META_DOMAIN))
-                    .count() as i64;
-                if n_his >= hc {
-                    continue;
-                }
+        if let Some(hc) = his_cap
+            && domain_of(cid, by_id).as_deref() == Some(META_DOMAIN)
+            && !mand.contains(cid)
+        {
+            let n_his = out
+                .iter()
+                .filter(|o| domain_of(o, by_id).as_deref() == Some(META_DOMAIN))
+                .count() as i64;
+            if n_his >= hc {
+                continue;
             }
         }
         take_theme(cid, by_id, &mut out);
@@ -1198,10 +1199,10 @@ fn build_docs(
                 }
                 let mut doms: Vec<String> = Vec::new();
                 for cid in &row.themes {
-                    if let Some(d) = domain_of(cid, &by_id) {
-                        if !doms.contains(&d) {
-                            doms.push(d);
-                        }
+                    if let Some(d) = domain_of(cid, &by_id)
+                        && !doms.contains(&d)
+                    {
+                        doms.push(d);
                     }
                 }
                 if doms.is_empty() {
@@ -1324,12 +1325,12 @@ fn build_docs(
     }
     for row in delta.values() {
         for (k, v) in row {
-            if k == "add" {
-                if let Some(a) = as_arr(v) {
-                    for c in a {
-                        if let Some(s) = as_str(c) {
-                            used.insert(s.to_string());
-                        }
+            if k == "add"
+                && let Some(a) = as_arr(v)
+            {
+                for c in a {
+                    if let Some(s) = as_str(c) {
+                        used.insert(s.to_string());
                     }
                 }
             }
@@ -1713,15 +1714,15 @@ fn strip_ts(doc: &JVal) -> JVal {
         let o2: Vec<(String, JVal)> = o
             .iter()
             .map(|(k, v)| {
-                if k == "meta" {
-                    if let JVal::Obj(m) = v {
-                        let m2: Vec<(String, JVal)> = m
-                            .iter()
-                            .filter(|(kk, _)| kk != "generated_at")
-                            .cloned()
-                            .collect();
-                        return (k.clone(), JVal::Obj(m2));
-                    }
+                if k == "meta"
+                    && let JVal::Obj(m) = v
+                {
+                    let m2: Vec<(String, JVal)> = m
+                        .iter()
+                        .filter(|(kk, _)| kk != "generated_at")
+                        .cloned()
+                        .collect();
+                    return (k.clone(), JVal::Obj(m2));
                 }
                 (k.clone(), v.clone())
             })
@@ -1994,12 +1995,12 @@ pub(crate) fn write_all(out_dir: &Path) -> Result<Vec<String>, Fatal> {
     let kw_text = dumps(&kw_final);
     let kw_sha = sha256_hex(kw_text.as_bytes());
     let mut rev_new = rev_new;
-    if let JVal::Obj(o) = &mut rev_new {
-        if let Some(JVal::Obj(m)) = o.iter_mut().find(|(k, _)| k == "meta").map(|(_, v)| v) {
-            for (k, v) in m.iter_mut() {
-                if k == "source_sha256" {
-                    *v = JVal::Str(kw_sha.clone());
-                }
+    if let JVal::Obj(o) = &mut rev_new
+        && let Some(JVal::Obj(m)) = o.iter_mut().find(|(k, _)| k == "meta").map(|(_, v)| v)
+    {
+        for (k, v) in m.iter_mut() {
+            if k == "source_sha256" {
+                *v = JVal::Str(kw_sha.clone());
             }
         }
     }

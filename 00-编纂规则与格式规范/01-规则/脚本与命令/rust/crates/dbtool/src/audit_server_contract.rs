@@ -1359,10 +1359,10 @@ fn write_record(path: &str, rows: &[Row], title: &str, exit_code: i32, ctx: &Ctx
         fails.join(", "),
         json_esc(&tb)
     );
-    if let Some(parent) = Path::new(path).parent() {
-        if !parent.as_os_str().is_empty() {
-            let _ = std::fs::create_dir_all(parent);
-        }
+    if let Some(parent) = Path::new(path).parent()
+        && !parent.as_os_str().is_empty()
+    {
+        let _ = std::fs::create_dir_all(parent);
     }
     if let Ok(mut f) = std::fs::OpenOptions::new()
         .create(true)

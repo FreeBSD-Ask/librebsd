@@ -245,10 +245,10 @@ fn parse_target(url: &str) -> std::result::Result<Target, SsrfBlocked> {
         Some((u, h)) => (Some(u), h),
         None => (None, authority),
     };
-    if let Some(ui) = userinfo {
-        if !ui.is_empty() {
-            return Err(SsrfBlocked("credentials_in_url".into()));
-        }
+    if let Some(ui) = userinfo
+        && !ui.is_empty()
+    {
+        return Err(SsrfBlocked("credentials_in_url".into()));
     }
     let (host, port_str) = if hostport.starts_with('[') {
         match hostport.find(']') {
@@ -386,12 +386,11 @@ fn resolve_global(
         if !is_global(ip) {
             return Err(SsrfBlocked(format!("non_global_address:{ip}")));
         }
-        if let IpAddr::V6(v6) = ip {
-            if let Some(emb) = embedded_ipv4(v6) {
-                if !is_global_v4(emb) {
-                    return Err(SsrfBlocked(format!("non_global_embedded:{emb}")));
-                }
-            }
+        if let IpAddr::V6(v6) = ip
+            && let Some(emb) = embedded_ipv4(v6)
+            && !is_global_v4(emb)
+        {
+            return Err(SsrfBlocked(format!("non_global_embedded:{emb}")));
         }
         return Ok(vec![ip.to_string()]);
     }
@@ -415,12 +414,11 @@ fn resolve_global(
         if !is_global(ip) {
             return Err(SsrfBlocked(format!("non_global_address:{ip}")));
         }
-        if let IpAddr::V6(v6) = ip {
-            if let Some(emb) = embedded_ipv4(v6) {
-                if !is_global_v4(emb) {
-                    return Err(SsrfBlocked(format!("non_global_embedded:{emb}")));
-                }
-            }
+        if let IpAddr::V6(v6) = ip
+            && let Some(emb) = embedded_ipv4(v6)
+            && !is_global_v4(emb)
+        {
+            return Err(SsrfBlocked(format!("non_global_embedded:{emb}")));
         }
         if !addresses.contains(&ip.to_string()) {
             addresses.push(ip.to_string());
@@ -549,10 +547,10 @@ fn read_headers(path: &Path) -> (Option<u16>, Option<String>) {
                 .split_whitespace()
                 .nth(1)
                 .and_then(|x| x.parse::<u16>().ok());
-        } else if let Some((k, v)) = line.split_once(':') {
-            if k.eq_ignore_ascii_case("location") {
-                location = Some(v.trim().to_string());
-            }
+        } else if let Some((k, v)) = line.split_once(':')
+            && k.eq_ignore_ascii_case("location")
+        {
+            location = Some(v.trim().to_string());
         }
     }
     (status, location)
@@ -587,8 +585,14 @@ fn http_get_checked(
             let body = std::env::temp_dir().join(format!(".tuhs_body_{stamp}"));
             // O_EXCL 原子占位：curl 只会写入我们刚创建的普通文件，不跟随预置符号链接。
             let prep = (|| -> std::io::Result<()> {
-                std::fs::OpenOptions::new().write(true).create_new(true).open(&hdr)?;
-                std::fs::OpenOptions::new().write(true).create_new(true).open(&body)?;
+                std::fs::OpenOptions::new()
+                    .write(true)
+                    .create_new(true)
+                    .open(&hdr)?;
+                std::fs::OpenOptions::new()
+                    .write(true)
+                    .create_new(true)
+                    .open(&body)?;
                 Ok(())
             })();
             if let Err(e) = prep {
@@ -1079,13 +1083,13 @@ fn wikitext_structure(text: &str) -> BTreeMap<&'static str, usize> {
             index += 1;
             continue;
         }
-        if let Some(heading) = wikitext_heading(line) {
-            if !heading.is_empty() {
-                *counts.get_mut("headings").unwrap() += 1;
-                *counts.get_mut("links").unwrap() += inline_link_count(&heading);
-                index += 1;
-                continue;
-            }
+        if let Some(heading) = wikitext_heading(line)
+            && !heading.is_empty()
+        {
+            *counts.get_mut("headings").unwrap() += 1;
+            *counts.get_mut("links").unwrap() += inline_link_count(&heading);
+            index += 1;
+            continue;
         }
         if rx(r"^\s*[|^]").is_match(line) {
             let (rows, links, next) = consume_wikitext_table(&lines, index);
@@ -2156,11 +2160,11 @@ fn check_v6(ctx: &mut VerifyContext) -> Check {
         let url = val_str(row.get("canonical_url").unwrap_or(&Value::Null));
         let stored = val_str(row.get("sha256_source").unwrap_or(&Value::Null));
         let size = row.get("source_bytes").map(|v| v_i64(Some(v)));
-        if let Some(sz) = size {
-            if sz > MAX_EXTERNAL_REFETCH_BYTES as i64 {
-                skipped_large += 1;
-                continue;
-            }
+        if let Some(sz) = size
+            && sz > MAX_EXTERNAL_REFETCH_BYTES as i64
+        {
+            skipped_large += 1;
+            continue;
         }
         let (body, error) = ctx.net.fetch(&url);
         match body {
@@ -2513,12 +2517,11 @@ fn check_v9(ctx: &mut VerifyContext, repo: &Path) -> Check {
         "SELECT scope_json FROM crawl_runs WHERE status LIKE 'completed%' OR status = 'running' ORDER BY COALESCE(finished_at, started_at) DESC LIMIT 1",
     ).unwrap_or_default();
     let mut baseline: i64 = 0;
-    if let Some(row) = scope_row.first() {
-        if let Ok(v) =
+    if let Some(row) = scope_row.first()
+        && let Ok(v) =
             serde_json::from_str::<Value>(&val_str(row.get("scope_json").unwrap_or(&Value::Null)))
-        {
-            baseline = v.get("baseline").map(|b| v_i64(Some(b))).unwrap_or(0);
-        }
+    {
+        baseline = v.get("baseline").map(|b| v_i64(Some(b))).unwrap_or(0);
     }
     let wiki_count = ctx
         .db
@@ -3018,10 +3021,10 @@ fn run_all(
     ];
     let mut results: Vec<Check> = Vec::new();
     for id in ids {
-        if let Some(o) = only {
-            if !o.contains(&id) {
-                continue;
-            }
+        if let Some(o) = only
+            && !o.contains(&id)
+        {
+            continue;
         }
         let prev_hook = std::panic::take_hook();
         std::panic::set_hook(Box::new(|_| {}));

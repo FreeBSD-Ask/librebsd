@@ -156,27 +156,26 @@ fn extract_visible_chars(src: &str, root: &Path) -> Vec<char> {
         chars.extend(text.chars());
     }
     let cat_path = root.join("data/catalog.json");
-    if cat_path.is_file() {
-        if let Ok(txt) = fs::read_to_string(&cat_path) {
-            if let Ok(v) = serde_json::from_str::<Value>(&txt) {
-                fn walk(v: &Value, out: &mut BTreeSet<char>) {
-                    match v {
-                        Value::String(s) => out.extend(s.chars()),
-                        Value::Array(a) => a.iter().for_each(|x| walk(x, out)),
-                        Value::Object(m) => m.values().for_each(|x| walk(x, out)),
-                        _ => {}
-                    }
-                }
-                walk(&v, &mut chars);
+    if cat_path.is_file()
+        && let Ok(txt) = fs::read_to_string(&cat_path)
+        && let Ok(v) = serde_json::from_str::<Value>(&txt)
+    {
+        fn walk(v: &Value, out: &mut BTreeSet<char>) {
+            match v {
+                Value::String(s) => out.extend(s.chars()),
+                Value::Array(a) => a.iter().for_each(|x| walk(x, out)),
+                Value::Object(m) => m.values().for_each(|x| walk(x, out)),
+                _ => {}
             }
         }
+        walk(&v, &mut chars);
     }
     for extra in ["assets/doc.js", "assets/theme-preset.js"] {
         let p = root.join(extra);
-        if p.is_file() {
-            if let Ok(s) = fs::read_to_string(&p) {
-                chars.extend(s.chars());
-            }
+        if p.is_file()
+            && let Ok(s) = fs::read_to_string(&p)
+        {
+            chars.extend(s.chars());
         }
     }
     chars

@@ -12,10 +12,10 @@ use std::process::{Command, Stdio};
 /// 回落是为 S4U 计划任务：S4U 不加载用户环境，winget 安装的 `duckdb.exe` 只在用户 PATH
 /// 里（`%LOCALAPPDATA%\Microsoft\WinGet\Links`），系统 PATH 没有（2026-12-15 实测）。
 pub fn cli_exe() -> String {
-    if let Ok(v) = env::var("DUCKDB_BIN") {
-        if Path::new(&v).is_absolute() {
-            return v;
-        }
+    if let Ok(v) = env::var("DUCKDB_BIN")
+        && Path::new(&v).is_absolute()
+    {
+        return v;
     }
     let resolved = exe_resolve::resolve("duckdb");
     if resolved.is_file() {

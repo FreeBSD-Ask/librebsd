@@ -153,16 +153,16 @@ fn derive_persons(root: &Path) -> Result<Vec<Person>> {
         } else {
             vec![en.trim().to_string()]
         };
-        if !al.trim().is_empty() {
-            if let Ok(Value::Array(arr)) = serde_json::from_str::<Value>(&al) {
-                for a in arr {
-                    let raw = a.get("value").and_then(|v| v.as_str()).unwrap_or("");
-                    if let Some(v) = clean_name(raw) {
-                        if ascii_head.is_match(&v) {
-                            en_list.push(v);
-                        } else {
-                            zh_list.push(v);
-                        }
+        if !al.trim().is_empty()
+            && let Ok(Value::Array(arr)) = serde_json::from_str::<Value>(&al)
+        {
+            for a in arr {
+                let raw = a.get("value").and_then(|v| v.as_str()).unwrap_or("");
+                if let Some(v) = clean_name(raw) {
+                    if ascii_head.is_match(&v) {
+                        en_list.push(v);
+                    } else {
+                        zh_list.push(v);
                     }
                 }
             }
@@ -218,17 +218,17 @@ fn derive_refs(root: &Path, old: &Value) -> Result<Vec<(String, String)>> {
                 "select bibliography_entry from \"references\" where id = {}",
                 quote_literal(&s)
             );
-            if let Ok(rows) = query_rows(&ft_db, &sql) {
-                if let Some(row) = rows.first() {
-                    let cand = row
-                        .get("bibliography_entry")
-                        .and_then(|v| v.as_str())
-                        .unwrap_or("")
-                        .trim()
-                        .to_string();
-                    if cand.chars().count() >= 25 {
-                        cur = cand;
-                    }
+            if let Ok(rows) = query_rows(&ft_db, &sql)
+                && let Some(row) = rows.first()
+            {
+                let cand = row
+                    .get("bibliography_entry")
+                    .and_then(|v| v.as_str())
+                    .unwrap_or("")
+                    .trim()
+                    .to_string();
+                if cand.chars().count() >= 25 {
+                    cur = cand;
                 }
             }
             if broken_bib(&cur) && !unfixed.contains(&s) {
@@ -252,23 +252,23 @@ fn parse_alive(val: &str) -> (Option<bool>, Option<String>, Option<String>, Opti
     if s.is_empty() {
         return (None, None, None, None);
     }
-    if s.starts_with('{') {
-        if let Ok(v) = serde_json::from_str::<Value>(s) {
-            let st = v.get("status").and_then(|x| x.as_str()).unwrap_or("");
-            let alive = if st.starts_with("在世") {
-                Some(true)
-            } else if st == "已故" {
-                Some(false)
-            } else {
-                None
-            };
-            return (
-                alive,
-                non_empty(v.get("birth")),
-                non_empty(v.get("death")),
-                non_empty(v.get("note")),
-            );
-        }
+    if s.starts_with('{')
+        && let Ok(v) = serde_json::from_str::<Value>(s)
+    {
+        let st = v.get("status").and_then(|x| x.as_str()).unwrap_or("");
+        let alive = if st.starts_with("在世") {
+            Some(true)
+        } else if st == "已故" {
+            Some(false)
+        } else {
+            None
+        };
+        return (
+            alive,
+            non_empty(v.get("birth")),
+            non_empty(v.get("death")),
+            non_empty(v.get("note")),
+        );
     }
     let re = Regex::new(r"(?i)^(deceased|died)\((.+?)\)$").expect("alive regex");
     if let Some(c) = re.captures(s) {
@@ -304,14 +304,14 @@ fn split_affil(val: &str) -> Vec<String> {
     if s.is_empty() || s == "None" {
         return Vec::new();
     }
-    if s.starts_with('[') {
-        if let Ok(Value::Array(arr)) = serde_json::from_str::<Value>(s) {
-            return arr
-                .iter()
-                .filter_map(|x| x.as_str().map(|t| t.trim().to_string()))
-                .filter(|t| !t.is_empty() && t != "None")
-                .collect();
-        }
+    if s.starts_with('[')
+        && let Ok(Value::Array(arr)) = serde_json::from_str::<Value>(s)
+    {
+        return arr
+            .iter()
+            .filter_map(|x| x.as_str().map(|t| t.trim().to_string()))
+            .filter(|t| !t.is_empty() && t != "None")
+            .collect();
     }
     let re = Regex::new(r"[;；]").expect("affil regex");
     re.split(s)

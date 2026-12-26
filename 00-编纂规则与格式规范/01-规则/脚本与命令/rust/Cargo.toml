@@ -1,5 +1,5 @@
 [workspace]
-resolver = "2"
+resolver = "3"
 members = [
     "crates/dbtool",
     "crates/db-gates",
@@ -10,7 +10,7 @@ members = [
 
 [workspace.package]
 edition = "2024"
-rust-version = "1.85"
+rust-version = "1.101"
 license = "BSD-2-Clause"
 
 [workspace.lints.rust]

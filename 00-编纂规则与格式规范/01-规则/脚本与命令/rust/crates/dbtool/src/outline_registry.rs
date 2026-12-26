@@ -511,22 +511,22 @@ fn reconcile(new_nodes: &mut [Node], old_nodes: &mut [Node]) -> (Vec<DriftRow>, 
     let mut counters: HashMap<char, i64> = [('V', 0), ('C', 0), ('S', 0)].into_iter().collect();
     counters.insert('S', 0);
     for o in old_nodes.iter() {
-        if let Some((pfx, num)) = o.node_id.split_once('-') {
-            if let Some(c) = pfx.chars().next() {
-                let v: i64 = num.parse().unwrap_or(0);
-                let e = counters.entry(c).or_insert(0);
-                if v > *e {
-                    *e = v;
-                }
+        if let Some((pfx, num)) = o.node_id.split_once('-')
+            && let Some(c) = pfx.chars().next()
+        {
+            let v: i64 = num.parse().unwrap_or(0);
+            let e = counters.entry(c).or_insert(0);
+            if v > *e {
+                *e = v;
             }
         }
     }
     let mut ss_counter: i64 = 0;
     for o in old_nodes.iter() {
-        if o.node_id.starts_with("SS-") {
-            if let Some(num) = o.node_id.strip_prefix("SS-") {
-                ss_counter = ss_counter.max(num.parse().unwrap_or(0));
-            }
+        if o.node_id.starts_with("SS-")
+            && let Some(num) = o.node_id.strip_prefix("SS-")
+        {
+            ss_counter = ss_counter.max(num.parse().unwrap_or(0));
         }
     }
     counters.insert('S', counters.get(&'S').copied().unwrap_or(0));
@@ -591,15 +591,14 @@ fn reconcile(new_nodes: &mut [Node], old_nodes: &mut [Node]) -> (Vec<DriftRow>, 
                     }
                 }
             }
-            if hit.is_none() {
-                if let Some(cands) = by_level.get(&(level.to_string(), norm(&new_nodes[ni].title)))
-                {
-                    for &c in cands {
-                        if !used.contains(&old_nodes[c].node_id) {
-                            hit = Some(c);
-                            match_kind = "exact-level";
-                            break;
-                        }
+            if hit.is_none()
+                && let Some(cands) = by_level.get(&(level.to_string(), norm(&new_nodes[ni].title)))
+            {
+                for &c in cands {
+                    if !used.contains(&old_nodes[c].node_id) {
+                        hit = Some(c);
+                        match_kind = "exact-level";
+                        break;
                     }
                 }
             }
@@ -638,11 +637,11 @@ fn reconcile(new_nodes: &mut [Node], old_nodes: &mut [Node]) -> (Vec<DriftRow>, 
                         }
                     }
                 }
-                if let Some(b) = best {
-                    if best_r >= FUZZY {
-                        hit = Some(b);
-                        match_kind = "rename";
-                    }
+                if let Some(b) = best
+                    && best_r >= FUZZY
+                {
+                    hit = Some(b);
+                    match_kind = "rename";
                 }
             }
             match hit {

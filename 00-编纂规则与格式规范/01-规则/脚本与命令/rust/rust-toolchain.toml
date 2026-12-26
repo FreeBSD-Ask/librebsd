@@ -1,0 +1,7 @@
+# 工具链单点钉定（2026-12-26，ADR-0034）：本机默认宿主已切至
+# x86_64-pc-windows-gnullvm（LLVM 原生，无 MSVC、无 GNU 工具链）；CI 为
+# x86_64-unknown-linux-gnu，同一 stable 通道与组件集合。
+[toolchain]
+channel = "stable"
+profile = "minimal"
+components = ["rustfmt", "clippy", "llvm-tools"]

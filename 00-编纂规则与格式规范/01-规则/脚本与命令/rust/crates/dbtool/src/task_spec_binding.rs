@@ -137,10 +137,10 @@ fn check_root(root: &Path) -> Result<CheckOut> {
     for r in &rows {
         for g in field(r, "goals").split(',') {
             let t = g.trim();
-            if !t.is_empty() {
-                if let Ok(v) = t.parse::<i64>() {
-                    goals.insert(v);
-                }
+            if !t.is_empty()
+                && let Ok(v) = t.parse::<i64>()
+            {
+                goals.insert(v);
             }
         }
         let spec = root.join(field(r, "spec_path"));

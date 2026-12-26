@@ -358,12 +358,12 @@ fn main_flow(root: &Path) -> i32 {
     let inject_nd = |d: &str| -> String {
         for li in rx(r"(?s)<li[^>]*>.*?</li>").find_iter(d) {
             let lt = li.as_str();
-            if let Some(cm) = rx(r"BSD[-–—](?:UNIX|Linux)").find(lt) {
-                if let Some(dash) = rx(r"[-–—]").find(&lt[cm.start()..cm.end()]) {
-                    let s = li.start() + cm.start();
-                    let e = li.start() + cm.start() + dash.end();
-                    return format!("{}BSD–{}", &d[..s], &d[e..]);
-                }
+            if let Some(cm) = rx(r"BSD[-–—](?:UNIX|Linux)").find(lt)
+                && let Some(dash) = rx(r"[-–—]").find(&lt[cm.start()..cm.end()])
+            {
+                let s = li.start() + cm.start();
+                let e = li.start() + cm.start() + dash.end();
+                return format!("{}BSD–{}", &d[..s], &d[e..]);
             }
         }
         d.to_string()

@@ -118,11 +118,9 @@ fn check_dir(out_dir: &Path, structure: bool) -> (Vec<Diag>, Vec<Diag>) {
     if bti::obj_get(&rev_meta, "schema").and_then(bti::as_str) != Some(bti::SCHEMA_REV) {
         problems.push(("A1".into(), "theme_index schema 不符".into()));
     }
-    if structure {
-        if let Ok(probs) = bti::check_all(out_dir, false) {
-            for p in probs {
-                problems.push(("B1".into(), p));
-            }
+    if structure && let Ok(probs) = bti::check_all(out_dir, false) {
+        for p in probs {
+            problems.push(("B1".into(), p));
         }
     }
     let secs = bti::obj_get(&kw_obj, "sections")
@@ -443,12 +441,11 @@ fn apply_case(doc: &mut JVal, idx: usize, sid: &str, tid: &str) {
     match idx {
         0 => {
             // 缺节：删 sections[sid]
-            if let Some(o) = bti::as_obj_mut(doc) {
-                if let Some(s) = get_obj_mut(o, "sections") {
-                    if let Some(so) = bti::as_obj_mut(s) {
-                        so.retain(|(k, _)| k != sid);
-                    }
-                }
+            if let Some(o) = bti::as_obj_mut(doc)
+                && let Some(s) = get_obj_mut(o, "sections")
+                && let Some(so) = bti::as_obj_mut(s)
+            {
+                so.retain(|(k, _)| k != sid);
             }
         }
         1 => {
@@ -458,21 +455,20 @@ fn apply_case(doc: &mut JVal, idx: usize, sid: &str, tid: &str) {
                 .and_then(bti::as_obj)
                 .and_then(|so| so.iter().find(|(k, _)| k == sid))
                 .map(|(_, v)| v.clone());
-            if let (Some(row), Some(o)) = (row, bti::as_obj_mut(doc)) {
-                if let Some(s) = get_obj_mut(o, "sections").and_then(bti::as_obj_mut) {
-                    set_obj(s, "999.9", row);
-                }
+            if let (Some(row), Some(o)) = (row, bti::as_obj_mut(doc))
+                && let Some(s) = get_obj_mut(o, "sections").and_then(bti::as_obj_mut)
+            {
+                set_obj(s, "999.9", row);
             }
         }
         2 | 3 => {
             // 泛词／英文正名：themes[tid].label = 值
             let lab = if idx == 2 { "freebsd" } else { "Foo" };
-            if let Some(o) = bti::as_obj_mut(doc) {
-                if let Some(t) = get_obj_mut(o, "themes").and_then(bti::as_obj_mut) {
-                    if let Some(c) = get_obj_mut(t, tid).and_then(bti::as_obj_mut) {
-                        set_obj(c, "label", JVal::Str(lab.into()));
-                    }
-                }
+            if let Some(o) = bti::as_obj_mut(doc)
+                && let Some(t) = get_obj_mut(o, "themes").and_then(bti::as_obj_mut)
+                && let Some(c) = get_obj_mut(t, tid).and_then(bti::as_obj_mut)
+            {
+                set_obj(c, "label", JVal::Str(lab.into()));
             }
         }
         4 => {
@@ -486,20 +482,19 @@ fn apply_case(doc: &mut JVal, idx: usize, sid: &str, tid: &str) {
         }
         5 => {
             // 悬空主题：themes.push(TH-XX-999)
-            if let Some(r) = sect_row_mut(doc, sid) {
-                if let Some(JVal::Arr(a)) = get_obj_mut(r, "themes") {
-                    a.push(JVal::Str("TH-XX-999".into()));
-                }
+            if let Some(r) = sect_row_mut(doc, sid)
+                && let Some(JVal::Arr(a)) = get_obj_mut(r, "themes")
+            {
+                a.push(JVal::Str("TH-XX-999".into()));
             }
         }
         6 => {
             // 反查缺项：rev.themes 删首个键
-            if let Some(o) = bti::as_obj_mut(doc) {
-                if let Some(t) = get_obj_mut(o, "themes").and_then(bti::as_obj_mut) {
-                    if let Some(first) = t.first().map(|(k, _)| k.clone()) {
-                        t.retain(|(k, _)| k != &first);
-                    }
-                }
+            if let Some(o) = bti::as_obj_mut(doc)
+                && let Some(t) = get_obj_mut(o, "themes").and_then(bti::as_obj_mut)
+                && let Some(first) = t.first().map(|(k, _)| k.clone())
+            {
+                t.retain(|(k, _)| k != &first);
             }
         }
         _ => {}

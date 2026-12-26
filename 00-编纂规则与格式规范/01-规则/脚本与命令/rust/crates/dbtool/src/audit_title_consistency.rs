@@ -772,10 +772,10 @@ fn write_baseline_file(path: &Path, collect: &BTreeMap<String, Ind>) -> Result<(
             }
         }
     }
-    if let Some(parent) = path.parent() {
-        if !parent.as_os_str().is_empty() {
-            fs::create_dir_all(parent)?;
-        }
+    if let Some(parent) = path.parent()
+        && !parent.as_os_str().is_empty()
+    {
+        fs::create_dir_all(parent)?;
     }
     fs::write(
         path,
@@ -1634,13 +1634,12 @@ fn run_gate(
     let mut c8b_reg_hits = 0usize;
     for ((vol, tail), ids) in &tail_groups {
         let mut limit = 3usize;
-        if let Some((mode, caps)) = c8b_reg.get(vol) {
-            if mode == "exempt" {
-                if let Some(c) = caps.get(tail) {
-                    limit = *c;
-                    c8b_reg_hits += 1;
-                }
-            }
+        if let Some((mode, caps)) = c8b_reg.get(vol)
+            && mode == "exempt"
+            && let Some(c) = caps.get(tail)
+        {
+            limit = *c;
+            c8b_reg_hits += 1;
         }
         if ids.len() > limit {
             bad_c8b.push(format!(
@@ -1723,18 +1722,18 @@ fn run_gate(
     // C8d／C8e（注册表驱动）
     let mut rreg: BTreeMap<String, String> = BTreeMap::new();
     let rreg_path = design_dir.join(RETITLE_REG);
-    if rreg_path.is_file() {
-        if let Some((rhdr, rbody)) = rows_of(&rreg_path)? {
-            if rhdr.iter().map(|s| s.as_str()).collect::<Vec<_>>() != RETITLE_HDR {
-                return Err(format!(
-                    "retitle-progress.tsv 表头不合 schema：{}",
-                    py_list(&rhdr)
-                ));
-            }
-            for c in rbody {
-                if c.len() >= 2 && !c[0].trim().is_empty() {
-                    rreg.insert(c[0].trim().to_string(), c[1].trim().to_string());
-                }
+    if rreg_path.is_file()
+        && let Some((rhdr, rbody)) = rows_of(&rreg_path)?
+    {
+        if rhdr.iter().map(|s| s.as_str()).collect::<Vec<_>>() != RETITLE_HDR {
+            return Err(format!(
+                "retitle-progress.tsv 表头不合 schema：{}",
+                py_list(&rhdr)
+            ));
+        }
+        for c in rbody {
+            if c.len() >= 2 && !c[0].trim().is_empty() {
+                rreg.insert(c[0].trim().to_string(), c[1].trim().to_string());
             }
         }
     }
@@ -2334,18 +2333,18 @@ fn run_gate(
 
     // ---------------- H 批准一致
     let mut appr_rows: Vec<HashMap<String, String>> = Vec::new();
-    if appr.exists() {
-        if let Some((hdr, body)) = rows_of(&appr)? {
-            if hdr.iter().map(|s| s.as_str()).collect::<Vec<_>>() != APPR_HDR {
-                return Err("approvals.tsv 表头不合 schema".into());
+    if appr.exists()
+        && let Some((hdr, body)) = rows_of(&appr)?
+    {
+        if hdr.iter().map(|s| s.as_str()).collect::<Vec<_>>() != APPR_HDR {
+            return Err("approvals.tsv 表头不合 schema".into());
+        }
+        for c in body {
+            let mut m = HashMap::new();
+            for (k, v) in APPR_HDR.iter().zip(c.iter()) {
+                m.insert(k.to_string(), v.clone());
             }
-            for c in body {
-                let mut m = HashMap::new();
-                for (k, v) in APPR_HDR.iter().zip(c.iter()) {
-                    m.insert(k.to_string(), v.clone());
-                }
-                appr_rows.push(m);
-            }
+            appr_rows.push(m);
         }
     }
 
@@ -2518,13 +2517,13 @@ fn run_gate(
             v_no = cn_vol(&mh[1]);
             continue;
         }
-        if let Some(m) = outline_sec_re().captures(s) {
-            if (1..=76).contains(&v_no) {
-                j_all
-                    .entry(v_no)
-                    .or_default()
-                    .push((format!("{}.{}", &m[1], &m[2]), m[3].trim().to_string()));
-            }
+        if let Some(m) = outline_sec_re().captures(s)
+            && (1..=76).contains(&v_no)
+        {
+            j_all
+                .entry(v_no)
+                .or_default()
+                .push((format!("{}.{}", &m[1], &m[2]), m[3].trim().to_string()));
         }
     }
     let mut led_all: BTreeMap<(i32, String), usize> = BTreeMap::new();

@@ -399,10 +399,9 @@ fn single_col(db: &Path, sql: &str) -> Result<std::collections::HashSet<String>>
             .or_else(|| r.get("file_path"))
             .or_else(|| r.get("sha256"))
             .and_then(|v| v.as_str())
+            && !s.is_empty()
         {
-            if !s.is_empty() {
-                set.insert(s.to_string());
-            }
+            set.insert(s.to_string());
         }
     }
     Ok(set)

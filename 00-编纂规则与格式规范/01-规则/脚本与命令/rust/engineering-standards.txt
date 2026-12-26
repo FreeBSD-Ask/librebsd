@@ -1,50 +1,61 @@
 # Rust 工程标准基线（唯一机读源）
 # 用途：本文件是 Rust 工程标准／工具版本／供应链基线的单点声明；换版一律先走 ADR 并记录差异。
 # 格式：key=value，# 开头为注释；值内可含空格与括号，不做引号包裹。
-# 落定：ADR-0027（2026-12-03）；维护：007-E-6 任务 A 工作组。
-# 实测环境：Windows，PowerShell 7，rustup 1.29.3；cargo 源经本机 rsproxy 镜像（不入仓库）。
+# 落定：ADR-0027（2026-12-03）；ADR-0034（2026-12-26，LLVM 原生与淘汰 MSVC）；维护：007-E-6 任务 A 工作组。
+# 实测环境：Windows，PowerShell 7，rustup 1.29.4；宿主 x86_64-pc-windows-gnullvm（LLVM 原生，无 MSVC、无 GNU 工具）；
+#   cargo 源经本机 rsproxy 镜像（不入仓库）；独立 LLVM 23.1.7 为官方 Windows x64 最新可获取二进制（23.1.8 未发布 win64 资产）。
 
 schema_version=1
-updated=2026-12-03
+updated=2026-12-26
 
-# ── 工具链（实测，2026-12-03） ────────────────────────────────────────────
+# ── 工具链（实测，2026-12-26） ────────────────────────────────────────────
 toolchain.channel=stable
-toolchain.rustc=1.100.1 (20ddd0171 2026-11-25)
-toolchain.cargo=1.100.1 (3acc79c0c 2026-11-05)
-toolchain.rustfmt=1.11.0-stable (20ddd01716 2026-11-25)
-toolchain.clippy=0.1.100 (20ddd01716 2026-11-25)
-toolchain.rustup=1.29.3 (edbc831ce 2026-11-02)
+toolchain.host=x86_64-pc-windows-gnullvm
+toolchain.target=x86_64-pc-windows-gnullvm
+toolchain.rustc=1.101.0 (4fe83d837 2026-12-22)
+toolchain.cargo=1.101.0 (6b5fa4792 2026-12-16)
+toolchain.rustfmt=1.12.0-stable (4fe83d837d 2026-12-22)
+toolchain.clippy=0.1.101 (4fe83d837d 2026-12-22)
+toolchain.rustup=1.29.4 (373310ae7 2026-12-15)
 toolchain.edition=2024
-toolchain.rust-version=1.85
-toolchain.pinning=rust-toolchain.toml 未引入（以 rust-version 与 CI 显式 stable 钉定；引入须走 ADR）
+toolchain.rust-version=1.101
+toolchain.resolver=3
+toolchain.pinning=rust-toolchain.toml（channel stable；components rustfmt、clippy、llvm-tools；profile minimal）
+toolchain.llvm=23.1.8（rustc 内置；llvm-mingw 20261215 内置 clang 23.1.8）
+toolchain.llvm-mingw=20261215（ucrt-x86_64；clang 23.1.8；sha256=3a8a99a53ba23f48e8f9c41214e3170a97aeb1b0b7d9dd2eb4e2c514669a2797；旧版 20261117 已删除）
+toolchain.llvm-mingw.note=bin 内 gcc／g++ 为 clang 别名（与 clang 同 sha256），mingw32-make 自带但构建不调用；sha256 为下载压缩包实算
+toolchain.llvm-standalone=23.1.7（winget LLVM.LLVM；官方 Windows x64 最新可获取二进制；llvmorg-23.1.8 未发布 win64 资产）
+toolchain.linker=llvm-mingw x86_64-w64-mingw32-clang（LLVM clang driver + lld）
+toolchain.policy=LLVM 原生；不引入 GNU 工具（gcc／binutils／MSYS2／MinGW-GCC）；全面淘汰 MSVC（VS Build Tools 2026、VS Installer 与 MSVC Rust 工具链均已卸载）
+toolchain.msvc=已淘汰（2026-12-26 卸载 VS Build Tools 2026 与 VS Installer；Windows SDK 头文件/库已移除，Windows Kits\10 残留 Debuggers／Windows Performance Toolkit 等非编译器组件；cl.exe／link.exe 与 MSVC 环境变量已清理）
+toolchain.ci-windows-exception=GitHub Actions windows-latest runner 默认宿主与跨平台 release 产物线另批评估（ADR-0034 §1.7）
 
-# ── 工具版本目标（cargo search / cargo install 实测可获取版本，2026-12-03） ──
-# 未安装者标 install_status=not-installed；安装与运行命令见《Rust工程管理重审-20261203.md》§七。
-tool.cargo-deny=0.22.2
-tool.cargo-deny.install_status=not-installed（本机安装因 zstd-sys 需要 clang/cc 失败，见重审文档 BLOCKED-TOOL）
+# ── 工具版本目标（cargo install／rsproxy 索引实测，2026-12-26） ──────────
+tool.cargo-deny=0.22.3
+tool.cargo-deny.install_status=installed
 tool.cargo-audit=0.23.0
-tool.cargo-audit.install_status=not-installed
-tool.cargo-vet=0.10.3
-tool.cargo-vet.install_status=not-installed
+tool.cargo-audit.install_status=installed
+tool.cargo-vet=0.10.5
+tool.cargo-vet.install_status=installed（gnullvm 宿主重编译，2026-12-26）
 tool.cargo-sbom=0.10.0
 tool.cargo-sbom.note=仅支持 SPDX 2.3，不满足本基线 SPDX 3.0.1；不得作为 SBOM 主工具
-tool.cargo-llvm-cov=0.9.2
+tool.cargo-llvm-cov=0.9.4
 tool.cargo-llvm-cov.install_status=installed
 
 # ── 规范性标准（normative，可机判或可逐条复核；未过即 FAIL） ──────────────
-standard.rust-api-guidelines=现行（2026-12-03 快照）
+standard.rust-api-guidelines=现行（2026-12-26 快照）
 standard.rust-api-guidelines.check=cargo clippy --workspace --all-targets -- -D warnings；API 评审清单
-standard.cargo-book=现行（profiles／workspace／features／--locked）
-standard.cargo-book.check=Cargo.toml profile；构建统一 --locked；Cargo.lock 入库
-standard.rustfmt=随 toolchain 钉定（1.11.0-stable）
+standard.cargo-book=现行（profiles／workspace／features／--locked／resolver 3）
+standard.cargo-book.check=Cargo.toml profile；构建统一 --locked；Cargo.lock 入库；resolver = "3"
+standard.rustfmt=随 toolchain 钉定（1.12.0-stable）
 standard.rustfmt.check=cargo fmt --all -- --check
-standard.clippy=随 toolchain 钉定（0.1.100）
+standard.clippy=随 toolchain 钉定（0.1.101）
 standard.clippy.check=cargo clippy --workspace --all-targets -- -D warnings
 standard.rustsec-advisory-db=库快照钉定（cargo-audit 运行时拉取）
 standard.rustsec-advisory-db.check=cargo audit；CI 与每批收口
 standard.cargo-deny=advisories／licenses／bans／sources 四节
 standard.cargo-deny.check=cargo deny check（deny.toml 入库）
-standard.cargo-vet=0.10.3（引入，挂公开审计源）
+standard.cargo-vet=0.10.5（引入，挂公开审计源）
 standard.cargo-vet.check=cargo vet --locked（supply-chain/config.toml＋audits.toml＋imports.lock）
 standard.slsa=1.2
 standard.slsa.scope=Build track 目标（provenance 策略，BUILD.md 记录）

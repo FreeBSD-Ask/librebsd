@@ -169,30 +169,30 @@ fn parse_candidates(path: &Path) -> Result<Vec<String>, String> {
         return Ok(Vec::new());
     }
     let head = text.trim_start().chars().next().unwrap_or(' ');
-    if head == '[' || head == '{' {
-        if let Ok(v) = serde_json::from_str::<Value>(&text) {
-            match v {
-                Value::Array(items) => {
-                    let mut out = Vec::new();
-                    for (i, item) in items.iter().enumerate() {
-                        match item {
-                            Value::Object(m) => match cand_key(m) {
-                                Some(key) => out.push(norm_pk(key)),
-                                None => {
-                                    return Err(format!(
-                                        "候选 JSON 第 {} 项缺 pk／message_id／id",
-                                        i + 1
-                                    ));
-                                }
-                            },
-                            Value::String(_) | Value::Number(_) => out.push(norm_pk(item)),
-                            _ => return Err(format!("候选 JSON 第 {} 项类型非法", i + 1)),
-                        }
+    if (head == '[' || head == '{')
+        && let Ok(v) = serde_json::from_str::<Value>(&text)
+    {
+        match v {
+            Value::Array(items) => {
+                let mut out = Vec::new();
+                for (i, item) in items.iter().enumerate() {
+                    match item {
+                        Value::Object(m) => match cand_key(m) {
+                            Some(key) => out.push(norm_pk(key)),
+                            None => {
+                                return Err(format!(
+                                    "候选 JSON 第 {} 项缺 pk／message_id／id",
+                                    i + 1
+                                ));
+                            }
+                        },
+                        Value::String(_) | Value::Number(_) => out.push(norm_pk(item)),
+                        _ => return Err(format!("候选 JSON 第 {} 项类型非法", i + 1)),
                     }
-                    return Ok(out);
                 }
-                _ => return Err("候选 JSON 顶层须为数组".to_string()),
+                return Ok(out);
             }
+            _ => return Err("候选 JSON 顶层须为数组".to_string()),
         }
     }
 
@@ -389,13 +389,13 @@ fn check_b1(tag: &str, spec_path: &Path, cand_path: Option<&Path>, sampled: bool
             taken,
             valid - taken
         );
-        if let Some(t) = spec.get("tag").and_then(|v| v.as_str()) {
-            if t != tag {
-                detail.push_str(&format!(
-                    "；⚠ spec tag={} 与 --tag={} 不同（仅提示）",
-                    t, tag
-                ));
-            }
+        if let Some(t) = spec.get("tag").and_then(|v| v.as_str())
+            && t != tag
+        {
+            detail.push_str(&format!(
+                "；⚠ spec tag={} 与 --tag={} 不同（仅提示）",
+                t, tag
+            ));
         }
         return row("B1", "PASS", detail);
     }
@@ -407,17 +407,17 @@ fn check_b1(tag: &str, spec_path: &Path, cand_path: Option<&Path>, sampled: bool
             format!("n={} 大于区间跨度 {}（pk_range {}–{}）", n, span, lo, hi),
         );
     }
-    if let Some(m) = missing {
-        if n + m != span {
-            return row(
-                "B1",
-                "FAIL",
-                format!(
-                    "n({}) + pk_missing_count({}) != 跨度({})（pk_range {}–{}）",
-                    n, m, span, lo, hi
-                ),
-            );
-        }
+    if let Some(m) = missing
+        && n + m != span
+    {
+        return row(
+            "B1",
+            "FAIL",
+            format!(
+                "n({}) + pk_missing_count({}) != 跨度({})（pk_range {}–{}）",
+                n, m, span, lo, hi
+            ),
+        );
     }
     let mut detail = format!(
         "spec 存在；pk_range {}–{}（跨度 {}）；n={}",
@@ -426,13 +426,13 @@ fn check_b1(tag: &str, spec_path: &Path, cand_path: Option<&Path>, sampled: bool
     if missing.is_none() && span != n {
         detail.push_str(&format!("；未声明缺号，区间含 {} 个空位", span - n));
     }
-    if let Some(t) = spec.get("tag").and_then(|v| v.as_str()) {
-        if t != tag {
-            detail.push_str(&format!(
-                "；⚠ spec tag={} 与 --tag={} 不同（仅提示）",
-                t, tag
-            ));
-        }
+    if let Some(t) = spec.get("tag").and_then(|v| v.as_str())
+        && t != tag
+    {
+        detail.push_str(&format!(
+            "；⚠ spec tag={} 与 --tag={} 不同（仅提示）",
+            t, tag
+        ));
     }
     row("B1", "PASS", detail)
 }
@@ -495,10 +495,11 @@ fn check_b2(spec_path: &Path, cand_path: &Path, srcdb_path: Option<&Path>) -> (V
             hi
         ));
     }
-    if let Some(n) = n {
-        if n > 0 && (cands.len() as i64) > n {
-            bad.push(format!("候选 {} 行 > n={}", cands.len(), n));
-        }
+    if let Some(n) = n
+        && n > 0
+        && (cands.len() as i64) > n
+    {
+        bad.push(format!("候选 {} 行 > n={}", cands.len(), n));
     }
     if !bad.is_empty() {
         return (vec![row("B2", "FAIL", bad.join("；"))], false);
@@ -510,10 +511,10 @@ fn check_b2(spec_path: &Path, cand_path: &Path, srcdb_path: Option<&Path>) -> (V
         lo,
         hi
     );
-    if let Some(n) = n {
-        if (cands.len() as i64) < n {
-            static_.push_str(&format!("（判读后子集：{} < {}）", cands.len(), n));
-        }
+    if let Some(n) = n
+        && (cands.len() as i64) < n
+    {
+        static_.push_str(&format!("（判读后子集：{} < {}）", cands.len(), n));
     }
 
     let srcdb_path = match srcdb_path {
@@ -732,10 +733,10 @@ fn check_b3(
             } else if ln > narr_max {
                 over.push(format!("{}({})", pk, ln));
             }
-            if let Some(last) = text.chars().last() {
-                if nar_tail(last) {
-                    tail.push(format!("{}('{}')", pk, last));
-                }
+            if let Some(last) = text.chars().last()
+                && nar_tail(last)
+            {
+                tail.push(format!("{}('{}')", pk, last));
             }
         }
         if !short.is_empty() {
@@ -969,10 +970,10 @@ fn check_b6(spec_path: &Path, cand_path: &Path, host_paths: &[PathBuf]) -> Row {
         for c in mark_re.captures_iter(&text) {
             total_marks += 1;
             let lib = &c[1];
-            if let Some(w) = &want_lib {
-                if lib != w {
-                    continue;
-                }
+            if let Some(w) = &want_lib
+                && lib != w
+            {
+                continue;
             }
             let pk = norm_pk_str(&c[2]);
             if cand_set.contains(&pk) {
@@ -1036,12 +1037,11 @@ fn check_b7_synthetic(
         if name.to_lowercase().contains("pilot") {
             bad.push(format!("{} 文件名含 pilot：{}", label, name));
         }
-        if p.exists() {
-            if let Ok(text) = fs::read_to_string(p) {
-                if text.contains(synth) {
-                    bad.push(format!("{} 内容含 {}", label, synth));
-                }
-            }
+        if p.exists()
+            && let Ok(text) = fs::read_to_string(p)
+            && text.contains(synth)
+        {
+            bad.push(format!("{} 内容含 {}", label, synth));
         }
     }
     if !bad.is_empty() {

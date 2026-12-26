@@ -63,9 +63,9 @@ jobs:
       - name: 构建 dbtool（Rust 站点生成器）
         working-directory: 00-编纂规则与格式规范/01-规则/脚本与命令/rust
         run: |
-          # 固定到与主题工具链一致的稳定版，不让上游发版改变部署产物。
-          rustup toolchain install 1.101.0 --profile minimal
-          rustup default 1.101.0
+          # 工具链由 rust-toolchain.toml 钉定 stable 通道（当前 1.101.0，与主题一致）。
+          rustup toolchain install stable --profile minimal --component rustfmt,clippy,llvm-tools
+          rustup default stable
           cargo build --release --locked -p dbtool
 
       # Pagefind 是 Rust 编译的官方二进制，不经 npm／bun 安装。

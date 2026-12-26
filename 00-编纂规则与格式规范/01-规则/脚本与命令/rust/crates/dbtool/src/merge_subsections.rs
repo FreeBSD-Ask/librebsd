@@ -422,17 +422,18 @@ fn merge(
             out.push(line);
             continue;
         }
-        if let Some(ms) = sec_re.captures(&line) {
-            if st.v.is_some() && st.c.is_some() {
-                flush_secsubs(&mut st, &mut out, frags, allowed, &mut report, &mut changed);
-                st.sec = Some((
-                    ms[2].parse::<i32>().unwrap_or(0),
-                    ms[3].parse::<i32>().unwrap_or(0),
-                ));
-                out.push(line);
-                st.sec_subs_start = out.len();
-                continue;
-            }
+        if let Some(ms) = sec_re.captures(&line)
+            && st.v.is_some()
+            && st.c.is_some()
+        {
+            flush_secsubs(&mut st, &mut out, frags, allowed, &mut report, &mut changed);
+            st.sec = Some((
+                ms[2].parse::<i32>().unwrap_or(0),
+                ms[3].parse::<i32>().unwrap_or(0),
+            ));
+            out.push(line);
+            st.sec_subs_start = out.len();
+            continue;
         }
         if st.sec.is_some() && sub_re.is_match(&line) {
             out.push(line);

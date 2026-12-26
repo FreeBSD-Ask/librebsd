@@ -394,15 +394,15 @@ fn candidate_key_fields(
     }
     let a_first = first_field(a);
     let b_first = first_field(b);
-    if let (Some(af), Some(bf)) = (&a_first, &b_first) {
-        if af == bf {
-            return (
-                vec![af.clone()],
-                format!("共同首列“{af}”"),
-                a_fields,
-                b_fields,
-            );
-        }
+    if let (Some(af), Some(bf)) = (&a_first, &b_first)
+        && af == bf
+    {
+        return (
+            vec![af.clone()],
+            format!("共同首列“{af}”"),
+            a_fields,
+            b_fields,
+        );
     }
     (
         Vec::new(),
@@ -483,10 +483,10 @@ fn key_set_diff(
 }
 
 fn ledger_key(rec: &Rec, key_field: Option<&str>) -> Value {
-    if let Some(kf) = key_field {
-        if let Some(v) = rec.get(kf) {
-            return v.clone();
-        }
+    if let Some(kf) = key_field
+        && let Some(v) = rec.get(kf)
+    {
+        return v.clone();
     }
     for cand in KEY_PRIORITY {
         if let Some(v) = rec.get(cand) {
@@ -1545,38 +1545,38 @@ fn cmd_reconcile(
     );
 
     let prev = tree_prev_check(beacon_dir);
-    if snapshot_rev.is_some() {
-        if let Some(prev) = &prev {
-            let mine = anchor_hashes(&as_);
-            let n_ok = prev
-                .iter()
-                .filter(|(r, v)| {
-                    mine.get(*r).map(|x| x.0 as i64).unwrap_or(-1)
-                        == v.get("n").and_then(|x| x.as_i64()).unwrap_or(-2)
-                })
-                .count();
-            let h_ok = prev
-                .iter()
-                .filter(|(r, v)| {
-                    mine.get(*r).map(|x| x.1.as_str()) == v.get("h").and_then(|x| x.as_str())
-                })
-                .count();
-            println!(
-                "  tree_prev 校验：n 一致 {}／{}，h 一致 {}／{}",
+    if snapshot_rev.is_some()
+        && let Some(prev) = &prev
+    {
+        let mine = anchor_hashes(&as_);
+        let n_ok = prev
+            .iter()
+            .filter(|(r, v)| {
+                mine.get(*r).map(|x| x.0 as i64).unwrap_or(-1)
+                    == v.get("n").and_then(|x| x.as_i64()).unwrap_or(-2)
+            })
+            .count();
+        let h_ok = prev
+            .iter()
+            .filter(|(r, v)| {
+                mine.get(*r).map(|x| x.1.as_str()) == v.get("h").and_then(|x| x.as_str())
+            })
+            .count();
+        println!(
+            "  tree_prev 校验：n 一致 {}／{}，h 一致 {}／{}",
+            n_ok,
+            prev.len(),
+            h_ok,
+            prev.len()
+        );
+        if n_ok != prev.len() || h_ok != prev.len() {
+            fails.push(format!(
+                "tree_prev 校验不一致：锚点清单与浮标刷新当刻不同源（n {}/{}，h {}/{}）",
                 n_ok,
                 prev.len(),
                 h_ok,
                 prev.len()
-            );
-            if n_ok != prev.len() || h_ok != prev.len() {
-                fails.push(format!(
-                    "tree_prev 校验不一致：锚点清单与浮标刷新当刻不同源（n {}/{}，h {}/{}）",
-                    n_ok,
-                    prev.len(),
-                    h_ok,
-                    prev.len()
-                ));
-            }
+            ));
         }
     }
 
@@ -1626,10 +1626,10 @@ fn cmd_reconcile(
     let uncounted: BTreeSet<String> = merged.difference(&counted_set).cloned().collect();
     let mut host_keys: BTreeMap<String, usize> = BTreeMap::new();
     for k in &merged {
-        if k.matches('|').count() >= 2 {
-            if let Some(host) = k.splitn(3, '|').nth(2) {
-                *host_keys.entry(host.to_string()).or_insert(0) += 1;
-            }
+        if k.matches('|').count() >= 2
+            && let Some(host) = k.splitn(3, '|').nth(2)
+        {
+            *host_keys.entry(host.to_string()).or_insert(0) += 1;
         }
     }
     let per_host_map: BTreeMap<String, usize> = as_.per_host.clone();
@@ -2003,10 +2003,10 @@ fn mutate_key_all_mismatch(shards: &Path, judg: &Path) {
 fn mutate_synthetic(_shards: &Path, judg: &Path) {
     let p = judg.join(SHARD_NAME);
     let (mut recs, _n, _e) = read_jsonl(&p);
-    if let Some(first) = recs.first_mut() {
-        if let Some(pos) = first.vals.iter().position(|(k, _)| k == "理由") {
-            first.vals[pos].1 = Value::from(format!("{SYNTH_MARK} 合成样例"));
-        }
+    if let Some(first) = recs.first_mut()
+        && let Some(pos) = first.vals.iter().position(|(k, _)| k == "理由")
+    {
+        first.vals[pos].1 = Value::from(format!("{SYNTH_MARK} 合成样例"));
     }
     let lines: Vec<String> = recs
         .iter()

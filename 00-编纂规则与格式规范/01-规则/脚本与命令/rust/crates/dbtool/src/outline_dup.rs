@@ -266,10 +266,10 @@ fn scan(root: &Path) -> ScanOut {
 
     let mut c_info: Vec<(String, usize)> = Vec::new();
     for aid in &anchor_order {
-        if let Some(fs_) = anchor_files.get(aid) {
-            if fs_.len() >= 2 {
-                c_info.push((aid.clone(), fs_.len()));
-            }
+        if let Some(fs_) = anchor_files.get(aid)
+            && fs_.len() >= 2
+        {
+            c_info.push((aid.clone(), fs_.len()));
         }
     }
 

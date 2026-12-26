@@ -274,10 +274,10 @@ fn surname(a: &str) -> String {
         "gmbh",
     ];
     let words: Vec<&str> = a.split_whitespace().collect();
-    if let Some(last) = words.last() {
-        if ORG_SUFFIX.contains(&last.trim_end_matches('.')) {
-            return a;
-        }
+    if let Some(last) = words.last()
+        && ORG_SUFFIX.contains(&last.trim_end_matches('.'))
+    {
+        return a;
     }
     words.last().copied().unwrap_or("").to_string()
 }
@@ -397,15 +397,17 @@ fn scan_blocks(root: &Path, outline: &Path) -> (Vec<Block>, Vec<String>) {
                     shape_ok: false,
                 };
                 let seg: Vec<&str> = lines.iter().skip(i + 1).take(4).copied().collect();
-                if seg.len() >= 4 && seg[1].trim().is_empty() && seg[3].trim().is_empty() {
-                    if let Some(hm) = head_re.captures(seg[0].trim()) {
-                        row.head = Some(hm["head"].trim().to_string());
-                        row.lv = Some(hm["lv"].to_string());
-                        row.cid = Some(hm["cid"].to_string());
-                        row.batch = Some(hm["batch"].trim().to_string());
-                        row.line4 = Some(seg[2].to_string());
-                        row.shape_ok = true;
-                    }
+                if seg.len() >= 4
+                    && seg[1].trim().is_empty()
+                    && seg[3].trim().is_empty()
+                    && let Some(hm) = head_re.captures(seg[0].trim())
+                {
+                    row.head = Some(hm["head"].trim().to_string());
+                    row.lv = Some(hm["lv"].to_string());
+                    row.cid = Some(hm["cid"].to_string());
+                    row.batch = Some(hm["batch"].trim().to_string());
+                    row.line4 = Some(seg[2].to_string());
+                    row.shape_ok = true;
                 }
                 blocks.push(row);
             } else if trimmed.starts_with("<!--") && trimmed.contains("DOC_MINE") {
@@ -679,7 +681,8 @@ fn scan_tree_state(root: &Path, outline: &Path, vol: Option<&str>) -> HashMap<St
     let mut out = HashMap::new();
     let vol_re = Regex::new(r"^第(\d+)卷").unwrap();
     let anchor_re =
-        Regex::new(r"<!--\s*(ROW_MINE|MAIL_INSIGHT|DOC_MINE|COMMIT_MINE):\s*([^>]+?)\s*-->").unwrap();
+        Regex::new(r"<!--\s*(ROW_MINE|MAIL_INSIGHT|DOC_MINE|COMMIT_MINE):\s*([^>]+?)\s*-->")
+            .unwrap();
     let fm_re = Regex::new(r"^(\w+):\s*(.*?)\s*$").unwrap();
     let mut dirs: Vec<PathBuf> = match fs::read_dir(outline) {
         Ok(rd) => rd
@@ -698,10 +701,10 @@ fn scan_tree_state(root: &Path, outline: &Path, vol: Option<&str>) -> HashMap<St
         };
         let vnum: u32 = caps[1].parse().unwrap_or(0);
         let v = format!("V{:02}", vnum);
-        if let Some(want) = vol {
-            if v != want {
-                continue;
-            }
+        if let Some(want) = vol
+            && v != want
+        {
+            continue;
         }
         for p in walk_md(&d).unwrap_or_default() {
             let text = match fs::read(&p) {
@@ -889,7 +892,9 @@ fn check(outline: &Path, claim_db: &Path, ref_db: &Path, vol: Option<&str>) -> V
                             }
                         }
                     }
-                } else if (rk == "row_mine" || rk == "commit_mine" || rk == "structure") && rr.is_empty() {
+                } else if (rk == "row_mine" || rk == "commit_mine" || rk == "structure")
+                    && rr.is_empty()
+                {
                     add(
                         "D1",
                         "FAIL",
@@ -1498,21 +1503,20 @@ fn check_d6(
                     }
                 }
             }
-        } else if status == "filled" {
-            if let Some(r) = row {
-                if r.get("status").map(|s| s.as_str()).unwrap_or("") != "supplemented" {
-                    add(
-                        "D6",
-                        "FAIL",
-                        format!(
-                            "{} filled 但台账 status={}",
-                            sid,
-                            rq(r.get("status").map(|s| s.as_str()).unwrap_or(""))
-                        ),
-                        f,
-                    );
-                }
-            }
+        } else if status == "filled"
+            && let Some(r) = row
+            && r.get("status").map(|s| s.as_str()).unwrap_or("") != "supplemented"
+        {
+            add(
+                "D6",
+                "FAIL",
+                format!(
+                    "{} filled 但台账 status={}",
+                    sid,
+                    rq(r.get("status").map(|s| s.as_str()).unwrap_or(""))
+                ),
+                f,
+            );
         }
     }
     for (sid, row) in exc_index {
@@ -1536,15 +1540,15 @@ fn check_d6(
             .to_string();
         let st = states.get(sid);
         if status == "open" || status == "claimed" {
-            if let Some(st) = st {
-                if st.status != "skeleton" {
-                    add(
-                        "D6",
-                        "FAIL",
-                        format!("{} 台账 {} 但树 status={}", sid, status, rq(&st.status)),
-                        f,
-                    );
-                }
+            if let Some(st) = st
+                && st.status != "skeleton"
+            {
+                add(
+                    "D6",
+                    "FAIL",
+                    format!("{} 台账 {} 但树 status={}", sid, status, rq(&st.status)),
+                    f,
+                );
             }
         } else if status == "supplemented" {
             let mut kind = kind_raw;
@@ -1565,15 +1569,15 @@ fn check_d6(
                         f,
                     );
                 }
-                if let Some(st) = st {
-                    if st.status != "closed" {
-                        add(
-                            "D6",
-                            "FAIL",
-                            format!("{} structure 但树 status={}", sid, rq(&st.status)),
-                            f,
-                        );
-                    }
+                if let Some(st) = st
+                    && st.status != "closed"
+                {
+                    add(
+                        "D6",
+                        "FAIL",
+                        format!("{} structure 但树 status={}", sid, rq(&st.status)),
+                        f,
+                    );
                 }
                 continue;
             }

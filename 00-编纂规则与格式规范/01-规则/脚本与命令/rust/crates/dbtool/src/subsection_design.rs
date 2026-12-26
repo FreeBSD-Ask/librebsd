@@ -99,10 +99,10 @@ fn cn2int(s: &str) -> Option<u32> {
     }
     if s.starts_with('十') {
         let rest: Vec<char> = s.chars().skip(1).collect();
-        if let Some(c) = rest.first() {
-            if let Some(i) = cn2_index(&c.to_string()) {
-                return Some(10 + i as u32 + 1);
-            }
+        if let Some(c) = rest.first()
+            && let Some(i) = cn2_index(&c.to_string())
+        {
+            return Some(10 + i as u32 + 1);
         }
         return None;
     }
@@ -217,13 +217,13 @@ fn outline_sub_keys(outline_path: &Path) -> Result<VolMap> {
                 .and_then(|m| cn2int(m.as_str()));
             continue;
         }
-        if let Some(c) = outline_sub_re().captures(line) {
-            if let Some(vol) = v {
-                let m: u32 = c.get(1).unwrap().as_str().parse().unwrap_or(0);
-                let n: u32 = c.get(2).unwrap().as_str().parse().unwrap_or(0);
-                let p: u32 = c.get(3).unwrap().as_str().parse().unwrap_or(0);
-                by_vol.entry(vol).or_default().insert((m, n, p));
-            }
+        if let Some(c) = outline_sub_re().captures(line)
+            && let Some(vol) = v
+        {
+            let m: u32 = c.get(1).unwrap().as_str().parse().unwrap_or(0);
+            let n: u32 = c.get(2).unwrap().as_str().parse().unwrap_or(0);
+            let p: u32 = c.get(3).unwrap().as_str().parse().unwrap_or(0);
+            by_vol.entry(vol).or_default().insert((m, n, p));
         }
     }
     Ok(by_vol)
@@ -375,10 +375,8 @@ fn land_ok_vols(approved_dir: &Path) -> BTreeSet<u32> {
             let hit = text
                 .split('\n')
                 .any(|ln| ln.trim().to_lowercase().starts_with("kind=landing"));
-            if hit {
-                if let Ok(v) = mm.get(1).unwrap().as_str().parse::<u32>() {
-                    out.insert(v);
-                }
+            if hit && let Ok(v) = mm.get(1).unwrap().as_str().parse::<u32>() {
+                out.insert(v);
             }
         }
     }

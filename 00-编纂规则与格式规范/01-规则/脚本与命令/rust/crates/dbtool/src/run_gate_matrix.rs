@@ -309,10 +309,10 @@ fn load_done(path: &Path) -> std::collections::HashSet<String> {
     let mut done = std::collections::HashSet::new();
     if let Ok(content) = fs::read_to_string(path) {
         for line in content.lines() {
-            if let Ok(v) = serde_json::from_str::<serde_json::Value>(line) {
-                if let Some(id) = v.get("id").and_then(|x| x.as_str()) {
-                    done.insert(id.to_string());
-                }
+            if let Ok(v) = serde_json::from_str::<serde_json::Value>(line)
+                && let Some(id) = v.get("id").and_then(|x| x.as_str())
+            {
+                done.insert(id.to_string());
             }
         }
     }

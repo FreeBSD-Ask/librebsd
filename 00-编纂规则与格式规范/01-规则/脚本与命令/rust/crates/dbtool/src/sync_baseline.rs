@@ -168,10 +168,10 @@ fn fmt_opt(v: &[Option<i64>]) -> String {
         seg(v.get(1).copied().flatten()),
         seg(v.get(2).copied().flatten())
     );
-    if v.len() > 3 {
-        if let Some(sub) = v[3] {
-            s.push_str(&format!(" {} 小节", seg(Some(sub))));
-        }
+    if v.len() > 3
+        && let Some(sub) = v[3]
+    {
+        s.push_str(&format!(" {} 小节", seg(Some(sub))));
     }
     s
 }
@@ -611,24 +611,22 @@ fn cmd_sync(root: &Path, v: &V) -> Result<u8> {
                 out.push(ln.to_string());
                 continue;
             }
-            if in_block {
-                if let Some(m) = quad_re().captures(ln) {
-                    let mut repl = format!("{} 卷 {} 章", seg(Some(v.0)), seg(Some(v.1)));
-                    if m.get(3).is_some() {
-                        repl.push_str(&format!(" {} 节", seg(Some(v.2))));
-                    }
-                    if m.get(4).is_some() {
-                        repl.push_str(&format!(" {} 小节", seg(v.3)));
-                    }
-                    let whole = m.get(0).unwrap();
-                    let new = format!("{}{}{}", &ln[..whole.start()], repl, &ln[whole.end()..]);
-                    if new != ln {
-                        dirty = true;
-                        changed.push((base_name(&fp), new.trim().chars().take(120).collect()));
-                    }
-                    out.push(new);
-                    continue;
+            if in_block && let Some(m) = quad_re().captures(ln) {
+                let mut repl = format!("{} 卷 {} 章", seg(Some(v.0)), seg(Some(v.1)));
+                if m.get(3).is_some() {
+                    repl.push_str(&format!(" {} 节", seg(Some(v.2))));
                 }
+                if m.get(4).is_some() {
+                    repl.push_str(&format!(" {} 小节", seg(v.3)));
+                }
+                let whole = m.get(0).unwrap();
+                let new = format!("{}{}{}", &ln[..whole.start()], repl, &ln[whole.end()..]);
+                if new != ln {
+                    dirty = true;
+                    changed.push((base_name(&fp), new.trim().chars().take(120).collect()));
+                }
+                out.push(new);
+                continue;
             }
             out.push(ln.to_string());
         }

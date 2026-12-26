@@ -335,12 +335,12 @@ fn merge(spans: &[(i64, i64, Option<String>)]) -> (Vec<Merged>, i64) {
     sorted.sort_by(|a, b| (a.0, a.1, &a.2).cmp(&(b.0, b.1, &b.2)));
     let mut m: Vec<Merged> = Vec::new();
     for (a, b, t) in sorted {
-        if let Some(last) = m.last_mut() {
-            if a <= last.hi {
-                last.hi = last.hi.max(b);
-                last.tags.push(t);
-                continue;
-            }
+        if let Some(last) = m.last_mut()
+            && a <= last.hi
+        {
+            last.hi = last.hi.max(b);
+            last.tags.push(t);
+            continue;
         }
         m.push(Merged {
             lo: a,
@@ -513,12 +513,11 @@ fn read_append_file(path: &Path) -> (Option<Vec<AppendRec>>, Option<String>) {
         let lo = v.get("lo").and_then(|x| x.as_i64());
         let hi = v.get("hi").and_then(|x| x.as_i64());
         let mut tag = v.get("tag").and_then(|x| x.as_str()).map(|s| s.to_string());
-        if tag.is_none() {
-            if let Some(OV::Arr(tags)) = v.get("tags") {
-                if let Some(first) = tags.first() {
-                    tag = first.as_str().map(|s| s.to_string());
-                }
-            }
+        if tag.is_none()
+            && let Some(OV::Arr(tags)) = v.get("tags")
+            && let Some(first) = tags.first()
+        {
+            tag = first.as_str().map(|s| s.to_string());
         }
         let (Some(lib), Some(lo), Some(hi)) = (lib, lo, hi) else {
             return (
