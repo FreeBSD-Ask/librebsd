@@ -40,7 +40,7 @@ jobs:
           fetch-depth: 0
 
       - name: 运行 SonarCloud 扫描
-        uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16  # v8.5.1
+        uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079  # v9.0.0
         with:
           # 根目录禁新建文件（AGENTS.md 红线 8），配置件放 .github/ 下由扫描器显式指定。
           # projectVersion 每次用提交 SHA：previous_version 新代码口径随分析推进，
