@@ -5,7 +5,7 @@ V03	90	90	0	TR-SUBMITTED	3	1	—	待 ykla 验收（90 题）	—	定稿 90（fil
 V04	67	168	0	TR-SUBMITTED	5	1	—	待 ykla 验收（67 题）	—	定稿 67（filled 67／closed 0）／skeleton 101
 V05	120	160	0	TR-SUBMITTED	4	1	—	待 ykla 验收（120 题）	—	定稿 120（filled 120／closed 0）／skeleton 40
 V06	50	70	0	TR-SUBMITTED	3	1	—	待 ykla 验收（50 题）	—	定稿 50（filled 50／closed 0）／skeleton 20
-V07	270	270	1	TR-DRAFTING	7	0	—	第 6 章已合并（20 题），余 120 题续拟	—	定稿 270（filled 270／closed 0）／skeleton 0
+V07	270	270	1	TR-SUBMITTED	13	1	—	待 ykla 验收（270 题）	—	定稿 270（filled 270／closed 0）／skeleton 0
 V08	340	340	0	TR-PENDING	0	0	—	待启动	—	定稿 340（filled 340／closed 0）／skeleton 0
 V09	66	120	61	TR-PENDING	0	0	—	待启动	—	定稿 66（filled 66／closed 0）／skeleton 54
 V10	280	280	0	TR-PENDING	0	0	—	待启动	—	定稿 280（filled 279／closed 1）／skeleton 0
@@ -61,7 +61,7 @@ V59	95	425	0	TR-PENDING	0	0	—	待启动	—	定稿 95（filled 95／closed 0�
 V60	132	529	0	TR-PENDING	0	0	—	待启动	—	定稿 132（filled 132／closed 0）／skeleton 397
 V61	139	440	0	TR-PENDING	0	0	—	待启动	—	定稿 139（filled 139／closed 0）／skeleton 301
 V62	22	230	0	TR-PENDING	0	0	—	待启动	—	定稿 22（filled 22／closed 0）／skeleton 208
-V63	137	329	97	TR-PENDING	0	0	—	待启动	—	定稿 137（filled 137／closed 0）／skeleton 192
+V63	137	329	97	TR-SUBMITTED	13	1	—	待 ykla 验收（137 题）	—	定稿 137（filled 137／closed 0）／skeleton 192
 V64	590	590	0	TR-SUBMITTED	23	1	—	待 ykla 验收（590 题）	—	定稿 590（filled 581／closed 9）／skeleton 0
 V65	96	278	0	TR-SUBMITTED	11	1	—	待 ykla 验收（96 题）	—	定稿 96（filled 96／closed 0）／skeleton 182
 V66	53	236	0	TR-SUBMITTED	8	1	—	待 ykla 验收（53 题）	—	定稿 53（filled 53／closed 0）／skeleton 183
