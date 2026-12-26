@@ -1,11 +1,11 @@
 vol	filled_scope	total	h1_drift	state	batches	pending_acceptance	last_acceptance	next_action	blocker	note
 V01	209	370	0	TR-EXCLUDED	1	1	—	仅作标准与对照	金标准参照卷，不纳入重拟（ykla 2026-12-23 裁定）	定稿 209（filled 208／closed 1）／skeleton 161；金标准参照卷
 V02	102	102	0	TR-ACCEPTED	2	0	V02 全卷（2026-12-23：保留 14／替换 88）	待 T312 全链落账（合并者单写）	—	定稿 102（filled 102／closed 0）／skeleton 0
-V03	90	90	0	TR-DRAFTING	1	0	—	第 1 章已成批（24 题），其余章续拟	—	定稿 90（filled 90／closed 0）／skeleton 0
-V04	60	168	0	TR-PENDING	0	0	—	待启动	—	定稿 60（filled 60／closed 0）／skeleton 108
-V05	120	160	0	TR-PENDING	0	0	—	待启动	—	定稿 120（filled 120／closed 0）／skeleton 40
-V06	50	70	0	TR-PENDING	0	0	—	待启动	—	定稿 50（filled 50／closed 0）／skeleton 20
-V07	270	270	1	TR-PENDING	0	0	—	待启动	—	定稿 270（filled 270／closed 0）／skeleton 0
+V03	90	90	0	TR-SUBMITTED	3	1	—	待 ykla 验收（90 题）	—	定稿 90（filled 90／closed 0）／skeleton 0
+V04	67	168	0	TR-SUBMITTED	5	1	—	待 ykla 验收（67 题）	—	定稿 67（filled 67／closed 0）／skeleton 101
+V05	120	160	0	TR-SUBMITTED	4	1	—	待 ykla 验收（120 题）	—	定稿 120（filled 120／closed 0）／skeleton 40
+V06	50	70	0	TR-SUBMITTED	3	1	—	待 ykla 验收（50 题）	—	定稿 50（filled 50／closed 0）／skeleton 20
+V07	270	270	1	TR-DRAFTING	4	0	—	第 2 章已合并（30 题），余 180 题续拟	—	定稿 270（filled 270／closed 0）／skeleton 0
 V08	340	340	0	TR-PENDING	0	0	—	待启动	—	定稿 340（filled 340／closed 0）／skeleton 0
 V09	66	120	61	TR-PENDING	0	0	—	待启动	—	定稿 66（filled 66／closed 0）／skeleton 54
 V10	280	280	0	TR-PENDING	0	0	—	待启动	—	定稿 280（filled 279／closed 1）／skeleton 0
@@ -33,7 +33,7 @@ V31	204	204	129	TR-PENDING	0	0	—	待启动	—	定稿 204（filled 204／close
 V32	150	150	0	TR-PENDING	0	0	—	待启动	—	定稿 150（filled 150／closed 0）／skeleton 0
 V33	90	90	0	TR-PENDING	0	0	—	待启动	—	定稿 90（filled 90／closed 0）／skeleton 0
 V34	90	90	0	TR-PENDING	0	0	—	待启动	—	定稿 90（filled 90／closed 0）／skeleton 0
-V35	156	156	0	TR-PENDING	0	0	—	待启动	—	定稿 156（filled 156／closed 0）／skeleton 0
+V35	156	156	0	TR-SUBMITTED	10	1	—	待 ykla 验收（156 题）	—	定稿 156（filled 156／closed 0）／skeleton 0
 V36	472	531	0	TR-PENDING	0	0	—	待启动	—	定稿 472（filled 471／closed 1）／skeleton 59
 V37	443	795	0	TR-PENDING	0	0	—	待启动	—	定稿 443（filled 443／closed 0）／skeleton 352
 V38	85	198	0	TR-PENDING	0	0	—	待启动	—	定稿 85（filled 85／closed 0）／skeleton 113
@@ -63,9 +63,9 @@ V61	139	440	0	TR-PENDING	0	0	—	待启动	—	定稿 139（filled 139／closed 
 V62	22	230	0	TR-PENDING	0	0	—	待启动	—	定稿 22（filled 22／closed 0）／skeleton 208
 V63	137	329	97	TR-PENDING	0	0	—	待启动	—	定稿 137（filled 137／closed 0）／skeleton 192
 V64	590	590	0	TR-PENDING	0	0	—	待启动	—	定稿 590（filled 581／closed 9）／skeleton 0
-V65	64	278	0	TR-PENDING	0	0	—	待启动	—	定稿 64（filled 64／closed 0）／skeleton 214
-V66	53	236	0	TR-PENDING	0	0	—	待启动	—	定稿 53（filled 53／closed 0）／skeleton 183
-V67	72	300	69	TR-DRAFTING	8	0	—	V67 已拟 30/72，余 42 题（c1 17、c2 13、c5 12）续拟	—	定稿 72（filled 72／closed 0）／skeleton 228
+V65	96	278	0	TR-SUBMITTED	8	1	—	待 ykla 验收（96 题）	—	定稿 96（filled 96／closed 0）／skeleton 182
+V66	53	236	0	TR-SUBMITTED	8	1	—	待 ykla 验收（53 题）	—	定稿 53（filled 53／closed 0）／skeleton 183
+V67	72	300	69	TR-SUBMITTED	15	1	—	待 ykla 验收（72 题）	—	定稿 72（filled 72／closed 0）／skeleton 228
 V68	382	560	1	TR-SUBMITTED	68	1	—	待 ykla 验收（382 题）	—	定稿 382（filled 379／closed 3）／skeleton 178；2026-12-25 按先扫后写令修订 66 题自造搭配/门禁/语义问题；题文疑义 39 条见 final-rev/008-21-题文疑义登记.tsv
 V69	132	526	0	TR-SUBMITTED	9	1	—	待 ykla 验收（132 题）	—	定稿 132（filled 132／closed 0）／skeleton 394
 V70	57	171	55	TR-SUBMITTED	5	1	—	待 ykla 验收（57 题）	—	定稿 57（filled 57／closed 0）／skeleton 114
