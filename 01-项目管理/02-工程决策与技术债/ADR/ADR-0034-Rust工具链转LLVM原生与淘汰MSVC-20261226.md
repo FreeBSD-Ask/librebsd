@@ -12,7 +12,7 @@
 - **决策**：Windows 开发机 Rust 工具链全面转 LLVM 原生，淘汰 MSVC，并作为铁律写入 `工程实践规则.md` §17 与 `AGENTS.md` 绝对红线第 13 条：
   1. **Rust 宿主**：`rustup set default-host x86_64-pc-windows-gnullvm`；默认工具链 `stable-x86_64-pc-windows-gnullvm`（1.101.0）；卸载 `stable-x86_64-pc-windows-msvc` 与 `1.101.0-x86_64-pc-windows-msvc`；组件 rustfmt、clippy、llvm-tools、rust-mingw。
   2. **链接与 C/C++ 编译**：`~/.cargo/config.toml` 的 `[target.x86_64-pc-windows-gnullvm] linker` 与 `[env] CC/CXX/AR_x86_64_pc_windows_gnullvm` 统一指向 `llvm-mingw` 20261215 的 `x86_64-w64-mingw32-clang`／`clang++`／`llvm-ar`（LLVM 23.1.8，无 GNU 工具链可执行文件）；`llvm-mingw` 由 20261117（clang 23.1.6）升级到 20261215，旧版目录删除。
-  3. **独立 LLVM**：`winget LLVM.LLVM` 23.1.7 为官方 Windows x64 最新可获取二进制（`llvmorg-23.1.8` release 未发布 win64 资产，实测 GitHub expanded_assets 仅 aarch64／woa64.msi／Linux）；rustc 内置 LLVM 与 llvm-mingw 均为 23.1.8，独立 LLVM 23.1.7 保留为通用 clang-format／clangd 工具。
+  3. **独立 LLVM**：`winget LLVM.LLVM` 23.1.7 为官方 Windows x64 最新可获取二进制（`llvmorg-23.1.8` release 未发布 win64 资产，实测 GitHub expanded_assets 仅 aarch64／woa64.msi／Linux；上游 Windows x64 构建因 5 个 AddressSanitizer 测试失败未产出，见 llvm/llvm-project#254213）；rustc 内置 LLVM 与 llvm-mingw 均为 23.1.8，独立 LLVM 23.1.7 保留为通用 clang-format／clangd 工具。ykla 2026-12-26 裁定：独立 LLVM 升级等 23.1.9 发布后再处理（计划 2027-01-12），不追 23.1.8 win64 资产。
   4. **淘汰 MSVC**：卸载 Visual Studio Build Tools 2026（18.11.5）与 Microsoft Visual Studio Installer；清理用户级 `INCLUDE`／`LIB`／`LIBPATH`／`VCToolsInstallDir`／`VSINSTALLDIR`／`VCINSTALLDIR`／`WindowsSdkDir`／`WindowsSDKVersion` 与 PATH 中 MSVC 条目；Windows SDK 头文件与库（`Windows Kits\10\Include`／`Lib`）随 VS 卸载移除，`Windows Kits\10` 残留的 `Debuggers`／`Windows Performance Toolkit`／`Catalogs`／`UnionMetadata` 属非编译器组件；`Microsoft Visual Studio\18` 与 `Shared` 空目录已删。
   5. **cargo 工具**：`cargo-vet` 0.10.3→0.10.5（gnullvm 宿主 `cargo install --locked` 重编译，旧 0.10.3 被替换）；`cargo-deny` 0.22.3、`cargo-audit` 0.23.0、`cargo-llvm-cov` 0.9.4 经 rsproxy 索引实测均为最新。
   6. **三仓库 workspace 全面修订**：`librebsd`（`rust/`）、`zola-vitepress-theme`（`tools/`）、`zola-sep`（`tools/`）统一 `rust-toolchain.toml`（channel stable；components rustfmt、clippy、llvm-tools；profile minimal）、`resolver = "3"`、`edition = "2024"`、`rust-version = "1.101"`；两 zola 工程 edition 2021→2024、resolver 2→3，`zola-sep` rust-version 1.85→1.101（`zola-vitepress-theme` 原已 1.101）；`Cargo.lock` 全量更新到最新兼容版；修正 Rust 1.101 clippy 新 lint（`collapsible_if` let-chains、`type_complexity`、`if_same_then_else` 等）与 edition 2024 匹配人体工学错误；`zola-vitepress-theme` 移除未入库的 MSVC `.cargo/config.toml`；`FreeBSD-Ask.github.io` 主题子模块的 `rust-toolchain.toml` 同步改 stable（子模块指针未动，另批随主题提交更新）。
@@ -64,7 +64,7 @@
 1. 上游为 `x86_64-pc-windows-gnullvm` 发布新版 stable 后未同步升级；
 2. Rust 新版引入需重写更多代码的 lint／edition 变更；
 3. llvm-mingw 发布新版（LLVM 升级）或迁移到其他 LLVM sysroot；
-4. 独立 LLVM 发布 23.1.8+ win64 资产；
+4. 独立 LLVM 23.1.9 发布后升级（ykla 2026-12-26 裁定；23.1.8 无 win64 x64 资产，不再追）；
 5. 2027-03-26 定期复审。
 
 ## 9. 0 信任校验
@@ -85,4 +85,4 @@
 
 ## 12. 复审触发
 
-2027-03-26，或 Rust stable／llvm-mingw／独立 LLVM 换版、上游发布 gnullvm 新宿主或 win64 资产、任一质量门禁回归时提前复审。
+2027-03-26，或 Rust stable／llvm-mingw／独立 LLVM 换版、独立 LLVM 23.1.9 发布（预计 2027-01-12）、上游发布 gnullvm 新宿主或 win64 资产、任一质量门禁回归时提前复审。

@@ -24,7 +24,7 @@ toolchain.pinning=rust-toolchain.toml（channel stable；components rustfmt、cl
 toolchain.llvm=23.1.8（rustc 内置；llvm-mingw 20261215 内置 clang 23.1.8）
 toolchain.llvm-mingw=20261215（ucrt-x86_64；clang 23.1.8；sha256=3a8a99a53ba23f48e8f9c41214e3170a97aeb1b0b7d9dd2eb4e2c514669a2797；旧版 20261117 已删除）
 toolchain.llvm-mingw.note=bin 内 gcc／g++ 为 clang 别名（与 clang 同 sha256），mingw32-make 自带但构建不调用；sha256 为下载压缩包实算
-toolchain.llvm-standalone=23.1.7（winget LLVM.LLVM；官方 Windows x64 最新可获取二进制；llvmorg-23.1.8 未发布 win64 资产）
+toolchain.llvm-standalone=23.1.7（winget LLVM.LLVM；官方 Windows x64 最新可获取二进制；llvmorg-23.1.8 未发布 win64 资产，上游 Windows x64 构建因 5 个 ASan 测试失败未产出；升级待 23.1.9 发布后处理，ykla 2026-12-26 裁定，预计 2027-01-12）
 toolchain.linker=llvm-mingw x86_64-w64-mingw32-clang（LLVM clang driver + lld）
 toolchain.policy=LLVM 原生；不引入 GNU 工具（gcc／binutils／MSYS2／MinGW-GCC）；全面淘汰 MSVC（VS Build Tools 2026、VS Installer 与 MSVC Rust 工具链均已卸载）
 toolchain.msvc=已淘汰（2026-12-26 卸载 VS Build Tools 2026 与 VS Installer；Windows SDK 头文件/库已移除，Windows Kits\10 残留 Debuggers／Windows Performance Toolkit 等非编译器组件；cl.exe／link.exe 与 MSVC 环境变量已清理）
