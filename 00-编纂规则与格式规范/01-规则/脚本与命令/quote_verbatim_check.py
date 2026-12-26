@@ -135,18 +135,25 @@ class Sources:
         if key in self._mail_cache:
             return self._mail_cache[key]
         text = ""
-        for name, path in MAIL_DBS.items():
-            if name not in db_key or not path.exists():
-                continue
-            con = self._mail.get(name)
-            if con is None:
-                con = duckdb.connect(str(path), read_only=True)
-                self._mail[name] = con
+        con = self._mail.get(db_key)
+        if con is None:
+            con = self._open_mail(db_key)
+        if con is not None:
             row = con.execute("SELECT body FROM messages WHERE id = ?", [int(pk)]).fetchone()
             text = norm(row[0] or "") if row else ""
-            break
         self._mail_cache[key] = text
         return text
+
+    def _open_mail(self, db_key: str):
+        """先找按列表分库的 <group>/db/<list>.duckdb，再退回 core 库。"""
+        candidates = list(MAIL_DIR.glob(f"*/db/{db_key}.duckdb"))
+        candidates += [p for n, p in MAIL_DBS.items() if n in db_key]
+        for path in candidates:
+            if path.exists():
+                con = duckdb.connect(str(path), read_only=True)
+                self._mail[db_key] = con
+                return con
+        return None
 
 
 def check_file(path: Path, src: Sources) -> tuple[list[str], list[str]]:

@@ -200,3 +200,5 @@ V26.4.2.2	corpus_gap	127630	CL-RM-015784	usenet_mail	primary	ROW_MINE	w2g17-fill
 V26.4.2.4	corpus_gap	128993	CL-RM-011953	usenet_mail	primary	ROW_MINE	supp-V26-b007	supplemented	复用块：usenet_mail.messages.128993（L4 Bostic 4.4BSD-Lite 发布信）
 V26.4.2.4	corpus_gap	1575	CL-RM-498818	academic_work	primary	D2	supp-V26-b007	supplemented	复用块（CL-RM-498818，零新建；G5 全责线）
 V26.4.2.5	corpus_gap	1543	CL-2-057	official_doc	primary	D2	supp-V26-b007	supplemented	复用块（CL-2-057，零新建；G5 全责线）
+V26.3.2.2	corpus_gap	148961	CL-RM-050067	usenet_mail	primary	ROW_MINE	supp-V26-b006	supplemented	复用块：usenet_mail.messages.148961（L4 Wunsch Lites 界定）
+V26.3.2.2	corpus_gap	2525663	CL-RM-248879	freebsd-hackers	primary	ROW_MINE	w2g17-fill-b034	supplemented	扩写块：freebsd-hackers.messages.2525663（L4 Robert ext2fs 取自 Lites/Mach4）；2026-12-26 008-17 严格填充
