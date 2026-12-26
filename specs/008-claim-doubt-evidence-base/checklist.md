@@ -1,4 +1,4 @@
-# 验收检查点：claim 库与释疑库证据基座重建＋大纲填充（008，v3.2 二十组版）
+# 验收检查点：claim 库与释疑库证据基座重建＋大纲填充（008，v3.3 二十组版＋008-21 定稿题面重拟线）
 
 **规格**：`specs/008-claim-doubt-evidence-base/spec.md`
 **任务**：`specs/008-claim-doubt-evidence-base/tasks.md`
@@ -84,7 +84,7 @@
 - [ ] Check 401：交叉复验 Wave 1／Wave 2 各组（008-2—008-11 与 008-1—008-20）全量自我复核，FAIL 已退回补正（来源：FR-024）
 - [ ] Check 402：总闸门——五态 100% 覆盖、可填充集 100% 可追溯、可追溯双向闭合（来源：FR-021）
 - [ ] Check 403：硬删批次有备份槽与逐条台账（来源：FR-004、FR-015）
-- [ ] Check 404：全库 `skeleton`＝0、改题与 alias 一致性终检通过（来源：FR-025、FR-026）
+- [ ] Check 404：全库 `skeleton`＝0、改题与 alias 一致性终检通过；008-21 定稿题面重拟 10,008 题全覆盖（`TR-ACCEPTED`／`TR-LANDED` 或经批准豁免）、树内 H1＝台账题面 0 漂移（来源：FR-025、FR-026、FR-035）
 - [ ] Check 405：证书重签绑定合并域新快照与模型哈希（来源：FR-028）
 - [ ] Check 406：`checklist.md` 全过收口（来源：FR-013）
 - [ ] Check 407：第四十九件 PASS；第五十件 `audit_rust_unsafe` PASS（来源：NFR-004、NFR-009）
@@ -125,3 +125,20 @@
 - [ ] Check 708：`quality-eval-matrix.md` 覆盖 16 实体 × 标准矩阵（GB/T 7713.2／15834／15835／7714／148＋CY/T 154＋ISO 690／999／15489／25012／16363＋FAIR＋IEEE＋史学规范）（来源：FR-032）
 - [ ] Check 709：P1 调用 `doubts_standalone`＋`references_fulltext` 逐题留痕并交叉复核（来源：FR-033）
 - [ ] Check 710：`.gitignore` 无 tracked 二进制／垃圾，CI tracked-binary 扫描作业生效（来源：FR-034）
+
+## 8. 008-21 定稿子节标题重拟（Wave 2.5 收尾独立线）
+
+- [ ] Check 801：008-21 编号独立且无冲突（非 008-1—008-20 卷域组之一；008-0／008-99 号位不动）；并行契约与写者分区写入任务书：本线只读树件与组面，只写 `映射/title-design/final-rev/` 与 `wave2/008-21-*`；不改组库、不改二十组进度行（来源：FR-035）
+- [ ] Check 802：定稿集基线实测并落 `wave2/008-21-改题进度.tsv`（75 行；`filled` 9,946＋`closed` 62＝10,008 小节；`skeleton` 9,355 不纳）；逐卷量、H1 漂移（3,529／定稿面 1,138）入账（来源：FR-035）
+- [ ] Check 803：以第一卷第 1—10 章 370 题为合格参照的画像文件存在（题长 8—29、均值 11.1、9 字 31%、含“的”69%、问句 3、冒号副题 12），并与 T1—T7／C1—C8／S1—S4 对照；C8d 冲突登记待裁（来源：FR-035）
+- [ ] Check 804：替换题有 5 个候选（排除旧题、互不雷同、不重复同节他题），T／C／S／D／R 五维分、selected、选中理由与批号留痕；保留题以旧题为基准并记录不替换理由（`final-rev/V{NN}.tsv`）（来源：FR-029、FR-035）
+- [ ] Check 805：替换题选中 T≥4 且 S≥4，同分取 R 高；五候选全低于门槛者不替换、保留旧题并披露（来源：FR-029）
+- [ ] Check 806：每题的拟题依据为定稿正文全部入纲块、卷题、章题、节题、既有子节题（现行旧题＝`outline.txt`／`design/V{NN}.tsv`／树件文件名；`title-design/V*.tsv` 滞后时以现行题面为准并记差异）与必要库检／联网；`content_sha256` 入账；未据未填内容或旧树反推（来源：FR-035）
+- [ ] Check 807：语义判据 S1—S4 逐题复核：所指为正文实际论证者、上下位一致、同节平行、异质不上题（来源：FR-035）
+- [ ] Check 808：形态与分布自检：T1—T7（长度按 2026-12-13 口径，6—30 常／40 硬）；每节句式族 ≥3、题长极差 ≥6、“的”题不过半；卷级对照第一卷画像；C8d／C8e 按第三十九件口径披露并压降（来源：FR-035）
+- [ ] Check 809：C1—C8 合规：弯引号、全角句读、官方专名半角斜杠、禁“谱系”、禁 AI 不可见字符；第三十九／四十一件该卷 0 新增 FAIL（来源：FR-035）
+- [ ] Check 810：批记、呈审表与独立进度台账齐备：`final-rev/batches/ftitle-V{NN}-c{CC}-bNNN.md`、`呈审/ftitle-V{NN}-c{CC}-呈审-YYYYMMDD.md`、`008-21-改题进度.tsv`（状态 `TR-PENDING／TR-DRAFTING／TR-SUBMITTED／TR-ACCEPTED／TR-LANDED／TR-STALE／TR-BLOCKED`；不并入二十组状态列）（来源：FR-035）
+- [ ] Check 811：每 3 章（或卷末不足 3 章）合并提交一次 ykla 验收请求并记 `pending_acceptance`／`last_acceptance`；未获验收不落账、不开下一验收单元（来源：FR-035）
+- [ ] Check 812：落账由合并者按 T312 单写：`title-design/V{NN}.tsv`（`title_version` 留史）、`design/`、`fragments/`、树内 H1（同批修正漂移）与文件名、`outline.txt`、`SUMMARY.md`、`index.html`（装配器）、`alias`、`title.ok` 重签、`approvals` 重批行、字体子集重建；装配＋九件＋三套浏览器回归＋第十件＋L19 双射＋卷级回归 6/6 PASS（来源：FR-026、FR-035）
+- [ ] Check 813：并发一致性：拟题后正文 sha 变化者置 `TR-STALE` 重拟；落账前逐题复核 `content_sha256`；不写二十组任何面（来源：FR-035）
+- [ ] Check 814：收口：定稿 10,008 题全部 `TR-ACCEPTED` 或 `TR-LANDED`（或经 ykla 批准豁免留痕）；`skeleton` 转 `filled` 者按同规则追补；与 008-99 T804／Check 404 衔接（来源：FR-035）
