@@ -207,3 +207,4 @@ V26.3.2.3	corpus_gap	902	CL-4-005	academic_work	primary	D2	supp-V26-b006	supplem
 V26.3.2.4	corpus_gap	2545941	CL-RM-319451	freebsd-hackers	primary	ROW_MINE	supp-V26-b006	supplemented	复用块：freebsd-hackers.messages.2545941（L4 Hasty wt 实测）
 V26.3.2.4	corpus_gap	902	CL-4-005	academic_work	primary	D2	supp-V26-b006	supplemented	复用块（CL-4-005，零新建；G5 全责线）
 V26.3.2.5	corpus_gap	126952	CL-RM-015726	usenet_mail	primary	ROW_MINE	w2g17-fill-b037	supplemented	扩写块：usenet_mail.messages.126952（L4 Hudson 实测 Greenman 补丁）；2026-12-26 008-17 严格填充
+V26.4.3.1	corpus_gap	142685b	CL-RM-011959	usenet_mail	primary	ROW_MINE	supp-V26-b007	supplemented	复用块：usenet_mail.messages.142685b（L4 BSDI 与 Walnut Creek 合并公告）
