@@ -1,6 +1,6 @@
 # ADR-0030：目录页部署改用 Zola 主题重建（替代 VitePress 线）
 
-- **状态**：已接受（2026-12-09，ykla 指示“刷新 librebsd 项目的 page 部署，用当前主题重新部署”，并选定“换成 Zola 主题重建”；2026-12-23 修订：主题检出由 `main` 固定到 `v1.0.3` 提交 SHA）
+- **状态**：已接受（2026-12-09，ykla 指示“刷新 librebsd 项目的 page 部署，用当前主题重新部署”，并选定“换成 Zola 主题重建”；2026-12-23 修订：主题检出由 `main` 固定到 `v1.0.3` 提交 SHA；2026-12-26 修订：升级到 `v1.1.0` 提交 SHA）
 - **日期**：2026-12-09
 - **裁决人**：ykla
 - **执行者**：主代理
@@ -11,8 +11,8 @@
 
 - 形式：在 `05-卷册大纲/目录/zola/` 建生成器 `build.ts`，把 `data/outline.txt`（显示真值）与 `05-卷册大纲/第NN卷-…/` 卷树（正文真值）直接转换为 Zola 站点。输出 `content/`（首页、卷页、章页、小节页）、`toc.json` 与 `toc.doc.*` 侧栏数据、`zola.toml`、`build.sh`、`static/`，并复制 zola-vitepress-theme 的运行期文件到 `themes/`。
 - **2026-12-14 迁移**：生成器已 Rust 化为 `dbtool build-zola`（`specs/009-rust-production-stack/`），`build.ts` 退役；部署工作流改为构建 dbtool 并下载 Pagefind 官方二进制。本节其余形式与验收不变。
-- 主题：CI 检出 `FreeBSD-Ask/zola-vitepress-theme` 到 `theme/`，生成器以 `--theme theme` 引用；不修改主题仓库。检出固定到 `v1.0.3` 的完整提交 SHA `ec4d4e828b70b2b91a85d5f1263b90237e647201`，不使用可移动的 `main` 分支：标签（`v1`、`v1.x.y`）在服务端可以被移动，只有提交 SHA 与执行的渲染文件一一对应，可避免分支移动或误推带来的渲染漂移与供应链风险。升级主题时解析并核对新版本标签对应的提交 SHA（`gh api repos/FreeBSD-Ask/zola-vitepress-theme/commits/<版本> --jq .sha`），替换工作流 `ref:` 并同步本 ADR 与 `zola/README.md`。
-- 部署：`.github/workflows/deploy-zola-pages.yml` 负责检出书稿与主题、安装 Zola 0.23.6 与 bun、安装 Pagefind 1.6.0、生成、构建、上传、部署。触发条件为 `05-卷册大纲/目录/**`、`05-卷册大纲/SUMMARY.md`、工作流文件变动，外加每日 18:00 UTC 定时与 `workflow_dispatch`。卷树正文改动不逐次触发：全书 19 363 页、产物约 588 MB，逐次提交会导致全量重建与重复上传连续排队；正文改动由每日定时收口，需要即时发布时手动触发。
+- 主题：CI 检出 `FreeBSD-Ask/zola-vitepress-theme` 到 `theme/`，生成器以 `--theme theme` 引用；不修改主题仓库。检出固定到 `v1.1.0` 的完整提交 SHA `e69edac9a354dded45f4cabcaef534b3f9ca9063`，不使用可移动的 `main` 分支：标签（`v1`、`v1.x.y`）在服务端可以被移动，只有提交 SHA 与执行的渲染文件一一对应，可避免分支移动或误推带来的渲染漂移与供应链风险。升级主题时解析并核对新版本标签对应的提交 SHA（`gh api repos/FreeBSD-Ask/zola-vitepress-theme/commits/<版本> --jq .sha`），替换工作流 `ref:` 并同步本 ADR 与 `zola/README.md`。
+- 部署：`.github/workflows/deploy-zola-pages.yml` 负责检出书稿与主题、安装 Zola 0.23.6、Rust 1.101.0（构建 dbtool）与 Pagefind 1.6.0（主题扩展版安装脚本）、生成、构建、上传、部署。触发条件为 `05-卷册大纲/目录/**`、`05-卷册大纲/SUMMARY.md`、工作流文件变动，外加每日 18:00 UTC 定时与 `workflow_dispatch`。卷树正文改动不逐次触发：全书 19 363 页、产物约 588 MB，逐次提交会导致全量重建与重复上传连续排队；正文改动由每日定时收口，需要即时发布时手动触发。
 - 基址：`base_url` 取 `configure-pages` 输出并归一化为 HTTPS；输出缺失时回退 `https://docs.bsdcn.org/librebsd`。站点路由保持 `/vNN/`、`/vNN/cMM/`、`/vNN/cMM/A-B-C/`，章页保留旧锚 `{#vol-<卷>-ch-<章>-sec-<节>}`。
 - 边界：卷树与 `outline.txt` 只读，站点不回写源树；旧 VitePress 站源 `05-卷册大纲/目录/vitepress/` 保留但不再部署，其工作流 `deploy-vitepress-pages.yml` 删除，避免两条部署链争用同一 Pages 环境。
 - 已知取舍：主题当前版本（固定提交 `ec4d4e82…`）尚无按章取侧栏的实现，小节页侧栏显示本卷章目（约 10 项），章内连续阅读由页尾上一页／下一页承担。生成器已同时写出章级与节级 `toc.doc.*` 数据，主题后续支持按章／按节取侧栏时无需改动生成器。
@@ -82,4 +82,5 @@
 - 交互：Pagefind 搜索返回结果；暗色模式切换生效；移动端无横向溢出，抽屉可打开；无控制台错误与失败请求。
 - 主题：以 `git archive HEAD` 导出的主题主线副本构建通过，未依赖主题工作树中的未提交改动。
 - 钉定主题（2026-12-23）：检出由 `main` 固定到 `v1.0.3` 提交 `ec4d4e828b70b2b91a85d5f1263b90237e647201`；`gh api repos/FreeBSD-Ask/zola-vitepress-theme/commits/v1.0.3 --jq .sha` 与仓库 Tags 页面一致；全量门禁与站点构建复跑通过。
+- 钉定主题（2026-12-26）：升级到 `v1.1.0` 提交 `e69edac9a354dded45f4cabcaef534b3f9ca9063`（含多语言 feed、主题审计器与模板修复）；工作流同时固定 Rust 1.101.0、升级 action pin 并过滤基址换行；全量门禁与站点构建复跑通过。
 - 线上：2026-12-09 GitHub Pages 部署成功；`/librebsd/`、`/v01/`、`/v01/c01/`、`/v01/c01/1-1-1/`、`feed.rss`、`pagefind/pagefind.js` 均返回 200，首页标题与主题样式为 Zola 版本。站点经 Cloudflare 前置，自动化浏览器访问受挑战页阻断，线上以 HTTP 状态与产物哈希核对，交互行为以本机构建的全量浏览器检查为准。

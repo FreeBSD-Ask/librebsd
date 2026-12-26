@@ -629,6 +629,271 @@ fn json_has_control(value: &serde_json::Value) -> bool {
     }
 }
 
+// ── Zola 0.23.6 配置子表的严格校验 ──────────────────────────────────────────
+//
+// Zola 的 Markdown / Highlighting 结构带 `#[serde(deny_unknown_fields)]`，
+// Slugify / LinkChecker / Search 也只接受固定字段与取值：写错一个键或类型，
+// `zola build` 会在读配置时直接报错退出。这里在生成期就按 0.23.6 源码校验，
+// 与主题多书构建器（`gitbook2zola-core::multidoc::site`）的口径保持一致，
+// 让站点配置的错误在生成阶段以中文信息报出，而不是等到构建才失败。
+
+const ZOLA_SLUGIFY_STRATEGIES: &[&str] = &["on", "safe", "off"];
+const ZOLA_LINK_CHECKER_LEVELS: &[&str] = &["error", "warn"];
+const ZOLA_INSERT_ANCHORS: &[&str] = &["left", "right", "heading", "none"];
+const ZOLA_SEARCH_INDEX_FORMATS: &[&str] = &[
+    "elasticlunr_json",
+    "elasticlunr_javascript",
+    "fuse_json",
+    "fuse_javascript",
+];
+const ZOLA_DATA_ATTR_POSITIONS: &[&str] = &["pre", "code", "both", "none"];
+const ZOLA_HIGHLIGHT_STYLES: &[&str] = &["inline", "class"];
+
+fn zola_error(errors: &mut Vec<String>, message: String) {
+    errors.push(message);
+}
+
+fn zola_enum(
+    errors: &mut Vec<String>,
+    name: &str,
+    value: &serde_json::Value,
+    allowed: &[&str],
+) {
+    match value.as_str() {
+        Some(text) if allowed.contains(&text) => {}
+        _ => zola_error(errors, format!("{name} 的取值必须是 {allowed:?} 之一")),
+    }
+}
+
+fn zola_bool(errors: &mut Vec<String>, name: &str, value: &serde_json::Value) {
+    if value.as_bool().is_none() {
+        zola_error(errors, format!("{name} 必须是布尔值"));
+    }
+}
+
+fn zola_string(errors: &mut Vec<String>, name: &str, value: &serde_json::Value) {
+    match value.as_str() {
+        Some(text) if !text.is_empty() && !has_control_char(text) => {}
+        _ => zola_error(
+            errors,
+            format!("{name} 必须是非空且无控制字符的字符串"),
+        ),
+    }
+}
+
+fn zola_string_array(errors: &mut Vec<String>, name: &str, value: &serde_json::Value) {
+    let Some(items) = value.as_array() else {
+        zola_error(errors, format!("{name} 必须是字符串数组"));
+        return;
+    };
+    for item in items {
+        zola_string(errors, name, item);
+    }
+}
+
+fn validate_zola_slugify(value: &serde_json::Value, errors: &mut Vec<String>) {
+    let Some(table) = value.as_object() else {
+        zola_error(errors, "zola.slugify 必须是对象".to_string());
+        return;
+    };
+    for (key, item) in table {
+        match key.as_str() {
+            "paths" | "taxonomies" | "anchors" => zola_enum(
+                errors,
+                &format!("zola.slugify.{key}"),
+                item,
+                ZOLA_SLUGIFY_STRATEGIES,
+            ),
+            "paths_keep_dates" => zola_bool(errors, "zola.slugify.paths_keep_dates", item),
+            other => zola_error(errors, format!("不支持的 [zola.slugify] 键：{other}")),
+        }
+    }
+}
+
+fn validate_zola_link_checker(value: &serde_json::Value, errors: &mut Vec<String>) {
+    let Some(table) = value.as_object() else {
+        zola_error(errors, "zola.link_checker 必须是对象".to_string());
+        return;
+    };
+    for (key, item) in table {
+        match key.as_str() {
+            "internal_level" | "external_level" => zola_enum(
+                errors,
+                &format!("zola.link_checker.{key}"),
+                item,
+                ZOLA_LINK_CHECKER_LEVELS,
+            ),
+            "skip_prefixes" | "skip_anchor_prefixes" | "ignored_files" => {
+                zola_string_array(errors, &format!("zola.link_checker.{key}"), item)
+            }
+            other => zola_error(
+                errors,
+                format!("不支持的 [zola.link_checker] 键：{other}"),
+            ),
+        }
+    }
+}
+
+fn validate_zola_search(value: &serde_json::Value, errors: &mut Vec<String>) {
+    let Some(table) = value.as_object() else {
+        zola_error(errors, "zola.search 必须是对象".to_string());
+        return;
+    };
+    for (key, item) in table {
+        match key.as_str() {
+            "include_title"
+            | "include_content"
+            | "include_description"
+            | "include_date"
+            | "include_path" => zola_bool(errors, &format!("zola.search.{key}"), item),
+            "truncate_content_length" => match item.as_i64() {
+                Some(length) if length >= 0 => {}
+                _ => zola_error(
+                    errors,
+                    "zola.search.truncate_content_length 必须是非负整数".to_string(),
+                ),
+            },
+            "index_format" => zola_enum(
+                errors,
+                "zola.search.index_format",
+                item,
+                ZOLA_SEARCH_INDEX_FORMATS,
+            ),
+            other => zola_error(errors, format!("不支持的 [zola.search] 键：{other}")),
+        }
+    }
+}
+
+fn validate_zola_highlighting(value: &serde_json::Value, errors: &mut Vec<String>) {
+    let Some(table) = value.as_object() else {
+        zola_error(
+            errors,
+            "zola.markdown.highlighting 必须是对象".to_string(),
+        );
+        return;
+    };
+    let mut has_theme = false;
+    let mut has_light = false;
+    let mut has_dark = false;
+    for (key, item) in table {
+        match key.as_str() {
+            "error_on_missing_language" | "add_color_scheme" => zola_bool(
+                errors,
+                &format!("zola.markdown.highlighting.{key}"),
+                item,
+            ),
+            "style" => zola_enum(
+                errors,
+                "zola.markdown.highlighting.style",
+                item,
+                ZOLA_HIGHLIGHT_STYLES,
+            ),
+            "data_attr_position" => zola_enum(
+                errors,
+                "zola.markdown.highlighting.data_attr_position",
+                item,
+                ZOLA_DATA_ATTR_POSITIONS,
+            ),
+            "theme" => {
+                has_theme = true;
+                zola_string(errors, "zola.markdown.highlighting.theme", item);
+            }
+            "light_theme" => {
+                has_light = true;
+                zola_string(errors, "zola.markdown.highlighting.light_theme", item);
+            }
+            "dark_theme" => {
+                has_dark = true;
+                zola_string(errors, "zola.markdown.highlighting.dark_theme", item);
+            }
+            "extra_grammars" | "extra_themes" => zola_string_array(
+                errors,
+                &format!("zola.markdown.highlighting.{key}"),
+                item,
+            ),
+            other => zola_error(
+                errors,
+                format!("不支持的 [zola.markdown.highlighting] 键：{other}"),
+            ),
+        }
+    }
+    if has_theme && (has_light || has_dark) {
+        zola_error(
+            errors,
+            "zola.markdown.highlighting.theme 与 light_theme/dark_theme 不能同时设置"
+                .to_string(),
+        );
+    }
+}
+
+fn validate_zola_markdown(value: &serde_json::Value, errors: &mut Vec<String>) {
+    let Some(table) = value.as_object() else {
+        zola_error(errors, "zola.markdown 必须是对象".to_string());
+        return;
+    };
+    const BOOLS: &[&str] = &[
+        "render_emoji",
+        "external_links_target_blank",
+        "external_links_no_follow",
+        "external_links_no_referrer",
+        "external_links_external",
+        "smart_punctuation",
+        "definition_list",
+        "bottom_footnotes",
+        "lazy_async_image",
+        "github_alerts",
+    ];
+    for (key, item) in table {
+        match key.as_str() {
+            k if BOOLS.contains(&k) => zola_bool(errors, &format!("zola.markdown.{k}"), item),
+            "external_links_class" => {
+                match item.as_str() {
+                    Some(text) if !has_control_char(text) => {}
+                    _ => zola_error(
+                        errors,
+                        "zola.markdown.external_links_class 必须是无控制字符的字符串"
+                            .to_string(),
+                    ),
+                }
+            }
+            "insert_anchor_links" => zola_enum(
+                errors,
+                "zola.markdown.insert_anchor_links",
+                item,
+                ZOLA_INSERT_ANCHORS,
+            ),
+            "highlighting" => validate_zola_highlighting(item, errors),
+            other => zola_error(errors, format!("不支持的 [zola.markdown] 键：{other}")),
+        }
+    }
+}
+
+/// 输出 `[markdown.highlighting]`：默认写双主题 `light_theme`/`dark_theme`；
+/// 站点显式覆盖 `theme` 时不能再补写这两个默认值（Zola 要求 `theme` 与
+/// 双主题字段互斥，同时出现会让配置初始化直接失败）。
+fn emit_highlighting_table(
+    out: &mut String,
+    overrides: &Option<serde_json::Value>,
+    base_url: &str,
+) {
+    let uses_theme = cfg_object_value(overrides, "theme").is_some();
+    let mut defaults: Vec<(&str, &str)> = vec![("style", "\"inline\"")];
+    if !uses_theme {
+        defaults.push(("light_theme", "\"github-light\""));
+        defaults.push(("dark_theme", "\"github-dark\""));
+    }
+    defaults.push(("error_on_missing_language", "false"));
+    defaults.push(("data_attr_position", "\"pre\""));
+    defaults.push(("add_color_scheme", "false"));
+    emit_cfg_table(
+        out,
+        "markdown.highlighting",
+        overrides,
+        &defaults,
+        base_url,
+    );
+}
+
 /// 把字符串中的全部 `{base_url}` 换成命令行给定的站点基址。
 fn replace_all_text(text: &str, needle: &str, replacement: &str) -> String {
     let mut out = String::new();
@@ -999,6 +1264,18 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8> {
                     }
                 } else if item.as_object().is_none() {
                     return fail(&format!("zola.{key} 必须是对象"));
+                } else {
+                    let mut errors: Vec<String> = Vec::new();
+                    match key.as_str() {
+                        "slugify" => validate_zola_slugify(item, &mut errors),
+                        "markdown" => validate_zola_markdown(item, &mut errors),
+                        "link_checker" => validate_zola_link_checker(item, &mut errors),
+                        "search" => validate_zola_search(item, &mut errors),
+                        _ => {}
+                    }
+                    if let Some(first) = errors.first() {
+                        return fail(first);
+                    }
                 }
             } else {
                 return fail(&format!("不支持的站点配置 zola 键：{key}"));
@@ -1189,20 +1466,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8> {
         &base_url,
     );
     let highlighting_over = cfg_object_value(&markdown_over, "highlighting");
-    emit_cfg_table(
-        &mut zola_toml,
-        "markdown.highlighting",
-        &highlighting_over,
-        &[
-            ("style", "\"inline\""),
-            ("light_theme", "\"github-light\""),
-            ("dark_theme", "\"github-dark\""),
-            ("error_on_missing_language", "false"),
-            ("data_attr_position", "\"pre\""),
-            ("add_color_scheme", "false"),
-        ],
-        &base_url,
-    );
+    emit_highlighting_table(&mut zola_toml, &highlighting_over, &base_url);
     let link_checker_over = zola_value(&site, "link_checker");
     emit_cfg_table(
         &mut zola_toml,
@@ -1740,4 +2004,163 @@ fn pathdiff(base: &Path, target: &Path) -> String {
         out.push(c.as_os_str().to_string_lossy().to_string());
     }
     out.join("/")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    fn errors_of(key: &str, value: serde_json::Value) -> Vec<String> {
+        let mut errors = Vec::new();
+        match key {
+            "slugify" => validate_zola_slugify(&value, &mut errors),
+            "markdown" => validate_zola_markdown(&value, &mut errors),
+            "link_checker" => validate_zola_link_checker(&value, &mut errors),
+            "search" => validate_zola_search(&value, &mut errors),
+            other => panic!("unknown table {other}"),
+        }
+        errors
+    }
+
+    #[test]
+    fn accepts_all_official_markdown_and_highlighting_fields() {
+        let value = json!({
+            "highlighting": {
+                "error_on_missing_language": true,
+                "style": "class",
+                "light_theme": "github-light",
+                "dark_theme": "github-dark",
+                "add_color_scheme": false,
+                "extra_grammars": ["grammars/x.json"],
+                "extra_themes": ["themes/x.json"],
+                "data_attr_position": "both"
+            },
+            "render_emoji": true,
+            "external_links_class": "ext",
+            "external_links_target_blank": true,
+            "external_links_no_follow": true,
+            "external_links_no_referrer": true,
+            "external_links_external": false,
+            "smart_punctuation": false,
+            "definition_list": true,
+            "bottom_footnotes": true,
+            "lazy_async_image": false,
+            "insert_anchor_links": "right",
+            "github_alerts": true
+        });
+        assert_eq!(errors_of("markdown", value), Vec::<String>::new());
+    }
+
+    #[test]
+    fn rejects_the_old_non_zola_markdown_keys() {
+        for key in [
+            "definition_lists",
+            "superscript",
+            "subscript",
+            "strikethrough",
+            "task_lists",
+            "footnotes",
+            "emoji",
+        ] {
+            let errors = errors_of("markdown", json!({ key: true }));
+            assert_eq!(errors.len(), 1, "{key}: {errors:?}");
+            assert!(
+                errors[0].contains("不支持的 [zola.markdown] 键"),
+                "{key}: {errors:?}"
+            );
+        }
+    }
+
+    #[test]
+    fn rejects_mistyped_markdown_values() {
+        assert!(!errors_of("markdown", json!({"smart_punctuation": "yes"})).is_empty());
+        assert!(!errors_of("markdown", json!({"insert_anchor_links": "middle"})).is_empty());
+        assert!(!errors_of("markdown", json!({"highlighting": {"style": "fancy"}})).is_empty());
+        assert!(!errors_of(
+            "markdown",
+            json!({"highlighting": {"data_attr_position": "top"}})
+        )
+        .is_empty());
+        assert!(!errors_of(
+            "markdown",
+            json!({"highlighting": {"theme": "x", "light_theme": "y"}})
+        )
+        .is_empty());
+        assert!(!errors_of("markdown", json!({"highlighting": {"extra_grammars": [1]}})).is_empty());
+    }
+
+    #[test]
+    fn validates_slugify_link_checker_and_search_values() {
+        assert!(
+            errors_of(
+                "slugify",
+                json!({"paths": "safe", "taxonomies": "on", "anchors": "off", "paths_keep_dates": true})
+            )
+            .is_empty()
+        );
+        assert!(!errors_of("slugify", json!({"paths": "loud"})).is_empty());
+        assert!(!errors_of("slugify", json!({"paths_keep_dates": "yes"})).is_empty());
+        assert!(!errors_of("slugify", json!({"unknown": "x"})).is_empty());
+
+        assert!(
+            errors_of(
+                "link_checker",
+                json!({
+                    "internal_level": "error",
+                    "external_level": "warn",
+                    "skip_prefixes": ["https://"],
+                    "skip_anchor_prefixes": [],
+                    "ignored_files": ["a/**"]
+                })
+            )
+            .is_empty()
+        );
+        assert!(!errors_of("link_checker", json!({"internal_level": "fatal"})).is_empty());
+        assert!(!errors_of("link_checker", json!({"skip_prefixes": [1]})).is_empty());
+        assert!(!errors_of("link_checker", json!({"unknown": []})).is_empty());
+
+        assert!(
+            errors_of(
+                "search",
+                json!({
+                    "include_title": true,
+                    "include_content": false,
+                    "include_description": true,
+                    "include_date": false,
+                    "include_path": true,
+                    "truncate_content_length": 200,
+                    "index_format": "fuse_json"
+                })
+            )
+            .is_empty()
+        );
+        assert!(!errors_of("search", json!({"truncate_content_length": -1})).is_empty());
+        assert!(!errors_of("search", json!({"index_format": "xml"})).is_empty());
+        assert!(!errors_of("search", json!({"unknown": true})).is_empty());
+    }
+
+    #[test]
+    fn highlighting_theme_override_skips_dual_theme_defaults() {
+        let overrides = Some(json!({"theme": "github-light"}));
+        let mut out = String::new();
+        emit_highlighting_table(&mut out, &overrides, "https://example.com");
+        assert!(out.contains("theme = \"github-light\""), "{out}");
+        assert!(!out.contains("light_theme"), "{out}");
+        assert!(!out.contains("dark_theme"), "{out}");
+        assert!(out.contains("style = \"inline\""), "{out}");
+        assert!(out.contains("data_attr_position = \"pre\""), "{out}");
+    }
+
+    #[test]
+    fn highlighting_defaults_still_emit_both_themes_without_override() {
+        let mut out = String::new();
+        emit_highlighting_table(&mut out, &None, "https://example.com");
+        assert!(out.contains("light_theme = \"github-light\""), "{out}");
+        assert!(out.contains("dark_theme = \"github-dark\""), "{out}");
+        assert!(
+            !out.lines().any(|line| line.starts_with("theme =")),
+            "{out}"
+        );
+    }
 }

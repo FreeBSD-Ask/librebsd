@@ -49,22 +49,23 @@ jobs:
         with:
           repository: FreeBSD-Ask/zola-vitepress-theme
           path: theme
-          # 固定到主题仓库 v1.0.3 的提交 SHA，不使用可移动的 main 分支：外部主题
+          # 固定到主题仓库 v1.1.0 的提交 SHA，不使用可移动的 main 分支：外部主题
           # 代码须与执行的渲染文件一一对应；升级时按 ADR-0030／zola/README.md 替换。
-          ref: ec4d4e828b70b2b91a85d5f1263b90237e647201  # v1.0.3
+          ref: e69edac9a354dded45f4cabcaef534b3f9ca9063  # v1.1.0
           fetch-depth: 1
           persist-credentials: false
 
       - name: 安装 Zola
-        uses: taiki-e/install-action@796b71f44efba433c90f3fb578eeb2fc2e0c364c  # v2.91.2
+        uses: taiki-e/install-action@22bcfa50df7492e061fabef284e558f934ac863e  # v2.91.9
         with:
           tool: zola@0.23.6
 
       - name: 构建 dbtool（Rust 站点生成器）
         working-directory: 00-编纂规则与格式规范/01-规则/脚本与命令/rust
         run: |
-          rustup toolchain install stable --profile minimal
-          rustup default stable
+          # 固定到与主题工具链一致的稳定版，不让上游发版改变部署产物。
+          rustup toolchain install 1.101.0 --profile minimal
+          rustup default 1.101.0
           cargo build --release --locked -p dbtool
 
       # Pagefind 是 Rust 编译的官方二进制，不经 npm／bun 安装。
@@ -75,7 +76,7 @@ jobs:
 
       - name: 配置 Pages
         id: pages
-        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d  # v6
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d  # v6.0.0
 
       - name: 解析站点基址
         id: base
@@ -84,6 +85,8 @@ jobs:
         run: |
           # GitHub Pages 把自定义域名报告为 http://，站点实际由 https 提供。
           URL="${PAGES_BASE_URL:-https://docs.bsdcn.org/librebsd}"
+          # 去掉 CR/LF 再写入 GITHUB_OUTPUT，防止异常值注入额外输出行。
+          URL="$(printf '%s' "$URL" | tr -d '\r\n')"
           URL="${URL/http:\/\//https://}"
           URL="${URL%/}"
           case "$URL" in
@@ -132,7 +135,7 @@ jobs:
           fi
 
       - name: 上传产物
-        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9  # v5
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf  # v5.0.1
         with:
           path: ${{ runner.temp }}/site/public
 
@@ -140,6 +143,7 @@ jobs:
     name: 部署
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     permissions:
       pages: write
       id-token: write
@@ -149,7 +153,7 @@ jobs:
     steps:
       - name: 部署到 GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346  # v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346  # v5.0.1
         env:
           # deploy-pages v5.0.1 打包的 artifact 客户端仍 require('punycode')，每次部署
           # 打印 DEP0040；上游 actions/deploy-pages#434 未修复，这里只关掉该代码的提示。

@@ -29,7 +29,7 @@
 
 - 顶层 `title`、`description`、`default_language` 写入生成 `zola.toml`；`theme` 名从 `--theme` 的 `theme.toml` 顶层 `name` 读取，`themes/<name>/` 目录名随之同步。
 - `extra` 是主题选项表，全部键通用透传到生成站点 `zola.toml` 的 `[extra]`（支持嵌套对象与对象数组；字符串里的 `{base_url}` 会替换为命令行基址，例如 `feed_url`）。
-- `zola` 可选，覆盖生成器写出的 Zola 顶层默认值（`minify_html`、`feed_limit`、`feed_filenames`、`generate_sitemap`、`generate_robots_txt`、`skip_content_templating`、`slugify`、`markdown.highlighting`、`link_checker` 等；不支持的键直接报错）。
+- `zola` 可选，覆盖生成器写出的 Zola 顶层默认值（`minify_html`、`feed_limit`、`feed_filenames`、`generate_sitemap`、`generate_robots_txt`、`skip_content_templating`、`slugify`、`markdown.highlighting`、`link_checker` 等；不支持的键直接报错）。`markdown`、`highlighting`、`slugify`、`link_checker`、`search` 的子键与取值按 Zola 0.23.6 源码严格校验（含 `highlighting.theme` 与 `light_theme`/`dark_theme` 互斥），写错在生成阶段报出，不再等到 `zola build` 才失败。
 - `content` 是站内文案模板：`volume_heading`、`chapter_heading`、`volume_summary`、`chapter_index_heading`、`volume_description`、`chapter_description`、`volume_toc_label`、`chapter_toc_label`、`root_toc_label` 与 `home_body`；占位符如 `{no}`、`{title}`、`{vol_title}`、`{chapter_title}`、`{ch_count}`、`{sec_count}`、`{sub_count}`、`{vol_count}`、`{volume_rows}` 由生成器代入。
 - `site_assets` 列出从 `目录/assets/` 复制到生成站点 `static/` 的文件名（只接受单段文件名，拒绝目录分隔符）。
 
@@ -101,7 +101,7 @@ sh build.sh
 不在每次卷树提交时部署：全书 19 363 页、产物约 588 MB，逐次提交会连续触发全量重建与
 重复上传。目录结构变动时立即部署，正文改动由每日定时任务收口；需要即时发布时手动触发。
 
-流程：检出书稿 → 检出主题（固定到 `v1.0.3` 提交 SHA，见下节） → 安装 Zola 0.23.6 →
+流程：检出书稿 → 检出主题（固定到 `v1.1.0` 提交 SHA，见下节） → 安装 Zola 0.23.6 →
 构建 `dbtool` → 运行主题 `scripts/install-pagefind.sh` 安装扩展版 Pagefind →
 `dbtool build-zola` 生成站点 → `sh build.sh` → 上传 `public/` → 部署 GitHub Pages。
 `base_url` 取 `configure-pages` 的输出并归一化为 HTTPS；缺失时回退到
@@ -109,8 +109,8 @@ sh build.sh
 
 ## 主题版本固定 {#theme-pin}
 
-部署工作流检出主题仓库时固定到 `v1.0.3` 的完整提交 SHA
-`ec4d4e828b70b2b91a85d5f1263b90237e647201`，不使用可移动的 `main` 分支：
+部署工作流检出主题仓库时固定到 `v1.1.0` 的完整提交 SHA
+`e69edac9a354dded45f4cabcaef534b3f9ca9063`，不使用可移动的 `main` 分支：
 标签（`v1`、`v1.x.y`）在服务端可以被移动，只有提交 SHA 与执行的渲染文件一一对应，
 可避免分支移动或误推带来的渲染漂移与供应链风险。标签只用于解析提交，核对后仍写 40 位 SHA。
 
@@ -120,11 +120,11 @@ sh build.sh
 2. 解析并核对发布标签对应的提交 SHA（`commits/<ref>` 对轻量标签与附注标签都适用）：
 
    ```sh
-   gh api repos/FreeBSD-Ask/zola-vitepress-theme/commits/v1.0.3 --jq .sha
-   # ec4d4e828b70b2b91a85d5f1263b90237e647201
+   gh api repos/FreeBSD-Ask/zola-vitepress-theme/commits/v1.1.0 --jq .sha
+   # e69edac9a354dded45f4cabcaef534b3f9ca9063
    ```
 
-   把 `v1.0.3` 换成目标版本，确认输出与主题仓库 Tags 页面一致；也可以用
+   把 `v1.1.0` 换成目标版本，确认输出与主题仓库 Tags 页面一致；也可以用
    `git ls-remote https://github.com/FreeBSD-Ask/zola-vitepress-theme.git refs/tags/<版本>` 复核。
 3. 修改 `.github/workflows/deploy-zola-pages.yml` 的 `ref:` 与行尾版本注释，同步更新本文件
    与 ADR-0030 中的 SHA，提交后用 `workflow_dispatch` 手动运行一次部署工作流确认通过。
@@ -147,7 +147,7 @@ sh build.sh
 - 构建：Zola 生成 19 363 页与 614 个 section，约 15.6 s；Pagefind 索引约 17.8 s。
 - 浏览器验证：首页、卷页、章页、小节页、搜索、暗色模式、移动端抽屉与横向溢出检查全部通过。
 - 主题兼容：以 zola-vitepress-theme `main`（`git archive` 导出的干净副本；2026-12-23 起
-  部署固定到 `v1.0.3` 提交 `ec4d4e82…`）构建通过，`zola check` 与站内链接由构建期解析保障。
+  部署固定到发布提交，2026-12-26 起为 `v1.1.0` 提交 `e69edac…`）构建通过，`zola check` 与站内链接由构建期解析保障。
 - 线上：2026-12-09 部署到 `https://docs.bsdcn.org/librebsd/` 成功，首页、卷页、章页、
   小节页、`feed.rss` 与 Pagefind 索引均返回 200；站点经 Cloudflare 前置，自动化浏览器
   访问会被挑战页阻断，线上以状态码与产物哈希核对，交互行为用本机构建验证。
