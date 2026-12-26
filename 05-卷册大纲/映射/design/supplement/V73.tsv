@@ -214,3 +214,5 @@ V73.3.9.4	corpus_gap	1565	CL-RM-503005	academic_work	primary	D1	w2g15-b010	suppl
 V73.3.9.4	corpus_gap	60	CL-RM-503006	academic_work	primary	D1	w2g15-b010	supplemented	FreeBSD 手册指向 mckusick.com/csrg 归档，后期门面为 McKusick（ref60 blk6193，2026-12-26 实取）
 V73.3.9.5	corpus_gap	60	CL-RM-503019	academic_work	primary	D1	w2g15-b011	supplemented	BSD=CSRG 对其 UNIX 改进之名，FreeBSD 为 CSRG 后裔（共用后缀吸附伯克利血统）（ref60 blk6225，2026-12-26 实取）
 V73.3.9.5	corpus_gap	1586	CL-RM-503020	academic_work	primary	D1	w2g15-b011	supplemented	NetBSD 1993 创立、根于 4.3BSD，重心为质量与架构独立性；“Net=互联网”属解释层（ref1586 blk0，2026-12-26 实取）
+V73.3.8.3	corpus_gap	1589	CL-RM-503028	academic_work	primary	D1	w2g15-b012	supplemented	OpenSSH 由 Provos/de Raadt/Friedl 完成密码组件并集成（1999）（ref1589 blk28，2026-12-26 实取）
+V73.3.8.3	corpus_gap	1589	CL-RM-503029	academic_work	primary	D1	w2g15-b012	supplemented	分离特权概念：拆子进程、最小权限、隔离损坏（ref1589 blk38，2026-12-26 实取）
