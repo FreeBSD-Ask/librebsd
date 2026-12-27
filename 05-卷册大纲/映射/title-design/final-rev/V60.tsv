@@ -1,0 +1,133 @@
+subsection_id	vol	chapter	section	old_title	decision	selected	alternatives_5	rationale	content_sha256	batch	status
+V60.1.1.1	60	1	1.1	课题组的机构归属	KEEP	课题组的机构归属	课题组的机构归属	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	0f56ddcb6254a61c99084800b10fa7304b691ae21741ae5a6ee06e2ac490e25f	ftitle-V60-c1-b001	DRAFTED
+V60.1.3.1	60	1	1.3	4.3BSD 发行工程的交付流程	KEEP	4.3BSD 发行工程的交付流程	4.3BSD 发行工程的交付流程	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	5f4f874657fa26e32c1b4ccb6b934a5ada6841d7718b41b96ef26d6c86bf5b6c	ftitle-V60-c1-b001	DRAFTED
+V60.2.1.1	60	2	2.1	ed 用正则寻址行	KEEP	ed 用正则寻址行	ed 用正则寻址行	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	0510b143228272fa479ca8ac7cdd48e059fb8d262980fb2d99d06dd18bea2acf	ftitle-V60-c2-b001	DRAFTED
+V60.2.1.2	60	2	2.1	ex 与 vi 同出一个程序	KEEP	ex 与 vi 同出一个程序	ex 与 vi 同出一个程序	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	6599ea155117be7170f9c14fd1f05cf97e01b42bfa0df35f911656440dbb92e8	ftitle-V60-c2-b001	DRAFTED
+V60.2.1.3	60	2	2.1	ed 教程把编辑拆成分步练习	KEEP	ed 教程把编辑拆成分步练习	ed 教程把编辑拆成分步练习	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	f7920c2821ad5df7a121dea5d6d90b10702caacc1b1f6e904f475f37b521e7e3	ftitle-V60-c2-b001	DRAFTED
+V60.2.1.4	60	2	2.1	同一套正则兼管定位与替换	KEEP	同一套正则兼管定位与替换	同一套正则兼管定位与替换	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	14b0850009ebbd45dccb25ab3dfd06b6349595e13861609138e3c439a40149c9	ftitle-V60-c2-b001	DRAFTED
+V60.2.1.5	60	2	2.1	行命令接口一路从 ed 带到 ex	KEEP	行命令接口一路从 ed 带到 ex	行命令接口一路从 ed 带到 ex	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	0e885e2c14cd6ecf8b659ecf9af04345df67e8736c0309ad86824aaa04edad79	ftitle-V60-c2-b001	DRAFTED
+V60.2.2.1	60	2	2.2	屏幕成了文件的取景框	KEEP	屏幕成了文件的取景框	屏幕成了文件的取景框	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	a932815e672b79f5b46c5f3793634f5d2cf1a3b4e1c649af2c66a1c3544ecada	ftitle-V60-c2-b001	DRAFTED
+V60.2.2.2	60	2	2.2	慢速线路逼小窗口	KEEP	慢速线路逼小窗口	慢速线路逼小窗口	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	65e8482d056d2a060d104ed4d3213b9274059dcd0bc7c05c153f7fdef682091e	ftitle-V60-c2-b001	DRAFTED
+V60.2.2.3	60	2	2.2	哑终端也能跑 vi	KEEP	哑终端也能跑 vi	哑终端也能跑 vi	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	012a3983435cf0c9510b92f8356aacc6888f00154db85184bb704dbb0c87cb08	ftitle-V60-c2-b001	DRAFTED
+V60.2.2.4	60	2	2.2	新增终端只改描述文件	KEEP	新增终端只改描述文件	新增终端只改描述文件	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	3bbdd151f7405eeb87b99a51e0834ed656b06b06eda6e8c129a06d9c72ccaa55	ftitle-V60-c2-b001	DRAFTED
+V60.2.2.5	60	2	2.2	硬拷贝与玻璃终端共用命令集	KEEP	硬拷贝与玻璃终端共用命令集	硬拷贝与玻璃终端共用命令集	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	a978dfe1073ddbd9c876a845d13612d45c439d579de680eb28914f91cb351836	ftitle-V60-c2-b001	DRAFTED
+V60.2.3.1	60	2	2.3	插入模式与命令模式来回切换	KEEP	插入模式与命令模式来回切换	插入模式与命令模式来回切换	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	978ba439f2c4d648d9c3b34fd7a41ce66c89ce30284aabdc90fd00e1fe382966	ftitle-V60-c2-b001	DRAFTED
+V60.2.3.2	60	2	2.3	地址范围成批执行行命令	KEEP	地址范围成批执行行命令	地址范围成批执行行命令	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	9c385c77bd5cca14263a2d86c5224ef46951eafe8a36b9d0ff37268374a42864	ftitle-V60-c2-b001	DRAFTED
+V60.2.3.3	60	2	2.3	sed 只读输入写标准输出	KEEP	sed 只读输入写标准输出	sed 只读输入写标准输出	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	16e63491927118a6d51c62113d6fdb1ddcd1fc729406bf6ab02c2b7aedd6a228	ftitle-V60-c2-b001	DRAFTED
+V60.2.3.4	60	2	2.3	POSIX 把 ex 与 vi 语法写进标准	KEEP	POSIX 把 ex 与 vi 语法写进标准	POSIX 把 ex 与 vi 语法写进标准	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	35c8cba67be2421ce33aaeb220eaadce2e5f73fb690fb81033606655f3cf6595	ftitle-V60-c2-b001	DRAFTED
+V60.2.3.5	60	2	2.3	无交互输入才可反复执行脚本	KEEP	无交互输入才可反复执行脚本	无交互输入才可反复执行脚本	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	a89d620b1f8218f75f4a2c91c7a60c0f3b6b49478c80a47c137070e57033d74a	ftitle-V60-c2-b001	DRAFTED
+V60.2.6.1	60	2	2.6	Vim 把增强压在可配置与效率上	KEEP	Vim 把增强压在可配置与效率上	Vim 把增强压在可配置与效率上	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	8c168a0c006e6b4e6b68f088ef93b8c5605561971dd34b31c6960003fa4a9061	ftitle-V60-c2-b001	DRAFTED
+V60.2.6.2	60	2	2.6	可配置换来适应性也带来负担	KEEP	可配置换来适应性也带来负担	可配置换来适应性也带来负担	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	3c564eb883ee9cb4e22129e73791a7250b82c0ffe034279bc634b9f84c33f80e	ftitle-V60-c2-b001	DRAFTED
+V60.2.6.3	60	2	2.6	vim.org 只自称高度可配置	KEEP	vim.org 只自称高度可配置	vim.org 只自称高度可配置	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	93529b531a65cbfd208b0b87a35e12300f9ec615c7b3d79880c63276e5908277	ftitle-V60-c2-b001	DRAFTED
+V60.2.6.4	60	2	2.6	图形界面普及后终端编辑未退场	KEEP	图形界面普及后终端编辑未退场	图形界面普及后终端编辑未退场	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	5722c201ac1151c0630dbdb6cf97267495104b040102dfe2814ed6273273b418	ftitle-V60-c2-b001	DRAFTED
+V60.2.6.5	60	2	2.6	Vim 以兼容 vi 用户为定位	KEEP	Vim 以兼容 vi 用户为定位	Vim 以兼容 vi 用户为定位	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	5b5c4cc85ff4167310daf575d6dfa418f310f0cc4f06554c2dcd9f161c13d758	ftitle-V60-c2-b001	DRAFTED
+V60.2.7.1	60	2	2.7	厂商预装把 vi 送进大学机房	KEEP	厂商预装把 vi 送进大学机房	厂商预装把 vi 送进大学机房	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	84bf3911741f923d4376d5c7b7a58b67576bda8af2cbadd7e8fe57d1afaf3b7b	ftitle-V60-c2-b001	DRAFTED
+V60.2.7.3	60	2	2.7	教材把 vi 编进入门课	KEEP	教材把 vi 编进入门课	教材把 vi 编进入门课	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	c78d66ea41fc863cd279a473025cc73fd297409d8f601036b972ff04f481500a	ftitle-V60-c2-b001	DRAFTED
+V60.3.1.1	60	3	3.1	两代 sh 的沿革线索	KEEP	两代 sh 的沿革线索	两代 sh 的沿革线索	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	c37b7e43de4709ded9d085f5f91f7209daaa0cb947d042f04a880f9f377de4f7	ftitle-V60-c3-b001	DRAFTED
+V60.3.1.2	60	3	3.1	脚本语法的最简内核	KEEP	脚本语法的最简内核	脚本语法的最简内核	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	6e9cce28ac3ca19a6b55ebedb3258badd5001e6be23c25ef2a49d0a144761bd4	ftitle-V60-c3-b001	DRAFTED
+V60.3.1.3	60	3	3.1	命令语言的分工位置	KEEP	命令语言的分工位置	命令语言的分工位置	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	a504c73310e22f90c94b3ac2c44eb395a03b23771b3610ef8760271df614b25c	ftitle-V60-c3-b001	DRAFTED
+V60.3.1.4	60	3	3.1	标准 shell 的过渡角色	KEEP	标准 shell 的过渡角色	标准 shell 的过渡角色	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	6b564adc7be7ebdf2ab3ae1cbf53a77fb039d3607a36ab6180883a6f03869401	ftitle-V60-c3-b001	DRAFTED
+V60.3.1.5	60	3	3.1	sh 手册的例外条款	KEEP	sh 手册的例外条款	sh 手册的例外条款	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	8aac2d14c31748382fdfe566b6287fd13813419267163dbd475b15a5da1e994b	ftitle-V60-c3-b001	DRAFTED
+V60.3.2.1	60	3	3.2	C 语言式语法的取向	KEEP	C 语言式语法的取向	C 语言式语法的取向	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	50fa0cf8e8dbc0c61fa7109f95686a4cf1488a037a4576d7f1e50863809b1fc8	ftitle-V60-c3-b001	DRAFTED
+V60.3.2.2	60	3	3.2	交互功能的优先次序	KEEP	交互功能的优先次序	交互功能的优先次序	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	fc424ea510575649bf73a679f8b86abe9b4f2f6d374726c3116c0c243b3936ee	ftitle-V60-c3-b001	DRAFTED
+V60.3.2.3	60	3	3.2	命令语言与编程语言的错位	KEEP	命令语言与编程语言的错位	命令语言与编程语言的错位	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	cfae78bcd693e813da340674a9571dd88fec1a4b6bf6925500bef05fa6e32670	ftitle-V60-c3-b001	DRAFTED
+V60.3.2.4	60	3	3.2	历史机制的词级实现	KEEP	历史机制的词级实现	历史机制的词级实现	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	21e0321928eb54143b8bc34b6e6cdf476a0f72dfd4e89c108ff84202f54d284f	ftitle-V60-c3-b001	DRAFTED
+V60.3.2.5	60	3	3.2	目录栈与作业控制的分工	KEEP	目录栈与作业控制的分工	目录栈与作业控制的分工	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	c7ca31ae2e0760a8f9e21ba25cd2ee29aaad4d84c2c6eed2a2a39f60effca4ea	ftitle-V60-c3-b001	DRAFTED
+V60.3.3.1	60	3	3.3	历史替换的命名方式	KEEP	历史替换的命名方式	历史替换的命名方式	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	ec284f221313c348e479e6eca37794d66fa511ed6b089a343364d097d59317b3	ftitle-V60-c3-b001	DRAFTED
+V60.3.5.1	60	3	3.5	文件名补全的并入	KEEP	文件名补全的并入	文件名补全的并入	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	0ab0824564de1884410b6c13aaa91d21be3db422a4aed11eb2b537b591f45f2e	ftitle-V60-c3-b001	DRAFTED
+V60.3.7.1	60	3	3.7	Csh 批评长文的原文	KEEP	Csh 批评长文的原文	Csh 批评长文的原文	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	33aa31677bdb0f3d1bd4adc7757dabba7e9b1feef1e1760ad1ac3a2019fa16c6	ftitle-V60-c3-b001	DRAFTED
+V60.3.7.2	60	3	3.7	脚本写作的语言选择	KEEP	脚本写作的语言选择	脚本写作的语言选择	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	5cb9a2392dc097f55b9402baacc268ba769e4785b2974390f015d013e0cdccd9	ftitle-V60-c3-b001	DRAFTED
+V60.4.1.4	60	4	4.1	转义序列的可移植困境	KEEP	转义序列的可移植困境	转义序列的可移植困境	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	78de1536d3a34686794292d715cd71f18814e5c2496b45b301afaa13904173a5	ftitle-V60-c4-b001	DRAFTED
+V60.4.3.1	60	4	4.3	curses 的封装文档	KEEP	curses 的封装文档	curses 的封装文档	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	ef2de8bb384728a4e55ad8361ecf8fd6302a242da208e6038c2c8aea465b6aed	ftitle-V60-c4-b001	DRAFTED
+V60.4.3.2	60	4	4.3	屏幕内容的控制幅度	KEEP	屏幕内容的控制幅度	屏幕内容的控制幅度	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	42e2aebfd7bc7ef4a8c1462a75017b5132846aaa2650b4bd621bc15a1c5b0cc9	ftitle-V60-c4-b001	DRAFTED
+V60.4.3.3	60	4	4.3	库与编辑器的分层	KEEP	库与编辑器的分层	库与编辑器的分层	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	8b5f6c187fe2da8c5d678163ff0ac28b7493984b219c62318e9c1b297825d660	ftitle-V60-c4-b001	DRAFTED
+V60.4.3.4	60	4	4.3	全屏程序的基础接口	KEEP	全屏程序的基础接口	全屏程序的基础接口	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	72343068c4b4daac354a5bd9322fd4e21a42180ef9ab4851afec0a1afd6abd91	ftitle-V60-c4-b001	DRAFTED
+V60.4.3.5	60	4	4.3	从 4BSD 到多实现的演化	KEEP	从 4BSD 到多实现的演化	从 4BSD 到多实现的演化	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	6cafd2b2025e30361de3c1936027b9028590cac6f07bdfa26dabc58fb80a1636	ftitle-V60-c4-b001	DRAFTED
+V60.4.5.1	60	4	4.5	原实现停更的沿革	KEEP	原实现停更的沿革	原实现停更的沿革	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	9fd1a1b287a0589eab70072424ce1286695d2390e57fbc3c40fd5c1eb13248a0	ftitle-V60-c4-b001	DRAFTED
+V60.4.5.2	60	4	4.5	本地补丁的累积步骤	KEEP	本地补丁的累积步骤	本地补丁的累积步骤	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	911f2364abd7989cce8166bf7b62c09a681ddb9002257720c18736d2430aba54	ftitle-V60-c4-b001	DRAFTED
+V60.4.5.3	60	4	4.5	旧实现在新系统中的残留	KEEP	旧实现在新系统中的残留	旧实现在新系统中的残留	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	64ac934a383067e64e1ed28115dc28d8884fd47f34f541986a3088d020e97187	ftitle-V60-c4-b001	DRAFTED
+V60.4.5.4	60	4	4.5	替代者的兼容承诺	KEEP	替代者的兼容承诺	替代者的兼容承诺	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	7c33d8a9cedf603bafc26fbba98d04135e5aea7b93aacde4ada3ab5934093370	ftitle-V60-c4-b001	DRAFTED
+V60.4.5.5	60	4	4.5	源码可得性的存续条件	KEEP	源码可得性的存续条件	源码可得性的存续条件	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	56cfa7663195a485bccd25026d06efe8f7cf3f3b70c98ff92977a37f4d9c2f32	ftitle-V60-c4-b001	DRAFTED
+V60.5.1.1	60	5	5.1	描述符作为通信端点	KEEP	描述符作为通信端点	描述符作为通信端点	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	9491eb5927705bd4ab2463f094ab88d15a294db8700e55e2a6dce93fd209cf2c	ftitle-V60-c5-b001	DRAFTED
+V60.5.1.2	60	5	5.1	协议族的命名空间	KEEP	协议族的命名空间	协议族的命名空间	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	9732a8d43dc25ce30688a356dc3c22d7672932345f98f0938ca8462c75e2e253	ftitle-V60-c5-b001	DRAFTED
+V60.5.1.4	60	5	5.1	内核接口的稳定契约	KEEP	内核接口的稳定契约	内核接口的稳定契约	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	f85b24534f4ec552184d07bdbe187508cf4b8320be470ba52ea4ed609318496d	ftitle-V60-c5-b001	DRAFTED
+V60.5.3.2	60	5	5.3	协议规范的文档编号	KEEP	协议规范的文档编号	协议规范的文档编号	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	f6c7c2c62a62eda5c24f337d0fcf06c4d1a9f79b71cd5bd45c8f33fca0acaecd	ftitle-V60-c5-b001	DRAFTED
+V60.5.3.3	60	5	5.3	交付与集成的时点	KEEP	交付与集成的时点	交付与集成的时点	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	52ea35b2027f95a96ad9a7e2eadd90ae89cb82ee06b58540a6507e19cf156c58	ftitle-V60-c5-b001	DRAFTED
+V60.5.3.4	60	5	5.3	规范文本的委托方	KEEP	规范文本的委托方	规范文本的委托方	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	aa14bf5f778e3a93c9f3dca9f12835f405792c9a474eca79d104ddbb9cba8097	ftitle-V60-c5-b001	DRAFTED
+V60.5.3.5	60	5	5.3	参考实现的示范效应	KEEP	参考实现的示范效应	参考实现的示范效应	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	cacfa9f2225b3468b365c60da04e1566863ec917f7d73c2e63005898133f3399	ftitle-V60-c5-b001	DRAFTED
+V60.5.6.1	60	5	5.6	RFC 959 的会话命令序列	KEEP	RFC 959 的会话命令序列	RFC 959 的会话命令序列	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	2768195c3fdd6c0b4cae99d9d24f94a96ce254229077ea70415bbe6c4b6d8d26	ftitle-V60-c5-b001	DRAFTED
+V60.5.8.1	60	5	5.8	代码沿用的分层结构	KEEP	代码沿用的分层结构	代码沿用的分层结构	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	5f408aa12bbf445043e21d250bb67a4e4fcb3e1ca952c966d7cc3a5c2d3c7623	ftitle-V60-c5-b001	DRAFTED
+V60.5.8.2	60	5	5.8	接口在竞争实现中的地位	KEEP	接口在竞争实现中的地位	接口在竞争实现中的地位	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	c31f1e98bf6a1ec640c32bfccea91e5beb8007346006538551aac7ac2d6bc6c5	ftitle-V60-c5-b001	DRAFTED
+V60.5.8.3	60	5	5.8	参考实现的权威余绪	KEEP	参考实现的权威余绪	参考实现的权威余绪	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	ae42b69c41d8fae14a9af75b8b5576968b403fb3cc82fdf40a3f35a6fb41c63a	ftitle-V60-c5-b001	DRAFTED
+V60.5.8.4	60	5	5.8	兼容实现的并行维护	KEEP	兼容实现的并行维护	兼容实现的并行维护	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	9f7262ea78c8f1622552165bac0caf783d9176f2ea2a58492cfb72cb1580b451	ftitle-V60-c5-b001	DRAFTED
+V60.5.8.5	60	5	5.8	nc 对 telnet 的替代对照	KEEP	nc 对 telnet 的替代对照	nc 对 telnet 的替代对照	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	d7e12ad2c2719e66f5a794f1fd115053a5acc70f9591f9d015bcc8627b73db3d	ftitle-V60-c5-b001	DRAFTED
+V60.5.9.2	60	5	5.9	脚本友好的输入输出	KEEP	脚本友好的输入输出	脚本友好的输入输出	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	38c58ae33c1c6e1b71c79c3434cfc1063d09d080e407ffb35ca76721a87fc34f	ftitle-V60-c5-b001	DRAFTED
+V60.6.2.1	60	6	6.2	sendmail 角色转换的项目史	KEEP	sendmail 角色转换的项目史	sendmail 角色转换的项目史	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	ad733e4d5a9392196a6a8efd15d59ae2efe00aa6930d680e36aa2f3cd6031c8d	ftitle-V60-c6-b001	DRAFTED
+V60.6.4.2	60	6	6.4	配置文件的生成链路	KEEP	配置文件的生成链路	配置文件的生成链路	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	43f4a9852ff662f23940532f31afef2cf8c0458be0fb24f26d07f9e702853120	ftitle-V60-c6-b001	DRAFTED
+V60.6.5.4	60	6	6.5	退信通知的回传通道	KEEP	退信通知的回传通道	退信通知的回传通道	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	76d6ea0389a5d39014d58ab0d3d913177a4e926670161fcda7884516a203cd4d	ftitle-V60-c6-b001	DRAFTED
+V60.6.6.3	60	6	6.6	降权做法在别处的先例	KEEP	降权做法在别处的先例	降权做法在别处的先例	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	ec66453148aec2a4aac8c6dac187c8b71435c2b101b9c3823821926b8472ab9d	ftitle-V60-c6-b001	DRAFTED
+V60.7.1.1	60	7	7.1	域名系统的提出年代	KEEP	域名系统的提出年代	域名系统的提出年代	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	97ac5f8d7c8ed5c2a652e7151104470592d5edb4eafb263b821618e98707b8bb	ftitle-V60-c7-b001	DRAFTED
+V60.7.2.1	60	7	7.2	从研究原型到发行包	KEEP	从研究原型到发行包	从研究原型到发行包	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	2bfd11f9db72314574687e85f887b2526ea0537933f70d1ff84a21a36489bf1a	ftitle-V60-c7-b001	DRAFTED
+V60.7.3.1	60	7	7.3	递归与迭代的分界	KEEP	递归与迭代的分界	递归与迭代的分界	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	a966c208caca22bf64e57de7d0f8573535d0b431f5f5e5ea12b3fc3018165a31	ftitle-V60-c7-b001	DRAFTED
+V60.7.3.2	60	7	7.3	缓存层次的责任归属	KEEP	缓存层次的责任归属	缓存层次的责任归属	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	bc147e735fc7c0f01eab5ee0c7d0b867d412729c28dfc281785fa04d410fc797	ftitle-V60-c7-b001	DRAFTED
+V60.7.3.3	60	7	7.3	权威区与解析器的职责划分	KEEP	权威区与解析器的职责划分	权威区与解析器的职责划分	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	ae5c0d28a96f579a0fac0700bd83be333a2de81d4e4c437fc5315b6fb70e9ef4	ftitle-V60-c7-b001	DRAFTED
+V60.7.3.4	60	7	7.3	查询路径的最短化	KEEP	查询路径的最短化	查询路径的最短化	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	4ffa780c08dce42a8d41a55f805a23f8e0dcdff9f7a79f0e785ba1c64b258558	ftitle-V60-c7-b001	DRAFTED
+V60.7.3.5	60	7	7.3	区域数据的编排规则	KEEP	区域数据的编排规则	区域数据的编排规则	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	85177116cedd411a8f56f0221857062397a6faba2f9e0c6e5dc0cbc60daef9c6	ftitle-V60-c7-b001	DRAFTED
+V60.8.8.4	60	8	8.8	传统在派生系统中的延续	KEEP	传统在派生系统中的延续	传统在派生系统中的延续	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	2241871763a0f9638715bb00635d70200404ea657a03dbccbc7d8884b7e4a42b	ftitle-V60-c8-b001	DRAFTED
+V60.9.2.1	60	9	9.2	代码首次导入的 CVS 提交	KEEP	代码首次导入的 CVS 提交	代码首次导入的 CVS 提交	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	cbb439ae4d7fadf2a6d15a7d99381dd17e1e02ed0d16cd256d8db4e0bf3746fd	ftitle-V60-c9-b001	DRAFTED
+V60.9.2.2	60	9	9.2	认证隔离目录的设置	KEEP	认证隔离目录的设置	认证隔离目录的设置	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	129c1463c90251977bad4451eb048674a4afa99c4d8b9865c753e87c7a638021	ftitle-V60-c9-b001	DRAFTED
+V60.9.2.3	60	9	9.2	首版标记的落定手续	KEEP	首版标记的落定手续	首版标记的落定手续	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	e086534b7b6d6529f66773558d112fbdd2b1f5074f97cc0377cc770d0315f0e2	ftitle-V60-c9-b001	DRAFTED
+V60.9.2.4	60	9	9.2	从外围项目到基础组件	KEEP	从外围项目到基础组件	从外围项目到基础组件	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	16eb7bf33925dbac9851e2dc8d3d38b491c1498fa06c9afa55704c841a67c607	ftitle-V60-c9-b001	DRAFTED
+V60.9.3.1	60	9	9.3	两端程序的角色分派	KEEP	两端程序的角色分派	两端程序的角色分派	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	ae44bf6798c4a590a00f8dacbfa7c56cb86ba344aae408b746c799bddf0f4d54	ftitle-V60-c9-b001	DRAFTED
+V60.9.3.2	60	9	9.3	认证方法的可选集合	KEEP	认证方法的可选集合	认证方法的可选集合	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	e25ead5e7ee08500a0f7b0aff11771b00afe65d2963790d8e6eecede76cb9844	ftitle-V60-c9-b001	DRAFTED
+V60.9.3.3	60	9	9.3	会话通道的多路复用	KEEP	会话通道的多路复用	会话通道的多路复用	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	5e68245fa7605f2c0de750984638de9f218555c718fcabec17f0b7f22b107174	ftitle-V60-c9-b001	DRAFTED
+V60.9.3.4	60	9	9.3	配置文件的两级叠加	KEEP	配置文件的两级叠加	配置文件的两级叠加	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	d5d9a859332cc4e4951d31efbb785897d92c838196443c6501c3601540cf3ceb	ftitle-V60-c9-b001	DRAFTED
+V60.9.5.1	60	9	9.5	可移植层的独立维护	KEEP	可移植层的独立维护	可移植层的独立维护	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	03335bd2a4b433892854d7e535d15747dd1bce30ff4c1895d9cd0244ced27e63	ftitle-V60-c9-b001	DRAFTED
+V60.9.5.2	60	9	9.5	系统差异的适配清单	KEEP	系统差异的适配清单	系统差异的适配清单	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	de91ef99dd298103d6ba713f01931e219e288046450cd7016234eba5e443c4ca	ftitle-V60-c9-b001	DRAFTED
+V60.9.5.3	60	9	9.5	上游与移植版的发版脱耦	KEEP	上游与移植版的发版脱耦	上游与移植版的发版脱耦	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	abc03a84e6e4e5c2a2dfa5389cec87a99faacd622a5d514260580b35d7f3762c	ftitle-V60-c9-b001	DRAFTED
+V60.9.5.4	60	9	9.5	打包者的中间角色	KEEP	打包者的中间角色	打包者的中间角色	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	8eeeb03383886d5d04379b6ea8ac8b203d53183686cc8841249e6e18bd44ea18	ftitle-V60-c9-b001	DRAFTED
+V60.9.5.5	60	9	9.5	移植缺陷的归属判定	KEEP	移植缺陷的归属判定	移植缺陷的归属判定	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	8ea804c11420b24a984d6b979de184c90c6844e2ed03f891be68d024d24cb604	ftitle-V60-c9-b001	DRAFTED
+V60.9.6.1	60	9	9.6	算法清单的裁剪先后	KEEP	算法清单的裁剪先后	算法清单的裁剪先后	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	8b327848adacd0dc78b06f2343fe08989b7077ced290dc6280716701e50653f6	ftitle-V60-c9-b001	DRAFTED
+V60.9.6.2	60	9	9.6	遗留算法的退场排期	KEEP	遗留算法的退场排期	遗留算法的退场排期	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	4f3c5f59176f48de675d0c731c8b45301a40c2e87e258a29d42c70ddc3c2d4b4	ftitle-V60-c9-b001	DRAFTED
+V60.9.6.3	60	9	9.6	默认参数的收紧策略	KEEP	默认参数的收紧策略	默认参数的收紧策略	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	ca5f454fe09169832fbdbde1d9df46c91462bb0aa9fd5daf075f84350f49e769	ftitle-V60-c9-b001	DRAFTED
+V60.9.6.4	60	9	9.6	算法协商的兼容代价	KEEP	算法协商的兼容代价	算法协商的兼容代价	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	70ee0a9466c74b584b5487fa2dcd40e33e4bf899d2679f7cec1b89e628cb8c01	ftitle-V60-c9-b001	DRAFTED
+V60.9.6.5	60	9	9.6	后量子迁移的开端	KEEP	后量子迁移的开端	后量子迁移的开端	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	f5dee837fcda2f7af626d95d09f3ecd3f9d8e03967d86fe1a777cc94722e758e	ftitle-V60-c9-b001	DRAFTED
+V60.9.7.1	60	9	9.7	默认实现的普遍预装	KEEP	默认实现的普遍预装	默认实现的普遍预装	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	2d4527e0ce8248c48e8470f6ff402fe8f7897cff072d9cdbc00eb61e4afb7c5d	ftitle-V60-c9-b001	DRAFTED
+V60.9.7.2	60	9	9.7	发行版打包的版本错位	KEEP	发行版打包的版本错位	发行版打包的版本错位	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	7fb72b1842e4a0742911dbf929e249561e6f6bfee35970d1ea2e11fe98507df1	ftitle-V60-c9-b001	DRAFTED
+V60.9.7.3	60	9	9.7	运维脚本的依赖链条	KEEP	运维脚本的依赖链条	运维脚本的依赖链条	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	f67279d01e8280c00abcb7976a89017cf071b983d1b7e18fcd959a7d24d4cf70	ftitle-V60-c9-b001	DRAFTED
+V60.9.7.4	60	9	9.7	供应链关注的集中	KEEP	供应链关注的集中	供应链关注的集中	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	4b88d89d555424c25e47a3944b3dd7e5ae742d58193800940211afbd3e706287	ftitle-V60-c9-b001	DRAFTED
+V60.9.7.5	60	9	9.7	传播带来的审计压力	KEEP	传播带来的审计压力	传播带来的审计压力	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	ae33970dfd169dddfa32a5b696a8b952f0d5d78b1eb9f7358f2505551f54b594	ftitle-V60-c9-b001	DRAFTED
+V60.9.8.1	60	9	9.8	作品式外溢的走向	KEEP	作品式外溢的走向	作品式外溢的走向	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	ec7f221bf39d034c318766bbe41099f0b6d9cc1a0499a7135c8fe59e8124bb86	ftitle-V60-c9-b001	DRAFTED
+V60.10.1.1	60	10	10.1	原始公告的发布场合	KEEP	原始公告的发布场合	原始公告的发布场合	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	d8cc463d610a64847edc7b3cdbc840b7d78540f2fc28ff3ac0f1fd28e44f5c15	ftitle-V60-c10-b001	DRAFTED
+V60.10.1.2	60	10	10.1	过滤器的规则语言	KEEP	过滤器的规则语言	过滤器的规则语言	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	3e2b5dcc8979411676f5741ddef11d8962c1208df6913584b30c3f06428eaca6	ftitle-V60-c10-b001	DRAFTED
+V60.10.1.3	60	10	10.1	内核钩子的挂接深度	KEEP	内核钩子的挂接深度	内核钩子的挂接深度	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	3c693d601ca49dd09f1cfaf34280829807b22f21d6de9ae1febeef89278fd970	ftitle-V60-c10-b001	DRAFTED
+V60.10.1.4	60	10	10.1	移植先行的记录未明	KEEP	移植先行的记录未明	移植先行的记录未明	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	aa46545f6ab67cf8c0bece7e53d8f1fd2c7b133569a7c54c904aa571281ba09a	ftitle-V60-c10-b001	DRAFTED
+V60.10.1.5	60	10	10.1	版本沿革与功能累加	KEEP	版本沿革与功能累加	版本沿革与功能累加	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	c519c25f7602e1e4ec2371b7e21da0bbeb18441fccc30c2b5b00832f39616aee	ftitle-V60-c10-b001	DRAFTED
+V60.10.3.1	60	10	10.3	精简构造的文档记述不存	KEEP	精简构造的文档记述不存	精简构造的文档记述不存	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	2cf54a08dfa763862546a49d740846c36d176f6990066447f4a7ad93dc3e71a2	ftitle-V60-c10-b001	DRAFTED
+V60.11.3.1	60	11	11.3	分叉时点的记录缺环	KEEP	分叉时点的记录缺环	分叉时点的记录缺环	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	8de99f7704bb1b84a341b87dd1849903e05bcb78526c073c388ca11d84757d77	ftitle-V60-c11-b001	DRAFTED
+V60.11.3.3	60	11	11.3	自有库重写的文献记录	KEEP	自有库重写的文献记录	自有库重写的文献记录	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	70e703f8aedb8b353eb8fef847b980d399cdaae8307bd951cd4cf014e859e449	ftitle-V60-c11-b001	DRAFTED
+V60.12.1.1	60	12	12.1	二进制包的动作边界	KEEP	二进制包的动作边界	二进制包的动作边界	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	dbd0a47b2ab5b44242ee970b93ffdd061a52b6e08ff2f9225134f1a5b03a410d	ftitle-V60-c12-b001	DRAFTED
+V60.12.1.2	60	12	12.1	仓库元数据的字段定义	KEEP	仓库元数据的字段定义	仓库元数据的字段定义	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	706a166040f66191b2e966312224fc908c203b56fc425fc0cf680c4b1648ad05	ftitle-V60-c12-b001	DRAFTED
+V60.12.1.3	60	12	12.1	依赖求解的算法取向	KEEP	依赖求解的算法取向	依赖求解的算法取向	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	bb987d42f5bdb44b78d8ecb1142f95bc0a501857329f1fb5c83c5cf0463830f8	ftitle-V60-c12-b001	DRAFTED
+V60.12.1.4	60	12	12.1	基本系统与包的界线	KEEP	基本系统与包的界线	基本系统与包的界线	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	53d9efb7c1f45bc5271b4627dbd3822c18a71f719a7a8376f5c0e8d4b9f38784	ftitle-V60-c12-b001	DRAFTED
+V60.12.1.5	60	12	12.1	工具替换的时间线	KEEP	工具替换的时间线	工具替换的时间线	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	d3909e60dd92507f0175ce164f881cdc93a0f1b84bb69c1e702f716b6e1a98d3	ftitle-V60-c12-b001	DRAFTED
+V60.12.2.1	60	12	12.2	集中式包管理的框架	KEEP	集中式包管理的框架	集中式包管理的框架	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	3c9cb633e2f8d03e60d72117a86f93b095e0f2ee69a43f98a7b7f680b1877799	ftitle-V60-c12-b001	DRAFTED
+V60.12.2.2	60	12	12.2	构建约定的成文形态	KEEP	构建约定的成文形态	构建约定的成文形态	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	256a8ba3e33242efb995909bc6ef0f14dd3384806ce02df0bc59fd69b2dac62e	ftitle-V60-c12-b001	DRAFTED
+V60.12.2.3	60	12	12.2	源码包与二进制包的双轨	KEEP	源码包与二进制包的双轨	源码包与二进制包的双轨	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	1f081651569a0130ecd08f0ca4039e2cc6f3f6956b7fd7a0af12f65dc770c25c	ftitle-V60-c12-b001	DRAFTED
+V60.12.3.1	60	12	12.3	包以目录为标记物	KEEP	包以目录为标记物	包以目录为标记物	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	d0989f5532f874da2ca22bd77dec76a760be6e1d40adf8341a01b096f71c984b	ftitle-V60-c12-b001	DRAFTED
+V60.12.3.2	60	12	12.3	脚本层次的划分指南	KEEP	脚本层次的划分指南	脚本层次的划分指南	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	9ed4ff3a7792331f812c6f39e2f4cb11ca9f1323b779192f112f1c351174da22	ftitle-V60-c12-b001	DRAFTED
+V60.12.3.3	60	12	12.3	补丁与校验和的包目录样本	KEEP	补丁与校验和的包目录样本	补丁与校验和的包目录样本	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	6145d38020e78854d5763779172c0e6c1f2a68ee698cfd72449f2c8fd6d0988b	ftitle-V60-c12-b001	DRAFTED
+V60.12.3.4	60	12	12.3	树规模与更新频度	KEEP	树规模与更新频度	树规模与更新频度	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	000288a5507f8efe9a459e7674125a9f377dcf561bb31359ef5029767a66356a	ftitle-V60-c12-b001	DRAFTED
+V60.12.3.5	60	12	12.3	受限软件的分发分类	KEEP	受限软件的分发分类	受限软件的分发分类	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	342a0808732ab948cff5cb255b62301e48a5d751c8b3e6c8aa4746da146baa6b	ftitle-V60-c12-b001	DRAFTED
+V60.12.4.1	60	12	12.4	依赖描述的措辞成规	KEEP	依赖描述的措辞成规	依赖描述的措辞成规	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	a1457e5a02f4bf8753a92d6cb6094568a7e94a709d438c4dd233e6ed04aa578b	ftitle-V60-c12-b001	DRAFTED
+V60.12.4.2	60	12	12.4	隐式规则的推导机制	KEEP	隐式规则的推导机制	隐式规则的推导机制	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	c9901a4469a3963a575fcb16bfcbd56ac968234fb1375f8c54987a608904d432	ftitle-V60-c12-b001	DRAFTED
+V60.12.4.3	60	12	12.4	同名工具的方言分歧	KEEP	同名工具的方言分歧	同名工具的方言分歧	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	727e393c38e1335fca8e57787ba984f4077289eb9978cbd37ab4a3fd852780c7	ftitle-V60-c12-b001	DRAFTED
+V60.12.4.4	60	12	12.4	构建脚本的可移植问题	KEEP	构建脚本的可移植问题	构建脚本的可移植问题	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	0b9fe32420edbca4306b457975ae725da68bb8bf6b23106e4e44ad95810c361c	ftitle-V60-c12-b001	DRAFTED
+V60.12.4.5	60	12	12.4	工具在教学中的分量	KEEP	工具在教学中的分量	工具在教学中的分量	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	02f34ca3f538536a31e75b432af29e6aac0c224e4e3a7ef5aeac72c1929d56d5	ftitle-V60-c12-b001	DRAFTED
+V60.12.6.1	60	12	12.6	gdb／kgdb 的转储步骤	REPLACE	gdb 与 kgdb 的转储步骤	gdb 与 kgdb 的转储步骤／gdb 和 kgdb 的转储步骤／gdb 或 kgdb 的转储步骤／gdb 及 kgdb 的转储步骤／gdb 与 kgdb 的转储操作	旧题用全角斜杠“／”分隔工具名，与候选分隔符冲突；改为“与”，语义不变。	39289af318dc77f3a84db43a72d2c00ee4e0b3e78983c7304c434e3932725a44	ftitle-V60-c12-b002	DRAFTED
+V60.13.1.2	60	13	13.1	访问方法的两个分支	KEEP	访问方法的两个分支	访问方法的两个分支	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	c00671e4b4e5e3ce320ed9f4b69396295f1ae15b2de1ba36fecb64254b1f0144	ftitle-V60-c13-b001	DRAFTED
+V60.13.1.4	60	13	13.1	随系统发行的集成深度	KEEP	随系统发行的集成深度	随系统发行的集成深度	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	82a5472ff854ff14f5c791a8a1cdfecf96a3947b9076187fa1945a688e3810a6	ftitle-V60-c13-b001	DRAFTED
+V60.13.3.2	60	13	13.3	自由许可释出的公告	KEEP	自由许可释出的公告	自由许可释出的公告	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	b9097765a111d1a3b0802ad2be8b62a5f877f83e0f434e661ecc0cf15eb8f3c7	ftitle-V60-c13-b001	DRAFTED
+V60.13.5.3	60	13	13.5	公司间的技术依赖	KEEP	公司间的技术依赖	公司间的技术依赖	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	762ca41c62edad689958db84d17f5b30fa00308a25904f7f534d740c4bd54ca6	ftitle-V60-c13-b001	DRAFTED
+V60.13.5.5	60	13	13.5	商业软件与自由代码的分界	KEEP	商业软件与自由代码的分界	商业软件与自由代码的分界	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	4bc64559848cc6f03a111a61e3817520d5b49e46e76cc6e1b28a774b231e4bbb	ftitle-V60-c13-b001	DRAFTED
+V60.14.2.1	60	14	14.2	单一作者的决策集中	KEEP	单一作者的决策集中	单一作者的决策集中	旧题为术语化书面名词短语，与正文 thesis 一致，通顺且信息完整，保留。	3c37bca9d627a193992580849378c96f351426fb9ec3baac236961dc7cc28309	ftitle-V60-c14-b001	DRAFTED
