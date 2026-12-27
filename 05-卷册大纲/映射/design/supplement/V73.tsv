@@ -228,3 +228,37 @@ V73.4.2.2	corpus_gap	1578	CL-RM-503060	academic_work	primary	D1	w2g15-b017	suppl
 V73.4.2.2	corpus_gap	1578	CL-RM-503061	academic_work	primary	D1	w2g15-b017	supplemented	GNU 早期为少数志愿者协作体、募时间/金钱/程序/设备（ref1578 blk397，2026-12-27 实取）
 V73.4.4.1	corpus_gap	1993	CL-RM-503062	academic_work	primary	D1	w2g15-b018	supplemented	NetBSD 自述把发行版定义为 binary distribution sets（ref1993 blk55，2026-12-27 实取）
 V73.4.4.1	corpus_gap	1993	CL-RM-503063	academic_work	primary	D1	w2g15-b018	supplemented	NetBSD 官方构建提供 reproducible builds 选项，发行版可复现性写入自述（ref1993 blk445，2026-12-27 实取）
+V73.4.4.2	corpus_gap	1575	CL-RM-503136	academic_work	primary	D1	w2g15-b019	supplemented	1977 年 Joy 集成 Berkeley Software Distribution，含 Pascal 系统与 ex 编辑器，一年寄出约三十份。（ref1575 blk4，2026-12-27 实取）
+V73.4.4.2	corpus_gap	1575	CL-RM-503137	academic_work	primary	D1	w2g15-b019	supplemented	调优后的系统以 4.1BSD 之名于 1981 年 6 月发布；因 AT&T 反对 5BSD 命名而改为 4.x 递增次号。（ref1575 blk10，2026-12-27 实取）
+V73.4.4.5	corpus_gap	1818	CL-RM-503138	academic_work	primary	D1	w2g15-b020	supplemented	FreeBSD Handbook 首章自述覆盖历史、目标、开发模式等多方面。（ref1818 blk42，2026-12-27 实取）
+V73.4.4.5	corpus_gap	1818	CL-RM-503139	academic_work	primary	D1	w2g15-b020	supplemented	FreeBSD 原初目标是产出 386BSD 的中间快照，修补 patchkit 机制无力解决的问题。（ref1818 blk51，2026-12-27 实取）
+V73.4.6.2	corpus_gap	1530	CL-RM-503140	academic_work	primary	D1	w2g15-b021	supplemented	Jargon File 词条称 FreeBSD 与 NetBSD 等类似努力远不如 Linux 成功，并把 Linux 的成功归因于更早开放开发过程。（ref1530 blk10171，2026-12-27 实取）
+V73.4.6.2	corpus_gap	1573	CL-RM-503141	academic_work	primary	D1	w2g15-b021	supplemented	Raymond 开篇称 Linux 具颠覆性，世界级操作系统仿佛凭数千开发者的兼职黑客工作凭空汇聚。（ref1573 blk0，2026-12-27 实取）
+V73.4.6.4	corpus_gap	1818	CL-RM-503142	academic_work	primary	D1	w2g15-b022	supplemented	Handbook 衍生项目清单以现在时记录基于 FreeBSD 的系统（NomadBSD、pfSense 等）。（ref1818 blk50，2026-12-27 实取）
+V73.4.6.4	corpus_gap	1818	CL-RM-503143	academic_work	primary	D1	w2g15-b022	supplemented	Handbook 项目史叙述在 1995 年后以一句话带过，随即转入当前开发版本。（ref1818 blk54，2026-12-27 实取）
+V73.4.6.5	corpus_gap	1573	CL-RM-503144	academic_work	primary	D1	w2g15-b023	supplemented	Raymond 称 bazaar 方式的成功令他震惊，开篇以市集与大教堂的对立组织叙述。（ref1573 blk1，2026-12-27 实取）
+V73.4.6.5	corpus_gap	1573	CL-RM-503145	academic_work	primary	D1	w2g15-b023	supplemented	作者称 Linux 与 fetchmail 均以强有力的基础设计起步。（ref1573 blk33，2026-12-27 实取）
+V73.4.7.5	corpus_gap	806	CL-RM-503146	academic_work	primary	D1	w2g15-b024	supplemented	口述史并非工人阶级自我发声，史家在选择受访者与组织叙述中起主导作用。（ref806 blk26，2026-12-27 实取）
+V73.4.7.5	corpus_gap	11483	CL-RM-503147	academic_work	primary	D1	w2g15-b024	supplemented	Moss 与 Thomas（2021）把档案缺席界定为沉默的一种形式。（ref11483 blk1，2026-12-27 实取）
+V73.5.3.3	corpus_gap	1818	CL-RM-503148	academic_work	primary	D1	w2g15-b025	supplemented	FreeBSD Foundation 为 501(c)(3) 非营利组织，代表 FreeBSD 项目执行合同与许可协议。（ref1818 blk57，2026-12-27 实取）
+V73.5.3.3	corpus_gap	11550	CL-RM-503149	academic_work	primary	D1	w2g15-b025	supplemented	FreeBSD 9.0 发布说明载明 FreeBSD 是 FreeBSD Foundation 的注册商标。（ref11550 blk0，2026-12-27 实取）
+V73.5.4.1	corpus_gap	1137	CL-RM-503150	academic_work	primary	D1	w2g15-b026	supplemented	该书描述 BSD 为“此前称作伯克利版 UNIX”的系统。（ref1137 blk3274，2026-12-27 实取）
+V73.5.4.1	corpus_gap	1137	CL-RM-503151	academic_work	primary	D1	w2g15-b026	supplemented	索引列 UNIX/32V、UNIX System III、UNIX System V 等条目。（ref1137 blk3238，2026-12-27 实取）
+V73.5.4.2	corpus_gap	1797	CL-RM-503152	academic_work	primary	D1	w2g15-b027	supplemented	FreeBSD Journal 称 FreeBSD 是原始 BSD 的后代。（ref1797 blk9，2026-12-27 实取）
+V73.5.4.2	corpus_gap	1797	CL-RM-503153	academic_work	primary	D1	w2g15-b027	supplemented	Apple、NetApp、Isilon、Juniper、Sony 等取用 FreeBSD 全部或部分代码。（ref1797 blk8，2026-12-27 实取）
+V73.5.4.3	corpus_gap	3775	CL-RM-503154	academic_work	primary	D1	w2g15-b028	supplemented	Watson 将 FreeBSD Project 界定为开发者与用户的共同体，与基金会相区分。（ref3775 blk0，2026-12-27 实取）
+V73.5.4.3	corpus_gap	1797	CL-RM-503155	academic_work	primary	D1	w2g15-b028	supplemented	Journal 称 pfSense、FreeNAS、TrueOS 等周边系统比 FreeBSD 自身更接近“distro”。（ref1797 blk8，2026-12-27 实取）
+V73.5.4.5	corpus_gap	1985	CL-RM-503156	academic_work	primary	D1	w2g15-b029	supplemented	该书称当前三大后裔为 FreeBSD、OpenBSD、NetBSD，均源自 386BSD 与 4.4BSD-Lite。（ref1985 blk4，2026-12-27 实取）
+V73.5.4.5	corpus_gap	1985	CL-RM-503157	academic_work	primary	D1	w2g15-b029	supplemented	该书称 FreeBSD 经 BSD 源自 Research Unix。（ref1985 blk4，2026-12-27 实取）
+V73.5.8.1	corpus_gap	12259	CL-RM-503158	web_archive	primary	D1	w2g15-b030	supplemented	时间线记 ipsec(4) 由 Ioannidis、Keromytis、Provos、Hallqvist 始于 1997-02-20 导入，并称 OpenBSD 为首个提供 IPSec 栈的自由操作系统。（ref12259 blkurl，2026-12-27 实取）
+V73.5.8.1	corpus_gap	12259	CL-RM-503159	web_archive	primary	D1	w2g15-b030	supplemented	时间线记特权分离 2002 年 3 月由 Provos 与 Friedl 在 OpenSSH 首次实现，随 OpenBSD 3.2 发布。（ref12259 blkurl，2026-12-27 实取）
+V73.5.8.4	corpus_gap	4349	CL-RM-503160	academic_work	primary	D1	w2g15-b031	supplemented	OSI 页面称 3 条款 BSD 许可亦称 New BSD License 或 Modified BSD License。（ref4349 blk0，2026-12-27 实取）
+V73.5.8.4	corpus_gap	1797	CL-RM-503161	academic_work	primary	D1	w2g15-b031	supplemented	Journal 称开源系统还包含一种由许可体现的哲学。（ref1797 blk11，2026-12-27 实取）
+V73.5.9.1	corpus_gap	1565	CL-RM-503162	academic_work	primary	D1	w2g15-b032	supplemented	Jolitz 称 Leffler 等的 4.3BSD 书与 Crawford 的 80386 书购自 Berkeley 书店。（ref1565 blk14，2026-12-27 实取）
+V73.5.9.1	corpus_gap	1565	CL-RM-503163	academic_work	primary	D1	w2g15-b032	supplemented	Jolitz 原拟采用分段，因问题改用 flat 模式。（ref1565 blk22，2026-12-27 实取）
+V73.5.9.3	corpus_gap	4076	CL-RM-503164	academic_work	primary	D1	w2g15-b033	supplemented	Dillon 于 2003-07-16 在 FreeBSD current 列表公告 DragonFly BSD。（ref4076 blk0，2026-12-27 实取）
+V73.5.9.3	corpus_gap	1018	CL-RM-503165	academic_work	primary	D1	w2g15-b033	supplemented	DragonFlyBSD 记 2003-06-17 自 FreeBSD RELENG_4 初始导入。（ref1018 blk199，2026-12-27 实取）
+V73.5.9.4	corpus_gap	1569	CL-RM-503166	academic_work	primary	D1	w2g15-b034	supplemented	法院因原告举证不足而驳回其商业秘密主张。（ref1569 blk40，2026-12-27 实取）
+V73.5.9.4	corpus_gap	1569	CL-RM-503167	academic_work	primary	D1	w2g15-b034	supplemented	判决书称争点为被告是否挪用原告“据称专有”的 UNIX 程序部分。（ref1569 blk2，2026-12-27 实取）
+V73.5.9.5	corpus_gap	1797	CL-RM-503168	academic_work	primary	D1	w2g15-b035	supplemented	作者称写书时仅十余邮件列表，如今信息量使准确性压力大增。（ref1797 blk85，2026-12-27 实取）
+V73.5.9.5	corpus_gap	827	CL-RM-503169	academic_work	primary	D1	w2g15-b035	supplemented	口述史须批判对待，受访者回忆可能受记忆偏差影响。（ref827 blk390，2026-12-27 实取）
