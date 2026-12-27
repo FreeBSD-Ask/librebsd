@@ -226,3 +226,9 @@ V26.4.4.3	corpus_gap	157256	CL-RM-031155	usenet_mail	primary	ROW_MINE	w2g17-fill
 V26.4.4.3	corpus_gap	156891	CL-RM-028616	usenet_mail	primary	ROW_MINE	w2g17-fill-b043	supplemented	扩写块：usenet_mail.messages.156891（L4 Wemm 辨 SVR4 各版网络栈）
 V26.4.4.4	corpus_gap	13910b	CL-RM-012480	usenet_mail	primary	ROW_MINE	w2g17-fill-b043	supplemented	扩写块：usenet_mail.messages.13910b（L4 Patience 述 OSF/1 谱系）
 V26.4.4.5	corpus_gap	159854	CL-RM-061415	usenet_mail	primary	ROW_MINE	w2g17-fill-b043	supplemented	扩写块：usenet_mail.messages.159854（L4 Mathisen 澄清 386BSD/BSD386 谱系）
+V26.3.2.1	corpus_gap	44547	CL-RM-023962	usenet_mail	primary	ROW_MINE	w2g17-fill-b044	supplemented	扩写块：usenet_mail.messages.44547（L4 Gill 述 DDJ 1991-01 386 移植文）
+V26.3.2.1	corpus_gap	133537	CL-RM-017023	usenet_mail	primary	ROW_MINE	w2g17-fill-b044	supplemented	换源块：usenet_mail.messages.133537（L4 Vixie 论 BSD 社区组织难题；替代原 148961 同 pk 复用）
+V26.2.1.5	corpus_gap	13082	CL-RM-012161	usenet_mail	primary	ROW_MINE	w2g17-fill-b045	supplemented	扩写块：usenet_mail.messages.13082（L4 POSIX PAR 名单）
+V26.2.1.5	corpus_gap	13025	CL-RM-012147	usenet_mail	primary	ROW_MINE	w2g17-fill-b045	supplemented	扩写块：usenet_mail.messages.13025（L2 Harris 述 ISO 8859/1 采用名单）
+V26.2.3.5	corpus_gap	124285b	CL-RM-011619	usenet_mail	primary	ROW_MINE	w2g17-fill-b045	supplemented	扩写块：usenet_mail.messages.124285b（L4 Yao 转述 DEC 公告）
+V26.2.3.5	corpus_gap	82182	CL-RM-058306	usenet_mail	primary	ROW_MINE	w2g17-fill-b045	supplemented	扩写块：usenet_mail.messages.82182（L4 Schemers 述 RISC/VAX 到货节奏与基准）
