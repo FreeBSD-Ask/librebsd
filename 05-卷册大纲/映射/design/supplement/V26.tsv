@@ -216,3 +216,13 @@ V26.4.3.3	corpus_gap	159564	CL-RM-062774	usenet_mail	primary	ROW_MINE	w2g17-fill
 V26.4.3.4	corpus_gap	1553	CL-2-042	academic_work	primary	D2	supp-V26-b007	supplemented	复用块（CL-2-042，零新建；G5 全责线）
 V26.4.3.5	corpus_gap	42477b	CL-RM-013018	usenet_mail	primary	ROW_MINE	supp-V26-b007	supplemented	复用块：usenet_mail.messages.42477b（L2 Steckler 求购 BSD386 源码）
 V26.4.3.5	corpus_gap	902	CL-4-005	academic_work	primary	D2	supp-V26-b006	supplemented	复用块（CL-4-005，零新建；G5 全责线）
+V26.4.4.1	corpus_gap	86013	CL-RM-013736	usenet_mail	primary	ROW_MINE	w2g17-fill-b043	supplemented	补登块：usenet_mail.messages.86013（L4 Horton 驳 UNIX 抱怨帖）
+V26.4.4.2	corpus_gap	86657	CL-RM-013821	usenet_mail	primary	ROW_MINE	w2g17-fill-b043	supplemented	扩写块：usenet_mail.messages.86657（L4 billn 述 Xenix scatter loading）
+V26.4.4.2	corpus_gap	88074	CL-RM-014227	usenet_mail	primary	ROW_MINE	w2g17-fill-b043	supplemented	扩写块：usenet_mail.messages.88074（L4 Borman 述 CRAY-2 选 System V）
+V26.4.4.2	corpus_gap	87839	CL-RM-014100	usenet_mail	primary	ROW_MINE	w2g17-fill-b043	supplemented	扩写块：usenet_mail.messages.87839（L4 Natalie 述 Xenix 68000 插卡）
+V26.4.4.2	corpus_gap	87703	CL-RM-014009	usenet_mail	primary	ROW_MINE	w2g17-fill-b043	supplemented	扩写块：usenet_mail.messages.87703（L4 Andy 述 Altos 8086）
+V26.4.4.2	corpus_gap	157500	CL-RM-033751	usenet_mail	primary	ROW_MINE	w2g17-fill-b043	supplemented	扩写块：usenet_mail.messages.157500（L3 X FAQ 免费与商业选项）
+V26.4.4.3	corpus_gap	157256	CL-RM-031155	usenet_mail	primary	ROW_MINE	w2g17-fill-b043	supplemented	扩写块：usenet_mail.messages.157256（L3 Anderson 问 BSD→SVR4 打印互通）
+V26.4.4.3	corpus_gap	156891	CL-RM-028616	usenet_mail	primary	ROW_MINE	w2g17-fill-b043	supplemented	扩写块：usenet_mail.messages.156891（L4 Wemm 辨 SVR4 各版网络栈）
+V26.4.4.4	corpus_gap	13910b	CL-RM-012480	usenet_mail	primary	ROW_MINE	w2g17-fill-b043	supplemented	扩写块：usenet_mail.messages.13910b（L4 Patience 述 OSF/1 谱系）
+V26.4.4.5	corpus_gap	159854	CL-RM-061415	usenet_mail	primary	ROW_MINE	w2g17-fill-b043	supplemented	扩写块：usenet_mail.messages.159854（L4 Mathisen 澄清 386BSD/BSD386 谱系）
