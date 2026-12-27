@@ -6,7 +6,6 @@ V65.1.1.3	corpus_gap	12639	CL-RM-502852	official_doc	primary	D2	w2g19-b037	suppl
 V65.1.1.5	corpus_gap	2097	CL-RM-502860	official_doc	primary	D2	w2g19-b039	supplemented	联网核证：ASF How the ASF works（六档称谓 user/developer/committer/PMC member/PMC chair/ASF member；committer=写权限+CLA；PMC 成员依功绩选举）；称谓—权限对应三判准＋与 BSD 项目对齐法（按权限类型非称谓名称）＋称谓升降动态
 V65.1.10.1	corpus_gap	11583	CL-RM-502861	official_doc	primary	D2	w2g19-b040	supplemented	联网核证：FreeBSD Commit Bit and Project Resources Policy（inactivity 可撤权、撤权前须沟通）；论证活跃＝时间窗判据（常见十二个月）＋三判准＋身份动态化＋程序保障＋总数与活跃数口径不可混
 V65.1.10.2	corpus_gap	12640	CL-RM-502862	official_doc	primary	D2	w2g19-b041	supplemented	2026-12-24 新建：FreeBSD Core Bylaws（active committers=12 个月内提交；core=9 名当选活跃提交者、每两年选举）；表决权＝提交位∧活跃＋主体闭合＋周期固定＋制衡闭环（罢免 2/3／请愿 1/3）
-
 V65.1.10.1	corpus_gap	12640	CL-RM-502861	official_doc	primary	D2	w2g19-b041	supplemented	补强：Core Bylaws 明定 active committers 以 12 个月内有提交为界——1.10.1“十二月”口径获章程明文依据（补第二块）
 V65.1.10.3	corpus_gap	11600	CL-RM-502863	official_doc	primary	D2	w2g19-b042	supplemented	联网核证：NetBSD Foundation Bylaws §3.1（会员资格向签协议开发者开放、协议由授权会员提交）＋不活跃终止须书面通知与答复期＋名誉会员档；论证两层并行（项目层／法人层）＋互为条件＋程序各异
 V65.1.10.4	corpus_gap	2097	CL-RM-502864	official_doc	primary	D2	w2g19-b043	supplemented	复用 ref2097：ASF 会员依基金会功绩提名选举、法律上为股东、有权选董事/提名会员；论证会员与提交者两套身份错位（要件/权限/范围三不同）＋三模式比较（NetBSD 延伸／ASF 独立／FreeBSD 绑定）
@@ -24,3 +23,17 @@ V65.1.13.3	corpus_gap	12640	CL-RM-502875	official_doc	primary	D2	w2g19-b054	supp
 V65.1.13.4	corpus_gap	12640	CL-RM-502876	official_doc	primary	D2	w2g19-b055	supplemented	复用 ref12640＋ref10883：三变量（记录／机构／闲暇）＋四类处境（受薪全职／受薪兼职／业余充裕／业余窘迫）＋群体构成解释＋去资历化＋预测用途
 V65.1.13.5	corpus_gap	12640	CL-RM-502877	official_doc	primary	D2	w2g19-b056	supplemented	复用 ref12640＋ref11583：门槛只问有无（机会面）＋inactivity 撤权无宽限（风险面）；论证非全职者「门槛低而保障薄」＋零星投入技艺＋隐性知识门槛课程＋形式包容实质筛选
 V65.1.3.1	corpus_gap	11592	CL-RM-502878	official_doc	primary	D2	w2g19-b057	supplemented	子代理取源＋主会话逐字复核：NetBSD 申请程序（委员会决定授予＋请 admins@ 开户）＋FreeBSD Committers Guide 追加 bit（导师向 srcmgr/doceng/portmgr 提案，语境为追加权限已标注）；准入三步（提名／核准／开户）与权责分离
+V65.2.1.2	corpus_gap	12650	CL-RM-503077	official_doc	primary	D2	w2g19-b073	supplemented	2026-12-27 008-19 补证批 w2g19-b073；L3；见 V65.2.1.2.md 正文与 claim
+V65.2.1.3	corpus_gap	11764	CL-RM-503078	official_doc	primary	D2	w2g19-b073	supplemented	2026-12-27 008-19 补证批 w2g19-b073；L3；见 V65.2.1.3.md 正文与 claim
+V65.2.1.4	corpus_gap	12647	CL-RM-503079	academic_work	primary	D2	w2g19-b073	supplemented	2026-12-27 008-19 补证批 w2g19-b073；L4；见 V65.2.1.4.md 正文与 claim
+V65.2.1.5	corpus_gap	12640	CL-RM-503080	official_doc	primary	D2	w2g19-b073	supplemented	2026-12-27 008-19 补证批 w2g19-b073；L4；见 V65.2.1.5.md 正文与 claim
+V65.2.2.1	corpus_gap	12650	CL-RM-503083	official_doc	primary	D2	w2g19-b074	supplemented	2026-12-27 008-19 补证批 w2g19-b074；L3；见 V65.2.2.1.md 正文与 claim
+V65.2.2.2	corpus_gap	11136	CL-RM-503084	official_doc	primary	D2	w2g19-b074	supplemented	2026-12-27 008-19 补证批 w2g19-b074；L4；见 V65.2.2.2.md 正文与 claim
+V65.2.2.3	corpus_gap	12647	CL-RM-503085	academic_work	primary	D2	w2g19-b074	supplemented	2026-12-27 008-19 补证批 w2g19-b074；L3；见 V65.2.2.3.md 正文与 claim
+V65.2.2.4	corpus_gap	12650	CL-RM-503086	official_doc	primary	D2	w2g19-b074	supplemented	2026-12-27 008-19 补证批 w2g19-b074；L3；见 V65.2.2.4.md 正文与 claim
+V65.2.2.5	corpus_gap	12651	CL-RM-503087	official_doc	primary	D1	w2g19-b074	supplemented	2026-12-27 008-19 补证批 w2g19-b074；L3；见 V65.2.2.5.md 正文与 claim
+V65.2.5.1	corpus_gap	12647	CL-RM-503088	academic_work	primary	D2	w2g19-b075	supplemented	2026-12-27 008-19 补证批 w2g19-b075；L3；见 V65.2.5.1.md 正文与 claim
+V65.2.5.2	corpus_gap	12647	CL-RM-503089	academic_work	primary	D2	w2g19-b075	supplemented	2026-12-27 008-19 补证批 w2g19-b075；L3；见 V65.2.5.2.md 正文与 claim
+V65.2.5.3	corpus_gap	12647	CL-RM-503090	academic_work	primary	D2	w2g19-b075	supplemented	2026-12-27 008-19 补证批 w2g19-b075；L3；见 V65.2.5.3.md 正文与 claim
+V65.2.5.4	corpus_gap	12647	CL-RM-503091	academic_work	primary	D2	w2g19-b075	supplemented	2026-12-27 008-19 补证批 w2g19-b075；L3；见 V65.2.5.4.md 正文与 claim
+V65.2.5.5	corpus_gap	12647	CL-RM-503092	academic_work	primary	D2	w2g19-b075	supplemented	2026-12-27 008-19 补证批 w2g19-b075；L3；见 V65.2.5.5.md 正文与 claim
