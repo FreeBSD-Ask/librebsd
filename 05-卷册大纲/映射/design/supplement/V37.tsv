@@ -157,3 +157,13 @@ V37.12.11.5	corpus_gap	10408	CL-RM-502813	official_doc	primary	D1	w2g14-b111	sup
 V37.10.1.4	corpus_gap	12638	CL-RM-502849	official_doc	primary	D1	w2g14-b104	supplemented	ref12638#1 arch(7) — Architecture-specific details
 V37.10.11.2	corpus_gap	11266	CL-RM-498533	official_doc	primary	D1	w2g14-b201	supplemented	库内复用：ref11266 全文块 #83（未联网新建 references 行；fulltext 由 backfill_one 回填）
 V37.4.1.5	corpus_gap	501	CL-RM-503081	academic_work	primary	D1	w2g14-b202	supplemented	ref501#15 lehey-grog-smpng-paper
+V37.5.7.4	corpus_gap	1587	CL-RM-503100	academic_work	primary	D1	w2g14-b208	supplemented	ref1587#6 CHERI: A Hybrid Capability-System Architecture for Scalable Software Compartmentalization
+V37.5.7.5	corpus_gap	1624	CL-RM-503103	academic_work	secondary_authoritative	D1	w2g14-b208	supplemented	ref1624#2 Static analysis to make the most of CHERI C/C++ for existing code
+V37.5.8.1	corpus_gap	1875	CL-RM-503106	magazine-article	primary	D1	w2g14-b208	supplemented	ref1875#114 FreeBSD Journal, May-June 2023（A Dozen Years of CheriBSD）
+V37.5.8.2	corpus_gap	11423	CL-RM-503109	official_doc	primary	D1	w2g14-b208	supplemented	ref11423#573 FreeBSD Quarterly Status Report（2020-04—2020-06）
+V37.5.8.3	corpus_gap	662	CL-RM-503113	talk_interview	primary	D1	w2g14-b208	supplemented	ref662#37 davis-cheriabi-paper（BSDCan 2019 讲稿）
+V37.5.8.4	corpus_gap	1875	CL-RM-503116	magazine-article	primary	D1	w2g14-b208	supplemented	ref1875#116 FreeBSD Journal, May-June 2023（A Dozen Years of CheriBSD）
+V37.5.8.5	corpus_gap	1875	CL-RM-503120	magazine-article	primary	D1	w2g14-b208	supplemented	ref1875#119 FreeBSD Journal, May-June 2023（A Dozen Years of CheriBSD）
+V37.5.9.1	corpus_gap	1629	CL-RM-503124	academic_work	primary	D1	w2g14-b208	supplemented	ref1629#5 The TrustedBSD MAC Framework: Extensible Kernel Access Control for FreeBSD 5.0
+V37.5.9.2	corpus_gap	1629	CL-RM-503128	academic_work	primary	D1	w2g14-b208	supplemented	ref1629#5 The TrustedBSD MAC Framework: Extensible Kernel Access Control for FreeBSD 5.0
+V37.5.9.3	corpus_gap	10537	CL-RM-503132	official_doc	primary	D1	w2g14-b208	supplemented	ref10537#3 audit(4) — FreeBSD 内核接口手册页（安全事件审计设施）
