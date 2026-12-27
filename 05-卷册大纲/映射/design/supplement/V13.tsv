@@ -28,3 +28,9 @@ V13.1.5.3	corpus_gap	1575	CL-RM-502990	academic_work	primary	D1	supp-V13-b022	su
 V13.1.5.4	corpus_gap	1575	CL-RM-503002	academic_work	primary	D1	supp-V13-b023	supplemented	本地全文逐字取证；块锚 ref1575#10（制度化叙述）；另证 ref810#800（场景化叙述）
 V13.1.5.5	corpus_gap	1575	CL-RM-503012	academic_work	primary	D1	supp-V13-b024	supplemented	本地全文逐字取证；块锚 ref1575#10；另证 ref1575#13、ref1575#22、ref1575#23
 V13.1.5.6	corpus_gap	1575	CL-RM-503030	academic_work	primary	D1	supp-V13-b025	supplemented	本地全文逐字取证；块锚 ref1575#10；另证 ref902#24（Spinellis 2017 学术转述，含 1982 年 12 月标注）
+V13.1.6.1	corpus_gap	1575	CL-RM-503071	academic_work	primary	D1	supp-V13-b026	supplemented	本地全文逐字取证；块锚 ref1575#16／#17；另证 usenet 86807（MIT LCS 当事人帖）
+V13.1.6.2	corpus_gap	1575	CL-RM-503072	academic_work	primary	D1	supp-V13-b027	supplemented	本地全文逐字取证；块锚 ref1575#12；另证 usenet 86553（Gurwitz 1981-10-05 帖）
+V13.1.6.3	corpus_gap	86553	CL-RM-503073	mailing_list	primary	D1	supp-V13-b028	supplemented	usenet 86553 逐字取证（Digest V1#1 的 BBN VAX 条目与 NET(5) 手册页）
+V13.1.6.4	corpus_gap	86553	CL-RM-503074	mailing_list	primary	D1	supp-V13-b029	supplemented	usenet 86553（Gurwitz MTP 无手册页）＋87153（Crocker SMTP 与格式标准修订）
+V13.1.6.5	corpus_gap	1575	CL-RM-503075	academic_work	primary	D1	supp-V13-b030	supplemented	本地全文逐字取证；块锚 ref1575#16／#17（Karels 评估与第三方评测结论）
+V13.1.6.6	corpus_gap	86553	CL-RM-503076	mailing_list	primary	D1	supp-V13-b031	supplemented	usenet 86553 逐字取证（NET(5) 手册页随 Digest 存世、MTP 无手册页）；TUHS 4.1BSD 页仅存标题
