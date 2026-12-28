@@ -305,3 +305,20 @@ V37.8.7.2	corpus_gap	11499	CL-RM-504085	official_doc	primary	D1	w2g14-b215	suppl
 V37.8.7.3	corpus_gap	11499	CL-RM-504089	official_doc	primary	D1	w2g14-b215	supplemented	ref11499#0 2018 FreeBSD 12.0R release notes
 V37.8.7.4	corpus_gap	12695	CL-RM-504093	web_archive	primary	D1	w2g14-b215	supplemented	ref12695#0 Removing build metadata, for reproducible kernel builds
 V37.8.7.5	corpus_gap	11499	CL-RM-504097	official_doc	primary	D1	w2g14-b215	supplemented	ref11499#0 2018 FreeBSD 12.0R release notes
+V37.9.1.1	corpus_gap	541	CL-RM-504121	academic_work	primary	D1	w2g14-b216	supplemented	ref541#1 Introduction to Debugging the FreeBSD Kernel
+V37.9.1.2	corpus_gap	4438	CL-RM-504123	magazine-article	primary	D1	w2g14-b216	supplemented	ref4438#0 No More Printfs: Digging into the Kernel with DTrace
+V37.9.1.3	corpus_gap	598	CL-RM-504125	talk_interview	primary	D1	w2g14-b216	supplemented	ref598#33 The History and Future of Crash Dumps in FreeBSD
+V37.9.1.4	corpus_gap	541	CL-RM-504127	academic_work	primary	D1	w2g14-b216	supplemented	ref541#17 Introduction to Debugging the FreeBSD Kernel
+V37.9.1.5	corpus_gap	541	CL-RM-504129	academic_work	primary	D1	w2g14-b216	supplemented	ref541#1 Introduction to Debugging the FreeBSD Kernel
+V37.9.2.1	corpus_gap	1136	CL-RM-504131	reference_book	secondary	D1	w2g14-b216	supplemented	ref1136#3575 Mac OS X Internals: A Systems Approach
+V37.9.2.2	corpus_gap	10339	CL-RM-504133	official_doc	primary	D1	w2g14-b216	supplemented	ref10339#310 FreeBSD 7.0-RELEASE Release Notes
+V37.9.2.3	corpus_gap	1136	CL-RM-504135	reference_book	secondary	D1	w2g14-b216	supplemented	ref1136#3575 Mac OS X Internals: A Systems Approach
+V37.9.2.4	corpus_gap	1136	CL-RM-504137	reference_book	secondary	D1	w2g14-b216	supplemented	ref1136#3582 Mac OS X Internals: A Systems Approach
+V37.9.2.5	corpus_gap	773	CL-RM-504139	academic_work	primary	D1	w2g14-b216	supplemented	ref773#3 Benchmarking Performance Overhead of DTrace on FreeBSD and eBPF on Linux
+V37.9.3.2	corpus_gap	205	CL-RM-504141	academic_work	primary	D1	w2g14-b216	supplemented	ref205#10 Dynamic Instrumentation of Production Systems
+V37.9.3.3	corpus_gap	205	CL-RM-504143	academic_work	primary	D1	w2g14-b216	supplemented	ref205#16 Dynamic Instrumentation of Production Systems
+V37.9.3.4	corpus_gap	205	CL-RM-504145	academic_work	primary	D1	w2g14-b216	supplemented	ref205#4 Dynamic Instrumentation of Production Systems
+V37.9.3.5	corpus_gap	591	CL-RM-504147	talk_interview	primary	D1	w2g14-b216	supplemented	ref591#5 The Realities of DTrace on FreeBSD
+V37.9.4.2	corpus_gap	551	CL-RM-504149	talk_interview	primary	D1	w2g14-b216	supplemented	ref551#83 PmcTools: Whole-system, low-overhead performance measurement in FreeBSD
+V37.9.4.3	corpus_gap	1782	CL-RM-504151	magazine-article	primary	D1	w2g14-b216	supplemented	ref1782#45 Understanding Application and System Performance with hwpmc(4)
+V37.9.4.4	corpus_gap	551	CL-RM-504153	talk_interview	primary	D1	w2g14-b216	supplemented	ref551#56 PmcTools: Whole-system, low-overhead performance measurement in FreeBSD
