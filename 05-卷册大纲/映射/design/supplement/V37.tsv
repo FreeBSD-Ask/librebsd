@@ -470,3 +470,8 @@ V37.14.1.2	corpus_gap	-	CL-RM-505622	mailing_list	primary	ROW_MINE	w2g14-b224a	s
 V37.14.1.3	corpus_gap	-	CL-RM-505624	mailing_list	primary	ROW_MINE	w2g14-b224a	supplemented	freebsd-hackers.messages.2519634 Re: 56kbps hardware?
 V37.14.1.4	corpus_gap	-	CL-RM-505626	mailing_list	primary	ROW_MINE	w2g14-b224a	supplemented	freebsd-hackers.messages.2523609 Bug in FreeBSD TCP Stack: False slow-start on duplicate ACKs
 V37.14.1.5	corpus_gap	-	CL-RM-505628	mailing_list	primary	ROW_MINE	w2g14-b224a	supplemented	freebsd-net.messages.1496506 Re: FreeBSD router performance 
+V37.14.2.1	corpus_gap	-	CL-RM-505693	mailing_list	primary	ROW_MINE	w2g14-b224b	supplemented	freebsd-hackers.messages.2515923 Another fix for 3C509
+V37.14.2.2	corpus_gap	-	CL-RM-505695	mailing_list	primary	ROW_MINE	w2g14-b224b	supplemented	freebsd-hackers.messages.2515519 3c509 probs...
+V37.14.2.3	corpus_gap	-	CL-RM-505697	mailing_list	primary	ROW_MINE	w2g14-b224b	supplemented	freebsd-hackers.messages.2520532 New de driver alpha testers wanted
+V37.14.2.4	corpus_gap	-	CL-RM-505699	mailing_list	primary	ROW_MINE	w2g14-b224b	supplemented	freebsd-hackers.messages.2515763 Re: Help! 3C589 driver on -current!
+V37.14.2.5	corpus_gap	-	CL-RM-505701	mailing_list	primary	ROW_MINE	w2g14-b224b	supplemented	freebsd-current.messages.2533875 3.0-19980720-SNAP & de full-duplex trouble?
