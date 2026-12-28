@@ -290,3 +290,18 @@ V37.8.4.1	corpus_gap	1808	CL-RM-504000	magazine-article	primary	D1	w2g14-b214	su
 V37.8.4.2	corpus_gap	4442	CL-RM-504004	magazine-article	primary	D1	w2g14-b214	supplemented	ref4442#2 FreeBSD Journal, November/December 2016（LLD 链接器专文）
 V37.8.4.3	corpus_gap	4442	CL-RM-504009	magazine-article	primary	D1	w2g14-b214	supplemented	ref4442#2 FreeBSD Journal, November/December 2016（LLD 链接器专文）
 V37.8.4.4	corpus_gap	4442	CL-RM-504014	magazine-article	primary	D1	w2g14-b214	supplemented	ref4442#2 FreeBSD Journal, November/December 2016（LLD 链接器专文）
+V37.8.4.5	corpus_gap	10385	CL-RM-504042	official_doc	primary	D1	w2g14-b215	supplemented	ref10385#85 FreeBSD 13.0-RELEASE Release Notes
+V37.8.5.1	corpus_gap	10574	CL-RM-504046	official_doc	primary	D1	w2g14-b215	supplemented	ref10574#3 make(1) — FreeBSD 用户命令手册页（程序维护工具）
+V37.8.5.2	corpus_gap	10574	CL-RM-504050	official_doc	primary	D1	w2g14-b215	supplemented	ref10574#437 make(1) — FreeBSD 用户命令手册页（程序维护工具）
+V37.8.5.3	corpus_gap	10574	CL-RM-504054	official_doc	primary	D1	w2g14-b215	supplemented	ref10574#367 make(1) — FreeBSD 用户命令手册页（程序维护工具）
+V37.8.5.4	corpus_gap	10574	CL-RM-504058	official_doc	primary	D1	w2g14-b215	supplemented	ref10574#97 make(1) — FreeBSD 用户命令手册页（程序维护工具）
+V37.8.5.5	corpus_gap	10574	CL-RM-504062	official_doc	primary	D1	w2g14-b215	supplemented	ref10574#423 make(1) — FreeBSD 用户命令手册页（程序维护工具）
+V37.8.6.2	corpus_gap	10385	CL-RM-504066	official_doc	primary	D1	w2g14-b215	supplemented	ref10385#84 FreeBSD 13.0-RELEASE Release Notes
+V37.8.6.3	corpus_gap	10339	CL-RM-504070	official_doc	primary	D1	w2g14-b215	supplemented	ref10339#310 FreeBSD 7.0-RELEASE Release Notes (2.2.5 File Systems)
+V37.8.6.4	corpus_gap	10574	CL-RM-504074	official_doc	primary	D1	w2g14-b215	supplemented	ref10574#44 make(1) — FreeBSD 用户命令手册页（程序维护工具）
+V37.8.6.5	corpus_gap	541	CL-RM-504078	academic_work	primary	D1	w2g14-b215	supplemented	ref541#1 baldwin-introduction_to_debugging_the_freebsd_kernel-paper
+V37.8.7.1	corpus_gap	11499	CL-RM-504081	official_doc	primary	D1	w2g14-b215	supplemented	ref11499#0 2018 FreeBSD 12.0R release notes
+V37.8.7.2	corpus_gap	11499	CL-RM-504085	official_doc	primary	D1	w2g14-b215	supplemented	ref11499#0 2018 FreeBSD 12.0R release notes
+V37.8.7.3	corpus_gap	11499	CL-RM-504089	official_doc	primary	D1	w2g14-b215	supplemented	ref11499#0 2018 FreeBSD 12.0R release notes
+V37.8.7.4	corpus_gap	12695	CL-RM-504093	web_archive	primary	D1	w2g14-b215	supplemented	ref12695#0 Removing build metadata, for reproducible kernel builds
+V37.8.7.5	corpus_gap	11499	CL-RM-504097	official_doc	primary	D1	w2g14-b215	supplemented	ref11499#0 2018 FreeBSD 12.0R release notes
