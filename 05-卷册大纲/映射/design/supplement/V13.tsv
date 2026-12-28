@@ -40,3 +40,9 @@ V13.1.7.3	corpus_gap	86128	CL-RM-503272	mailing_list	primary	D1	supp-V13-b034	su
 V13.1.7.4	corpus_gap	1557	CL-RM-503273	academic_work	primary	D1	supp-V13-b035	supplemented	块锚 ref1557#1（Volume 2c）；另证 usenet 87176（wgetstr 修复）
 V13.1.7.5	corpus_gap	944	CL-RM-503274	mailing_list	primary	D1	supp-V13-b036	supplemented	usenet 944／936 逐字取证（vi 3.7 与 cs 能力）；另证 983
 V13.1.7.6	corpus_gap	1557	CL-RM-503275	academic_work	primary	D1	supp-V13-b037	supplemented	块锚 ref1557#1；另证 usenet 86850（curses 维护与滚动区终端）
+V13.1.8.1	corpus_gap	1678	CL-RM-503703	academic_work	primary	D1	supp-V13-b038	supplemented	块锚 ref1678#1（4.2BSD 手册）；另证 ref1542#618（FFS 论文）、ref1927#1（4.3BSD 系统管理手册）
+V13.1.8.2	corpus_gap	1542	CL-RM-503704	academic_work	primary	D1	supp-V13-b039	supplemented	块锚 ref1542#618（FFS 论文）；另证 ref1603#1、ref1611#1（4.2BSD 期论文致谢）
+V13.1.8.3	corpus_gap	1575	CL-RM-503705	academic_work	primary	D1	supp-V13-b040	supplemented	块锚 ref1575#12／#11（回顾文）；委员会名单、开会频次与资金结构
+V13.1.8.4	corpus_gap	1575	CL-RM-503706	academic_work	primary	D1	supp-V13-b041	supplemented	块锚 ref1575#11／#14／#15（续约、期限、发行）；另证 ref1678#1（4.2BSD 手册致谢）
+V13.1.8.5	corpus_gap	1575	CL-RM-503707	academic_work	primary	D1	supp-V13-b042	supplemented	块锚 ref1575#12／#15（人事序列）；另证 ref1575#14（Joy 转赴 Sun）
+V13.1.8.6	corpus_gap	1678	CL-RM-503708	academic_work	primary	D1	supp-V13-b043	supplemented	块锚 ref1678#1／ref1542#618／ref1927#1（三文档致谢栏配对）
