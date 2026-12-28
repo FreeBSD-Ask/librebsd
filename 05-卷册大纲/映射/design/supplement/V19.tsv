@@ -236,3 +236,11 @@ V19.4.5.3	corpus_gap	3778	CL-RM-505150	academic_work	secondary_authoritative	D1	
 V19.4.5.3	corpus_gap	5441	CL-RM-505151	official_doc	primary	D1	supp-V19-b025	supplemented	ref5441#0：AT&T 1984-02-24 价目表载 System V Release 2.0 源码许可商业价 43,000 美元、教育价 800 美元
 V19.4.5.4	corpus_gap	3778	CL-RM-505152	academic_work	secondary_authoritative	D1	supp-V19-b025	supplemented	ref3778#76：McKusick 回顾称 BSDI 于 1992 年 1 月开始出售其系统（源码与二进制皆含），售价 995 美元
 V19.4.5.4	corpus_gap	172464	CL-RM-505153	mailing_list	primary	D1	supp-V19-b025	supplemented	usenet 172464：1992-03-12 Michael Bryan 称 BSDI 的 386/BSD 适合想要商业操作系统、并愿意为响应式支持付费者
+V19.4.5.5	corpus_gap	3778	CL-RM-505333	academic_work	secondary_authoritative	D1	supp-V19-b026	supplemented	ref3778#76：McKusick 回顾称 BSDI 于 1992 年 1 月开始出售其系统（源码与二进制皆含），售价 995 美元
+V19.4.5.6	corpus_gap	5441	CL-RM-505334	official_doc	primary	D1	supp-V19-b026	supplemented	ref5441#0：AT&T 1984-02-24 价目表载 System V Release 2.0 源码许可商业价 43,000 美元、教育价 800 美元
+V19.4.5.6	corpus_gap	3778	CL-RM-505335	academic_work	secondary_authoritative	D1	supp-V19-b026	supplemented	ref3778#76：McKusick 回顾称 BSDI 广告宣传其价格较 System V 源码加二进制系统的价格低 99%
+V19.2.4.3	corpus_gap	5454	CL-RM-505336	academic_work	secondary_authoritative	D1	supp-V19-b026	supplemented	ref5454#6：1988-10-24《Computerworld》报道称 17 家厂商与 AT&T（代号 Archer group）宣布支持 UNIX System V Release 4
+V19.2.4.3	corpus_gap	5454	CL-RM-505337	academic_work	secondary_authoritative	D1	supp-V19-b026	supplemented	ref5454#6：同一报道列出 Archer group 成员（Sun、Unisys、NCR、Control Data、Prime、Motorola、Fujitsu America、Toshiba America、Amdahl 等）
+V19.4.7.1	corpus_gap	1569	CL-RM-505338	academic_work	secondary_authoritative	D1	supp-V19-b026	supplemented	ref1569#51：Debevoise 法官 1993-03-03 裁定称 USL 提起诉讼以禁止被告继续分发计算机软件——指称侵犯其在 UNIX 操作系统中的专有权利
+V19.4.7.1	corpus_gap	1569	CL-RM-505339	academic_work	secondary_authoritative	D1	supp-V19-b026	supplemented	ref1569#51：同一裁定称 USL 提出十一项救济请求，包括联邦版权与商标请求、州法上的合同、侵权与商标淡化请求
+V19.4.5.5	corpus_gap	172261	CL-RM-505340	mailing_list	primary	D1	supp-V19-b026	supplemented	usenet 172261：1992-03-18 Per Anders Olausson 称源码许可不授予出售二进制许可的权利，只是允许购买额外二进制许可
