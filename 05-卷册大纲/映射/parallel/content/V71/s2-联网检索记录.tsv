@@ -57,3 +57,8 @@ V71.5.8.2	规模估计的可用数据	Netflix server 10TB 120TB 10,000 40,000 se
 V71.5.8.3	采用面的行业分类	industry classification network storage cloud consumer；W3Techs Unix share	w3techs.com；库内厂商文档	库内原件核对（前批已联网核过）	四类代表件与 W3Techs 原文均取库内 claims。	2026-12-29
 V71.5.8.4	估计方法的偏差结构	W3Techs whose operating system we know updated daily；design goal 10-40Gbps vs measured	w3techs.com；库内厂商论文	库内原件核对（前批已联网核过）	W3Techs 口径句、设计口径与自述口径原文取库内 claims。	2026-12-29
 V71.5.8.5	分布结论的可信层级	evidence tiers verified inferable pending；W3Techs 92.2% BSD 0.1%	w3techs.com；库内证言与访谈	库内原件核对（前批已联网核过）	W3Techs、Bostic 供述、Jolitz 访谈与自述原文取库内 claims。	2026-12-29
+V71.5.9.1	可考／不可考之分界	W3Techs known-OS 分母；Bostic tens of thousands；Jolitz 250,000；TrueNAS most widely deployed	w3techs.com；USL v. BSDi；JOLITZ Interview；truenas.com/blog	库内原件核对（前批已联网核过）	可考面（统计页／证言／访谈／自述）与不可考面（闭源设备内部）之界，原文均取库内 claims。	2026-12-29
+V71.5.9.2	规模计量口径	设备数 10-120TB；连接数 2.8M；代码行 186/170万；流量 375 Gbit/s；集群 10-200 Gb	openconnect.netflix.com；Affidavit；FreeBSD Foundation interview；truenas.com/docs	库内原件核对（前批已联网核过）	三口径（台／行／带宽）数字原文均取库内 claims。	2026-12-29
+V71.5.9.3	不可考部分之推算限度	区间 10-120TB；设计 10-40Gbps；4BSD 150／4.1BSD 400；tens of thousands；250,000	openconnect.netflix.com；MCKUSICK Open Sources；USL v. BSDi；JOLITZ Interview	库内原件核对（前批已联网核过）	区间与约数原文均取库内 claims，本节不自设新数。	2026-12-29
+V71.5.9.4	规模叙述之不确定性标注	区间／口径／来源等级三标注；W3Techs updated daily；375 Gbit/s 约数；2,277,845 实测	w3techs.com；FreeBSD Foundation interview；运营者博客；MCKUSICK Open Sources	库内原件核对（前批已联网核过）	三种标注方式之例文原文均取库内 claims。	2026-12-29
+V71.5.9.5	计量结果之引用规范	引用须带口径与年份；92.2% 带日期；tens of thousands 带 1993 文书；250,000 带 2000 访谈	w3techs.com；USL v. BSDi；JOLITZ Interview；MCKUSICK Open Sources	库内原件核对（前批已联网核过）	引用规范之例文原文均取库内 claims。	2026-12-29

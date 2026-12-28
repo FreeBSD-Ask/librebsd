@@ -410,3 +410,34 @@ V71.5.8.5	corpus_gap	10404	CL-RM-494509	official_doc	primary	D2	w2g18-b042	suppl
 V71.5.8.5	corpus_gap	10323	CL-RM-493958	magazine-article	secondary_authoritative	D1	w2g18-b042	supplemented	联网补证：386BSD 下载 250,000（可推层之例）（2026-12-29 008-18 w2g18-b042）
 V71.5.8.5	corpus_gap	10502	CL-RM-494810	official_doc	primary	D2	w2g18-b042	supplemented	联网补证：2,277,845 连接自述（可推层之例）（2026-12-29 008-18 w2g18-b042）
 V71.5.8.5	corpus_gap	10393	CL-RM-494224	official_doc	primary	D2	w2g18-b042	supplemented	联网补证：“most widely deployed”（待证层之例）（2026-12-29 008-18 w2g18-b042）
+V71.5.9.1	corpus_gap	10950	CL-RM-496706	official_doc	L3	D2	w2g18-b043	supplemented	联网补证：W3Techs 报告每日更新、known OS 为分母（可考面之口径）（2026-12-29 008-18 w2g18-b043）
+V71.5.9.1	corpus_gap	10950	CL-RM-496654	official_doc	L3	D2	w2g18-b043	supplemented	联网补证：W3Techs 数值：Unix 92.2%／Linux 69.9%／BSD 0.1%（2026-12-29 008-18 w2g18-b043）
+V71.5.9.1	corpus_gap	10404	CL-RM-494509	official_doc	L5	D2	w2g18-b043	supplemented	联网补证：Bostic 供述：Net/2 下载 tens of thousands（旧时约数）（2026-12-29 008-18 w2g18-b043）
+V71.5.9.1	corpus_gap	10323	CL-RM-493958	magazine-article	L4	D1	w2g18-b043	supplemented	联网补证：386BSD 0.1 下载 250,000（访谈回忆）（2026-12-29 008-18 w2g18-b043）
+V71.5.9.1	corpus_gap	10393	CL-RM-494224	official_doc	L3	D2	w2g18-b043	supplemented	联网补证：TrueNAS 自称部署最广开源 SDS（定性无数）（2026-12-29 008-18 w2g18-b043）
+V71.5.9.1	corpus_gap	10479	CL-RM-494688	official_doc	L4	D2	w2g18-b043	supplemented	联网补证：375 Gbit/s、CPU 53% 自述（可考之自述数）（2026-12-29 008-18 w2g18-b043）
+V71.5.9.2	corpus_gap	10478	CL-RM-494681	official_doc	L3	D2	w2g18-b043	supplemented	联网补证：单机 10-120TB／1-4 万连接（设备数口径）（2026-12-29 008-18 w2g18-b043）
+V71.5.9.2	corpus_gap	10501	CL-RM-494811	talk_interview	L4	D2	w2g18-b043	supplemented	联网补证：峰值 2.8M 连接（连接数口径）（2026-12-29 008-18 w2g18-b043）
+V71.5.9.2	corpus_gap	10405	CL-RM-494779	official_doc	L4	D2	w2g18-b043	supplemented	联网补证：186 行对 170 万行（代码行口径）（2026-12-29 008-18 w2g18-b043）
+V71.5.9.2	corpus_gap	10479	CL-RM-494688	official_doc	L4	D2	w2g18-b043	supplemented	联网补证：375 Gbit/s（部署流量口径）（2026-12-29 008-18 w2g18-b043）
+V71.5.9.2	corpus_gap	10445	CL-RM-494604	official_doc	L3	D2	w2g18-b043	supplemented	联网补证：集群后端 10/40/100/200 Gb 以太网或 IB（2026-12-29 008-18 w2g18-b043）
+V71.5.9.2	corpus_gap	10478	CL-RM-494689	official_doc	L3	D2	w2g18-b043	supplemented	联网补证：10-40 Gbps 为设计目标（带宽口径）（2026-12-29 008-18 w2g18-b043）
+V71.5.9.3	corpus_gap	10478	CL-RM-494681	official_doc	L3	D2	w2g18-b043	supplemented	联网补证：设备规格为区间（10-120TB 等）而非点值（2026-12-29 008-18 w2g18-b043）
+V71.5.9.3	corpus_gap	10478	CL-RM-494689	official_doc	L3	D2	w2g18-b043	supplemented	联网补证：设计口径的区间（非实测点值）（2026-12-29 008-18 w2g18-b043）
+V71.5.9.3	corpus_gap	10405	CL-RM-494779	official_doc	L4	D2	w2g18-b043	supplemented	联网补证：以行为单位的占比推算（其数亦约数）（2026-12-29 008-18 w2g18-b043）
+V71.5.9.3	corpus_gap	1575	CL-RM-496810	academic_work	L2	D1	w2g18-b043	supplemented	联网补证：4BSD 150 份／4.1BSD 约 400 份（约数区间）（2026-12-29 008-18 w2g18-b043）
+V71.5.9.3	corpus_gap	10404	CL-RM-494509	official_doc	L5	D2	w2g18-b043	supplemented	联网补证：tens of thousands（万级之约）（2026-12-29 008-18 w2g18-b043）
+V71.5.9.3	corpus_gap	10323	CL-RM-493958	magazine-article	L4	D1	w2g18-b043	supplemented	联网补证：250,000 downloads（十万级约数）（2026-12-29 008-18 w2g18-b043）
+V71.5.9.4	corpus_gap	10950	CL-RM-496706	official_doc	L3	D2	w2g18-b043	supplemented	联网补证：更新频率＋分母（口径标注）（2026-12-29 008-18 w2g18-b043）
+V71.5.9.4	corpus_gap	10950	CL-RM-496654	official_doc	L3	D2	w2g18-b043	supplemented	联网补证：数值与口径并见（不确定性标注）（2026-12-29 008-18 w2g18-b043）
+V71.5.9.4	corpus_gap	10479	CL-RM-494688	official_doc	L4	D2	w2g18-b043	supplemented	联网补证：约数＋双条件并列（标注法）（2026-12-29 008-18 w2g18-b043）
+V71.5.9.4	corpus_gap	10501	CL-RM-494811	talk_interview	L4	D2	w2g18-b043	supplemented	联网补证：峰值／实验性（来源标注）（2026-12-29 008-18 w2g18-b043）
+V71.5.9.4	corpus_gap	10502	CL-RM-494810	official_doc	L3	D2	w2g18-b043	supplemented	联网补证：sysctl 实测 2,277,845（自述标注）（2026-12-29 008-18 w2g18-b043）
+V71.5.9.4	corpus_gap	1575	CL-RM-496810	academic_work	L2	D1	w2g18-b043	supplemented	联网补证：nearly 150／about 400（约词标注）（2026-12-29 008-18 w2g18-b043）
+V71.5.9.4	corpus_gap	1575	CL-RM-496291	academic_work	L3	D1	w2g18-b043	supplemented	联网补证：一年约三十份免费副本（约＋免费双标注）（2026-12-29 008-18 w2g18-b043）
+V71.5.9.5	corpus_gap	10950	CL-RM-496706	official_doc	L3	D2	w2g18-b043	supplemented	联网补证：口径与数值同页（可复算）（2026-12-29 008-18 w2g18-b043）
+V71.5.9.5	corpus_gap	10950	CL-RM-496654	official_doc	L3	D2	w2g18-b043	supplemented	联网补证：数值与抓取时点并见（2026-12-29 008-18 w2g18-b043）
+V71.5.9.5	corpus_gap	10479	CL-RM-494688	official_doc	L4	D2	w2g18-b043	supplemented	联网补证：自述约数须带约数＋双条件（2026-12-29 008-18 w2g18-b043）
+V71.5.9.5	corpus_gap	10404	CL-RM-494509	official_doc	L5	D2	w2g18-b043	supplemented	联网补证：1993 年文书之数须带案源与年份（2026-12-29 008-18 w2g18-b043）
+V71.5.9.5	corpus_gap	10323	CL-RM-493958	magazine-article	L4	D1	w2g18-b043	supplemented	联网补证：2000 年访谈之数须带来源与年份（2026-12-29 008-18 w2g18-b043）
+V71.5.9.5	corpus_gap	1575	CL-RM-496810	academic_work	L2	D1	w2g18-b043	supplemented	联网补证：约数与份之口径并注年份（2026-12-29 008-18 w2g18-b043）
