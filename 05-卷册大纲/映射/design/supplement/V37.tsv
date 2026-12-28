@@ -334,3 +334,8 @@ V37.9.7.2	corpus_gap	533	CL-RM-504266	academic_work	primary	D1	w2g14-b217b	suppl
 V37.9.7.3	corpus_gap	4085	CL-RM-504269	web_archive	primary	D1	w2g14-b217b	supplemented	ref4085#0 Scalable memory allocation using jemalloc
 V37.9.7.4	corpus_gap	533	CL-RM-504272	academic_work	primary	D1	w2g14-b217b	supplemented	ref533#21 A Scalable Concurrent malloc(3) Implementation for FreeBSD
 V37.9.7.5	corpus_gap	533	CL-RM-504275	academic_work	primary	D1	w2g14-b217b	supplemented	ref533#5 A Scalable Concurrent malloc(3) Implementation for FreeBSD
+V37.9.9.1	corpus_gap	60	CL-RM-504285	official_doc	primary	D1	w2g14-b217c	supplemented	ref60#4849 FreeBSD Handbook
+V37.9.9.2	corpus_gap	205	CL-RM-504288	academic_work	primary	D1	w2g14-b217c	supplemented	ref205#12 Dynamic Instrumentation of Production Systems
+V37.9.9.3	corpus_gap	260	CL-RM-504291	academic_work	secondary	D1	w2g14-b217c	supplemented	ref260#181 面向容器环境的 Linux 系统调用虚拟化
+V37.9.9.4	corpus_gap	60	CL-RM-504294	official_doc	primary	D1	w2g14-b217c	supplemented	ref60#4849 FreeBSD Handbook
+V37.9.9.5	corpus_gap	591	CL-RM-504296	talk_interview	primary	D1	w2g14-b217c	supplemented	ref591#196 The Realities of DTrace on FreeBSD
