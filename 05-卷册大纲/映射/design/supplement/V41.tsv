@@ -271,3 +271,13 @@ V41.12.1.4	corpus_gap	1993	CL-RM-506032	academic_work	primary	D2	w2g15-v41-b014	
 V41.12.1.4	corpus_gap	1993	CL-RM-506033	academic_work	primary	D2	w2g15-v41-b014	supplemented	TOOLDIR 的唯一性。（ref1993 blk450，2026-12-29 实取）
 V41.12.2.1	corpus_gap	1993	CL-RM-506034	academic_work	primary	D2	w2g15-v41-b014	supplemented	CVS 与两个源码模块。（ref1993 blk431，2026-12-29 实取）
 V41.12.2.1	corpus_gap	1993	CL-RM-506035	academic_work	primary	D2	w2g15-v41-b014	supplemented	稳定分支与 -r 选项。（ref1993 blk432，2026-12-29 实取）
+V41.12.2.2	corpus_gap	11509	CL-RM-506093	official_doc	primary	D2	w2g15-v41-b015	supplemented	新特性须先经邮件列表讨论。（ref11509 blk9，2026-12-29 实取）
+V41.12.2.2	corpus_gap	11509	CL-RM-506094	official_doc	primary	D2	w2g15-v41-b015	supplemented	批准程度按侵入性分级。（ref11509 blk7，2026-12-29 实取）
+V41.12.2.3	corpus_gap	10449	CL-RM-506095	official_doc	primary	D2	w2g15-v41-b015	supplemented	自动配置的定义。（ref10449 blk0，2026-12-29 实取）
+V41.12.2.3	corpus_gap	10449	CL-RM-506096	official_doc	primary	D2	w2g15-v41-b015	supplemented	自动配置的表驱动。（ref10449 blk0，2026-12-29 实取）
+V41.12.2.4	corpus_gap	11509	CL-RM-506097	official_doc	primary	D2	w2g15-v41-b015	supplemented	仓库来源的唯一性。（ref11509 blk6，2026-12-29 实取）
+V41.12.2.4	corpus_gap	1993	CL-RM-506098	academic_work	primary	D2	w2g15-v41-b015	supplemented	tar 包与 CVS 目录。（ref1993 blk429，2026-12-29 实取）
+V41.12.3.3	corpus_gap	11509	CL-RM-506099	official_doc	primary	D2	w2g15-v41-b015	supplemented	熟悉与评审。（ref11509 blk4，2026-12-29 实取）
+V41.12.3.3	corpus_gap	11509	CL-RM-506100	official_doc	primary	D2	w2g15-v41-b015	supplemented	不得自行回退。（ref11509 blk17，2026-12-29 实取）
+V41.12.3.4	corpus_gap	11509	CL-RM-506101	official_doc	primary	D2	w2g15-v41-b015	supplemented	提交的单一性。（ref11509 blk13，2026-12-29 实取）
+V41.12.3.4	corpus_gap	11509	CL-RM-506102	official_doc	primary	D2	w2g15-v41-b015	supplemented	提交日志的理由记录。（ref11509 blk15，2026-12-29 实取）
