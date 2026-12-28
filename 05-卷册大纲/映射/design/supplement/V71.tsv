@@ -224,3 +224,21 @@ V71.5.1.5	corpus_gap	11049	CL-RM-497364	web_archive	primary	D2	w2g18-b035	supple
 V71.5.1.5	corpus_gap	10672	CL-RM-495457	official_doc	primary	D2	w2g18-b035	supplemented	联网补证：OpenBSD 政策页：整树可再分发，个别可选组件可以不是（2026-12-29 008-18 w2g18-b035；SPDX／OSF 原文与官网页核过）
 V71.5.1.5	corpus_gap	12586	CL-RM-502652	official_doc	primary	D2	w2g18-b035	supplemented	联网补证：pkgsrc 指南：许可标签与再分发限制分轨（2026-12-29 008-18 w2g18-b035；SPDX／OSF 原文与官网页核过）
 V71.5.1.5	corpus_gap	10585	CL-RM-495233	official_doc	primary	D2	w2g18-b035	supplemented	联网补证：Sleepycat 许可：任何形式重分发须附源码获取信息（2026-12-29 008-18 w2g18-b035；SPDX／OSF 原文与官网页核过）
+V71.5.2.2	corpus_gap	10446	CL-RM-495070	official_doc	primary	D2	w2g18-b036	supplemented	联网补证：NetApp KB 把组件细节指向 ONTAP 法律通告节（2026-12-29 008-18 w2g18-b036）
+V71.5.2.2	corpus_gap	10561	CL-RM-495071	official_doc	primary	D2	w2g18-b036	supplemented	联网补证：法律通告节：notice 文件载第三方版权与许可信息（2026-12-29 008-18 w2g18-b036）
+V71.5.2.2	corpus_gap	10560	CL-RM-495069	official_doc	primary	D2	w2g18-b036	supplemented	联网补证：ONTAP 版本通知报告按版本披露，所列组件不必尽用（2026-12-29 008-18 w2g18-b036）
+V71.5.2.2	corpus_gap	10345	CL-RM-494034	official_doc	primary	D2	w2g18-b036	supplemented	联网补证：Citrix ADC 13.0 第三方通知：组件名＋版本号＋版权行＋许可证名（2026-12-29 008-18 w2g18-b036）
+V71.5.2.3	corpus_gap	10971	CL-RM-496742	official_doc	primary	D1	w2g18-b036	supplemented	联网补证：tcp_input.c 文件头 UCB 版权行（1982—1995）（2026-12-29 008-18 w2g18-b036）
+V71.5.2.3	corpus_gap	10854	CL-RM-495995	official_doc	primary	D2	w2g18-b036	supplemented	联网补证：bionic regcomp.c 保留修订戳、SPDX 标识与原始版权行（2026-12-29 008-18 w2g18-b036）
+V71.5.2.3	corpus_gap	10345	CL-RM-494034	official_doc	primary	D2	w2g18-b036	supplemented	联网补证：Citrix ADC 13.0 第三方通知清单行（2026-12-29 008-18 w2g18-b036）
+V71.5.2.3	corpus_gap	10469	CL-RM-494650	official_doc	primary	D2	w2g18-b036	supplemented	联网补证：BSDI 发行说明致谢条款（This product includes…）（2026-12-29 008-18 w2g18-b036）
+V71.5.2.4	corpus_gap	10840	CL-RM-495938	official_doc	primary	D2	w2g18-b036	supplemented	联网补证：Open Group 规范页页脚：UNIX 注册商标（2026-12-29 008-18 w2g18-b036）
+V71.5.2.4	corpus_gap	10680	CL-RM-495475	official_doc	primary	D2	w2g18-b036	supplemented	联网补证：UNIX 认证程序逐产品授予商标使用许可（2026-12-29 008-18 w2g18-b036）
+V71.5.2.4	corpus_gap	10681	CL-RM-504183	official_doc	primary	D1	w2g18-b036	supplemented	联网补证：商标指南把 UNIX-like 等列为错误示例（2026-12-29 008-18 w2g18-b036）
+V71.5.2.4	corpus_gap	10701	CL-RM-495547	official_doc	primary	D2	w2g18-b036	supplemented	联网补证：NPL 1.1：Netscape 商标不在许可授权内（2026-12-29 008-18 w2g18-b036）
+V71.5.2.4	corpus_gap	11073	CL-RM-497509	official_doc	primary	D2	w2g18-b036	supplemented	联网补证：XigmaNAS 更名史（FreeNAS→NAS4Free→XigmaNAS）（2026-12-29 008-18 w2g18-b036）
+V71.5.2.5	corpus_gap	10602	CL-RM-495266	official_doc	primary	D2	w2g18-b036	supplemented	联网补证：OSI 三条款第 3 条固定措辞（2026-12-29 008-18 w2g18-b036）
+V71.5.2.5	corpus_gap	10971	CL-RM-496742	official_doc	primary	D1	w2g18-b036	supplemented	联网补证：tcp_input.c 版权行实例（年份连排）（2026-12-29 008-18 w2g18-b036）
+V71.5.2.5	corpus_gap	10854	CL-RM-495995	official_doc	primary	D2	w2g18-b036	supplemented	联网补证：bionic regcomp.c：SPDX 标识＋原版权行实例（2026-12-29 008-18 w2g18-b036）
+V71.5.2.5	corpus_gap	10345	CL-RM-494034	official_doc	primary	D2	w2g18-b036	supplemented	联网补证：Citrix ADC 通知清单行体例（2026-12-29 008-18 w2g18-b036）
+V71.5.2.5	corpus_gap	10469	CL-RM-494650	official_doc	primary	D2	w2g18-b036	supplemented	联网补证：BSDI 发行说明固定致谢句式（2026-12-29 008-18 w2g18-b036）
