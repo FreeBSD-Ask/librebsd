@@ -14,11 +14,11 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 49	1	1.3	1.3.3	线程间消息的分派与回收	filled	
 49	1	1.3	1.3.4	阻塞与唤醒的消息驱动形态	filled	
 49	1	1.3	1.3.5	消息传递机制的性能边界	filled	
-49	1	1.4	1.4.1	token 作为串行化单位的引入	skeleton	
+49	1	1.4	1.4.1	token 作为串行化单位的引入	filled	
 49	1	1.4	1.4.2	软 token 与共享模式并置	filled	
-49	1	1.4	1.4.3	自旋锁与 token 的分层配合	skeleton	
-49	1	1.4	1.4.4	锁粒度的细化与争用缓解	skeleton	
-49	1	1.4	1.4.5	同步模型在 SMP 下的验证负担	skeleton	
+49	1	1.4	1.4.3	自旋锁与 token 的分层配合	filled	
+49	1	1.4	1.4.4	锁粒度的细化与争用缓解	filled	
+49	1	1.4	1.4.5	同步模型在 SMP 下的验证负担	filled	
 49	1	1.5	1.5.1	LWKT 与用户线程调度的接缝	filled	
 49	1	1.5	1.5.2	内核子系统对 LWKT 的依赖方式	filled	
 49	1	1.5	1.5.3	中断处理与线程调度的衔接	skeleton	
