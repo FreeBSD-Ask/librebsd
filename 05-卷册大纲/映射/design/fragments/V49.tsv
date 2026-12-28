@@ -54,11 +54,11 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 49	2	2.5	2.5.3	CPU 亲和与缓存局部性	filled	
 49	2	2.5	2.5.4	调度延迟的实测与调参	filled	
 49	2	2.5	2.5.5	多核性能优化的收益边界	filled	
-49	2	2.6	2.6.1	NUMA 感知调度的落地范围	skeleton	
+49	2	2.6	2.6.1	NUMA 感知调度的落地范围	filled	
 49	2	2.6	2.6.2	内存局部性策略的实现限度	filled	
-49	2	2.6	2.6.3	未落地提案的技术障碍	skeleton	
-49	2	2.6	2.6.4	NUMA 支持与硬件可得性	skeleton	
-49	2	2.6	2.6.5	提案搁置对路线选择的影响	skeleton	
+49	2	2.6	2.6.3	未落地提案的技术障碍	filled	
+49	2	2.6	2.6.4	NUMA 支持与硬件可得性	filled	
+49	2	2.6	2.6.5	提案搁置对路线选择的影响	filled	
 49	3	3.1	3.1.1	HAMMER 立项时的存储需求	filled	
 49	3	3.1	3.1.2	历史版本保留的功能动机	skeleton	
 49	3	3.1	3.1.3	与 ZFS 路线的错位选择	filled	
