@@ -97,3 +97,19 @@ V72.2.4.2	corpus_gap	5444	CL-RM-503756	academic_work	primary	D1	w2g15-b050	suppl
 V72.2.4.2	corpus_gap	1136	CL-RM-503757	academic_work	primary	D1	w2g15-b050	supplemented	SUS 第 2 版（UNIX 98）与第 3 版（UNIX 03）修订了标准。（ref1136 blk6485，2026-12-28 实取）
 V72.2.4.3	corpus_gap	4399	CL-RM-503758	academic_work	primary	D1	w2g15-b051	supplemented	Open Group 提供认证产品登记册供查看。（ref4399 blk0，2026-12-28 实取）
 V72.2.4.3	corpus_gap	5444	CL-RM-503759	academic_work	primary	D1	w2g15-b051	supplemented	所有冠以 UNIX 之名的系统将由 X/Open 测试并授权。（ref5444 blk3，2026-12-28 实取）
+V72.2.4.4	corpus_gap	4399	CL-RM-503797	academic_work	primary	D1	w2g15-b052	supplemented	仅完全符合并认证于单一 UNIX 规范的系统可用 UNIX 商标。（ref4399 blk0，2026-12-28 实取）
+V72.2.4.4	corpus_gap	5444	CL-RM-503798	academic_work	primary	D1	w2g15-b052	supplemented	所有冠以 UNIX 之名的系统将由 X/Open 测试并授权。（ref5444 blk3，2026-12-28 实取）
+V72.2.6.2	corpus_gap	4195	CL-RM-503799	academic_work	primary	D1	w2g15-b053	supplemented	McKusick 称守护神本无名字，Chuck 之名源自 Walnut Creek 广告。（ref4195 blk0，2026-12-28 实取）
+V72.2.6.2	corpus_gap	4421	CL-RM-503800	academic_work	primary	D1	w2g15-b053	supplemented	FreeBSD 项目页称守护神为 BSD Daemon，著作权人为 McKusick。（ref4421 blk0，2026-12-28 实取）
+V72.2.6.3	corpus_gap	4421	CL-RM-503801	academic_work	primary	D1	w2g15-b054	supplemented	守护神形象的使用须向 McKusick 申请许可。（ref4421 blk0，2026-12-28 实取）
+V72.2.6.3	corpus_gap	52	CL-RM-503802	academic_work	primary	D1	w2g15-b054	supplemented	开源项目以指南管理商标与标识使用。（ref52 blk623，2026-12-28 实取）
+V72.2.6.5	corpus_gap	4421	CL-RM-503803	academic_work	primary	D1	w2g15-b055	supplemented	BSD Daemon 著作权人为 McKusick。（ref4421 blk0，2026-12-28 实取）
+V72.2.6.5	corpus_gap	52	CL-RM-503804	academic_work	primary	D1	w2g15-b055	supplemented	商标法以消费者保护为前提。（ref52 blk619，2026-12-28 实取）
+V72.2.7.1	corpus_gap	1797	CL-RM-503805	academic_work	primary	D1	w2g15-b056	supplemented	多家公司取用 FreeBSD 全部或部分代码。（ref1797 blk8，2026-12-28 实取）
+V72.2.7.1	corpus_gap	1875	CL-RM-503806	academic_work	primary	D1	w2g15-b056	supplemented	Isilon、NetApp、Netflix、Juniper 等使用 FreeBSD。（ref1875 blk48，2026-12-28 实取）
+V72.2.7.2	corpus_gap	1030	CL-RM-503807	academic_work	primary	D1	w2g15-b057	supplemented	pfSense 为 Netgate 赞助的 FreeBSD 发行版。（ref1030 blk16，2026-12-28 实取）
+V72.2.7.2	corpus_gap	1714	CL-RM-503808	academic_work	primary	D1	w2g15-b057	supplemented	当今 BSD 系统均基于 4.4BSD-Lite。（ref1714 blk2，2026-12-28 实取）
+V72.2.7.3	corpus_gap	11550	CL-RM-503809	academic_work	primary	D1	w2g15-b058	supplemented	FreeBSD 9.0 发布说明载有商标声明页。（ref11550 blk0，2026-12-28 实取）
+V72.2.7.3	corpus_gap	1586	CL-RM-503810	academic_work	primary	D1	w2g15-b058	supplemented	NetBSD 为 NetBSD Foundation 注册商标。（ref1586 blk124，2026-12-28 实取）
+V72.2.7.5	corpus_gap	1797	CL-RM-503811	academic_work	primary	D1	w2g15-b059	supplemented	围绕 FreeBSD 发展的系统被商业产品消费。（ref1797 blk8，2026-12-28 实取）
+V72.2.7.5	corpus_gap	1875	CL-RM-503812	academic_work	primary	D1	w2g15-b059	supplemented	FreeBSD 用于数十万台计算机。（ref1875 blk48，2026-12-28 实取）
