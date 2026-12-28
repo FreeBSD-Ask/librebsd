@@ -251,3 +251,13 @@ V41.10.1.4	corpus_gap	12751	CL-RM-505903	official_doc	primary	D2	w2g15-v41-b012	
 V41.10.1.4	corpus_gap	12751	CL-RM-505904	official_doc	primary	D2	w2g15-v41-b012	supplemented	Xen 的定位（同 10.1.1）。（ref12751 blk0，2026-12-29 实取）
 V41.10.1.5	corpus_gap	12751	CL-RM-505905	official_doc	primary	D2	w2g15-v41-b012	supplemented	适配性质。（ref12751 blk0，2026-12-29 实取）
 V41.10.1.5	corpus_gap	74	CL-RM-505906	academic_work	primary	D2	w2g15-v41-b012	supplemented	驱动实现。（ref74 blk1，2026-12-29 实取）
+V41.9.10.1	corpus_gap	10500	CL-RM-505952	official_doc	primary	D2	w2g15-v41-b013	supplemented	SSP 的架构鼓励与默认。（ref10500 blk0，2026-12-29 实取）
+V41.9.10.1	corpus_gap	10500	CL-RM-505953	official_doc	primary	D2	w2g15-v41-b013	supplemented	地址 0 映射限制。（ref10500 blk0，2026-12-29 实取）
+V41.9.11.1	corpus_gap	10500	CL-RM-505954	official_doc	primary	D2	w2g15-v41-b013	supplemented	缓解特性的目的与影响。（ref10500 blk0，2026-12-29 实取）
+V41.9.11.1	corpus_gap	10576	CL-RM-505955	official_doc	primary	D2	w2g15-v41-b013	supplemented	PaX MPROTECT 的取值。（ref10576 blk0，2026-12-29 实取）
+V41.9.11.2	corpus_gap	10500	CL-RM-505956	official_doc	primary	D2	w2g15-v41-b013	supplemented	每用户临时存储。（ref10500 blk0，2026-12-29 实取）
+V41.9.11.2	corpus_gap	10500	CL-RM-505957	official_doc	primary	D2	w2g15-v41-b013	supplemented	PaX ASLR 的逐程序启用。（ref10500 blk0，2026-12-29 实取）
+V41.9.11.3	corpus_gap	10500	CL-RM-505958	official_doc	primary	D2	w2g15-v41-b013	supplemented	Segvguard 的记录成本。（ref10500 blk0，2026-12-29 实取）
+V41.9.11.3	corpus_gap	10500	CL-RM-505959	official_doc	primary	D2	w2g15-v41-b013	supplemented	Segvguard 的全局开关。（ref10500 blk0，2026-12-29 实取）
+V41.9.11.4	corpus_gap	10500	CL-RM-505960	official_doc	primary	D2	w2g15-v41-b013	supplemented	SSP 的默认化。（ref10500 blk0，2026-12-29 实取）
+V41.9.11.4	corpus_gap	10500	CL-RM-505961	official_doc	primary	D2	w2g15-v41-b013	supplemented	PaX ASLR 的定位。（ref10500 blk0，2026-12-29 实取）
