@@ -206,3 +206,21 @@ V71.3.12.4	corpus_gap	11028	CL-RM-496973	official_doc	primary	D2	supp-V71-b034	s
 V71.3.12.4	corpus_gap	11029	CL-RM-496974	official_doc	primary	D2	supp-V71-b034	supplemented	联网补证：微软规划章 3,600 台两月／400 台每日句（2026-11-18 V71—V75 线 b034）
 V71.3.12.5	corpus_gap	11031	CL-RM-496975	official_doc	primary	D2	supp-V71-b034	supplemented	联网补证：Brooks 白皮书管理模型不适＋稳定性未兑现评价句（2026-11-18 V71—V75 线 b034）
 V71.3.12.5	corpus_gap	11030	CL-RM-496976	official_doc	primary	D2	supp-V71-b034	supplemented	联网补证：微软部署章同硬件显著吞吐成果句（2026-11-18 V71—V75 线 b034）
+V71.5.1.1	corpus_gap	2550	CL-RM-494907	academic_work	primary	D1	w2g18-b035	supplemented	联网补证：SPDX BSD-2-Clause 第 1 条（源码保留声明）（2026-12-29 008-18 w2g18-b035；SPDX／OSF 原文与官网页核过）
+V71.5.1.1	corpus_gap	11050	CL-RM-497451	official_doc	primary	D2	w2g18-b035	supplemented	联网补证：FreeBSD license 两条款分发义务随形态而分（2026-12-29 008-18 w2g18-b035；SPDX／OSF 原文与官网页核过）
+V71.5.1.1	corpus_gap	12588	CL-RM-502654	official_doc	primary	D2	w2g18-b035	supplemented	联网补证：SPDX 源文本 BSD-2-Clause 两形态分列（2026-12-29 008-18 w2g18-b035；SPDX／OSF 原文与官网页核过）
+V71.5.1.1	corpus_gap	10213	CL-RM-500668	academic_work	primary	D2	w2g18-b035	supplemented	联网补证：DDJ 1991-04 对 BSD 式许可与 copyleft 的对照（2026-12-29 008-18 w2g18-b035；SPDX／OSF 原文与官网页核过）
+V71.5.1.2	corpus_gap	2549	CL-RM-494908	academic_work	primary	D1	w2g18-b035	supplemented	联网补证：SPDX BSD-3-Clause 第 2 条（二进制复现声明）（2026-12-29 008-18 w2g18-b035；SPDX／OSF 原文与官网页核过）
+V71.5.1.2	corpus_gap	2550	CL-RM-494909	academic_work	primary	D1	w2g18-b035	supplemented	联网补证：SPDX BSD-2-Clause 第 2 条同旨（2026-12-29 008-18 w2g18-b035；SPDX／OSF 原文与官网页核过）
+V71.5.1.2	corpus_gap	10561	CL-RM-495071	official_doc	primary	D2	w2g18-b035	supplemented	联网补证：NetApp 法律通告 notice 文件载第三方版权与许可信息（2026-12-29 008-18 w2g18-b035；SPDX／OSF 原文与官网页核过）
+V71.5.1.2	corpus_gap	10446	CL-RM-495070	official_doc	primary	D2	w2g18-b035	supplemented	联网补证：NetApp KB 把组件细节指向法律通告节（2026-12-29 008-18 w2g18-b035；SPDX／OSF 原文与官网页核过）
+V71.5.1.3	corpus_gap	11050	CL-RM-497871	official_doc	primary	D2	w2g18-b035	supplemented	联网补证：FreeBSD 两条款无公开源码或改动之义务（2026-12-29 008-18 w2g18-b035；SPDX／OSF 原文与官网页核过）
+V71.5.1.3	corpus_gap	10672	CL-RM-504487	official_doc	primary	D2	w2g18-b035	supplemented	联网补证：OpenBSD 政策页复述原伯克利版权对私人或商业使用不设限（2026-12-29 008-18 w2g18-b035；SPDX／OSF 原文与官网页核过）
+V71.5.1.3	corpus_gap	10213	CL-RM-500802	academic_work	primary	D2	w2g18-b035	supplemented	联网补证：BSD 式许可允许商业再分发（BSDI／BSD/386）（2026-12-29 008-18 w2g18-b035；SPDX／OSF 原文与官网页核过）
+V71.5.1.3	corpus_gap	11107	CL-RM-497682	official_doc	primary	D2	w2g18-b035	supplemented	联网补证：Netgate FAQ：pfSense Plus 自 pfSense 分叉且闭源（2026-12-29 008-18 w2g18-b035；SPDX／OSF 原文与官网页核过）
+V71.5.1.5	corpus_gap	1565	CL-RM-502966	academic_work		D1	w2g18-b035	supplemented	联网补证：DDJ 1991-04 所附 386BSD 四条款许可：义务主体是再分发者（2026-12-29 008-18 w2g18-b035；SPDX／OSF 原文与官网页核过）
+V71.5.1.5	corpus_gap	2554	CL-RM-500622	academic_work	primary	D1	w2g18-b035	supplemented	联网补证：GPL v2 第 3 条：目标码分发者的供源义务（2026-12-29 008-18 w2g18-b035；SPDX／OSF 原文与官网页核过）
+V71.5.1.5	corpus_gap	11049	CL-RM-497364	web_archive	primary	D2	w2g18-b035	supplemented	联网补证：Hoskins 1999-07-22 致被许可方与分发方公告（2026-12-29 008-18 w2g18-b035；SPDX／OSF 原文与官网页核过）
+V71.5.1.5	corpus_gap	10672	CL-RM-495457	official_doc	primary	D2	w2g18-b035	supplemented	联网补证：OpenBSD 政策页：整树可再分发，个别可选组件可以不是（2026-12-29 008-18 w2g18-b035；SPDX／OSF 原文与官网页核过）
+V71.5.1.5	corpus_gap	12586	CL-RM-502652	official_doc	primary	D2	w2g18-b035	supplemented	联网补证：pkgsrc 指南：许可标签与再分发限制分轨（2026-12-29 008-18 w2g18-b035；SPDX／OSF 原文与官网页核过）
+V71.5.1.5	corpus_gap	10585	CL-RM-495233	official_doc	primary	D2	w2g18-b035	supplemented	联网补证：Sleepycat 许可：任何形式重分发须附源码获取信息（2026-12-29 008-18 w2g18-b035；SPDX／OSF 原文与官网页核过）
