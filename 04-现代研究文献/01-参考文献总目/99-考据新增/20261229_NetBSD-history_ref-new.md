@@ -595,7 +595,7 @@ FreeBSD 5.2 | | | |
 FBSD 16 -current NBSD 12 -current OBSD-current DBSD-current
  | | | |
  v v v v
- Back to About the NetBSD Project 
+ Back to   About the NetBSD Project 
  Contact |
  Disclaimer |
  Copyright © 1994-2026 The NetBSD Foundation, Inc. ALL RIGHTS RESERVED. NetBSD ® is a registered trademark of The NetBSD
