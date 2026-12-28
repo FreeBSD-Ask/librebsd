@@ -191,3 +191,13 @@ V41.6.1.4	corpus_gap	1997	CL-RM-504523	academic_work	primary	D1	w2g15-v41-b006	s
 V41.6.1.4	corpus_gap	1997	CL-RM-504524	academic_work	primary	D1	w2g15-v41-b006	supplemented	论文讨论了程序接口上久已需要的增强。（ref1997 blk735，2026-12-28 实取）
 V41.6.1.5	corpus_gap	1997	CL-RM-504525	academic_work	primary	D1	w2g15-v41-b006	supplemented	tunefs 的 -m 选项设定最小空闲空间阈值。（ref1997 blk163，2026-12-28 实取）
 V41.6.1.5	corpus_gap	1997	CL-RM-504526	academic_work	primary	D1	w2g15-v41-b006	supplemented	块大小须在文件系统创建时决定，不重建不能更改。（ref1997 blk742，2026-12-28 实取）
+V41.6.2.1	corpus_gap	1792	CL-RM-504552	academic_work	primary	D1	w2g15-v41-b007	supplemented	Soft Updates 对元数据改动采用延迟写，跟踪依赖并在写回时强制执行。（ref1792 blk27，2026-12-28 实取）
+V41.6.2.1	corpus_gap	1792	CL-RM-504553	academic_work	primary	D1	w2g15-v41-b007	supplemented	传统上文件系统用同步写来为稳定存储上的改动排序。（ref1792 blk25，2026-12-28 实取）
+V41.6.2.2	corpus_gap	1792	CL-RM-504554	academic_work	primary	D1	w2g15-v41-b007	supplemented	文件系统须在不可预测的系统崩溃面前维护元数据的完整性。（ref1792 blk25，2026-12-28 实取）
+V41.6.2.2	corpus_gap	1792	CL-RM-504555	academic_work	primary	D1	w2g15-v41-b007	supplemented	磁盘映像须无悬空指针、无资源归属含糊、无未引用活资源。（ref1792 blk25，2026-12-28 实取）
+V41.6.2.3	corpus_gap	1792	CL-RM-504556	academic_work	primary	D1	w2g15-v41-b007	supplemented	同步写迫使应用程序等待磁盘写，文件操作以磁盘速度进行。（ref1792 blk26，2026-12-28 实取）
+V41.6.2.3	corpus_gap	1792	CL-RM-504557	academic_work	primary	D1	w2g15-v41-b007	supplemented	非正常关机后 fsck 须遍历所有 inode 并修正位图。（ref1792 blk28，2026-12-28 实取）
+V41.6.2.4	corpus_gap	1792	CL-RM-504558	academic_work	primary	D1	w2g15-v41-b007	supplemented	元数据为原始存储容量赋予结构，提供指针与描述把扇区链接成文件。（ref1792 blk25，2026-12-28 实取）
+V41.6.2.4	corpus_gap	1792	CL-RM-504559	academic_work	primary	D1	w2g15-v41-b007	supplemented	大多数元数据块含许多指针，仅在块粒度记录依赖会频繁出现循环依赖。（ref1792 blk27，2026-12-28 实取）
+V41.6.2.5	corpus_gap	1792	CL-RM-504560	academic_work	primary	D1	w2g15-v41-b007	supplemented	另一种做法是把每组有依赖的更新作为原子操作，以预写日志或影子分页实现。（ref1792 blk26，2026-12-28 实取）
+V41.6.2.5	corpus_gap	1792	CL-RM-504561	academic_work	primary	D1	w2g15-v41-b007	supplemented	日志含恢复所需信息，崩溃后 fsck 的变体遍历日志识别并释放之。（ref1792 blk35，2026-12-28 实取）
