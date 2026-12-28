@@ -226,3 +226,7 @@ V19.1.5.2	corpus_gap	11393	CL-RM-504800	reference_book	secondary_authoritative	D
 V19.2.4.2	corpus_gap	5432	CL-RM-504801	academic_work	secondary_authoritative	D1	supp-V19-b023	supplemented	ref5432#3：1987-10-19 联合新闻稿称新平台 UNIX System V 将纳入 Berkeley 4.2 与 SunOS 的特色功能
 V19.3.3.3	corpus_gap	3778	CL-RM-504802	academic_work	secondary_authoritative	D1	supp-V19-b023	supplemented	ref3778#76：McKusick 回顾称 BSDI 于 1992 年 1 月开始发售其系统（源码与二进制皆含），售价 995 美元
 V19.1.4.3	corpus_gap	5441	CL-RM-504803	official_doc	primary	D1	supp-V19-b023	supplemented	ref5441#0：AT&T 1984-02-24 价目表载 System V Release 2.0 源码许可商业价 43,000 美元、教育价 800 美元
+V19.1.6.2	corpus_gap	5441	CL-RM-504935	official_doc	primary	D1	supp-V19-b024	supplemented	ref5441#1：AT&T 1984-02-24 价目表子许可费表载，按销售承诺额每 10 万美元可享 2% 折扣，上限 300 万美元或 60%
+V19.1.6.5	corpus_gap	5441	CL-RM-504936	official_doc	primary	D1	supp-V19-b024	supplemented	ref5441#0：AT&T 1984-02-24 价目表以源码许可（Source Code）为第一项列 System V Release 2.0 的价（43,000／800 美元）
+V19.2.3.1	corpus_gap	5446	CL-RM-504937	academic_work	secondary_authoritative	D1	supp-V19-b024	supplemented	ref5446#0：Salus 书稿称 1989 年底 Gourd 的工程团队推出新用户界面 Motif，颇受好评
+V19.4.8.2	corpus_gap	159073	CL-RM-504938	mailing_list	primary	D1	supp-V19-b024	supplemented	usenet 159073：1993-10-18 BSDISC 公告称以 20 美元以下提供 NetBSD、FreeBSD、XFree86 等免费软件的光盘
