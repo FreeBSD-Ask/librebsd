@@ -79,11 +79,11 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 49	3	3.4	3.4.3	性能瓶颈的实际表现	filled	
 49	3	3.4	3.4.4	运维经验与使用门槛	filled	
 49	3	3.4	3.4.5	限制清单对后续设计的输入	filled	
-49	3	3.5	3.5.1	重写决策的触发因素	skeleton	
+49	3	3.5	3.5.1	重写决策的触发因素	filled	
 49	3	3.5	3.5.2	HAMMER1 缺陷的清单化复盘	filled	
-49	3	3.5	3.5.3	新设计的兼容性承诺	skeleton	
-49	3	3.5	3.5.4	重写工期与发布节奏	skeleton	
-49	3	3.5	3.5.5	设计文档的公开渠道	skeleton	
+49	3	3.5	3.5.3	新设计的兼容性承诺	filled	
+49	3	3.5	3.5.4	重写工期与发布节奏	filled	
+49	3	3.5	3.5.5	设计文档的公开渠道	filled	
 49	3	3.6	3.6.1	写时复制的数据布局	skeleton	
 49	3	3.6	3.6.2	PFS 作为管理单元的划分	filled	
 49	3	3.6	3.6.3	快照与克隆的共享机制	skeleton	
