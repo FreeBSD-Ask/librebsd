@@ -14,12 +14,12 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 62	1	1.3	1.3.3	声明式清单与推断式识别	skeleton	
 62	1	1.3	1.3.4	传递依赖的识别盲区	filled	doc_mine:w2g2-b108
 62	1	1.3	1.3.5	识别结果的置信标注	skeleton	
-62	1	1.4	1.4.1	SBOM 最小元素的构成	skeleton	
+62	1	1.4	1.4.1	SBOM 最小元素的构成	filled	doc_mine:w2g2-b109
 62	1	1.4	1.4.2	制品标识与供应链层级	skeleton	
 62	1	1.4	1.4.3	许可证字段的表达边界	skeleton	
 62	1	1.4	1.4.4	生成时点与消费场景	skeleton	
 62	1	1.4	1.4.5	SPDX 与 CycloneDX 的格式分野	skeleton	
-62	1	1.5	1.5.1	扫描器的匹配粒度	skeleton	
+62	1	1.5	1.5.1	扫描器的匹配粒度	filled	doc_mine:w2g2-b109
 62	1	1.5	1.5.2	误报与漏报的判定成本	skeleton	
 62	1	1.5	1.5.3	片段级检测的合规后果	skeleton	
 62	1	1.5	1.5.4	扫描结果的重用与归档	skeleton	
