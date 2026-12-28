@@ -285,3 +285,31 @@ V71.5.4.5	corpus_gap	10317	CL-RM-494326	official_doc	primary	D2	w2g18-b038	suppl
 V71.5.4.5	corpus_gap	10344	CL-RM-494291	official_doc	primary	D2	w2g18-b038	supplemented	联网补证：通知以 FreeBSD-based Products 标题分类（2026-12-29 008-18 w2g18-b038）
 V71.5.4.5	corpus_gap	10322	CL-RM-494325	official_doc	primary	D2	w2g18-b038	supplemented	联网补证：数据表（入口之一）（2026-12-29 008-18 w2g18-b038）
 V71.5.4.5	corpus_gap	10561	CL-RM-495071	official_doc	primary	D2	w2g18-b038	supplemented	联网补证：法律通告节（法务页入口）（2026-12-29 008-18 w2g18-b038）
+V71.5.5.1	corpus_gap	10390	CL-RM-494349	official_doc	primary	D2	w2g18-b039	supplemented	联网补证：TrueNAS 博客：操作系统＝基础设施一部分（2026-12-29 008-18 w2g18-b039）
+V71.5.5.1	corpus_gap	10322	CL-RM-494323	official_doc	primary	D2	w2g18-b039	supplemented	联网补证：NetScaler MPX 数据表无系统名（2026-12-29 008-18 w2g18-b039）
+V71.5.5.1	corpus_gap	10322	CL-RM-494346	official_doc	primary	D2	w2g18-b039	supplemented	联网补证：NetScaler BLX 数据表（系统底座为条件）（2026-12-29 008-18 w2g18-b039）
+V71.5.5.1	corpus_gap	10416	CL-RM-494347	official_doc	primary	D2	w2g18-b039	supplemented	联网补证：2024 FreeBSD Summit 演讲摘要 Using FreeBSD in NetScaler（2026-12-29 008-18 w2g18-b039）
+V71.5.5.1	corpus_gap	10390	CL-RM-494482	official_doc	primary	D2	w2g18-b039	supplemented	联网补证：TrueNAS 更名（FreeNAS→TrueNAS CORE）（2026-12-29 008-18 w2g18-b039）
+V71.5.5.2	corpus_gap	10317	CL-RM-494326	official_doc	primary	D2	w2g18-b039	supplemented	联网补证：设备内核标识改名复合标识（2026-12-29 008-18 w2g18-b039）
+V71.5.5.2	corpus_gap	10317	CL-RM-493950	official_doc	primary	D2	w2g18-b039	supplemented	联网补证：uname -a 示例输出（2026-12-29 008-18 w2g18-b039）
+V71.5.5.2	corpus_gap	10317	CL-RM-494344	official_doc	primary	D2	w2g18-b039	supplemented	联网补证：进入 shell 三步才取到标识（2026-12-29 008-18 w2g18-b039）
+V71.5.5.2	corpus_gap	10317	CL-RM-494363	official_doc	primary	D2	w2g18-b039	supplemented	联网补证：构建路径 /usr/src/sys/NS64（2026-12-29 008-18 w2g18-b039）
+V71.5.5.2	corpus_gap	10322	CL-RM-494323	official_doc	primary	D2	w2g18-b039	supplemented	联网补证：MPX 数据表功能命名（2026-12-29 008-18 w2g18-b039）
+V71.5.5.2	corpus_gap	10322	CL-RM-494346	official_doc	primary	D2	w2g18-b039	supplemented	联网补证：BLX 数据表功能命名（2026-12-29 008-18 w2g18-b039）
+V71.5.5.3	corpus_gap	10390	CL-RM-494482	official_doc	primary	D2	w2g18-b039	supplemented	联网补证：更名于 12.0 发布点（2026-12-29 008-18 w2g18-b039）
+V71.5.5.3	corpus_gap	10390	CL-RM-494221	official_doc	primary	D2	w2g18-b039	supplemented	联网补证：更名细节（CORE/Enterprise）（2026-12-29 008-18 w2g18-b039）
+V71.5.5.3	corpus_gap	10390	CL-RM-494349	official_doc	primary	D2	w2g18-b039	supplemented	联网补证：操作系统作为基础设施（2026-12-29 008-18 w2g18-b039）
+V71.5.5.3	corpus_gap	10322	CL-RM-494323	official_doc	primary	D2	w2g18-b039	supplemented	联网补证：数据表无系统名（2026-12-29 008-18 w2g18-b039）
+V71.5.5.3	corpus_gap	10416	CL-RM-494347	official_doc	primary	D2	w2g18-b039	supplemented	联网补证：工程演讲仍在讲 FreeBSD（2026-12-29 008-18 w2g18-b039）
+V71.5.5.4	corpus_gap	10477	CL-RM-494685	talk_interview	primary	D2	w2g18-b039	supplemented	联网补证：OCA 软件栈由 Netflix 团队维护（2026-12-29 008-18 w2g18-b039）
+V71.5.5.4	corpus_gap	10477	CL-RM-494967	talk_interview	primary	D2	w2g18-b039	supplemented	联网补证：团队成员多为 FreeBSD 提交者/贡献者（2026-12-29 008-18 w2g18-b039）
+V71.5.5.4	corpus_gap	10479	CL-RM-494824	official_doc	primary	D2	w2g18-b039	supplemented	联网补证：CDN 团队与社区协作（KTLS）（2026-12-29 008-18 w2g18-b039）
+V71.5.5.4	corpus_gap	10408	CL-RM-494670	official_doc	primary	D1	w2g18-b039	supplemented	联网补证：发布工程：排期由发布工程团队定（2026-12-29 008-18 w2g18-b039）
+V71.5.5.4	corpus_gap	10408	CL-RM-494311	official_doc	primary	D2	w2g18-b039	supplemented	联网补证：发布后两周审批权移交安全官（2026-12-29 008-18 w2g18-b039）
+V71.5.5.4	corpus_gap	10408	CL-RM-494313	official_doc	primary	D2	w2g18-b039	supplemented	联网补证：冻结期提交须发布工程团队批准（2026-12-29 008-18 w2g18-b039）
+V71.5.5.5	corpus_gap	10322	CL-RM-494323	official_doc	primary	D2	w2g18-b039	supplemented	联网补证：数据表无系统名（隐名）（2026-12-29 008-18 w2g18-b039）
+V71.5.5.5	corpus_gap	10416	CL-RM-494347	official_doc	primary	D2	w2g18-b039	supplemented	联网补证：演讲摘要（显名）（2026-12-29 008-18 w2g18-b039）
+V71.5.5.5	corpus_gap	10344	CL-RM-494291	official_doc	primary	D2	w2g18-b039	supplemented	联网补证：通知标题 FreeBSD-based Products（2026-12-29 008-18 w2g18-b039）
+V71.5.5.5	corpus_gap	10390	CL-RM-494482	official_doc	primary	D2	w2g18-b039	supplemented	联网补证：品牌更名（换名）（2026-12-29 008-18 w2g18-b039）
+V71.5.5.5	corpus_gap	2538	CL-RM-494806	official_doc	primary	D1	w2g18-b039	supplemented	联网补证：4.4BSD-Encumbered 命名（后缀标许可状态）（2026-12-29 008-18 w2g18-b039）
+V71.5.5.5	corpus_gap	1571	CL-RM-494807	official_doc		D1	w2g18-b039	supplemented	联网补证：4.4 BSD(Lite) 命名（同系列三写法）（2026-12-29 008-18 w2g18-b039）

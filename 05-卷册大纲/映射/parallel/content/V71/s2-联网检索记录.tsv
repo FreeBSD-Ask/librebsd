@@ -37,3 +37,8 @@ V71.5.4.2	源码包的交付形式	OpenBSD AnonCVS tarballs；NetBSD Guide downl
 V71.5.4.3	产品文档中的组件章节	NetApp legal notices notice files；Citrix third party notices；ONTAP notice report	docs.netapp.com；citrix.com；library.netapp.com	库内原件核对（前批已联网核过）	各件原文前批联网核过并录入 claims（quote_verify 全过）；本批复用同一批原文。	2026-12-29
 V71.5.4.4	公告与文档的相互印证	NetScaler uname -a FreeBSD 11.4-NETSCALER-13.1；Notices As-Is	support.citrix.com；citrix.com；library.netapp.com	库内原件核对（前批已联网核过）	支持文档 uname 示例与通知 As-Is 声明原文已在库内 claims；本批未新增外部检索。	2026-12-29
 V71.5.4.5	披露材料的检索入口	NetScaler kernel identifier 11.4-NETSCALER-13.1；NetApp KB Legal notices	support.citrix.com；kb.netapp.com；docs.netapp.com	库内原件核对（前批已联网核过）	五入口所据原件均在库内 claims，quote_verify 全过；本批未新增外部检索。	2026-12-29
+V71.5.5.1	系统身份向组件身份的转换	TrueNAS Multi-OS operating system infrastructure；NetScaler Data Sheet MPX BLX	truenas.com/blog；citrix.com	库内原件核对（前批已联网核过）	iXsystems 博客、NetScaler 数据表与 FreeBSD Summit 演讲摘要原文已在库内 claims；本批未新增外部检索。	2026-12-29
+V71.5.5.2	设备内部组件的命名习惯	uname FreeBSD 11.4-NETSCALER-13.1；Citrix CTX49 check FreeBSD version NetScaler	support.citrix.com	库内原件核对（前批已联网核过）	支持文章 uname 示例与构建路径原文已在库内 claims；数据表原文同取库内。	2026-12-29
+V71.5.5.3	系统叙事退场的时点	TrueNAS 12.0 FreeNAS rename TrueNAS CORE；NetScaler data sheet no operating system	truenas.com/blog；citrix.com	库内原件核对（前批已联网核过）	更名博客与数据表原文取库内 claims；本批未新增外部检索。	2026-12-29
+V71.5.5.4	组件化的组织后果	Netflix OCA team FreeBSD committers；FreeBSD Release Engineering approval security officer	docs.freebsd.org/en/articles/releng；freebsdfoundation.org	库内原件核对（前批已联网核过）	Netflix 演讲、基金会案例与发布工程文档原文取库内 claims。	2026-12-29
+V71.5.5.5	身份转换的史料表现	4.4BSD-Encumbered 4.4BSD-Lite naming；Citrix Third Party Notices title FreeBSD-based	citrix.com；库内判决与备忘录	库内原件核对（前批已联网核过）	4.4BSD 命名两件（L5）与通知标题取库内 claims；本批未新增外部检索。	2026-12-29
