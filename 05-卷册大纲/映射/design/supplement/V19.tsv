@@ -206,3 +206,15 @@ V19.4.4.5	corpus_gap	3859	CL-RM-504242	academic_work	secondary_authoritative	D1	
 V19.4.4.5	corpus_gap	3859	CL-RM-504243	academic_work	secondary_authoritative	D1	supp-V19-b020	supplemented	ref3859#32：USL 起诉状称 BSDI 律师表示已停止含 UNIX 商标的电话号码广告，但 BSDI 未停止使用该号码
 V19.4.4.6	corpus_gap	3778	CL-RM-504244	academic_work	secondary_authoritative	D1	supp-V19-b020	supplemented	ref3778#76：McKusick 回顾称 BSDI 广告请有兴趣的读者拨打 1-800-ITS-Unix
 V19.4.4.6	corpus_gap	3859	CL-RM-504245	academic_work	secondary_authoritative	D1	supp-V19-b020	supplemented	ref3859#29：USL 起诉状称 BSDI 已将 ITS-UNIX 电话号码列入广告与促销材料
+V19.4.1.1	corpus_gap	11368	CL-RM-504572	official_doc	primary	D1	supp-V19-b021	supplemented	ref11368#url：Bell Labs 官方史称 1970 年代为贝尔系统内部使用 UNIX 而设的 USG 于 1989 年重组为 USO
+V19.4.1.1	corpus_gap	11377	CL-RM-504573	reference_book	secondary_authoritative	D1	supp-V19-b021	supplemented	ref11377#url：IT History Society 条目称 USL 最初于 1989 年设于贝尔实验室，1990 年与 USO 合并
+V19.4.1.2	corpus_gap	11368	CL-RM-504574	official_doc	primary	D1	supp-V19-b021	supplemented	ref11368#url：Bell Labs 官方史称 1984 年 AT&T 剥离本地电话公司并设独立子公司 AT&T Computer Systems
+V19.4.1.2	corpus_gap	11368	CL-RM-504575	official_doc	primary	D1	supp-V19-b021	supplemented	ref11368#url：Bell Labs 官方史称 AT&T Computer Systems 的软件旗舰为运行于 3B 系列的 System 5
+V19.4.1.3	corpus_gap	5441	CL-RM-504576	official_doc	primary	D1	supp-V19-b021	supplemented	ref5441#0：AT&T 1984-02-24 价目表载 System V Release 2.0 源码许可商业价 43,000 美元、教育价 800 美元
+V19.4.1.3	corpus_gap	5441	CL-RM-504577	official_doc	primary	D1	supp-V19-b021	supplemented	ref5441#0：同一价目表载每追加处理器 16,000 美元（教育价 400 美元）
+V19.4.1.4	corpus_gap	108088	CL-RM-504582	mailing_list	primary	D1	supp-V19-b021	supplemented	usenet 108088：1988-05-17 七家主要计算机公司宣布成立国际基金会（OSF）新闻稿转录
+V19.4.1.4	corpus_gap	109271	CL-RM-504583	mailing_list	primary	D1	supp-V19-b021	supplemented	usenet 109271：1988-07-29 Doug Gwyn 称格林法官启动分拆后 AT&T 得以进入计算机与软件业务
+V19.4.1.5	corpus_gap	10484	CL-RM-504578	academic_work	secondary_authoritative	D1	supp-V19-b021	supplemented	ref10484#url：FJC 称 United States v. AT&T 于 1982-08-24 撤诉，本地运营公司剥离于 1984-01-01 实施
+V19.4.1.5	corpus_gap	10484	CL-RM-504579	academic_work	secondary_authoritative	D1	supp-V19-b021	supplemented	ref10484#url：FJC 称各方于 1982 年 1 月达成协议，剥离本地运营公司并修改 1956 年同意令
+V19.4.1.6	corpus_gap	11368	CL-RM-504580	official_doc	primary	D1	supp-V19-b021	supplemented	ref11368#url：Bell Labs 官方史称 USO 自行发行若干 UNIX 版本，1990 年并入 USL，USL 成为 AT&T 子公司
+V19.4.1.6	corpus_gap	10484	CL-RM-504581	academic_work	secondary_authoritative	D1	supp-V19-b021	supplemented	ref10484#url：FJC 称解除该禁令对 AT&T 至关重要，它无法与 Xerox、IBM 竞争
