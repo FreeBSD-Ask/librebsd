@@ -65,3 +65,7 @@ V38.1.1.6	corpus_gap	1579	CL-RM-496632	academic_work	secondary_authoritative	D1	
 V38.3.1.1	corpus_gap	11157	CL-RM-498095	interview	primary	D1	w2g17-v38-b058	supplemented	ref11157#url D1（Dillon 访谈自述：3.x 到 4.x 的 VM 系统修复以其为主要推动者，缓冲缓存亦然）
 V38.3.1.2	corpus_gap	11157	CL-RM-497987	interview	primary	D1	w2g17-v38-b058	supplemented	ref11157#url D1（Dillon 2003 年 10 月称，DragonFly 内核模型各 CPU 隔离运行、不使用互斥锁）
 V38.1.5.1	corpus_gap	1544	CL-4-001	academic_work	secondary_authoritative	D1	w2g17-v38-b059	supplemented	ref1544#10449 D1（Jolitz 夫妇 1991 年论文自述 386BSD 项目缘起与分工）
+V38.1.6.4	corpus_gap	156323	CL-RM-027436	usenet_mail	primary	ROW_MINE	w2g17-v38-b060	supplemented	扩写块：usenet_mail.messages.156323（L3 1994-11-17 Kenneth Stailey 荐书）
+V38.1.6.4	corpus_gap	2555918	CL-RM-334098	freebsd-hackers	primary	ROW_MINE	w2g17-v38-b060	supplemented	扩写块：freebsd-hackers.messages.2555918（L3 1995-10-19 Michael Smith 评书）
+V38.1.6.4	corpus_gap	2596643	CL-RM-403452	freebsd-hackers	primary	ROW_MINE	w2g17-v38-b060	supplemented	扩写块：freebsd-hackers.messages.2596643（L3 1997-11-05 Chuck Robey 荐书）
+V38.1.6.4	corpus_gap	2349007	CL-RM-347914	freebsd-questions	primary	ROW_MINE	w2g17-v38-b060	supplemented	扩写块：freebsd-questions.messages.2349007（L3 2008-07-23 James Tanis 辨析两本书）
