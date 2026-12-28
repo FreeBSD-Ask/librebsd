@@ -346,3 +346,13 @@ V37.10.3.3	corpus_gap	4437	CL-RM-504352	magazine-article	primary	D1	w2g14-b218a	
 V37.10.3.4	corpus_gap	10339	CL-RM-504355	official_doc	primary	D1	w2g14-b218a	supplemented	ref10339#92 FreeBSD 7.0-RELEASE Release Notes
 V37.10.3.5	corpus_gap	11498	CL-RM-504358	official_doc	primary	D1	w2g14-b218a	supplemented	ref11498#0 FreeBSD 11.0-RELEASE Release Notes
 V37.10.5.5	corpus_gap	10189	CL-RM-504360	official_doc	primary	D1	w2g14-b218a	supplemented	ref10189#0 FreeBSD Status Report Second Quarter 2026
+V37.10.7.1	corpus_gap	1875	CL-RM-504418	magazine-article	primary	D1	w2g14-b218b	supplemented	ref1875#121 Early FreeBSD Ports / CHERI（FreeBSD Journal, May/June 2023）
+V37.10.7.2	corpus_gap	696	CL-RM-504421	talk_interview	primary	D1	w2g14-b218b	supplemented	ref696#66 Embedded FreeBSD on a five-core RISC-V processor using LLVM
+V37.10.7.3	corpus_gap	696	CL-RM-504424	talk_interview	primary	D1	w2g14-b218b	supplemented	ref696#157 Embedded FreeBSD on a five-core RISC-V processor using LLVM
+V37.10.7.4	corpus_gap	696	CL-RM-504427	talk_interview	primary	D1	w2g14-b218b	supplemented	ref696#118 Embedded FreeBSD on a five-core RISC-V processor using LLVM
+V37.10.7.5	corpus_gap	696	CL-RM-504430	talk_interview	primary	D1	w2g14-b218b	supplemented	ref696#196 Embedded FreeBSD on a five-core RISC-V processor using LLVM
+V37.10.9.5	corpus_gap	1797	CL-RM-504433	magazine-article	primary	D1	w2g14-b218b	supplemented	ref1797#88 FreeBSD Journal, September-October 2017（FreeBSD vs. Linux）
+V37.10.10.1	corpus_gap	11266	CL-RM-504436	official_doc	primary	D1	w2g14-b218b	supplemented	ref11266#109 FreeBSD 6.0-RELEASE Release Notes
+V37.10.10.2	corpus_gap	10129	CL-RM-504438	official_doc	primary	D1	w2g14-b218b	supplemented	ref10129#0 FreeBSD Quarterly Status Report（bhyve）
+V37.10.10.3	corpus_gap	753	CL-RM-504440	academic_work	primary	D1	w2g14-b218b	supplemented	ref753#117 Measuring Performance Overhead of Tracing with DTrace and eBPF
+V37.10.10.4	corpus_gap	10139	CL-RM-504443	web_archive	secondary	D1	w2g14-b218b	supplemented	ref10139#0 DragonFly BSD project ideas（pf 移植）
