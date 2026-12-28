@@ -339,3 +339,10 @@ V37.9.9.2	corpus_gap	205	CL-RM-504288	academic_work	primary	D1	w2g14-b217c	suppl
 V37.9.9.3	corpus_gap	260	CL-RM-504291	academic_work	secondary	D1	w2g14-b217c	supplemented	ref260#181 面向容器环境的 Linux 系统调用虚拟化
 V37.9.9.4	corpus_gap	60	CL-RM-504294	official_doc	primary	D1	w2g14-b217c	supplemented	ref60#4849 FreeBSD Handbook
 V37.9.9.5	corpus_gap	591	CL-RM-504296	talk_interview	primary	D1	w2g14-b217c	supplemented	ref591#196 The Realities of DTrace on FreeBSD
+V37.10.2.4	corpus_gap	1875	CL-RM-504344	magazine-article	primary	D1	w2g14-b218a	supplemented	ref1875#121 Early FreeBSD Ports（FreeBSD Journal, May/June 2023）
+V37.10.3.1	corpus_gap	10296	CL-RM-504347	official_doc	primary	D1	w2g14-b218a	supplemented	ref10296#2 FreeBSD 5.0-RELEASE Announcement
+V37.10.3.2	corpus_gap	1842	CL-RM-504350	magazine-article	primary	D1	w2g14-b218a	supplemented	ref1842#52 FreeBSD Journal, July/August 2023（访谈）
+V37.10.3.3	corpus_gap	4437	CL-RM-504352	magazine-article	primary	D1	w2g14-b218a	supplemented	ref4437#0 Clang in 10（FreeBSD Journal, January/February 2014）
+V37.10.3.4	corpus_gap	10339	CL-RM-504355	official_doc	primary	D1	w2g14-b218a	supplemented	ref10339#92 FreeBSD 7.0-RELEASE Release Notes
+V37.10.3.5	corpus_gap	11498	CL-RM-504358	official_doc	primary	D1	w2g14-b218a	supplemented	ref11498#0 FreeBSD 11.0-RELEASE Release Notes
+V37.10.5.5	corpus_gap	10189	CL-RM-504360	official_doc	primary	D1	w2g14-b218a	supplemented	ref10189#0 FreeBSD Status Report Second Quarter 2026
