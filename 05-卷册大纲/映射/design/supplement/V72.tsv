@@ -65,3 +65,19 @@ V72.1.9.4	corpus_gap	1571	CL-4-119	official_doc	secondary_authoritative	D1	w2g15
 V72.1.9.4	corpus_gap	1575	CL-RM-502711	academic_work	secondary_authoritative	D1	w2g15-fill-b010	supplemented	块锚 ref1575#29；和解结果
 V72.1.9.5	corpus_gap	1575	CL-RM-500328	academic_work	secondary_authoritative	D1	w2g15-fill-b010	supplemented	块锚 ref1575#470；Lite 条款
 V72.1.9.5	corpus_gap	10742	CL-RM-495705	web_archive	secondary_authoritative	D2	w2g15-fill-b010	supplemented	块锚 ref10742#url；旧版材料
+V72.2.1.1	corpus_gap	52	CL-RM-503515	academic_work	primary	D1	w2g15-b036	supplemented	商标权源于商业使用，注册仅为所有权证据。（ref52 blk615，2026-12-28 实取）
+V72.2.1.1	corpus_gap	52	CL-RM-503516	academic_work	primary	D1	w2g15-b036	supplemented	商标的保护范围系于其代表的商誉，取决于对消费者的影响。（ref52 blk619，2026-12-28 实取）
+V72.2.1.2	corpus_gap	52	CL-RM-503517	academic_work	primary	D1	w2g15-b037	supplemented	开源许可证授予著作权与部分专利，从不包含商标许可。（ref52 blk615，2026-12-28 实取）
+V72.2.1.2	corpus_gap	52	CL-RM-503518	academic_work	primary	D1	w2g15-b037	supplemented	商标法要求权利人持续行使质量控制，否则商标可能泛化失效。（ref52 blk619，2026-12-28 实取）
+V72.2.1.3	corpus_gap	3859	CL-RM-503519	academic_work	primary	D1	w2g15-b038	supplemented	USL 依联邦兰纳姆法与各州普通法起诉 BSDI 未经授权使用 UNIX 商标。（ref3859 blk10，2026-12-28 实取）
+V72.2.1.3	corpus_gap	52	CL-RM-503520	academic_work	primary	D1	w2g15-b038	supplemented	商标权源于商业中的使用。（ref52 blk615，2026-12-28 实取）
+V72.2.1.4	corpus_gap	52	CL-RM-503521	academic_work	primary	D1	w2g15-b039	supplemented	开源许可证不包含商标许可。（ref52 blk615，2026-12-28 实取）
+V72.2.1.4	corpus_gap	52	CL-RM-503522	academic_work	primary	D1	w2g15-b039	supplemented	BSD 许可限制被许可人以机构或贡献者名义为衍生产品背书。（ref52 blk627，2026-12-28 实取）
+V72.2.1.5	corpus_gap	52	CL-RM-503523	academic_work	primary	D1	w2g15-b040	supplemented	商标侵权分仿冒与反向仿冒，判断落点在消费者混淆。（ref52 blk619，2026-12-28 实取）
+V72.2.1.5	corpus_gap	52	CL-RM-503524	academic_work	primary	D1	w2g15-b040	supplemented	商业模式受商标保护，未必受著作权或专利保护。（ref52 blk637，2026-12-28 实取）
+V72.2.2.1	corpus_gap	1575	CL-RM-503525	academic_work	primary	D1	w2g15-b041	supplemented	1977 年 Joy 集成 Berkeley Software Distribution 并发起分发。（ref1575 blk4，2026-12-28 实取）
+V72.2.2.1	corpus_gap	1575	CL-RM-503526	academic_work	primary	D1	w2g15-b041	supplemented	4.1BSD 于 1981 年 6 月发布，版本号以 4.x 递增。（ref1575 blk10，2026-12-28 实取）
+V72.2.2.2	corpus_gap	52	CL-RM-503527	academic_work	primary	D1	w2g15-b042	supplemented	商标保护范围系于商誉与消费者识别。（ref52 blk619，2026-12-28 实取）
+V72.2.2.2	corpus_gap	52	CL-RM-503528	academic_work	primary	D1	w2g15-b042	supplemented	官方版本的存在与商标控制使商标成为许可管理工具。（ref52 blk637，2026-12-28 实取）
+V72.2.2.3	corpus_gap	52	CL-RM-503529	academic_work	primary	D1	w2g15-b043	supplemented	BSD 许可条款限制以机构或贡献者名义背书衍生产品。（ref52 blk627，2026-12-28 实取）
+V72.2.2.3	corpus_gap	1565	CL-RM-503530	academic_work	primary	D1	w2g15-b043	supplemented	386BSD 许可第 3、4 条要求广告注明组件并禁止以开发者或 386BSD 之名背书。（ref1565 blk417，2026-12-28 实取）
