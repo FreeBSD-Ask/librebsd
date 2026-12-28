@@ -51,7 +51,7 @@ jobs:
           path: theme
           # 固定到主题仓库 v1.1.0 的提交 SHA，不使用可移动的 main 分支：外部主题
           # 代码须与执行的渲染文件一一对应；升级时按 ADR-0030／zola/README.md 替换。
-          ref: f4c61a9604a96fd0ec7aeb55f46b57dd9229e1f1  # bumped to latest theme
+          ref: 47d1e58c49110a856b5863dd873d32e35d1d8769  # bumped to latest theme (2026-12-28 full audit round)
           fetch-depth: 1
           persist-credentials: false
 
