@@ -231,3 +231,13 @@ V41.2.4.4	corpus_gap	12711	CL-RM-505824	official_doc	primary	D2	w2g15-v41-b010	s
 V41.2.4.4	corpus_gap	12711	CL-RM-505825	official_doc	primary	D2	w2g15-v41-b010	supplemented	端序洁净测试。（ref12711 blk6，2026-12-29 实取）
 V41.2.4.5	corpus_gap	12711	CL-RM-505826	official_doc	primary	D2	w2g15-v41-b010	supplemented	用户配置。（ref12711 blk10，2026-12-29 实取）
 V41.2.4.5	corpus_gap	12711	CL-RM-505827	official_doc	primary	D2	w2g15-v41-b010	supplemented	测试工具。（ref12711 blk12，2026-12-29 实取）
+V41.5.2.5	corpus_gap	1993	CL-RM-505875	academic_work	primary	D2	w2g15-v41-b011	supplemented	可移植性与代码质量。（ref1993 blk50，2026-12-29 实取）
+V41.5.2.5	corpus_gap	1993	CL-RM-505876	academic_work	primary	D2	w2g15-v41-b011	supplemented	支持的平台。（ref1993 blk50，2026-12-29 实取）
+V41.5.3.5	corpus_gap	1993	CL-RM-505877	academic_work	primary	D2	w2g15-v41-b011	supplemented	build.sh 构建发行版。（ref1993 blk441，2026-12-29 实取）
+V41.5.3.5	corpus_gap	1993	CL-RM-505878	academic_work	primary	D2	w2g15-v41-b011	supplemented	build.sh 的 update 语义。（ref1993 blk440，2026-12-29 实取）
+V41.6.4.2	corpus_gap	1993	CL-RM-505869	academic_work	primary	D2	w2g15-v41-b011	supplemented	RAIDframe 与 ccd(4)。（ref1993 blk182，2026-12-29 实取）
+V41.6.4.2	corpus_gap	1993	CL-RM-505870	academic_work	primary	D2	w2g15-v41-b011	supplemented	组件大小约束。（ref1993 blk189，2026-12-29 实取）
+V41.6.4.3	corpus_gap	1993	CL-RM-505871	academic_work	primary	D2	w2g15-v41-b011	supplemented	降级后的继续运行。（ref1993 blk186，2026-12-29 实取）
+V41.6.4.3	corpus_gap	1993	CL-RM-505872	academic_work	primary	D2	w2g15-v41-b011	supplemented	热备与重建。（ref1993 blk201，2026-12-29 实取）
+V41.6.4.4	corpus_gap	1993	CL-RM-505873	academic_work	primary	D2	w2g15-v41-b011	supplemented	RAID 级别的冗余与限度。（ref1993 blk183，2026-12-29 实取）
+V41.6.4.4	corpus_gap	1993	CL-RM-505874	academic_work	primary	D2	w2g15-v41-b011	supplemented	RAID-1 的适用。（ref1993 blk186，2026-12-29 实取）
