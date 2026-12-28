@@ -49,11 +49,11 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 41	2	2.3	2.3.3	工作站架构的维护层级下调	filled	
 41	2	2.3	2.3.4	发行矩阵中列为二级移植的 Alpha	filled	
 41	2	2.3	2.3.5	工作站移植留给后续架构的遗产台账	filled	
-41	2	2.4	2.4.1	以评估板为单位的 ARM 板级切分	skeleton	
-41	2	2.4	2.4.2	evbarm 的多变体内核组织	skeleton	
-41	2	2.4	2.4.3	固件与引导装载决定的可运行范围	skeleton	
-41	2	2.4	2.4.4	通用内核与板级支持的分化程度	skeleton	
-41	2	2.4	2.4.5	写入层级规则的 ARM 维护责任	skeleton	
+41	2	2.4	2.4.1	以评估板为单位的 ARM 板级切分	filled	
+41	2	2.4	2.4.2	evbarm 的多变体内核组织	filled	
+41	2	2.4	2.4.3	固件与引导装载决定的可运行范围	filled	
+41	2	2.4	2.4.4	通用内核与板级支持的分化程度	filled	
+41	2	2.4	2.4.5	写入层级规则的 ARM 维护责任	filled	
 41	2	2.5	2.5.1	64 位 ARM 需求推动的 AArch64 移植	skeleton	
 41	2	2.5	2.5.2	集中于网络与存储的服务器设备覆盖	filled	
 41	2	2.5	2.5.3	由架构差异划定的 ARM64 与 ARM 代码交集	skeleton	

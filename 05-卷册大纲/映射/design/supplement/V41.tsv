@@ -221,3 +221,13 @@ V41.5.5.2	corpus_gap	1993	CL-RM-505760	academic_work	primary	D2	w2g15-v41-b009	s
 V41.5.5.2	corpus_gap	1993	CL-RM-505761	academic_work	primary	D2	w2g15-v41-b009	supplemented	源码集与镜像分流。（ref1993 blk68，2026-12-29 实取）
 V41.5.5.3	corpus_gap	1993	CL-RM-505762	academic_work	primary	D2	w2g15-v41-b009	supplemented	镜像来自发行版构建。（ref1993 blk467，2026-12-29 实取）
 V41.5.5.3	corpus_gap	1993	CL-RM-505763	academic_work	primary	D2	w2g15-v41-b009	supplemented	build.sh 框架。（ref1993 blk434，2026-12-29 实取）
+V41.2.4.1	corpus_gap	12711	CL-RM-505818	official_doc	primary	D2	w2g15-v41-b010	supplemented	evb 的来历。（ref12711 blk1，2026-12-29 实取）
+V41.2.4.1	corpus_gap	12711	CL-RM-505819	official_doc	primary	D2	w2g15-v41-b010	supplemented	支持的板列表。（ref12711 blk8，2026-12-29 实取）
+V41.2.4.2	corpus_gap	12711	CL-RM-505820	official_doc	primary	D2	w2g15-v41-b010	supplemented	CPU 变体。（ref12711 blk4，2026-12-29 实取）
+V41.2.4.2	corpus_gap	12711	CL-RM-505821	official_doc	primary	D2	w2g15-v41-b010	supplemented	端序与位数变体。（ref12711 blk5，2026-12-29 实取）
+V41.2.4.3	corpus_gap	12711	CL-RM-505822	official_doc	primary	D2	w2g15-v41-b010	supplemented	板特定 U-Boot 镜像。（ref12711 blk7，2026-12-29 实取）
+V41.2.4.3	corpus_gap	12711	CL-RM-505823	official_doc	primary	D2	w2g15-v41-b010	supplemented	单一内核的引导。（ref12711 blk2，2026-12-29 实取）
+V41.2.4.4	corpus_gap	12711	CL-RM-505824	official_doc	primary	D2	w2g15-v41-b010	supplemented	通用内核。（ref12711 blk2，2026-12-29 实取）
+V41.2.4.4	corpus_gap	12711	CL-RM-505825	official_doc	primary	D2	w2g15-v41-b010	supplemented	端序洁净测试。（ref12711 blk6，2026-12-29 实取）
+V41.2.4.5	corpus_gap	12711	CL-RM-505826	official_doc	primary	D2	w2g15-v41-b010	supplemented	用户配置。（ref12711 blk10，2026-12-29 实取）
+V41.2.4.5	corpus_gap	12711	CL-RM-505827	official_doc	primary	D2	w2g15-v41-b010	supplemented	测试工具。（ref12711 blk12，2026-12-29 实取）
