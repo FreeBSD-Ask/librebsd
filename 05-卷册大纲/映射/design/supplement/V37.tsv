@@ -383,3 +383,22 @@ V37.11.5.3	corpus_gap	10129	CL-RM-504603	official_doc	primary	D1	w2g14-b219	supp
 V37.11.5.4	corpus_gap	61	CL-RM-504604	official_doc	primary	D1	w2g14-b219	supplemented	ref61#981 FreeBSD Porter's Handbook
 V37.11.5.5	corpus_gap	60	CL-RM-504605	official_doc	primary	D1	w2g14-b219	supplemented	ref60#4693 FreeBSD Handbook
 V37.11.6.2	corpus_gap	60	CL-RM-504606	official_doc	primary	D1	w2g14-b219	supplemented	ref60#4725 FreeBSD Handbook
+V37.11.6.3	corpus_gap	4123	CL-RM-504657	news	primary	D1	w2g14-b220	supplemented	ref4123#0 FreeBSD 14.0-RELEASE Announcement
+V37.11.6.4	corpus_gap	10408	CL-RM-504659	official_doc	primary	D1	w2g14-b220	supplemented	ref10408#8 FreeBSD Release Engineering
+V37.11.6.5	corpus_gap	4125	CL-RM-504661	official_doc	primary	D1	w2g14-b220	supplemented	ref4125#0 FreeBSD Committer's Guide
+V37.11.7.1	corpus_gap	61	CL-RM-504663	official_doc	primary	D1	w2g14-b220	supplemented	ref61#65 FreeBSD Porter's Handbook
+V37.11.7.3	corpus_gap	741	CL-RM-504665	talk_interview	primary	D1	w2g14-b220	supplemented	ref741#5 Portmgr — Behind the Scenes
+V37.11.7.4	corpus_gap	741	CL-RM-504667	talk_interview	primary	D1	w2g14-b220	supplemented	ref741#11 Portmgr — Behind the Scenes
+V37.11.7.5	corpus_gap	61	CL-RM-504669	official_doc	primary	D1	w2g14-b220	supplemented	ref61#589 FreeBSD Porter's Handbook
+V37.11.8.2	corpus_gap	4125	CL-RM-504671	official_doc	primary	D1	w2g14-b220	supplemented	ref4125#0 FreeBSD Committer's Guide
+V37.11.8.3	corpus_gap	4125	CL-RM-504673	official_doc	primary	D1	w2g14-b220	supplemented	ref4125#0 FreeBSD Committer's Guide
+V37.11.8.4	corpus_gap	1794	CL-RM-504675	magazine-article	primary	D1	w2g14-b220	supplemented	ref1794#34 FreeBSD Journal, January/February 2017（翻译工具）
+V37.11.8.5	corpus_gap	60	CL-RM-504677	official_doc	primary	D1	w2g14-b220	supplemented	ref60#3 FreeBSD Handbook
+V37.11.9.1	corpus_gap	1553	CL-RM-504679	magazine-article	primary	D1	w2g14-b220	supplemented	ref1553#552 The Evolution of FreeBSD Governance
+V37.11.9.2	corpus_gap	1797	CL-RM-504681	magazine-article	primary	D1	w2g14-b220	supplemented	ref1797#68 FreeBSD Journal, September-October 2017（治理）
+V37.11.9.3	corpus_gap	1805	CL-RM-504683	magazine-article	primary	D1	w2g14-b220	supplemented	ref1805#13 FreeBSD Journal, January/February 2022
+V37.11.9.4	corpus_gap	531	CL-RM-504685	academic_work	secondary	D1	w2g14-b220	supplemented	ref531#5 The FreeBSD Project: A Replication Study of Open Source Development
+V37.11.9.5	corpus_gap	1786	CL-RM-504687	magazine-article	primary	D1	w2g14-b220	supplemented	ref1786#70 FreeBSD Journal, July/August 2014（Virtualization）
+V37.11.10.1	corpus_gap	4123	CL-RM-504689	news	primary	D1	w2g14-b220	supplemented	ref4123#0 FreeBSD 14.0-RELEASE Announcement
+V37.11.10.2	corpus_gap	10408	CL-RM-504691	official_doc	primary	D1	w2g14-b220	supplemented	ref10408#6 FreeBSD Release Engineering
+V37.11.10.4	corpus_gap	12667	CL-RM-504693	mailing_list	primary	D1	w2g14-b220	supplemented	ref12667#0 Update to the Release Engineering Team Roster（freebsd-announce，2023-11-18）
