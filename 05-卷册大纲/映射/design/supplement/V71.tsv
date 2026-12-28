@@ -242,3 +242,22 @@ V71.5.2.5	corpus_gap	10971	CL-RM-496742	official_doc	primary	D1	w2g18-b036	suppl
 V71.5.2.5	corpus_gap	10854	CL-RM-495995	official_doc	primary	D2	w2g18-b036	supplemented	联网补证：bionic regcomp.c：SPDX 标识＋原版权行实例（2026-12-29 008-18 w2g18-b036）
 V71.5.2.5	corpus_gap	10345	CL-RM-494034	official_doc	primary	D2	w2g18-b036	supplemented	联网补证：Citrix ADC 通知清单行体例（2026-12-29 008-18 w2g18-b036）
 V71.5.2.5	corpus_gap	10469	CL-RM-494650	official_doc	primary	D2	w2g18-b036	supplemented	联网补证：BSDI 发行说明固定致谢句式（2026-12-29 008-18 w2g18-b036）
+V71.5.3.2	corpus_gap	1578	CL-RM-503947	academic_work		D1	w2g18-b037	supplemented	联网补证：Stallman 论 copyleft：‘堵洞’——并入者须整体亦自由 copylefted（2026-12-29 008-18 w2g18-b037）
+V71.5.3.2	corpus_gap	2554	CL-RM-500909	academic_work	primary	D1	w2g18-b037	supplemented	联网补证：GPLv2 第 2 条 b 项（衍生作品整体同一许可）（2026-12-29 008-18 w2g18-b037）
+V71.5.3.2	corpus_gap	52	CL-RM-503946	academic_work		D1	w2g18-b037	supplemented	联网补证：Meeker：通知义务（copyright notice on distributions）（2026-12-29 008-18 w2g18-b037）
+V71.5.3.2	corpus_gap	11050	CL-RM-497451	official_doc	primary	D2	w2g18-b037	supplemented	联网补证：FreeBSD 两条款：分发义务随形态而分（2026-12-29 008-18 w2g18-b037）
+V71.5.3.3	corpus_gap	10672	CL-RM-500650	official_doc	primary	D2	w2g18-b037	supplemented	联网补证：OpenBSD 底系统仍含 GPL 组件名单（2026-12-29 008-18 w2g18-b037）
+V71.5.3.3	corpus_gap	1818	CL-RM-503301	academic_work		D1	w2g18-b037	supplemented	联网补证：FreeBSD Handbook：GPL/LGPL 附加约束更多（2026-12-29 008-18 w2g18-b037）
+V71.5.3.3	corpus_gap	12419	CL-RM-500888	official_doc	primary	D2	w2g18-b037	supplemented	联网补证：FreeBSD FAQ：因商用复杂性更偏好 BSD 许可（2026-12-29 008-18 w2g18-b037）
+V71.5.3.3	corpus_gap	12586	CL-RM-502652	official_doc	primary	D2	w2g18-b037	supplemented	联网补证：pkgsrc：许可标签与再分发限制分轨（2026-12-29 008-18 w2g18-b037）
+V71.5.3.4	corpus_gap	2008	CL-RM-505148	academic_work	primary	D1	w2g18-b037	supplemented	联网补证：USL v. BSDi 和解协议开篇（Civil No. 92-1667）（2026-12-29 008-18 w2g18-b037）
+V71.5.3.4	corpus_gap	1569	CL-RM-505339	academic_work		D1	w2g18-b037	supplemented	联网补证：1993-03-03 裁定：十一项救济请求（2026-12-29 008-18 w2g18-b037）
+V71.5.3.4	corpus_gap	1569	CL-RM-503166	academic_work		D1	w2g18-b037	supplemented	联网补证：裁定：原告未能证明商业秘密，举证责任在指控方（2026-12-29 008-18 w2g18-b037）
+V71.5.3.4	corpus_gap	52	CL-RM-504450	academic_work		D1	w2g18-b037	supplemented	联网补证：Meeker 评 2007-08-17 裁定：合同而非版权（2026-12-29 008-18 w2g18-b037）
+V71.5.3.4	corpus_gap	2434	CL-RM-504821	academic_work		D1	w2g18-b037	supplemented	联网补证：Jacobsen v. Katzer：Artistic License 条款为可执行版权条件（2026-12-29 008-18 w2g18-b037）
+V71.5.3.5	corpus_gap	10971	CL-RM-496742	official_doc	primary	D1	w2g18-b037	supplemented	联网补证：tcp_input.c 文件头 UCB 版权行（声明文本）（2026-12-29 008-18 w2g18-b037）
+V71.5.3.5	corpus_gap	10854	CL-RM-495995	official_doc	primary	D2	w2g18-b037	supplemented	联网补证：bionic regcomp.c：SPDX 标识＋原版权行（2026-12-29 008-18 w2g18-b037）
+V71.5.3.5	corpus_gap	10345	CL-RM-494034	official_doc	primary	D2	w2g18-b037	supplemented	联网补证：Citrix ADC 13.0 第三方通知（组件清单）（2026-12-29 008-18 w2g18-b037）
+V71.5.3.5	corpus_gap	10560	CL-RM-495069	official_doc	primary	D2	w2g18-b037	supplemented	联网补证：NetApp 版本通知报告（组件清单）（2026-12-29 008-18 w2g18-b037）
+V71.5.3.5	corpus_gap	11320	CL-RM-498777	official_doc	primary	D2	w2g18-b037	supplemented	联网补证：m0n0wall 仓库页（源码可得性）（2026-12-29 008-18 w2g18-b037）
+V71.5.3.5	corpus_gap	11528	CL-RM-502784	official_doc	secondary_authoritative	D1	w2g18-b037	supplemented	联网补证：Open Group FAQ：UNIX 商标与代码流分离；证据规则三则（2026-12-29 008-18 w2g18-b037）
