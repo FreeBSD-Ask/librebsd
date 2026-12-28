@@ -225,3 +225,26 @@ V37.5.3.4	corpus_gap	521	CL-RM-503480	academic_work	primary	D1	w2g14-b206	supple
 V37.5.3.5	corpus_gap	1628	CL-RM-503483	academic_work	primary	D1	w2g14-b206	supplemented	ref1628#1 Design and Implementation of the TrustedBSD MAC Framework
 V37.5.5.1	corpus_gap	10265	CL-RM-503487	official_doc	primary	D1	w2g14-b206	supplemented	ref10265#648 FreeBSD Handbook, Chapter 17: Jails and Containers
 V37.5.5.2	corpus_gap	2689	CL-RM-503492	academic_work	primary	D1	w2g14-b206	supplemented	ref2689#75 Jails: Confining the omnipotent root
+V37.5.5.3	corpus_gap	2689	CL-RM-503531	academic_work	primary	D1	w2g14-b207	supplemented	ref2689#25 Jails: Confining the omnipotent root
+V37.5.5.4	corpus_gap	1628	CL-RM-503534	academic_work	primary	D1	w2g14-b207	supplemented	ref1628#12 Design and Implementation of the TrustedBSD MAC Framework
+V37.5.6.1	corpus_gap	10350	CL-RM-503538	official_doc	primary	D1	w2g14-b207	supplemented	ref10350#12 geli(8) — FreeBSD System Manager's Manual
+V37.5.6.2	corpus_gap	10350	CL-RM-503541	official_doc	primary	D1	w2g14-b207	supplemented	ref10350#20 geli(8) — FreeBSD System Manager's Manual
+V37.5.6.3	corpus_gap	576	CL-RM-503544	academic_work	primary	D1	w2g14-b207	supplemented	ref576#1 Booting from Encrypted Disks on FreeBSD
+V37.5.6.4	corpus_gap	10350	CL-RM-503547	official_doc	primary	D1	w2g14-b207	supplemented	ref10350#14 geli(8) — FreeBSD System Manager's Manual
+V37.5.6.5	corpus_gap	10350	CL-RM-503550	official_doc	primary	D1	w2g14-b207	supplemented	ref10350#80 geli(8) — FreeBSD System Manager's Manual
+V37.5.7.1	corpus_gap	10885	CL-RM-503553	academic_work	primary	D1	w2g14-b207	supplemented	ref10885#4 An Introduction to CHERI
+V37.5.7.2	corpus_gap	10885	CL-RM-503556	academic_work	primary	D1	w2g14-b207	supplemented	ref10885#7 An Introduction to CHERI
+V37.5.7.3	corpus_gap	4158	CL-RM-503559	web_archive	primary	D1	w2g14-b207	supplemented	ref4158#0 Capability Hardware Enhanced RISC Instructions (CHERI)
+V37.5.9.4	corpus_gap	1085	CL-RM-503563	magazine-article	primary	D1	w2g14-b209	supplemented	ref1085#32 Seven-Ways-to-Increase-Security-in-a-New-FreeBSD-Installation
+V37.5.9.5	corpus_gap	10514	CL-RM-503567	official_doc	primary	D1	w2g14-b209	supplemented	ref10514#3 capsicum(4) — FreeBSD 内核接口手册页（Capsicum 能力与沙箱框架）
+V37.5.10.1	corpus_gap	10528	CL-RM-503571	official_doc	primary	D1	w2g14-b209	supplemented	ref10528#17 libcasper(3) — FreeBSD 库函数手册页（casper 应用能力库）
+V37.5.10.2	corpus_gap	10528	CL-RM-503575	official_doc	primary	D1	w2g14-b209	supplemented	ref10528#19 libcasper(3) — FreeBSD 库函数手册页（casper 应用能力库）
+V37.5.10.3	corpus_gap	11620	CL-RM-503579	web_archive	primary	D1	w2g14-b209	supplemented	ref11620#0 D24832: libcasper: Create a minimal cap_netdb service
+V37.5.10.4	corpus_gap	10528	CL-RM-503582	official_doc	primary	D1	w2g14-b209	supplemented	ref10528#27 libcasper(3) — FreeBSD 库函数手册页（casper 应用能力库）
+V37.5.10.5	corpus_gap	10528	CL-RM-503586	official_doc	primary	D1	w2g14-b209	supplemented	ref10528#32 libcasper(3) — FreeBSD 库函数手册页（casper 应用能力库）
+V37.5.11.1	corpus_gap	12684	CL-RM-503590	official_doc	primary	D1	w2g14-b209	supplemented	ref12684#0 [FreeBSD-Announce] FreeBSD 9.0-RELEASE Available
+V37.5.11.2	corpus_gap	11552	CL-RM-503593	official_doc	primary	D1	w2g14-b209	supplemented	ref11552#0 2013 FreeBSD 9.2R release notes
+V37.5.11.3	corpus_gap	11549	CL-RM-503597	official_doc	primary	D1	w2g14-b209	supplemented	ref11549#0 2011 FreeBSD 9.0R release notes
+V37.6.3.2	corpus_gap	11344	CL-RM-503626	official_doc	primary	D1	w2g14-b210	supplemented	ref11344#7 FreeBSD quarterly status report: January–March 2012（GNU-Free C++11 Stack）
+V37.6.3.4	corpus_gap	10569	CL-RM-503630	official_doc	primary	D1	w2g14-b210	supplemented	ref10569#106 build(7) — FreeBSD 杂类手册页（构建系统导引）
+V37.6.4.1	corpus_gap	10569	CL-RM-503634	official_doc	primary	D1	w2g14-b210	supplemented	ref10569#53 build(7) — FreeBSD 杂类手册页（构建系统导引）
