@@ -62,3 +62,8 @@ V71.5.9.2	规模计量口径	设备数 10-120TB；连接数 2.8M；代码行 186
 V71.5.9.3	不可考部分之推算限度	区间 10-120TB；设计 10-40Gbps；4BSD 150／4.1BSD 400；tens of thousands；250,000	openconnect.netflix.com；MCKUSICK Open Sources；USL v. BSDi；JOLITZ Interview	库内原件核对（前批已联网核过）	区间与约数原文均取库内 claims，本节不自设新数。	2026-12-29
 V71.5.9.4	规模叙述之不确定性标注	区间／口径／来源等级三标注；W3Techs updated daily；375 Gbit/s 约数；2,277,845 实测	w3techs.com；FreeBSD Foundation interview；运营者博客；MCKUSICK Open Sources	库内原件核对（前批已联网核过）	三种标注方式之例文原文均取库内 claims。	2026-12-29
 V71.5.9.5	计量结果之引用规范	引用须带口径与年份；92.2% 带日期；tens of thousands 带 1993 文书；250,000 带 2000 访谈	w3techs.com；USL v. BSDi；JOLITZ Interview；MCKUSICK Open Sources	库内原件核对（前批已联网核过）	引用规范之例文原文均取库内 claims。	2026-12-29
+V71.5.10.1	OCA 设备层的 BSD 成分	Open Connect 2011-2012 起步 FreeBSD 定制硬件；组件 FreeBSD current/nginx/BIRD；未用 ZFS；交付全部视频	youtube 0G5BolDEwvw/nHG8d14FWxY；freebsd-advocacy 829621；freebsd-fs 1193038；ref1875/ref1070	库内原件核对（演讲与文献库）	OCA 系统/网络栈/存储三层成分原文取库内 claims 与 ref fulltext。	2026-12-29
+V71.5.10.2	交付链中的回馈流向	BBR patch 上 Phabricator；ktls backport nf_ktls；hwpmc 回归修复；vanilla 9.0→current	freebsd-net 1492218；freebsd-transport 17880；freebsd-hackers 2540155；ref10479	库内原件核对（邮件与文献库）	回馈链四断面原文取库内 claims。	2026-12-29
+V71.5.10.3	设备层与上游的回馈比例	不成比例：定制量大回馈小；Gallatin 25 年；企业重功能 vs 志愿者轻活；不可缓存负载每秒 68 万页	ref1070/ref11422；freebsd-hackers 1316354；freebsd-net 1481651	库内原件核对（文献库与邮件）	回馈比例只能间接估计，原文取库内 claims。	2026-12-29
+V71.5.10.4	边缘节点的运维分工	交付方（NOC 监控/配置下发/稳定周/安全公告）与运营商（物理/供电/链路）分工；免费给 ISP	cu 5291/5468；freebsd-security 2500610；ref11075	库内原件核对（邮件与文献库）	运维分工链原文取库内 claims。	2026-12-29
+V71.5.10.5	交付链证据的核对顺序	官方说明→工程报告→邮件三步；整链 BSD vs CDN BSD/云 Linux；55 Gbit/s TCP 回归	ref1875/ref11075/ref11422；youtube D53T1Ejig1Q；freebsd-net 1483162	库内原件核对（文献库/演讲/邮件）	三步核对顺序原文取库内 claims。	2026-12-29
