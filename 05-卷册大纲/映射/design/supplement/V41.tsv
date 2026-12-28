@@ -241,3 +241,13 @@ V41.6.4.3	corpus_gap	1993	CL-RM-505871	academic_work	primary	D2	w2g15-v41-b011	s
 V41.6.4.3	corpus_gap	1993	CL-RM-505872	academic_work	primary	D2	w2g15-v41-b011	supplemented	热备与重建。（ref1993 blk201，2026-12-29 实取）
 V41.6.4.4	corpus_gap	1993	CL-RM-505873	academic_work	primary	D2	w2g15-v41-b011	supplemented	RAID 级别的冗余与限度。（ref1993 blk183，2026-12-29 实取）
 V41.6.4.4	corpus_gap	1993	CL-RM-505874	academic_work	primary	D2	w2g15-v41-b011	supplemented	RAID-1 的适用。（ref1993 blk186，2026-12-29 实取）
+V41.10.1.1	corpus_gap	12751	CL-RM-505897	official_doc	primary	D2	w2g15-v41-b012	supplemented	Xen 的定位。（ref12751 blk0，2026-12-29 实取）
+V41.10.1.1	corpus_gap	74	CL-RM-505898	academic_work	primary	D2	w2g15-v41-b012	supplemented	授权表条目。（ref74 blk151，2026-12-29 实取）
+V41.10.1.2	corpus_gap	74	CL-RM-505899	academic_work	primary	D2	w2g15-v41-b012	supplemented	XenStore 的后端／前端字段。（ref74 blk79，2026-12-29 实取）
+V41.10.1.2	corpus_gap	74	CL-RM-505900	academic_work	primary	D2	w2g15-v41-b012	supplemented	授权表与环。（ref74 blk85，2026-12-29 实取）
+V41.10.1.3	corpus_gap	74	CL-RM-505901	academic_work	primary	D2	w2g15-v41-b012	supplemented	PV 与 HVM 的驱动分工。（ref74 blk45，2026-12-29 实取）
+V41.10.1.3	corpus_gap	74	CL-RM-505902	academic_work	primary	D2	w2g15-v41-b012	supplemented	共享环。（ref74 blk69，2026-12-29 实取）
+V41.10.1.4	corpus_gap	12751	CL-RM-505903	official_doc	primary	D2	w2g15-v41-b012	supplemented	来历。（ref12751 blk0，2026-12-29 实取）
+V41.10.1.4	corpus_gap	12751	CL-RM-505904	official_doc	primary	D2	w2g15-v41-b012	supplemented	Xen 的定位（同 10.1.1）。（ref12751 blk0，2026-12-29 实取）
+V41.10.1.5	corpus_gap	12751	CL-RM-505905	official_doc	primary	D2	w2g15-v41-b012	supplemented	适配性质。（ref12751 blk0，2026-12-29 实取）
+V41.10.1.5	corpus_gap	74	CL-RM-505906	academic_work	primary	D2	w2g15-v41-b012	supplemented	驱动实现。（ref74 blk1，2026-12-29 实取）
