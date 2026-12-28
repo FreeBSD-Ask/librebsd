@@ -195,3 +195,33 @@ V37.6.6.3	corpus_gap	4125	CL-RM-503300	official_doc	primary	D1	w2g14-b211	supple
 V37.6.6.5	corpus_gap	12656	CL-RM-503306	web_archive	primary	D1	w2g14-b211	supplemented	ref12656#0 Towards a more contrib'ified system（freebsd-current，1998-10-22）
 V37.6.7.2	corpus_gap	12660	CL-RM-503310	web_archive	primary	D1	w2g14-b211	supplemented	ref12660#0 2nd Notice: 4 days to code freeze in RELENG_2_2 branch.（freebsd-stable，1997-09-26）
 V37.6.7.3	corpus_gap	12657	CL-RM-503318	web_archive	primary	D1	w2g14-b211	supplemented	ref12657#0 Minutes of the Thursday, April 13th core team meeting in Berkeley（freebsd-hackers，1995-04-19）
+V37.4.2.4	corpus_gap	1168	CL-RM-503352	academic_work	primary	D1	w2g14-b203	supplemented	ref1168#0 Locking in the Multithreaded FreeBSD Kernel
+V37.4.3.3	corpus_gap	1168	CL-RM-503356	academic_work	primary	D1	w2g14-b203	supplemented	ref1168#0 Locking in the Multithreaded FreeBSD Kernel
+V37.4.5.4	corpus_gap	10486	CL-RM-503360	official_doc	primary	D1	w2g14-b203	supplemented	ref10486#28 locking(9) — FreeBSD 内核开发者手册页（内核同步原语）
+V37.4.7.1	corpus_gap	569	CL-RM-503364	talk_interview	primary	D1	w2g14-b203	supplemented	ref569#4 FreeBSD and NUMA
+V37.4.7.5	corpus_gap	532	CL-RM-503367	talk_interview	primary	D1	w2g14-b203	supplemented	ref532#41 Introduction to Multithreading and Multiprocessing in the FreeBSD SMPng Network Stack
+V37.4.9.1	corpus_gap	12668	CL-RM-503370	web_archive	primary	D1	w2g14-b203	supplemented	ref12668#0 3.0-RELEASE is now available from ftp://ftp.freebsd.org/pub/FreeBSD（freebsd-announce，1998-10-17）
+V37.4.9.2	corpus_gap	12671	CL-RM-503374	web_archive	primary	D1	w2g14-b203	supplemented	ref12671#0 SMP infoletter #1（freebsd-smp，1999-10-27）
+V37.4.9.3	corpus_gap	12672	CL-RM-503379	web_archive	primary	D1	w2g14-b203	supplemented	ref12672#0 Neptune SMP chipsets work..（freebsd-smp，1998-02-07）
+V37.4.9.4	corpus_gap	501	CL-RM-503382	academic_work	primary	D1	w2g14-b203	supplemented	ref501#11 Improving the FreeBSD SMP implementation
+V37.4.9.5	corpus_gap	12675	CL-RM-503387	web_archive	primary	D1	w2g14-b203	supplemented	ref12675#0 HEADS UP: 3.0 enters BETA status in 12 days!（freebsd-current，1998-09-04）
+V37.4.10.1	corpus_gap	4083	CL-RM-503392	official_doc	primary	D1	w2g14-b204	supplemented	ref4083#0 FreeBSD 5.0-RELEASE Announcement
+V37.4.10.2	corpus_gap	12658	CL-RM-503396	web_archive	primary	D1	w2g14-b204	supplemented	ref12658#0 HEADS UP: Be nice to -CURRENT ( "1 week Feature Slush" )
+V37.4.10.3	corpus_gap	501	CL-RM-503402	academic_work	primary	D1	w2g14-b204	supplemented	ref501#17 Improving the FreeBSD SMP implementation
+V37.4.10.4	corpus_gap	3775	CL-RM-503407	academic_work	primary	D1	w2g14-b204	supplemented	ref3775#0 How the FreeBSD Project Works
+V37.4.10.5	corpus_gap	503	CL-RM-503413	academic_work	primary	D1	w2g14-b204	supplemented	ref503#17 Locking in the Multithreaded FreeBSD Kernel
+V37.4.11.3	corpus_gap	12680	CL-RM-503418	web_archive	primary	D1	w2g14-b204	supplemented	ref12680#0 Re: Common Access Method && SCSI drivers
+V37.4.11.4	corpus_gap	10276	CL-RM-503424	official_doc	primary	D1	w2g14-b204	supplemented	ref10276#33 cam(4) — FreeBSD Kernel Interfaces Manual
+V37.4.11.5	corpus_gap	3781	CL-RM-503430	reference_book	primary	D1	w2g14-b204	supplemented	ref3781#0 The Design and Implementation of the FreeBSD Operating System (Second Edition)
+V37.4.12.1	corpus_gap	12679	CL-RM-503436	web_archive	primary	D1	w2g14-b204	supplemented	ref12679#0 Re: Current SMP status
+V37.4.12.2	corpus_gap	503	CL-RM-503441	academic_work	primary	D1	w2g14-b204	supplemented	ref503#17 Locking in the Multithreaded FreeBSD Kernel
+V37.5.1.1	corpus_gap	3781	CL-RM-503460	reference_book	primary	D1	w2g14-b206	supplemented	ref3781#0 The Design and Implementation of the FreeBSD Operating System (Second Edition)
+V37.5.1.2	corpus_gap	3781	CL-RM-503463	reference_book	primary	D1	w2g14-b206	supplemented	ref3781#0 The Design and Implementation of the FreeBSD Operating System (Second Edition)
+V37.5.1.5	corpus_gap	201	CL-RM-503466	academic_work	secondary_authoritative	D1	w2g14-b206	supplemented	ref201#1 FreeBSD Mandatory Access Control Usage for Implementing Enterprise Security Policies
+V37.5.3.1	corpus_gap	59	CL-RM-503469	official_doc	primary	D1	w2g14-b206	supplemented	ref59#194 FreeBSD Architecture Handbook, Chapter 6: The TrustedBSD MAC Framework
+V37.5.3.2	corpus_gap	521	CL-RM-503472	academic_work	primary	D1	w2g14-b206	supplemented	ref521#5 The TrustedBSD MAC Framework: Extensible Kernel Access Control for FreeBSD 5.0
+V37.5.3.3	corpus_gap	59	CL-RM-503476	official_doc	primary	D1	w2g14-b206	supplemented	ref59#194 FreeBSD Architecture Handbook, Chapter 6: The TrustedBSD MAC Framework
+V37.5.3.4	corpus_gap	521	CL-RM-503480	academic_work	primary	D1	w2g14-b206	supplemented	ref521#11 The TrustedBSD MAC Framework: Extensible Kernel Access Control for FreeBSD 5.0
+V37.5.3.5	corpus_gap	1628	CL-RM-503483	academic_work	primary	D1	w2g14-b206	supplemented	ref1628#1 Design and Implementation of the TrustedBSD MAC Framework
+V37.5.5.1	corpus_gap	10265	CL-RM-503487	official_doc	primary	D1	w2g14-b206	supplemented	ref10265#648 FreeBSD Handbook, Chapter 17: Jails and Containers
+V37.5.5.2	corpus_gap	2689	CL-RM-503492	academic_work	primary	D1	w2g14-b206	supplemented	ref2689#75 Jails: Confining the omnipotent root
