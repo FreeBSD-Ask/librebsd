@@ -52,3 +52,9 @@ V13.1.9.3	corpus_gap	810	CL-RM-504030	academic_work	primary	D1	supp-V13-b046	sup
 V13.1.9.4	corpus_gap	1575	CL-RM-504032	academic_work	primary	D1	supp-V13-b047	supplemented	块锚 ref1575#15（4.2BSD 站点许可）；另证 usenet 88964／86818／87501（间接证据三例）
 V13.1.9.5	corpus_gap	1575	CL-RM-504034	academic_work	primary	D1	supp-V13-b048	supplemented	块锚 ref1575#11（合同目标）；另证 usenet 87134／86255（动机两型与求助帖）
 V13.1.9.6	corpus_gap	88964	CL-RM-504035	mailing_list	primary	D1	supp-V13-b049	supplemented	usenet 88964／86134／87501／86255 逐字取证（史料限制三形态）
+V13.1.10.1	corpus_gap	1575	CL-RM-504184	academic_work	primary	D1	supp-V13-b050	supplemented	块锚 ref1575#13（4.1a 网络试验定位与本地发行）；另证 usenet 87546／88093（无官方发行；兼容板丢字符）
+V13.1.10.2	corpus_gap	1575	CL-RM-504186	academic_work	primary	D1	supp-V13-b051	supplemented	块锚 ref1575#13／#14（4.1b 新文件系统并入与转储要求）
+V13.1.10.3	corpus_gap	1575	CL-RM-504187	academic_work	primary	D1	supp-V13-b052	supplemented	块锚 ref1575#15（4.1c 分发与厂商移植底本）；另证 usenet 87819／87687（csh 与 rmail 缺陷）
+V13.1.10.4	corpus_gap	1575	CL-RM-504189	academic_work	primary	D1	supp-V13-b053	supplemented	块锚 ref1575#13／#14／#15（交付序列四时点）；另证 usenet 1131／1098（setgid 行为与 longjmp 缺陷）
+V13.1.10.5	corpus_gap	1131	CL-RM-504191	mailing_list	primary	D1	supp-V13-b054	supplemented	usenet 1131／87546／87819／1098 逐字取证（中间版本零散帖与层级差）
+V13.1.10.6	corpus_gap	1575	CL-RM-504192	academic_work	primary	D1	supp-V13-b055	supplemented	块锚 ref1575#13／#14／#15（三条去向线）；另证 usenet 87687（4.1c rmail 采用痕迹）
