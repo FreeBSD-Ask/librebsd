@@ -75,3 +75,5 @@ V38.3.5.3	corpus_gap	533	CL-5-101	academic_work	secondary_authoritative	D1	w2g17
 V38.3.5.4	corpus_gap	533	CL-5-101	academic_work	secondary_authoritative	D1	w2g17-v38-b064	supplemented	ref533#1 D1（jemalloc 的前任是 Kamp 1998 年实现的 phkmalloc，设计于多处理器系统尚少的年代）
 V38.3.5.5	corpus_gap	533	CL-5-100	academic_work	secondary_authoritative	D1	w2g17-v38-b064	supplemented	ref533#28 D1（jemalloc 源码属 FreeBSD libc、论文在 BSDCan 2006 发表（双载体））
 V38.3.5.6	corpus_gap	4085	CL-10-057	web	primary	D1	w2g17-v38-b064	supplemented	ref4085#0 D1（jemalloc 在 Facebook 的改造与使用（2009））
+V38.3.4.1	corpus_gap	894	CL-7-008	academic_work	secondary_authoritative	D1	w2g17-v38-b065	supplemented	ref894#1 D1（TrustedBSD MAC Framework 由 Watson 等设计实现，为 FreeBSD 提供模块化访问控制扩展环境）
+V38.3.4.2	corpus_gap	206	CL-6-015	academic_work	secondary_authoritative	D1	w2g17-v38-b065	supplemented	ref206#1 D1（Capsicum 是 Watson 等提出的面向 UNIX 的实用 capability 框架）
