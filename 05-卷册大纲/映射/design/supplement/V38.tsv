@@ -71,3 +71,4 @@ V38.1.6.4	corpus_gap	2596643	CL-RM-403452	freebsd-hackers	primary	ROW_MINE	w2g17
 V38.1.6.4	corpus_gap	2349007	CL-RM-347914	freebsd-questions	primary	ROW_MINE	w2g17-v38-b060	supplemented	扩写块：freebsd-questions.messages.2349007（L3 2008-07-23 James Tanis 辨析两本书）
 V38.3.5.1	corpus_gap	533	CL-5-100	academic_work	secondary_authoritative	D1	w2g17-v38-b061	supplemented	ref533#1 D1（Evans 2006 jemalloc 论文：malloc(3) 成为多处理器系统的瓶颈）
 V38.3.5.2	corpus_gap	533	CL-5-102	academic_work	secondary_authoritative	D1	w2g17-v38-b062	supplemented	ref533#5 D1（jemalloc 多 arena 分配与 round-robin 线程分配）
+V38.3.5.3	corpus_gap	533	CL-5-101	academic_work	secondary_authoritative	D1	w2g17-v38-b063	supplemented	ref533#1 D1（jemalloc 的前任是 Kamp 1998 年实现的 phkmalloc）
