@@ -89,11 +89,11 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 49	3	3.6	3.6.3	快照与克隆的共享机制	filled	
 49	3	3.6	3.6.4	空间回收的延迟策略	filled	
 49	3	3.6	3.6.5	CoW 模型的一致性保证	filled	
-49	3	3.7	3.7.1	三者元数据结构的对照	skeleton	
-49	3	3.7	3.7.2	校验与自愈能力的差异	skeleton	
-49	3	3.7	3.7.3	快照语义的三方异同	skeleton	
-49	3	3.7	3.7.4	复杂度与可维护性的权衡	skeleton	
-49	3	3.7	3.7.5	比较结论对路线的意义	skeleton	
+49	3	3.7	3.7.1	三者元数据结构的对照	filled	
+49	3	3.7	3.7.2	校验与自愈能力的差异	filled	
+49	3	3.7	3.7.3	快照语义的三方异同	filled	
+49	3	3.7	3.7.4	复杂度与可维护性的权衡	filled	
+49	3	3.7	3.7.5	比较结论对路线的意义	filled	
 49	3	3.8	3.8.1	两代文件系统的技术沉积	skeleton	
 49	3	3.8	3.8.2	后继项目对 HAMMER 的引用	filled	
 49	3	3.8	3.8.3	历史保留理念的扩散	skeleton	
