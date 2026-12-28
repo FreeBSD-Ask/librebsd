@@ -77,3 +77,4 @@ V38.3.5.5	corpus_gap	533	CL-5-100	academic_work	secondary_authoritative	D1	w2g17
 V38.3.5.6	corpus_gap	4085	CL-10-057	web	primary	D1	w2g17-v38-b064	supplemented	ref4085#0 D1（jemalloc 在 Facebook 的改造与使用（2009））
 V38.3.4.1	corpus_gap	894	CL-7-008	academic_work	secondary_authoritative	D1	w2g17-v38-b065	supplemented	ref894#1 D1（TrustedBSD MAC Framework 由 Watson 等设计实现，为 FreeBSD 提供模块化访问控制扩展环境）
 V38.3.4.2	corpus_gap	206	CL-6-015	academic_work	secondary_authoritative	D1	w2g17-v38-b065	supplemented	ref206#1 D1（Capsicum 是 Watson 等提出的面向 UNIX 的实用 capability 框架）
+V38.3.4.6	corpus_gap	978	CL-7-015	academic_work	secondary_authoritative	D1	w2g17-v38-b066	supplemented	ref978#1 D1（FreeBSD 基金会 2024-11 委托 Capsicum 与 bhyve 安全审计报告）
