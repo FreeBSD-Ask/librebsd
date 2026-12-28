@@ -34,3 +34,9 @@ V13.1.6.3	corpus_gap	86553	CL-RM-503073	mailing_list	primary	D1	supp-V13-b028	su
 V13.1.6.4	corpus_gap	86553	CL-RM-503074	mailing_list	primary	D1	supp-V13-b029	supplemented	usenet 86553（Gurwitz MTP 无手册页）＋87153（Crocker SMTP 与格式标准修订）
 V13.1.6.5	corpus_gap	1575	CL-RM-503075	academic_work	primary	D1	supp-V13-b030	supplemented	本地全文逐字取证；块锚 ref1575#16／#17（Karels 评估与第三方评测结论）
 V13.1.6.6	corpus_gap	86553	CL-RM-503076	mailing_list	primary	D1	supp-V13-b031	supplemented	usenet 86553 逐字取证（NET(5) 手册页随 Digest 存世、MTP 无手册页）；TUHS 4.1BSD 页仅存标题
+V13.1.7.1	corpus_gap	1557	CL-RM-503270	academic_work	primary	D1	supp-V13-b032	supplemented	本地全文逐字取证；块锚 ref1557#1／#5；另证 usenet 86801（curses 包缺陷帖）
+V13.1.7.2	corpus_gap	1557	CL-RM-503271	academic_work	primary	D1	supp-V13-b033	supplemented	块锚 ref1557#1（#! 解释器行）；另证 usenet 944（vt100 termcap 条目误发）
+V13.1.7.3	corpus_gap	86128	CL-RM-503272	mailing_list	primary	D1	supp-V13-b034	supplemented	usenet 86128／983 逐字取证（adm5 termcap 条目；tgetent hopcount）；另证 86885
+V13.1.7.4	corpus_gap	1557	CL-RM-503273	academic_work	primary	D1	supp-V13-b035	supplemented	块锚 ref1557#1（Volume 2c）；另证 usenet 87176（wgetstr 修复）
+V13.1.7.5	corpus_gap	944	CL-RM-503274	mailing_list	primary	D1	supp-V13-b036	supplemented	usenet 944／936 逐字取证（vi 3.7 与 cs 能力）；另证 983
+V13.1.7.6	corpus_gap	1557	CL-RM-503275	academic_work	primary	D1	supp-V13-b037	supplemented	块锚 ref1557#1；另证 usenet 86850（curses 维护与滚动区终端）
