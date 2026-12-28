@@ -184,3 +184,13 @@ V19.4.2.5	corpus_gap	3778	CL-RM-503861	academic_work	secondary_authoritative	D1	
 V19.4.2.5	corpus_gap	172518	CL-RM-503864	mailing_list	primary	D1	supp-V19-b018	supplemented	usenet 172518：1992 年 3 月 4 日邮件称 BSD/386 Release 0.3 (Beta) 预定 3 月 16 日发布
 V19.4.2.6	corpus_gap	11044	CL-RM-503862	web_archive	secondary_authoritative	D1	supp-V19-b018	supplemented	ref11044：Klara 载 BSDi 于 1992 年 1 月获加州大学许可后开售商业版 BSD
 V19.4.2.6	corpus_gap	172546	CL-RM-503865	mailing_list	primary	D1	supp-V19-b018	supplemented	usenet 172546：1992 年 3 月 11 日邮件问询 BSD/386 大学站点许可
+V19.4.3.2	corpus_gap	3384	CL-RM-503866	academic_work	secondary_authoritative	D1	supp-V19-b019	supplemented	ref3384#0：AUUGN 1992 年 10 月号载 BSD/386 与 386BSD 都随附完整源码
+V19.4.3.2	corpus_gap	172438	CL-RM-503872	mailing_list	primary	D1	supp-V19-b019	supplemented	usenet 172438：1992 年 1 月邮件称 995 美元入门价下可再以 250 美元获另一台机器的二进制分发许可
+V19.4.3.3	corpus_gap	3384	CL-RM-503867	academic_work	secondary_authoritative	D1	supp-V19-b019	supplemented	ref3384#0：AUUGN 1992 年 10 月号称 BSD/386 所由开发的 NET2 发行件是不含 AT&T 代码的部分系统
+V19.4.3.3	corpus_gap	1543	CL-RM-503868	official_doc	primary	D1	supp-V19-b019	supplemented	ref1543#2762：USL 诉 BSDI 案卷文书提及 BSD/386 所基于的 Net2 软件，并称其使用不受限制
+V19.4.3.4	corpus_gap	3778	CL-RM-503869	academic_work	secondary_authoritative	D1	supp-V19-b019	supplemented	ref3778#76：McKusick 回顾称 BSDI 广告宣传其价格较 System V 源码加二进制系统的价格低 99%
+V19.4.3.4	corpus_gap	810	CL-RM-503870	academic_work	secondary_authoritative	D1	supp-V19-b019	supplemented	ref810#954：Salus 称源码许可费已涨至逾 10 万美元，1993 年约 20 万美元
+V19.4.3.5	corpus_gap	172457	CL-RM-503873	mailing_list	primary	D1	supp-V19-b019	supplemented	usenet 172457：1992 年 3 月 12 日 BSDI 总裁 Rob Kolstad 在 Usenet 回应称 1000 美元是相当合理的价格，且其实相当低
+V19.4.3.5	corpus_gap	172464	CL-RM-503874	mailing_list	primary	D1	supp-V19-b019	supplemented	usenet 172464：1992 年 3 月 12 日 Usenet 邮件称 BSDI 的 386/BSD 适合那些想要商业操作系统并愿意为响应式支持付费的人
+V19.4.3.6	corpus_gap	3778	CL-RM-503871	academic_work	secondary_authoritative	D1	supp-V19-b019	supplemented	ref3778#76：McKusick 回顾称 BSDI 的广告请有兴趣的读者拨打 1-800-ITS-Unix
+V19.4.3.6	corpus_gap	172457	CL-RM-503875	mailing_list	primary	D1	supp-V19-b019	supplemented	usenet 172457：1992 年 3 月 12 日 BSDI 总裁 Rob Kolstad 称公司已支付逾 4 万美元法律服务费用以确保代码摆脱 AT&T/USL 商业秘密
