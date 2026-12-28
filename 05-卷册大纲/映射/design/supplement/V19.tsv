@@ -244,3 +244,11 @@ V19.2.4.3	corpus_gap	5454	CL-RM-505337	academic_work	secondary_authoritative	D1	
 V19.4.7.1	corpus_gap	1569	CL-RM-505338	academic_work	secondary_authoritative	D1	supp-V19-b026	supplemented	ref1569#51：Debevoise 法官 1993-03-03 裁定称 USL 提起诉讼以禁止被告继续分发计算机软件——指称侵犯其在 UNIX 操作系统中的专有权利
 V19.4.7.1	corpus_gap	1569	CL-RM-505339	academic_work	secondary_authoritative	D1	supp-V19-b026	supplemented	ref1569#51：同一裁定称 USL 提出十一项救济请求，包括联邦版权与商标请求、州法上的合同、侵权与商标淡化请求
 V19.4.5.5	corpus_gap	172261	CL-RM-505340	mailing_list	primary	D1	supp-V19-b026	supplemented	usenet 172261：1992-03-18 Per Anders Olausson 称源码许可不授予出售二进制许可的权利，只是允许购买额外二进制许可
+V19.4.7.2	corpus_gap	1569	CL-RM-505473	academic_work	secondary_authoritative	D1	supp-V19-b027	supplemented	ref1569#6：Debevoise 法官裁定称原告雇请 Carson 教授经 400 余小时发掘，识别出若干处 32V 代码嵌入 Net2 系统
+V19.4.7.2	corpus_gap	1569	CL-RM-505474	academic_work	secondary_authoritative	D1	supp-V19-b027	supplemented	ref1569#8：同一裁定称 Carson 发现 BSDI 似从 32V 复制的若干指令段，BSDI 辩称其结构大体由兼容需要所决定
+V19.4.7.3	corpus_gap	3859	CL-RM-505475	academic_work	secondary_authoritative	D1	supp-V19-b027	supplemented	ref3859#32：USL 起诉状称 BSDI 通过律师表示已采取步骤停用含 UNIX 商标的电话号码广告，但指称其未停止使用 1-800-ITS-UNIX 号码
+V19.4.7.3	corpus_gap	3778	CL-RM-505476	academic_work	secondary_authoritative	D1	supp-V19-b027	supplemented	ref3778#76：McKusick 回顾称 BSDI 开始投放广告，宣传其价格较 System V 源码加二进制系统的价格低 99%
+V19.4.7.4	corpus_gap	3859	CL-RM-505477	academic_work	secondary_authoritative	D1	supp-V19-b027	supplemented	ref3859#38：USL 起诉状引 BSDI 宣传材料称所得系统无需 AT&T 许可，故以源码形式出售时价仅及 AT&T 价格的一小部分
+V19.4.7.4	corpus_gap	3859	CL-RM-505478	academic_work	secondary_authoritative	D1	supp-V19-b027	supplemented	ref3859#24：USL 起诉状称 BSDI 试图开发与 USL 及其被许可方所售产品直接竞争的操作系统，并以 BSD/386 之名营销
+V19.4.7.5	corpus_gap	1569	CL-RM-505479	academic_work	secondary_authoritative	D1	supp-V19-b027	supplemented	ref1569#37：Debevoise 法官裁定称该争议属事实之争，双方以专家证据交锋，在现有记录下似由最后发言的一方占优
+V19.4.7.5	corpus_gap	1569	CL-RM-505480	academic_work	secondary_authoritative	D1	supp-V19-b027	supplemented	ref1569#8：同一裁定称被告辩称这些共性几乎全部源自公开可得代码、复制注释或兼容行业标准所致重叠；Carson 不同意并据称找出与接口无关的重叠文件
