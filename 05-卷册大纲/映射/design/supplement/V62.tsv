@@ -33,3 +33,7 @@ V62.1.4.1	corpus_gap	12748	CL-RM-505708	official_doc	primary	D2	w2g2-b109	supple
 V62.1.4.1	corpus_gap	12748	CL-RM-505709	official_doc	primary	D2	w2g2-b109	supplemented	V62.1.4.1：SPDX 3.0.1 规范称其必填字（ref12748）
 V62.1.5.1	corpus_gap	12749	CL-RM-505710	official_doc	primary	D2	w2g2-b109	supplemented	V62.1.5.1：SPDX 许可证清单匹配指南用于把许（ref12749）
 V62.1.5.1	corpus_gap	12749	CL-RM-505711	official_doc	primary	D2	w2g2-b109	supplemented	V62.1.5.1：匹配指南的目的，是使不同的 SPDX（ref12749）
+V62.1.7.2	corpus_gap	12611	CL-RM-505736	official_doc	primary	D2	w2g2-b110	supplemented	V62.1.7.2：SPDX 表达式规定：若在两种或以上（ref12611）
+V62.1.7.2	corpus_gap	12611	CL-RM-505737	official_doc	primary	D2	w2g2-b110	supplemented	V62.1.7.2：SPDX 表达式规定“OR”运算符可（ref12611）
+V62.1.7.4	corpus_gap	12611	CL-RM-505738	official_doc	primary	D2	w2g2-b110	supplemented	V62.1.7.4：SPDX 表达式规定：运算符的应用次（ref12611）
+V62.1.7.4	corpus_gap	12611	CL-RM-505739	official_doc	primary	D2	w2g2-b110	supplemented	V62.1.7.4：SPDX 表达式规定 AND 优先于（ref12611）
