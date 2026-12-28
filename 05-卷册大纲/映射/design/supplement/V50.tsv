@@ -128,3 +128,19 @@ V50.4.2.3	corpus_gap	1335387	CL-RM-048383	dragonfly_mail	primary	ROW_MINE	w2g17-
 V50.4.2.3	corpus_gap	1654683	CL-RM-038912	dragonfly_mail	primary	ROW_MINE	w2g17-v50-b046	supplemented	扩写块：dragonfly_mail.messages.1654683（L4 Dillon 审阅 Reese 的系统调用分离补丁，要求修改后重发，并承诺由他做）
 V50.4.4.3	corpus_gap	1654671	CL-RM-038909	dragonfly_mail	primary	ROW_MINE	w2g17-v50-b046	supplemented	扩写块：dragonfly_mail.messages.1654671（L4 2003-08-23，Matthew Dillon 在列表上评阅 David P）
 V50.4.4.3	corpus_gap	1659818	CL-RM-038938	dragonfly_mail	primary	ROW_MINE	w2g17-v50-b046	supplemented	扩写块：dragonfly_mail.messages.1659818（L4 2003-10-07，David P. Reese, Jr. 以 syscall）
+V50.3.3.2	corpus_gap	1416824	CL-RM-048395	dragonfly_mail	primary	ROW_MINE	w2g17-v50-b047	supplemented	扩写块：dragonfly_mail.messages.1416824（L4 2004-07-12，Justin C. Sherrill 在“Website”）
+V50.3.3.2	corpus_gap	1395654	CL-RM-045900	dragonfly_mail	primary	ROW_MINE	w2g17-v50-b047	supplemented	扩写块：dragonfly_mail.messages.1395654（L4 2004-02-22，Matthew Dillon 在“lwkt_token p）
+V50.3.3.3	corpus_gap	1443013	CL-RM-046596	dragonfly_mail	primary	ROW_MINE	w2g17-v50-b047	supplemented	扩写块：dragonfly_mail.messages.1443013（L4 2004-05-17，Matthew Dillon 发布设备层改造补丁第二版，说）
+V50.3.3.3	corpus_gap	1576214	CL-RM-046078	dragonfly_mail	primary	ROW_MINE	w2g17-v50-b047	supplemented	扩写块：dragonfly_mail.messages.1576214（L4 2008-07-03，Matthew Dillon 在 HAMMER 进展通报中）
+V50.3.3.5	corpus_gap	1335418	CL-RM-048350	dragonfly_mail	primary	ROW_MINE	w2g17-v50-b047	supplemented	扩写块：dragonfly_mail.messages.1335418（L4 2003-07-20 Bill Huey 主张技术讨论应有公开存档，以便日后检索）
+V50.3.3.5	corpus_gap	44135	CL-RM-015151	dragonfly_mail	primary	ROW_MINE	w2g17-v50-b047	supplemented	扩写块：dragonfly_mail.messages.44135（L4 2004-07-05 Greg Sprinkle 以邮件存档难检索为由请求增设论）
+V50.3.4.5	corpus_gap	1318361	CL-RM-038928	dragonfly_mail	primary	ROW_MINE	w2g17-v50-b047	supplemented	扩写块：dragonfly_mail.messages.1318361（L4 2003 年 8 月 29 日，Simon 'corecode' Schuber）
+V50.3.4.5	corpus_gap	1416794	CL-RM-046606	dragonfly_mail	primary	ROW_MINE	w2g17-v50-b047	supplemented	扩写块：dragonfly_mail.messages.1416794（L4 2004 年 7 月 11 日，Matthew Dillon 安排 1.0 发行）
+V50.4.4.1	corpus_gap	1464670	CL-RM-046625	dragonfly_mail	primary	ROW_MINE	w2g17-v50-b047	supplemented	扩写块：dragonfly_mail.messages.1464670（L4 2004-09-14 Matthew Dillon 公布置于 leaf.drag）
+V50.4.4.1	corpus_gap	1694516	CL-RM-045666	dragonfly_mail	primary	ROW_MINE	w2g17-v50-b047	supplemented	扩写块：dragonfly_mail.messages.1694516（L4 2004-11-15 Matthew Dillon 转引 Eirik Nygaa）
+V50.4.4.2	corpus_gap	86	CL-RM-014729	dragonfly_mail	primary	ROW_MINE	w2g17-v50-b047	supplemented	扩写块：dragonfly_mail.messages.86（L4 2009 年 10 月 4 日，Michel Salim 经 DragonFly）
+V50.4.4.2	corpus_gap	1395507	CL-RM-045890	dragonfly_mail	primary	ROW_MINE	w2g17-v50-b047	supplemented	扩写块：dragonfly_mail.messages.1395507（L4 2004 年 2 月 14 日，Matthew Dillon 讨论 gcc3 内）
+V50.4.4.4	corpus_gap	1452505	CL-RM-045946	dragonfly_mail	primary	ROW_MINE	w2g17-v50-b047	supplemented	扩写块：dragonfly_mail.messages.1452505（L4 2004-11-18，Simon 'corecode' Schubert 在邮件）
+V50.4.4.4	corpus_gap	1395325	CL-RM-046568	dragonfly_mail	primary	ROW_MINE	w2g17-v50-b047	supplemented	扩写块：dragonfly_mail.messages.1395325（L4 2004-02-03，Matthew Dillon 发布 GCC3 下 __Fr）
+V50.5.1.2	corpus_gap	1416823	CL-RM-048394	dragonfly_mail	primary	ROW_MINE	w2g17-v50-b047	supplemented	扩写块：dragonfly_mail.messages.1416823（L3 2004 年 7 月 12 日，Tim Wickberg 建议临时把 ftp.d）
+V50.5.1.2	corpus_gap	112363	CL-RM-015248	dragonfly_mail	primary	ROW_MINE	w2g17-v50-b047	supplemented	扩写块：dragonfly_mail.messages.112363（L4 2005-03-08，Matthew Dillon 解释文件系统 journal）
