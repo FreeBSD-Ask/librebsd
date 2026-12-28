@@ -84,11 +84,11 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 49	3	3.5	3.5.3	新设计的兼容性承诺	filled	
 49	3	3.5	3.5.4	重写工期与发布节奏	filled	
 49	3	3.5	3.5.5	设计文档的公开渠道	filled	
-49	3	3.6	3.6.1	写时复制的数据布局	skeleton	
+49	3	3.6	3.6.1	写时复制的数据布局	filled	
 49	3	3.6	3.6.2	PFS 作为管理单元的划分	filled	
-49	3	3.6	3.6.3	快照与克隆的共享机制	skeleton	
-49	3	3.6	3.6.4	空间回收的延迟策略	skeleton	
-49	3	3.6	3.6.5	CoW 模型的一致性保证	skeleton	
+49	3	3.6	3.6.3	快照与克隆的共享机制	filled	
+49	3	3.6	3.6.4	空间回收的延迟策略	filled	
+49	3	3.6	3.6.5	CoW 模型的一致性保证	filled	
 49	3	3.7	3.7.1	三者元数据结构的对照	skeleton	
 49	3	3.7	3.7.2	校验与自愈能力的差异	skeleton	
 49	3	3.7	3.7.3	快照语义的三方异同	skeleton	
