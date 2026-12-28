@@ -55,7 +55,7 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 72	2	2.2	2.2.5	依使用取得的名称权	filled	
 72	2	2.3	2.3.1	Open Group 的行业持有	filled	
 72	2	2.3	2.3.2	X-Open 独家许可的记载	filled	
-72	2	2.3	2.3.3	注册清单与类别覆盖	filled	
+72	2	2.3	2.3.3	注册清单与类别覆盖	skeleton	
 72	2	2.3	2.3.4	认证作为商标使用前提	filled	
 72	2	2.3	2.3.5	商标侵权与虚假广告并诉	filled	
 72	2	2.4	2.4.1	可核验的合规声明	filled	
@@ -71,18 +71,18 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 72	2	2.6	2.6.1	麦库西克的图形著作权	filled	
 72	2	2.6	2.6.2	beastie 题名的沿用	filled	
 72	2	2.6	2.6.3	批量印制与书面许可	filled	
-72	2	2.6	2.6.4	几乎失去形象的转折	filled	
+72	2	2.6	2.6.4	几乎失去形象的转折	skeleton	
 72	2	2.6	2.6.5	著作权与商标权的分治	filled	
 72	2	2.7	2.7.1	开源平台上的代码继承	filled	
 72	2	2.7	2.7.2	BSD 名称的来源说明地位	filled	
 72	2	2.7	2.7.3	第三方标记的列明方式	filled	
-72	2	2.7	2.7.4	技术来源与商业品牌	filled	
+72	2	2.7	2.7.4	技术来源与商业品牌	skeleton	
 72	2	2.7	2.7.5	品牌影响随产品扩散	filled	
-72	2	2.8	2.8.1	规范遵从与源码开放	filled	
-72	2	2.8	2.8.2	BSD 许可的义务底线	filled	
-72	2	2.8	2.8.3	认证与自由的取舍	filled	
-72	2	2.8	2.8.4	代码自由与名称受限	filled	
-72	2	2.8	2.8.5	路线差异而未致消亡	filled	
+72	2	2.8	2.8.1	规范遵从与源码开放	skeleton	
+72	2	2.8	2.8.2	BSD 许可的义务底线	skeleton	
+72	2	2.8	2.8.3	认证与自由的取舍	skeleton	
+72	2	2.8	2.8.4	代码自由与名称受限	skeleton	
+72	2	2.8	2.8.5	路线差异而未致消亡	skeleton	
 72	3	3.1	3.1.1	交割标的的外延争议	skeleton	
 72	3	3.1	3.1.2	版权未随业务整体移转	filled	
 72	3	3.1	3.1.3	商标权与业务资产的分离	skeleton	
