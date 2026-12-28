@@ -329,3 +329,8 @@ V37.9.6.2	corpus_gap	2686	CL-RM-504207	academic_work	primary	D1	w2g14-b217a	supp
 V37.9.6.3	corpus_gap	773	CL-RM-504209	academic_work	primary	D1	w2g14-b217a	supplemented	ref773#3 Benchmarking Performance Overhead of DTrace on FreeBSD and eBPF on Linux
 V37.9.6.4	corpus_gap	2686	CL-RM-504212	academic_work	primary	D1	w2g14-b217a	supplemented	ref2686#28 Measuring and Improving the Performance of Berkeley UNIX
 V37.9.6.5	corpus_gap	551	CL-RM-504214	talk_interview	primary	D1	w2g14-b217a	supplemented	ref551#116 PmcTools: Whole-system, low-overhead performance measurement in FreeBSD
+V37.9.7.1	corpus_gap	533	CL-RM-504264	academic_work	primary	D1	w2g14-b217b	supplemented	ref533#7 A Scalable Concurrent malloc(3) Implementation for FreeBSD
+V37.9.7.2	corpus_gap	533	CL-RM-504266	academic_work	primary	D1	w2g14-b217b	supplemented	ref533#3 A Scalable Concurrent malloc(3) Implementation for FreeBSD
+V37.9.7.3	corpus_gap	4085	CL-RM-504269	web_archive	primary	D1	w2g14-b217b	supplemented	ref4085#0 Scalable memory allocation using jemalloc
+V37.9.7.4	corpus_gap	533	CL-RM-504272	academic_work	primary	D1	w2g14-b217b	supplemented	ref533#21 A Scalable Concurrent malloc(3) Implementation for FreeBSD
+V37.9.7.5	corpus_gap	533	CL-RM-504275	academic_work	primary	D1	w2g14-b217b	supplemented	ref533#5 A Scalable Concurrent malloc(3) Implementation for FreeBSD
