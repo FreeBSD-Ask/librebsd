@@ -201,3 +201,13 @@ V41.6.2.4	corpus_gap	1792	CL-RM-504558	academic_work	primary	D1	w2g15-v41-b007	s
 V41.6.2.4	corpus_gap	1792	CL-RM-504559	academic_work	primary	D1	w2g15-v41-b007	supplemented	大多数元数据块含许多指针，仅在块粒度记录依赖会频繁出现循环依赖。（ref1792 blk27，2026-12-28 实取）
 V41.6.2.5	corpus_gap	1792	CL-RM-504560	academic_work	primary	D1	w2g15-v41-b007	supplemented	另一种做法是把每组有依赖的更新作为原子操作，以预写日志或影子分页实现。（ref1792 blk26，2026-12-28 实取）
 V41.6.2.5	corpus_gap	1792	CL-RM-504561	academic_work	primary	D1	w2g15-v41-b007	supplemented	日志含恢复所需信息，崩溃后 fsck 的变体遍历日志识别并释放之。（ref1792 blk35，2026-12-28 实取）
+V41.10.2.1	corpus_gap	11512	CL-RM-504634	official_doc	primary	D1	w2g15-v41-b008	supplemented	nvmm 驱动由通用 MI 前端与可插接的 MD 后端构成。（ref11512 blk1，2026-12-28 实取）
+V41.10.2.1	corpus_gap	11512	CL-RM-504635	official_doc	primary	D1	w2g15-v41-b008	supplemented	实践中 nvmm 由 libnvmm(3) API 使用以实现 hypervisor。（ref11512 blk2，2026-12-28 实取）
+V41.10.2.2	corpus_gap	1993	CL-RM-504636	academic_work	primary	D1	w2g15-v41-b008	supplemented	nvmm(4) 是 NetBSD 原生 hypervisor，常规用法是作为 QEMU 的加速器。（ref1993 blk417，2026-12-28 实取）
+V41.10.2.2	corpus_gap	1993	CL-RM-504637	academic_work	primary	D1	w2g15-v41-b008	supplemented	nvmmctl identify 输出列出最大机器数、每台最大 VCPU 与最大内存。（ref1993 blk418，2026-12-28 实取）
+V41.10.2.3	corpus_gap	1993	CL-RM-504638	academic_work	primary	D1	w2g15-v41-b008	supplemented	QEMU 启动命令以 -accel nvmm 指定 NVMM 为加速器。（ref1993 blk419，2026-12-28 实取）
+V41.10.2.3	corpus_gap	1993	CL-RM-504639	academic_work	primary	D1	w2g15-v41-b008	supplemented	无加速时每一条 CPU 指令都将不得不被模拟。（ref1993 blk419，2026-12-28 实取）
+V41.10.2.4	corpus_gap	1993	CL-RM-504640	academic_work	primary	D1	w2g15-v41-b008	supplemented	NVMM 借 CPU 虚拟化扩展使虚拟机运行得更快。（ref1993 blk417，2026-12-28 实取）
+V41.10.2.4	corpus_gap	1993	CL-RM-504641	academic_work	primary	D1	w2g15-v41-b008	supplemented	目前需要支持 AMD SVM 或 Intel VMX 的 CPU。（ref1993 blk417，2026-12-28 实取）
+V41.10.2.5	corpus_gap	1993	CL-RM-504642	academic_work	primary	D1	w2g15-v41-b008	supplemented	/dev/nvmm 设备默认属 root 与 nvmm 组。（ref1993 blk418，2026-12-28 实取）
+V41.10.2.5	corpus_gap	1993	CL-RM-504643	academic_work	primary	D1	w2g15-v41-b008	supplemented	开机加载 NVMM 使系统可以 securelevel 1 运行。（ref1993 blk418，2026-12-28 实取）
