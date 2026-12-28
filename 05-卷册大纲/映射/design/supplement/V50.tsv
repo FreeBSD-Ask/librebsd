@@ -144,3 +144,22 @@ V50.4.4.4	corpus_gap	1452505	CL-RM-045946	dragonfly_mail	primary	ROW_MINE	w2g17-
 V50.4.4.4	corpus_gap	1395325	CL-RM-046568	dragonfly_mail	primary	ROW_MINE	w2g17-v50-b047	supplemented	扩写块：dragonfly_mail.messages.1395325（L4 2004-02-03，Matthew Dillon 发布 GCC3 下 __Fr）
 V50.5.1.2	corpus_gap	1416823	CL-RM-048394	dragonfly_mail	primary	ROW_MINE	w2g17-v50-b047	supplemented	扩写块：dragonfly_mail.messages.1416823（L3 2004 年 7 月 12 日，Tim Wickberg 建议临时把 ftp.d）
 V50.5.1.2	corpus_gap	112363	CL-RM-015248	dragonfly_mail	primary	ROW_MINE	w2g17-v50-b047	supplemented	扩写块：dragonfly_mail.messages.112363（L4 2005-03-08，Matthew Dillon 解释文件系统 journal）
+V50.1.3.1	corpus_gap	1274472	CL-RM-094096	usenet_mail	primary	ROW_MINE	w2g17-v50-b050	supplemented	扩写块：freebsd-hackers.messages.1274472（L4 2003-07-16 Announcing DragonFly BSD!）
+V50.1.4.4	corpus_gap	1416777	CL-RM-046604	dragonfly_mail	primary	ROW_MINE	w2g17-v50-b050	supplemented	扩写块：dragonfly_mail.messages.1416777（L4 2004-07-08 Contributions page）
+V50.2.1.2	corpus_gap	1487161	CL-RM-043444	dragonfly_mail	primary	ROW_MINE	w2g17-v50-b050	supplemented	扩写块：dragonfly_mail.messages.1487161（L4 2005-01-17 core dumps on leaf）
+V50.2.1.3	corpus_gap	1379342	CL-RM-043420	dragonfly_mail	primary	ROW_MINE	w2g17-v50-b050	supplemented	扩写块：dragonfly_mail.messages.1379342（L4 2004-04-10 notifymsglist?）
+V50.2.1.4	corpus_gap	17073	CL-RM-014683	dragonfly_mail	primary	ROW_MINE	w2g17-v50-b050	supplemented	扩写块：dragonfly_mail.messages.17073（L4 2003-10-25 组播成员资格补丁）
+V50.2.1.4	corpus_gap	1325842	CL-RM-043409	dragonfly_mail	primary	ROW_MINE	w2g17-v50-b050	supplemented	扩写块：dragonfly_mail.messages.1325842（L4 2003-12-09 the DragonFly VFS）
+V50.2.1.4	corpus_gap	1405292	CL-RM-043410	dragonfly_mail	primary	ROW_MINE	w2g17-v50-b050	supplemented	扩写块：dragonfly_mail.messages.1405292（L4 2004-01-02 bitstring API）
+V50.2.1.4	corpus_gap	1405298	CL-RM-043411	dragonfly_mail	primary	ROW_MINE	w2g17-v50-b050	supplemented	扩写块：dragonfly_mail.messages.1405298（L4 2004-01-03 bitstring API 回复）
+V50.2.1.4	corpus_gap	1405309	CL-RM-043412	dragonfly_mail	primary	ROW_MINE	w2g17-v50-b050	supplemented	扩写块：dragonfly_mail.messages.1405309（L4 2004-01-05 bitstring API 语义）
+V50.2.1.4	corpus_gap	1405426	CL-RM-043413	dragonfly_mail	primary	ROW_MINE	w2g17-v50-b050	supplemented	扩写块：dragonfly_mail.messages.1405426（L4 2004-01-13 bad TCP change）
+V50.2.1.4	corpus_gap	1405443	CL-RM-043414	dragonfly_mail	primary	ROW_MINE	w2g17-v50-b050	supplemented	扩写块：dragonfly_mail.messages.1405443（L4 2004-01-14 UFS2 回移）
+V50.2.1.4	corpus_gap	58900	CL-RM-043415	dragonfly_mail	primary	ROW_MINE	w2g17-v50-b050	supplemented	扩写块：dragonfly_mail.messages.58900（L4 2004-03-19 ALWAYS_MSG）
+V50.2.1.4	corpus_gap	58928	CL-RM-043416	dragonfly_mail	primary	ROW_MINE	w2g17-v50-b050	supplemented	扩写块：dragonfly_mail.messages.58928（L4 2004-03-23 curthread）
+V50.2.1.4	corpus_gap	58948	CL-RM-043417	dragonfly_mail	primary	ROW_MINE	w2g17-v50-b050	supplemented	扩写块：dragonfly_mail.messages.58948（L4 2004-03-25 copyin 分派线程）
+V50.2.1.4	corpus_gap	19421	CL-RM-043418	dragonfly_mail	primary	ROW_MINE	w2g17-v50-b050	supplemented	扩写块：dragonfly_mail.messages.19421（L4 2004-04-05 nis problems）
+V50.2.1.4	corpus_gap	19464	CL-RM-043419	dragonfly_mail	primary	ROW_MINE	w2g17-v50-b050	supplemented	扩写块：dragonfly_mail.messages.19464（L4 2004-04-08 Panic in socreate）
+V50.2.2.1	corpus_gap	91949	CL-RM-014826	dragonfly_mail	primary	ROW_MINE	w2g17-v50-b050	supplemented	扩写块：dragonfly_mail.messages.91949（L4 2005-02-02 make upgrade deletes perl5）
+V50.2.2.1	corpus_gap	10414	CL-RM-501347	official_doc	primary	D2	w2g17-v50-b050	supplemented	V50.2.2.1 块：团队页三层名录（w2g17-v50-b050）
+V50.4.1.5	corpus_gap	10414	CL-RM-500597	official_doc	primary	D2	w2g17-v50-b050	supplemented	V50.4.1.5 块：团队页提交者与额外贡献者分列（w2g17-v50-b050）
