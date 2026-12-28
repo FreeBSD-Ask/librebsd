@@ -179,14 +179,14 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 41	6	6.3	6.3.3	WAPBL 与 FFS 的咬合	skeleton	
 41	6	6.3	6.3.4	日志模式的得失权衡	skeleton	
 41	6	6.3	6.3.5	日志文件系统的性能签名	skeleton	
-41	6	6.4	6.4.1	RAIDframe 的配置范式	skeleton	
+41	6	6.4	6.4.1	RAIDframe 的配置范式	filled	
 41	6	6.4	6.4.2	软件 RAID 的组件梯级	skeleton	
 41	6	6.4	6.4.3	重建与降级的处理	skeleton	
 41	6	6.4	6.4.4	RAID 级别的实现限度	skeleton	
-41	6	6.4	6.4.5	软件 RAID 的场景适配	skeleton	
-41	6	6.5	6.5.1	CGD 的密钥管理链条	skeleton	
-41	6	6.5	6.5.2	加密磁盘的设备外壳	skeleton	
-41	6	6.5	6.5.3	CGD 与存储框架的接口	skeleton	
+41	6	6.4	6.4.5	软件 RAID 的场景适配	filled	
+41	6	6.5	6.5.1	CGD 的密钥管理链条	filled	
+41	6	6.5	6.5.2	加密磁盘的设备外壳	filled	
+41	6	6.5	6.5.3	CGD 与存储框架的接口	filled	
 41	6	6.5	6.5.4	加密开销的度量衡	skeleton	
 41	6	6.5	6.5.5	磁盘加密的部署准备	filled	
 41	6	6.6	6.6.1	tmpfs 的内存定位	skeleton	

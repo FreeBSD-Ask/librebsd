@@ -171,3 +171,13 @@ V41.5.3.3	corpus_gap	1993	CL-RM-504375	academic_work	primary	D1	w2g15-v41-b004	s
 V41.5.3.3	corpus_gap	1993	CL-RM-504376	academic_work	primary	D1	w2g15-v41-b004	supplemented	内核构建分四步：创建或修改配置文件、构建内核、安装内核。（ref1993 blk453，2026-12-28 实取）
 V41.5.3.4	corpus_gap	1993	CL-RM-504377	academic_work	primary	D1	w2g15-v41-b004	supplemented	工具已建时可用 -u 只重建发生变化的工具。（ref1993 blk435，2026-12-28 实取）
 V41.5.3.4	corpus_gap	1993	CL-RM-504378	academic_work	primary	D1	w2g15-v41-b004	supplemented	build.sh 的 -u 把 MKUPDATE 设为 yes，使构建不先运行 make cleandir。（ref1993 blk446，2026-12-28 实取）
+V41.6.4.1	corpus_gap	1993	CL-RM-504459	academic_work	primary	D1	w2g15-v41-b005	supplemented	RAIDframe 自动判定哪些组件属于哪些 RAID 集合。（ref1993 blk185，2026-12-28 实取）
+V41.6.4.1	corpus_gap	1993	CL-RM-504460	academic_work	primary	D1	w2g15-v41-b005	supplemented	RAIDframe 要求所有组件大小相同，对大小不一的组件取其最低公分母。（ref1993 blk189，2026-12-28 实取）
+V41.6.4.5	corpus_gap	1993	CL-RM-504461	academic_work	primary	D1	w2g15-v41-b005	supplemented	选用何种 RAID 由使用者自行决定，指南建议考虑可管理性、厂商支持等因素。（ref1993 blk183，2026-12-28 实取）
+V41.6.4.5	corpus_gap	1993	CL-RM-504462	academic_work	primary	D1	w2g15-v41-b005	supplemented	RAIDframe 提供硬件故障冗余，但不是可靠备份的替代品。（ref1993 blk183，2026-12-28 实取）
+V41.6.5.1	corpus_gap	1993	CL-RM-504463	academic_work	primary	D1	w2g15-v41-b005	supplemented	cgdconfig 从 /dev/random 读取以生成口令盐，熵不足时可能阻塞。（ref1993 blk161，2026-12-28 实取）
+V41.6.5.1	corpus_gap	1993	CL-RM-504464	academic_work	primary	D1	w2g15-v41-b005	supplemented	加密密钥由口令与盐派生，指南提醒选一个不会忘记、别人也猜不到的口令。（ref1993 blk161，2026-12-28 实取）
+V41.6.5.2	corpus_gap	1993	CL-RM-504465	academic_work	primary	D1	w2g15-v41-b005	supplemented	cgd 设备对操作系统而言与任何其他磁盘驱动无异，却是叠在另一块块设备之上的逻辑功能。（ref1993 blk155，2026-12-28 实取）
+V41.6.5.2	corpus_gap	1993	CL-RM-504466	academic_work	primary	D1	w2g15-v41-b005	supplemented	建成的 cgd 盘可像任何其他新盘一样分区、做交换、建文件系统并挂载。（ref1993 blk155，2026-12-28 实取）
+V41.6.5.3	corpus_gap	1993	CL-RM-504467	academic_work	primary	D1	w2g15-v41-b005	supplemented	NetBSD 含若干类似的逻辑块设备，可与 cgd 堆叠。（ref1993 blk155，2026-12-28 实取）
+V41.6.5.3	corpus_gap	1993	CL-RM-504468	academic_work	primary	D1	w2g15-v41-b005	supplemented	在 cgd 自身内部创建 disklabel。（ref1993 blk170，2026-12-28 实取）
