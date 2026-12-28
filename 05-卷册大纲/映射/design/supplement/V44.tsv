@@ -58,16 +58,16 @@ V44.1.6.4	corpus_gap	11520	CL-RM-502233	official_doc	primary	D2	supplement:V44-t
 V44.1.6.4	corpus_gap	11510	CL-RM-502234	official_doc	primary	D2	supplement:V44-t307-g4-b254	supplemented	ref11510#1
 V44.1.6.5	corpus_gap	11123	CL-RM-502235	web_archive	primary	D2	supplement:V44-t307-g4-b254	supplemented	ref11123#3
 V44.1.6.5	corpus_gap	12483	CL-RM-502236	official_doc	primary	D2	supplement:V44-t307-g4-b254	supplemented	ref12483#3
-V44.1.7.1	corpus_gap	12482	CL-RM-502239	official_doc	primary	D2	supplement:V44-t307-g4-b255	claimed	ref12482#1
-V44.1.7.1	corpus_gap	10804	CL-RM-502240	official_doc	primary	D2	supplement:V44-t307-g4-b255	claimed	ref10804#2
-V44.1.7.2	corpus_gap	10895	CL-RM-502241	official_doc	primary	D2	supplement:V44-t307-g4-b255	claimed	ref10895#1
-V44.1.7.2	corpus_gap	12483	CL-RM-502242	official_doc	primary	D2	supplement:V44-t307-g4-b255	claimed	ref12483#3
-V44.1.7.3	corpus_gap	10895	CL-RM-502243	official_doc	primary	D2	supplement:V44-t307-g4-b255	claimed	ref10895#2
-V44.1.7.3	corpus_gap	10895	CL-RM-502244	official_doc	primary	D2	supplement:V44-t307-g4-b255	claimed	ref10895#3
-V44.1.7.4	corpus_gap	12483	CL-RM-502245	official_doc	primary	D2	supplement:V44-t307-g4-b255	claimed	ref12483#5
-V44.1.7.4	corpus_gap	12483	CL-RM-502246	official_doc	primary	D2	supplement:V44-t307-g4-b255	claimed	ref12483#3
-V44.1.7.5	corpus_gap	12482	CL-RM-502247	official_doc	primary	D2	supplement:V44-t307-g4-b255	claimed	ref12482#2
-V44.1.7.5	corpus_gap	10895	CL-RM-502248	official_doc	primary	D2	supplement:V44-t307-g4-b255	claimed	ref10895#4
+V44.1.7.1	corpus_gap	12482	CL-RM-502239	official_doc	primary	D2	supplement:V44-t307-g4-b255	supplemented	ref12482#1
+V44.1.7.1	corpus_gap	10804	CL-RM-502240	official_doc	primary	D2	supplement:V44-t307-g4-b255	supplemented	ref10804#2
+V44.1.7.2	corpus_gap	10895	CL-RM-502241	official_doc	primary	D2	supplement:V44-t307-g4-b255	supplemented	ref10895#1
+V44.1.7.2	corpus_gap	12483	CL-RM-502242	official_doc	primary	D2	supplement:V44-t307-g4-b255	supplemented	ref12483#3
+V44.1.7.3	corpus_gap	10895	CL-RM-502243	official_doc	primary	D2	supplement:V44-t307-g4-b255	supplemented	ref10895#2
+V44.1.7.3	corpus_gap	10895	CL-RM-502244	official_doc	primary	D2	supplement:V44-t307-g4-b255	supplemented	ref10895#3
+V44.1.7.4	corpus_gap	12483	CL-RM-502245	official_doc	primary	D2	supplement:V44-t307-g4-b255	supplemented	ref12483#5
+V44.1.7.4	corpus_gap	12483	CL-RM-502246	official_doc	primary	D2	supplement:V44-t307-g4-b255	supplemented	ref12483#3
+V44.1.7.5	corpus_gap	12482	CL-RM-502247	official_doc	primary	D2	supplement:V44-t307-g4-b255	supplemented	ref12482#2
+V44.1.7.5	corpus_gap	10895	CL-RM-502248	official_doc	primary	D2	supplement:V44-t307-g4-b255	supplemented	ref10895#4
 V44.1.8.1	corpus_gap	11520	CL-RM-502250	official_doc	primary	D2	supplement:V44-t307-g4-b256	claimed	ref11520#5
 V44.1.8.1	corpus_gap	11520	CL-RM-502251	official_doc	primary	D2	supplement:V44-t307-g4-b256	claimed	ref11520#3
 V44.1.8.2	corpus_gap	11520	CL-RM-502252	official_doc	primary	D2	supplement:V44-t307-g4-b256	claimed	ref11520#1
@@ -249,3 +249,4 @@ V44.4.3.5	corpus_gap	12566	CL-RM-502601	official_doc	primary	D2	supplement:V44-t
 V44.4.4.3	corpus_gap	12570	CL-RM-502612	official_doc	primary	D2	supplement:V44-t307-g4-b282	claimed	ref12570#4
 V44.4.4.4	corpus_gap	12566	CL-RM-502613	official_doc	primary	D2	supplement:V44-t307-g4-b282	claimed	ref12566#5
 V44.4.4.4	corpus_gap	12570	CL-RM-502614	official_doc	primary	D2	supplement:V44-t307-g4-b282	claimed	ref12570#5
+V44.1.7.5	corpus_gap	11015	CL-RM-497779	web_archive	primary	D2	w2g17-v44-b073	supplemented	ref11015#8（APNIC 回顾：加拿大协调与出口管制）
