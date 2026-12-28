@@ -1,9 +1,9 @@
 vol	chapter	sec_no	sub_no	title	status	evidence
-41	1	1.1	1.1.1	Net-2 分装与三大分支各自的源码边界	skeleton	
-41	1	1.1	1.1.2	386BSD 的单人维护与自行发行	skeleton	
-41	1	1.1	1.1.3	4.3BSD、Net-2 与 386BSD 三条承继线	skeleton	
-41	1	1.1	1.1.4	承接 4.4BSD-Lite 与 Net-2 的 NetBSD 1.0	skeleton	
-41	1	1.1	1.1.5	早期移植共享的同一批设备驱动	skeleton	
+41	1	1.1	1.1.1	Net-2 分装与三大分支各自的源码边界	filled	
+41	1	1.1	1.1.2	386BSD 的单人维护与自行发行	filled	
+41	1	1.1	1.1.3	4.3BSD、Net-2 与 386BSD 三条承继线	filled	
+41	1	1.1	1.1.4	承接 4.4BSD-Lite 与 Net-2 的 NetBSD 1.0	filled	
+41	1	1.1	1.1.5	早期移植共享的同一批设备驱动	filled	
 41	1	1.2	1.2.1	MI-MD 划界及其源码、头文件标记	filled	
 41	1	1.2	1.2.2	machine 目录与接口头文件的命名约定	filled	
 41	1	1.2	1.2.3	各平台共需实现的 MI 公共操作集	filled	

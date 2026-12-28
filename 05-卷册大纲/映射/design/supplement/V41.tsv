@@ -131,3 +131,13 @@ V41.4.7.3	corpus_gap	11201	CL-RM-498194	official_doc	primary	D2	supp-V41-b013	su
 V41.4.7.3	corpus_gap	2197	CL-RM-498195	official_doc	primary	D2	supp-V41-b013	supplemented	V41.4.7.3 块（supp-V41-b013）
 V41.4.7.4	corpus_gap	2197	CL-RM-498196	official_doc	primary	D2	supp-V41-b013	supplemented	V41.4.7.4 块（supp-V41-b013）
 V41.4.7.4	corpus_gap	11197	CL-RM-498197	official_doc	primary	D2	supp-V41-b013	supplemented	V41.4.7.4 块（supp-V41-b013）
+V41.1.1.1	corpus_gap	1575	CL-RM-504111	academic_work	primary	D1	w2g15-v41-b001	supplemented	伯克利逐文件清理 32/V 来源代码，余六个内核文件未清，决定以 Networking Release 2 之名发布已清理部分。（ref1575 blk23，2026-12-28 实取）
+V41.1.1.1	corpus_gap	11096	CL-RM-504112	news	primary	D1	w2g15-v41-b001	supplemented	NetBSD 0.8 源码源自 386BSD 0.1 并补入 Net/2 中 386BSD 缺失的程序。（ref11096 blk0，2026-12-28 实取）
+V41.1.1.2	corpus_gap	1575	CL-RM-504113	academic_work	primary	D1	w2g15-v41-b001	supplemented	Jolitz 补齐六个缺失文件后以 386/BSD 之名免费分发，数月后用户另组 NetBSD 小组接手维护。（ref1575 blk24，2026-12-28 实取）
+V41.1.1.2	corpus_gap	11096	CL-RM-504114	news	primary	D1	w2g15-v41-b001	supplemented	NetBSD 0.8 公告称另有名字与版本号，意在脱离政治纷争并尽快推出生产质量发行。（ref11096 blk0，2026-12-28 实取）
+V41.1.1.3	corpus_gap	1586	CL-RM-504115	academic_work	primary	D1	w2g15-v41-b001	supplemented	NetBSD 源自 UCB 4.3BSD，经 Net/2 与 386BSD 而来；项目由四人创立。（ref1586 blk51，2026-12-28 实取）
+V41.1.1.3	corpus_gap	11096	CL-RM-504116	news	primary	D1	w2g15-v41-b001	supplemented	NetBSD 0.8 公告致谢 CSRG、Jolitz 夫妇与众贡献者，主张群体对项目未来有发言权。（ref11096 blk0，2026-12-28 实取）
+V41.1.1.4	corpus_gap	1575	CL-RM-504117	academic_work	primary	D1	w2g15-v41-b001	supplemented	4.4BSD-Lite 条款同 Networking 发行，和解约定 USL 不起诉以其为基础的系统，各 BSD 团体以其重起基线。（ref1575 blk30，2026-12-28 实取）
+V41.1.1.4	corpus_gap	1586	CL-RM-504118	academic_work	primary	D1	w2g15-v41-b001	supplemented	NetBSD 历史页称此后引入变更包括 4.4BSD Lite，NetBSD 亦被用作其他衍生的基础。（ref1586 blk53，2026-12-28 实取）
+V41.1.1.5	corpus_gap	1565	CL-RM-504119	academic_work	primary	D1	w2g15-v41-b001	supplemented	386BSD 移植取用伯克利汇集的多平台驱动存量，满足初始驱动需求的一半以上。（ref1565 blk307，2026-12-28 实取）
+V41.1.1.5	corpus_gap	1565	CL-RM-504120	academic_work	primary	D1	w2g15-v41-b001	supplemented	自动配置是伯克利 UNIX 的早期创新，至今仍是伯克利系 UNIX 的标志。（ref1565 blk311，2026-12-28 实取）
