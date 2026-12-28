@@ -356,3 +356,11 @@ V37.10.10.1	corpus_gap	11266	CL-RM-504436	official_doc	primary	D1	w2g14-b218b	su
 V37.10.10.2	corpus_gap	10129	CL-RM-504438	official_doc	primary	D1	w2g14-b218b	supplemented	ref10129#0 FreeBSD Quarterly Status Report（bhyve）
 V37.10.10.3	corpus_gap	753	CL-RM-504440	academic_work	primary	D1	w2g14-b218b	supplemented	ref753#117 Measuring Performance Overhead of Tracing with DTrace and eBPF
 V37.10.10.4	corpus_gap	10139	CL-RM-504443	web_archive	secondary	D1	w2g14-b218b	supplemented	ref10139#0 DragonFly BSD project ideas（pf 移植）
+V37.10.11.1	corpus_gap	503	CL-RM-504491	academic_work	primary	D1	w2g14-b218c	supplemented	ref503#1 Locking in the Multithreaded FreeBSD Kernel
+V37.10.11.3	corpus_gap	11266	CL-RM-504494	official_doc	primary	D1	w2g14-b218c	supplemented	ref11266#79 FreeBSD 6.0-RELEASE Release Notes
+V37.10.11.4	corpus_gap	503	CL-RM-504497	academic_work	primary	D1	w2g14-b218c	supplemented	ref503#11 Locking in the Multithreaded FreeBSD Kernel
+V37.10.11.5	corpus_gap	11266	CL-RM-504500	official_doc	primary	D1	w2g14-b218c	supplemented	ref11266#81 FreeBSD 6.0-RELEASE Release Notes
+V37.10.12.1	corpus_gap	1630	CL-RM-504503	academic_work	primary	D1	w2g14-b218c	supplemented	ref1630#9 The Contribution of Free Software to Software Evolution
+V37.10.12.2	corpus_gap	11266	CL-RM-504506	official_doc	primary	D1	w2g14-b218c	supplemented	ref11266#303 FreeBSD 6.0-RELEASE Release Notes
+V37.10.12.3	corpus_gap	11266	CL-RM-504509	official_doc	primary	D1	w2g14-b218c	supplemented	ref11266#123 FreeBSD 6.0-RELEASE Release Notes
+V37.10.12.5	corpus_gap	1630	CL-RM-504512	academic_work	primary	D1	w2g14-b218c	supplemented	ref1630#16 The Contribution of Free Software to Software Evolution
