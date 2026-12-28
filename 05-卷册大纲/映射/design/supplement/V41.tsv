@@ -211,3 +211,13 @@ V41.10.2.4	corpus_gap	1993	CL-RM-504640	academic_work	primary	D1	w2g15-v41-b008	
 V41.10.2.4	corpus_gap	1993	CL-RM-504641	academic_work	primary	D1	w2g15-v41-b008	supplemented	目前需要支持 AMD SVM 或 Intel VMX 的 CPU。（ref1993 blk417，2026-12-28 实取）
 V41.10.2.5	corpus_gap	1993	CL-RM-504642	academic_work	primary	D1	w2g15-v41-b008	supplemented	/dev/nvmm 设备默认属 root 与 nvmm 组。（ref1993 blk418，2026-12-28 实取）
 V41.10.2.5	corpus_gap	1993	CL-RM-504643	academic_work	primary	D1	w2g15-v41-b008	supplemented	开机加载 NVMM 使系统可以 securelevel 1 运行。（ref1993 blk418，2026-12-28 实取）
+V41.5.2.2	corpus_gap	1993	CL-RM-505758	academic_work	primary	D2	w2g15-v41-b009	supplemented	sys/arch 目录分列。（ref1993 blk454，2026-12-29 实取）
+V41.5.2.2	corpus_gap	1993	CL-RM-505759	academic_work	primary	D2	w2g15-v41-b009	supplemented	平台特定构建。（ref1993 blk438，2026-12-29 实取）
+V41.5.4.1	corpus_gap	11509	CL-RM-505764	official_doc	primary	D2	w2g15-v41-b009	supplemented	releng 的 pull-up。（ref11509 blk13，2026-12-29 实取）
+V41.5.4.1	corpus_gap	11509	CL-RM-505765	official_doc	primary	D2	w2g15-v41-b009	supplemented	pull-up 前的测试。（ref11509 blk11，2026-12-29 实取）
+V41.5.4.4	corpus_gap	11509	CL-RM-505766	official_doc	primary	D2	w2g15-v41-b009	supplemented	提交日志记录原因。（ref11509 blk15，2026-12-29 实取）
+V41.5.4.4	corpus_gap	11509	CL-RM-505767	official_doc	primary	D2	w2g15-v41-b009	supplemented	补丁分离。（ref11509 blk14，2026-12-29 实取）
+V41.5.5.2	corpus_gap	1993	CL-RM-505760	academic_work	primary	D2	w2g15-v41-b009	supplemented	每架构一份镜像。（ref1993 blk56，2026-12-29 实取）
+V41.5.5.2	corpus_gap	1993	CL-RM-505761	academic_work	primary	D2	w2g15-v41-b009	supplemented	源码集与镜像分流。（ref1993 blk68，2026-12-29 实取）
+V41.5.5.3	corpus_gap	1993	CL-RM-505762	academic_work	primary	D2	w2g15-v41-b009	supplemented	镜像来自发行版构建。（ref1993 blk467，2026-12-29 实取）
+V41.5.5.3	corpus_gap	1993	CL-RM-505763	academic_work	primary	D2	w2g15-v41-b009	supplemented	build.sh 框架。（ref1993 blk434，2026-12-29 实取）

@@ -140,7 +140,7 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 41	5	5.1	5.1.4	构建主机、宿主与目标三者分列	filled	
 41	5	5.1	5.1.5	build.sh -P 固定源码时间戳	filled	
 41	5	5.2	5.2.1	顶层模块分立 src 与 xsrc	filled	
-41	5	5.2	5.2.2	sys／arch 按平台分列机器架构	skeleton	
+41	5	5.2	5.2.2	sys／arch 按平台分列机器架构	filled	
 41	5	5.2	5.2.3	riscv 平台登记三年后方入发行	skeleton	
 41	5	5.2	5.2.4	源码树由 CVS 统一纳管	filled	
 41	5	5.2	5.2.5	平台表逐年增列与除名	skeleton	
@@ -149,14 +149,14 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 41	5	5.3	5.3.3	工具、内核与用户态三段递进	filled	
 41	5	5.3	5.3.4	增量重跑省去全树重编	filled	
 41	5	5.3	5.3.5	顶层 Makefile 退居次位	skeleton	
-41	5	5.4	5.4.1	发布工程统筹排期与 pull-up	skeleton	
+41	5	5.4	5.4.1	发布工程统筹排期与 pull-up	filled	
 41	5	5.4	5.4.2	分支冻结后只收 pull-up	skeleton	
 41	5	5.4	5.4.3	变更清单随公告逐条列名	filled	
-41	5	5.4	5.4.4	pull-up 须附提交邮件或补丁	skeleton	
+41	5	5.4	5.4.4	pull-up 须附提交邮件或补丁	filled	
 41	5	5.4	5.4.5	releng 成员名录见于项目页	skeleton	
 41	5	5.5	5.5.1	1.6 周期内三十九平台近逐日	skeleton	
-41	5	5.5	5.5.2	images 与 shared 分流	skeleton	
-41	5	5.5	5.5.3	安装镜像由 build.sh 生成	skeleton	
+41	5	5.5	5.5.2	images 与 shared 分流	filled	
+41	5	5.5	5.5.3	安装镜像由 build.sh 生成	filled	
 41	5	5.5	5.5.4	快照 README 注明是否官方	skeleton	
 41	5	5.5	5.5.5	发行散列经安全官密钥签署	skeleton	
 41	5	5.6	5.6.1	ATF 自 5.0 起随系统发行	skeleton	
