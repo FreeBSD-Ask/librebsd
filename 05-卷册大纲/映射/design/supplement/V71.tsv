@@ -347,3 +347,33 @@ V71.5.6.5	corpus_gap	10450	CL-RM-494563	official_doc	primary	D2	w2g18-b040	suppl
 V71.5.6.5	corpus_gap	10452	CL-RM-494737	official_doc	primary	D2	w2g18-b040	supplemented	联网补证：bus_dma(9)：接口自陈（2026-12-29 008-18 w2g18-b040）
 V71.5.6.5	corpus_gap	10694	CL-RM-495520	official_doc	primary	D2	w2g18-b040	supplemented	联网补证：POSIX socket() 变更史：约定入标准之时（2026-12-29 008-18 w2g18-b040）
 V71.5.6.5	corpus_gap	10840	CL-RM-496116	official_doc	primary	D2	w2g18-b040	supplemented	联网补证：MSG_NOSIGNAL 增补之标准出处（2026-12-29 008-18 w2g18-b040）
+V71.5.7.1	corpus_gap	10322	CL-RM-494323	official_doc	primary	D2	w2g18-b041	supplemented	联网补证：NetScaler 数据表 MPX 段无系统名（2026-12-29 008-18 w2g18-b041）
+V71.5.7.1	corpus_gap	10322	CL-RM-494346	official_doc	primary	D2	w2g18-b041	supplemented	联网补证：NetScaler BLX 段：系统底座非叙事中心（2026-12-29 008-18 w2g18-b041）
+V71.5.7.1	corpus_gap	10390	CL-RM-494349	official_doc	primary	D2	w2g18-b041	supplemented	联网补证：操作系统＝基础设施（2026-12-29 008-18 w2g18-b041）
+V71.5.7.1	corpus_gap	10390	CL-RM-494482	official_doc	primary	D2	w2g18-b041	supplemented	联网补证：FreeNAS 改称 TrueNAS CORE（2026-12-29 008-18 w2g18-b041）
+V71.5.7.1	corpus_gap	10416	CL-RM-494347	official_doc	primary	D2	w2g18-b041	supplemented	联网补证：系统之名见于演讲未进品牌页（2026-12-29 008-18 w2g18-b041）
+V71.5.7.1	corpus_gap	10317	CL-RM-494326	official_doc	primary	D2	w2g18-b041	supplemented	联网补证：uname 复合标识 11.4-NETSCALER-13.1（2026-12-29 008-18 w2g18-b041）
+V71.5.7.2	corpus_gap	10390	CL-RM-494221	official_doc	primary	D2	w2g18-b041	supplemented	联网补证：FreeNAS／TrueNAS 合为 TrueNAS Open Storage（2026-12-29 008-18 w2g18-b041）
+V71.5.7.2	corpus_gap	10391	CL-RM-494222	official_doc	primary	D2	w2g18-b041	supplemented	联网补证：CORE／SCALE 两版并存（2026-12-29 008-18 w2g18-b041）
+V71.5.7.2	corpus_gap	10392	CL-RM-494227	official_doc	primary	D2	w2g18-b041	supplemented	联网补证：CORE 进入 sustaining engineering（2026-12-29 008-18 w2g18-b041）
+V71.5.7.2	corpus_gap	10393	CL-RM-494275	official_doc	primary	D2	w2g18-b041	supplemented	联网补证：SCALE 同一套工具随 Linux 底座（2026-12-29 008-18 w2g18-b041）
+V71.5.7.2	corpus_gap	2010	CL-RM-494166	web_archive		D2	w2g18-b041	supplemented	联网补证：BSDi 余下公司改名 iXsystems（2026-12-29 008-18 w2g18-b041）
+V71.5.7.3	corpus_gap	10322	CL-RM-494323	official_doc	primary	D2	w2g18-b041	supplemented	联网补证：MPX 数据表能力叙事无系统名（2026-12-29 008-18 w2g18-b041）
+V71.5.7.3	corpus_gap	10322	CL-RM-494346	official_doc	primary	D2	w2g18-b041	supplemented	联网补证：BLX 数据表功能卖点（2026-12-29 008-18 w2g18-b041）
+V71.5.7.3	corpus_gap	10390	CL-RM-494349	official_doc	primary	D2	w2g18-b041	supplemented	联网补证：操作系统＝基础设施（2026-12-29 008-18 w2g18-b041）
+V71.5.7.3	corpus_gap	10390	CL-RM-494276	official_doc	primary	D2	w2g18-b041	supplemented	联网补证：中间件 OS independent（2026-12-29 008-18 w2g18-b041）
+V71.5.7.3	corpus_gap	10416	CL-RM-494347	official_doc	primary	D2	w2g18-b041	supplemented	联网补证：演讲摘要（2026-12-29 008-18 w2g18-b041）
+V71.5.7.3	corpus_gap	10317	CL-RM-494326	official_doc	primary	D2	w2g18-b041	supplemented	联网补证：uname 复合标识（2026-12-29 008-18 w2g18-b041）
+V71.5.7.4	corpus_gap	10391	CL-RM-494222	official_doc	primary	D2	w2g18-b041	supplemented	联网补证：CORE／SCALE 并存（2026-12-29 008-18 w2g18-b041）
+V71.5.7.4	corpus_gap	10393	CL-RM-494275	official_doc	primary	D2	w2g18-b041	supplemented	联网补证：SCALE Linux 底座（2026-12-29 008-18 w2g18-b041）
+V71.5.7.4	corpus_gap	10392	CL-RM-494227	official_doc	primary	D2	w2g18-b041	supplemented	联网补证：CORE／Linux 版 TrueNAS 分列（2026-12-29 008-18 w2g18-b041）
+V71.5.7.4	corpus_gap	10317	CL-RM-494326	official_doc	primary	D2	w2g18-b041	supplemented	联网补证：uname 复合标识（一对一的版本锁定）（2026-12-29 008-18 w2g18-b041）
+V71.5.7.4	corpus_gap	10390	CL-RM-494221	official_doc	primary	D2	w2g18-b041	supplemented	联网补证：品牌改名（系统身份入品牌）（2026-12-29 008-18 w2g18-b041）
+V71.5.7.4	corpus_gap	10322	CL-RM-494325	official_doc	primary	D2	w2g18-b041	supplemented	联网补证：数据表 vs 通知分置（2026-12-29 008-18 w2g18-b041）
+V71.5.7.5	corpus_gap	10250	CL-RM-493986	news	secondary_nonauthoritative	D2	w2g18-b041	supplemented	联网补证：OSNews：DragonFly 为 FreeBSD-4.x 逻辑延续（2026-12-29 008-18 w2g18-b041）
+V71.5.7.5	corpus_gap	2073	CL-RM-493987	official_doc		D1	w2g18-b041	supplemented	联网补证：官方史页：此说早已过时（2026-12-29 008-18 w2g18-b041）
+V71.5.7.5	corpus_gap	10250	CL-RM-493988	news	secondary_nonauthoritative	D2	w2g18-b041	supplemented	联网补证：OSNews：BSD base 全新方向（2026-12-29 008-18 w2g18-b041）
+V71.5.7.5	corpus_gap	2010	CL-RM-494212	web_archive		D2	w2g18-b041	supplemented	联网补证：记忆层“仅删三文件”vs 文书清单（2026-12-29 008-18 w2g18-b041）
+V71.5.7.5	corpus_gap	2010	CL-RM-494209	web_archive		D2	w2g18-b041	supplemented	联网补证：被记作 period of tension（2026-12-29 008-18 w2g18-b041）
+V71.5.7.5	corpus_gap	2542	CL-RM-494206	web_archive		D1	w2g18-b041	supplemented	联网补证：Groklaw 收束句（2026-12-29 008-18 w2g18-b041）
+V71.5.7.5	corpus_gap	10296	CL-RM-493929	official_doc	primary	D1	w2g18-b041	supplemented	联网补证：FreeBSD 5.0-RELEASE 公告（5.x 系列首发）（2026-12-29 008-18 w2g18-b041）
