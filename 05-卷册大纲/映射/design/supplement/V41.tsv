@@ -181,3 +181,13 @@ V41.6.5.2	corpus_gap	1993	CL-RM-504465	academic_work	primary	D1	w2g15-v41-b005	s
 V41.6.5.2	corpus_gap	1993	CL-RM-504466	academic_work	primary	D1	w2g15-v41-b005	supplemented	建成的 cgd 盘可像任何其他新盘一样分区、做交换、建文件系统并挂载。（ref1993 blk155，2026-12-28 实取）
 V41.6.5.3	corpus_gap	1993	CL-RM-504467	academic_work	primary	D1	w2g15-v41-b005	supplemented	NetBSD 含若干类似的逻辑块设备，可与 cgd 堆叠。（ref1993 blk155，2026-12-28 实取）
 V41.6.5.3	corpus_gap	1993	CL-RM-504468	academic_work	primary	D1	w2g15-v41-b005	supplemented	在 cgd 自身内部创建 disklabel。（ref1993 blk170，2026-12-28 实取）
+V41.6.1.1	corpus_gap	1997	CL-RM-504517	academic_work	primary	D1	w2g15-v41-b006	supplemented	论文描述从原 512 字节 UNIX 文件系统到随 4.2BSD 发布的新文件系统的改动。（ref1997 blk736，2026-12-28 实取）
+V41.6.1.1	corpus_gap	1997	CL-RM-504518	academic_work	primary	D1	w2g15-v41-b006	supplemented	每个分区可含一个文件系统，文件系统从不跨分区。（ref1997 blk738，2026-12-28 实取）
+V41.6.1.2	corpus_gap	1997	CL-RM-504519	academic_work	primary	D1	w2g15-v41-b006	supplemented	文件系统 I/O 由内核缓冲、操作看起来同步。（ref1997 blk737，2026-12-28 实取）
+V41.6.1.2	corpus_gap	1997	CL-RM-504520	academic_work	primary	D1	w2g15-v41-b006	supplemented	UNIX 启动时应始终执行文件系统一致性检查。（ref1997 blk373，2026-12-28 实取）
+V41.6.1.3	corpus_gap	1997	CL-RM-504521	academic_work	primary	D1	w2g15-v41-b006	supplemented	新文件系统把顺序访问的数据聚集成簇并提供两种块大小。（ref1997 blk735，2026-12-28 实取）
+V41.6.1.3	corpus_gap	1997	CL-RM-504522	academic_work	primary	D1	w2g15-v41-b006	supplemented	4096 字节块配 512 字节片段的文件系统浪费空间与 512 字节块系统相当。（ref1997 blk749，2026-12-28 实取）
+V41.6.1.4	corpus_gap	1997	CL-RM-504523	academic_work	primary	D1	w2g15-v41-b006	supplemented	改造保留抽象、只换底层实现，用户未面临大规模软件转换。（ref1997 blk737，2026-12-28 实取）
+V41.6.1.4	corpus_gap	1997	CL-RM-504524	academic_work	primary	D1	w2g15-v41-b006	supplemented	论文讨论了程序接口上久已需要的增强。（ref1997 blk735，2026-12-28 实取）
+V41.6.1.5	corpus_gap	1997	CL-RM-504525	academic_work	primary	D1	w2g15-v41-b006	supplemented	tunefs 的 -m 选项设定最小空闲空间阈值。（ref1997 blk163，2026-12-28 实取）
+V41.6.1.5	corpus_gap	1997	CL-RM-504526	academic_work	primary	D1	w2g15-v41-b006	supplemented	块大小须在文件系统创建时决定，不重建不能更改。（ref1997 blk742，2026-12-28 实取）
