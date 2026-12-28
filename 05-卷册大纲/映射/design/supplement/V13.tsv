@@ -82,3 +82,9 @@ V13.2.3.3	corpus_gap	20	CL-RM-505307	academic_work	primary	D1	supp-V13-b076	supp
 V13.2.3.4	corpus_gap	20	CL-RM-505310	academic_work	primary	D1	supp-V13-b077	supplemented	块锚 ref20#39／#42／#1／#36（表 IIa／IIb、带宽口径、十倍、inode 布局）
 V13.2.3.5	corpus_gap	1575	CL-RM-505313	academic_work	primary	D1	supp-V13-b078	supplemented	块锚 ref1575#13／#14（4.1b 时点、未发行、Leffler 系统调用）＋ref20#47（功能增强）
 V13.2.3.6	corpus_gap	20	CL-RM-505316	academic_work	primary	D1	supp-V13-b079	supplemented	块锚 ref20#16／#31／#101／ref1575#13／ref2679#58（设计文档与回顾文互证、缺口）
+V13.2.4.1	corpus_gap	1575	CL-RM-505411	academic_work	primary	D1	supp-V13-b080	supplemented	块锚 ref1575#14／#15（过渡发行、分发、Pauline Schwartz、缺陷跟踪、范围削减）
+V13.2.4.2	corpus_gap	1575	CL-RM-505414	academic_work	primary	D1	supp-V13-b081	supplemented	块锚 ref1575#14／#15（承诺春与 8 月发行、Joy 离队、Fabry 交权、工作清单）
+V13.2.4.3	corpus_gap	88432	CL-RM-505417	mailing_list	primary	D1	supp-V13-b082	supplemented	usenet 88432／88505／1202／1228／1147／1152／1166／1167／1177／1200／1201 逐字取证（站点使用与缺陷）
+V13.2.4.4	corpus_gap	89953	CL-RM-505421	mailing_list	primary	D1	supp-V13-b083	supplemented	usenet 89953（4.2 性能）＋块锚 ref1575#16（4.3 批评与调优年）
+V13.2.4.5	corpus_gap	1575	CL-RM-505424	academic_work	primary	D1	supp-V13-b084	supplemented	块锚 ref1575#15／#14／ref20#47（差距清单）
+V13.2.4.6	corpus_gap	1575	CL-RM-505427	academic_work	primary	D1	supp-V13-b085	supplemented	块锚 ref1575#15（时点骨架）；另证 usenet 1147／1152／88432／88505／1202／89953
