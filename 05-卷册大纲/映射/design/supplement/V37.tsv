@@ -485,3 +485,7 @@ V37.14.5.3	corpus_gap	-	CL-RM-505834	mailing_list	primary	ROW_MINE	w2g14-b224d	s
 V37.14.5.5	corpus_gap	-	CL-RM-505836	mailing_list	primary	ROW_MINE	w2g14-b224d	supplemented	freebsd-current.messages.2555741 -cur boot hangs since may 1
 V37.14.6.2	corpus_gap	-	CL-RM-505838	mailing_list	primary	ROW_MINE	w2g14-b224d	supplemented	freebsd-hackers.messages.2518583 IPFW Accounting problem
 V37.14.6.3	corpus_gap	-	CL-RM-505840	mailing_list	primary	ROW_MINE	w2g14-b224d	supplemented	freebsd-hackers.messages.2517486 INN Performance on 2.0R
+V37.14.6.4	corpus_gap	-	CL-RM-505977	mailing_list	primary	ROW_MINE	w2g14-b224e	supplemented	freebsd-hackers.messages.2515681 Re: SLIP (ping time over 14400)
+V37.14.6.5	corpus_gap	-	CL-RM-505979	mailing_list	primary	ROW_MINE	w2g14-b224e	supplemented	freebsd-current.messages.2591165 Very strange thing happened today
+V37.14.7.3	corpus_gap	-	CL-RM-505981	mailing_list	primary	ROW_MINE	w2g14-b224e	supplemented	freebsd-hackers.messages.2516533 Re: kern/1043: unlink(2) should not let superuser remove directories
+V37.14.7.5	corpus_gap	-	CL-RM-505983	mailing_list	primary	ROW_MINE	w2g14-b224e	supplemented	freebsd-hackers.messages.2516221 Re: _ANSI_SOURCE... who defines this puppy
