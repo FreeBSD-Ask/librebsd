@@ -402,3 +402,22 @@ V37.11.9.5	corpus_gap	1786	CL-RM-504687	magazine-article	primary	D1	w2g14-b220	s
 V37.11.10.1	corpus_gap	4123	CL-RM-504689	news	primary	D1	w2g14-b220	supplemented	ref4123#0 FreeBSD 14.0-RELEASE Announcement
 V37.11.10.2	corpus_gap	10408	CL-RM-504691	official_doc	primary	D1	w2g14-b220	supplemented	ref10408#6 FreeBSD Release Engineering
 V37.11.10.4	corpus_gap	12667	CL-RM-504693	mailing_list	primary	D1	w2g14-b220	supplemented	ref12667#0 Update to the Release Engineering Team Roster（freebsd-announce，2023-11-18）
+V37.12.1.1	corpus_gap	60	CL-RM-504824	official_doc	primary	D1	w2g14-b221	supplemented	ref60#116 FreeBSD Handbook
+V37.12.1.2	corpus_gap	60	CL-RM-504826	official_doc	primary	D1	w2g14-b221	supplemented	ref60#4719 FreeBSD Handbook
+V37.12.1.3	corpus_gap	10569	CL-RM-504828	official_doc	primary	D1	w2g14-b221	supplemented	ref10569#39 build(7) — FreeBSD 杂类手册页（构建系统导引）
+V37.12.1.4	corpus_gap	4125	CL-RM-504830	official_doc	primary	D1	w2g14-b221	supplemented	ref4125#0 entry05539 en articles committers guide
+V37.12.2.1	corpus_gap	10567	CL-RM-504832	official_doc	primary	D1	w2g14-b221	supplemented	ref10567#16 development(7)
+V37.12.2.2	corpus_gap	10569	CL-RM-504834	official_doc	primary	D1	w2g14-b221	supplemented	ref10569#8 build(7) — FreeBSD 杂类手册页（构建系统导引）
+V37.12.2.3	corpus_gap	198	CL-RM-504836	academic_work	secondary	D1	w2g14-b221	supplemented	ref198#11 Incremental and Decentralized Integration in FreeBSD
+V37.12.2.4	corpus_gap	198	CL-RM-504838	academic_work	secondary	D1	w2g14-b221	supplemented	ref198#17 Incremental and Decentralized Integration in FreeBSD
+V37.12.2.5	corpus_gap	198	CL-RM-504840	academic_work	secondary	D1	w2g14-b221	supplemented	ref198#23 Incremental and Decentralized Integration in FreeBSD
+V37.12.3.1	corpus_gap	10567	CL-RM-504842	official_doc	primary	D1	w2g14-b221	supplemented	ref10567#15 development(7)
+V37.12.3.2	corpus_gap	60	CL-RM-504844	official_doc	primary	D1	w2g14-b221	supplemented	ref60#4725 FreeBSD Handbook
+V37.12.3.3	corpus_gap	1816	CL-RM-504846	magazine-article	primary	D1	w2g14-b221	supplemented	ref1816#63 FreeBSD Foundation. FreeBSD Journal, January-February 2024.
+V37.12.3.4	corpus_gap	198	CL-RM-504848	academic_work	secondary	D1	w2g14-b221	supplemented	ref198#21 Incremental and Decentralized Integration in FreeBSD
+V37.12.3.5	corpus_gap	10408	CL-RM-504850	official_doc	primary	D1	w2g14-b221	supplemented	ref10408#3 FreeBSD Release Engineering
+V37.12.4.2	corpus_gap	1064	CL-RM-504852	official_doc	primary	D1	w2g14-b221	supplemented	ref1064#9 FreeBSD and Commercial Workloads: Managed Services at NYI
+V37.12.4.3	corpus_gap	1064	CL-RM-504854	official_doc	primary	D1	w2g14-b221	supplemented	ref1064#4 FreeBSD and Commercial Workloads: Managed Services at NYI
+V37.12.4.5	corpus_gap	4260	CL-RM-504856	official_doc	primary	D1	w2g14-b221	supplemented	ref4260#0 Release Information（FreeBSD 官方发行信息页）
+V37.12.5.1	corpus_gap	1588	CL-RM-504858	magazine-article	primary	D1	w2g14-b221	supplemented	ref1588#15 McKusick evolution freebsd governance en
+V37.12.5.2	corpus_gap	1588	CL-RM-504860	magazine-article	primary	D1	w2g14-b221	supplemented	ref1588#9 McKusick evolution freebsd governance en
