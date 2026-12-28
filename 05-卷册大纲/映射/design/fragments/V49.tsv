@@ -21,8 +21,8 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 49	1	1.4	1.4.5	同步模型在 SMP 下的验证负担	filled	
 49	1	1.5	1.5.1	LWKT 与用户线程调度的接缝	filled	
 49	1	1.5	1.5.2	内核子系统对 LWKT 的依赖方式	filled	
-49	1	1.5	1.5.3	中断处理与线程调度的衔接	skeleton	
-49	1	1.5	1.5.4	架构分层中的调度中心位置	skeleton	
+49	1	1.5	1.5.3	中断处理与线程调度的衔接	filled	
+49	1	1.5	1.5.4	架构分层中的调度中心位置	filled	
 49	1	1.5	1.5.5	LWKT 在后续版本中的延续	filled	
 49	1	1.6	1.6.1	重构范围与兼容性代价	skeleton	
 49	1	1.6	1.6.2	驱动适配成本的转嫁方式	skeleton	
