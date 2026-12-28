@@ -70,3 +70,15 @@ V51.7.2.6	corpus_gap	11604	CL-RM-500227	official_doc	primary	D2	supp-V51-b100	su
 V51.1.4.6	corpus_gap	11604	CL-RM-500433	official_doc	primary	D2	supp-V51-b107	supplemented	DOC_MINE ref11604#1686385：05-卷册大纲/第51卷-DragonFly BSD 文化、社会与哲学（2003–2026）/第1章-分化轴总论：多核时代的架构实验与 BSD 遗产重构/1.4-架构实验的边界：创新、兼容性与维护成本/1.4.6-边界收缩的长期收益
 V51.1.3.4	corpus_gap	11604	CL-RM-500451	official_doc	primary	D2	supp-V51-b108	supplemented	DOC_MINE ref11604#1686384：05-卷册大纲/第51卷-DragonFly BSD 文化、社会与哲学（2003–2026）/第1章-分化轴总论：多核时代的架构实验与 BSD 遗产重构/1.3-从工程路线到项目身份：DragonFly 自我定位的形成/1.3.4-与 FreeBSD 关系的再叙述
 V51.1.3.5	corpus_gap	11604	CL-RM-500452	official_doc	primary	D2	supp-V51-b108	supplemented	DOC_MINE ref11604#1686393：05-卷册大纲/第51卷-DragonFly BSD 文化、社会与哲学（2003–2026）/第1章-分化轴总论：多核时代的架构实验与 BSD 遗产重构/1.3-从工程路线到项目身份：DragonFly 自我定位的形成/1.3.5-项目身份与版本序列的分层
+V51.2.3.5	corpus_gap	10507	CL-RM-497531	official_doc	primary	D1	w2g3-b055	supplemented	DOC_MINE ref10507#1（重大架构改动段）
+V51.2.7.4	corpus_gap	10507	CL-RM-498065	official_doc	primary	D1	w2g3-b055	supplemented	DOC_MINE ref10507#1（源码归属段）
+V51.2.7.5	corpus_gap	11605	CL-RM-504769	official_doc	primary	D1	w2g3-b055	supplemented	DOC_MINE ref11605#11＋ref10507#1（开发模式与架构否决）
+V51.3.1.2	corpus_gap	11605	CL-RM-504769	official_doc	primary	D1	w2g3-b055	supplemented	DOC_MINE ref11605#11＋ref10507#1（最终取舍权与否决权）
+V51.3.2.1	corpus_gap	10507	CL-RM-504770	official_doc	primary	D1	w2g3-b055	supplemented	DOC_MINE ref10507#0（SSH DSA KEYS 段）
+V51.3.2.3	corpus_gap	10507	CL-RM-503796	official_doc	primary	D1	w2g3-b054	supplemented	DOC_MINE ref10507#1（b054 补登记）
+V51.3.2.4	corpus_gap	10507	CL-RM-503796	official_doc	primary	D1	w2g3-b054	supplemented	DOC_MINE ref10507#1（b054 补登记）
+V51.3.2.5	corpus_gap	10507	CL-RM-498073	official_doc	primary	D1	w2g3-b055	supplemented	DOC_MINE ref10507#1（源码归属礼节段）
+V51.3.2.6	corpus_gap	10507	CL-RM-504771	official_doc	primary	D1	w2g3-b055	supplemented	DOC_MINE ref10507#1（冲突段）
+V51.3.3.1	corpus_gap	10507	CL-RM-504772	official_doc	primary	D1	w2g3-b055	supplemented	DOC_MINE ref10507#0＋ref11605#11（提交信息结构与统一 diff）
+V51.3.4.2	corpus_gap	10507	CL-RM-504773	official_doc	primary	D1	w2g3-b055	supplemented	DOC_MINE ref10507#1（简单修复通报段）
+V51.3.4.5	corpus_gap	10507	CL-RM-504774	official_doc	primary	D1	w2g3-b055	supplemented	DOC_MINE ref10507#1（新驱动与工具段）
