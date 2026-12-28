@@ -377,3 +377,36 @@ V71.5.7.5	corpus_gap	2010	CL-RM-494212	web_archive		D2	w2g18-b041	supplemented	�
 V71.5.7.5	corpus_gap	2010	CL-RM-494209	web_archive		D2	w2g18-b041	supplemented	联网补证：被记作 period of tension（2026-12-29 008-18 w2g18-b041）
 V71.5.7.5	corpus_gap	2542	CL-RM-494206	web_archive		D1	w2g18-b041	supplemented	联网补证：Groklaw 收束句（2026-12-29 008-18 w2g18-b041）
 V71.5.7.5	corpus_gap	10296	CL-RM-493929	official_doc	primary	D1	w2g18-b041	supplemented	联网补证：FreeBSD 5.0-RELEASE 公告（5.x 系列首发）（2026-12-29 008-18 w2g18-b041）
+V71.5.8.1	corpus_gap	10393	CL-RM-494224	official_doc	primary	D2	w2g18-b042	supplemented	联网补证：TrueNAS 自称部署最广开源 SDS（双底座）（2026-12-29 008-18 w2g18-b042）
+V71.5.8.1	corpus_gap	10445	CL-RM-494604	official_doc	primary	D2	w2g18-b042	supplemented	联网补证：集群后端网络 10/40/100/200 Gb（2026-12-29 008-18 w2g18-b042）
+V71.5.8.1	corpus_gap	10346	CL-RM-494036	talk_interview	secondary_authoritative	D2	w2g18-b042	supplemented	联网补证：NetScaler 六个 FreeBSD 版本节点（2026-12-29 008-18 w2g18-b042）
+V71.5.8.1	corpus_gap	10477	CL-RM-494679	talk_interview	primary	D2	w2g18-b042	supplemented	联网补证：Open Connect 是 Netflix 的 CDN（2026-12-29 008-18 w2g18-b042）
+V71.5.8.1	corpus_gap	10477	CL-RM-494684	talk_interview	primary	D2	w2g18-b042	supplemented	联网补证：OCA 是 Netflix 的 CDN 服务器（2026-12-29 008-18 w2g18-b042）
+V71.5.8.1	corpus_gap	11008	CL-RM-496864	official_doc	primary	D2	w2g18-b042	supplemented	联网补证：m0n0wall：FreeBSD 精简版嵌入式防火墙（2026-12-29 008-18 w2g18-b042）
+V71.5.8.1	corpus_gap	10447	CL-RM-494668	official_doc	primary	D2	w2g18-b042	supplemented	联网补证：NetApp 上游近 300 项改动（2026-12-29 008-18 w2g18-b042）
+V71.5.8.2	corpus_gap	10478	CL-RM-494681	official_doc	primary	D2	w2g18-b042	supplemented	联网补证：单机 10-120TB／1-4 万连接／10-40Gbps（2026-12-29 008-18 w2g18-b042）
+V71.5.8.2	corpus_gap	10502	CL-RM-494810	official_doc	primary	D2	w2g18-b042	supplemented	联网补证：2,277,845 TCP 连接（运营者自述）（2026-12-29 008-18 w2g18-b042）
+V71.5.8.2	corpus_gap	10501	CL-RM-494811	talk_interview	primary	D2	w2g18-b042	supplemented	联网补证：峰值 2.8M 连接（实验性）（2026-12-29 008-18 w2g18-b042）
+V71.5.8.2	corpus_gap	10479	CL-RM-494688	official_doc	primary	D2	w2g18-b042	supplemented	联网补证：375 Gbit/s、CPU 53% 自述（2026-12-29 008-18 w2g18-b042）
+V71.5.8.2	corpus_gap	10404	CL-RM-494509	official_doc	primary	D2	w2g18-b042	supplemented	联网补证：Bostic 供述：Net/2 下载 tens of thousands（2026-12-29 008-18 w2g18-b042）
+V71.5.8.2	corpus_gap	10323	CL-RM-493958	magazine-article	secondary_authoritative	D1	w2g18-b042	supplemented	联网补证：386BSD 0.1 下载 250,000（访谈）（2026-12-29 008-18 w2g18-b042）
+V71.5.8.2	corpus_gap	10226	CL-RM-493784	magazine-article	primary	D1	w2g18-b042	supplemented	联网补证：Release 0.0：一个月 100,000 站点（估计）（2026-12-29 008-18 w2g18-b042）
+V71.5.8.2	corpus_gap	10393	CL-RM-494224	official_doc	primary	D2	w2g18-b042	supplemented	联网补证：TrueNAS 最广（定性）（2026-12-29 008-18 w2g18-b042）
+V71.5.8.3	corpus_gap	10346	CL-RM-494036	talk_interview	secondary_authoritative	D2	w2g18-b042	supplemented	联网补证：NetScaler 六节点（网络类）（2026-12-29 008-18 w2g18-b042）
+V71.5.8.3	corpus_gap	10393	CL-RM-494224	official_doc	primary	D2	w2g18-b042	supplemented	联网补证：TrueNAS 部署（存储类）（2026-12-29 008-18 w2g18-b042）
+V71.5.8.3	corpus_gap	10477	CL-RM-494684	talk_interview	primary	D2	w2g18-b042	supplemented	联网补证：OCA（云服务类）（2026-12-29 008-18 w2g18-b042）
+V71.5.8.3	corpus_gap	11008	CL-RM-496864	official_doc	primary	D2	w2g18-b042	supplemented	联网补证：m0n0wall（嵌入式网络类）（2026-12-29 008-18 w2g18-b042）
+V71.5.8.3	corpus_gap	10950	CL-RM-496654	official_doc	primary	D2	w2g18-b042	supplemented	联网补证：W3Techs：Unix 92.2%／Linux 69.9%／BSD 0.1%（2026-12-29 008-18 w2g18-b042）
+V71.5.8.4	corpus_gap	10478	CL-RM-494689	official_doc	primary	D2	w2g18-b042	supplemented	联网补证：10-40Gbps 为设计目标（设计口径）（2026-12-29 008-18 w2g18-b042）
+V71.5.8.4	corpus_gap	10479	CL-RM-494688	official_doc	primary	D2	w2g18-b042	supplemented	联网补证：375 Gbit/s 自述（自述口径）（2026-12-29 008-18 w2g18-b042）
+V71.5.8.4	corpus_gap	10501	CL-RM-494811	talk_interview	primary	D2	w2g18-b042	supplemented	联网补证：2.8M 峰值为实验性（峰值口径）（2026-12-29 008-18 w2g18-b042）
+V71.5.8.4	corpus_gap	10950	CL-RM-496706	official_doc	primary	D2	w2g18-b042	supplemented	联网补证：W3Techs 每日更新、known OS 为分母（2026-12-29 008-18 w2g18-b042）
+V71.5.8.4	corpus_gap	10950	CL-RM-496654	official_doc	primary	D2	w2g18-b042	supplemented	联网补证：W3Techs 数值（2026-12-29 008-18 w2g18-b042）
+V71.5.8.4	corpus_gap	1575	CL-RM-496810	academic_work	secondary_authoritative	D1	w2g18-b042	supplemented	联网补证：4BSD 150 份／4.1BSD 约 400 份（约数）（2026-12-29 008-18 w2g18-b042）
+V71.5.8.4	corpus_gap	1575	CL-RM-496291	academic_work	secondary_authoritative	D1	w2g18-b042	supplemented	联网补证：一年约三十份免费副本（口径并存）（2026-12-29 008-18 w2g18-b042）
+V71.5.8.5	corpus_gap	10950	CL-RM-496706	official_doc	primary	D2	w2g18-b042	supplemented	联网补证：W3Techs 口径（该页自陈）（2026-12-29 008-18 w2g18-b042）
+V71.5.8.5	corpus_gap	10950	CL-RM-496654	official_doc	primary	D2	w2g18-b042	supplemented	联网补证：W3Techs 数值（已核层之例）（2026-12-29 008-18 w2g18-b042）
+V71.5.8.5	corpus_gap	10404	CL-RM-494509	official_doc	primary	D2	w2g18-b042	supplemented	联网补证：Bostic 供述（可推层之例）（2026-12-29 008-18 w2g18-b042）
+V71.5.8.5	corpus_gap	10323	CL-RM-493958	magazine-article	secondary_authoritative	D1	w2g18-b042	supplemented	联网补证：386BSD 下载 250,000（可推层之例）（2026-12-29 008-18 w2g18-b042）
+V71.5.8.5	corpus_gap	10502	CL-RM-494810	official_doc	primary	D2	w2g18-b042	supplemented	联网补证：2,277,845 连接自述（可推层之例）（2026-12-29 008-18 w2g18-b042）
+V71.5.8.5	corpus_gap	10393	CL-RM-494224	official_doc	primary	D2	w2g18-b042	supplemented	联网补证：“most widely deployed”（待证层之例）（2026-12-29 008-18 w2g18-b042）
