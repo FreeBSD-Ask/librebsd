@@ -141,3 +141,13 @@ V41.1.1.4	corpus_gap	1575	CL-RM-504117	academic_work	primary	D1	w2g15-v41-b001	s
 V41.1.1.4	corpus_gap	1586	CL-RM-504118	academic_work	primary	D1	w2g15-v41-b001	supplemented	NetBSD 历史页称此后引入变更包括 4.4BSD Lite，NetBSD 亦被用作其他衍生的基础。（ref1586 blk53，2026-12-28 实取）
 V41.1.1.5	corpus_gap	1565	CL-RM-504119	academic_work	primary	D1	w2g15-v41-b001	supplemented	386BSD 移植取用伯克利汇集的多平台驱动存量，满足初始驱动需求的一半以上。（ref1565 blk307，2026-12-28 实取）
 V41.1.1.5	corpus_gap	1565	CL-RM-504120	academic_work	primary	D1	w2g15-v41-b001	supplemented	自动配置是伯克利 UNIX 的早期创新，至今仍是伯克利系 UNIX 的标志。（ref1565 blk311，2026-12-28 实取）
+V41.1.2.4	corpus_gap	10451	CL-RM-504217	official_doc	primary	D2	w2g15-v41-b002	supplemented	bus_space 的目标是让单一驱动源文件跨架构、单一驱动目标文件跨多种总线操作设备。（ref10451 url，2026-12-28 实取）
+V41.1.2.4	corpus_gap	10451	CL-RM-504218	official_doc	primary	D2	w2g15-v41-b002	supplemented	并非所有总线须实现全部函数，未实现者应致编译期错误，接口以函数原型给出。（ref10451 url，2026-12-28 实取）
+V41.1.2.5	corpus_gap	10451	CL-RM-504219	official_doc	primary	D2	w2g15-v41-b002	supplemented	bus_space_tag_t 的内容属机器相关，机器无关代码应视其为不透明。（ref10451 url，2026-12-28 实取）
+V41.1.2.5	corpus_gap	10450	CL-RM-504220	official_doc	primary	D2	w2g15-v41-b002	supplemented	softc 结构虽局部于驱动，仍应采用 NetBSD 标准配置与命名约定。（ref10450 url，2026-12-28 实取）
+V41.1.4.3	corpus_gap	10452	CL-RM-504221	official_doc	primary	D2	w2g15-v41-b002	supplemented	bus_dma_segment_t 的 ds_addr 与 ds_len 可直接编程进 DMA 控制器的地址与长度寄存器。（ref10452 url，2026-12-28 实取）
+V41.1.4.3	corpus_gap	10452	CL-RM-504222	official_doc	primary	D2	w2g15-v41-b002	supplemented	bus_dmamap_load 为 DMA 传输装载映射，假定参与传输的页均已被连线。（ref10452 url，2026-12-28 实取）
+V41.1.5.4	corpus_gap	10449	CL-RM-504223	official_doc	primary	D2	w2g15-v41-b002	supplemented	自动配置是设备与驱动相匹配的过程，其基本形态是递归地发现并附着总线上的所有设备。（ref10449 url，2026-12-28 实取）
+V41.1.5.4	corpus_gap	10449	CL-RM-504224	official_doc	primary	D2	w2g15-v41-b002	supplemented	config_detach 由父设备调用以解挂子设备，标志分强制与安静两种，且总在线程上下文中调用。（ref10449 url，2026-12-28 实取）
+V41.1.5.5	corpus_gap	10451	CL-RM-504225	official_doc	primary	D2	w2g15-v41-b002	supplemented	bus_space 的目标是让单一驱动源文件跨架构、单一驱动目标文件跨多种总线。（ref10451 url，2026-12-28 实取）
+V41.1.5.5	corpus_gap	10450	CL-RM-504226	official_doc	primary	D2	w2g15-v41-b002	supplemented	每个设备驱动须向系统提供标准的自动配置接口，该接口由 cfattach 结构提供。（ref10450 url，2026-12-28 实取）
