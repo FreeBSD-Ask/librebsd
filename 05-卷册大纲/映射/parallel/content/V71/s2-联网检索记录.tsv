@@ -42,3 +42,8 @@ V71.5.5.2	设备内部组件的命名习惯	uname FreeBSD 11.4-NETSCALER-13.1；
 V71.5.5.3	系统叙事退场的时点	TrueNAS 12.0 FreeNAS rename TrueNAS CORE；NetScaler data sheet no operating system	truenas.com/blog；citrix.com	库内原件核对（前批已联网核过）	更名博客与数据表原文取库内 claims；本批未新增外部检索。	2026-12-29
 V71.5.5.4	组件化的组织后果	Netflix OCA team FreeBSD committers；FreeBSD Release Engineering approval security officer	docs.freebsd.org/en/articles/releng；freebsdfoundation.org	库内原件核对（前批已联网核过）	Netflix 演讲、基金会案例与发布工程文档原文取库内 claims。	2026-12-29
 V71.5.5.5	身份转换的史料表现	4.4BSD-Encumbered 4.4BSD-Lite naming；Citrix Third Party Notices title FreeBSD-based	citrix.com；库内判决与备忘录	库内原件核对（前批已联网核过）	4.4BSD 命名两件（L5）与通知标题取库内 claims；本批未新增外部检索。	2026-12-29
+V71.5.6.1	显式继承与接口借用的替换	TrueNAS Multi-OS middleware OS independent REST API；4.4BSD design goals POSIX-compatible terminal driver	truenas.com/blog；库内专书与备忘录	库内原件核对（前批已联网核过）	4.4BSD 专书／备忘录与 TrueNAS 博客原文均已 quote_verify 核过；本批未新增外部检索。	2026-12-29
+V71.5.6.2	标准接口对系统来源的遮蔽	POSIX socket first released Issue 6 XNS 5.2；FreeBSD ktls standard interfaces	pubs.opengroup.org；man.freebsd.org	库内原件核对（前批已联网核过）	POSIX 页、ktls(4)、audit(4)、standards(7) 原文取库内 claims。	2026-12-29
+V71.5.6.3	兼容层在设备中的作用	NetScaler BLX full-fledged TCP/IP stack bypassing Linux kernel stack veth	docs.netscaler.com；man.netbsd.org	库内原件核对（前批已联网核过）	BLX 架构文档三件与 bus_dma(9)／iflib(9) 手册页原文取库内 claims。	2026-12-29
+V71.5.6.4	标准化进程的制度动力	Open Group success of UNIX approach look-alike operating systems POSIX vendors and users joined	opengroup.org/unix	库内原件核对（前批已联网核过）	Open Group UNIX 页、X/Open 新闻稿、SUF FAQ、新基金会公告原文取库内 claims。	2026-12-29
+V71.5.6.5	接口约定的可考程度	FreeBSD manual pages interface man audit(4) ktls(4) iflib(9)	man.freebsd.org；man.netbsd.org；pubs.opengroup.org	库内原件核对（前批已联网核过）	八件手册页与标准页原文取库内 claims；本批未新增外部检索。	2026-12-29

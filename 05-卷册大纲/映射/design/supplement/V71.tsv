@@ -313,3 +313,37 @@ V71.5.5.5	corpus_gap	10344	CL-RM-494291	official_doc	primary	D2	w2g18-b039	suppl
 V71.5.5.5	corpus_gap	10390	CL-RM-494482	official_doc	primary	D2	w2g18-b039	supplemented	联网补证：品牌更名（换名）（2026-12-29 008-18 w2g18-b039）
 V71.5.5.5	corpus_gap	2538	CL-RM-494806	official_doc	primary	D1	w2g18-b039	supplemented	联网补证：4.4BSD-Encumbered 命名（后缀标许可状态）（2026-12-29 008-18 w2g18-b039）
 V71.5.5.5	corpus_gap	1571	CL-RM-494807	official_doc		D1	w2g18-b039	supplemented	联网补证：4.4 BSD(Lite) 命名（同系列三写法）（2026-12-29 008-18 w2g18-b039）
+V71.5.6.1	corpus_gap	2538	CL-RM-494802	official_doc	primary	D1	w2g18-b040	supplemented	联网补证：4.4BSD 备忘录：VM 源自 MACH，犹他移植（2026-12-29 008-18 w2g18-b040）
+V71.5.6.1	corpus_gap	1137	CL-RM-494775	academic_work	secondary_authoritative	D1	w2g18-b040	supplemented	联网补证：4.4BSD 以 POSIX 兼容终端驱动取代旧驱动（2026-12-29 008-18 w2g18-b040）
+V71.5.6.1	corpus_gap	1137	CL-RM-494770	academic_work	secondary_authoritative	D1	w2g18-b040	supplemented	联网补证：4.4BSD 设计目标：机器谱系显式记源（2026-12-29 008-18 w2g18-b040）
+V71.5.6.1	corpus_gap	10390	CL-RM-494276	official_doc	primary	D2	w2g18-b040	supplemented	联网补证：TrueNAS 中间件 OS independent ＋ REST/WebSocket API（2026-12-29 008-18 w2g18-b040）
+V71.5.6.1	corpus_gap	10390	CL-RM-494497	official_doc	primary	D2	w2g18-b040	supplemented	联网补证：Web UI Angular 新 API 且 OS independent（2026-12-29 008-18 w2g18-b040）
+V71.5.6.1	corpus_gap	10393	CL-RM-494275	official_doc	primary	D2	w2g18-b040	supplemented	联网补证：SCALE 同一套 TrueNAS 工具随 Linux 底座（2026-12-29 008-18 w2g18-b040）
+V71.5.6.2	corpus_gap	10694	CL-RM-495520	official_doc	primary	D2	w2g18-b040	supplemented	联网补证：POSIX socket() 变更史：Issue 6，取自 XNS 5.2（2026-12-29 008-18 w2g18-b040）
+V71.5.6.2	corpus_gap	10840	CL-RM-496116	official_doc	primary	D2	w2g18-b040	supplemented	联网补证：MSG_NOSIGNAL 来自 Open Group 2006 扩展 API 集（2026-12-29 008-18 w2g18-b040）
+V71.5.6.2	corpus_gap	10380	CL-RM-494178	official_doc	primary	D1	w2g18-b040	supplemented	联网补证：ktls(4)：走标准接口无需改动（2026-12-29 008-18 w2g18-b040）
+V71.5.6.2	corpus_gap	10537	CL-RM-494933	official_doc	primary	D1	w2g18-b040	supplemented	联网补证：audit(4)：实现 BSM 标准，最早见于 Solaris（2026-12-29 008-18 w2g18-b040）
+V71.5.6.2	corpus_gap	10390	CL-RM-494276	official_doc	primary	D2	w2g18-b040	supplemented	联网补证：OS independent API 一致（2026-12-29 008-18 w2g18-b040）
+V71.5.6.2	corpus_gap	10696	CL-RM-495521	official_doc	primary	D2	w2g18-b040	supplemented	联网补证：standards(7)：_POSIX_C_SOURCE 决定符合哪个标准（2026-12-29 008-18 w2g18-b040）
+V71.5.6.3	corpus_gap	10403	CL-RM-494327	official_doc	primary	D2	w2g18-b040	supplemented	联网补证：BLX 自带 TCP/IP 栈绕过 Linux 内核栈（2026-12-29 008-18 w2g18-b040）
+V71.5.6.3	corpus_gap	10403	CL-RM-494290	official_doc	primary	D2	w2g18-b040	supplemented	联网补证：BLX 用 Linux 驱动＋veth（2026-12-29 008-18 w2g18-b040）
+V71.5.6.3	corpus_gap	10319	CL-RM-494345	official_doc	primary	D2	w2g18-b040	supplemented	联网补证：BLX 经 veth 送日志至宿主 syslog（2026-12-29 008-18 w2g18-b040）
+V71.5.6.3	corpus_gap	10452	CL-RM-494737	official_doc	primary	D2	w2g18-b040	supplemented	联网补证：bus_dma(9)：总线与机器无关 DMA 接口（2026-12-29 008-18 w2g18-b040）
+V71.5.6.3	corpus_gap	10452	CL-RM-494565	official_doc	primary	D2	w2g18-b040	supplemented	联网补证：bus_dma(9)：类型常量由 port-specific header 定义（2026-12-29 008-18 w2g18-b040）
+V71.5.6.3	corpus_gap	10428	CL-RM-494486	official_doc	primary	D1	w2g18-b040	supplemented	联网补证：iflib(9)：网络接口驱动框架（2026-12-29 008-18 w2g18-b040）
+V71.5.6.3	corpus_gap	10429	CL-RM-494487	official_doc	primary	D1	w2g18-b040	supplemented	联网补证：iflibtxrx(9)：收发函数据接口定义（2026-12-29 008-18 w2g18-b040）
+V71.5.6.4	corpus_gap	10680	CL-RM-495473	official_doc	primary	D2	w2g18-b040	supplemented	联网补证：Open Group：仿制品分歧→厂商与用户共制 POSIX（2026-12-29 008-18 w2g18-b040）
+V71.5.6.4	corpus_gap	10680	CL-RM-495476	official_doc	primary	D2	w2g18-b040	supplemented	联网补证：UNIX 认证始于 1995，Linux 发行版亦取证（2026-12-29 008-18 w2g18-b040）
+V71.5.6.4	corpus_gap	11527	CL-RM-499872	official_doc	secondary_authoritative	D1	w2g18-b040	supplemented	联网补证：X/Open 新闻稿：冠名 UNIX 须 X/Open 检验授牌（2026-12-29 008-18 w2g18-b040）
+V71.5.6.4	corpus_gap	11528	CL-RM-499873	official_doc	secondary_authoritative	D1	w2g18-b040	supplemented	联网补证：Open Group：商标与代码流分离，允许多实现（2026-12-29 008-18 w2g18-b040）
+V71.5.6.4	corpus_gap	11431	CL-RM-499227	official_doc	primary	D2	w2g18-b040	supplemented	联网补证：新基金会公告：以 X/Open 与 POSIX 规范为起点（2026-12-29 008-18 w2g18-b040）
+V71.5.6.4	corpus_gap	804	CL-RM-499818	academic_work		D1	w2g18-b040	supplemented	联网补证：4.2BSD：无 clearly superior protocol，多协议求互操作（2026-12-29 008-18 w2g18-b040）
+V71.5.6.4	corpus_gap	11393	CL-RM-499140	reference_book	secondary_authoritative	D2	w2g18-b040	supplemented	联网补证：1987 AT&T 与 Sun 结盟统一市场到自家版本（2026-12-29 008-18 w2g18-b040）
+V71.5.6.5	corpus_gap	10537	CL-RM-494933	official_doc	primary	D1	w2g18-b040	supplemented	联网补证：audit(4)：BSM 标准 API 可考于手册（2026-12-29 008-18 w2g18-b040）
+V71.5.6.5	corpus_gap	10429	CL-RM-494487	official_doc	primary	D1	w2g18-b040	supplemented	联网补证：iflibtxrx(9)：函数接口为条目（2026-12-29 008-18 w2g18-b040）
+V71.5.6.5	corpus_gap	10428	CL-RM-494486	official_doc	primary	D1	w2g18-b040	supplemented	联网补证：iflib(9)：框架之手冊约定（2026-12-29 008-18 w2g18-b040）
+V71.5.6.5	corpus_gap	10380	CL-RM-494178	official_doc	primary	D1	w2g18-b040	supplemented	联网补证：ktls(4)：标准接口 SSL_read／SSL_write（2026-12-29 008-18 w2g18-b040）
+V71.5.6.5	corpus_gap	10450	CL-RM-494563	official_doc	primary	D2	w2g18-b040	supplemented	联网补证：driver(9)：NetBSD 自动配置接口（2026-12-29 008-18 w2g18-b040）
+V71.5.6.5	corpus_gap	10452	CL-RM-494737	official_doc	primary	D2	w2g18-b040	supplemented	联网补证：bus_dma(9)：接口自陈（2026-12-29 008-18 w2g18-b040）
+V71.5.6.5	corpus_gap	10694	CL-RM-495520	official_doc	primary	D2	w2g18-b040	supplemented	联网补证：POSIX socket() 变更史：约定入标准之时（2026-12-29 008-18 w2g18-b040）
+V71.5.6.5	corpus_gap	10840	CL-RM-496116	official_doc	primary	D2	w2g18-b040	supplemented	联网补证：MSG_NOSIGNAL 增补之标准出处（2026-12-29 008-18 w2g18-b040）
