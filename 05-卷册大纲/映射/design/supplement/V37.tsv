@@ -167,3 +167,31 @@ V37.5.8.5	corpus_gap	1875	CL-RM-503120	magazine-article	primary	D1	w2g14-b208	su
 V37.5.9.1	corpus_gap	1629	CL-RM-503124	academic_work	primary	D1	w2g14-b208	supplemented	ref1629#5 The TrustedBSD MAC Framework: Extensible Kernel Access Control for FreeBSD 5.0
 V37.5.9.2	corpus_gap	1629	CL-RM-503128	academic_work	primary	D1	w2g14-b208	supplemented	ref1629#5 The TrustedBSD MAC Framework: Extensible Kernel Access Control for FreeBSD 5.0
 V37.5.9.3	corpus_gap	10537	CL-RM-503132	official_doc	primary	D1	w2g14-b208	supplemented	ref10537#3 audit(4) — FreeBSD 内核接口手册页（安全事件审计设施）
+V37.5.11.4	corpus_gap	11549	CL-RM-503179	official_doc	primary	D1	w2g14-b210-a	supplemented	ref11549#0 2011 FreeBSD 9.0R release notes
+V37.5.11.5	corpus_gap	11550	CL-RM-503184	official_doc	primary	D1	w2g14-b210-a	supplemented	ref11550#0 2011 FreeBSD 9.0R relnotes detailed
+V37.6.1.3	corpus_gap	10569	CL-RM-503187	official_doc	primary	D1	w2g14-b210-a	supplemented	ref10569#7 build(7) — FreeBSD 杂类手册页（构建系统导引）
+V37.6.2.2	corpus_gap	10569	CL-RM-503191	official_doc	primary	D1	w2g14-b210-a	supplemented	ref10569#75 build(7) — FreeBSD 杂类手册页（构建系统导引）
+V37.6.2.4	corpus_gap	60	CL-RM-503194	official_doc	primary	D1	w2g14-b210-a	supplemented	ref60#4745 FreeBSD Handbook
+V37.6.2.5	corpus_gap	60	CL-RM-503197	official_doc	primary	D1	w2g14-b210-a	supplemented	ref60#4745 FreeBSD Handbook
+V37.6.3.1	corpus_gap	10569	CL-RM-503201	official_doc	primary	D1	w2g14-b210-a	supplemented	ref10569#27 build(7) — FreeBSD 杂类手册页（构建系统导引）
+V37.4.12.3	corpus_gap	1588	CL-RM-503205	magazine-article	primary	D1	w2g14-b205	supplemented	ref1588#5 McKusick evolution freebsd governance en
+V37.4.12.4	corpus_gap	1588	CL-RM-503210	magazine-article	primary	D1	w2g14-b205	supplemented	ref1588#7 McKusick evolution freebsd governance en
+V37.4.12.5	corpus_gap	1588	CL-RM-503214	magazine-article	primary	D1	w2g14-b205	supplemented	ref1588#3 McKusick evolution freebsd governance en
+V37.4.13.1	corpus_gap	4083	CL-RM-503218	official_doc	primary	D1	w2g14-b205	supplemented	ref4083#0 entry03551 releases 5.0R announce
+V37.4.13.3	corpus_gap	4125	CL-RM-503223	official_doc	primary	D1	w2g14-b205	supplemented	ref4125#0 entry05539 en articles committers guide
+V37.4.13.4	corpus_gap	1087	CL-RM-503230	talk_interview	primary	D1	w2g14-b205	supplemented	ref1087#13 status_201110DevSummit
+V37.4.14.1	corpus_gap	1588	CL-RM-503238	magazine-article	primary	D1	w2g14-b205	supplemented	ref1588#4 McKusick evolution freebsd governance en
+V37.4.14.2	corpus_gap	619	CL-RM-503243	talk_interview	primary	D1	w2g14-b205	supplemented	ref619#13 mckusick-the_evolution_of_freebsd_governance-paper
+V37.4.14.3	corpus_gap	1588	CL-RM-503246	magazine-article	primary	D1	w2g14-b205	supplemented	ref1588#9 McKusick evolution freebsd governance en
+V37.4.14.4	corpus_gap	1588	CL-RM-503251	magazine-article	primary	D1	w2g14-b205	supplemented	ref1588#4 McKusick evolution freebsd governance en
+V37.4.14.5	corpus_gap	4083	CL-RM-503257	official_doc	primary	D1	w2g14-b205	supplemented	ref4083#0 entry03551 releases 5.0R announce
+V37.6.4.3	corpus_gap	10569	CL-RM-503276	official_doc	primary	D1	w2g14-b211	supplemented	ref10569#78 build(7) — FreeBSD 杂类手册页（构建系统导引）
+V37.6.4.4	corpus_gap	10569	CL-RM-503280	official_doc	primary	D1	w2g14-b211	supplemented	ref10569#54 build(7) — FreeBSD 杂类手册页（构建系统导引）
+V37.6.5.3	corpus_gap	10569	CL-RM-503284	official_doc	primary	D1	w2g14-b211	supplemented	ref10569#45 build(7) — FreeBSD 杂类手册页（构建系统导引）
+V37.6.5.4	corpus_gap	10569	CL-RM-503287	official_doc	primary	D1	w2g14-b211	supplemented	ref10569#18 build(7) — FreeBSD 杂类手册页（构建系统导引）
+V37.6.5.5	corpus_gap	10569	CL-RM-503291	official_doc	primary	D1	w2g14-b211	supplemented	ref10569#32 build(7) — FreeBSD 杂类手册页（构建系统导引）
+V37.6.6.2	corpus_gap	12655	CL-RM-503295	web_archive	primary	D1	w2g14-b211	supplemented	ref12655#0 Re: Replacing via cvs（freebsd-current，1998-05-19）
+V37.6.6.3	corpus_gap	4125	CL-RM-503300	official_doc	primary	D1	w2g14-b211	supplemented	ref4125#0 FreeBSD Committer's Guide
+V37.6.6.5	corpus_gap	12656	CL-RM-503306	web_archive	primary	D1	w2g14-b211	supplemented	ref12656#0 Towards a more contrib'ified system（freebsd-current，1998-10-22）
+V37.6.7.2	corpus_gap	12660	CL-RM-503310	web_archive	primary	D1	w2g14-b211	supplemented	ref12660#0 2nd Notice: 4 days to code freeze in RELENG_2_2 branch.（freebsd-stable，1997-09-26）
+V37.6.7.3	corpus_gap	12657	CL-RM-503318	web_archive	primary	D1	w2g14-b211	supplemented	ref12657#0 Minutes of the Thursday, April 13th core team meeting in Berkeley（freebsd-hackers，1995-04-19）
