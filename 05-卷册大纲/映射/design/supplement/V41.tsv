@@ -261,3 +261,13 @@ V41.9.11.3	corpus_gap	10500	CL-RM-505958	official_doc	primary	D2	w2g15-v41-b013	
 V41.9.11.3	corpus_gap	10500	CL-RM-505959	official_doc	primary	D2	w2g15-v41-b013	supplemented	Segvguard 的全局开关。（ref10500 blk0，2026-12-29 实取）
 V41.9.11.4	corpus_gap	10500	CL-RM-505960	official_doc	primary	D2	w2g15-v41-b013	supplemented	SSP 的默认化。（ref10500 blk0，2026-12-29 实取）
 V41.9.11.4	corpus_gap	10500	CL-RM-505961	official_doc	primary	D2	w2g15-v41-b013	supplemented	PaX ASLR 的定位。（ref10500 blk0，2026-12-29 实取）
+V41.12.1.1	corpus_gap	1993	CL-RM-506026	academic_work	primary	D2	w2g15-v41-b014	supplemented	build.sh 框架的产出范围。（ref1993 blk433，2026-12-29 实取）
+V41.12.1.1	corpus_gap	1993	CL-RM-506027	academic_work	primary	D2	w2g15-v41-b014	supplemented	sets 目标与 DESTDIR。（ref1993 blk444，2026-12-29 实取）
+V41.12.1.2	corpus_gap	1993	CL-RM-506028	academic_work	primary	D2	w2g15-v41-b014	supplemented	工具链的组成。（ref1993 blk434，2026-12-29 实取）
+V41.12.1.2	corpus_gap	1993	CL-RM-506029	academic_work	primary	D2	w2g15-v41-b014	supplemented	用户态与发行件阶段。（ref1993 blk441，2026-12-29 实取）
+V41.12.1.3	corpus_gap	1993	CL-RM-506030	academic_work	primary	D2	w2g15-v41-b014	supplemented	以构建成功校验架构。（ref1993 blk442，2026-12-29 实取）
+V41.12.1.3	corpus_gap	1993	CL-RM-506031	academic_work	primary	D2	w2g15-v41-b014	supplemented	TOOLCHAIN_MISSING 变量。（ref1993 blk452，2026-12-29 实取）
+V41.12.1.4	corpus_gap	1993	CL-RM-506032	academic_work	primary	D2	w2g15-v41-b014	supplemented	nbmake 包装器。（ref1993 blk457，2026-12-29 实取）
+V41.12.1.4	corpus_gap	1993	CL-RM-506033	academic_work	primary	D2	w2g15-v41-b014	supplemented	TOOLDIR 的唯一性。（ref1993 blk450，2026-12-29 实取）
+V41.12.2.1	corpus_gap	1993	CL-RM-506034	academic_work	primary	D2	w2g15-v41-b014	supplemented	CVS 与两个源码模块。（ref1993 blk431，2026-12-29 实取）
+V41.12.2.1	corpus_gap	1993	CL-RM-506035	academic_work	primary	D2	w2g15-v41-b014	supplemented	稳定分支与 -r 选项。（ref1993 blk432，2026-12-29 实取）

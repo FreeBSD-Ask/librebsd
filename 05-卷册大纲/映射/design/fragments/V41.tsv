@@ -368,11 +368,11 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 41	11	11.6	11.6.3	年表与叙事的分职	skeleton	
 41	11	11.6	11.6.4	发行节奏的松紧变化	skeleton	
 41	11	11.6	11.6.5	时间线的技术读序	skeleton	
-41	12	12.1	12.1.1	一套构建的产出组合	skeleton	
-41	12	12.1	12.1.2	工作流的阶段切分	skeleton	
-41	12	12.1	12.1.3	多平台产出的校验关	skeleton	
-41	12	12.1	12.1.4	工作流的工程羁绊	skeleton	
-41	12	12.2	12.2.1	CVS 仓库的连续性	skeleton	
+41	12	12.1	12.1.1	一套构建的产出组合	filled	
+41	12	12.1	12.1.2	工作流的阶段切分	filled	
+41	12	12.1	12.1.3	多平台产出的校验关	filled	
+41	12	12.1	12.1.4	工作流的工程羁绊	filled	
+41	12	12.2	12.2.1	CVS 仓库的连续性	filled	
 41	12	12.2	12.2.2	新平台引入的提交流程	skeleton	
 41	12	12.2	12.2.3	autoconf 变更的评审关卡	skeleton	
 41	12	12.2	12.2.4	版本控制与移植的榫卯	skeleton	
