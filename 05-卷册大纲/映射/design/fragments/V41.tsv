@@ -142,12 +142,12 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 41	5	5.2	5.2.1	顶层模块分立 src 与 xsrc	filled	
 41	5	5.2	5.2.2	sys／arch 按平台分列机器架构	skeleton	
 41	5	5.2	5.2.3	riscv 平台登记三年后方入发行	skeleton	
-41	5	5.2	5.2.4	源码树由 CVS 统一纳管	skeleton	
+41	5	5.2	5.2.4	源码树由 CVS 统一纳管	filled	
 41	5	5.2	5.2.5	平台表逐年增列与除名	skeleton	
-41	5	5.3	5.3.1	内核配置从 std 文件起手	skeleton	
-41	5	5.3	5.3.2	用户空间待工具链就绪再编	skeleton	
-41	5	5.3	5.3.3	工具、内核与用户态三段递进	skeleton	
-41	5	5.3	5.3.4	增量重跑省去全树重编	skeleton	
+41	5	5.3	5.3.1	内核配置从 std 文件起手	filled	
+41	5	5.3	5.3.2	用户空间待工具链就绪再编	filled	
+41	5	5.3	5.3.3	工具、内核与用户态三段递进	filled	
+41	5	5.3	5.3.4	增量重跑省去全树重编	filled	
 41	5	5.3	5.3.5	顶层 Makefile 退居次位	skeleton	
 41	5	5.4	5.4.1	发布工程统筹排期与 pull-up	skeleton	
 41	5	5.4	5.4.2	分支冻结后只收 pull-up	skeleton	

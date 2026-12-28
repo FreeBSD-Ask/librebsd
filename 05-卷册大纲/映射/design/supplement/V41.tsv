@@ -161,3 +161,13 @@ V41.5.1.5	corpus_gap	1993	CL-RM-504318	academic_work	primary	D1	w2g15-v41-b003	s
 V41.5.1.5	corpus_gap	1993	CL-RM-504319	academic_work	primary	D1	w2g15-v41-b003	supplemented	build.sh 的 -T 选项把 TOOLDIR 设为指定目录；未设定时 nbmake 将被无条件重建。（ref1993 blk445，2026-12-28 实取）
 V41.5.2.1	corpus_gap	1993	CL-RM-504320	academic_work	primary	D1	w2g15-v41-b003	supplemented	通过 cvs(1) 可取的两个主要源码模块为 src 与 xsrc。（ref1993 blk481，2026-12-28 实取）
 V41.5.2.1	corpus_gap	1993	CL-RM-504321	academic_work	primary	D1	w2g15-v41-b003	supplemented	X11SRCDIR／MKX11 与 EXTSRCSRCDIR／MKEXTSRC 成对控制 X11 与 extsrc 的源码目录与是否构建。（ref1993 blk446，2026-12-28 实取）
+V41.5.2.4	corpus_gap	1993	CL-RM-504369	academic_work	primary	D1	w2g15-v41-b004	supplemented	CVS 用于取回 NetBSD 源码树并使其与改动同步；两个主要源码模块为 src 与 xsrc。（ref1993 blk431，2026-12-28 实取）
+V41.5.2.4	corpus_gap	1993	CL-RM-504370	academic_work	primary	D1	w2g15-v41-b004	supplemented	指南警告须选对分支标签以免降级源码树，取源前须设定 CVSROOT。（ref1993 blk431，2026-12-28 实取）
+V41.5.3.1	corpus_gap	1993	CL-RM-504371	academic_work	primary	D1	w2g15-v41-b004	supplemented	内核配置目录列有 std.amd64、std.xen 等文件；起手式是复制 GENERIC 再修改。（ref1993 blk454，2026-12-28 实取）
+V41.5.3.1	corpus_gap	1993	CL-RM-504372	academic_work	primary	D1	w2g15-v41-b004	supplemented	配置文件中以“#”注释启停各行，可用 dmesg 输出核对。（ref1993 blk455，2026-12-28 实取）
+V41.5.3.2	corpus_gap	1993	CL-RM-504373	academic_work	primary	D1	w2g15-v41-b004	supplemented	工具链分阶段工作：先构建工具链，再构建内核。（ref1993 blk440，2026-12-28 实取）
+V41.5.3.2	corpus_gap	1993	CL-RM-504374	academic_work	primary	D1	w2g15-v41-b004	supplemented	build.sh 的命令将编译完整用户空间放入目标对象目录，然后构建发行版。（ref1993 blk441，2026-12-28 实取）
+V41.5.3.3	corpus_gap	1993	CL-RM-504375	academic_work	primary	D1	w2g15-v41-b004	supplemented	release 命令先编译用户空间放入目标对象目录，再构建发行版。（ref1993 blk441，2026-12-28 实取）
+V41.5.3.3	corpus_gap	1993	CL-RM-504376	academic_work	primary	D1	w2g15-v41-b004	supplemented	内核构建分四步：创建或修改配置文件、构建内核、安装内核。（ref1993 blk453，2026-12-28 实取）
+V41.5.3.4	corpus_gap	1993	CL-RM-504377	academic_work	primary	D1	w2g15-v41-b004	supplemented	工具已建时可用 -u 只重建发生变化的工具。（ref1993 blk435，2026-12-28 实取）
+V41.5.3.4	corpus_gap	1993	CL-RM-504378	academic_work	primary	D1	w2g15-v41-b004	supplemented	build.sh 的 -u 把 MKUPDATE 设为 yes，使构建不先运行 make cleandir。（ref1993 blk446，2026-12-28 实取）
