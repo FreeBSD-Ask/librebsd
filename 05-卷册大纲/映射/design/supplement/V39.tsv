@@ -3,3 +3,8 @@ V39.11.1.3	corpus_gap	928	CL-RM-495000	academic_work	primary	D1	supp-V39-kunei-b
 V39.11.1.3	corpus_gap	926	CL-RM-495001	academic_work	primary	D1	supp-V39-kunei-b001	supplemented	库内复用：ref926 备案财务文件全文在库（全文块 3）；一 claim 一 evidence
 V39.3.4.5	corpus_gap	3782	CL-RM-495099	academic_work	primary	D1	g4p2-liutipan-b001	supplemented	库内复用：ref3782 访谈全文在库（154 块；block_index 全 0，库内 evidence 锚按行 id）
 V39.3.4.5	corpus_gap	10571	CL-RM-495100	news	primary	D2	g4p2-liutipan-b001	supplemented	联网新建：Hacker News 讨论串（news.ycombinator.com 2026-11-14 经 Algolia API 取全文）
+V39.1.1.1	corpus_gap	10912	CL-RM-505170	official_doc	primary	D2	w2g19-b114	supplemented	2026-12-27 008-19 补证批 w2g19-b114；L4；见 V39.1.1.1.md 正文与 claim
+V39.1.1.2	corpus_gap	10912	CL-RM-505171	official_doc	primary	D2	w2g19-b114	supplemented	2026-12-27 008-19 补证批 w2g19-b114；L4；见 V39.1.1.2.md 正文与 claim
+V39.1.1.3	corpus_gap	10912	CL-RM-505172	official_doc	primary	D2	w2g19-b114	supplemented	2026-12-27 008-19 补证批 w2g19-b114；L4；见 V39.1.1.3.md 正文与 claim
+V39.1.1.4	corpus_gap	2536	CL-RM-505173	academic_work	primary	D1	w2g19-b114	supplemented	2026-12-27 008-19 补证批 w2g19-b114；L4；见 V39.1.1.4.md 正文与 claim
+V39.1.1.5	corpus_gap	10912	CL-RM-505174	official_doc	primary	D2	w2g19-b114	supplemented	2026-12-27 008-19 补证批 w2g19-b114；L4；见 V39.1.1.5.md 正文与 claim
