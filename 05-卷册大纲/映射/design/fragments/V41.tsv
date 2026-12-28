@@ -135,11 +135,11 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 41	4	4.7	4.7.4	优化收益因平台而异	filled	
 41	4	4.7	4.7.5	优化止步于可测上限	skeleton	
 41	5	5.1	5.1.1	build.sh 随 1.6 首发	filled	
-41	5	5.1	5.1.2	跨构建工具链落在 tooldir 目录	skeleton	
-41	5	5.1	5.1.3	DESTDIR 承接安装树	skeleton	
-41	5	5.1	5.1.4	构建主机、宿主与目标三者分列	skeleton	
-41	5	5.1	5.1.5	build.sh -P 固定源码时间戳	skeleton	
-41	5	5.2	5.2.1	顶层模块分立 src 与 xsrc	skeleton	
+41	5	5.1	5.1.2	跨构建工具链落在 tooldir 目录	filled	
+41	5	5.1	5.1.3	DESTDIR 承接安装树	filled	
+41	5	5.1	5.1.4	构建主机、宿主与目标三者分列	filled	
+41	5	5.1	5.1.5	build.sh -P 固定源码时间戳	filled	
+41	5	5.2	5.2.1	顶层模块分立 src 与 xsrc	filled	
 41	5	5.2	5.2.2	sys／arch 按平台分列机器架构	skeleton	
 41	5	5.2	5.2.3	riscv 平台登记三年后方入发行	skeleton	
 41	5	5.2	5.2.4	源码树由 CVS 统一纳管	skeleton	

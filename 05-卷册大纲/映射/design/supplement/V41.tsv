@@ -151,3 +151,13 @@ V41.1.5.4	corpus_gap	10449	CL-RM-504223	official_doc	primary	D2	w2g15-v41-b002	s
 V41.1.5.4	corpus_gap	10449	CL-RM-504224	official_doc	primary	D2	w2g15-v41-b002	supplemented	config_detach 由父设备调用以解挂子设备，标志分强制与安静两种，且总在线程上下文中调用。（ref10449 url，2026-12-28 实取）
 V41.1.5.5	corpus_gap	10451	CL-RM-504225	official_doc	primary	D2	w2g15-v41-b002	supplemented	bus_space 的目标是让单一驱动源文件跨架构、单一驱动目标文件跨多种总线。（ref10451 url，2026-12-28 实取）
 V41.1.5.5	corpus_gap	10450	CL-RM-504226	official_doc	primary	D2	w2g15-v41-b002	supplemented	每个设备驱动须向系统提供标准的自动配置接口，该接口由 cfattach 结构提供。（ref10450 url，2026-12-28 实取）
+V41.5.1.2	corpus_gap	1993	CL-RM-504312	academic_work	primary	D1	w2g15-v41-b003	supplemented	工具链在宿主上编译后放入自身目录，默认落点为 tooldir.host。（ref1993 blk436，2026-12-28 实取）
+V41.5.1.2	corpus_gap	1993	CL-RM-504313	academic_work	primary	D1	w2g15-v41-b003	supplemented	构建输出摘要打印 TOOLDIR path、DESTDIR path 与 RELEASEDIR path，工具构建至 tooldir 目录。（ref1993 blk435，2026-12-28 实取）
+V41.5.1.3	corpus_gap	1993	CL-RM-504314	academic_work	primary	D1	w2g15-v41-b003	supplemented	DESTDIR 路径不得以斜杠结尾，装入系统根目录须置空，且须位于支持长文件名与硬链接的文件系统。（ref1993 blk447，2026-12-28 实取）
+V41.5.1.3	corpus_gap	1993	CL-RM-504315	academic_work	primary	D1	w2g15-v41-b003	supplemented	build.sh 选项 -D 设定 DESTDIR，默认值为 destdir.MACHINE。（ref1993 blk445，2026-12-28 实取）
+V41.5.1.4	corpus_gap	1993	CL-RM-504316	academic_work	primary	D1	w2g15-v41-b003	supplemented	构建摘要并列给出 Build platform 与 MACHINE／MACHINE_ARCH。（ref1993 blk435，2026-12-28 实取）
+V41.5.1.4	corpus_gap	1993	CL-RM-504317	academic_work	primary	D1	w2g15-v41-b003	supplemented	build.sh 的 -m 选项设定 MACHINE，默认从宿主系统推导。（ref1993 blk445，2026-12-28 实取）
+V41.5.1.5	corpus_gap	1993	CL-RM-504318	academic_work	primary	D1	w2g15-v41-b003	supplemented	build.sh 的 -P 选项把 MKREPRO 与 MKREPRO_TIMESTAMP 设为源码最新 CVS 时间戳以用于可重复构建。（ref1993 blk445，2026-12-28 实取）
+V41.5.1.5	corpus_gap	1993	CL-RM-504319	academic_work	primary	D1	w2g15-v41-b003	supplemented	build.sh 的 -T 选项把 TOOLDIR 设为指定目录；未设定时 nbmake 将被无条件重建。（ref1993 blk445，2026-12-28 实取）
+V41.5.2.1	corpus_gap	1993	CL-RM-504320	academic_work	primary	D1	w2g15-v41-b003	supplemented	通过 cvs(1) 可取的两个主要源码模块为 src 与 xsrc。（ref1993 blk481，2026-12-28 实取）
+V41.5.2.1	corpus_gap	1993	CL-RM-504321	academic_work	primary	D1	w2g15-v41-b003	supplemented	X11SRCDIR／MKX11 与 EXTSRCSRCDIR／MKEXTSRC 成对控制 X11 与 extsrc 的源码目录与是否构建。（ref1993 blk446，2026-12-28 实取）
