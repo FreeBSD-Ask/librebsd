@@ -252,3 +252,11 @@ V19.4.7.4	corpus_gap	3859	CL-RM-505477	academic_work	secondary_authoritative	D1	
 V19.4.7.4	corpus_gap	3859	CL-RM-505478	academic_work	secondary_authoritative	D1	supp-V19-b027	supplemented	ref3859#24：USL 起诉状称 BSDI 试图开发与 USL 及其被许可方所售产品直接竞争的操作系统，并以 BSD/386 之名营销
 V19.4.7.5	corpus_gap	1569	CL-RM-505479	academic_work	secondary_authoritative	D1	supp-V19-b027	supplemented	ref1569#37：Debevoise 法官裁定称该争议属事实之争，双方以专家证据交锋，在现有记录下似由最后发言的一方占优
 V19.4.7.5	corpus_gap	1569	CL-RM-505480	academic_work	secondary_authoritative	D1	supp-V19-b027	supplemented	ref1569#8：同一裁定称被告辩称这些共性几乎全部源自公开可得代码、复制注释或兼容行业标准所致重叠；Carson 不同意并据称找出与接口无关的重叠文件
+V19.4.8.1	corpus_gap	12064	CL-RM-505575	magazine-article	secondary	D1	supp-V19-b028	supplemented	ref12064#url：2000-06《Boardwatch》报道称 BSDI 与 Walnut Creek CD-ROM 的合并把商业 BSD/OS 厂商与 FreeBSD 主要分发商带到一起，指向 BSD Unix 各流派的合一
+V19.4.8.1	corpus_gap	12064	CL-RM-505576	magazine-article	secondary	D1	supp-V19-b028	supplemented	ref12064#url：同一报道称该合并为两种操作系统之间更多代码交融打开门，FreeBSD 部分核心开发者转入 BSDI，BSDI 工程团队成员可能向 FreeBSD 贡献代码
+V19.4.8.3	corpus_gap	11761	CL-RM-505577	official_doc	primary	D1	supp-V19-b028	supplemented	ref11761#url：2001-04-04 Wind River 新闻稿称商业 BSD/OS 的技术创新将继续用于推进 FreeBSD 版本，并为 FreeBSD Project 开发新产品
+V19.4.8.3	corpus_gap	11762	CL-RM-505578	official_doc	primary	D1	supp-V19-b028	supplemented	ref11762#url：2001-04-04 Jordan Hubbard 公告称商业 BSD/OS 的技术创新将继续捐赠给 FreeBSD 项目，并用于开发 FreeBSD 新产品
+V19.4.8.4	corpus_gap	12064	CL-RM-505579	magazine-article	secondary	D1	supp-V19-b028	supplemented	ref12064#url：2000-06《Boardwatch》报道称 BSDI 与 Walnut Creek CD-ROM 于 3 月 9 日宣布合并，以 BSDI 之名组建新公司
+V19.4.8.4	corpus_gap	11761	CL-RM-505580	official_doc	primary	D1	supp-V19-b028	supplemented	ref11761#url：2001-04-04 Wind River 新闻稿称 Wind River 宣布已达成最终协议，收购 Berkeley Software Design, Inc.（BSDi）的软件资产
+V19.4.8.6	corpus_gap	11761	CL-RM-505581	official_doc	primary	D1	supp-V19-b028	supplemented	ref11761#url：2001-04-04 Wind River 新闻稿称 Wind River 将为 FreeBSD 提供运营与技术支持、市场推广与资金
+V19.4.8.6	corpus_gap	11762	CL-RM-505582	official_doc	primary	D1	supp-V19-b028	supplemented	ref11762#url：2001-04-04 Jordan Hubbard 公告称 Wind River 承诺为 FreeBSD 提供运营与技术支持、市场与资金，并继续以商业方式及经 ftp.freebsd.org 免费分发
