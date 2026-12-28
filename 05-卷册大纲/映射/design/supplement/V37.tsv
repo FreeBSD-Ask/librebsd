@@ -466,3 +466,7 @@ V37.6.11.5	corpus_gap	60	CL-RM-505456	official_doc	primary	D1	w2g14-b226	supplem
 V37.6.12.5	corpus_gap	159	CL-RM-505458	talk_interview	primary	D1	w2g14-b226	supplemented	ref159#10 asiabsdcon2018-vmm-slides
 V37.6.13.4	corpus_gap	11435	CL-RM-505460	official_doc	primary	D1	w2g14-b226	supplemented	ref11435#101 FreeBSD Quarterly Status Report（2005-10—2005-12）
 V37.6.13.5	corpus_gap	3918	CL-RM-505462	mailing_list	primary	D1	w2g14-b226	supplemented	ref3918#0 2025 unknown Napierała E T Why I am retiring from contributing to FreeBSD
+V37.14.1.2	corpus_gap	-	CL-RM-505622	mailing_list	primary	ROW_MINE	w2g14-b224a	supplemented	freebsd-current.messages.2560113 Ethernet packet loss
+V37.14.1.3	corpus_gap	-	CL-RM-505624	mailing_list	primary	ROW_MINE	w2g14-b224a	supplemented	freebsd-hackers.messages.2519634 Re: 56kbps hardware?
+V37.14.1.4	corpus_gap	-	CL-RM-505626	mailing_list	primary	ROW_MINE	w2g14-b224a	supplemented	freebsd-hackers.messages.2523609 Bug in FreeBSD TCP Stack: False slow-start on duplicate ACKs
+V37.14.1.5	corpus_gap	-	CL-RM-505628	mailing_list	primary	ROW_MINE	w2g14-b224a	supplemented	freebsd-net.messages.1496506 Re: FreeBSD router performance 
