@@ -489,3 +489,8 @@ V37.14.6.4	corpus_gap	-	CL-RM-505977	mailing_list	primary	ROW_MINE	w2g14-b224e	s
 V37.14.6.5	corpus_gap	-	CL-RM-505979	mailing_list	primary	ROW_MINE	w2g14-b224e	supplemented	freebsd-current.messages.2591165 Very strange thing happened today
 V37.14.7.3	corpus_gap	-	CL-RM-505981	mailing_list	primary	ROW_MINE	w2g14-b224e	supplemented	freebsd-hackers.messages.2516533 Re: kern/1043: unlink(2) should not let superuser remove directories
 V37.14.7.5	corpus_gap	-	CL-RM-505983	mailing_list	primary	ROW_MINE	w2g14-b224e	supplemented	freebsd-hackers.messages.2516221 Re: _ANSI_SOURCE... who defines this puppy
+V37.15.1.1	corpus_gap	-	CL-RM-506036	mailing_list	primary	ROW_MINE	w2g14-b224f	supplemented	freebsd-hackers.messages.2516274 Re: Patches to compile Kernel and Libraries with '-O3 -fomit-frame-pointer'
+V37.15.1.3	corpus_gap	-	CL-RM-506038	mailing_list	primary	ROW_MINE	w2g14-b224f	supplemented	freebsd-hackers.messages.2517325 Re: Chasing the ghost (DDB usage tips).
+V37.15.1.4	corpus_gap	-	CL-RM-506040	mailing_list	primary	ROW_MINE	w2g14-b224f	supplemented	freebsd-hackers.messages.2515563 Re: REMAKE WORLD
+V37.15.2.1	corpus_gap	-	CL-RM-506042	mailing_list	primary	ROW_MINE	w2g14-b224f	supplemented	freebsd-hackers.messages.2515460 Patch ab for wu-archive ftp installs manpages as executables...
+V37.15.2.2	corpus_gap	-	CL-RM-506044	mailing_list	primary	ROW_MINE	w2g14-b224f	supplemented	freebsd-hackers.messages.2516410 European copyright comment translation
