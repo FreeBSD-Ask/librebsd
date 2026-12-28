@@ -194,3 +194,15 @@ V19.4.3.5	corpus_gap	172457	CL-RM-503873	mailing_list	primary	D1	supp-V19-b019	s
 V19.4.3.5	corpus_gap	172464	CL-RM-503874	mailing_list	primary	D1	supp-V19-b019	supplemented	usenet 172464：1992 年 3 月 12 日 Usenet 邮件称 BSDI 的 386/BSD 适合那些想要商业操作系统并愿意为响应式支持付费的人
 V19.4.3.6	corpus_gap	3778	CL-RM-503871	academic_work	secondary_authoritative	D1	supp-V19-b019	supplemented	ref3778#76：McKusick 回顾称 BSDI 的广告请有兴趣的读者拨打 1-800-ITS-Unix
 V19.4.3.6	corpus_gap	172457	CL-RM-503875	mailing_list	primary	D1	supp-V19-b019	supplemented	usenet 172457：1992 年 3 月 12 日 BSDI 总裁 Rob Kolstad 称公司已支付逾 4 万美元法律服务费用以确保代码摆脱 AT&T/USL 商业秘密
+V19.4.4.1	corpus_gap	3859	CL-RM-504237	academic_work	secondary_authoritative	D1	supp-V19-b020	supplemented	ref3859#28：USL 起诉状称 BSDI 于 1992 年 1 月前取得免费电话 1-800-ITS-UNIX
+V19.4.4.1	corpus_gap	172520	CL-RM-504246	mailing_list	primary	D1	supp-V19-b020	supplemented	usenet 172520：1992 年 3 月 7 日 Barry Shein 称 1-800-ITS-UNIX 是对著名的 UNIX 操作系统的有意双关
+V19.4.4.2	corpus_gap	3859	CL-RM-504238	academic_work	secondary_authoritative	D1	supp-V19-b020	supplemented	ref3859#30：USL 起诉状称 BSDI 使用 ITS-UNIX 电话号码意在并可能造成混淆或误认
+V19.4.4.2	corpus_gap	170194	CL-RM-504247	mailing_list	primary	D1	supp-V19-b020	supplemented	usenet 170194：1992 年 7 月 21 日 Sean Eric Fagan 称 AT&T 诉讼的一项指控关于 1-800-ITS-UNIX，该号码已不再有效
+V19.4.4.3	corpus_gap	3860	CL-RM-504239	academic_work	secondary_authoritative	D1	supp-V19-b020	supplemented	ref3860#21：1992 年 4 月 29 日合意令永久禁止 BSDI 以 UNIX 商标识别其电话号码，USL 仍追索损害赔偿
+V19.4.4.3	corpus_gap	3859	CL-RM-504240	academic_work	secondary_authoritative	D1	supp-V19-b020	supplemented	ref3859#56：USL 起诉状请求法院命令 BSDI 交出并销毁一切提及 1-800-ITS-UNIX 的广告或材料
+V19.4.4.4	corpus_gap	3859	CL-RM-504241	academic_work	secondary_authoritative	D1	supp-V19-b020	supplemented	ref3859#32：USL 起诉状称 BSDI 律师曾表示已停止含 UNIX 商标的电话号码广告，但 BSDI 仍未停止使用 1-800-ITS-UNIX 号码
+V19.4.4.4	corpus_gap	170068	CL-RM-504248	mailing_list	primary	D1	supp-V19-b020	supplemented	usenet 170068：1992 年 7 月 22 日 Ed Carp 反问：是否所有电话号码含 UNIX 者都须改号
+V19.4.4.5	corpus_gap	3859	CL-RM-504242	academic_work	secondary_authoritative	D1	supp-V19-b020	supplemented	ref3859#10：USL 起诉状称本案为依联邦兰哈姆法（15 U.S.C. §1051 等）及新泽西州法提起的商标侵权、虚假广告与不正当竞争之诉
+V19.4.4.5	corpus_gap	3859	CL-RM-504243	academic_work	secondary_authoritative	D1	supp-V19-b020	supplemented	ref3859#32：USL 起诉状称 BSDI 律师表示已停止含 UNIX 商标的电话号码广告，但 BSDI 未停止使用该号码
+V19.4.4.6	corpus_gap	3778	CL-RM-504244	academic_work	secondary_authoritative	D1	supp-V19-b020	supplemented	ref3778#76：McKusick 回顾称 BSDI 广告请有兴趣的读者拨打 1-800-ITS-Unix
+V19.4.4.6	corpus_gap	3859	CL-RM-504245	academic_work	secondary_authoritative	D1	supp-V19-b020	supplemented	ref3859#29：USL 起诉状称 BSDI 已将 ITS-UNIX 电话号码列入广告与促销材料
