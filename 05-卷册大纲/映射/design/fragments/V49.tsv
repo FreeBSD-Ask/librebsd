@@ -76,9 +76,9 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 49	3	3.3	3.3.5	同步中断后的恢复路径	filled	
 49	3	3.4	3.4.1	默认文件系统的切换时点	filled	
 49	3	3.4	3.4.2	HAMMER1 的部署范围与用例	filled	
-49	3	3.4	3.4.3	性能瓶颈的实际表现	skeleton	
+49	3	3.4	3.4.3	性能瓶颈的实际表现	filled	
 49	3	3.4	3.4.4	运维经验与使用门槛	filled	
-49	3	3.4	3.4.5	限制清单对后续设计的输入	skeleton	
+49	3	3.4	3.4.5	限制清单对后续设计的输入	filled	
 49	3	3.5	3.5.1	重写决策的触发因素	skeleton	
 49	3	3.5	3.5.2	HAMMER1 缺陷的清单化复盘	filled	
 49	3	3.5	3.5.3	新设计的兼容性承诺	skeleton	
