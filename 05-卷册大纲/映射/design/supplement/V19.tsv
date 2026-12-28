@@ -172,3 +172,15 @@ V19.3.6.5	corpus_gap	3433	CL-RM-503766	academic_work	secondary_authoritative	D1	
 V19.3.6.5	corpus_gap	159510	CL-RM-503771	mailing_list	primary	D1	supp-V19-b017	supplemented	usenet 159510：1993 年 8 月 12 日邮件称据《纽约时报》上周报道交易已于 7 月完成
 V19.3.6.6	corpus_gap	5445	CL-RM-503767	academic_work	secondary_authoritative	D1	supp-V19-b017	supplemented	ref5445#0：转发件称该新闻稿经商业电讯于 1993 年 10 月 11 日星期一发出
 V19.3.6.6	corpus_gap	5444	CL-RM-503768	academic_work	secondary_authoritative	D1	supp-V19-b017	supplemented	ref5444#5：公告尾部商标声明称 UNIX 为注册商标，由 X/Open Company Ltd. 独家许可
+V19.4.2.1	corpus_gap	3778	CL-RM-503854	academic_work	secondary_authoritative	D1	supp-V19-b018	supplemented	ref3778#76：McKusick 回顾称 BSDI 于 1992 年 1 月开始发售含源码与二进制的系统，售价 995 美元
+V19.4.2.1	corpus_gap	3384	CL-RM-503855	academic_work	secondary_authoritative	D1	supp-V19-b018	supplemented	ref3384#0：AUUGN 1992 年 10 月刊载 BSD/386 由 BSDI 以 995 美元出售
+V19.4.2.2	corpus_gap	3384	CL-RM-503856	academic_work	secondary_authoritative	D1	supp-V19-b018	supplemented	ref3384#0：AUUGN 载 BSD/386 与 386BSD 均从 Berkeley NET2 发行件开发而来；NET2 是不含 AT&T 代码的部分系统
+V19.4.2.2	corpus_gap	1543	CL-RM-503857	official_doc	primary	D1	supp-V19-b018	supplemented	ref1543#2762：USL 诉 BSDI 案卷文书提及 BSD/386 所基于的 Net2 软件
+V19.4.2.3	corpus_gap	3778	CL-RM-503858	academic_work	secondary_authoritative	D1	supp-V19-b018	supplemented	ref3778#76：McKusick 回顾称 BSDI 与其他组一样，起初补齐 Bill Jolitz 为 386/BSD 编写的六个缺失文件
+V19.4.2.3	corpus_gap	3384	CL-RM-503859	academic_work	secondary_authoritative	D1	supp-V19-b018	supplemented	ref3384#0：AUUGN 称 NET2 是不含 AT&T 代码的部分系统
+V19.4.2.4	corpus_gap	3384	CL-RM-503860	academic_work	secondary_authoritative	D1	supp-V19-b018	supplemented	ref3384#0：AUUGN 载 BSD/386 当时处于 beta 发行阶段，正式发行尚待多项缺陷修复
+V19.4.2.4	corpus_gap	172518	CL-RM-503863	mailing_list	primary	D1	supp-V19-b018	supplemented	usenet 172518：1992 年 3 月 4 日邮件称 BSD/386 Release 0.3 (Beta) 预定 1992 年 3 月 16 日发布
+V19.4.2.5	corpus_gap	3778	CL-RM-503861	academic_work	secondary_authoritative	D1	supp-V19-b018	supplemented	ref3778#76：McKusick 回顾称 BSDI 于 1992 年 1 月开始发售
+V19.4.2.5	corpus_gap	172518	CL-RM-503864	mailing_list	primary	D1	supp-V19-b018	supplemented	usenet 172518：1992 年 3 月 4 日邮件称 BSD/386 Release 0.3 (Beta) 预定 3 月 16 日发布
+V19.4.2.6	corpus_gap	11044	CL-RM-503862	web_archive	secondary_authoritative	D1	supp-V19-b018	supplemented	ref11044：Klara 载 BSDi 于 1992 年 1 月获加州大学许可后开售商业版 BSD
+V19.4.2.6	corpus_gap	172546	CL-RM-503865	mailing_list	primary	D1	supp-V19-b018	supplemented	usenet 172546：1992 年 3 月 11 日邮件问询 BSD/386 大学站点许可
