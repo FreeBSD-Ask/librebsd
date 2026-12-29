@@ -73,3 +73,5 @@ V69.9.4.6	corpus_gap	10912	CL-RM-496314	official_doc	secondary_authoritative	D1	
 V69.9.5.5	corpus_gap	4058	CL-RM-503882	academic_work	secondary_authoritative	D1	supp-V69-b104	supplemented	ref4058#0｜档案专藏含四张 CD-ROM：前两碟收 Berkeley Systems 各年代段版本，第三碟收最后发行，第四碟收含 SCCS 的最终 /usr/src；等级：L4
 V69.4.5.3	corpus_gap	10665	CL-RM-497311	official_doc	secondary_authoritative	D1	supp-V69-b106	supplemented	ref10665#url｜FreeBSD 官方手册史节载明：Jordan 为改善无网络便利者的分发渠道而接洽 Walnut Creek CDROM；后者不仅支持光盘发行 FreeBSD，更进一步向项目提供工作机与高速互联网连接；等级：L3
 V69.8.3.1	corpus_gap	10872	CL-RM-496165	official_doc	secondary_authoritative	D1	supp-V69-b106	supplemented	ref10872#url｜同一手册把和解诉讼写作“地平线上不期而至的乌云”——重大法律事件在项目自述中被边缘化为天气比喻；等级：L3
+V69.2.7.3	corpus_gap	1708	CL-RM-506170	academic_work	secondary_authoritative	D1	supp-V69-b107	supplemented	ref1708#1294｜法文 FreeBSD 手册开篇记：手册在持续演变，是许多人工作的成果，部分章节可能过时须更新；愿参与此项目者可致信 FreeBSD 文档项目邮件列表；等级：L3
+V69.8.3.5	corpus_gap	1575	CL-RM-500328	academic_work	secondary_authoritative	D1	supp-V69-b107	supplemented	ref1575#470｜4.4BSD-Lite 于 1994 年 6 月以网络发行的相同条款发布：允许源码与二进制形式的自由再分发，只要求保留加州大学版权声明并在使用时代码致谢；完整系统另作 4.4BSD-Encumbered 发行，仍须 USL 源码许可；等级：L4
