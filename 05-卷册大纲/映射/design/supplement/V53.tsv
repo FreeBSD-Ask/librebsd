@@ -170,3 +170,13 @@ V53.4.5.4	corpus_gap	4078	CL-RM-504863	academic_work	primary	D1	w2g3-b100	supple
 V53.4.5.4	corpus_gap	1579	CL-RM-504752	academic_work	primary	D1	w2g3-b100	supplemented	DOC_MINE ref1579#28（3.X 分支终止）
 V53.2.4.1	corpus_gap	1875	CL-RM-505471	academic_work	primary	D1	w2g3-b100	supplemented	DOC_MINE ref1875#134（Tier-1 时点）
 V53.2.4.1	corpus_gap	705	CL-RM-500681	academic_work	primary	D1	w2g3-b100	supplemented	DOC_MINE ref705#59（包源档位构建）
+V53.4.6.1	corpus_gap	10809	CL-RM-508079	official_doc	primary	D1	w2g3-b101	supplemented	DOC_MINE ref10809#6（纯文本与 72 列）
+V53.4.6.1	corpus_gap	10809	CL-RM-508078	official_doc	primary	D1	w2g3-b101	supplemented	DOC_MINE ref10809#3（列表性质）
+V53.4.6.2	corpus_gap	10809	CL-RM-508079	official_doc	primary	D1	w2g3-b101	supplemented	DOC_MINE ref10809#6（纯文本与 72 列）
+V53.4.6.2	corpus_gap	10809	CL-RM-508078	official_doc	primary	D1	w2g3-b101	supplemented	DOC_MINE ref10809#3（列表性质）
+V53.4.6.3	corpus_gap	10809	CL-RM-508080	official_doc	primary	D1	w2g3-b101	supplemented	DOC_MINE ref10809#10（主题行）
+V53.4.6.3	corpus_gap	10809	CL-RM-508082	official_doc	primary	D1	w2g3-b101	supplemented	DOC_MINE ref10809#13（帖子主题）
+V53.4.6.5	corpus_gap	10809	CL-RM-508081	official_doc	primary	D1	w2g3-b101	supplemented	DOC_MINE ref10809#12（签名行）
+V53.4.6.5	corpus_gap	10809	CL-RM-508083	official_doc	primary	D1	w2g3-b101	supplemented	DOC_MINE ref10809#17（争论礼节）
+V53.8.3.3	corpus_gap	11520	CL-RM-508084	official_doc	primary	D1	w2g3-b101	supplemented	DOC_MINE ref11520#1（Secure by Default）
+V53.8.3.3	corpus_gap	11520	CL-RM-508085	official_doc	primary	D1	w2g3-b101	supplemented	DOC_MINE ref11520#4（强安全）
