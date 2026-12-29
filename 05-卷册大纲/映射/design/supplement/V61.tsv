@@ -273,3 +273,4 @@ V61.5.16.5	corpus_gap	12724	CL-RM-508071	official_doc	primary	D2	w2g5-t307-b053	
 V61.5.17.1	corpus_gap	10409	CL-RM-508075	official_doc	primary	D2	w2g5-t307-b054	supplemented	T307 重取源：Wikipedia 引文换为 FreeBSD 安全页（ref10409）＋OpenBSD 安全页（ref12830）＋NetBSD 安全页（ref11102）
 V61.5.17.3	corpus_gap	10063	CL-RM-508086	official_doc	primary	D2	w2g5-t307-b055	supplemented	T307 重取源：Wikipedia 引文换为 OpenBSD 基金会活动页（ref10063）＋NetBSD 安全页（ref11102）＋FreeBSD 基金会 About 页（ref12719）
 V61.5.17.4	corpus_gap	10064	CL-RM-508089	official_doc	primary	D2	w2g5-t307-b056	supplemented	T307 重取源：Wikipedia 引文换为 OpenBSD Hackathons 页（ref10064）＋NetBSD 安全页（ref11102）＋DragonFly 团队页（ref12643）
+V61.5.17.5	corpus_gap	12830	CL-RM-508096	official_doc	primary	D2	w2g5-t307-b057	supplemented	T307 重取源：Wikipedia 引文换为 OpenBSD 安全页（ref12830）＋unveil(2)（ref4247）＋capsicum(4)（ref10514）＋pledge(2)（ref4239）
