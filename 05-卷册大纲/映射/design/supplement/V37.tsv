@@ -513,3 +513,8 @@ V37.16.1.4	corpus_gap	-	CL-RM-506290	mailing_list	primary	ROW_MINE	w2g14-b225a	s
 V37.16.1.5	corpus_gap	-	CL-RM-506292	mailing_list	primary	ROW_MINE	w2g14-b225a	supplemented	freebsd-current.messages.2535874 Re: Going from 2.x to 3.x using 'make world'
 V37.16.2.1	corpus_gap	-	CL-RM-506294	mailing_list	primary	ROW_MINE	w2g14-b225a	supplemented	freebsd-stable.messages.2576903 Re: Need Installation Help...
 V37.16.2.3	corpus_gap	-	CL-RM-506296	mailing_list	primary	ROW_MINE	w2g14-b225a	supplemented	freebsd-current.messages.2535900 Re: SMC EtherEZ PnP
+V37.16.2.4	corpus_gap	-	CL-RM-506847	mailing_list	primary	ROW_MINE	w2g14-b225b	supplemented	freebsd-current.messages.2537880 FYI for those with 3Com 3c905C cards
+V37.16.2.5	corpus_gap	-	CL-RM-506849	mailing_list	primary	ROW_MINE	w2g14-b225b	supplemented	freebsd-current.messages.2536852 ATA success story
+V37.16.3.2	corpus_gap	-	CL-RM-506851	mailing_list	primary	ROW_MINE	w2g14-b225b	supplemented	freebsd-questions.messages.2569476 FreeBSD ipfw vs. ipfilter
+V37.16.3.3	corpus_gap	-	CL-RM-506853	mailing_list	primary	ROW_MINE	w2g14-b225b	supplemented	freebsd-stable.messages.2575675 Problems with ipfw/natd
+V37.16.3.4	corpus_gap	-	CL-RM-506855	mailing_list	primary	ROW_MINE	w2g14-b225b	supplemented	freebsd-isp.messages.1386234 BIND named 4.9.7-T1B too many open files
