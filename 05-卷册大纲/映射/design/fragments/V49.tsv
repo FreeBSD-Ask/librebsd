@@ -219,11 +219,11 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 49	7	7.5	7.5.3	定位陈述与官方表述	filled	
 49	7	7.5	7.5.4	与通用发行版的差异	filled	
 49	7	7.5	7.5.5	定位收缩的历史脉络	filled	
-49	7	7.6	7.6.1	vkernel 的架构设想	skeleton	
-49	7	7.6	7.6.2	用户态内核的启动步骤	skeleton	
+49	7	7.6	7.6.1	vkernel 的架构设想	filled	
+49	7	7.6	7.6.2	用户态内核的启动步骤	filled	
 49	7	7.6	7.6.3	虚拟内核的调试便利	filled	
 49	7	7.6	7.6.4	vkernel 路线的退出原因	filled	
-49	7	7.6	7.6.5	退出后的代码留存状况	skeleton	
+49	7	7.6	7.6.5	退出后的代码留存状况	filled	
 49	7	7.7	7.7.1	与 UML 的用户态内核对照	filled	
 49	7	7.7	7.7.2	微内核消息模型的相似处	skeleton	
 49	7	7.7	7.7.3	性能与隔离的折衷	skeleton	
