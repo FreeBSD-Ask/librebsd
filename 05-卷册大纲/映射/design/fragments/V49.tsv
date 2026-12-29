@@ -129,11 +129,11 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 49	4	4.6	4.6.3	未完成实验的史料价值	skeleton	
 49	4	4.6	4.6.4	未走通路线的研究方法意义	skeleton	
 49	4	4.6	4.6.5	遗产评估的谨慎边界	skeleton	
-49	5	5.1	5.1.1	userland 代码的继承范围	skeleton	
-49	5	5.1	5.1.2	基本命令集的沿用与替换	skeleton	
-49	5	5.1	5.1.3	库接口的兼容承诺	skeleton	
-49	5	5.1	5.1.4	继承带来的维护负担	skeleton	
-49	5	5.1	5.1.5	用户空间分化的起点	skeleton	
+49	5	5.1	5.1.1	userland 代码的继承范围	filled	
+49	5	5.1	5.1.2	基本命令集的沿用与替换	filled	
+49	5	5.1	5.1.3	库接口的兼容承诺	filled	
+49	5	5.1	5.1.4	继承带来的维护负担	filled	
+49	5	5.1	5.1.5	用户空间分化的起点	filled	
 49	5	5.2	5.2.1	基本系统的版本同步机制	skeleton	
 49	5	5.2	5.2.2	维护者分工的实际形态	skeleton	
 49	5	5.2	5.2.3	上游改动的筛选流程	skeleton	
