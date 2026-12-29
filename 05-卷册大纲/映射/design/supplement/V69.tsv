@@ -76,3 +76,4 @@ V69.8.3.1	corpus_gap	10872	CL-RM-496165	official_doc	secondary_authoritative	D1	
 V69.2.7.3	corpus_gap	1708	CL-RM-506170	academic_work	secondary_authoritative	D1	supp-V69-b107	supplemented	ref1708#1294｜法文 FreeBSD 手册开篇记：手册在持续演变，是许多人工作的成果，部分章节可能过时须更新；愿参与此项目者可致信 FreeBSD 文档项目邮件列表；等级：L3
 V69.8.3.5	corpus_gap	1575	CL-RM-500328	academic_work	secondary_authoritative	D1	supp-V69-b107	supplemented	ref1575#470｜4.4BSD-Lite 于 1994 年 6 月以网络发行的相同条款发布：允许源码与二进制形式的自由再分发，只要求保留加州大学版权声明并在使用时代码致谢；完整系统另作 4.4BSD-Encumbered 发行，仍须 USL 源码许可；等级：L4
 V69.3.10.4	corpus_gap	4076	CL-RM-503164	academic_work	secondary_authoritative	D1	supp-V69-b109	supplemented	ref4076#0｜Matthew Dillon 2003 年 7 月 16 日公告 DragonFly BSD——提交记录与公告给出可排序的时间证据；等级：L4
+V69.2.13.5	corpus_gap	61	CL-RM-503014	academic_work	primary	D1	supp-V69-b110	supplemented	ref61#662｜制作补丁前先抓取最新仓库并将改动变基其上，失败则须手动解决冲突；检查暂存改动后，用提交配合 format-patch 生成补丁，或由暂存差异生成统一 diff，其名取提交信息首行；等级：L2
