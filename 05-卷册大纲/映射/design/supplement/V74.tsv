@@ -282,3 +282,6 @@ V74.4.4.3	corpus_gap	11589	CL-RM-500132	academic_work	primary	D2	supp-V74-w2g6-b
 V74.6.5.5	corpus_gap	11509	CL-RM-499768	academic_work	primary	D1	supp-V74-w2g6-b001	supplemented	复用 ref11509#3（推定受污句）；主会话补证
 V74.6.5.5	corpus_gap	11385	CL-RM-499080	academic_work	primary	D2	supp-V74-w2g6-b001	supplemented	复用 ref11385#url（预训练截止句）
 V74.6.5.5	corpus_gap	11385	CL-RM-499081	academic_work	primary	D2	supp-V74-w2g6-b001	supplemented	复用 ref11385#url（不从经验学习句）
+V74.3.8.5	corpus_gap	902	CL-4-256	academic_work	primary	D1	supp-V74-w2g6-b001	supplemented	复用 ref902#1（973 贡献者句）；主会话补证
+V74.3.8.5	corpus_gap	902	CL-4-254	academic_work	primary	D1	supp-V74-w2g6-b001	supplemented	复用 ref902#1（提交与合并数句）
+V74.3.8.5	corpus_gap	10631	CL-RM-495317	academic_work	primary	D2	supp-V74-w2g6-b001	supplemented	复用 ref10631#url（Facebook GitHub 句）
