@@ -445,3 +445,13 @@ V41.11.1.4	corpus_gap	11426	CL-RM-507181	official_doc	primary	D2	w2g15-v41-b032	
 V41.11.1.4	corpus_gap	1993	CL-RM-507182	academic_work	primary	D2	w2g15-v41-b032	supplemented	平台清单。（ref1993 blk50，2026-12-29 实取）
 V41.11.1.5	corpus_gap	1993	CL-RM-507183	academic_work	primary	D2	w2g15-v41-b032	supplemented	新旧硬件性能。（ref1993 blk51，2026-12-29 实取）
 V41.11.1.5	corpus_gap	1648	CL-RM-507184	academic_work	primary	D2	w2g15-v41-b032	supplemented	可移植性的极限。（ref1648 blk11，2026-12-29 实取）
+V41.11.2.1	corpus_gap	12756	CL-RM-507393	official_doc	primary	D2	w2g15-v41-b033	supplemented	8.0 实现清单。（ref12756 blk3，2026-12-29 实取）
+V41.11.2.1	corpus_gap	12756	CL-RM-507394	official_doc	primary	D2	w2g15-v41-b033	supplemented	8.0 工具链清单。（ref12756 blk7，2026-12-29 实取）
+V41.11.2.2	corpus_gap	12756	CL-RM-507395	official_doc	primary	D2	w2g15-v41-b033	supplemented	FDT 与板卡数量。（ref12756 blk6，2026-12-29 实取）
+V41.11.2.2	corpus_gap	12711	CL-RM-507396	official_doc	primary	D2	w2g15-v41-b033	supplemented	单内核覆盖。（ref12711 blk2，2026-12-29 实取）
+V41.11.2.3	corpus_gap	1586	CL-RM-507397	academic_work	primary	D2	w2g15-v41-b033	supplemented	衍生与来源。（ref1586 blk53，2026-12-29 实取）
+V41.11.2.3	corpus_gap	1993	CL-RM-507398	academic_work	primary	D2	w2g15-v41-b033	supplemented	源流。（ref1993 blk49，2026-12-29 实取）
+V41.11.2.4	corpus_gap	11509	CL-RM-507399	official_doc	primary	D2	w2g15-v41-b033	supplemented	审批规范。（ref11509 blk7，2026-12-29 实取）
+V41.11.2.4	corpus_gap	12752	CL-RM-507400	official_doc	primary	D2	w2g15-v41-b033	supplemented	KNF 风格指南。（ref12752 blk2，2026-12-29 实取）
+V41.11.2.5	corpus_gap	1993	CL-RM-507401	academic_work	primary	D2	w2g15-v41-b033	supplemented	pkgsrc 集合。（ref1993 blk51，2026-12-29 实取）
+V41.11.2.5	corpus_gap	12755	CL-RM-507402	official_doc	primary	D2	w2g15-v41-b033	supplemented	测试套件。（ref12755 blk2，2026-12-29 实取）
