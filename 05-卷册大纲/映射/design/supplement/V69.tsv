@@ -77,3 +77,4 @@ V69.2.7.3	corpus_gap	1708	CL-RM-506170	academic_work	secondary_authoritative	D1	
 V69.8.3.5	corpus_gap	1575	CL-RM-500328	academic_work	secondary_authoritative	D1	supp-V69-b107	supplemented	ref1575#470｜4.4BSD-Lite 于 1994 年 6 月以网络发行的相同条款发布：允许源码与二进制形式的自由再分发，只要求保留加州大学版权声明并在使用时代码致谢；完整系统另作 4.4BSD-Encumbered 发行，仍须 USL 源码许可；等级：L4
 V69.3.10.4	corpus_gap	4076	CL-RM-503164	academic_work	secondary_authoritative	D1	supp-V69-b109	supplemented	ref4076#0｜Matthew Dillon 2003 年 7 月 16 日公告 DragonFly BSD——提交记录与公告给出可排序的时间证据；等级：L4
 V69.2.13.5	corpus_gap	61	CL-RM-503014	academic_work	primary	D1	supp-V69-b110	supplemented	ref61#662｜制作补丁前先抓取最新仓库并将改动变基其上，失败则须手动解决冲突；检查暂存改动后，用提交配合 format-patch 生成补丁，或由暂存差异生成统一 diff，其名取提交信息首行；等级：L2
+V69.8.5.4	corpus_gap	810	CL-RM-504652	academic_work	primary	D1	supp-V69-b111	supplemented	ref810#210｜萨卢斯记第一版《UNIX 程序员手册》（1971-11-03）按命令、系统调用、子程序、特殊文件、文件格式、用户维护程序、杂项分节，十五年后 4.3BSD 七卷手册仍按同样节次编排；等级：L2
