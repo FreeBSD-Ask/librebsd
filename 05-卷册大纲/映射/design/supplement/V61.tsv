@@ -277,3 +277,4 @@ V61.5.17.5	corpus_gap	12830	CL-RM-508096	official_doc	primary	D2	w2g5-t307-b057	
 V61.5.18.1	corpus_gap	12835	CL-RM-508100	official_doc	primary	D2	w2g5-t307-b058	supplemented	T307 重取源：Wikipedia 引文换为 SELinux README（新建 ref）＋Microsoft Learn MIC（新建 ref）＋capsicum(4)（ref10514）
 V61.5.18.2	corpus_gap	12837	CL-RM-508103	official_doc	primary	D2	w2g5-t307-b059	supplemented	T307 重取源：Wikipedia 引文换为 Linux 内核 seccomp 文档（新建 ref）＋capsicum(4)（ref10514）
 V61.5.18.3	corpus_gap	12838	CL-RM-508117	official_doc	primary	D2	w2g5-t307-b060	supplemented	T307 重取源：Wikipedia 引文换为 Microsoft Learn TPM 概述（新建 ref）＋Apple SIP 页（新建 ref）＋Microsoft Learn UAC 页（新建 ref）＋Microsoft Learn MIC（ref12836）
+V61.5.18.4	corpus_gap	12835	CL-RM-508121	official_doc	primary	D2	w2g5-t307-b061	supplemented	T307 重取源：Wikipedia 引文换为 SELinux README（ref12835）＋Microsoft Learn MIC（ref12836）＋capsicum(4)（ref10514）
