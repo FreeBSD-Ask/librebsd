@@ -274,3 +274,13 @@ V51.7.6.2	corpus_gap	12822	CL-RM-507936	official_doc	primary	D1	w2g3-b093	supple
 V51.7.6.2	corpus_gap	12822	CL-RM-507937	official_doc	primary	D1	w2g3-b093	supplemented	DOC_MINE ref12822#26（项目定位）
 V51.7.6.4	corpus_gap	12822	CL-RM-507934	official_doc	primary	D1	w2g3-b093	supplemented	DOC_MINE ref12822#11（源码可得性）
 V51.7.6.4	corpus_gap	12822	CL-RM-507936	official_doc	primary	D1	w2g3-b093	supplemented	DOC_MINE ref12822#30（命名来源）
+V51.5.2.1	corpus_gap	10274	CL-RM-507943	web_archive	primary	D1	w2g3-b094	supplemented	DOC_MINE ref10274#27（VFS 最大工程）
+V51.5.2.1	corpus_gap	10274	CL-RM-507950	web_archive	primary	D1	w2g3-b094	supplemented	DOC_MINE ref10274#28（VOP_LOOKUP 重做）
+V51.5.6.5	corpus_gap	10274	CL-RM-507944	web_archive	primary	D1	w2g3-b094	supplemented	DOC_MINE ref10274#24（模拟层用户态）
+V51.5.6.5	corpus_gap	10274	CL-RM-507945	web_archive	primary	D1	w2g3-b094	supplemented	DOC_MINE ref10274#26（系统调用原语）
+V51.7.6.3	corpus_gap	10553	CL-RM-507946	official_doc	primary	D1	w2g3-b094	supplemented	DOC_MINE ref10553#4（硬件捐赠责任）
+V51.7.6.3	corpus_gap	10553	CL-RM-507947	official_doc	primary	D1	w2g3-b094	supplemented	DOC_MINE ref10553#10（名单维护入口）
+V51.7.6.5	corpus_gap	10523	CL-RM-507948	news	primary	D1	w2g3-b094	supplemented	DOC_MINE ref10523#2（Digest 维护者）
+V51.7.6.5	corpus_gap	12822	CL-RM-507935	official_doc	primary	D1	w2g3-b094	supplemented	DOC_MINE ref12822#22（FTP 或 GIT 获取）
+V51.7.6.6	corpus_gap	10274	CL-RM-507949	web_archive	primary	D1	w2g3-b094	supplemented	DOC_MINE ref10274#30（基于消息的 API）
+V51.7.6.6	corpus_gap	10274	CL-RM-507951	web_archive	primary	D1	w2g3-b094	supplemented	DOC_MINE ref10274#29（VOP 线程化）
