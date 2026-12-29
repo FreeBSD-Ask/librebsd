@@ -339,3 +339,13 @@ V41.9.8.3	corpus_gap	12756	CL-RM-506628	official_doc	primary	D2	w2g15-v41-b021	s
 V41.9.8.3	corpus_gap	12756	CL-RM-506629	official_doc	primary	D2	w2g15-v41-b021	supplemented	PIE 的架构清单。（ref12756 blk3，2026-12-29 实取）
 V41.9.8.4	corpus_gap	12756	CL-RM-506630	official_doc	primary	D2	w2g15-v41-b021	supplemented	旧硬件的失效情形。（ref12756 blk5，2026-12-29 实取）
 V41.9.8.4	corpus_gap	12756	CL-RM-506631	official_doc	primary	D2	w2g15-v41-b021	supplemented	xen 的失效情形。（ref12756 blk18，2026-12-29 实取）
+V41.5.6.1	corpus_gap	12755	CL-RM-506661	official_doc	primary	D2	w2g15-v41-b022	supplemented	ATF 的起点版本。（ref12755 blk29，2026-12-29 实取）
+V41.5.6.1	corpus_gap	12754	CL-RM-506662	official_doc	primary	D2	w2g15-v41-b022	supplemented	ATF 的定位。（ref12754 blk3，2026-12-29 实取）
+V41.5.6.2	corpus_gap	12755	CL-RM-506663	official_doc	primary	D2	w2g15-v41-b022	supplemented	tests.tgz 安装集。（ref12755 blk3，2026-12-29 实取）
+V41.5.6.2	corpus_gap	12755	CL-RM-506664	official_doc	primary	D2	w2g15-v41-b022	supplemented	安装时选择 tests.tgz。（ref12755 blk10，2026-12-29 实取）
+V41.5.6.3	corpus_gap	12754	CL-RM-506665	official_doc	primary	D2	w2g15-v41-b022	supplemented	atf-report 的转换。（ref12754 blk12，2026-12-29 实取）
+V41.5.6.3	corpus_gap	12754	CL-RM-506666	official_doc	primary	D2	w2g15-v41-b022	supplemented	atf-formats 的格式说明。（ref12754 blk19，2026-12-29 实取）
+V41.5.6.4	corpus_gap	12755	CL-RM-506667	official_doc	primary	D2	w2g15-v41-b022	supplemented	周期重跑。（ref12755 blk9，2026-12-29 实取）
+V41.5.6.4	corpus_gap	12755	CL-RM-506668	official_doc	primary	D2	w2g15-v41-b022	supplemented	结果报告。（ref12755 blk14，2026-12-29 实取）
+V41.5.6.5	corpus_gap	12755	CL-RM-506669	official_doc	primary	D2	w2g15-v41-b022	supplemented	失败报告渠道。（ref12755 blk26，2026-12-29 实取）
+V41.5.6.5	corpus_gap	12755	CL-RM-506670	official_doc	primary	D2	w2g15-v41-b022	supplemented	测试程序集增长。（ref12755 blk29，2026-12-29 实取）

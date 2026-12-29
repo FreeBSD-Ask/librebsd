@@ -159,11 +159,11 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 41	5	5.5	5.5.3	安装镜像由 build.sh 生成	filled	
 41	5	5.5	5.5.4	快照 README 注明是否官方	skeleton	
 41	5	5.5	5.5.5	发行散列经安全官密钥签署	skeleton	
-41	5	5.6	5.6.1	ATF 自 5.0 起随系统发行	skeleton	
-41	5	5.6	5.6.2	测试套件单列为 tests.tgz	skeleton	
-41	5	5.6	5.6.3	测试报告可转 csv 与 xml	skeleton	
-41	5	5.6	5.6.4	官方测试按分支逐日重跑	skeleton	
-41	5	5.6	5.6.5	测试扩面之后的人力承接	skeleton	
+41	5	5.6	5.6.1	ATF 自 5.0 起随系统发行	filled	
+41	5	5.6	5.6.2	测试套件单列为 tests.tgz	filled	
+41	5	5.6	5.6.3	测试报告可转 csv 与 xml	filled	
+41	5	5.6	5.6.4	官方测试按分支逐日重跑	filled	
+41	5	5.6	5.6.5	测试扩面之后的人力承接	filled	
 41	6	6.1	6.1.1	FFS 的磁盘布局继承	filled	
 41	6	6.1	6.1.2	文件系统语义的 BSD 底色	filled	
 41	6	6.1	6.1.3	FFS 在大容量介质上的伸展	filled	
