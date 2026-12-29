@@ -29,3 +29,6 @@ V70.5.10.4	corpus_gap	11654	CL-RM-501698	official_doc	primary	D1	008-16-b079	sup
 V70.3.4.5	corpus_gap	10509	CL-RM-506679	official_doc	primary	D1	008-16-b080	supplemented	ref10509#1｜DragonFly 首页：vkernel 作为用户进程运行（另 ref10252#url／CL-RM-494152）
 V70.4.4.2	corpus_gap	10509	CL-RM-506465	official_doc	primary	D1	008-16-b080	supplemented	ref10509#1｜DragonFly 首页：HAMMER2 快照压缩去重（另 ref10521#url／CL-RM-494883）
 V70.4.4.3	corpus_gap	10509	CL-RM-504912	official_doc	primary	D1	008-16-b080	supplemented	ref10509#3｜DragonFly 首页：swapcache 与存储栈
+V70.4.4.1	corpus_gap	10509	CL-RM-494858	official_doc	primary	D1	008-16-b081	supplemented	ref10509#url｜DragonFly 首页：锁简化与 SMP 重写（另 ref10509#4／CL-RM-506543）
+V70.3.6.4	corpus_gap	10509	CL-RM-504911	official_doc	primary	D1	008-16-b081	supplemented	ref10509#1｜DragonFly 首页：同属一类操作系统与祖先代码
+V70.4.6.2	corpus_gap	10509	CL-RM-505192	official_doc	primary	D1	008-16-b081	supplemented	ref10509#4｜DragonFly 首页：dports 数千应用（另 ref10509#url／CL-RM-495870）
