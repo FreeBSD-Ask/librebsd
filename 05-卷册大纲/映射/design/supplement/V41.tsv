@@ -495,3 +495,13 @@ V41.5.2.3	corpus_gap	12763	CL-RM-507612	official_doc	primary	D2	w2g15-v41-b037	s
 V41.5.2.3	corpus_gap	12763	CL-RM-507613	official_doc	primary	D2	w2g15-v41-b037	supplemented	riscv 发行信息。（ref12763 blk1，2026-12-29 实取）
 V41.5.4.2	corpus_gap	11509	CL-RM-507614	official_doc	primary	D2	w2g15-v41-b037	supplemented	pull-up 前测试。（ref11509 blk11，2026-12-29 实取）
 V41.5.4.2	corpus_gap	11509	CL-RM-507615	official_doc	primary	D2	w2g15-v41-b037	supplemented	分支与单补丁提交。（ref11509 blk13，2026-12-29 实取）
+V41.5.4.5	corpus_gap	11509	CL-RM-507648	official_doc	primary	D2	w2g15-v41-b038	supplemented	releng 小组。（ref11509 blk11，2026-12-29 实取）
+V41.5.4.5	corpus_gap	12413	CL-RM-507649	official_doc	primary	D2	w2g15-v41-b038	supplemented	开发者名录。（ref12413 blk1，2026-12-29 实取）
+V41.5.5.1	corpus_gap	1586	CL-RM-507650	academic_work	primary	D2	w2g15-v41-b038	supplemented	早期发行日期。（ref1586 blk1，2026-12-29 实取）
+V41.5.5.1	corpus_gap	1586	CL-RM-507651	academic_work	primary	D2	w2g15-v41-b038	supplemented	近期发行日期。（ref1586 blk2，2026-12-29 实取）
+V41.5.5.4	corpus_gap	12756	CL-RM-507652	official_doc	primary	D2	w2g15-v41-b038	supplemented	下载渠道。（ref12756 blk8，2026-12-29 实取）
+V41.5.5.4	corpus_gap	12756	CL-RM-507653	official_doc	primary	D2	w2g15-v41-b038	supplemented	正式发布。（ref12756 blk0，2026-12-29 实取）
+V41.5.5.5	corpus_gap	12756	CL-RM-507654	official_doc	primary	D2	w2g15-v41-b038	supplemented	散列签署。（ref12756 blk9，2026-12-29 实取）
+V41.5.5.5	corpus_gap	12755	CL-RM-507655	official_doc	primary	D2	w2g15-v41-b038	supplemented	测试套件。（ref12755 blk3，2026-12-29 实取）
+V41.6.5.4	corpus_gap	1993	CL-RM-507656	academic_work	primary	D2	w2g15-v41-b038	supplemented	cgd 分层。（ref1993 blk155，2026-12-29 实取）
+V41.6.5.4	corpus_gap	1993	CL-RM-507657	academic_work	primary	D2	w2g15-v41-b038	supplemented	Adiantum 性能。（ref1993 blk156，2026-12-29 实取）

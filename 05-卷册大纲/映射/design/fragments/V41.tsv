@@ -153,12 +153,12 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 41	5	5.4	5.4.2	分支冻结后只收 pull-up	filled	
 41	5	5.4	5.4.3	变更清单随公告逐条列名	filled	
 41	5	5.4	5.4.4	pull-up 须附提交邮件或补丁	filled	
-41	5	5.4	5.4.5	releng 成员名录见于项目页	skeleton	
-41	5	5.5	5.5.1	1.6 周期内三十九平台近逐日	skeleton	
+41	5	5.4	5.4.5	releng 成员名录见于项目页	filled	
+41	5	5.5	5.5.1	1.6 周期内三十九平台近逐日	filled	
 41	5	5.5	5.5.2	images 与 shared 分流	filled	
 41	5	5.5	5.5.3	安装镜像由 build.sh 生成	filled	
-41	5	5.5	5.5.4	快照 README 注明是否官方	skeleton	
-41	5	5.5	5.5.5	发行散列经安全官密钥签署	skeleton	
+41	5	5.5	5.5.4	快照 README 注明是否官方	filled	
+41	5	5.5	5.5.5	发行散列经安全官密钥签署	filled	
 41	5	5.6	5.6.1	ATF 自 5.0 起随系统发行	filled	
 41	5	5.6	5.6.2	测试套件单列为 tests.tgz	filled	
 41	5	5.6	5.6.3	测试报告可转 csv 与 xml	filled	
@@ -187,7 +187,7 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 41	6	6.5	6.5.1	CGD 的密钥管理链条	filled	
 41	6	6.5	6.5.2	加密磁盘的设备外壳	filled	
 41	6	6.5	6.5.3	CGD 与存储框架的接口	filled	
-41	6	6.5	6.5.4	加密开销的度量衡	skeleton	
+41	6	6.5	6.5.4	加密开销的度量衡	filled	
 41	6	6.5	6.5.5	磁盘加密的部署准备	filled	
 41	6	6.6	6.6.1	tmpfs 的内存定位	filled	
 41	6	6.6	6.6.2	临时文件系统的资源围栏	filled	
