@@ -266,3 +266,4 @@ V61.5.15.3	corpus_gap	12818	CL-RM-508030	official_doc	primary	D2	w2g5-t307-b046	
 V61.5.15.4	corpus_gap	12832	CL-RM-508033	official_doc	primary	D2	w2g5-t307-b047	supplemented	T307 重取源：Wikipedia 引文换为 DragonFly 1.4 发行说明（新建 ref）＋手册引言（ref12822）＋3.8 发行说明（ref10462）
 V61.5.15.5	corpus_gap	12822	CL-RM-508036	official_doc	primary	D2	w2g5-t307-b048	supplemented	T307 重取源：Wikipedia 引文换为 DragonFly 手册引言（ref12822）＋2.4 发行说明（ref10464）＋3.8 发行说明（ref10462）＋1.4 发行说明（ref12832）
 V61.5.16.1	corpus_gap	12830	CL-RM-508044	official_doc	primary	D2	w2g5-t307-b049	supplemented	T307 重取源：Wikipedia 引文换为四系官方安全文本（ref12830＋ref10409＋ref11102＋新建 DFly 手册安全章 ref）
+V61.5.16.2	corpus_gap	11173	CL-RM-508048	official_doc	primary	D2	w2g5-t307-b050	supplemented	T307 重取源：Wikipedia 引文换为 OpenBSD 3.3／3.4 发行说明（ref11173／ref11174）＋capsicum(4)（ref10514）＋NetBSD 安全页（ref11102）＋DragonFly 特性清单页（ref12818）
