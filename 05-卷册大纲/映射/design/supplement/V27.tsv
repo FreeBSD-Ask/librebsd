@@ -205,3 +205,11 @@ V27.5.9.4	corpus_gap	218256	CL-RM-507541	mailing_list	primary	D1	supp-V27-b050	s
 V27.5.9.4	corpus_gap	218305	CL-RM-507542	mailing_list	primary	D1	supp-V27-b050	supplemented	usenet 218305：OpenBSD 的安全方向是几年后才形成的
 V27.5.11.1	corpus_gap	159350	CL-RM-507543	mailing_list	primary	D1	supp-V27-b050	supplemented	usenet 159350：NetBSD 0.9 公告发布
 V27.5.11.1	corpus_gap	156373	CL-RM-507544	mailing_list	primary	D1	supp-V27-b050	supplemented	usenet 156373：FreeBSD 2.0 ALPHA 公告发布
+V27.5.15.1	corpus_gap	173693	CL-RM-507616	mailing_list	primary	D1	supp-V27-b051	supplemented	usenet 173693：各 BSD 没有统一的 SMP 实现（大锁与细粒度）
+V27.5.15.1	corpus_gap	231430	CL-RM-507617	mailing_list	primary	D1	supp-V27-b051	supplemented	usenet 231430：soft updates 的数据丢失窗口更大
+V27.5.15.2	corpus_gap	216991	CL-RM-507618	mailing_list	primary	D1	supp-V27-b051	supplemented	usenet 216991：OpenBSD 核心团队人少且需要硬件捐赠与开发者
+V27.5.15.2	corpus_gap	217474	CL-RM-507619	mailing_list	primary	D1	supp-V27-b051	supplemented	usenet 217474：捐赠硬件须雇主许可
+V27.5.5.5	corpus_gap	161764	CL-RM-507620	mailing_list	primary	D1	supp-V27-b051	supplemented	usenet 161764：386BSD BOF 在 USENIX 公告
+V27.5.5.5	corpus_gap	162633	CL-RM-507621	mailing_list	primary	D1	supp-V27-b051	supplemented	usenet 162633：USENIX 386bsd BOF 发起
+V27.5.11.2	corpus_gap	230865	CL-RM-507622	mailing_list	primary	D1	supp-V27-b051	supplemented	usenet 230865：OpenBSD 2.6 正式发布
+V27.5.11.2	corpus_gap	144652	CL-RM-507623	mailing_list	primary	D1	supp-V27-b051	supplemented	usenet 144652：四系各有优点且相对兼容
