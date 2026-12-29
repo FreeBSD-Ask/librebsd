@@ -155,10 +155,10 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 49	5	5.5	5.5.4	上游变更的吸收流程	filled	
 49	5	5.5	5.5.5	依赖关系的维护责任	filled	
 49	5	5.6	5.6.1	二进制包管理器的接入	filled	
-49	5	5.6	5.6.2	仓库签名与信任链	skeleton	
-49	5	5.6	5.6.3	包格式与元数据字段	skeleton	
-49	5	5.6	5.6.4	交付体系对用户的影响	skeleton	
-49	5	5.6	5.6.5	包管理演进的后续走向	skeleton	
+49	5	5.6	5.6.2	仓库签名与信任链	filled	
+49	5	5.6	5.6.3	包格式与元数据字段	filled	
+49	5	5.6	5.6.4	交付体系对用户的影响	filled	
+49	5	5.6	5.6.5	包管理演进的后续走向	filled	
 49	5	5.7	5.7.1	构建工具链的组织结构	skeleton	
 49	5	5.7	5.7.2	发行镜像的生成流程	skeleton	
 49	5	5.7	5.7.3	构建产物的验证环节	skeleton	
