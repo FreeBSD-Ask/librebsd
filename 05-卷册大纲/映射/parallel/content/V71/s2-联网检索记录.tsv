@@ -97,3 +97,4 @@ V71.4.7.2	组件借用与整机派生的区别	PS3 列 Free BSD 与 NetBSD（组
 V71.4.7.3	逆向取证的技术限制	PS4 OSS 页列 FreeBSD Kernel；FreeBSD Kernel 页 1992-2011 版权；逆向受签名/加密/法律条款限制	playstation.com/en-us/oss/ps4/；/ps4/freebsd-kernel/	实时抓取 2026-12-29（visit_page）	逆向取证受签名、加密与法律条款限制，限制使结论停留在版本级。	2026-12-29
 V71.4.7.4	厂商声明与清单的互证	PS4 OSS 页列 FreeBSD Kernel；FreeBSD Kernel 页载 1992-2011 版权	playstation.com/en-us/oss/ps4/；/ps4/freebsd-kernel/	实时抓取 2026-12-29（visit_page）	厂商声明给出组件级证据，清单给出组件级证据，互证才能收紧结论。	2026-12-29
 V71.4.7.5	源流叙述的谨慎边界	PS4 列 FreeBSD Kernel（1992-2011 版权）；PS5 未见 BSD；可证层次 vs 源流叙述	playstation.com/en-us/oss/ps4/；/ps4/freebsd-kernel/；/ps5/	实时抓取 2026-12-29（visit_page）	源流叙述胜于可证层次，超出部分须标存疑，边界即学术纪律。	2026-12-29
+V71.4.6.3	披露清单的完整性声明	Wyze OSS 披露页 AS IS / ACCURACY OR COMPLETENESS / 可随时更新；Sony OSS 页未见同类声明	support.wyze.com/hc/en-us/articles/360032399412；playstation.com/en-us/oss/ps3/	实时抓取 2026-12-29（WebFetch）	Wyze 官方页载清单按现状提供、不担保准确与完整；多厂商频度概括待样本。	2026-12-29
