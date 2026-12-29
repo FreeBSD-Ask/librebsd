@@ -39,7 +39,7 @@ V37	795	795	0	TR-SUBMITTED	17	1	—	待 ykla 验收（795 题）	—	定稿 795�
 V38	70	198	0	TR-SUBMITTED	5	1	—	待 ykla 验收（70 题）	—	定稿 70（filled 70／closed 0）／skeleton 128；账实订正：filled_scope 85→70（2026-12-30 实测）；2026-12-30 全卷落账（5 批：c1—c5 各 b001；c1 23／c2 29／c3 12／c4 1／c5 5；槽 1／2／3／6／9 子代理拟题，槽 4／5／7／8／10 由主会话接手）
 V39	224	441	0	TR-SUBMITTED	12	1	—	待 ykla 验收（224 题）	—	定稿 224（filled 224／closed 0）／skeleton 217；账实订正：filled_scope 87→224、skeleton 354→217（2026-12-30 实测）；2026-12-30 全卷落账（12 批：c1—c12 各 b001；c1 45／c2 35／c3 40／c4 30／c5 29／c6 9／c7 12／c8 9／c9 6／c10 2／c11 5／c12 2；REPLACE 223／KEEP 1；槽 2／3／4／6／7／8 子代理交付，槽 1／5／9／10 由主会话接手）
 V40	155	468	154	TR-ACCEPTED	6	0	V40 全卷（2026-12-23：保留 129／替换 25；2026-12-24 c8-b006 追补 1 题）	待 T312 全链落账（含 H1 漂移 154 件）	—	定稿 155（filled 155／closed 0）／skeleton 313；8.1 节余 5 个 skeleton 待填充后追补
-V41	418	418	25	TR-DRAFTING	4	0	—	第 11 章已合并（30 题），余 288 题续拟	—	定稿 418（filled 418／closed 0）／skeleton 0；账实订正：filled_scope 86→418、h1_drift 21→25、skeleton 332→0（2026-12-30 实测）
+V41	418	418	25	TR-DRAFTING	5	0	—	第 1 章已合并（35 题），余 253 题续拟	—	定稿 418（filled 418／closed 0）／skeleton 0；账实订正：filled_scope 86→418、h1_drift 21→25、skeleton 332→0（2026-12-30 实测）
 V42	62	150	0	TR-PENDING	0	0	—	待启动	—	定稿 62（filled 62／closed 0）／skeleton 88
 V43	70	220	0	TR-PENDING	0	0	—	待启动	—	定稿 70（filled 70／closed 0）／skeleton 150
 V44	168	360	0	TR-PENDING	0	0	—	待启动	—	定稿 168（filled 168／closed 0）／skeleton 192
