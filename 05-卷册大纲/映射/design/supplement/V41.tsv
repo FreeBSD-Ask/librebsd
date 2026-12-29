@@ -349,3 +349,13 @@ V41.5.6.4	corpus_gap	12755	CL-RM-506667	official_doc	primary	D2	w2g15-v41-b022	s
 V41.5.6.4	corpus_gap	12755	CL-RM-506668	official_doc	primary	D2	w2g15-v41-b022	supplemented	结果报告。（ref12755 blk14，2026-12-29 实取）
 V41.5.6.5	corpus_gap	12755	CL-RM-506669	official_doc	primary	D2	w2g15-v41-b022	supplemented	失败报告渠道。（ref12755 blk26，2026-12-29 实取）
 V41.5.6.5	corpus_gap	12755	CL-RM-506670	official_doc	primary	D2	w2g15-v41-b022	supplemented	测试程序集增长。（ref12755 blk29，2026-12-29 实取）
+V41.2.5.1	corpus_gap	12711	CL-RM-506681	official_doc	primary	D2	w2g15-v41-b023	supplemented	evbarm 的定位。（ref12711 blk1，2026-12-29 实取）
+V41.2.5.1	corpus_gap	12711	CL-RM-506682	official_doc	primary	D2	w2g15-v41-b023	supplemented	aarch64 变体。（ref12711 blk5，2026-12-29 实取）
+V41.2.5.3	corpus_gap	12711	CL-RM-506683	official_doc	primary	D2	w2g15-v41-b023	supplemented	earmv7hf 变体。（ref12711 blk4，2026-12-29 实取）
+V41.2.5.3	corpus_gap	12711	CL-RM-506684	official_doc	primary	D2	w2g15-v41-b023	supplemented	端序与测试。（ref12711 blk6，2026-12-29 实取）
+V41.2.5.4	corpus_gap	12711	CL-RM-506685	official_doc	primary	D2	w2g15-v41-b023	supplemented	单一内核的机器范围。（ref12711 blk2，2026-12-29 实取）
+V41.2.5.4	corpus_gap	12711	CL-RM-506686	official_doc	primary	D2	w2g15-v41-b023	supplemented	发行信息条目。（ref12711 blk3，2026-12-29 实取）
+V41.2.5.5	corpus_gap	12711	CL-RM-506687	official_doc	primary	D2	w2g15-v41-b023	supplemented	anita 测试构建。（ref12711 blk11，2026-12-29 实取）
+V41.2.5.5	corpus_gap	12711	CL-RM-506688	official_doc	primary	D2	w2g15-v41-b023	supplemented	qemu 与 autobuild 命名。（ref12711 blk12，2026-12-29 实取）
+V41.2.6.1	corpus_gap	12763	CL-RM-506689	official_doc	primary	D2	w2g15-v41-b023	supplemented	NetBSD/riscv 的定位。（ref12763 blk0，2026-12-29 实取）
+V41.2.6.1	corpus_gap	12763	CL-RM-506690	official_doc	primary	D2	w2g15-v41-b023	supplemented	RV64/SV39 与 U-Boot。（ref12763 blk2，2026-12-29 实取）

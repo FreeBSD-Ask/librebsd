@@ -54,12 +54,12 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 41	2	2.4	2.4.3	固件与引导装载决定的可运行范围	filled	
 41	2	2.4	2.4.4	通用内核与板级支持的分化程度	filled	
 41	2	2.4	2.4.5	写入层级规则的 ARM 维护责任	filled	
-41	2	2.5	2.5.1	64 位 ARM 需求推动的 AArch64 移植	skeleton	
+41	2	2.5	2.5.1	64 位 ARM 需求推动的 AArch64 移植	filled	
 41	2	2.5	2.5.2	集中于网络与存储的服务器设备覆盖	filled	
-41	2	2.5	2.5.3	由架构差异划定的 ARM64 与 ARM 代码交集	skeleton	
-41	2	2.5	2.5.4	以长期支持版本为主的服务器发行取向	skeleton	
-41	2	2.5	2.5.5	含测试套件的 ARM64 一级移植验收基线	skeleton	
-41	2	2.6	2.6.1	开放指令集与评估板促成的 RISC-V 起步	skeleton	
+41	2	2.5	2.5.3	由架构差异划定的 ARM64 与 ARM 代码交集	filled	
+41	2	2.5	2.5.4	以长期支持版本为主的服务器发行取向	filled	
+41	2	2.5	2.5.5	含测试套件的 ARM64 一级移植验收基线	filled	
+41	2	2.6	2.6.1	开放指令集与评估板促成的 RISC-V 起步	filled	
 41	2	2.6	2.6.2	扩展指令集在编译与运行期的分别处置	skeleton	
 41	2	2.6	2.6.3	止于已实测评估板的板级支持名单	skeleton	
 41	2	2.6	2.6.4	新兴架构进入矩阵的构建与测试门槛	skeleton	
