@@ -419,3 +419,11 @@ V41.6.7.4	corpus_gap	12782	CL-RM-506939	official_doc	primary	D2	w2g15-v41-b029	s
 V41.6.7.4	corpus_gap	12782	CL-RM-506940	official_doc	primary	D2	w2g15-v41-b029	supplemented	补丁与脚本。（ref12782 blk9，2026-12-29 实取）
 V41.6.7.5	corpus_gap	12782	CL-RM-506941	official_doc	primary	D2	w2g15-v41-b029	supplemented	CDDL 与专有 ZFS。（ref12782 blk32，2026-12-29 实取）
 V41.6.7.5	corpus_gap	12782	CL-RM-506942	official_doc	primary	D2	w2g15-v41-b029	supplemented	特性标志与互操作。（ref12782 blk30，2026-12-29 实取）
+V41.7.5.1	corpus_gap	12785	CL-RM-507015	official_doc	primary	D2	w2g15-v41-b030	supplemented	NPF 的设计重点。（ref12785 blk1，2026-12-29 实取）
+V41.7.5.1	corpus_gap	12785	CL-RM-507016	official_doc	primary	D2	w2g15-v41-b030	supplemented	NPF 的编写年份与许可。（ref12785 blk2，2026-12-29 实取）
+V41.7.5.3	corpus_gap	12785	CL-RM-507017	official_doc	primary	D2	w2g15-v41-b030	supplemented	BPF 字节码的即时编译。（ref12785 blk4，2026-12-29 实取）
+V41.7.5.3	corpus_gap	12785	CL-RM-507018	official_doc	primary	D2	w2g15-v41-b030	supplemented	协议无关的优势。（ref12785 blk5，2026-12-29 实取）
+V41.7.5.4	corpus_gap	1993	CL-RM-507019	academic_work	primary	D2	w2g15-v41-b030	supplemented	网关与包转发。（ref1993 blk353，2026-12-29 实取）
+V41.7.5.4	corpus_gap	1993	CL-RM-507020	academic_work	primary	D2	w2g15-v41-b030	supplemented	npfctl 的显示与验证。（ref1993 blk356，2026-12-29 实取）
+V41.7.5.5	corpus_gap	12785	CL-RM-507021	official_doc	primary	D2	w2g15-v41-b030	supplemented	规则过程接口。（ref12785 blk5，2026-12-29 实取）
+V41.7.5.5	corpus_gap	12785	CL-RM-507022	official_doc	primary	D2	w2g15-v41-b030	supplemented	模块与接口原则。（ref12785 blk6，2026-12-29 实取）
