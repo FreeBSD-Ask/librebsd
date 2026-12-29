@@ -17,3 +17,7 @@
 > The Foundation received an initial ruling from the IRS characterizing it as a public charity on December 7th of 2000.
 
 > The Foundation was incorporated in the state of Colorado due to the favorable legal climate Colorado presents for non-profit organizations.
+
+## 补录之三（2026-12-29，w2g2-b166；同页“current financial status”一栏，HTTP 200）
+
+> Below is a summary balance sheet of the Foundation's operations since its inception: Income ====== Donations/Grants ================ Justin T. Gibbs $2000.00 TeraSolutions Inc. $5000.00 ======== $7000.00 Expenses ======== Legal Fees $6167.67 Office Supplies $ 32.15 Check Printing $ 47.75 ======== $6241.57 Current balance: $ 758.43
