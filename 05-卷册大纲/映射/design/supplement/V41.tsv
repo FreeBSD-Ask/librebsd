@@ -329,3 +329,13 @@ V41.12.6.3	corpus_gap	12757	CL-RM-506588	official_doc	primary	D2	w2g15-v41-b020	
 V41.12.6.3	corpus_gap	12757	CL-RM-506589	official_doc	primary	D2	w2g15-v41-b020	supplemented	报告上游。（ref12757 blk34，2026-12-29 实取）
 V41.12.6.4	corpus_gap	12757	CL-RM-506590	official_doc	primary	D2	w2g15-v41-b020	supplemented	磁盘空间的属性。（ref12757 blk26，2026-12-29 实取）
 V41.12.6.4	corpus_gap	12757	CL-RM-506591	official_doc	primary	D2	w2g15-v41-b020	supplemented	各项空间配额。（ref12757 blk27，2026-12-29 实取）
+V41.9.10.2	corpus_gap	12755	CL-RM-506632	official_doc	primary	D2	w2g15-v41-b021	supplemented	运行测试的场景。（ref12755 blk5，2026-12-29 实取）
+V41.9.10.2	corpus_gap	12755	CL-RM-506633	official_doc	primary	D2	w2g15-v41-b021	supplemented	结果报告的内容。（ref12755 blk14，2026-12-29 实取）
+V41.9.8.1	corpus_gap	12756	CL-RM-506624	official_doc	primary	D2	w2g15-v41-b021	supplemented	硬件缓解的处理器限定。（ref12756 blk4，2026-12-29 实取）
+V41.9.8.1	corpus_gap	12756	CL-RM-506625	official_doc	primary	D2	w2g15-v41-b021	supplemented	硬件防护的启用条款。（ref12756 blk5，2026-12-29 实取）
+V41.9.8.2	corpus_gap	12756	CL-RM-506626	official_doc	primary	D2	w2g15-v41-b021	supplemented	SMAP 与访问约束。（ref12756 blk5，2026-12-29 实取）
+V41.9.8.2	corpus_gap	12756	CL-RM-506627	official_doc	primary	D2	w2g15-v41-b021	supplemented	内存布局硬化。（ref12756 blk6，2026-12-29 实取）
+V41.9.8.3	corpus_gap	12756	CL-RM-506628	official_doc	primary	D2	w2g15-v41-b021	supplemented	W^X 的架构清单。（ref12756 blk2，2026-12-29 实取）
+V41.9.8.3	corpus_gap	12756	CL-RM-506629	official_doc	primary	D2	w2g15-v41-b021	supplemented	PIE 的架构清单。（ref12756 blk3，2026-12-29 实取）
+V41.9.8.4	corpus_gap	12756	CL-RM-506630	official_doc	primary	D2	w2g15-v41-b021	supplemented	旧硬件的失效情形。（ref12756 blk5，2026-12-29 实取）
+V41.9.8.4	corpus_gap	12756	CL-RM-506631	official_doc	primary	D2	w2g15-v41-b021	supplemented	xen 的失效情形。（ref12756 blk18，2026-12-29 实取）
