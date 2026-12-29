@@ -39,11 +39,11 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 41	2	2.1	2.1.3	VAX 地址空间限制下的内存管理适配	filled	
 41	2	2.1	2.1.4	sun4 系列移植与总线、MMU 差异	filled	
 41	2	2.1	2.1.5	按维护者熟悉度分派的四平台并行	filled	
-41	2	2.2	2.2.1	PowerPC 移植逐项可溯的既有驱动与工具链	skeleton	
-41	2	2.2	2.2.2	MIPS 支持缘何转向评估板？	skeleton	
-41	2	2.2	2.2.3	嵌入式移植的板级资源裁剪	skeleton	
-41	2	2.2	2.2.4	同一驱动跨平台复用的总线抽象	skeleton	
-41	2	2.2	2.2.5	以实测硬件名册为准的移植验收	skeleton	
+41	2	2.2	2.2.1	PowerPC 移植逐项可溯的既有驱动与工具链	filled	
+41	2	2.2	2.2.2	MIPS 支持缘何转向评估板？	filled	
+41	2	2.2	2.2.3	嵌入式移植的板级资源裁剪	filled	
+41	2	2.2	2.2.4	同一驱动跨平台复用的总线抽象	filled	
+41	2	2.2	2.2.5	以实测硬件名册为准的移植验收	filled	
 41	2	2.3	2.3.1	以 LP64 数据模型为前提的 Alpha 移植	skeleton	
 41	2	2.3	2.3.2	TURBOchannel 设备覆盖与 Alpha 工作站可用性	filled	
 41	2	2.3	2.3.3	工作站架构的维护层级下调	filled	
