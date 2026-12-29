@@ -132,8 +132,8 @@ V69.3.6.4	corpus_gap	8.4 判读：V69 料域 80 件 1151 块无该题同类块�
 V69.3.6.5	corpus_gap	8.4 判读：V69 料域 80 件 1151 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-08	git
 V69.3.6.6	corpus_gap	8.4 判读：V69 料域 80 件 1151 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:usenet_mail.messages.172805	CL-RM-022563	2026-12-29	batch
 V69.3.7.1	corpus_gap	8.4 判读：V69 料域 80 件 1151 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-08	git
-V69.3.7.2	corpus_gap	8.4 判读：V69 料域 80 件 1151 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-08	git
-V69.3.7.3	corpus_gap	8.4 判读：V69 料域 80 件 1151 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-08	git
+V69.3.7.2	corpus_gap	8.4 判读：V69 料域 80 件 1151 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	doc_mine	ref:10736	CL-RM-495647	2026-12-29	batch
+V69.3.7.3	corpus_gap	8.4 判读：V69 料域 80 件 1151 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-doc.messages.1127926	CL-RM-232291	2026-12-29	batch
 V69.3.7.4	corpus_gap	8.4 判读：V69 料域 80 件 1151 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	doc_mine	ref:10735	CL-RM-495639	2026-12-29	batch
 V69.3.7.5	corpus_gap	8.4 判读：V69 料域 80 件 1151 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-ports.messages.1669856	CL-RM-359007	2026-12-29	batch
 V69.3.7.6	corpus_gap	8.4 判读：V69 料域 80 件 1151 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-08	git
@@ -144,7 +144,7 @@ V69.3.8.4	corpus_gap	8.4 判读：V69 料域 80 件 1151 块无该题同类块�
 V69.3.8.5	corpus_gap	8.4 判读：V69 料域 80 件 1151 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-08	git
 V69.3.9.2	corpus_gap	8.4 判读：V69 料域 80 件 1151 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-newbies.messages.1495964	CL-RM-071222	2026-12-29	batch
 V69.3.9.3	corpus_gap	8.4 判读：V69 料域 80 件 1151 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-08	git
-V69.3.9.4	corpus_gap	8.4 判读：V69 料域 80 件 1151 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-08	git
+V69.3.9.4	corpus_gap	8.4 判读：V69 料域 80 件 1151 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-newbies.messages.1497114	CL-RM-071296	2026-12-29	batch
 V69.3.9.5	corpus_gap	8.4 判读：V69 料域 80 件 1151 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-08	git
 V69.3.9.6	corpus_gap	8.4 判读：V69 料域 80 件 1151 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-08	git
 V69.3.10.1	corpus_gap	8.4 判读：V69 料域 80 件 1151 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-08	git
