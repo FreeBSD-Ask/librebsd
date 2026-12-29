@@ -525,3 +525,13 @@ V41.10.4.4	corpus_gap	1993	CL-RM-507728	academic_work	primary	D2	w2g15-v41-b040	
 V41.10.4.4	corpus_gap	1993	CL-RM-507729	academic_work	primary	D2	w2g15-v41-b040	supplemented	securelevel 2。（ref1993 blk292，2026-12-29 实取）
 V41.10.4.5	corpus_gap	11512	CL-RM-507730	official_doc	primary	D2	w2g15-v41-b040	supplemented	libnvmm。（ref11512 blk2，2026-12-29 实取）
 V41.10.4.5	corpus_gap	1993	CL-RM-507731	academic_work	primary	D2	w2g15-v41-b040	supplemented	swap_encrypt 开关。（ref1993 blk172，2026-12-29 实取）
+V41.10.5.1	corpus_gap	1841	CL-RM-507781	academic_work	primary	D2	w2g15-v41-b041	supplemented	启动过程。（ref1841 blk6，2026-12-29 实取）
+V41.10.5.1	corpus_gap	1841	CL-RM-507782	academic_work	primary	D2	w2g15-v41-b041	supplemented	2 秒。（ref1841 blk17，2026-12-29 实取）
+V41.10.5.2	corpus_gap	1993	CL-RM-507783	academic_work	primary	D2	w2g15-v41-b041	supplemented	硬件虚拟化。（ref1993 blk417，2026-12-29 实取）
+V41.10.5.2	corpus_gap	1841	CL-RM-507784	academic_work	primary	D2	w2g15-v41-b041	supplemented	精简设备模型。（ref1841 blk13，2026-12-29 实取）
+V41.10.5.3	corpus_gap	1841	CL-RM-507785	academic_work	primary	D2	w2g15-v41-b041	supplemented	内存。（ref1841 blk15，2026-12-29 实取）
+V41.10.5.3	corpus_gap	1841	CL-RM-507786	academic_work	primary	D2	w2g15-v41-b041	supplemented	精简内核配置。（ref1841 blk10，2026-12-29 实取）
+V41.10.5.4	corpus_gap	1841	CL-RM-507787	academic_work	primary	D2	w2g15-v41-b041	supplemented	hypercall。（ref1841 blk8，2026-12-29 实取）
+V41.10.5.4	corpus_gap	1993	CL-RM-507788	academic_work	primary	D2	w2g15-v41-b041	supplemented	多 hypervisor。（ref1993 blk417，2026-12-29 实取）
+V41.10.5.5	corpus_gap	1841	CL-RM-507789	academic_work	primary	D2	w2g15-v41-b041	supplemented	AWS Lambda。（ref1841 blk6，2026-12-29 实取）
+V41.10.5.5	corpus_gap	1993	CL-RM-507790	academic_work	primary	D2	w2g15-v41-b041	supplemented	无加速。（ref1993 blk417，2026-12-29 实取）
