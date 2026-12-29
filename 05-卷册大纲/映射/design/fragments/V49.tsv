@@ -145,10 +145,10 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 49	5	5.3	5.3.4	第三方包的可获得范围	filled	
 49	5	5.3	5.3.5	包体系的外部依赖风险	filled	
 49	5	5.4	5.4.1	DPorts 树的启动动因	filled	
-49	5	5.4	5.4.2	自 pkgsrc 转向 Ports 树的决策	skeleton	
+49	5	5.4	5.4.2	自 pkgsrc 转向 Ports 树的决策	filled	
 49	5	5.4	5.4.3	DPorts 树的组织与维护结构	filled	
 49	5	5.4	5.4.4	构建基础设施的准备	filled	
-49	5	5.4	5.4.5	形成期的版本跟进节奏	skeleton	
+49	5	5.4	5.4.5	形成期的版本跟进节奏	filled	
 49	5	5.5	5.5.1	Ports 树的同步渠道	skeleton	
 49	5	5.5	5.5.2	补丁集的差异管理	skeleton	
 49	5	5.5	5.5.3	两套 Ports 树的版本错位	skeleton	
