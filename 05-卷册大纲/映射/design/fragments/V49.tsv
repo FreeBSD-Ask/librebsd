@@ -181,8 +181,8 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 49	6	6.3	6.3.5	支持范围的取舍依据	filled	
 49	6	6.4	6.4.1	drm 移植路线的转向	filled	
 49	6	6.4	6.4.2	复用 Linux 图形码的代价	filled	
-49	6	6.4	6.4.3	Intel 图形支持的代际覆盖	skeleton	
-49	6	6.4	6.4.4	硬件加速的启用条件	skeleton	
+49	6	6.4	6.4.3	Intel 图形支持的代际覆盖	filled	
+49	6	6.4	6.4.4	硬件加速的启用条件	filled	
 49	6	6.4	6.4.5	旧驱动清理的处置	filled	
 49	6	6.5	6.5.1	UEFI 启动支持的落地程度	skeleton	
 49	6	6.5	6.5.2	64 位专属路线的取舍	filled	
