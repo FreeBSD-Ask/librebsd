@@ -234,11 +234,11 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 41	7	7.7	7.7.3	协议栈隔离的栅栏	skeleton	
 41	7	7.7	7.7.4	用户态网络栈的用武之地	skeleton	
 41	7	7.7	7.7.5	rump 网络组件的接口规范	skeleton	
-41	8	8.1	8.1.1	Packages 集合的源头	skeleton	
-41	8	8.1	8.1.2	早期包管理的脚本雏形	skeleton	
-41	8	8.1	8.1.3	包描述文件的字段约定	skeleton	
-41	8	8.1	8.1.4	从集合到框架的蜕变	skeleton	
-41	8	8.1	8.1.5	早期生态的规模天花板	skeleton	
+41	8	8.1	8.1.1	Packages 集合的源头	filled	
+41	8	8.1	8.1.2	早期包管理的脚本雏形	filled	
+41	8	8.1	8.1.3	包描述文件的字段约定	filled	
+41	8	8.1	8.1.4	从集合到框架的蜕变	filled	
+41	8	8.1	8.1.5	早期生态的规模天花板	filled	
 41	8	8.2	8.2.1	pkgsrc 框架的成型标识	skeleton	
 41	8	8.2	8.2.2	包描述的元数据骨架	skeleton	
 41	8	8.2	8.2.3	构建框架的分段设计	filled	

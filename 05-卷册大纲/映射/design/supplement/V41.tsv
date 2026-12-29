@@ -535,3 +535,13 @@ V41.10.5.4	corpus_gap	1841	CL-RM-507787	academic_work	primary	D2	w2g15-v41-b041	
 V41.10.5.4	corpus_gap	1993	CL-RM-507788	academic_work	primary	D2	w2g15-v41-b041	supplemented	多 hypervisor。（ref1993 blk417，2026-12-29 实取）
 V41.10.5.5	corpus_gap	1841	CL-RM-507789	academic_work	primary	D2	w2g15-v41-b041	supplemented	AWS Lambda。（ref1841 blk6，2026-12-29 实取）
 V41.10.5.5	corpus_gap	1993	CL-RM-507790	academic_work	primary	D2	w2g15-v41-b041	supplemented	无加速。（ref1993 blk417，2026-12-29 实取）
+V41.8.1.1	corpus_gap	2791	CL-RM-507799	academic_work	primary	D2	w2g15-v41-b042	supplemented	创建时点。（ref2791 blk0，2026-12-29 实取）
+V41.8.1.1	corpus_gap	2791	CL-RM-507800	academic_work	primary	D2	w2g15-v41-b042	supplemented	Ports 源头。（ref2791 blk7，2026-12-29 实取）
+V41.8.1.2	corpus_gap	2791	CL-RM-507801	academic_work	primary	D2	w2g15-v41-b042	supplemented	起步。（ref2791 blk4，2026-12-29 实取）
+V41.8.1.2	corpus_gap	2791	CL-RM-507802	academic_work	primary	D2	w2g15-v41-b042	supplemented	批量构建框架。（ref2791 blk5，2026-12-29 实取）
+V41.8.1.3	corpus_gap	61	CL-RM-507803	academic_work	primary	D2	w2g15-v41-b042	supplemented	字段表。（ref61 blk57，2026-12-29 实取）
+V41.8.1.3	corpus_gap	61	CL-RM-507804	academic_work	primary	D2	w2g15-v41-b042	supplemented	pkg-descr。（ref61 blk59，2026-12-29 实取）
+V41.8.1.4	corpus_gap	2791	CL-RM-507805	academic_work	primary	D2	w2g15-v41-b042	supplemented	跨平台外扩。（ref2791 blk1，2026-12-29 实取）
+V41.8.1.4	corpus_gap	2791	CL-RM-507806	academic_work	primary	D2	w2g15-v41-b042	supplemented	Open Packages。（ref2791 blk5，2026-12-29 实取）
+V41.8.1.5	corpus_gap	2791	CL-RM-507807	academic_work	primary	D2	w2g15-v41-b042	supplemented	规模。（ref2791 blk1，2026-12-29 实取）
+V41.8.1.5	corpus_gap	2791	CL-RM-507808	academic_work	primary	D2	w2g15-v41-b042	supplemented	规模扩展。（ref2791 blk8，2026-12-29 实取）
