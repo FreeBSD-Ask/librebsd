@@ -99,7 +99,7 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 52	3	3.4	3.4.3	privsep 与 pledge 对 VM 进程的约束	filled	
 52	3	3.4	3.4.4	客体运行对硬件支持的要求	filled	
 52	3	3.4	3.4.5	云平台可用性作为路线的材料限度	skeleton	
-52	4	4.1	4.1.1	386BSD 补丁包的三位协调者	skeleton	
+52	4	4.1	4.1.1	386BSD 补丁包的三位协调者	filled	
 52	4	4.1	4.1.2	FreeBSD 1.0 的 Net-2 底本	skeleton	
 52	4	4.1	4.1.3	NetBSD 建项目时的补丁质量困境	skeleton	
 52	4	4.1	4.1.4	NetBSD 四位创始人的组成	skeleton	
@@ -121,7 +121,7 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 52	4	4.4	4.4.2	Ports 树规模的量级与体积	skeleton	
 52	4	4.4	4.4.3	pkgsrc 对其他系统的引导安装	filled	
 52	4	4.4	4.4.4	pkgsrc 分支制与季度发布	filled	
-52	4	4.4	4.4.5	包管理工具在基本系统中的位置	skeleton	
+52	4	4.4	4.4.5	包管理工具在基本系统中的位置	filled	
 52	4	4.4	4.4.6	pkgsrc 支持的系统与架构基数	skeleton	
 52	4	4.5	4.5.1	OpenSSH 对受限许可的清理动机	skeleton	
 52	4	4.5	4.5.2	从 ssh 1.2.12 到 OSSH 的来源链	skeleton	
@@ -132,17 +132,17 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 52	4	4.6	4.6.1	DTrace 在 Sun 的原始用途	skeleton	
 52	4	4.6	4.6.2	以内核模块实现的移植形态	skeleton	
 52	4	4.6	4.6.3	CTF 类型数据对探针的支持	skeleton	
-52	4	4.6	4.6.4	CDDL 与二进制分发条件	skeleton	
+52	4	4.6	4.6.4	CDDL 与二进制分发条件	filled	
 52	4	4.6	4.6.5	root 独占使用权的安全落差	skeleton	
 52	4	4.6	4.6.6	探针参数不兼容对脚本移植的阻碍	skeleton	
 52	4	4.7	4.7.1	eBPF 作为内核内虚拟机的角色	filled	
 52	4	4.7	4.7.2	eBPF 在 Linux 的 2014 年发端	filled	
 52	4	4.7	4.7.3	动态追踪与过滤共用同一虚拟机	skeleton	
 52	4	4.7	4.7.4	移植前对 Linux 组件的拆解	skeleton	
-52	4	4.7	4.7.5	解释器与 JIT 的双实现	skeleton	
+52	4	4.7	4.7.5	解释器与 JIT 的双实现	filled	
 52	4	4.7	4.7.6	钩子缺失对追踪能力的限制	filled	
 52	4	4.8	4.8.1	Junos 的 FreeBSD 出身	filled	
-52	4	4.8	4.8.2	开源软件在设备环境中的加固改写	skeleton	
+52	4	4.8	4.8.2	开源软件在设备环境中的加固改写	filled	
 52	4	4.8	4.8.3	进程隔离对设备弹性的支撑	skeleton	
 52	4	4.8	4.8.4	OpenSSH 进入其他系统的路径	skeleton	
 52	4	4.8	4.8.5	OpenZFS 在 Linux 与 BSD 间的双向流动	skeleton	
