@@ -189,3 +189,11 @@ V27.5.10.5	corpus_gap	132732	CL-RM-507459	mailing_list	primary	D1	supp-V27-b048	
 V27.5.10.5	corpus_gap	174713	CL-RM-507460	mailing_list	primary	D1	supp-V27-b048	supplemented	usenet 174713：BSD 为基于 CSRG 工作的一族操作系统
 V27.5.5.3	corpus_gap	144652	CL-RM-507461	mailing_list	primary	D1	supp-V27-b048	supplemented	usenet 144652：各派合作很多、部分贡献者同时为 BSDI 工作
 V27.5.5.3	corpus_gap	218270	CL-RM-507462	mailing_list	primary	D1	supp-V27-b048	supplemented	usenet 218270：极化前两项目间有大量交叉授粉
+V27.5.3.4	corpus_gap	179283	CL-RM-507497	mailing_list	primary	D1	supp-V27-b049	supplemented	usenet 179283：同一份 BSD 代码在四系上编译有 4 套限制（巴尔干化）
+V27.5.3.4	corpus_gap	146618	CL-RM-507498	mailing_list	primary	D1	supp-V27-b049	supplemented	usenet 146618：三系使用同一份代码、各有调整、逐行计大体一致
+V27.5.3.5	corpus_gap	150401	CL-RM-507499	mailing_list	primary	D1	supp-V27-b049	supplemented	usenet 150401：竞争并非必然是好是坏
+V27.5.3.5	corpus_gap	145773	CL-RM-507500	mailing_list	primary	D1	supp-V27-b049	supplemented	usenet 145773：四系 BSD 互相攻击与外界成见
+V27.5.13.4	corpus_gap	218256	CL-RM-507501	mailing_list	primary	D1	supp-V27-b049	supplemented	usenet 218256：OpenBSD 自 NetBSD fork off 且代码直接出自 NetBSD 代码基
+V27.5.13.4	corpus_gap	218211	CL-RM-507502	mailing_list	primary	D1	supp-V27-b049	supplemented	usenet 218211：OpenBSD/NetBSD 分裂核心是情绪与代码归属之争
+V27.5.16.2	corpus_gap	218270	CL-RM-507503	mailing_list	primary	D1	supp-V27-b049	supplemented	usenet 218270：难以说 NetBSD 或 FreeBSD 谁在先
+V27.5.16.2	corpus_gap	180759	CL-RM-507504	mailing_list	primary	D1	supp-V27-b049	supplemented	usenet 180759：没有 Jolitz 的原始努力就没有这些项目
