@@ -289,3 +289,4 @@ V61.5.9.2	corpus_gap	12830	CL-RM-508155	official_doc	primary	D2	w2g5-t307-b069	s
 V61.5.9.3	corpus_gap	11917	CL-RM-508168	official_doc	primary	D2	w2g5-t307-b070	supplemented	T307 重取源：Wikipedia 引文换为 OpenBSD FAQ 安装指南（ref11917）＋OpenBSD 安全页（ref12830）
 V61.5.9.4	corpus_gap	4239	CL-RM-508171	official_doc	primary	D2	w2g5-t307-b071	supplemented	T307 重取源：Wikipedia 引文换为 pledge(2) 手册页（ref4239）＋capsicum(4)（ref10514）＋OpenBSD 安全页（ref12830）
 V61.5.9.5	corpus_gap	10672	CL-RM-508174	official_doc	primary	D2	w2g5-t307-b072	supplemented	T307 重取源：Wikipedia 引文换为 OpenBSD 版权政策页（ref10672）＋FreeBSD 版权页（ref11050）＋NetBSD 许可与再分发页（ref11675）
+V61.5.8.4	corpus_gap	12812	CL-RM-507485	mailing_list	primary	D2	w2g5-t307-b073	supplemented	T307 重取源：Wikipedia 引文换为 oss-security 披露帖（ref12812）＋FreeBSD-SA-25:06.xz（ref12799）＋pkgsrc 指南第 8 章（ref12757）
