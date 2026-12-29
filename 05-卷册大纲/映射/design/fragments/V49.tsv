@@ -189,11 +189,11 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 49	6	6.5	6.5.3	安装器适配的缺口	filled	
 49	6	6.5	6.5.4	新平台固件的兼容限度	filled	
 49	6	6.5	6.5.5	硬件兼容的验证手段	filled	
-49	6	6.6	6.6.1	支持硬件清单的维护	skeleton	
-49	6	6.6	6.6.2	项目规模对驱动覆盖的限制	skeleton	
-49	6	6.6	6.6.3	硬件淘汰与清单收缩	skeleton	
-49	6	6.6	6.6.4	用户硬件反馈的采集	skeleton	
-49	6	6.6	6.6.5	支持承诺的实际含义	skeleton	
+49	6	6.6	6.6.1	支持硬件清单的维护	filled	
+49	6	6.6	6.6.2	项目规模对驱动覆盖的限制	filled	
+49	6	6.6	6.6.3	硬件淘汰与清单收缩	filled	
+49	6	6.6	6.6.4	用户硬件反馈的采集	filled	
+49	6	6.6	6.6.5	支持承诺的实际含义	filled	
 49	7	7.1	7.1.1	Xen 支持的引入阶段	skeleton	
 49	7	7.1	7.1.2	半虚拟化的适配工作	skeleton	
 49	7	7.1	7.1.3	虚拟化路线的资源投入	skeleton	
