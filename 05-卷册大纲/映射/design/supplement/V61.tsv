@@ -196,3 +196,25 @@ V61.5.3.3	corpus_gap	499	CL-5-012	academic_work	primary	D1	supp-V61-b026	supplem
 V61.5.3.1	corpus_gap	499	CL-5-011	academic_work	primary	D1	supp-V61-b027	supplemented	2026-12-10 008-10 补全批：Jails 论文块 1（摘要），全文库已入故 D1
 V61.5.3.4	corpus_gap	10265	CL-RM-499402	official_doc	primary	D2	supp-V61-b028	supplemented	2026-12-10 008-10 补全批：FreeBSD Handbook Jails 章（未入全文故 D2）
 V61.7.2.2	corpus_gap	11092	CL-RM-497621	official_doc	primary	D2	supp-V61-b029	supplemented	2026-12-10 008-10 补全批：NVD 官方页（未入全文故 D2）
+V61.4.9.1	corpus_gap	12363	CL-RM-507355	official_doc	primary	D2	w2g5-t307-b003	supplemented	T307 落块补正：补 DOC_MINE 块（D2）；原 A_local 叙述保留
+V61.4.9.5	corpus_gap	12363	CL-RM-507356	official_doc	primary	D2	w2g5-t307-b003	supplemented	T307 落块补正：补 DOC_MINE 块（D2）；原 A_local 叙述保留
+V61.4.11.1	corpus_gap	3928	CL-RM-507357	academic_work	primary	D2	w2g5-t307-b003	supplemented	T307 落块补正：补 DOC_MINE 块（D2）；原 A_local 叙述保留
+V61.4.11.2	corpus_gap	3928	CL-RM-507358	academic_work	primary	D2	w2g5-t307-b003	supplemented	T307 落块补正：补 DOC_MINE 块（D2）；原 A_local 叙述保留
+V61.4.11.4	corpus_gap	3928	CL-RM-507359	academic_work	primary	D2	w2g5-t307-b003	supplemented	T307 落块补正：补 DOC_MINE 块（D2）；原 A_local 叙述保留
+V61.4.11.5	corpus_gap	1367	CL-RM-507360	academic_work	primary	D2	w2g5-t307-b003	supplemented	T307 落块补正：补 DOC_MINE 块（D2）；原 A_local 叙述保留
+V61.4.12.1	corpus_gap	1996	CL-RM-507361	academic_work	primary	D2	w2g5-t307-b003	supplemented	T307 落块补正：补 DOC_MINE 块（D2）；原 A_local 叙述保留
+V61.4.12.3	corpus_gap	1996	CL-RM-507362	academic_work	primary	D2	w2g5-t307-b003	supplemented	T307 落块补正：补 DOC_MINE 块（D2）；原 A_local 叙述保留
+V61.4.12.4	corpus_gap	1996	CL-RM-507363	academic_work	primary	D2	w2g5-t307-b003	supplemented	T307 落块补正：补 DOC_MINE 块（D2）；原 A_local 叙述保留
+V61.4.13.2	corpus_gap	1795	CL-RM-507364	academic_work	primary	D2	w2g5-t307-b003	supplemented	T307 落块补正：补 DOC_MINE 块（D2）；原 A_local 叙述保留
+V61.4.13.3	corpus_gap	1795	CL-RM-507365	academic_work	primary	D2	w2g5-t307-b003	supplemented	T307 落块补正：补 DOC_MINE 块（D2）；原 A_local 叙述保留
+V61.6.2.2	corpus_gap	12799	CL-RM-507366	official_doc	primary	D2	w2g5-t307-b003	supplemented	T307 落块补正：补 DOC_MINE 块（D2）；原 A_local 叙述保留
+V61.6.6.1	corpus_gap	12800	CL-RM-507367	official_doc	primary	D2	w2g5-t307-b003	supplemented	T307 落块补正：补 DOC_MINE 块（D2）；原 A_local 叙述保留
+V61.6.6.2	corpus_gap	12800	CL-RM-507368	official_doc	primary	D2	w2g5-t307-b003	supplemented	T307 落块补正：补 DOC_MINE 块（D2）；原 A_local 叙述保留
+V61.6.6.3	corpus_gap	12802	CL-RM-507369	official_doc	primary	D2	w2g5-t307-b003	supplemented	T307 落块补正：补 DOC_MINE 块（D2）；原 A_local 叙述保留
+V61.6.6.4	corpus_gap	12800	CL-RM-507370	official_doc	primary	D2	w2g5-t307-b003	supplemented	T307 落块补正：补 DOC_MINE 块（D2）；原 A_local 叙述保留
+V61.6.6.5	corpus_gap	12800	CL-RM-507371	official_doc	primary	D2	w2g5-t307-b003	supplemented	T307 落块补正：补 DOC_MINE 块（D2）；原 A_local 叙述保留
+V61.6.9.2	corpus_gap	10155	CL-RM-507372	official_doc	primary	D2	w2g5-t307-b003	supplemented	T307 落块补正：补 DOC_MINE 块（D2）；原 A_local 叙述保留
+V61.6.9.5	corpus_gap	10155	CL-RM-507373	official_doc	primary	D2	w2g5-t307-b003	supplemented	T307 落块补正：补 DOC_MINE 块（D2）；原 A_local 叙述保留
+V61.6.13.3	corpus_gap	12799	CL-RM-507374	official_doc	primary	D2	w2g5-t307-b003	supplemented	T307 落块补正：补 DOC_MINE 块（D2）；原 A_local 叙述保留
+V61.7.1.4	corpus_gap	12799	CL-RM-507375	official_doc	primary	D2	w2g5-t307-b003	supplemented	T307 落块补正：补 DOC_MINE 块（D2）；原 A_local 叙述保留
+V61.7.1.5	corpus_gap	12801	CL-RM-507376	official_doc	primary	D2	w2g5-t307-b003	supplemented	T307 落块补正：补 DOC_MINE 块（D2）；原 A_local 叙述保留
