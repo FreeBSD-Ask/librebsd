@@ -485,3 +485,13 @@ V41.11.5.4	corpus_gap	1137	CL-RM-507551	academic_work	primary	D2	w2g15-v41-b036	
 V41.11.5.4	corpus_gap	12752	CL-RM-507552	official_doc	primary	D2	w2g15-v41-b036	supplemented	KNF 风格指南。（ref12752 blk2，2026-12-29 实取）
 V41.11.5.5	corpus_gap	1586	CL-RM-507553	academic_work	primary	D2	w2g15-v41-b036	supplemented	发行记录。（ref1586 blk1，2026-12-29 实取）
 V41.11.5.5	corpus_gap	12756	CL-RM-507554	official_doc	primary	D2	w2g15-v41-b036	supplemented	源码许可。（ref12756 blk9，2026-12-29 实取）
+V41.11.6.5	corpus_gap	1586	CL-RM-507606	academic_work	primary	D2	w2g15-v41-b037	supplemented	家族树。（ref1586 blk119，2026-12-29 实取）
+V41.11.6.5	corpus_gap	1586	CL-RM-507607	academic_work	primary	D2	w2g15-v41-b037	supplemented	发行年序。（ref1586 blk1，2026-12-29 实取）
+V41.12.5.4	corpus_gap	1993	CL-RM-507608	academic_work	primary	D2	w2g15-v41-b037	supplemented	build.sh 目标清单。（ref1993 blk444，2026-12-29 实取）
+V41.12.5.4	corpus_gap	11509	CL-RM-507609	official_doc	primary	D2	w2g15-v41-b037	supplemented	致谢责任人。（ref11509 blk16，2026-12-29 实取）
+V41.12.7.2	corpus_gap	1993	CL-RM-507610	academic_work	primary	D2	w2g15-v41-b037	supplemented	指南读者。（ref1993 blk48，2026-12-29 实取）
+V41.12.7.2	corpus_gap	1993	CL-RM-507611	academic_work	primary	D2	w2g15-v41-b037	supplemented	贡献任务。（ref1993 blk470，2026-12-29 实取）
+V41.5.2.3	corpus_gap	12763	CL-RM-507612	official_doc	primary	D2	w2g15-v41-b037	supplemented	riscv 移植。（ref12763 blk0，2026-12-29 实取）
+V41.5.2.3	corpus_gap	12763	CL-RM-507613	official_doc	primary	D2	w2g15-v41-b037	supplemented	riscv 发行信息。（ref12763 blk1，2026-12-29 实取）
+V41.5.4.2	corpus_gap	11509	CL-RM-507614	official_doc	primary	D2	w2g15-v41-b037	supplemented	pull-up 前测试。（ref11509 blk11，2026-12-29 实取）
+V41.5.4.2	corpus_gap	11509	CL-RM-507615	official_doc	primary	D2	w2g15-v41-b037	supplemented	分支与单补丁提交。（ref11509 blk13，2026-12-29 实取）

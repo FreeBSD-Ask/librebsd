@@ -141,7 +141,7 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 41	5	5.1	5.1.5	build.sh -P 固定源码时间戳	filled	
 41	5	5.2	5.2.1	顶层模块分立 src 与 xsrc	filled	
 41	5	5.2	5.2.2	sys／arch 按平台分列机器架构	filled	
-41	5	5.2	5.2.3	riscv 平台登记三年后方入发行	skeleton	
+41	5	5.2	5.2.3	riscv 平台登记三年后方入发行	filled	
 41	5	5.2	5.2.4	源码树由 CVS 统一纳管	filled	
 41	5	5.2	5.2.5	平台表逐年增列与除名	filled	
 41	5	5.3	5.3.1	内核配置从 std 文件起手	filled	
@@ -150,7 +150,7 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 41	5	5.3	5.3.4	增量重跑省去全树重编	filled	
 41	5	5.3	5.3.5	顶层 Makefile 退居次位	filled	
 41	5	5.4	5.4.1	发布工程统筹排期与 pull-up	filled	
-41	5	5.4	5.4.2	分支冻结后只收 pull-up	skeleton	
+41	5	5.4	5.4.2	分支冻结后只收 pull-up	filled	
 41	5	5.4	5.4.3	变更清单随公告逐条列名	filled	
 41	5	5.4	5.4.4	pull-up 须附提交邮件或补丁	filled	
 41	5	5.4	5.4.5	releng 成员名录见于项目页	skeleton	
@@ -367,7 +367,7 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 41	11	11.6	11.6.2	版本节点的选取准据	filled	
 41	11	11.6	11.6.3	年表与叙事的分职	filled	
 41	11	11.6	11.6.4	发行节奏的松紧变化	filled	
-41	11	11.6	11.6.5	时间线的技术读序	skeleton	
+41	11	11.6	11.6.5	时间线的技术读序	filled	
 41	12	12.1	12.1.1	一套构建的产出组合	filled	
 41	12	12.1	12.1.2	工作流的阶段切分	filled	
 41	12	12.1	12.1.3	多平台产出的校验关	filled	
@@ -387,13 +387,13 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 41	12	12.5	12.5.1	发布文书的构成组件	filled	
 41	12	12.5	12.5.2	安装镜像的制作工序	filled	
 41	12	12.5	12.5.3	发行说明的编写准绳	filled	
-41	12	12.5	12.5.4	发布流程的交接单	skeleton	
+41	12	12.5	12.5.4	发布流程的交接单	filled	
 41	12	12.6	12.6.1	批量构建的调度编排	filled	
 41	12	12.6	12.6.2	平台矩阵的组织图谱	filled	
 41	12	12.6	12.6.3	构建中断的分流路径	filled	
 41	12	12.6	12.6.4	工程过程的资源配给	filled	
 41	12	12.7	12.7.1	man 页的一致性守则	filled	
-41	12	12.7	12.7.2	开发者文档的组织章法	skeleton	
+41	12	12.7	12.7.2	开发者文档的组织章法	filled	
 41	12	12.7	12.7.3	文档与代码的同步契约	filled	
 41	12	12.7	12.7.4	文档工程的工具底座	filled	
 41	12	12.8	12.8.1	补丁互移的技术基准	filled	
