@@ -359,3 +359,13 @@ V41.2.5.5	corpus_gap	12711	CL-RM-506687	official_doc	primary	D2	w2g15-v41-b023	s
 V41.2.5.5	corpus_gap	12711	CL-RM-506688	official_doc	primary	D2	w2g15-v41-b023	supplemented	qemu 与 autobuild 命名。（ref12711 blk12，2026-12-29 实取）
 V41.2.6.1	corpus_gap	12763	CL-RM-506689	official_doc	primary	D2	w2g15-v41-b023	supplemented	NetBSD/riscv 的定位。（ref12763 blk0，2026-12-29 实取）
 V41.2.6.1	corpus_gap	12763	CL-RM-506690	official_doc	primary	D2	w2g15-v41-b023	supplemented	RV64/SV39 与 U-Boot。（ref12763 blk2，2026-12-29 实取）
+V41.8.4.1	corpus_gap	12757	CL-RM-506713	official_doc	primary	D2	w2g15-v41-b024	supplemented	pbulk 构建的两步。（ref12757 blk8，2026-12-29 实取）
+V41.8.4.1	corpus_gap	12757	CL-RM-506714	official_doc	primary	D2	w2g15-v41-b024	supplemented	pbulk.sh -n 与引导套件。（ref12757 blk10，2026-12-29 实取）
+V41.8.4.5	corpus_gap	12757	CL-RM-506715	official_doc	primary	D2	w2g15-v41-b024	supplemented	批量构建报告位置。（ref12757 blk13，2026-12-29 实取）
+V41.8.4.5	corpus_gap	12757	CL-RM-506716	official_doc	primary	D2	w2g15-v41-b024	supplemented	bob publish 报告。（ref12757 blk19，2026-12-29 实取）
+V41.8.5.3	corpus_gap	12757	CL-RM-506717	official_doc	primary	D2	w2g15-v41-b024	supplemented	源码构建的重复。（ref12757 blk3，2026-12-29 实取）
+V41.8.5.3	corpus_gap	12757	CL-RM-506718	official_doc	primary	D2	w2g15-v41-b024	supplemented	pkg_summary 与 pkgin。（ref12757 blk16，2026-12-29 实取）
+V41.8.6.3	corpus_gap	12757	CL-RM-506719	official_doc	primary	D2	w2g15-v41-b024	supplemented	bob rebuild -a。（ref12757 blk18，2026-12-29 实取）
+V41.8.6.3	corpus_gap	12757	CL-RM-506720	official_doc	primary	D2	w2g15-v41-b024	supplemented	bob clean 与单独扫描。（ref12757 blk17，2026-12-29 实取）
+V41.8.6.4	corpus_gap	12757	CL-RM-506721	official_doc	primary	D2	w2g15-v41-b024	supplemented	磁盘空间属性。（ref12757 blk26，2026-12-29 实取）
+V41.8.6.4	corpus_gap	12757	CL-RM-506722	official_doc	primary	D2	w2g15-v41-b024	supplemented	各项空间配额。（ref12757 blk27，2026-12-29 实取）
