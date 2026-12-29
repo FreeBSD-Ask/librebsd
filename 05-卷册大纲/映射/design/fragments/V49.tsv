@@ -149,10 +149,10 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 49	5	5.4	5.4.3	DPorts 树的组织与维护结构	filled	
 49	5	5.4	5.4.4	构建基础设施的准备	filled	
 49	5	5.4	5.4.5	形成期的版本跟进节奏	filled	
-49	5	5.5	5.5.1	Ports 树的同步渠道	skeleton	
-49	5	5.5	5.5.2	补丁集的差异管理	skeleton	
-49	5	5.5	5.5.3	两套 Ports 树的版本错位	skeleton	
-49	5	5.5	5.5.4	上游变更的吸收流程	skeleton	
+49	5	5.5	5.5.1	Ports 树的同步渠道	filled	
+49	5	5.5	5.5.2	补丁集的差异管理	filled	
+49	5	5.5	5.5.3	两套 Ports 树的版本错位	filled	
+49	5	5.5	5.5.4	上游变更的吸收流程	filled	
 49	5	5.5	5.5.5	依赖关系的维护责任	filled	
 49	5	5.6	5.6.1	二进制包管理器的接入	filled	
 49	5	5.6	5.6.2	仓库签名与信任链	skeleton	
