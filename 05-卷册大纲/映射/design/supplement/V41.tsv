@@ -399,3 +399,13 @@ V41.6.3.4	corpus_gap	12769	CL-RM-506871	official_doc	primary	D2	w2g15-v41-b027	s
 V41.6.3.4	corpus_gap	12769	CL-RM-506872	official_doc	primary	D2	w2g15-v41-b027	supplemented	WAPBL_DEBUG 选项。（ref12769 blk19，2026-12-29 实取）
 V41.6.3.5	corpus_gap	12769	CL-RM-506873	official_doc	primary	D2	w2g15-v41-b027	supplemented	相对常规 FFS 的性能。（ref12769 blk3，2026-12-29 实取）
 V41.6.3.5	corpus_gap	12769	CL-RM-506874	official_doc	primary	D2	w2g15-v41-b027	supplemented	WAPBL 的来历与起点版本。（ref12769 blk21，2026-12-29 实取）
+V41.6.6.1	corpus_gap	12770	CL-RM-506897	official_doc	primary	D2	w2g15-v41-b028	supplemented	tmpfs 的内存文件系统定位。（ref12770 blk3，2026-12-29 实取）
+V41.6.6.1	corpus_gap	12770	CL-RM-506898	official_doc	primary	D2	w2g15-v41-b028	supplemented	挂载到 /tmp。（ref12770 blk12，2026-12-29 实取）
+V41.6.6.2	corpus_gap	12770	CL-RM-506899	official_doc	primary	D2	w2g15-v41-b028	supplemented	-s 大小配额。（ref12770 blk9，2026-12-29 实取）
+V41.6.6.2	corpus_gap	12770	CL-RM-506900	official_doc	primary	D2	w2g15-v41-b028	supplemented	-n 节点配额。（ref12770 blk7，2026-12-29 实取）
+V41.6.6.3	corpus_gap	12771	CL-RM-506901	official_doc	primary	D2	w2g15-v41-b028	supplemented	puffs 的挂接接口。（ref12771 blk3，2026-12-29 实取）
+V41.6.6.3	corpus_gap	12771	CL-RM-506902	official_doc	primary	D2	w2g15-v41-b028	supplemented	卸载与自动卸载。（ref12771 blk4，2026-12-29 实取）
+V41.6.6.4	corpus_gap	12771	CL-RM-506903	official_doc	primary	D2	w2g15-v41-b028	supplemented	puffs(3) 便利库。（ref12771 blk3，2026-12-29 实取）
+V41.6.6.4	corpus_gap	12770	CL-RM-506904	official_doc	primary	D2	w2g15-v41-b028	supplemented	元数据不可换页。（ref12770 blk18，2026-12-29 实取）
+V41.6.6.5	corpus_gap	12771	CL-RM-506905	official_doc	primary	D2	w2g15-v41-b028	supplemented	puffs 的版本刻度。（ref12771 blk5，2026-12-29 实取）
+V41.6.6.5	corpus_gap	12770	CL-RM-506906	official_doc	primary	D2	w2g15-v41-b028	supplemented	节点数限制。（ref12770 blk18，2026-12-29 实取）

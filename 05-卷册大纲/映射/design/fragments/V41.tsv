@@ -189,11 +189,11 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 41	6	6.5	6.5.3	CGD 与存储框架的接口	filled	
 41	6	6.5	6.5.4	加密开销的度量衡	skeleton	
 41	6	6.5	6.5.5	磁盘加密的部署准备	filled	
-41	6	6.6	6.6.1	tmpfs 的内存定位	skeleton	
-41	6	6.6	6.6.2	临时文件系统的资源围栏	skeleton	
-41	6	6.6	6.6.3	扩展文件系统的挂接接口	skeleton	
-41	6	6.6	6.6.4	扩展实现的外部补充	skeleton	
-41	6	6.6	6.6.5	现代扩展的兼容账单	skeleton	
+41	6	6.6	6.6.1	tmpfs 的内存定位	filled	
+41	6	6.6	6.6.2	临时文件系统的资源围栏	filled	
+41	6	6.6	6.6.3	扩展文件系统的挂接接口	filled	
+41	6	6.6	6.6.4	扩展实现的外部补充	filled	
+41	6	6.6	6.6.5	现代扩展的兼容账单	filled	
 41	6	6.7	6.7.1	ZFS 的引入路径	skeleton	
 41	6	6.7	6.7.2	外部文件系统的集成层级	skeleton	
 41	6	6.7	6.7.3	ZFS 与 FFS 的并存账	skeleton	
