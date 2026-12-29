@@ -60,7 +60,7 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 62	1	1.12	1.12.4	预编译包的供给形态	skeleton	
 62	1	1.12	1.12.5	跨平台生态的规模差异	skeleton	
 62	1	1.13	1.13.1	签名在分发链的位置	skeleton	
-62	1	1.13	1.13.2	构建产物的溯源要求	skeleton	
+62	1	1.13	1.13.2	构建产物的溯源要求	filled	doc_mine:w2g2-b116
 62	1	1.13	1.13.3	密钥托管的信任集中	skeleton	
 62	1	1.13	1.13.4	签名验证与失效处置	skeleton	
 62	1	1.13	1.13.5	供应链攻击的签名教训	skeleton	
@@ -68,7 +68,7 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 62	1	1.14	1.14.2	托管构建的信誉前提	skeleton	
 62	1	1.14	1.14.3	可复现构建的判定条件	skeleton	
 62	1	1.14	1.14.4	构建脚本的审查范围	skeleton	
-62	1	1.14	1.14.5	环境漂移的风险登记	skeleton	
+62	1	1.14	1.14.5	环境漂移的风险登记	filled	doc_mine:w2g2-b116
 62	1	1.15	1.15.1	项目对上游缺陷的响应链	skeleton	
 62	1	1.15	1.15.2	安全公告的发布体例	skeleton	
 62	1	1.15	1.15.3	补丁回移的适用范围	skeleton	
