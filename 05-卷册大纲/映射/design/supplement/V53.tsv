@@ -78,7 +78,7 @@ V53.2.2.4	corpus_gap	10509	CL-RM-506679	official_doc	primary	D1	w2g3-b075	supple
 V53.4.4.4	corpus_gap	10509	CL-RM-506539	official_doc	primary	D1	w2g3-b075	supplemented	DOC_MINE ref10509#5（参与入口）
 V53.7.5.2	corpus_gap	4206	CL-RM-507340	academic_work	primary	D1	w2g3-b075	supplemented	DOC_MINE ref4206#0（安全设备）
 V53.3.6.1	corpus_gap	10509	CL-RM-507451	official_doc	primary	D1	w2g3-b075	supplemented	DOC_MINE ref10509#2（清理幅度）
-V53.1.6.2	corpus_gap	1818	CL-RM-507525	official_doc	primary	D1	w2g3-b076	supplemented	DOC_MINE ref1818#42（宽松许可）
-V53.2.4.4	corpus_gap	1818	CL-RM-507527	official_doc	primary	D1	w2g3-b076	supplemented	DOC_MINE ref1818#43（TCP/IP 位次）
-V53.3.4.6	corpus_gap	1818	CL-RM-507529	official_doc	primary	D1	w2g3-b076	supplemented	DOC_MINE ref1818#43（OpenZFS 集成）
-V53.3.5.2	corpus_gap	1818	CL-RM-507531	official_doc	primary	D1	w2g3-b076	supplemented	DOC_MINE ref1818#43（安全特性层次）
+V53.1.6.2	corpus_gap	1818	CL-RM-507525	academic_work	primary	D1	w2g3-b076	supplemented	DOC_MINE ref1818#42（宽松许可）
+V53.2.4.4	corpus_gap	1818	CL-RM-507527	academic_work	primary	D1	w2g3-b076	supplemented	DOC_MINE ref1818#43（TCP/IP 位次）
+V53.3.4.6	corpus_gap	1818	CL-RM-507529	academic_work	primary	D1	w2g3-b076	supplemented	DOC_MINE ref1818#43（OpenZFS 集成）
+V53.3.5.2	corpus_gap	1818	CL-RM-507531	academic_work	primary	D1	w2g3-b076	supplemented	DOC_MINE ref1818#43（安全特性层次）
