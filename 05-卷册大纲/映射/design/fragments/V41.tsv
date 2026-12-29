@@ -69,11 +69,11 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 41	2	2.7	2.7.3	移植分支并入主干的构建与测试要件	filled	
 41	2	2.7	2.7.4	从生命支持到退役的架构判定流程	filled	
 41	2	2.7	2.7.5	以响应分层为代价的三层维护模型	filled	
-41	3	3.1	3.1.1	Anykernel 视角下的组件与服务层拆解	skeleton	
-41	3	3.1	3.1.2	脱离特权环境的用户态内核代码	skeleton	
-41	3	3.1	3.1.3	以组件可运行性为前提的多形态内核演进	skeleton	
-41	3	3.1	3.1.4	Anykernel 一词何所指？	skeleton	
-41	3	3.1	3.1.5	从特权级转向组件接口的边界重划	skeleton	
+41	3	3.1	3.1.1	Anykernel 视角下的组件与服务层拆解	filled	
+41	3	3.1	3.1.2	脱离特权环境的用户态内核代码	filled	
+41	3	3.1	3.1.3	以组件可运行性为前提的多形态内核演进	filled	
+41	3	3.1	3.1.4	Anykernel 一词何所指？	filled	
+41	3	3.1	3.1.5	从特权级转向组件接口的边界重划	filled	
 41	3	3.2	3.2.1	内核接口与宿主资源构成的最小依赖集	skeleton	
 41	3	3.2	3.2.2	内核功能用户态复用的接口稳定度前提	skeleton	
 41	3	3.2	3.2.3	设计目标与运行代价的并置比较	skeleton	
