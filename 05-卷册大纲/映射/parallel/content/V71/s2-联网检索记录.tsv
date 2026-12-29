@@ -67,3 +67,7 @@ V71.5.10.2	交付链中的回馈流向	BBR patch 上 Phabricator；ktls backport
 V71.5.10.3	设备层与上游的回馈比例	不成比例：定制量大回馈小；Gallatin 25 年；企业重功能 vs 志愿者轻活；不可缓存负载每秒 68 万页	ref1070/ref11422；freebsd-hackers 1316354；freebsd-net 1481651	库内原件核对（文献库与邮件）	回馈比例只能间接估计，原文取库内 claims。	2026-12-29
 V71.5.10.4	边缘节点的运维分工	交付方（NOC 监控/配置下发/稳定周/安全公告）与运营商（物理/供电/链路）分工；免费给 ISP	cu 5291/5468；freebsd-security 2500610；ref11075	库内原件核对（邮件与文献库）	运维分工链原文取库内 claims。	2026-12-29
 V71.5.10.5	交付链证据的核对顺序	官方说明→工程报告→邮件三步；整链 BSD vs CDN BSD/云 Linux；55 Gbit/s TCP 回归	ref1875/ref11075/ref11422；youtube D53T1Ejig1Q；freebsd-net 1483162	库内原件核对（文献库/演讲/邮件）	三步核对顺序原文取库内 claims。	2026-12-29
+V71.4.3.1	Vita 系统清单中的 BSD 条目	Sony PS Vita OSS 页列 FreeBSD 与 NetBSD；Vita FreeBSD 版权页 1992-2010	playstation.com/en-us/oss/ps-vita/；/ps-vita/freebsd/	实时抓取 2026-12-29（visit_page）	Vita 官方 OSS 清单列 FreeBSD 与 NetBSD；FreeBSD 页 1992-2010 版权。	2026-12-29
+V71.4.4.2	PS5 系统组件的披露口径	Sony PS5 OSS 页只列 Eigen/cairo/Public Suffix List/Webkit/Webkit-JavaScriptCore/FFmpeg；PS4 页列 FreeBSD Kernel	playstation.com/en-us/oss/ps5/；/ps4/	实时抓取 2026-12-29（visit_page）	PS5 官方 OSS 页未见 FreeBSD 内核；PS4 页明列 FreeBSD Kernel——两代口径不同。	2026-12-29
+V71.4.4.4	公开源码的披露程度	PS4 OSS 页列 FreeBSD Kernel 等多组件；FreeBSD Kernel 版权页 1992-2011；PS5 只列六组件	playstation.com/en-us/oss/ps4/；/ps4/freebsd-kernel/；/ps5/	实时抓取 2026-12-29（visit_page）	按组件分页披露、逐页附版权与许可文本；满足许可要求但不等于整机开源。	2026-12-29
+V71.4.4.5	两代主机的系统延续	PS4 列 FreeBSD Kernel（1992-2011 版权）；PS5 官方页未见 FreeBSD；社区逆向称 PS5 FreeBSD 11	playstation.com/en-us/oss/ps4/；/ps4/freebsd-kernel/；/ps5/	实时抓取 2026-12-29（visit_page）	PS4 端官方清单一手；PS5 端只有社区逆向（二手）——延续性须待 PS5 一手披露。	2026-12-29
