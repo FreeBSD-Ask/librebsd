@@ -50,7 +50,7 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 52	2	2.1	2.1.1	单锁内核在对称多处理下的限度	filled	
 52	2	2.1	2.1.2	OpenBSD 多处理器支持的 2000 年起点	skeleton	
 52	2	2.1	2.1.3	NetBSD 5.0 的线程模型改写	filled	
-52	2	2.1	2.1.4	处理器亲和性与运行队列的分置	skeleton	
+52	2	2.1	2.1.4	处理器亲和性与运行队列的分置	filled	
 52	2	2.1	2.1.5	中断线程化对执行上下文的改造	filled	
 52	2	2.1	2.1.6	从 4.4BSD 调度器到多核调度的过渡	skeleton	
 52	2	2.2	2.2.1	SMPng 起点的 BSDi 经验输入	skeleton	
@@ -60,10 +60,10 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 52	2	2.2	2.2.5	遗留 giant 锁子系统的清单	filled	
 52	2	2.2	2.2.6	从拆锁转向测量的重心迁移	filled	
 52	2	2.3	2.3.1	LWKT 对执行上下文与地址空间的解耦	skeleton	
-52	2	2.3	2.3.2	每处理器自含调度器的绑定规则	skeleton	
-52	2	2.3	2.3.3	仅允许中断线程抢占的次序	skeleton	
-52	2	2.3	2.3.4	跨处理器调度的异步 IPI 通路	skeleton	
-52	2	2.3	2.3.5	内核调度器与用户调度器的两层分工	skeleton	
+52	2	2.3	2.3.2	每处理器自含调度器的绑定规则	filled	
+52	2	2.3	2.3.3	仅允许中断线程抢占的次序	filled	
+52	2	2.3	2.3.4	跨处理器调度的异步 IPI 通路	filled	
+52	2	2.3	2.3.5	内核调度器与用户调度器的两层分工	filled	
 52	2	2.4	2.4.1	以消息传递替代共享锁的设计取向	skeleton	
 52	2	2.4	2.4.2	资源归属处理器与消息路由的编排	skeleton	
 52	2	2.4	2.4.3	从 FreeBSD 4 分支切出的代码基线	skeleton	
