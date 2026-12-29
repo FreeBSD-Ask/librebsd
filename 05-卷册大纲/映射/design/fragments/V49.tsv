@@ -225,10 +225,10 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 49	7	7.6	7.6.4	vkernel 路线的退出原因	filled	
 49	7	7.6	7.6.5	退出后的代码留存状况	filled	
 49	7	7.7	7.7.1	与 UML 的用户态内核对照	filled	
-49	7	7.7	7.7.2	微内核消息模型的相似处	skeleton	
-49	7	7.7	7.7.3	性能与隔离的折衷	skeleton	
-49	7	7.7	7.7.4	比较框架的适用前提	skeleton	
-49	7	7.7	7.7.5	实验脉络中的定位	skeleton	
+49	7	7.7	7.7.2	微内核消息模型的相似处	filled	
+49	7	7.7	7.7.3	性能与隔离的折衷	filled	
+49	7	7.7	7.7.4	比较框架的适用前提	filled	
+49	7	7.7	7.7.5	实验脉络中的定位	filled	
 49	7	7.8	7.8.1	内核调试工具的实际配置	skeleton	
 49	7	7.8	7.8.2	教学用途的可行性	skeleton	
 49	7	7.8	7.8.3	实验平台的复用价值	skeleton	
