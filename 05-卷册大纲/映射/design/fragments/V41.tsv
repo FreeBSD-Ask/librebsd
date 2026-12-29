@@ -254,8 +254,8 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 41	8	8.4	8.4.3	非 NetBSD 平台的支撑名录	skeleton	
 41	8	8.4	8.4.4	引导中断的排查线索	skeleton	
 41	8	8.4	8.4.5	跨平台构建的验证射程	filled	
-41	8	8.5	8.5.1	二进制包的仓库编目	skeleton	
-41	8	8.5	8.5.2	pkgin 的依赖求解	skeleton	
+41	8	8.5	8.5.1	二进制包的仓库编目	filled	
+41	8	8.5	8.5.2	pkgin 的依赖求解	filled	
 41	8	8.5	8.5.3	二进制与源码构建的分流	filled	
 41	8	8.5	8.5.4	仓库同步的更新时点	skeleton	
 41	8	8.5	8.5.5	二进制体系的可用条件	skeleton	
@@ -264,10 +264,10 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 41	8	8.6	8.6.3	版本升级的批量作业	filled	
 41	8	8.6	8.6.4	长期维护的资源紧箍	filled	
 41	8	8.6	8.6.5	维护模式的组织开销	skeleton	
-41	8	8.7	8.7.1	漏洞通告的处置链条	skeleton	
-41	8	8.7	8.7.2	安全更新的发布通道	skeleton	
+41	8	8.7	8.7.1	漏洞通告的处置链条	filled	
+41	8	8.7	8.7.2	安全更新的发布通道	filled	
 41	8	8.7	8.7.3	包审计的核查条目	filled	
-41	8	8.7	8.7.4	安全维护与上游的接力	skeleton	
+41	8	8.7	8.7.4	安全维护与上游的接力	filled	
 41	8	8.7	8.7.5	安全维护的响应限度	skeleton	
 41	9	9.1	9.1.1	BSD 安全传统的技术脉络	skeleton	
 41	9	9.1	9.1.2	NetBSD 安全设计的取舍	skeleton	
