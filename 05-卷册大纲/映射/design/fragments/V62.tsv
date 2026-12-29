@@ -64,8 +64,8 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 62	1	1.13	1.13.3	密钥托管的信任集中	skeleton	
 62	1	1.13	1.13.4	签名验证与失效处置	skeleton	
 62	1	1.13	1.13.5	供应链攻击的签名教训	skeleton	
-62	1	1.14	1.14.1	构建平台的隔离要求	skeleton	
-62	1	1.14	1.14.2	托管构建的信誉前提	skeleton	
+62	1	1.14	1.14.1	构建平台的隔离要求	filled	doc_mine:w2g2-b136
+62	1	1.14	1.14.2	托管构建的信誉前提	filled	doc_mine:w2g2-b136
 62	1	1.14	1.14.3	可复现构建的判定条件	filled	doc_mine:w2g2-b119
 62	1	1.14	1.14.4	构建脚本的审查范围	filled	doc_mine:w2g2-b135
 62	1	1.14	1.14.5	环境漂移的风险登记	filled	doc_mine:w2g2-b116
