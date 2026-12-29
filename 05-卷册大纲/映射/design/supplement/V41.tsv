@@ -515,3 +515,13 @@ V41.10.3.4	corpus_gap	1993	CL-RM-507686	academic_work	primary	D2	w2g15-v41-b039	
 V41.10.3.4	corpus_gap	1993	CL-RM-507687	academic_work	primary	D2	w2g15-v41-b039	supplemented	镜像更新。（ref1993 blk466，2026-12-29 实取）
 V41.10.3.5	corpus_gap	12756	CL-RM-507688	official_doc	primary	D2	w2g15-v41-b039	supplemented	许可。（ref12756 blk9，2026-12-29 实取）
 V41.10.3.5	corpus_gap	1993	CL-RM-507689	academic_work	primary	D2	w2g15-v41-b039	supplemented	工作负载。（ref1993 blk417，2026-12-29 实取）
+V41.10.4.1	corpus_gap	1993	CL-RM-507722	academic_work	primary	D2	w2g15-v41-b040	supplemented	虚拟机用途。（ref1993 blk417，2026-12-29 实取）
+V41.10.4.1	corpus_gap	11512	CL-RM-507723	official_doc	primary	D2	w2g15-v41-b040	supplemented	NVMM 结构。（ref11512 blk1，2026-12-29 实取）
+V41.10.4.2	corpus_gap	1993	CL-RM-507724	academic_work	primary	D2	w2g15-v41-b040	supplemented	共享内核约束。（ref1993 blk418，2026-12-29 实取）
+V41.10.4.2	corpus_gap	1993	CL-RM-507725	academic_work	primary	D2	w2g15-v41-b040	supplemented	独立内核模拟。（ref1993 blk419，2026-12-29 实取）
+V41.10.4.3	corpus_gap	1993	CL-RM-507726	academic_work	primary	D2	w2g15-v41-b040	supplemented	便携设备。（ref1993 blk154，2026-12-29 实取）
+V41.10.4.3	corpus_gap	1993	CL-RM-507727	academic_work	primary	D2	w2g15-v41-b040	supplemented	权限与 securelevel。（ref1993 blk174，2026-12-29 实取）
+V41.10.4.4	corpus_gap	1993	CL-RM-507728	academic_work	primary	D2	w2g15-v41-b040	supplemented	CCD 拼接。（ref1993 blk176，2026-12-29 实取）
+V41.10.4.4	corpus_gap	1993	CL-RM-507729	academic_work	primary	D2	w2g15-v41-b040	supplemented	securelevel 2。（ref1993 blk292，2026-12-29 实取）
+V41.10.4.5	corpus_gap	11512	CL-RM-507730	official_doc	primary	D2	w2g15-v41-b040	supplemented	libnvmm。（ref11512 blk2，2026-12-29 实取）
+V41.10.4.5	corpus_gap	1993	CL-RM-507731	academic_work	primary	D2	w2g15-v41-b040	supplemented	swap_encrypt 开关。（ref1993 blk172，2026-12-29 实取）
