@@ -33,12 +33,12 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 52	1	1.6	1.6.2	崩溃后免全盘检查的恢复次序	skeleton	
 52	1	1.6	1.6.3	快照挂起窗口与文件系统体量	skeleton	
 52	1	1.6	1.6.4	WAPBL 日志重放的秒级恢复	skeleton	
-52	1	1.6	1.6.5	日志与软更新的互斥关系	skeleton	
-52	1	1.6	1.6.6	元数据标签的三写安排	skeleton	
-52	1	1.7	1.7.1	merkle 树在校验链中的位置	skeleton	
-52	1	1.7	1.7.2	HAMMER 放弃传播到根指针的取舍	skeleton	
+52	1	1.6	1.6.5	日志与软更新的互斥关系	filled	
+52	1	1.6	1.6.6	元数据标签的三写安排	filled	
+52	1	1.7	1.7.1	merkle 树在校验链中的位置	filled	
+52	1	1.7	1.7.2	HAMMER 放弃传播到根指针的取舍	filled	
 52	1	1.7	1.7.3	校验码的层次差异	filled	
-52	1	1.7	1.7.4	单盘池自愈能力的缺位	skeleton	
+52	1	1.7	1.7.4	单盘池自愈能力的缺位	filled	
 52	1	1.7	1.7.5	ZIL 自校验块的导入读取条件	skeleton	
 52	1	1.7	1.7.6	数据集级快照的对象界定	skeleton	
 52	1	1.8	1.8.1	设计目标陈述作为维度来源	filled	
