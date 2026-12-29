@@ -158,11 +158,11 @@ V49.7.2.2	corpus_gap	8.4 判读：V49 料域 133 件 1580 块无该题同类块�
 V49.7.2.3	corpus_gap	8.4 判读：V49 料域 133 件 1580 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:port-amd64.messages.253803	CL-RM-011245;CL-RM-258401;CL-RM-258785;CL-RM-258843;CL-RM-263863	2026-11-08	git
 V49.7.2.4	corpus_gap	8.4 判读：V49 料域 133 件 1580 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:tech-kern.messages.218337	CL-RM-258438;CL-RM-258835;CL-RM-272249;CL-RM-261647;CL-RM-261900	2026-11-08	git
 V49.7.2.5	corpus_gap	8.4 判读：V49 料域 133 件 1580 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:tech-kern.messages.218339	CL-RM-258439;CL-RM-258802;CL-RM-258814;CL-RM-258838;CL-RM-265559	2026-11-08	git
-V49.7.3.1	corpus_gap	8.4 判读：V49 料域 133 件 1580 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-08	git
-V49.7.3.2	corpus_gap	8.4 判读：V49 料域 133 件 1580 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-08	git
-V49.7.3.3	corpus_gap	8.4 判读：V49 料域 133 件 1580 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-08	git
-V49.7.3.4	corpus_gap	8.4 判读：V49 料域 133 件 1580 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-08	git
-V49.7.3.5	corpus_gap	8.4 判读：V49 料域 133 件 1580 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-08	git
+V49.7.3.1	corpus_gap	8.4 判读：V49 料域 133 件 1580 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:dragonfly_mail.messages.75311	CL-RM-014761;CL-RM-015311;CL-RM-011428;CL-RM-011433;CL-RM-011434	2026-11-08	git
+V49.7.3.2	corpus_gap	8.4 判读：V49 料域 133 件 1580 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-hackers.messages.2588466	CL-RM-389025;CL-RM-110447;CL-RM-110448;CL-RM-046543;CL-RM-331902	2026-11-08	git
+V49.7.3.3	corpus_gap	8.4 判读：V49 料域 133 件 1580 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-security.messages.2528337	CL-RM-351764;CL-RM-015176;CL-RM-014843;CL-RM-046521;CL-RM-011441	2026-11-08	git
+V49.7.3.4	corpus_gap	8.4 判读：V49 料域 133 件 1580 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-jail.messages.1374477	CL-RM-011431;CL-RM-011435;CL-RM-011437;CL-RM-011439;CL-RM-011443	2026-11-08	git
+V49.7.3.5	corpus_gap	8.4 判读：V49 料域 133 件 1580 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:dragonfly_mail.messages.1692573	CL-RM-045642;CL-RM-330406;CL-RM-015045;CL-RM-332370;CL-RM-015133	2026-11-08	git
 V49.7.4.1	corpus_gap	8.4 判读：V49 料域 133 件 1580 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-08	git
 V49.7.4.2	corpus_gap	8.4 判读：V49 料域 133 件 1580 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-08	git
 V49.7.4.3	corpus_gap	8.4 判读：V49 料域 133 件 1580 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-08	git
