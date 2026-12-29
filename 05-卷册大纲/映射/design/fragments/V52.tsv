@@ -134,7 +134,7 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 52	4	4.6	4.6.3	CTF 类型数据对探针的支持	skeleton	
 52	4	4.6	4.6.4	CDDL 与二进制分发条件	filled	
 52	4	4.6	4.6.5	root 独占使用权的安全落差	skeleton	
-52	4	4.6	4.6.6	探针参数不兼容对脚本移植的阻碍	skeleton	
+52	4	4.6	4.6.6	探针参数不兼容对脚本移植的阻碍	filled	
 52	4	4.7	4.7.1	eBPF 作为内核内虚拟机的角色	filled	
 52	4	4.7	4.7.2	eBPF 在 Linux 的 2014 年发端	filled	
 52	4	4.7	4.7.3	动态追踪与过滤共用同一虚拟机	skeleton	
@@ -210,12 +210,12 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 52	6	6.3	6.3.1	netgraph 图状结构对协议组合的支撑	filled	
 52	6	6.3	6.3.2	节点类型按需自动装载的机制	skeleton	
 52	6	6.3	6.3.3	桥接对 MAC 学习表的依赖	skeleton	
-52	6	6.3	6.3.4	生成树协议对环路的抑制	skeleton	
-52	6	6.3	6.3.5	链路聚合六种协议的并存	skeleton	
+52	6	6.3	6.3.4	生成树协议对环路的抑制	filled	
+52	6	6.3	6.3.5	链路聚合六种协议的并存	filled	
 52	6	6.3	6.3.6	VNET 把全局变量改为每实例	skeleton	
 52	6	6.4	6.4.1	netmap 对三项包处理成本的处理	filled	
-52	6	6.4	6.4.2	单核 14.88 Mpps 的实测上限	skeleton	
-52	6	6.4	6.4.3	零拷贝与内核内存保护的兼顾	skeleton	
+52	6	6.4	6.4.2	单核 14.88 Mpps 的实测上限	filled	
+52	6	6.4	6.4.3	零拷贝与内核内存保护的兼顾	filled	
 52	6	6.4	6.4.4	iflib 对驱动样板代码的收拢	skeleton	
 52	6	6.4	6.4.5	驱动框架的三层职能划分	skeleton	
 52	6	6.4	6.4.6	SCTP 协议的多宿主支持	skeleton	
