@@ -8,7 +8,7 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 48	1	1.2	1.2.3	namecache 重写的技术动因	skeleton	
 48	1	1.2	1.2.4	内核改造的先后次序	skeleton	
 48	1	1.3	1.3.1	分叉目标的自我修正	skeleton	
-48	1	1.3	1.3.2	5.x 路线的时间基准	skeleton	
+48	1	1.3	1.3.2	5.x 路线的时间基准	filled	
 48	1	1.3	1.3.3	并发路线的两种取向	skeleton	
 48	1	1.3	1.3.4	技术分歧的公开记载	skeleton	
 48	1	1.4	1.4.1	分叉时点的两说并存	skeleton	
@@ -47,7 +47,7 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 48	1	1.12	1.12.2	并发模型的两条分野	skeleton	
 48	1	1.12	1.12.3	SACK 与千兆网性能调优	filled	
 48	1	1.12	1.12.4	Linux 2.6 的参照位置	skeleton	
-48	2	2.1	2.1.1	1.x 世代的发行节律	skeleton	
+48	2	2.1	2.1.1	1.x 世代的发行节律	filled	
 48	2	2.1	2.1.2	发行分支的维护惯例	skeleton	
 48	2	2.1	2.1.3	补丁版的版本标注	skeleton	
 48	2	2.1	2.1.4	版本编号的序列读法	skeleton	
@@ -73,10 +73,10 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 48	2	2.6	2.6.4	调度器的 CPU 绑定	skeleton	
 48	2	2.7	2.7.1	安全修复的随版密度	skeleton	
 48	2	2.7	2.7.2	第三方库的安全暴露	skeleton	
-48	2	2.7	2.7.3	缺陷上报渠道的入口	skeleton	
+48	2	2.7	2.7.3	缺陷上报渠道的入口	filled	
 48	2	2.7	2.7.4	修补流程的公开性	filled	
 48	2	2.8	2.8.1	nullfs 挂载点的改造	filled	
-48	2	2.8	2.8.2	内存文件系统的来源	skeleton	
+48	2	2.8	2.8.2	内存文件系统的来源	filled	
 48	2	2.8	2.8.3	文件系统接口的继承	filled	
 48	2	2.8	2.8.4	BSD 遗产的取舍标准	skeleton	
 48	2	2.9	2.9.1	并发进程数的量级	skeleton	
