@@ -41,10 +41,10 @@ enum Commands {
     },
     /// 落位判定（T301：六维五态精判）→ 写本组输出库 slot_assignment_{gN|w2gN}
     Judge {
-        /// 卷域组号（缺省旧 domain_group 2—11；--wave2 时为 Wave 2 的 1—20）
+        /// 卷域组号（缺省旧 domain_group 2—11；--wave2 时为 Wave 2 的 1—10）
         #[arg(long, default_value_t = 2)]
         group: u32,
-        /// Wave 2 模式：按 `卷域划分-wave2-20组.tsv` 的 `group_no=008-{N}` 取卷，缺省输出库/表后缀用 w2g
+        /// Wave 2 模式：按 `卷域划分-wave2-10组.tsv` 的 `group_no=008-{N}` 取卷，缺省输出库/表后缀用 w2g
         #[arg(long = "wave2")]
         wave2: bool,
         /// 批次标签
@@ -77,10 +77,10 @@ enum Commands {
     },
     /// 构建候选快照（T301 加速）：一次归卷落快照，后续 judge 批次免重复 LIKE 全库扫描
     Snapshot {
-        /// 卷域组号（缺省旧 domain_group 2—11；--wave2 时为 Wave 2 的 1—20）
+        /// 卷域组号（缺省旧 domain_group 2—11；--wave2 时为 Wave 2 的 1—10）
         #[arg(long, default_value_t = 2)]
         group: u32,
-        /// Wave 2 模式：按 `卷域划分-wave2-20组.tsv` 的 `group_no=008-{N}` 取卷
+        /// Wave 2 模式：按 `卷域划分-wave2-10组.tsv` 的 `group_no=008-{N}` 取卷
         #[arg(long = "wave2")]
         wave2: bool,
         /// 快照输出路径；缺省 script/_claimaudit_snapshots/<表后缀>.duckdb
@@ -98,7 +98,7 @@ enum Commands {
     },
     /// REJECTED 跨卷可归性复算（T301 二级处置）：REROUTE 台账 + 改判/入 quarantine
     Reroute {
-        /// 卷域组号（缺省旧 2—11；--wave2 时为 Wave 2 的 1—20）
+        /// 卷域组号（缺省旧 2—11；--wave2 时为 Wave 2 的 1—10）
         #[arg(long, default_value_t = 2)]
         group: u32,
         /// Wave 2 模式
@@ -134,7 +134,7 @@ enum Commands {
     },
     /// 原始库哈希对账（T303）→ 写 source_reconciliation_{gN|w2gN}
     Reconcile {
-        /// 卷域组号（缺省旧 2—11；--wave2 时为 Wave 2 的 1—20）
+        /// 卷域组号（缺省旧 2—11；--wave2 时为 Wave 2 的 1—10）
         #[arg(long, default_value_t = 2)]
         group: u32,
         /// Wave 2 模式：缺省输出库/表后缀用 w2g

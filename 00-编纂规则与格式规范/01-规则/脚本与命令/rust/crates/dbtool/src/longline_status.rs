@@ -1683,7 +1683,7 @@ fn probe_claim008(c: &Ctx) -> Result<Option<Probe>> {
     let t_all = count(r"(?m)^- \[[ x]\] T\d+", &t);
     let c_done = count(r"(?m)^- \[x\] Check \d{3}", &ck);
     let c_all = count(r"(?m)^- \[[ x]\] Check \d{3}", &ck);
-    // Wave 1 收尾与 Wave 2 二十组：状态从任务书／收尾记录派生
+    // Wave 1 收尾与 Wave 2 十组：状态从卷域组级台账派生
     let w1_dir = spec_dir.join("wave1");
     let w2_dir = spec_dir.join("wave2");
     let mut w1_closed: i64 = 0;
@@ -1725,18 +1725,16 @@ fn probe_claim008(c: &Ctx) -> Result<Option<Probe>> {
     let mut w2_total: i64 = 0;
     let mut w2_active: i64 = 0;
     let mut w2_ready: i64 = 0;
-    if let Ok(rd) = fs::read_dir(&w2_dir) {
-        for e in rd.flatten() {
-            let name = e.file_name().to_string_lossy().to_string();
-            if name.starts_with("008-") && name.ends_with("-卷域综合组任务书.md") {
+    if let Ok(text) = fs::read_to_string(w2_dir.join("组级进度台账.tsv")) {
+        for line in text.lines().skip(1) {
+            let cols: Vec<&str> = line.split('\t').collect();
+            if cols.len() >= 13 && cols[0].starts_with("008-") {
                 w2_total += 1;
-                if let Ok(t) = fs::read_to_string(e.path()) {
-                    if t.contains("**状态**：ACTIVE") {
-                        w2_active += 1;
-                    }
-                    if t.contains("**状态**：READY") {
-                        w2_ready += 1;
-                    }
+                if cols[12].contains("ACTIVE") {
+                    w2_active += 1;
+                }
+                if cols[12].contains("READY") {
+                    w2_ready += 1;
                 }
             }
         }
@@ -1770,7 +1768,7 @@ fn probe_claim008(c: &Ctx) -> Result<Option<Probe>> {
     Ok(probe(
         status,
         format!(
-            "Wave 1 收尾 {}/10｜Wave 2 二十组 008-1—008-20（已建账 {}，READY {}，ACTIVE {}）｜20 线轮转支持{}｜tasks {}/{}｜checklist {}/{}｜claim {}｜doubts {}",
+            "Wave 1 收尾 {}/10｜Wave 2 十组 008-1—008-10（已建账 {}，READY {}，ACTIVE {}）｜20 线轮转支持{}｜tasks {}/{}｜checklist {}/{}｜claim {}｜doubts {}",
             w1_closed,
             w2_total,
             w2_ready,

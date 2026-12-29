@@ -153,12 +153,12 @@ fn discriminative_hit(
     Some((*vol, *score, best_uid.get(vol).cloned().flatten()))
 }
 
-/// 卷→组（wave2）映射：读 `卷域划分-wave2-20组.tsv`。
+/// 卷→组（wave2）映射：读 `卷域划分-wave2-10组.tsv`。
 fn vol_to_group(root: &Path) -> BTreeMap<u32, String> {
     let path = root
         .join("05-卷册大纲")
         .join("映射")
-        .join("卷域划分-wave2-20组.tsv");
+        .join("卷域划分-wave2-10组.tsv");
     let mut map = BTreeMap::new();
     let text = match std::fs::read_to_string(&path) {
         Ok(t) => t,

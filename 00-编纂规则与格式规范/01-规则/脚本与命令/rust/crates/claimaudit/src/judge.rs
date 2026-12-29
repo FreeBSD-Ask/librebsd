@@ -815,7 +815,7 @@ pub(crate) fn load_group_vols(
         let path = root
             .join("05-卷册大纲")
             .join("映射")
-            .join("卷域划分-wave2-20组.tsv");
+            .join("卷域划分-wave2-10组.tsv");
         let text =
             std::fs::read_to_string(&path).with_context(|| format!("读不到 {}", path.display()))?;
         let want = format!("008-{group}");
