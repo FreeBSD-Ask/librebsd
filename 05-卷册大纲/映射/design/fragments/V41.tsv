@@ -62,8 +62,8 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 41	2	2.6	2.6.1	开放指令集与评估板促成的 RISC-V 起步	filled	
 41	2	2.6	2.6.2	扩展指令集在编译与运行期的分别处置	filled	
 41	2	2.6	2.6.3	止于已实测评估板的板级支持名单	filled	
-41	2	2.6	2.6.4	新兴架构进入矩阵的构建与测试门槛	skeleton	
-41	2	2.6	2.6.5	复用既有 MI 接口的 RISC-V 移植主体	skeleton	
+41	2	2.6	2.6.4	新兴架构进入矩阵的构建与测试门槛	filled	
+41	2	2.6	2.6.5	复用既有 MI 接口的 RISC-V 移植主体	filled	
 41	2	2.7	2.7.1	按层级划分的架构维护者职责	filled	
 41	2	2.7	2.7.2	随源码树同步的跨架构构建节律	filled	
 41	2	2.7	2.7.3	移植分支并入主干的构建与测试要件	skeleton	
