@@ -194,11 +194,11 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 49	6	6.6	6.6.3	硬件淘汰与清单收缩	filled	
 49	6	6.6	6.6.4	用户硬件反馈的采集	filled	
 49	6	6.6	6.6.5	支持承诺的实际含义	filled	
-49	7	7.1	7.1.1	Xen 支持的引入阶段	skeleton	
-49	7	7.1	7.1.2	半虚拟化的适配工作	skeleton	
-49	7	7.1	7.1.3	虚拟化路线的资源投入	skeleton	
-49	7	7.1	7.1.4	Xen 支持的延续状况	skeleton	
-49	7	7.1	7.1.5	虚拟化探索的实际产出	skeleton	
+49	7	7.1	7.1.1	Xen 支持的引入阶段	filled	
+49	7	7.1	7.1.2	半虚拟化的适配工作	filled	
+49	7	7.1	7.1.3	虚拟化路线的资源投入	filled	
+49	7	7.1	7.1.4	Xen 支持的延续状况	filled	
+49	7	7.1	7.1.5	虚拟化探索的实际产出	filled	
 49	7	7.2	7.2.1	NVMM 自 NetBSD 的移植	skeleton	
 49	7	7.2	7.2.2	hypervisor 接口的实现层次	skeleton	
 49	7	7.2	7.2.3	硬件虚拟化的性能表现	skeleton	
