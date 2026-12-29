@@ -376,7 +376,7 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 41	12	12.2	12.2.2	新平台引入的提交流程	filled	
 41	12	12.2	12.2.3	autoconf 变更的评审关卡	filled	
 41	12	12.2	12.2.4	版本控制与移植的榫卯	filled	
-41	12	12.3	12.3.1	代码书写规范的戒条	skeleton	
+41	12	12.3	12.3.1	代码书写规范的戒条	filled	
 41	12	12.3	12.3.2	MI 与 MD 代码的置放纪律	skeleton	
 41	12	12.3	12.3.3	规范执行的评审闸口	filled	
 41	12	12.3	12.3.4	规范与移植效率的勾兑	filled	
@@ -400,10 +400,10 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 41	12	12.8	12.8.2	上游回馈的路径选择	filled	
 41	12	12.8	12.8.3	流动中的许可闸门	filled	
 41	12	12.8	12.8.4	跨项目协作的礼节	filled	
-41	12	12.9	12.9.1	极简取向的代码表征	skeleton	
-41	12	12.9	12.9.2	命名惯例的技术负载	skeleton	
-41	12	12.9	12.9.3	接口取舍的判断准绳	skeleton	
-41	12	12.9	12.9.4	美学主张与工程折冲	skeleton	
+41	12	12.9	12.9.1	极简取向的代码表征	filled	
+41	12	12.9	12.9.2	命名惯例的技术负载	filled	
+41	12	12.9	12.9.3	接口取舍的判断准绳	filled	
+41	12	12.9	12.9.4	美学主张与工程折冲	filled	
 41	13	13.1	13.1.1	语言运行时的打包成规	skeleton	
 41	13	13.1	13.1.2	多版本并存的依赖解法	skeleton	
 41	13	13.1	13.1.3	语言生态的维护分派	skeleton	

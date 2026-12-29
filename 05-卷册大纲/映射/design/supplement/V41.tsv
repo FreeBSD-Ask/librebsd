@@ -291,3 +291,13 @@ V41.12.8.3	corpus_gap	11509	CL-RM-506387	official_doc	primary	D2	w2g15-v41-b016	
 V41.12.8.3	corpus_gap	11509	CL-RM-506388	official_doc	primary	D2	w2g15-v41-b016	supplemented	模型生成代码的推定。（ref11509 blk5，2026-12-29 实取）
 V41.12.8.4	corpus_gap	11509	CL-RM-506389	official_doc	primary	D2	w2g15-v41-b016	supplemented	不回退他人提交。（ref11509 blk17，2026-12-29 实取）
 V41.12.8.4	corpus_gap	11509	CL-RM-506390	official_doc	primary	D2	w2g15-v41-b016	supplemented	恰当署名。（ref11509 blk16，2026-12-29 实取）
+V41.12.3.1	corpus_gap	12752	CL-RM-506434	official_doc	primary	D2	w2g15-v41-b017	supplemented	宏的命名与空白。（ref12752 blk26，2026-12-29 实取）
+V41.12.3.1	corpus_gap	12752	CL-RM-506435	official_doc	primary	D2	w2g15-v41-b017	supplemented	运算符的空白与括号。（ref12752 blk41，2026-12-29 实取）
+V41.12.9.1	corpus_gap	12752	CL-RM-506436	official_doc	primary	D2	w2g15-v41-b017	supplemented	公开结构的限定。（ref12752 blk11，2026-12-29 实取）
+V41.12.9.1	corpus_gap	12752	CL-RM-506437	official_doc	primary	D2	w2g15-v41-b017	supplemented	不透明结构的指针。（ref12752 blk15，2026-12-29 实取）
+V41.12.9.2	corpus_gap	12752	CL-RM-506438	official_doc	primary	D2	w2g15-v41-b017	supplemented	成员名的词头。（ref12752 blk30，2026-12-29 实取）
+V41.12.9.2	corpus_gap	12752	CL-RM-506439	official_doc	primary	D2	w2g15-v41-b017	supplemented	原型不写参数名。（ref12752 blk25，2026-12-29 实取）
+V41.12.9.3	corpus_gap	12752	CL-RM-506440	official_doc	primary	D2	w2g15-v41-b017	supplemented	extern 声明的位置。（ref12752 blk16，2026-12-29 实取）
+V41.12.9.3	corpus_gap	12752	CL-RM-506441	official_doc	primary	D2	w2g15-v41-b017	supplemented	头文件包含的克制。（ref12752 blk9，2026-12-29 实取）
+V41.12.9.4	corpus_gap	12752	CL-RM-506442	official_doc	primary	D2	w2g15-v41-b017	supplemented	indent(1) 配置档的定位。（ref12752 blk2，2026-12-29 实取）
+V41.12.9.4	corpus_gap	12752	CL-RM-506443	official_doc	primary	D2	w2g15-v41-b017	supplemented	行宽的折行。（ref12752 blk7，2026-12-29 实取）
