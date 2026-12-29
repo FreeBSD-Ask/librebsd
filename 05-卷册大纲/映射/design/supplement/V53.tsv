@@ -66,3 +66,7 @@ V53.1.6.5	corpus_gap	4206	CL-RM-507040	academic_work	primary	D1	w2g3-b072	supple
 V53.4.5.5	corpus_gap	4206	CL-RM-507134	academic_work	primary	D1	w2g3-b072	supplemented	DOC_MINE ref4206#0（stable/current 分工）
 V53.3.7.2	corpus_gap	4206	CL-RM-507352	academic_work	primary	D1	w2g3-b072	supplemented	DOC_MINE ref4206#0（质量长期积累）
 V53.2.6.3	corpus_gap	10509	CL-RM-507354	official_doc	primary	D1	w2g3-b072	supplemented	DOC_MINE ref10509#4（共同体气质）
+V53.3.4.2	corpus_gap	10521	CL-RM-507383	official_doc	primary	D1	w2g3-b073	supplemented	DOC_MINE ref10521#1（写时复制与快照）
+V53.3.4.3	corpus_gap	10521	CL-RM-506592	official_doc	primary	D1	w2g3-b073	supplemented	DOC_MINE ref10521#5（崩溃恢复与无 fsck）
+V53.3.4.4	corpus_gap	10521	CL-RM-507386	official_doc	primary	D1	w2g3-b073	supplemented	DOC_MINE ref10521#5（细粒度历史）
+V53.8.4.3	corpus_gap	10521	CL-RM-507387	official_doc	primary	D1	w2g3-b073	supplemented	DOC_MINE ref10521#5（默认快照保留）
