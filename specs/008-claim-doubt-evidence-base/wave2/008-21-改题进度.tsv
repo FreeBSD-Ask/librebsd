@@ -36,7 +36,7 @@ V34	90	90	0	TR-SUBMITTED	2	1	—	待 ykla 验收（90 题）	—	定稿 90（fil
 V35	156	156	0	TR-SUBMITTED	13	1	—	待 ykla 验收（156 题）	—	定稿 156（filled 156／closed 0）／skeleton 0
 V36	475	531	0	TR-SUBMITTED	19	1	—	待 ykla 验收（475 题）	—	定稿 475（filled 474／closed 1）／skeleton 56；账实订正：filled_scope 472→475（2026-12-29 实测）
 V37	795	795	0	TR-SUBMITTED	17	1	—	待 ykla 验收（795 题）	—	定稿 795（filled 795／closed 0）／skeleton 0；账实订正：filled_scope 443→795（2026-12-29 实测）
-V38	70	198	0	TR-DRAFTING	3	0	—	第 5 章已合并（5 题），余 52 题续拟	—	定稿 70（filled 70／closed 0）／skeleton 128；账实订正：filled_scope 85→70（2026-12-30 实测）
+V38	70	198	0	TR-SUBMITTED	5	1	—	待 ykla 验收（70 题）	—	定稿 70（filled 70／closed 0）／skeleton 128；账实订正：filled_scope 85→70（2026-12-30 实测）；2026-12-30 全卷落账（5 批：c1—c5 各 b001；c1 23／c2 29／c3 12／c4 1／c5 5；槽 1／2／3／6／9 子代理拟题，槽 4／5／7／8／10 由主会话接手）
 V39	224	441	0	TR-PENDING	0	0	—	待启动	—	定稿 224（filled 224／closed 0）／skeleton 217；账实订正：filled_scope 87→224、skeleton 354→217（2026-12-30 实测）
 V40	155	468	154	TR-ACCEPTED	6	0	V40 全卷（2026-12-23：保留 129／替换 25；2026-12-24 c8-b006 追补 1 题）	待 T312 全链落账（含 H1 漂移 154 件）	—	定稿 155（filled 155／closed 0）／skeleton 313；8.1 节余 5 个 skeleton 待填充后追补
 V41	86	418	21	TR-PENDING	0	0	—	待启动	—	定稿 86（filled 86／closed 0）／skeleton 332
@@ -46,8 +46,8 @@ V44	168	360	0	TR-PENDING	0	0	—	待启动	—	定稿 168（filled 168／closed 
 V45	38	434	38	TR-PENDING	0	0	—	待启动	—	定稿 38（filled 38／closed 0）／skeleton 396
 V46	129	129	0	TR-PENDING	0	0	—	待启动	—	定稿 129（filled 118／closed 11）／skeleton 0
 V47	132	132	0	TR-PENDING	0	0	—	待启动	—	定稿 132（filled 132／closed 0）／skeleton 0
-V48	59	271	0	TR-PENDING	0	0	—	待启动	—	定稿 59（filled 59／closed 0）／skeleton 212
-V49	66	310	0	TR-SUBMITTED	8	1	—	待 ykla 验收（98 题）	—	定稿 66（filled 66／closed 0）／skeleton 244；2026-12-28 账实订正（原记 54，实测 filled 66）
+V48	59	271	0	TR-SUBMITTED	3	1	—	待 ykla 验收（63 题）	—	定稿 59（filled 59／closed 0）／skeleton 212
+V49	66	310	0	TR-SUBMITTED	10	1	—	待 ykla 验收（140 题）	—	定稿 66（filled 66／closed 0）／skeleton 244；2026-12-28 账实订正（原记 54，实测 filled 66）
 V50	103	103	0	TR-SUBMITTED	11	1	—	待 ykla 验收（103 题）	—	定稿 103（filled 91／closed 12）／skeleton 0
 V51	117	271	0	TR-SUBMITTED	13	1	—	待 ykla 验收（117 题）	—	定稿 117（filled 117／closed 0）／skeleton 154
 V52	50	262	0	TR-SUBMITTED	10	1	—	待 ykla 验收（50 题）	—	定稿 50（filled 50／closed 0）／skeleton 212
