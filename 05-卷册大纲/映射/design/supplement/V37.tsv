@@ -528,3 +528,8 @@ V37.16.5.2	corpus_gap	-	CL-RM-506968	mailing_list	primary	ROW_MINE	w2g14-b225d	s
 V37.16.5.4	corpus_gap	-	CL-RM-506970	mailing_list	primary	ROW_MINE	w2g14-b225d	supplemented	freebsd-current.messages.2624111 growfs(8) for FreeBSD
 V37.16.5.5	corpus_gap	-	CL-RM-506972	mailing_list	primary	ROW_MINE	w2g14-b225d	supplemented	freebsd-questions.messages.2556550 HELP! Disk partition moved
 V37.16.6.1	corpus_gap	-	CL-RM-506974	mailing_list	primary	ROW_MINE	w2g14-b225d	supplemented	freebsd-current.messages.2535919 boot.flp not bootable, kernel missing ?
+V37.16.6.2	corpus_gap	-	CL-RM-507027	mailing_list	primary	ROW_MINE	w2g14-b225e	supplemented	freebsd-questions.messages.2692702 Re: Mirroring info
+V37.16.6.4	corpus_gap	-	CL-RM-507029	mailing_list	primary	ROW_MINE	w2g14-b225e	supplemented	freebsd-questions.messages.2562509 Packages spread across 2 CDs - a solution
+V37.17.1.1	corpus_gap	-	CL-RM-507031	mailing_list	primary	ROW_MINE	w2g14-b225e	supplemented	freebsd-stable.messages.2641696 Re: make search cannot find anything
+V37.17.1.3	corpus_gap	-	CL-RM-507033	mailing_list	primary	ROW_MINE	w2g14-b225e	supplemented	freebsd-ports.messages.1727035 ports/27590: dependancy chain not being followed
+V37.17.1.4	corpus_gap	-	CL-RM-507035	mailing_list	primary	ROW_MINE	w2g14-b225e	supplemented	freebsd-questions.messages.2714608 Re: FTP site problems
