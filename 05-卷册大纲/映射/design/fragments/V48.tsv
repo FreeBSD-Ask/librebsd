@@ -72,7 +72,7 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 48	2	2.6	2.6.3	自旋锁的替换比例	skeleton	
 48	2	2.6	2.6.4	调度器的 CPU 绑定	skeleton	
 48	2	2.7	2.7.1	安全修复的随版密度	skeleton	
-48	2	2.7	2.7.2	第三方库的安全暴露	skeleton	
+48	2	2.7	2.7.2	第三方库的安全暴露	filled	
 48	2	2.7	2.7.3	缺陷上报渠道的入口	filled	
 48	2	2.7	2.7.4	修补流程的公开性	filled	
 48	2	2.8	2.8.1	nullfs 挂载点的改造	filled	
@@ -117,7 +117,7 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 48	3	3.8	3.8.4	资源投入的重新分配	skeleton	
 48	3	3.9	3.9.1	安全修补的记录格式	filled	
 48	3	3.9	3.9.2	第三方组件的安全跟进	skeleton	
-48	3	3.9	3.9.3	随机数熵源的更换	skeleton	
+48	3	3.9	3.9.3	随机数熵源的更换	filled	
 48	3	3.9	3.9.4	修补与版本的绑定规则	skeleton	
 48	4	4.1	4.1.1	3.x 世代的断代标记	skeleton	
 48	4	4.1	4.1.2	4.0 的转折地位	skeleton	
