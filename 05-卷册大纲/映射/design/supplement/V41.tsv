@@ -545,3 +545,13 @@ V41.8.1.4	corpus_gap	2791	CL-RM-507805	academic_work	primary	D2	w2g15-v41-b042	s
 V41.8.1.4	corpus_gap	2791	CL-RM-507806	academic_work	primary	D2	w2g15-v41-b042	supplemented	Open Packages。（ref2791 blk5，2026-12-29 实取）
 V41.8.1.5	corpus_gap	2791	CL-RM-507807	academic_work	primary	D2	w2g15-v41-b042	supplemented	规模。（ref2791 blk1，2026-12-29 实取）
 V41.8.1.5	corpus_gap	2791	CL-RM-507808	academic_work	primary	D2	w2g15-v41-b042	supplemented	规模扩展。（ref2791 blk8，2026-12-29 实取）
+V41.8.2.1	corpus_gap	2791	CL-RM-507812	academic_work	primary	D2	w2g15-v41-b043	supplemented	buildlink。（ref2791 blk1，2026-12-29 实取）
+V41.8.2.1	corpus_gap	12766	CL-RM-507813	official_doc	primary	D2	w2g15-v41-b043	supplemented	两种用法。（ref12766 blk1，2026-12-29 实取）
+V41.8.2.2	corpus_gap	2791	CL-RM-507814	academic_work	primary	D2	w2g15-v41-b043	supplemented	元数据。（ref2791 blk16，2026-12-29 实取）
+V41.8.2.2	corpus_gap	61	CL-RM-507815	academic_work	primary	D2	w2g15-v41-b043	supplemented	许可证字段。（ref61 blk243，2026-12-29 实取）
+V41.8.2.4	corpus_gap	2791	CL-RM-507816	academic_work	primary	D2	w2g15-v41-b043	supplemented	取向之别。（ref2791 blk9，2026-12-29 实取）
+V41.8.2.4	corpus_gap	2791	CL-RM-507817	academic_work	primary	D2	w2g15-v41-b043	supplemented	bsd.port.mk。（ref2791 blk10，2026-12-29 实取）
+V41.8.2.5	corpus_gap	2791	CL-RM-507818	academic_work	primary	D2	w2g15-v41-b043	supplemented	发行节奏。（ref2791 blk2，2026-12-29 实取）
+V41.8.2.5	corpus_gap	2791	CL-RM-507819	academic_work	primary	D2	w2g15-v41-b043	supplemented	补丁回拉。（ref2791 blk13，2026-12-29 实取）
+V41.8.3.2	corpus_gap	12766	CL-RM-507820	official_doc	primary	D2	w2g15-v41-b043	supplemented	src 树。（ref12766 blk2，2026-12-29 实取）
+V41.8.3.2	corpus_gap	12766	CL-RM-507821	official_doc	primary	D2	w2g15-v41-b043	supplemented	xbase 与 xcomp。（ref12766 blk25，2026-12-29 实取）
