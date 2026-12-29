@@ -199,11 +199,11 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 41	6	6.7	6.7.3	ZFS 与 FFS 的并存账	filled	
 41	6	6.7	6.7.4	生态接入的维护负荷	filled	
 41	6	6.7	6.7.5	外部文件系统的许可关卡	filled	
-41	7	7.1	7.1.1	4.3BSD 网络栈的继承线	skeleton	
-41	7	7.1	7.1.2	协议实现的层次编组	skeleton	
-41	7	7.1	7.1.3	网络栈与内核接口的分界	skeleton	
-41	7	7.1	7.1.4	传统栈的边界收束	skeleton	
-41	7	7.1	7.1.5	传统栈的重构路径	skeleton	
+41	7	7.1	7.1.1	4.3BSD 网络栈的继承线	filled	
+41	7	7.1	7.1.2	协议实现的层次编组	filled	
+41	7	7.1	7.1.3	网络栈与内核接口的分界	filled	
+41	7	7.1	7.1.4	传统栈的边界收束	filled	
+41	7	7.1	7.1.5	传统栈的重构路径	filled	
 41	7	7.2	7.2.1	KAME 代码的导入节拍	skeleton	
 41	7	7.2	7.2.2	IPv6 集成的版本落点	skeleton	
 41	7	7.2	7.2.3	IPsec 栈的更替轨迹	skeleton	
