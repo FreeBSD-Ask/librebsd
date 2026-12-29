@@ -409,3 +409,13 @@ V41.6.6.4	corpus_gap	12771	CL-RM-506903	official_doc	primary	D2	w2g15-v41-b028	s
 V41.6.6.4	corpus_gap	12770	CL-RM-506904	official_doc	primary	D2	w2g15-v41-b028	supplemented	元数据不可换页。（ref12770 blk18，2026-12-29 实取）
 V41.6.6.5	corpus_gap	12771	CL-RM-506905	official_doc	primary	D2	w2g15-v41-b028	supplemented	puffs 的版本刻度。（ref12771 blk5，2026-12-29 实取）
 V41.6.6.5	corpus_gap	12770	CL-RM-506906	official_doc	primary	D2	w2g15-v41-b028	supplemented	节点数限制。（ref12770 blk18，2026-12-29 实取）
+V41.6.7.1	corpus_gap	12782	CL-RM-506933	official_doc	primary	D2	w2g15-v41-b029	supplemented	ZFS 的引入来源。（ref12782 blk33，2026-12-29 实取）
+V41.6.7.1	corpus_gap	12782	CL-RM-506934	official_doc	primary	D2	w2g15-v41-b029	supplemented	OpenZFS 的协调角色。（ref12782 blk32，2026-12-29 实取）
+V41.6.7.2	corpus_gap	12782	CL-RM-506935	official_doc	primary	D2	w2g15-v41-b029	supplemented	池与文件系统的创建。（ref12782 blk12，2026-12-29 实取）
+V41.6.7.2	corpus_gap	12782	CL-RM-506936	official_doc	primary	D2	w2g15-v41-b029	supplemented	手册页与 zdb(8)。（ref12782 blk13，2026-12-29 实取）
+V41.6.7.3	corpus_gap	12782	CL-RM-506937	official_doc	primary	D2	w2g15-v41-b029	supplemented	挂载次序问题。（ref12782 blk20，2026-12-29 实取）
+V41.6.7.3	corpus_gap	12782	CL-RM-506938	official_doc	primary	D2	w2g15-v41-b029	supplemented	80% 阈值的说法。（ref12782 blk15，2026-12-29 实取）
+V41.6.7.4	corpus_gap	12782	CL-RM-506939	official_doc	primary	D2	w2g15-v41-b029	supplemented	ARC 上限与锁定。（ref12782 blk10，2026-12-29 实取）
+V41.6.7.4	corpus_gap	12782	CL-RM-506940	official_doc	primary	D2	w2g15-v41-b029	supplemented	补丁与脚本。（ref12782 blk9，2026-12-29 实取）
+V41.6.7.5	corpus_gap	12782	CL-RM-506941	official_doc	primary	D2	w2g15-v41-b029	supplemented	CDDL 与专有 ZFS。（ref12782 blk32，2026-12-29 实取）
+V41.6.7.5	corpus_gap	12782	CL-RM-506942	official_doc	primary	D2	w2g15-v41-b029	supplemented	特性标志与互操作。（ref12782 blk30，2026-12-29 实取）
