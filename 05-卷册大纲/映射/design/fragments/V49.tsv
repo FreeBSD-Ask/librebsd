@@ -214,11 +214,11 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 49	7	7.4	7.4.3	云环境运维的实际门槛	filled	
 49	7	7.4	7.4.4	小规模部署的适用判断	filled	
 49	7	7.4	7.4.5	云适配的投入产出评估	filled	
-49	7	7.5	7.5.1	服务器与实验平台的定位	skeleton	
-49	7	7.5	7.5.2	桌面用途的实际支撑	skeleton	
-49	7	7.5	7.5.3	定位陈述与官方表述	skeleton	
-49	7	7.5	7.5.4	与通用发行版的差异	skeleton	
-49	7	7.5	7.5.5	定位收缩的历史脉络	skeleton	
+49	7	7.5	7.5.1	服务器与实验平台的定位	filled	
+49	7	7.5	7.5.2	桌面用途的实际支撑	filled	
+49	7	7.5	7.5.3	定位陈述与官方表述	filled	
+49	7	7.5	7.5.4	与通用发行版的差异	filled	
+49	7	7.5	7.5.5	定位收缩的历史脉络	filled	
 49	7	7.6	7.6.1	vkernel 的架构设想	skeleton	
 49	7	7.6	7.6.2	用户态内核的启动步骤	skeleton	
 49	7	7.6	7.6.3	虚拟内核的调试便利	filled	
