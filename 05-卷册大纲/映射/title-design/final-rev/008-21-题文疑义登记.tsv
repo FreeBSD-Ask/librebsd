@@ -2389,3 +2389,20 @@ V46.5.4.1	正文为空	thesis 称	正文仅 H1 无块	—	题面按 thesis 拟�
 V46.5.4.2	正文为空	thesis 称	正文仅 H1 无块	—	题面按 thesis 拟并注明待补填	请责任组修订 thesis 或补块；本线按新正文 sha 复核
 V46.5.4.3	正文为空	thesis 称	正文仅 H1 无块	—	题面按 thesis 拟并注明待补填	请责任组修订 thesis 或补块；本线按新正文 sha 复核
 V46.5.4.4	正文为空	thesis 称	正文仅 H1 无块	—	题面按 thesis 拟并注明待补填	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.2.1.1	错置块	thesis 称 1999 年 OpenSSH 自 OSSH 分叉、Provos 移除加密与 GPL 组件	正文 12 则全为 list44 misc 列表续读考据（PoPToP、FFS 坏扇区、KDE 编译内存、pth 等）	—	题面按正文改拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.2.2.1	错置块	thesis 称 SSH 1.5 替换 1.3 代码	正文 12 则全为 misc 列表续读（/dev/cua00 串口、QLogic isp0、Perc 3/Di 恐慌、CMOS 时钟等）	—	题面按正文改拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.2.3.1	错置块	thesis 称 1999 年 Miller 等移植 Linux 的可移植分支发端	正文 12 则全为 misc 列表续读（USB 安装介质、tip、ksh、softdep、RAIDframe 等）	—	题面按正文改拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.2.5.1	错置块	thesis 称 1996 年夏起逐文件人工审计的组织形态	正文 12 则全为 misc 列表续读（Ultra 1 吞吐、login.conf、ipf 状态表、501(c)(3) 等）	—	题面按正文改拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.2.2.3	题文错位	旧题称 SFTP 服务端的实现	正文唯一一则系 2001-03-22 Friedl 发布 OpenSSH 2.5.2（permitopen、认证顺序、SFTP 通配符与批处理协议 v3、DH 加速、AES 与 hmac-md5），未记 SFTP 服务端实现；服务端由 Friedl 写成并随 2.3.0 发布见 2.3.3 正文	—	题面按 2.5.2 发布改拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.2.2.5	题文冲突	thesis 称协议作者四人名单	正文创新清单与 CREDITS 均列六人为创建者，并明言题面四人名单应按六人订正	—	题面按六人改拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.2.6.3	错置块	thesis 称对未证可利用缺陷仍先行修复	13 则中仅 2 则相关（Theo 的 crt0 漏洞未影响 OpenBSD 辩解；ftp 服务器约六人源码大修），另 11 则为 misc 列表续读；thesis 无正文直接支撑	—	题面按正文改拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.2.6.4	thesis 无据	thesis 称严重问题迅速出补丁、公告节奏成为对外契约	正文仅 1 则（2003-09-16 Friedl 发布 3.7 伴随 buffer.adv 的 buffer.c 系列边界修复、修复与发布几乎同帧）	—	题面按该条改拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.2.6.5	正文为空	旧题与 thesis 一致	正文没有任何证据块，仅存 thesis 与 frontmatter（closed / unresolvable，doubts:V46-1003）	—	旧题 KEEP 并记疑义	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.2.1.4	thesis 错指	thesis 称 2.3.1 认证绕过由 Provos 通报	正文仅记 2002-06-24 Theo 将 bugtraq 漏洞预告信密送 announce 与 misc 列表（收件含 ISS）；2.3.1 在现行目录为可移植分支的发端	—	旧题 KEEP	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.2.1.5	thesis 无据	thesis 称 2002 年 6 月 itojun 要求先以特权分离顶住漏洞	正文仅记 6 月 21 日 Friedl 发布 3.3、特权分离成为应对 6 月底 ISS 漏洞的主要缓解手段，未载 itojun	—	题面改拟具体题名	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.2.2.2	题文不合	thesis 称 2.0 以单份源码同时支持协议 1 与 2、随 2.7 发布、结构成为负担	正文仅记 2000-11-25 SSH2 密钥配置统一（移除 DSAHostKey 等、统一为 HostKey 与 IdentityFile）及 2001-05-02 2.9 版将 SSH v2 转默认并加密钥重协商	—	题面按该两件改拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.2.4.4	方向倒置	旧题称回流	pf 于 2001-06-24 导入并随 3.0 首发，FreeBSD 自 5.3 起纳入其移植版并多年分化，属由 OpenBSD 向 FreeBSD 外移植	—	题面按外移植改拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.2.1.3	题文不全	thesis 称 scanssh 由 Provos 编写	正文记 ScanSSH 论文由 Provos 与 Honeyman 合撰（LISA 2001），扫描器页由 Provos 主持	—	题面补合撰者	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.2.1.2	thesis 无据	thesis 称 2002 年 3 月 Provos 与 Friedl 实现特权分离并随 3.2 发布	正文记 3 月 14 日 Provos 宣言、3 月 28 日 tree.h 依赖、6 月 25 日 portable 默认未启用 privsep 与 3.3p1 sshd 用户不存在，未载 3.2 发布	—	题面按三件改拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.2.3.5	题文不确	thesis 称密钥与算法选择随版本迁移、维护者须跟进	正文仅记 SSH1 的 CRC 完整性校验被证有缺陷、SSH2 以真正 HMAC 解决	—	题面按 CRC 与 HMAC 改拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.2.6.1	题文失准	thesis 称外部研究者据全面披露把缺陷送入公开渠道	正文仅记安全页主张全面披露及列表页私有地址与 bugs@ 分设，未见外部研究者实例	—	题面改拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
