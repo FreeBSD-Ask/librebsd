@@ -86,3 +86,4 @@ V69.2.4.2	corpus_gap	12823	CL-RM-507938	web_archive	secondary_authoritative	D1	s
 V69.2.4.3	corpus_gap	55	CL-RM-502660	academic_work	secondary_authoritative	D1	supp-V69-b117	supplemented	ref55#180｜克尼汉《UNIX 传奇：历史与回忆》中的汤普森小传部分取自 2019 年 5 月东部复古电脑节的炉边谈话，活动视频可在 YouTube 找到；等级：L4
 V69.7.11.4	corpus_gap	1814	CL-RM-504688	academic_work	secondary_authoritative	D1	supp-V69-b121	supplemented	ref1814#27｜FreeBSD Journal 的代码评审专文称 Phabricator 等工具有若干优势：评审中的权衡与假设讨论若在私下邮件线程只留在参与者处，而在 Phabricator 中则被归档并可从提交的 URL 找到；等级：L4
 V69.7.9.6	corpus_gap	11509	CL-RM-500161	official_doc	secondary_authoritative	D1	supp-V69-b122	supplemented	ref11509#url｜生成式代码的准入禁令：大语言模型产出的代码被视为污染代码，须核心书面许可方可提交；等级：L3
+V69.4.5.1	corpus_gap	11064	CL-RM-497450	official_doc	secondary_authoritative	D1	supp-V69-b123	supplemented	ref11064#url｜FreeBSD 1.0-RELEASE packages/README 载明：二进制包（*_bin.tgz）装 /usr/local 或 /usr/gnu、源码包（*_src.tgz）装 /usr/ports；等级：L3
