@@ -173,3 +173,18 @@ V51.5.6.2	corpus_gap	10249	CL-RM-497796	official_doc	primary	D1	w2g3-b085	supple
 V51.5.6.6	corpus_gap	10249	CL-RM-497796	official_doc	primary	D1	w2g3-b085	supplemented	DOC_MINE ref10249#1（旧定位）
 V51.5.6.6	corpus_gap	4076	CL-RM-503164	academic_work	primary	D1	w2g3-b085	supplemented	DOC_MINE ref4076#0（证明工作）
 V51.4.7.2	corpus_gap	12643	CL-RM-504733	official_doc	primary	D1	w2g3-b085	supplemented	DOC_MINE ref12643#0（贡献者与领导者）
+V51.5.2.3	corpus_gap	12818	CL-RM-507847	official_doc	primary	D1	w2g3-b086	supplemented	DOC_MINE ref12818#12（SMP 感知）
+V51.5.2.3	corpus_gap	12818	CL-RM-507852	official_doc	primary	D1	w2g3-b086	supplemented	DOC_MINE ref12818#17（并发）
+V51.2.6.4	corpus_gap	12818	CL-RM-507848	official_doc	primary	D1	w2g3-b086	supplemented	DOC_MINE ref12818#19（HAMMER）
+V51.2.6.4	corpus_gap	12818	CL-RM-507849	official_doc	primary	D1	w2g3-b086	supplemented	DOC_MINE ref12818#27（swapcache）
+V51.5.2.4	corpus_gap	12818	CL-RM-507849	official_doc	primary	D1	w2g3-b086	supplemented	DOC_MINE ref12818#27（swapcache）
+V51.5.2.4	corpus_gap	10521	CL-RM-507388	official_doc	primary	D1	w2g3-b086	supplemented	DOC_MINE ref10521#5（HAMMER 崩溃后可用）
+V51.5.2.6	corpus_gap	12818	CL-RM-507848	official_doc	primary	D1	w2g3-b086	supplemented	DOC_MINE ref12818#19（HAMMER）
+V51.5.2.6	corpus_gap	12818	CL-RM-507850	official_doc	primary	D1	w2g3-b086	supplemented	DOC_MINE ref12818#2（调度器）
+V51.4.2.5	corpus_gap	1018	CL-RM-503165	academic_work	primary	D1	w2g3-b086	supplemented	DOC_MINE ref1018#199（镜像页）
+V51.4.2.5	corpus_gap	4076	CL-RM-503164	academic_work	primary	D1	w2g3-b086	supplemented	DOC_MINE ref4076#0（公告）
+V51.5.1.2	corpus_gap	1018	CL-RM-503165	academic_work	primary	D1	w2g3-b086	supplemented	DOC_MINE ref1018#199（镜像页）
+V51.5.1.2	corpus_gap	4076	CL-RM-503164	academic_work	primary	D1	w2g3-b086	supplemented	DOC_MINE ref4076#0（公告）
+V51.6.4.1	corpus_gap	4076	CL-RM-503164	academic_work	primary	D1	w2g3-b086	supplemented	DOC_MINE ref4076#0（公告）
+V51.6.4.6	corpus_gap	12818	CL-RM-507851	official_doc	primary	D1	w2g3-b086	supplemented	DOC_MINE ref12818#4（内存分配器）
+V51.6.4.6	corpus_gap	12818	CL-RM-507852	official_doc	primary	D1	w2g3-b086	supplemented	DOC_MINE ref12818#17（并发）
