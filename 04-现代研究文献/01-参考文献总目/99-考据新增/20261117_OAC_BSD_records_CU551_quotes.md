@@ -22,3 +22,9 @@ Although official university development halted in 1995, a number of unaffiliate
 
 Q5（4.2.5a，捐赠时点句）:
 The Berkeley Software Distribution Records were given to the Bancroft Library by Marshall Kirk McKusick on October 27, 2005.
+
+Q6（4.2.6a，利用条件两句）:
+Collection is open for research.
+
+Q7（4.2.6b，异地存放句）:
+Many of the Bancroft Library collections are stored offsite and advance notice may be required for use.
