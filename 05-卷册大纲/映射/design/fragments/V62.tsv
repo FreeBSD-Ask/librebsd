@@ -49,8 +49,8 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 62	1	1.10	1.10.3	OpenSSF 的项目治理结构	skeleton	
 62	1	1.10	1.10.4	安全基线工作的分工	skeleton	
 62	1	1.10	1.10.5	标准文本与工程接口的位置	skeleton	
-62	1	1.11	1.11.1	合规流水线的环节划分	skeleton	
-62	1	1.11	1.11.2	策略即代码的表达限度	skeleton	
+62	1	1.11	1.11.1	合规流水线的环节划分	filled	doc_mine:w2g2-b120
+62	1	1.11	1.11.2	策略即代码的表达限度	filled	doc_mine:w2g2-b120
 62	1	1.11	1.11.3	门禁与放行的判定权归属	skeleton	
 62	1	1.11	1.11.4	审查记录的可审计性	filled	doc_mine:w2g2-b114
 62	1	1.11	1.11.5	自动化结论的人工兜底	skeleton	
