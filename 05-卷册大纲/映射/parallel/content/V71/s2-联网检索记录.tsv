@@ -80,3 +80,7 @@ V71.4.5.1	文件系统工具的代码出处	PS4 OSS 页列 FreeBSD's fsck/ newfs
 V71.4.5.2	系统库的移植与裁剪	PS4 OSS 页列 BSD libc、libpthread、libm、libunwind 等	playstation.com/en-us/oss/ps4/	实时抓取 2026-12-29（visit_page）	系统库经移植与裁剪进入设备，裁剪范围不在 OSS 页。	2026-12-29
 V71.4.5.3	基础设施代码的组件化	PS4 OSS 页列 Network FreeBSD、libusb FreeBSD、libusrsctp、nghttp2、zlib、BoringSSL 等函数库级条目	playstation.com/en-us/oss/ps4/	实时抓取 2026-12-29（visit_page）	基础设施拆成函数库级组件，借用单位细到函数库。	2026-12-29
 V71.4.5.4	工具链的嵌入层次	PS4 OSS 页把 fsck/newfs/growfs 与 FreeBSD Kernel、BSD libc 并列（系统层）	playstation.com/en-us/oss/ps4/	实时抓取 2026-12-29（visit_page）	工具链嵌在系统层，位置决定许可声明随系统披露。	2026-12-29
+V71.4.1.2	开源组件清单的公开口径	PS3 列 Free BSD；PS4 列 FreeBSD Kernel；PS5 列六组件；Vita 列 FreeBSD——均以组件名（非版本号）	playstation.com/en-us/oss/ps3/；/ps4/；/ps5/；/ps-vita/	实时抓取 2026-12-29（visit_page）	四代 OSS 页以组件名为单位而非版本号，口径决定外部可核对深度。	2026-12-29
+V71.4.1.3	许可证义务的履行方式	PS3 Free BSD 页 1992-2005；PS4 FreeBSD Kernel 页 1992-2011；Vita FreeBSD 页 1992-2010	playstation.com/en-us/oss/ps3/free-bsd/；/ps4/freebsd-kernel/；/ps-vita/freebsd/	实时抓取 2026-12-29（visit_page）	随附声明与源码提供履行许可义务，方式因组件许可类型而异。	2026-12-29
+V71.4.1.4	设备软件栈的分层来源	PS4 OSS 页内核（FreeBSD Kernel）→系统库（BSD libc）→工具（fsck/newfs）→网络（Network FreeBSD）→应用（Webkit/cairo）	playstation.com/en-us/oss/ps4/；/ps5/	实时抓取 2026-12-29（visit_page）	设备软件栈分层取材，分层来源使同一设备混合多种许可。	2026-12-29
+V71.4.1.5	消费电子中的系统选型惯例	PS3 列 Free BSD（2005 版权）；Vita 列 FreeBSD（2010 版权）；PS4 列 FreeBSD Kernel（2011 版权）；PS5 未见 BSD	playstation.com/en-us/oss/ps3/；/ps4/；/ps-vita/；/ps5/	实时抓取 2026-12-29（visit_page）	消费电子选系统看重成本与可裁剪性，惯例使 BSD 成为常见底层。	2026-12-29
