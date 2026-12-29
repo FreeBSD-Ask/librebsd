@@ -122,3 +122,9 @@ V51.4.4.2	corpus_gap	12734	CL-RM-505393	official_doc	primary	D1	w2g3-b059	supple
 V51.4.4.5	corpus_gap	10554	CL-RM-505395	official_doc	primary	D1	w2g3-b059	supplemented	DOC_MINE ref10554#5＋ref12734#2（自述方式）
 V51.4.4.6	corpus_gap	12734	CL-RM-505391	official_doc	primary	D1	w2g3-b059	supplemented	DOC_MINE ref12734#2＋#3（材料限度）
 V51.4.6.4	corpus_gap	12734	CL-RM-505383	official_doc	primary	D1	w2g3-b059	supplemented	DOC_MINE ref12734#0（署名写法）
+V51.2.5.5	corpus_gap	10521	CL-RM-506459	official_doc	primary	D1	w2g3-b060	supplemented	DOC_MINE ref10521#0＋ref10509#1（默认文件系统）
+V51.2.5.3	corpus_gap	10521	CL-RM-506462	official_doc	primary	D1	w2g3-b060	supplemented	DOC_MINE ref10521#7（主从等价）
+V51.5.4.3	corpus_gap	10521	CL-RM-506464	official_doc	primary	D1	w2g3-b060	supplemented	DOC_MINE ref10521#8＋#7（可迁移性）
+V51.6.1.4	corpus_gap	10521	CL-RM-506460	official_doc	primary	D1	w2g3-b060	supplemented	DOC_MINE ref10521#2（实现边界）
+V51.3.10.6	corpus_gap	2074	CL-RM-506466	official_doc	primary	D1	w2g3-b060	supplemented	DOC_MINE ref2074#25＋#5（维护期限）
+V51.4.5.1	corpus_gap	10509	CL-RM-495870	official_doc	primary	D1	w2g3-b060	supplemented	DOC_MINE ref10509#0＋#4（上游依赖）
