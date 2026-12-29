@@ -70,3 +70,7 @@ V53.3.4.2	corpus_gap	10521	CL-RM-507383	official_doc	primary	D1	w2g3-b073	supple
 V53.3.4.3	corpus_gap	10521	CL-RM-506592	official_doc	primary	D1	w2g3-b073	supplemented	DOC_MINE ref10521#5（崩溃恢复与无 fsck）
 V53.3.4.4	corpus_gap	10521	CL-RM-507386	official_doc	primary	D1	w2g3-b073	supplemented	DOC_MINE ref10521#5（细粒度历史）
 V53.8.4.3	corpus_gap	10521	CL-RM-507387	official_doc	primary	D1	w2g3-b073	supplemented	DOC_MINE ref10521#5（默认快照保留）
+V53.1.7.6	corpus_gap	12724	CL-RM-507448	official_doc	primary	D1	w2g3-b074	supplemented	DOC_MINE ref12724#0（商业取用）
+V53.3.5.6	corpus_gap	10509	CL-RM-507449	official_doc	primary	D1	w2g3-b074	supplemented	DOC_MINE ref10509#2（SMP 稳定性）
+V53.8.4.5	corpus_gap	10509	CL-RM-507451	official_doc	primary	D1	w2g3-b074	supplemented	DOC_MINE ref10509#2（网络栈重写）
+V53.3.4.1	corpus_gap	10521	CL-RM-506542	official_doc	primary	D1	w2g3-b074	supplemented	DOC_MINE ref10521#4（HAMMER 定位）
