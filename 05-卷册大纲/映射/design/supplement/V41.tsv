@@ -369,3 +369,13 @@ V41.8.6.3	corpus_gap	12757	CL-RM-506719	official_doc	primary	D2	w2g15-v41-b024	s
 V41.8.6.3	corpus_gap	12757	CL-RM-506720	official_doc	primary	D2	w2g15-v41-b024	supplemented	bob clean 与单独扫描。（ref12757 blk17，2026-12-29 实取）
 V41.8.6.4	corpus_gap	12757	CL-RM-506721	official_doc	primary	D2	w2g15-v41-b024	supplemented	磁盘空间属性。（ref12757 blk26，2026-12-29 实取）
 V41.8.6.4	corpus_gap	12757	CL-RM-506722	official_doc	primary	D2	w2g15-v41-b024	supplemented	各项空间配额。（ref12757 blk27，2026-12-29 实取）
+V41.8.3.1	corpus_gap	12765	CL-RM-506744	official_doc	primary	D2	w2g15-v41-b025	supplemented	四个根目录。（ref12765 blk1，2026-12-29 实取）
+V41.8.3.1	corpus_gap	12765	CL-RM-506745	official_doc	primary	D2	w2g15-v41-b025	supplemented	root 安装的默认位置。（ref12765 blk2，2026-12-29 实取）
+V41.8.3.3	corpus_gap	12765	CL-RM-506746	official_doc	primary	D2	w2g15-v41-b025	supplemented	db/pkg 目录。（ref12765 blk9，2026-12-29 实取）
+V41.8.3.3	corpus_gap	12766	CL-RM-506747	official_doc	primary	D2	w2g15-v41-b025	supplemented	bootstrap 创建 /usr/pkg。（ref12766 blk6，2026-12-29 实取）
+V41.8.3.4	corpus_gap	12766	CL-RM-506748	official_doc	primary	D2	w2g15-v41-b025	supplemented	pkgin upgrade。（ref12766 blk11，2026-12-29 实取）
+V41.8.3.4	corpus_gap	12766	CL-RM-506749	official_doc	primary	D2	w2g15-v41-b025	supplemented	季度分支的仓库调整。（ref12766 blk12，2026-12-29 实取）
+V41.8.3.5	corpus_gap	12766	CL-RM-506750	official_doc	primary	D2	w2g15-v41-b025	supplemented	pkg_info。（ref12766 blk13，2026-12-29 实取）
+V41.8.3.5	corpus_gap	12766	CL-RM-506751	official_doc	primary	D2	w2g15-v41-b025	supplemented	pkg_admin。（ref12766 blk21，2026-12-29 实取）
+V41.8.7.3	corpus_gap	12766	CL-RM-506752	official_doc	primary	D2	w2g15-v41-b025	supplemented	pkg_admin audit。（ref12766 blk16，2026-12-29 实取）
+V41.8.7.3	corpus_gap	12766	CL-RM-506753	official_doc	primary	D2	w2g15-v41-b025	supplemented	fetch-pkg-vulnerabilities。（ref12766 blk15，2026-12-29 实取）
