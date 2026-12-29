@@ -113,11 +113,11 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 41	4	4.3	4.3.2	调度激活线程与 SMP 同批落地	filled	
 41	4	4.3	4.3.3	ACPI 接管处理器与电源描述	filled	
 41	4	4.3	4.3.4	各级锁按一致顺序获取	filled	
-41	4	4.3	4.3.5	多平台压测充当门槛	skeleton	
+41	4	4.3	4.3.5	多平台压测充当门槛	filled	
 41	4	4.4	4.4.1	5.0 把并发重构铺到三条战线	filled	
 41	4	4.4	4.4.2	细粒度锁逐步顶替粗锁	filled	
 41	4	4.4	4.4.3	内核抢占带来的调度变化	filled	
-41	4	4.4	4.4.4	重构期回归由测试吸收	skeleton	
+41	4	4.4	4.4.4	重构期回归由测试吸收	filled	
 41	4	4.4	4.4.5	网络栈还剩一把大锁	filled	
 41	4	4.5	4.5.1	VFS 把文件系统操作推向多核并行	filled	
 41	4	4.5	4.5.2	驱动改造按频度分批	filled	
