@@ -6,7 +6,7 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 62	1	1.1	1.1.5	合规判断时点的前移	filled	doc_mine:w2g2-b005
 62	1	1.2	1.2.1	SPDX 标识符的语法构成	filled	doc_mine:w2g2-b006
 62	1	1.2	1.2.2	许可证表达式与例外条款	filled	doc_mine:w2g2-b006
-62	1	1.2	1.2.3	标识符在源码文件头的落位	skeleton	
+62	1	1.2	1.2.3	标识符在源码文件头的落位	filled	doc_mine:w2g2-b124
 62	1	1.2	1.2.4	标识清单的规范来源	filled	doc_mine:w2g2-b007
 62	1	1.2	1.2.5	国际标准化的采纳路径	skeleton	
 62	1	1.3	1.3.1	依赖图的成分展开	filled	doc_mine:w2g2-b108
@@ -27,7 +27,7 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 62	1	1.6	1.6.1	归属性条款的文本要素	filled	doc_mine:w2g2-b118
 62	1	1.6	1.6.2	NOTICE 文件的汇集责任	filled	doc_mine:w2g2-b122
 62	1	1.6	1.6.3	二进制分发的声明附随	filled	doc_mine:w2g2-b122
-62	1	1.6	1.6.4	逐文件的许可标注惯例	skeleton	
+62	1	1.6	1.6.4	逐文件的许可标注惯例	filled	doc_mine:w2g2-b124
 62	1	1.6	1.6.5	声明缺失的补救路径	skeleton	
 62	1	1.7	1.7.1	条款冲突的兼容性判断	filled	doc_mine:w2g2-b123
 62	1	1.7	1.7.2	择一适用的表达式写法	filled	doc_mine:w2g2-b110
