@@ -21,3 +21,14 @@ V69.1.6.3	corpus_gap	12563	CL-RM-502567	official_doc	primary	D2	supp-V69-b010	su
 V69.1.6.3	corpus_gap	12563	CL-RM-502568	official_doc	primary	D2	supp-V69-b010	supplemented	ref12563#2｜man pages 在网页与 man80.tgz 都有。
 V69.1.6.4	corpus_gap	12563	CL-RM-502583	official_doc	primary	D2	supp-V69-b011	supplemented	ref12563#url｜FAQ 第 1 章导航把手册页与邮件列表、迁移等并列。
 V69.1.6.4	corpus_gap	12567	CL-RM-502584	official_doc	primary	D2	supp-V69-b011	supplemented	ref12567#2｜移植手册自述讲 ports 系统与提交准则。
+V69.1.2.1	corpus_gap	10721	CL-RM-495616	official_doc	secondary_authoritative	D1	supp-V69-b048	supplemented	ref10721#1｜manpath 列表远端含 2.2.8 至 1.0-RELEASE 的远古发行手册层位，按版本连续列示；等级：L3
+V69.1.4.2	corpus_gap	60	CL-RM-505866	academic_work	secondary_authoritative	D1	supp-V69-b048	supplemented	ref60#534｜FreeBSD 手册记：Ports Collection 是一组 Makefile、补丁与描述文件，每套用于编译安装一个应用，称为一个 port，默认存于 /usr/ports；等级：L3
+V69.1.4.4	corpus_gap	61	CL-RM-505907	academic_work	secondary_authoritative	D1	supp-V69-b051	supplemented	ref61#265｜Porter's Handbook 记：OPTIONS 可分组为单选、多选与组选项，各组的约束不同；OPTIONS 定义须在引入 bsd.port.options.mk 之前出现；等级：L3
+V69.1.5.4	corpus_gap	2073	CL-RM-501803	official_doc	secondary_authoritative	D1	supp-V69-b048	supplemented	ref2073#url｜DragonFly 项目史称采用 pkgsrc 框架管理所有非基本系统的第三方应用，以与其他使用该框架的 BSD 项目共享资源；等级：L3
+V69.1.6.6	corpus_gap	60	CL-RM-503672	academic_work	secondary_authoritative	D1	supp-V69-b051	supplemented	ref60#4600｜Handbook 列明升级路径：支持同版本补丁级更新、同主版本内升级到更高次版本、升级到下一主版本；回退或跨主版本跳跃不受支持；等级：L3
+V69.1.11.1	corpus_gap	12720	CL-RM-504812	official_doc	secondary_authoritative	D1	supp-V69-b049	supplemented	ref12720#url｜doceng 可径行回退破坏链接或拖垮站点构建的改动，无须等待原提交者回应；等级：L3
+V69.1.11.2	corpus_gap	741	CL-RM-504662	academic_work	secondary_authoritative	D1	supp-V69-b049	supplemented	ref741#17｜Ladan 的讲稿称 portmgr 的政策制定由 core 通过 charter 控制，并形成一套政策，涵盖包构建、文档、安全、法律、Ports 树方向与 port 争议仲裁；等级：L4
+V69.2.14.5	corpus_gap	10777	CL-4-315	web_archive	primary	D1	supp-V69-b057	supplemented	ref10777#0｜TUHS 镜像之 Mahoney《An Oral History of Unix》页述其项目形态（访谈主要参与者、19M 音频总结、转写与电子书）；等级：L2
+V69.5.3.2	corpus_gap	1797	CL-RM-504864	academic_work	secondary_authoritative	D1	supp-V69-b058	supplemented	ref1797#65｜FreeBSD Journal 记项目源码库与主要开发机自 Walnut Creek CD-ROM 迁往 Yahoo（其全公司运行 FreeBSD），并述 Justin Gibbs 2000 年创设基金会；等级：L3
+V69.5.4.4	corpus_gap	1553	CL-5-010	academic_work	secondary_authoritative	D1	supp-V69-b058	supplemented	ref1553#552｜McKusick 与 Benno Rice 记 BSDi 2000 年收购 Walnut Creek CDROM，开发者由此接触 BSD/OS 源码，并述内核多线程化的技术分歧；等级：L4
+V69.9.8.3	corpus_gap	4195	CL-RM-503799	academic_work	secondary_authoritative	D1	supp-V69-b058	supplemented	ref4195#0｜mckusick 站 BSD Daemon 页：图中绘图与图像版权归 Marshall Kirk McKusick 所有，并称 daemon 本无正式名字（Chuck 系 Walnut Creek 广告讹传）；等级：L4
