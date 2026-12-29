@@ -85,9 +85,9 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 52	3	3.2	3.2.1	bhyve 在 FreeBSD 10.0 的入树时点	filled	
 52	3	3.2	3.2.2	bhyve 的 BSD 许可与基本系统身份	skeleton	
 52	3	3.2	3.2.3	EPT 与 RVI 的硬件前提	skeleton	
-52	3	3.2	3.2.4	virtio 为主、AHCI 等仿真为辅	skeleton	
+52	3	3.2	3.2.4	virtio 为主、AHCI 等仿真为辅	filled	
 52	3	3.2	3.2.5	串行控制台与图形控制台的缺省	filled	
-52	3	3.2	3.2.6	vmm 设备节点对虚拟机生命周期的绑定	skeleton	
+52	3	3.2	3.2.6	vmm 设备节点对虚拟机生命周期的绑定	filled	
 52	3	3.3	3.3.1	EC2 区域的 AMI 检索路径	filled	
 52	3	3.3	3.3.2	Azure 与 GCE 的上架状态差异	filled	
 52	3	3.3	3.3.3	UFS 与 ZFS 双镜像的发行安排	filled	
@@ -95,9 +95,9 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 52	3	3.3	3.3.5	Hyper-V 客体的半虚拟化驱动	filled	
 52	3	3.3	3.3.6	云平台清单的四家并列	filled	
 52	3	3.4	3.4.1	监控器与虚拟机的对象关系	skeleton	
-52	3	3.4	3.4.2	OpenBSD vmm 的内核内监控器定位	skeleton	
-52	3	3.4	3.4.3	privsep 与 pledge 对 VM 进程的约束	skeleton	
-52	3	3.4	3.4.4	客体运行对硬件支持的要求	skeleton	
+52	3	3.4	3.4.2	OpenBSD vmm 的内核内监控器定位	filled	
+52	3	3.4	3.4.3	privsep 与 pledge 对 VM 进程的约束	filled	
+52	3	3.4	3.4.4	客体运行对硬件支持的要求	filled	
 52	3	3.4	3.4.5	云平台可用性作为路线的材料限度	skeleton	
 52	4	4.1	4.1.1	386BSD 补丁包的三位协调者	skeleton	
 52	4	4.1	4.1.2	FreeBSD 1.0 的 Net-2 底本	skeleton	
