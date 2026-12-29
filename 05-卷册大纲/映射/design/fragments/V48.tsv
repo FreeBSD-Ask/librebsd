@@ -145,7 +145,7 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 48	4	4.6	4.6.4	虚拟网络交换的配套	skeleton	
 48	4	4.7	4.7.1	图形栈移植的开端	skeleton	
 48	4	4.7	4.7.2	i915 的来源转换	filled	
-48	4	4.7	4.7.3	内核内 Linux 接口的补齐	skeleton	
+48	4	4.7	4.7.3	内核内 Linux 接口的补齐	filled	
 48	4	4.7	4.7.4	旧图形驱动的退场	skeleton	
 48	4	4.8	4.8.1	重构期的人力投向	filled	
 48	4	4.8	4.8.2	提交者结构的变化	skeleton	
@@ -232,7 +232,7 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 48	7	7.1	7.1.4	最新版本的信息入口	skeleton	
 48	7	7.2	7.2.1	现代化的范围界定	skeleton	
 48	7	7.2	7.2.2	硬件适配的具体内容	skeleton	
-48	7	7.2	7.2.3	图形栈的对齐现状	skeleton	
+48	7	7.2	7.2.3	图形栈的对齐现状	filled	
 48	7	7.2	7.2.4	系统组件的更新批次	skeleton	
 48	7	7.3	7.3.1	优化工作的延续证据	skeleton	
 48	7	7.3	7.3.2	故障修复的逐条记录	skeleton	
