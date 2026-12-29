@@ -583,3 +583,13 @@ V41.7.1.4	corpus_gap	1137	CL-RM-507859	academic_work	primary	D2	w2g15-v41-b046	s
 V41.7.1.4	corpus_gap	1137	CL-RM-507860	academic_work	primary	D2	w2g15-v41-b046	supplemented	PR_RIGHTS。（ref1137 blk2521，2026-12-29 实取）
 V41.7.1.5	corpus_gap	1137	CL-RM-507861	academic_work	primary	D2	w2g15-v41-b046	supplemented	数据上行。（ref1137 blk2510，2026-12-29 实取）
 V41.7.1.5	corpus_gap	1137	CL-RM-507862	academic_work	primary	D2	w2g15-v41-b046	supplemented	PR_ADDR。（ref1137 blk2521，2026-12-29 实取）
+V41.7.3.1	corpus_gap	1137	CL-RM-507863	academic_work	primary	D2	w2g15-v41-b047	supplemented	接口标识。（ref1137 blk2523，2026-12-29 实取）
+V41.7.3.1	corpus_gap	1137	CL-RM-507864	academic_work	primary	D2	w2g15-v41-b047	supplemented	接口队列。（ref1137 blk2539，2026-12-29 实取）
+V41.7.3.3	corpus_gap	1137	CL-RM-507865	academic_work	primary	D2	w2g15-v41-b047	supplemented	门控标志。（ref1137 blk2539，2026-12-29 实取）
+V41.7.3.3	corpus_gap	1137	CL-RM-507866	academic_work	primary	D2	w2g15-v41-b047	supplemented	软件中断。（ref1137 blk2514，2026-12-29 实取）
+V41.7.3.4	corpus_gap	1137	CL-RM-507867	academic_work	primary	D2	w2g15-v41-b047	supplemented	输出交接。（ref1137 blk2539，2026-12-29 实取）
+V41.7.3.4	corpus_gap	1137	CL-RM-507868	academic_work	primary	D2	w2g15-v41-b047	supplemented	输入交接。（ref1137 blk2514，2026-12-29 实取）
+V41.7.6.1	corpus_gap	12785	CL-RM-507869	official_doc	primary	D2	w2g15-v41-b047	supplemented	NPF 定位。（ref12785 blk0，2026-12-29 实取）
+V41.7.6.1	corpus_gap	12785	CL-RM-507870	official_doc	primary	D2	w2g15-v41-b047	supplemented	NPF 自研。（ref12785 blk2，2026-12-29 实取）
+V41.7.6.5	corpus_gap	1993	CL-RM-507871	official_doc	primary	D2	w2g15-v41-b047	supplemented	转发默认。（ref1993 blk353，2026-12-29 实取）
+V41.7.6.5	corpus_gap	1993	CL-RM-507872	official_doc	primary	D2	w2g15-v41-b047	supplemented	npfctl。（ref1993 blk356，2026-12-29 实取）
