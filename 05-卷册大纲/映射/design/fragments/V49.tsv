@@ -184,11 +184,11 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 49	6	6.4	6.4.3	Intel 图形支持的代际覆盖	filled	
 49	6	6.4	6.4.4	硬件加速的启用条件	filled	
 49	6	6.4	6.4.5	旧驱动清理的处置	filled	
-49	6	6.5	6.5.1	UEFI 启动支持的落地程度	skeleton	
+49	6	6.5	6.5.1	UEFI 启动支持的落地程度	filled	
 49	6	6.5	6.5.2	64 位专属路线的取舍	filled	
-49	6	6.5	6.5.3	安装器适配的缺口	skeleton	
-49	6	6.5	6.5.4	新平台固件的兼容限度	skeleton	
-49	6	6.5	6.5.5	硬件兼容的验证手段	skeleton	
+49	6	6.5	6.5.3	安装器适配的缺口	filled	
+49	6	6.5	6.5.4	新平台固件的兼容限度	filled	
+49	6	6.5	6.5.5	硬件兼容的验证手段	filled	
 49	6	6.6	6.6.1	支持硬件清单的维护	skeleton	
 49	6	6.6	6.6.2	项目规模对驱动覆盖的限制	skeleton	
 49	6	6.6	6.6.3	硬件淘汰与清单收缩	skeleton	
