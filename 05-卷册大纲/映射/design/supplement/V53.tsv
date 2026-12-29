@@ -190,3 +190,11 @@ V53.9.7.4	corpus_gap	11520	CL-RM-508084	official_doc	primary	D1	w2g3-b102	supple
 V53.9.7.4	corpus_gap	11520	CL-RM-508112	official_doc	primary	D1	w2g3-b102	supplemented	DOC_MINE ref11520#10（完全披露）
 V53.6.4.6	corpus_gap	11520	CL-RM-508085	official_doc	primary	D1	w2g3-b102	supplemented	DOC_MINE ref11520#4（强安全与改动）
 V53.6.4.6	corpus_gap	11520	CL-RM-508111	official_doc	primary	D1	w2g3-b102	supplemented	DOC_MINE ref11520#9（审计目标）
+V53.3.3.1	corpus_gap	1875	CL-RM-501215	academic_work	primary	D1	w2g3-b103	supplemented	DOC_MINE ref1875#118（LLVM 采用）
+V53.3.3.1	corpus_gap	60	CL-RM-505865	academic_work	primary	D1	w2g3-b103	supplemented	DOC_MINE ref60#4843（构建前提）
+V53.3.3.3	corpus_gap	4091	CL-RM-501046	academic_work	primary	D1	w2g3-b103	supplemented	DOC_MINE ref4091#0（BIND 移除）
+V53.3.3.3	corpus_gap	60	CL-RM-505298	academic_work	primary	D1	w2g3-b103	supplemented	DOC_MINE ref60#5408（resolv.conf 转发器）
+V53.4.8.1	corpus_gap	10672	CL-RM-508135	official_doc	primary	D1	w2g3-b103	supplemented	DOC_MINE ref10672#2（ISC 首选）
+V53.4.8.1	corpus_gap	10672	CL-RM-508136	official_doc	primary	D1	w2g3-b103	supplemented	DOC_MINE ref10672#5（版权法律）
+V53.4.9.3	corpus_gap	2614	CL-RM-502778	official_doc	primary	D1	w2g3-b103	supplemented	DOC_MINE ref2614#4（同意令第五条）
+V53.4.9.3	corpus_gap	2614	CL-RM-502769	official_doc	primary	D1	w2g3-b103	supplemented	DOC_MINE ref2614#6（专利许可）
