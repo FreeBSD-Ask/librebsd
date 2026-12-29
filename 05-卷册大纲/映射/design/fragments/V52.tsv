@@ -147,10 +147,10 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 52	4	4.8	4.8.4	OpenSSH 进入其他系统的路径	skeleton	
 52	4	4.8	4.8.5	OpenZFS 在 Linux 与 BSD 间的双向流动	skeleton	
 52	4	4.8	4.8.6	BSD 代码进入商业产品的许可空间	skeleton	
-52	5	5.1	5.1.1	基本系统 2008 年 6 月迁出 CVS	skeleton	
+52	5	5.1	5.1.1	基本系统 2008 年 6 月迁出 CVS	filled	
 52	5	5.1	5.1.2	文档树 2012 年的迁移	skeleton	
 52	5	5.1	5.1.3	基本系统迁入 Git 的年份	skeleton	
-52	5	5.1	5.1.4	Ports 树 2021 年的迁移	skeleton	
+52	5	5.1	5.1.4	Ports 树 2021 年的迁移	filled	
 52	5	5.1	5.1.5	git2svn 导出对旧分支的维持	skeleton	
 52	5	5.1	5.1.6	CVS 作为长期中央仓库的时期	skeleton	
 52	5	5.2	5.2.1	提交前评审的惯例强度	skeleton	
@@ -167,7 +167,7 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 52	5	5.3	5.3.6	测试框架对多语言的容纳	skeleton	
 52	5	5.4	5.4.1	点发布与零点发布的区分	skeleton	
 52	5	5.4	5.4.2	发布周期里程碑的排定	skeleton	
-52	5	5.4	5.4.3	代码冻结对提交权的收束	skeleton	
+52	5	5.4	5.4.3	代码冻结对提交权的收束	filled	
 52	5	5.4	5.4.4	ALPHA 构建对稳定分支的预告	skeleton	
 52	5	5.4	5.4.5	公告体例中的镜像与校验清单	skeleton	
 52	5	5.4	5.4.6	支持窗口与终止期限	skeleton	
@@ -183,7 +183,7 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 52	5	5.6	5.6.4	手册校验模式对体例的强制	skeleton	
 52	5	5.6	5.6.5	文档树的独立冻结节点	skeleton	
 52	5	5.6	5.6.6	手册页与内核接口的对应	filled	
-52	5	5.7	5.7.1	KNF 作为四系共同底本	skeleton	
+52	5	5.7	5.7.1	KNF 作为四系共同底本	filled	
 52	5	5.7	5.7.2	制表符缩进与八字符宽度	skeleton	
 52	5	5.7	5.7.3	函数返回类型独立成行	skeleton	
 52	5	5.7	5.7.4	GNU 规范的自洽性原则	skeleton	
@@ -191,7 +191,7 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 52	5	5.7	5.7.6	纯风格提交的谨慎要求	skeleton	
 52	5	5.8	5.8.1	MFC 对稳定分支的补丁回流	filled	
 52	5	5.8	5.8.2	三日等待下限的例外情形	skeleton	
-52	5	5.8	5.8.3	vendor 分支与原树的界线	skeleton	
+52	5	5.8	5.8.3	vendor 分支与原树的界线	filled	
 52	5	5.8	5.8.4	上游改动进入下游的渠道	skeleton	
 52	5	5.8	5.8.5	工具跨系引入的实例	skeleton	
 52	5	5.8	5.8.6	代码共享与分支分化的平衡	skeleton	
