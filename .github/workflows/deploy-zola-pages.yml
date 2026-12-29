@@ -49,9 +49,10 @@ jobs:
         with:
           repository: FreeBSD-Ask/zola-vitepress-theme
           path: theme
-          # 固定到主题仓库 v1.1.0 的提交 SHA，不使用可移动的 main 分支：外部主题
-          # 代码须与执行的渲染文件一一对应；升级时按 ADR-0030／zola/README.md 替换。
-          ref: 47d1e58c49110a856b5863dd873d32e35d1d8769  # bumped to latest theme (2026-12-28 full audit round)
+          # 固定到主题仓库提交 SHA（2026-12-30 审计修复 a6f8b69），不使用可移动的
+          # main 分支：外部主题代码须与执行的渲染文件一一对应；升级时按
+          # ADR-0030／zola/README.md 替换。
+          ref: a6f8b69a528b9523ead8081bcbf95cb13e667305  # 2026-12-30 audit fixes
           fetch-depth: 1
           persist-credentials: false
 
@@ -100,10 +101,15 @@ jobs:
           BASE_URL: ${{ steps.base.outputs.url }}
           SITE_DIR: ${{ runner.temp }}/site
         run: |
+          # 页面日期取当前提交时间：Zola 只为带 date 的页面生成 feed 条目，
+          # 缺失日期会让 feed.xml 变成 0 条目的空壳（E02）。
+          SITE_DATE="$(git log -1 --format=%cI)"
+          echo "site date: $SITE_DATE"
           "$GITHUB_WORKSPACE/00-编纂规则与格式规范/01-规则/脚本与命令/rust/target/release/dbtool" build-zola \
             --out "$SITE_DIR" \
             --theme "$GITHUB_WORKSPACE/theme" \
-            --base-url "$BASE_URL"
+            --base-url "$BASE_URL" \
+            --date "$SITE_DATE"
           test -f "$SITE_DIR/zola.toml"
           test -f "$SITE_DIR/content/_index.md"
 
@@ -115,6 +121,9 @@ jobs:
           sh build.sh
           test -f public/index.html
           test -f public/feed.rss
+          test -f public/atom.xml
+          grep -q '<item' public/feed.rss
+          grep -q '<entry' public/atom.xml
           test -d public/pagefind
           du -sh public
 
@@ -133,6 +142,13 @@ jobs:
           if [ "$BYTES" -ge 900000000 ]; then
             echo "::warning::public 已超 900 MB（$BYTES 字节），距 1 GB 上限不足 100 MB"
           fi
+
+      - name: Drop _headers from the Pages artifact
+        env:
+          SITE_DIR: ${{ runner.temp }}/site
+        run: |
+          # GitHub Pages 不消费 `_headers`，只会把它当静态文件公开下载。
+          find "$SITE_DIR/public" -maxdepth 2 -type f -name '_headers*' -delete
 
       - name: 上传产物
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf  # v5.0.1

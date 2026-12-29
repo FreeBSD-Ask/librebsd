@@ -1059,6 +1059,9 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8> {
     let limit_vol: u32 = arg(args, "limit-vol")
         .and_then(|v| v.parse().ok())
         .unwrap_or(0);
+    // 可选的稳定页面日期（TOML offset datetime）。Zola 只为带 date 的页面生成
+    // feed 条目；留空时保持旧行为。
+    let page_date = arg(args, "date");
     let (Some(out_dir), Some(theme_dir), Some(base_url_raw)) = (out_dir, theme_dir, base_url_raw)
     else {
         if arg(args, "out").is_none() {
@@ -1375,7 +1378,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8> {
     ));
     zola_toml.push_str(&format!(
         "feed_filenames = {}\n",
-        zola_json_or("feed_filenames", "[\"feed.xml\"]")
+        zola_json_or("feed_filenames", "[\"feed.xml\", \"atom.xml\"]")
     ));
     zola_toml.push_str(&format!(
         "feed_limit = {}\n",
@@ -1803,8 +1806,12 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8> {
                             jkey(&n.2)
                         ));
                     }
+                    let date_line = page_date
+                        .as_deref()
+                        .map(|date| format!("date = {date}\n"))
+                        .unwrap_or_default();
                     let page_text = format!(
-                        "+++\ntitle = {}\ndescription = {}\nweight = {page_weight}\n[extra]\n{}\n+++\n\n{text}\n",
+                        "+++\ntitle = {}\ndescription = {}\n{date_line}weight = {page_weight}\n[extra]\n{}\n+++\n\n{text}\n",
                         jkey(&format!("{} {}", sub.num, plain_title(&sub.title))),
                         jkey(&desc),
                         extra_lines.join("\n"),
