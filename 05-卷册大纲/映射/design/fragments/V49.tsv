@@ -140,10 +140,10 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 49	5	5.2	5.2.4	本地补丁的归并惯例	filled	
 49	5	5.2	5.2.5	维护成本与人力上限	filled	
 49	5	5.3	5.3.1	pkgsrc 引入的时间与理由	filled	
-49	5	5.3	5.3.2	包描述的跨平台规范	skeleton	
+49	5	5.3	5.3.2	包描述的跨平台规范	filled	
 49	5	5.3	5.3.3	pkgsrc 在 DragonFly 的适配层	filled	
-49	5	5.3	5.3.4	第三方包的可获得范围	skeleton	
-49	5	5.3	5.3.5	包体系的外部依赖风险	skeleton	
+49	5	5.3	5.3.4	第三方包的可获得范围	filled	
+49	5	5.3	5.3.5	包体系的外部依赖风险	filled	
 49	5	5.4	5.4.1	DPorts 树的启动动因	filled	
 49	5	5.4	5.4.2	自 pkgsrc 转向 Ports 树的决策	skeleton	
 49	5	5.4	5.4.3	DPorts 树的组织与维护结构	filled	
