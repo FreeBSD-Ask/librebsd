@@ -48,9 +48,9 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 48	1	1.12	1.12.3	SACK 与千兆网性能调优	filled	
 48	1	1.12	1.12.4	Linux 2.6 的参照位置	skeleton	
 48	2	2.1	2.1.1	1.x 世代的发行节律	filled	
-48	2	2.1	2.1.2	发行分支的维护惯例	skeleton	
-48	2	2.1	2.1.3	补丁版的版本标注	skeleton	
-48	2	2.1	2.1.4	版本编号的序列读法	skeleton	
+48	2	2.1	2.1.2	发行分支的维护惯例	filled	
+48	2	2.1	2.1.3	补丁版的版本标注	filled	
+48	2	2.1	2.1.4	版本编号的序列读法	filled	
 48	2	2.2	2.2.1	首个发行版的时点	filled	
 48	2	2.2	2.2.2	首版的用户级待办	filled	
 48	2	2.2	2.2.3	首版镜像的增量补丁	filled	
