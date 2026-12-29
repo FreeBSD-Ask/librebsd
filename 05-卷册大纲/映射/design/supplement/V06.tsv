@@ -38,3 +38,4 @@ V06.3.1.5	corpus_gap	1137	CL-RM-504543	academic_work	primary	D1	supp-V06-w2g6-b0
 V06.2.5.1	corpus_gap	1567	CL-RM-507923;CL-RM-507924	academic_work	primary	D1	supp-V06-w2g6-b001	supplemented	ref1567#1（D1 L3，两条 claim 同块）；新注册 claim；主会话补证
 V06.3.2.3	corpus_gap	810	CL-RM-504547	academic_work	primary	D1	supp-V06-w2g6-b001	supplemented	ref810#562（D1 L2）；ROW_MINE 58021（CL-RM-502456）；主会话补证
 V06.3.2.4	corpus_gap	11362;11361;11359	CL-RM-499388;CL-RM-499396;CL-RM-498915;CL-RM-498926	academic_work;academic_work;academic_work	primary;primary;primary	D2;D2;D2	supp-V06-w2g6-b001	supplemented	ref11362#url（D2 L3，两条 claim）；ref11361#url（D2 L3）；ref11359#url（D2 L3）；主会话补证
+V06.3.3.1	corpus_gap	810;10918	CL-RM-496354;CL-RM-496355	academic_work;official_doc	primary;primary	D1;D2	supp-V06-w2g6-b001	supplemented	ref810#550（D1 L2）；ref10918#url（D2 L3，UNSW 官方页）；主会话补证
