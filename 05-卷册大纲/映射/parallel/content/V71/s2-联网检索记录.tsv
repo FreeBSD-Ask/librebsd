@@ -75,3 +75,8 @@ V71.4.3.2	两份许可证文本的并置披露	Vita FreeBSD 页 1992-2010；Vita
 V71.4.3.3	组件级使用的判定依据	Vita OSS 页列 FreeBSD 与 NetBSD 条目；FreeBSD 版权页 1992-2010	playstation.com/en-us/oss/ps-vita/；/ps-vita/freebsd/	实时抓取 2026-12-29（visit_page）	清单＋许可声明是组件级使用的判定依据，不足以推出整机血统。	2026-12-29
 V71.4.3.4	掌机系统披露的完整程度	Vita OSS 页系统组件（20 余项、按功能分组）＋应用组件（PlayStation Mobile Development Assistant）	playstation.com/en-us/oss/ps-vita/	实时抓取 2026-12-29（visit_page）	覆盖系统组件与应用组件；完整程度受平台政策而非技术限制。	2026-12-29
 V71.4.3.5	组件清单的阅读方法	Vita OSS 页分组（主列表／Calendar／Email／Internet Browser 等）与许可类型	playstation.com/en-us/oss/ps-vita/	实时抓取 2026-12-29（visit_page）	按组件类别与许可类型分别读，混读会把工具件误认作系统内核。	2026-12-29
+V71.4.4.3	主机内核的定制幅度	PS4 OSS 页列 FreeBSD Kernel＋fsck/newfs＋BSD libc＋Network FreeBSD 等十余 BSD 条目；FreeBSD Kernel 页 1992-2011	playstation.com/en-us/oss/ps4/；/ps4/freebsd-kernel/	实时抓取 2026-12-29（visit_page）	定制不止内核而是整套组件；版权年份 1992-2011 示基线约 2011 年 FreeBSD。	2026-12-29
+V71.4.5.1	文件系统工具的代码出处	PS4 OSS 页列 FreeBSD's fsck/ newfs commands、growfs、udf2.x fs	playstation.com/en-us/oss/ps4/；/ps4/freebsd-kernel/	实时抓取 2026-12-29（visit_page）	工具名带 FreeBSD's 前缀＋许可页 FreeBSD 版权，工具名与许可声明并证。	2026-12-29
+V71.4.5.2	系统库的移植与裁剪	PS4 OSS 页列 BSD libc、libpthread、libm、libunwind 等	playstation.com/en-us/oss/ps4/	实时抓取 2026-12-29（visit_page）	系统库经移植与裁剪进入设备，裁剪范围不在 OSS 页。	2026-12-29
+V71.4.5.3	基础设施代码的组件化	PS4 OSS 页列 Network FreeBSD、libusb FreeBSD、libusrsctp、nghttp2、zlib、BoringSSL 等函数库级条目	playstation.com/en-us/oss/ps4/	实时抓取 2026-12-29（visit_page）	基础设施拆成函数库级组件，借用单位细到函数库。	2026-12-29
+V71.4.5.4	工具链的嵌入层次	PS4 OSS 页把 fsck/newfs/growfs 与 FreeBSD Kernel、BSD libc 并列（系统层）	playstation.com/en-us/oss/ps4/	实时抓取 2026-12-29（visit_page）	工具链嵌在系统层，位置决定许可声明随系统披露。	2026-12-29
