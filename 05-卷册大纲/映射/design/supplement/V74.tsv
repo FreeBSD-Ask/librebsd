@@ -270,3 +270,6 @@ V74.6.2.3	corpus_gap	11384	CL-RM-499026	academic_work	primary	D2	supp-V74-w2g6-b
 V74.6.5.2	corpus_gap	11509	CL-RM-499768	academic_work	primary	D1	supp-V74-w2g6-b001	supplemented	复用 ref11509#3（LLM 生成代码推定受污句）；主会话补证
 V74.6.5.2	corpus_gap	11509	CL-RM-506388	academic_work	primary	D1	supp-V74-w2g6-b001	supplemented	复用 ref11509#5（同上句）
 V74.6.5.2	corpus_gap	11385	CL-RM-499080	academic_work	primary	D2	supp-V74-w2g6-b001	supplemented	复用 ref11385#url（预训练截止句）
+V74.6.5.4	corpus_gap	11509	CL-RM-499768	academic_work	primary	D1	supp-V74-w2g6-b001	supplemented	复用 ref11509#3（推定受污句）；主会话补证
+V74.6.5.4	corpus_gap	11385	CL-RM-499027	academic_work	primary	D2	supp-V74-w2g6-b001	supplemented	复用 ref11385#url（GPT-4 自陈句）
+V74.6.5.4	corpus_gap	11405	CL-RM-499077	academic_work	primary	D2	supp-V74-w2g6-b001	supplemented	复用 ref11405#url（人工标注句）
