@@ -213,12 +213,12 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 41	7	7.3	7.3.2	网卡驱动的共享范围	filled	
 41	7	7.3	7.3.3	多队列与中断的分担	filled	
 41	7	7.3	7.3.4	驱动与协议栈的交接带	filled	
-41	7	7.3	7.3.5	网络驱动维护的派工	skeleton	
-41	7	7.4	7.4.1	net80211 的框架骨架	skeleton	
+41	7	7.3	7.3.5	网络驱动维护的派工	filled	
+41	7	7.4	7.4.1	net80211 的框架骨架	filled	
 41	7	7.4	7.4.2	无线驱动的接入形式	filled	
-41	7	7.4	7.4.3	无线协议栈的分层切片	skeleton	
-41	7	7.4	7.4.4	无线支持的硬件幅员	skeleton	
-41	7	7.4	7.4.5	无线体系的维护依赖	skeleton	
+41	7	7.4	7.4.3	无线协议栈的分层切片	filled	
+41	7	7.4	7.4.4	无线支持的硬件幅员	filled	
+41	7	7.4	7.4.5	无线体系的维护依赖	filled	
 41	7	7.5	7.5.1	NPF 的设计取向	filled	
 41	7	7.5	7.5.2	多核环境下的查表结构	filled	
 41	7	7.5	7.5.3	BPF 即时编译的执行链	filled	
