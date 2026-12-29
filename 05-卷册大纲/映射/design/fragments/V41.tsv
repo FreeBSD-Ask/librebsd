@@ -307,8 +307,8 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 41	9	9.9	9.9.4	静态分析留下的盲区	filled	
 41	9	9.10	9.10.1	安全机制的架构歧异	filled	
 41	9	9.10	9.10.2	一致性验证的检查内容	filled	
-41	9	9.10	9.10.3	可移植安全实现的代价账	skeleton	
-41	9	9.10	9.10.4	一致性目标的收束半径	skeleton	
+41	9	9.10	9.10.3	可移植安全实现的代价账	filled	
+41	9	9.10	9.10.4	一致性目标的收束半径	filled	
 41	9	9.11	9.11.1	机制取舍的技术凭据	filled	
 41	9	9.11	9.11.2	默认安全与可用性的配平	filled	
 41	9	9.11	9.11.3	安全工程的维护担子	filled	
@@ -411,8 +411,8 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 41	13	13.1	13.1.5	语言生态扩展的篱墙	skeleton	
 41	13	13.2	13.2.1	编译器移植的发端	filled	
 41	13	13.2	13.2.2	工具链在多平台的分发网	skeleton	
-41	13	13.2	13.2.3	编译器升级的连锁震荡	skeleton	
-41	13	13.2	13.2.4	移植中的后端适配	skeleton	
+41	13	13.2	13.2.3	编译器升级的连锁震荡	filled	
+41	13	13.2	13.2.4	移植中的后端适配	filled	
 41	13	13.3	13.3.1	脚本语言的系统集成	skeleton	
 41	13	13.3	13.3.2	解释器的默认版本	skeleton	
 41	13	13.3	13.3.3	脚本生态的演进节拍	skeleton	
