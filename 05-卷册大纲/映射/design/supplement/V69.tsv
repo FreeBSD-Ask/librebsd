@@ -88,3 +88,4 @@ V69.7.11.4	corpus_gap	1814	CL-RM-504688	academic_work	secondary_authoritative	D1
 V69.7.9.6	corpus_gap	11509	CL-RM-500161	official_doc	secondary_authoritative	D1	supp-V69-b122	supplemented	ref11509#url｜生成式代码的准入禁令：大语言模型产出的代码被视为污染代码，须核心书面许可方可提交；等级：L3
 V69.4.5.1	corpus_gap	11064	CL-RM-497450	official_doc	secondary_authoritative	D1	supp-V69-b123	supplemented	ref11064#url｜FreeBSD 1.0-RELEASE packages/README 载明：二进制包（*_bin.tgz）装 /usr/local 或 /usr/gnu、源码包（*_src.tgz）装 /usr/ports；等级：L3
 V69.9.9.2	corpus_gap	1586	CL-RM-505355	academic_work	secondary_authoritative	D1	supp-V69-b124	supplemented	ref1586#4｜NetBSD 官方史页所附的家族树（文本图）把 FreeBSD 1.0、1.1、1.1.5、1.1.5.1 与 4.4BSD-Lite、NetBSD、BSD/386 等并列，用连线表示版本关系；等级：L4
+V69.6.6.4	corpus_gap	12563	CL-RM-503089	official_doc	secondary_authoritative	D1	supp-V69-b125	supplemented	ref12563#url｜OpenBSD FAQ 称项目持续需要现金以支付设备与网络连接等费用；Fogel 称雇主以薪资、办公场地与网络带宽三条通道补贴 BSD 项目；等级：L3
