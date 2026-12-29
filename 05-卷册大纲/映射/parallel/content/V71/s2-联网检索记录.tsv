@@ -92,3 +92,8 @@ V71.4.6.1	闭源产品的组件披露义务	PS3 OSS 页列 Free BSD 与 NetBSD�
 V71.4.6.2	许可证文本的附随方式	PS3 Free BSD 页 1992-2005；PS4 FreeBSD Kernel 页 1992-2011；Vita FreeBSD 页 1992-2010（均官网随附文件）	playstation.com/en-us/oss/ps3/free-bsd/；/ps4/freebsd-kernel/；/ps-vita/freebsd/	实时抓取 2026-12-29（visit_page）	随附文件与设备内声明两种方式附带，方式影响可检索性。	2026-12-29
 V71.4.6.4	通知文件的编制体例	PS4 OSS 页七八十条目逐组件编排；PS5 OSS 页六组件	playstation.com/en-us/oss/ps4/；/ps5/	实时抓取 2026-12-29（visit_page）	按组件名、版本与许可分段编制，体例反映合规工作的组织方式。	2026-12-29
 V71.4.6.5	披露不足的判定尺度	PS3 列 Free BSD（列而不全）；PS4 列 FreeBSD Kernel（列全）；PS5 未见 FreeBSD（未列）	playstation.com/en-us/oss/ps3/；/ps4/；/ps5/	实时抓取 2026-12-29（visit_page）	未列、列而不全与未提供源码三种情形，尺度各自不同。	2026-12-29
+V71.4.7.1	主机系统源流的判定难题	PS3 列 Free BSD（组件级）；PS4 列 FreeBSD Kernel（内核级）；PS5 未见 BSD；OSS 页无版本号	playstation.com/en-us/oss/ps3/；/ps4/；/ps5/	实时抓取 2026-12-29（visit_page）	主机系统闭源且版本不公开，源流判定只能依赖组件清单与逆向旁证。	2026-12-29
+V71.4.7.2	组件借用与整机派生的区别	PS3 列 Free BSD 与 NetBSD（组件级）；PS4 列 FreeBSD Kernel（内核级）	playstation.com/en-us/oss/ps3/；/ps4/	实时抓取 2026-12-29（visit_page）	组件借用只取部分代码，整机派生以系统为底，两者在证据要求上不同。	2026-12-29
+V71.4.7.3	逆向取证的技术限制	PS4 OSS 页列 FreeBSD Kernel；FreeBSD Kernel 页 1992-2011 版权；逆向受签名/加密/法律条款限制	playstation.com/en-us/oss/ps4/；/ps4/freebsd-kernel/	实时抓取 2026-12-29（visit_page）	逆向取证受签名、加密与法律条款限制，限制使结论停留在版本级。	2026-12-29
+V71.4.7.4	厂商声明与清单的互证	PS4 OSS 页列 FreeBSD Kernel；FreeBSD Kernel 页载 1992-2011 版权	playstation.com/en-us/oss/ps4/；/ps4/freebsd-kernel/	实时抓取 2026-12-29（visit_page）	厂商声明给出组件级证据，清单给出组件级证据，互证才能收紧结论。	2026-12-29
+V71.4.7.5	源流叙述的谨慎边界	PS4 列 FreeBSD Kernel（1992-2011 版权）；PS5 未见 BSD；可证层次 vs 源流叙述	playstation.com/en-us/oss/ps4/；/ps4/freebsd-kernel/；/ps5/	实时抓取 2026-12-29（visit_page）	源流叙述胜于可证层次，超出部分须标存疑，边界即学术纪律。	2026-12-29
