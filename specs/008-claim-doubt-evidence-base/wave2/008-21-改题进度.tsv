@@ -27,7 +27,7 @@ V25	57	57	0	TR-SUBMITTED	12	1	—	待 ykla 验收（57 题）	—	定稿 57（fi
 V26	90	90	1	TR-SUBMITTED	8	1	—	待 ykla 验收（90 题）	—	定稿 90（filled 90／closed 0）／skeleton 0
 V27	201	210	60	TR-SUBMITTED	10	1	—	待 ykla 验收（201 题）	—	定稿 201（filled 201／closed 0）／skeleton 9；账实订正：filled_scope 162→201、total 235→210（2026-12-29 实测）
 V28	9	135	9	TR-SUBMITTED	3	1	—	待 ykla 验收（9 题）	—	定稿 9（filled 9／closed 0）／skeleton 126
-V29	206	275	6	TR-DRAFTING	1	0	—	续拟 c2—c8（186 题）	—	定稿 206（filled 206／closed 0）／skeleton 69（推算）；在途：c1 20 题已落（b001），余 c2 30／c3 35／c4 40／c5 35／c6 35／c7 10／c8 1 待拟
+V29	206	275	6	TR-DRAFTING	3	0	—	续拟 c2—c6（175 题）	—	定稿 206（filled 206／closed 0）／skeleton 69（推算）；在途：c1 20／c7 10／c8 1 已落（b001），余 c2 30／c3 35／c4 40／c5 35／c6 35 共 175 题待拟
 V30	37	208	0	TR-PENDING	0	0	—	待启动	—	定稿 37（filled 37／closed 0）／skeleton 171
 V31	204	204	129	TR-PENDING	0	0	—	待启动	—	定稿 204（filled 204／closed 0）／skeleton 0
 V32	150	150	0	TR-PENDING	0	0	—	待启动	—	定稿 150（filled 150／closed 0）／skeleton 0
