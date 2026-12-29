@@ -44,7 +44,7 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 41	2	2.2	2.2.3	嵌入式移植的板级资源裁剪	filled	
 41	2	2.2	2.2.4	同一驱动跨平台复用的总线抽象	filled	
 41	2	2.2	2.2.5	以实测硬件名册为准的移植验收	filled	
-41	2	2.3	2.3.1	以 LP64 数据模型为前提的 Alpha 移植	skeleton	
+41	2	2.3	2.3.1	以 LP64 数据模型为前提的 Alpha 移植	filled	
 41	2	2.3	2.3.2	TURBOchannel 设备覆盖与 Alpha 工作站可用性	filled	
 41	2	2.3	2.3.3	工作站架构的维护层级下调	filled	
 41	2	2.3	2.3.4	发行矩阵中列为二级移植的 Alpha	filled	
@@ -60,8 +60,8 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 41	2	2.5	2.5.4	以长期支持版本为主的服务器发行取向	filled	
 41	2	2.5	2.5.5	含测试套件的 ARM64 一级移植验收基线	filled	
 41	2	2.6	2.6.1	开放指令集与评估板促成的 RISC-V 起步	filled	
-41	2	2.6	2.6.2	扩展指令集在编译与运行期的分别处置	skeleton	
-41	2	2.6	2.6.3	止于已实测评估板的板级支持名单	skeleton	
+41	2	2.6	2.6.2	扩展指令集在编译与运行期的分别处置	filled	
+41	2	2.6	2.6.3	止于已实测评估板的板级支持名单	filled	
 41	2	2.6	2.6.4	新兴架构进入矩阵的构建与测试门槛	skeleton	
 41	2	2.6	2.6.5	复用既有 MI 接口的 RISC-V 移植主体	skeleton	
 41	2	2.7	2.7.1	按层级划分的架构维护者职责	skeleton	
