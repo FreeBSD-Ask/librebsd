@@ -389,3 +389,13 @@ V41.8.7.2	corpus_gap	12766	CL-RM-506839	official_doc	primary	D2	w2g15-v41-b026	s
 V41.8.7.2	corpus_gap	12766	CL-RM-506840	official_doc	primary	D2	w2g15-v41-b026	supplemented	crontab 定时审计。（ref12766 blk18，2026-12-29 实取）
 V41.8.7.4	corpus_gap	12766	CL-RM-506841	official_doc	primary	D2	w2g15-v41-b026	supplemented	CVE 与修复标记。（ref12766 blk15，2026-12-29 实取）
 V41.8.7.4	corpus_gap	12766	CL-RM-506842	official_doc	primary	D2	w2g15-v41-b026	supplemented	每日下载漏洞文件。（ref12766 blk17，2026-12-29 实取）
+V41.6.3.1	corpus_gap	12769	CL-RM-506865	official_doc	primary	D2	w2g15-v41-b027	supplemented	WAPBL 的定位。（ref12769 blk3，2026-12-29 实取）
+V41.6.3.1	corpus_gap	12769	CL-RM-506866	official_doc	primary	D2	w2g15-v41-b027	supplemented	日志位置（文件系统之后）。（ref12769 blk5，2026-12-29 实取）
+V41.6.3.2	corpus_gap	12769	CL-RM-506867	official_doc	primary	D2	w2g15-v41-b027	supplemented	启动时不再需要 fsck。（ref12769 blk18，2026-12-29 实取）
+V41.6.3.2	corpus_gap	12769	CL-RM-506868	official_doc	primary	D2	w2g15-v41-b027	supplemented	日志分配失败与悬空 inode。（ref12769 blk26，2026-12-29 实取）
+V41.6.3.3	corpus_gap	12769	CL-RM-506869	official_doc	primary	D2	w2g15-v41-b027	supplemented	超级块须 UFS2。（ref12769 blk24，2026-12-29 实取）
+V41.6.3.3	corpus_gap	12769	CL-RM-506870	official_doc	primary	D2	w2g15-v41-b027	supplemented	旧系统的只读限制。（ref12769 blk23，2026-12-29 实取）
+V41.6.3.4	corpus_gap	12769	CL-RM-506871	official_doc	primary	D2	w2g15-v41-b027	supplemented	fsync 与额外延迟。（ref12769 blk25，2026-12-29 实取）
+V41.6.3.4	corpus_gap	12769	CL-RM-506872	official_doc	primary	D2	w2g15-v41-b027	supplemented	WAPBL_DEBUG 选项。（ref12769 blk19，2026-12-29 实取）
+V41.6.3.5	corpus_gap	12769	CL-RM-506873	official_doc	primary	D2	w2g15-v41-b027	supplemented	相对常规 FFS 的性能。（ref12769 blk3，2026-12-29 实取）
+V41.6.3.5	corpus_gap	12769	CL-RM-506874	official_doc	primary	D2	w2g15-v41-b027	supplemented	WAPBL 的来历与起点版本。（ref12769 blk21，2026-12-29 实取）

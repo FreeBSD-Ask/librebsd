@@ -174,11 +174,11 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 41	6	6.2	6.2.3	一致性维护的性能折损	filled	
 41	6	6.2	6.2.4	Soft Updates 的适用圈定	filled	
 41	6	6.2	6.2.5	一致性机制的替代方案	filled	
-41	6	6.3	6.3.1	WAPBL 的日志区段	skeleton	
-41	6	6.3	6.3.2	日志回放的恢复次序	skeleton	
-41	6	6.3	6.3.3	WAPBL 与 FFS 的咬合	skeleton	
-41	6	6.3	6.3.4	日志模式的得失权衡	skeleton	
-41	6	6.3	6.3.5	日志文件系统的性能签名	skeleton	
+41	6	6.3	6.3.1	WAPBL 的日志区段	filled	
+41	6	6.3	6.3.2	日志回放的恢复次序	filled	
+41	6	6.3	6.3.3	WAPBL 与 FFS 的咬合	filled	
+41	6	6.3	6.3.4	日志模式的得失权衡	filled	
+41	6	6.3	6.3.5	日志文件系统的性能签名	filled	
 41	6	6.4	6.4.1	RAIDframe 的配置范式	filled	
 41	6	6.4	6.4.2	软件 RAID 的组件梯级	filled	
 41	6	6.4	6.4.3	重建与降级的处理	filled	
