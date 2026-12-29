@@ -521,3 +521,4 @@ V64.9.12.1	corpus_gap	8.4 判读：V64 料域 350 件 3776 块无该题同类块
 V64.9.12.2	corpus_gap	8.4 判读：V64 料域 350 件 3776 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	doc_mine	ref:11806	CL-RM-501346	2026-11-09	git
 V64.9.12.3	corpus_gap	8.4 判读：V64 料域 350 件 3776 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	doc_mine	ref:11832	CL-RM-501448	2026-11-09	git
 V64.9.12.4	corpus_gap	8.4 判读：V64 料域 350 件 3776 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	doc_mine	ref:10414	CL-RM-500732	2026-11-09	git
+V64.1.4.5	corpus_gap	T306 穷尽：库内与联网检索均无对应一手（Committer's Guide／Contributors 页／旧大纲 099.2／100.6／freebsd-ports 2000—2002 存档；2026-12-29 复检 Exa 402／Tavily OAuth 401 两路皆断）	按 T309 记 unresolvable 转 closed；重开条件＝获得第三方开发者并入的直接一手	unresolvable	exhausted	doubts:3080		2026-12-29	git
