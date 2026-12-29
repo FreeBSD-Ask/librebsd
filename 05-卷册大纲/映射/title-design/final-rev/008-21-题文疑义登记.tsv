@@ -2198,3 +2198,194 @@ V47.2.6.1	题文不合	thesis 称防护机制运行成本散见发行注记	正�
 V47.2.6.3	thesis 过宽	thesis 称性能让位有明文标准、标准落在编译与寄存器安排	正文为寄存器选择性能零成本、移除约 4500 个 gadget 与 AsiaBSDCon 2019 版约 1% 成本对照两条，未明言标准	—	题面按两版 gadget 移除对照改拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
 V47.2.7.1	thesis 过宽	thesis 称决断多以个人署名留痕、署名密度可见主导程度	正文仅 2014-04-29 de Raadt 否决 hw.kbdvolume sysctl 方案一句判语，署名密度无据	—	题面按该否决改拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
 V47.2.7.3	thesis 偏移	thesis 称被否的决断亦留痕，修订记录构成风格证据	正文两处为变更日志回退记录（6.9 kqueue 改写条目括注 2021-01-08 已回退；7.0 日志 drm_mm 回退至 5.7.y），属回退而非被否决断	—	旧题保留	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.1.1.1	旧题拼写	thesis：Net/2 的分装方式决定后续各分支可获得的基础源码边界。	旧题拼作 Net-2 而正文一律作 Net/2；题面按可证事实拟为“Net/2 逐文件清理与 386BSD、NetBSD 的源码范围”（详 final-rev/batches/ftitle-V41-c1-b001.md）	—	按可证事实拟题：Net/2 逐文件清理与 386BSD、NetBSD 的源码范围	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.1.1.3	旧题拼写	thesis：UCB 4.3BSD、Net/2 与 386BSD 构成三条可追溯的承继线。	旧题拼作 Net-2 而正文作 Net/2；题面按可证事实拟为“NetBSD 的三条承继线：从 4.3BSD 经 Net/2 到 386BSD”（详 final-rev/batches/ftitle-V41-c1-b001.md）	—	按可证事实拟题：NetBSD 的三条承继线：从 4.3BSD 经 Net/2 到 386BSD	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.1.1.4	旧题信息不足	thesis：NetBSD 1.0 以 4.4BSD Lite 与 Networking Release 2 为源码基线。	旧题仅 7 词，且正文自陈不能据时间断言 1.0 全部取自 4.4BSD-Lite；题面按可证事实拟为“NetBSD 1.0 的源码基线：4.4BSD-Lite 与 Net/2 的汇合”（详 final-rev/batches/ftitle-V41-c1-b001.md）	—	按可证事实拟题：NetBSD 1.0 的源码基线：4.4BSD-Lite 与 Net/2 的汇合	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.1.2.1	正文过薄	thesis：MI 与 MD 的划界是分层思想的核心，须在源码与头文件中标记。	正文仅 2000 年 devsw 合并与 cdevsw 与 bdevsw 分表两条，MI 与 MD 划界头文件标记无据；题面按可证事实拟为“设备开关表的 MI-MD 划界：cdevsw 与 bdevsw”（详 final-rev/batches/ftitle-V41-c1-b001.md）	—	按可证事实拟题：设备开关表的 MI-MD 划界：cdevsw 与 bdevsw	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.1.2.2	正文过薄	thesis：分层约定落实在 machine 目录与接口头文件的命名。	正文仅 1998 年 HWRPB 校验和归 rpb.h 一条，machine 目录证据缺失；题面按可证事实拟为“HWRPB 声明的头文件归属：rpb.h 而非 alpha_cpu.h”（详 final-rev/batches/ftitle-V41-c1-b001.md）	—	按可证事实拟题：HWRPB 声明的头文件归属：rpb.h 而非 alpha_cpu.h	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.1.2.3	题文冲突	thesis：MI 接口只暴露各平台都需实现的公共操作。	正文五条为缓存行与 CACHE_LINE_SIZE 等，MI 公共操作集无据；题面按可证事实拟为“CACHE_LINE_SIZE 的机器差异与缓存结构查询”（详 final-rev/batches/ftitle-V41-c1-b001.md）	—	按可证事实拟题：CACHE_LINE_SIZE 的机器差异与缓存结构查询	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.1.3.1	正文过薄	thesis：机器描述文件由 config 生成配置表，语法决定设备声明方式。	正文仅 config(5)、autoconf(9) 两条规范无散文；题面按可证事实拟为“config 的机器描述语法与配置表”（详 final-rev/batches/ftitle-V41-c1-b001.md）	—	按可证事实拟题：config 的机器描述语法与配置表	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.1.3.2	正文过薄	thesis：自动配置递归查找并附着总线上的设备，次序影响探测结果。	正文仅 autoconf(9)、driver(9) 两条，次序影响探测结果无据；题面按可证事实拟为“autoconf 递归匹配总线设备的发现与附着”（详 final-rev/batches/ftitle-V41-c1-b001.md）	—	按可证事实拟题：autoconf 递归匹配总线设备的发现与附着	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.1.3.3	错置块	thesis：总线可自报设备时为直接配置，需驱动探测时为间接配置。	正文为 1999 年 new-bus 与 DRIVER_MODULE 讨论，与总线自报设备与驱动探测两路配置不合；题面按可证事实拟为“new-bus 的 DRIVER_MODULE 元数据与内核链接器”（详 final-rev/batches/ftitle-V41-c1-b001.md）	—	按可证事实拟题：new-bus 的 DRIVER_MODULE 元数据与内核链接器	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.1.3.4	正文过薄	thesis：配置表按机器描述裁剪功能，决定内核体积与可用设备。	正文仅 config(5) 与 Guide 第 34 章两条，无散文；题面按可证事实拟为“配置表裁剪与内核体积的对应”（详 final-rev/batches/ftitle-V41-c1-b001.md）	—	按可证事实拟题：配置表裁剪与内核体积的对应	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.1.3.5	正文过薄	thesis：自动配置框架降低新平台接入门槛，也约束驱动写法。	正文仅 1998 年征集 Qlogic ISP 与 NCR HBA 测试者一条，门槛降低说弱相关；题面按可证事实拟为“NCR 驱动延后协商的自动配置时序约束”（详 final-rev/batches/ftitle-V41-c1-b001.md）	—	按可证事实拟题：NCR 驱动延后协商的自动配置时序约束	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.1.4.1	正文过薄	thesis：bus_space 标签把地址空间与访问方法封装为可传递对象。	正文仅 bus_space(9)、bus_dma(9) 两条规范，封装地址空间无据；题面按可证事实拟为“bus_space 与 bus_dma 标签的不透明约定”（详 final-rev/batches/ftitle-V41-c1-b001.md）	—	按可证事实拟题：bus_space 与 bus_dma 标签的不透明约定	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.1.4.2	正文过薄	thesis：总线访问的屏障语义约束驱动在多处理器下的可见顺序。	正文仅 bus_space 屏障与 bus_dma 弱内存序两条，多处理器未言；题面按可证事实拟为“总线屏障语义与多处理器可见顺序”（详 final-rev/batches/ftitle-V41-c1-b001.md）	—	按可证事实拟题：总线屏障语义与多处理器可见顺序	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.1.4.4	正文过薄	thesis：非一致缓存平台借反弹缓冲维持 DMA 一致性。	正文仅 bus_dma 同步与 bus_space 屏障两条，无散文；题面按可证事实拟为“反弹缓冲与非一致缓存的 DMA 一致性”（详 final-rev/batches/ftitle-V41-c1-b001.md）	—	按可证事实拟题：反弹缓冲与非一致缓存的 DMA 一致性	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.1.4.5	正文过薄	thesis：bus.h 接口把设备访问抽象为机器无关面。	正文仅两条复用目标与 bus_dma 接口规范，旧题 bus.h 无据；题面按可证事实拟为“总线抽象的复用目标：bus_space 与 bus_dma”（详 final-rev/batches/ftitle-V41-c1-b001.md）	—	按可证事实拟题：总线抽象的复用目标：bus_space 与 bus_dma	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.1.5.1	正文过薄	thesis：设备驱动经总线挂接进入设备树，挂接点是驱动注册核心。	正文仅 autoconf(9) search 与 attach 两条，注册与设备树无据；题面按可证事实拟为“autoconf 的 search 与 attach：驱动挂接总线的环节”（详 final-rev/batches/ftitle-V41-c1-b001.md）	—	按可证事实拟题：autoconf 的 search 与 attach：驱动挂接总线的环节	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.1.5.2	正文过薄	thesis：总线、设备与驱动三层分列，层次划分决定抽象边界。	正文仅 bus_space、bus_dma 两条接口规范，三层分列无据；题面按可证事实拟为“bus_space 与 bus_dma 的机器无关访问接口”（详 final-rev/batches/ftitle-V41-c1-b001.md）	—	按可证事实拟题：bus_space 与 bus_dma 的机器无关访问接口	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.1.5.5	推断无统计	thesis：抽象层成熟后单份驱动可服务多个平台，驱动数量增长放缓。	驱动数量增长放缓无统计，仅由接口语义推断；题面按可证事实拟为“抽象层成熟后单份驱动的多平台复用”（详 final-rev/batches/ftitle-V41-c1-b001.md）	—	按可证事实拟题：抽象层成熟后单份驱动的多平台复用	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.1.6.1	正文过薄	thesis：维护者承担跨平台构建与回归的重复劳动。	正文仅三条带注当事人自述（GCC 10 vax 等），无连贯散文；题面按可证事实拟为“维护者承担的跨平台构建与回归”（详 final-rev/batches/ftitle-V41-c1-b001.md）	—	按可证事实拟题：维护者承担的跨平台构建与回归	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.1.6.3	推断无直证	thesis：多平台构建占用大量机器时间与存储。	正文自陈存储未获直接陈述，仅以机时为实证；题面按可证事实拟为“多平台构建的机时与存储开销”（详 final-rev/batches/ftitle-V41-c1-b001.md）	—	按可证事实拟题：多平台构建的机时与存储开销	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.1.7.1	工作性概括	thesis：1.3 的发行组合确立了平台矩阵的雏形。	正文仅 1997 年 alpha 工具链与 1994 年 sparc 二进制两条，平台矩阵为工作性概括；题面按可证事实拟为“NetBSD 1.3 发行组合所立的平台矩阵雏形”（详 final-rev/batches/ftitle-V41-c1-b001.md）	—	按可证事实拟题：NetBSD 1.3 发行组合所立的平台矩阵雏形	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.2.3.2	H1 漂移／正文过薄	thesis：TURBOchannel 设备的驱动覆盖决定 Alpha 工作站可用范围。	H1 与文件名不一致；正文无论述段仅 4 条 1998 年 TGA 邮件，设备覆盖与工作站可用性仅由邮件支撑；题面按可证事实拟为“TGA 与 ZLXp-E2 图形驱动在 AlphaStation 上的进展”（详 final-rev/batches/ftitle-V41-c2-b001.md）	—	按可证事实拟题：TGA 与 ZLXp-E2 图形驱动在 AlphaStation 上的进展	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.2.3.3	H1 漂移／题文不合	thesis：工作站架构退出主流后维护层级随之下调。	H1 与文件名不一致；维护层级下调无正文对应，正文记 Peritek 21066 停产与 Alpha XL 的 NT 与 SRM 限制；题面按可证事实拟为“Alpha 芯片停产与 Alpha XL 的 NT 专供限定”（详 final-rev/batches/ftitle-V41-c2-b001.md）	—	按可证事实拟题：Alpha 芯片停产与 Alpha XL 的 NT 专供限定	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.2.3.4	H1 漂移／题文不合	thesis：Alpha 在发行矩阵中列为二级移植，位次反映活跃度。	H1 与文件名不一致；发行矩阵二级移植无据，正文为 Multia、DGC 与 Easy Web Server 问答；题面按可证事实拟为“Alpha 商用机型的固件前提与可运行实例”（详 final-rev/batches/ftitle-V41-c2-b001.md）	—	按可证事实拟题：Alpha 商用机型的固件前提与可运行实例	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.2.3.5	H1 漂移／题文不合	thesis：工作站移植留下的驱动与接口成为后续架构的参考。	H1 与文件名不一致；遗产台账无据，正文仅 1995 年 Parsys 21066 征询与 1997 年 Alpha 引导程序许可；题面按可证事实拟为“第三方 Alpha 移植意向与引导程序许可”（详 final-rev/batches/ftitle-V41-c2-b001.md）	—	按可证事实拟题：第三方 Alpha 移植意向与引导程序许可	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.2.4.5	题文不合	thesis：ARM 移植由提交者与用户共同维护，责任写入层级规则。	旧题写入层级规则的 ARM 维护责任与正文不合，正文为 evbarm 移植页 SSH 配置与 autobuild 命名；题面按可证事实拟为“evbarm 的用户配置与 anita、qemu 测试工具”（详 final-rev/batches/ftitle-V41-c2-b001.md）	—	按可证事实拟题：evbarm 的用户配置与 anita、qemu 测试工具	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.2.5.1	填充足／题文不合	thesis：AArch64 移植由 64 位 ARM 平台需求推动。	正文大量重复填充句；两引文只定义 aarch64 变体，旧题 64 位 ARM 需求推动无据；题面按可证事实拟为“aarch64 变体：64 位内核、用户态与 compat32 兼容”（详 final-rev/batches/ftitle-V41-c2-b001.md）	—	按可证事实拟题：aarch64 变体：64 位内核、用户态与 compat32 兼容	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.2.5.2	错置块	thesis：服务器平台支持集中于网络与存储设备。	仅 1998 年 Chris Demetriou 论 NetBSD 与 alpha 无头服务器一条，疑错置；旧题网络与存储设备覆盖无据；题面按可证事实拟为“Alpha 服务器取向与 X 支持投入的争议”（详 final-rev/batches/ftitle-V41-c2-b001.md）	—	按可证事实拟题：Alpha 服务器取向与 X 支持投入的争议	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.2.5.3	正文过薄	thesis：ARM64 与 32 位 ARM 共享部分代码，交集由架构差异划定。	正文仅行动 7hf 与端序洁净两段，密度过薄；题面按可证事实拟为“由架构差异划定的 ARM64 与 ARM 代码交集”（详 final-rev/batches/ftitle-V41-c2-b001.md）	—	按可证事实拟题：由架构差异划定的 ARM64 与 ARM 代码交集	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.2.5.4	命题超出正文	thesis：服务器场景的发行以长期支持版本为主。	方法边界自认未以长期支持版本立题，旧题命题超出正文；题面按可证事实拟为“evbarm 单一内核的 ServerReady 支持与 11.1 发行条目”（详 final-rev/batches/ftitle-V41-c2-b001.md）	—	按可证事实拟题：evbarm 单一内核的 ServerReady 支持与 11.1 发行条目	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.2.5.5	命题超出正文	thesis：ARM64 移植以一级移植标准验收，基线含测试套件。	方法边界自认未以开放指令集立题，旧题命题超出正文；题面按可证事实拟为“anita 构建测试与 autobuild 发行子目录命名约定”（详 final-rev/batches/ftitle-V41-c2-b001.md）	—	按可证事实拟题：anita 构建测试与 autobuild 发行子目录命名约定	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.2.6.1	命题超出正文	thesis：RISC-V 移植以开放指令集与评估板为起步条件。	方法边界自认未以一级移植标准立题，旧题命题超出正文；题面按可证事实拟为“RISC-V 移植的起步条件：RV64 与板级 U-Boot”（详 final-rev/batches/ftitle-V41-c2-b001.md）	—	按可证事实拟题：RISC-V 移植的起步条件：RV64 与板级 U-Boot	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.2.6.5	题文不合	thesis：RISC-V 复用既有 MI 接口，接口适配是其移植主体。	正文两条 2002、2005 年 tech-kern 邮件均未提 RISC-V，旧题归到 RISC-V 移植名下；题面按可证事实拟为“新移植的 MD/MI 接口清单之问与 splraiseipl 入主干”（详 final-rev/batches/ftitle-V41-c2-b001.md）	—	按可证事实拟题：新移植的 MD/MI 接口清单之问与 splraiseipl 入主干	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.2.7.2	题文不合	thesis：跨架构构建随源码树同步，节律保证产物可比。	旧题节律为虚称，正文只有 ozaki-r 2018 年 daily builds 提议与 OBJDIR 11.4GB 报告；题面按可证事实拟为“每日构建的全配置内核覆盖与 evbarm 磁盘占用”（详 final-rev/batches/ftitle-V41-c2-b001.md）	—	按可证事实拟题：每日构建的全配置内核覆盖与 evbarm 磁盘占用	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.2.7.5	题文不合	thesis：三层维护模型降低总体成本，代价是响应速度分层。	旧题三层维护模型只出 thesis，正文是 2009 年 uarea 换出与 acorn26 迁 Tier III 争议；题面按可证事实拟为“acorn26 降为 Tier III 的公平性争议与用户实况”（详 final-rev/batches/ftitle-V41-c2-b001.md）	—	按可证事实拟题：acorn26 降为 Tier III 的公平性争议与用户实况	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.10.1.4	堆叠清单	thesis：支持随版本鼓点推进。	正文杂列维护者、HOWTO、EC2、修改日期等，与支持随版本鼓点推进关联弱；题面按可证事实拟为“NetBSD/xen 移植的来历与版本变更：2004 年提交与 11.0、12.0”（详 final-rev/batches/ftitle-V41-c10-b001.md）	—	按可证事实拟题：NetBSD/xen 移植的来历与版本变更：2004 年提交与 11.0、12.0	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.10.1.5	证据偏薄	thesis：适配账单落在驱动与构建。	论点由移植页扩展与 Belopuhov 2016 演讲标题拼成；题面按可证事实拟为“适配 Xen 的代价：PVHVM 驱动实现与移植扩展”（详 final-rev/batches/ftitle-V41-c10-b001.md）	—	按可证事实拟题：适配 Xen 的代价：PVHVM 驱动实现与移植扩展	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.10.2.2	正文偏薄	thesis：库封装虚拟处理器的创建与运行。	正文只见 QEMU 加速器定位与 nvmmctl identify 上限输出，无创建运行调用细节；题面按可证事实拟为“libnvmm 调用接口：QEMU 加速与 nvmmctl 上限输出”（详 final-rev/batches/ftitle-V41-c10-b001.md）	—	按可证事实拟题：libnvmm 调用接口：QEMU 加速与 nvmmctl 上限输出	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.10.2.3	正文偏薄	thesis：执行路径由内核模块切换至客户机。	正文只有 -accel nvmm 命令与无加速慢得多，内核模块切换机制未述；题面按可证事实拟为“QEMU 的 NVMM 加速与无加速时的指令模拟”（详 final-rev/batches/ftitle-V41-c10-b001.md）	—	按可证事实拟题：QEMU 的 NVMM 加速与无加速时的指令模拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.10.3.1	题文不合	thesis：云镜像由发行产物转换。	论点云镜像由发行产物转换与正文自定义 live 镜像不合；题面按可证事实拟为“NetBSD 预装镜像：自定义 live 镜像与 build.sh 构建”（详 final-rev/batches/ftitle-V41-c10-b001.md）	—	按可证事实拟题：NetBSD 预装镜像：自定义 live 镜像与 build.sh 构建	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.10.3.2	题文不合	thesis：云平台驱动集中于网络与存储。	论点云平台驱动集中于网络与存储与正文 NET_MPSAFE、WAPBL、cgd 对应不严谨；题面按可证事实拟为“NetBSD 8.0 的网络栈与存储驱动：NET_MPSAFE、WAPBL 与 cgd”（详 final-rev/batches/ftitle-V41-c10-b001.md）	—	按可证事实拟题：NetBSD 8.0 的网络栈与存储驱动：NET_MPSAFE、WAPBL 与 cgd	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.10.3.3	引文错配／重复	thesis：启动受虚拟固件与元数据限制。	所引 NVMM securelevel 与 NetBSD 8.0 的 (U)EFI 非云环境专论，且与 10.2.5 重复；题面按可证事实拟为“NetBSD 启动配置：NVMM 的 securelevel 与 UEFI、FDT 设备树”（详 final-rev/batches/ftitle-V41-c10-b001.md）	—	按可证事实拟题：NetBSD 启动配置：NVMM 的 securelevel 与 UEFI、FDT 设备树	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.10.3.4	题文不合	thesis：运维接口以镜像与自动化脚本为主。	论点运维接口以镜像与自动化脚本为主与正文不严谨对应，无镜像直接引文；题面按可证事实拟为“build.sh 与 etcupdate：云镜像的构建与配置更新”（详 final-rev/batches/ftitle-V41-c10-b001.md）	—	按可证事实拟题：build.sh 与 etcupdate：云镜像的构建与配置更新	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.10.3.5	题文不合	thesis：适用判定以工作负载与许可为准。	论点适用判定以工作负载与许可为准由许可公告与虚拟机用途拼合；题面按可证事实拟为“NetBSD 许可与虚拟机用途：测试、多系统与隔离”（详 final-rev/batches/ftitle-V41-c10-b001.md）	—	按可证事实拟题：NetBSD 许可与虚拟机用途：测试、多系统与隔离	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.10.4.1	题文不合	thesis：隔离选项含进程隔离、虚拟化与轻量容器。	论点含进程隔离与轻量容器，正文仅引虚拟机用途与 nvmm(4) 结构；题面按可证事实拟为“NetBSD 隔离手段：虚拟机用途与 NVMM 硬件加速”（详 final-rev/batches/ftitle-V41-c10-b001.md）	—	按可证事实拟题：NetBSD 隔离手段：虚拟机用途与 NVMM 硬件加速	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.10.4.2	错置块	thesis：界线在共享内核与独立内核。	旧题与正文完全不合，正文只以 NVMM securelevel 与无加速模拟比附，正文偏薄；题面按可证事实拟为“共享内核与独立内核：NVMM 的 securelevel 1 与无加速客户机”（详 final-rev/batches/ftitle-V41-c10-b001.md）	—	按可证事实拟题：共享内核与独立内核：NVMM 的 securelevel 1 与无加速客户机	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.10.4.3	题文不合	thesis：资源约束决定形态选择。	论点资源约束决定形态选择与正文便携设备敏感信息、cgd、securelevel 不符；题面按可证事实拟为“便携设备的敏感信息：cgd 卷权限与 securelevel”（详 final-rev/batches/ftitle-V41-c10-b001.md）	—	按可证事实拟题：便携设备的敏感信息：cgd 卷权限与 securelevel	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.10.4.5	错置块	thesis：取舍准绳为信任边界与成本。	两段引文彼此无关（nvmm libnvmm API 与 vm.swap_encrypt=1）；题面按可证事实拟为“libnvmm 的 API 与 NetBSD 10 的 vm.swap_encrypt 加密交换开关”（详 final-rev/batches/ftitle-V41-c10-b001.md）	—	按可证事实拟题：libnvmm 的 API 与 NetBSD 10 的 vm.swap_encrypt 加密交换开关	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.10.5.3	题文不合	thesis：资源效率体现在内存与镜像体积。	论点资源效率实际只有 128 MB OOM 与精简内核两段；题面按可证事实拟为“Firecracker 的内存与精简内核：128 MB 限制与 mptable 增补”（详 final-rev/batches/ftitle-V41-c10-b001.md）	—	按可证事实拟题：Firecracker 的内存与精简内核：128 MB 限制与 mptable 增补	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.10.5.5	题文不合	thesis：半径止于强隔离需求场景。	论点半径止于强隔离需求未证，两段为 AWS Lambda 限定与 QEMU 无加速器降速拼贴；题面按可证事实拟为“AWS Lambda 的 Linux 限定与 QEMU 无加速的性能下降”（详 final-rev/batches/ftitle-V41-c10-b001.md）	—	按可证事实拟题：AWS Lambda 的 Linux 限定与 QEMU 无加速的性能下降	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.11.1.2	题文不合	thesis：移植能力外溢为共享驱动与共享库。	thesis 称外溢为共享驱动与共享库，正文仅 Guide 间接优势与 Ritchie 1978 论文；题面按可证事实拟为“NetBSD 的代码质量与 C 语言可移植性”（详 final-rev/batches/ftitle-V41-c11-b001.md）	—	按可证事实拟题：NetBSD 的代码质量与 C 语言可移植性	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.11.1.3	题文不合	thesis：可移植性塑造系统演化路径。	thesis 塑造演化路径，正文仅多平台一致运行与全平台源码；题面按可证事实拟为“NetBSD 跨平台一致性与全平台源码”（详 final-rev/batches/ftitle-V41-c11-b001.md）	—	按可证事实拟题：NetBSD 跨平台一致性与全平台源码	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.11.1.4	题文不合	thesis：成果以平台数与发行覆盖度量。	发行覆盖无正文，正文为 ports 通用硬件与指南平台清单；题面按可证事实拟为“NetBSD 支持的硬件平台、模拟器与架构清单”（详 final-rev/batches/ftitle-V41-c11-b001.md）	—	按可证事实拟题：NetBSD 支持的硬件平台、模拟器与架构清单	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.11.1.5	编务断言	thesis：可移植性的意义射程止于工程收益，超出工程面者归语境卷叙述。	语境卷叙述属编务断言，正文仅旧新硬件性能与 Altran 可移植极限；题面按可证事实拟为“支持旧硬件不损新硬件性能的承诺”（详 final-rev/batches/ftitle-V41-c11-b001.md）	—	按可证事实拟题：支持旧硬件不损新硬件性能的承诺	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.11.2.3	题文不合	thesis：成果支撑项目在 BSD 家族中的定位。	正文为源流与衍生（Rhapsody、FTOS、4.3BSD Lite、386BSD），thesis 定位弱；题面按可证事实拟为“NetBSD 的 BSD 家族定位：源出 4.3BSD Lite 与 386BSD 并衍生 Rhapsody 与 FTOS”（详 final-rev/batches/ftitle-V41-c11-b001.md）	—	按可证事实拟题：NetBSD 的 BSD 家族定位：源出 4.3BSD Lite 与 386BSD 并衍生 Rhapsody 与 FTOS	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.11.2.4	题文不合	thesis：影响经接口与规范传导。	正文未述接口，仅提交指南审批与 KNF 风格指南；题面按可证事实拟为“侵入性改动的审批与 KNF 内核正规形式”（详 final-rev/batches/ftitle-V41-c11-b001.md）	—	按可证事实拟题：侵入性改动的审批与 KNF 内核正规形式	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.11.2.5	题文不合	thesis：沉淀以库、工具与文档形式留存。	正文为 pkgsrc 逾两万软件包与 tests(7)，库工具文档留存无据；题面按可证事实拟为“从 pkgsrc 到 tests(7)：NetBSD 长期留存的软件包与测试套件”（详 final-rev/batches/ftitle-V41-c11-b001.md）	—	按可证事实拟题：从 pkgsrc 到 tests(7)：NetBSD 长期留存的软件包与测试套件	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.11.2.1	thesis 空泛	thesis：成果以可列举的实现与机制呈现。	正文为 NetBSD 8.0 新特性与 GCC 5.5 至 Lua 5.3.4 工具链清单；题面按可证事实拟为“NetBSD 8.0 公告：用户态默认 PIE、CAN 总线与 MP-safe 网络栈”（详 final-rev/batches/ftitle-V41-c11-b001.md）	—	按可证事实拟题：NetBSD 8.0 公告：用户态默认 PIE、CAN 总线与 MP-safe 网络栈	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.11.3.1	题文不合	thesis：贡献可分为抽象层、工具与协议三类。	抽象层无正文，正文仅工具（vi、C shell、FFS、TCP/IP）与 4.2BSD 套接字；题面按可证事实拟为“BSD 分支的标准化工具与套接字接口”（详 final-rev/batches/ftitle-V41-c11-b001.md）	—	按可证事实拟题：BSD 分支的标准化工具与套接字接口	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.11.3.3	题文不合	thesis：传播经论文、源码与人员流动。	thesis 论文源码人员三路，正文仅 1978 年论文定义与 FreeBSD 小组 PC 章程；题面按可证事实拟为“可移植性的定义：迁移成本低于重写”（详 final-rev/batches/ftitle-V41-c11-b001.md）	—	按可证事实拟题：可移植性的定义：迁移成本低于重写	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.11.3.4	题文不合	thesis：影响时限跨越多个版本周期。	影响时限无正文，正文仅 0.8 至 11.0 发行日期；题面按可证事实拟为“NetBSD 发行年表：1993 年 4 月至 2026 年 7 月三十三年的版本跨度”（详 final-rev/batches/ftitle-V41-c11-b001.md）	—	按可证事实拟题：NetBSD 发行年表：1993 年 4 月至 2026 年 7 月三十三年的版本跨度	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.11.4.1	引文相反	thesis：限制来自硬件差异与人力。	thesis 限制来自硬件差异与人力与引文相反（引文称接口更困扰移植）；题面按可证事实拟为“操作系统接口障碍与 CSRG 小组的人力限制”（详 final-rev/batches/ftitle-V41-c11-b001.md）	—	按可证事实拟题：操作系统接口障碍与 CSRG 小组的人力限制	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.11.4.2	题文不合	thesis：成本构造以平台数与测试量为变量。	测试量无正文，正文为 pkgsrc 批量构建空间时间消耗与代码库质量；题面按可证事实拟为“pkgsrc 批量构建的空间与时间消耗”（详 final-rev/batches/ftitle-V41-c11-b001.md）	—	按可证事实拟题：pkgsrc 批量构建的空间与时间消耗	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.11.4.3	错置块	thesis：限制反向塑造路线选择。	正文与 11.2.2 引文完全重复（Announcing 8.0 FDT 与 evbarm）；题面按可证事实拟为“evbarm 移植的单内核路线与 FDT 配置收敛”（详 final-rev/batches/ftitle-V41-c11-b001.md）	—	按可证事实拟题：evbarm 移植的单内核路线与 FDT 配置收敛	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.11.4.4	题文不合	thesis：缓解含层级划分与自动化。	正文为 CSRG alpha、beta、final 三步与 ATF，缓解关系未述；题面按可证事实拟为“从 alpha、beta 到 final：CSRG 三阶段发布与 ATF 无人值守测试”（详 final-rev/batches/ftitle-V41-c11-b001.md）	—	按可证事实拟题：从 alpha、beta 到 final：CSRG 三阶段发布与 ATF 无人值守测试	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.11.4.5	题文不合	thesis：限制触发路线调整。	正文为 CSRG 及时发行与 pkgsrc 限集构建，限制触发因果未明；题面按可证事实拟为“CSRG 及时发行跟进与 pkgsrc 限集构建策略”（详 final-rev/batches/ftitle-V41-c11-b001.md）	—	按可证事实拟题：CSRG 及时发行跟进与 pkgsrc 限集构建策略	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.11.5.1	题文不合	thesis：代际影响沿架构与工具两条线索。	正文为 4.4BSD Lite 整合与 ATF，架构线未述；题面按可证事实拟为“4.4BSD Lite 的整合与 ATF 测试套件工具”（详 final-rev/batches/ftitle-V41-c11-b001.md）	—	按可证事实拟题：4.4BSD Lite 的整合与 ATF 测试套件工具	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.11.5.2	题文不合	thesis：平台跨代承继以代码复用为条件。	正文为 NetBSD 与 xen 扩展与 evbarm 单内核，代码复用条件未见；题面按可证事实拟为“NetBSD/xen 移植作为 i386 与 amd64 的附加扩展”（详 final-rev/batches/ftitle-V41-c11-b001.md）	—	按可证事实拟题：NetBSD/xen 移植作为 i386 与 amd64 的附加扩展	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.11.5.4	题文不合	thesis：连续性由接口稳定维持。	正文为 4.4BSD 套接字 ISO 扩展与 KNF，连续性未直接述；题面按可证事实拟为“4.4BSD 套接字接口与 KNF 风格指南的沿革”（详 final-rev/batches/ftitle-V41-c11-b001.md）	—	按可证事实拟题：4.4BSD 套接字接口与 KNF 风格指南的沿革	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.11.6.1	题文不合	thesis：发行版本构成技术分期刻度。	正文为发行日期片段，技术分期无正文支撑；题面按可证事实拟为“NetBSD 早期与后期版本发行日期序列”（详 final-rev/batches/ftitle-V41-c11-b001.md）	—	按可证事实拟题：NetBSD 早期与后期版本发行日期序列	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.11.6.2	题文不合	thesis：节点选取以功能转折为准。	正文只有 8.0 亮点清单，节点选取以功能转折为准未证；题面按可证事实拟为“NetBSD 8.0 发行亮点：USB 栈重构与内核混音器”（详 final-rev/batches/ftitle-V41-c11-b001.md）	—	按可证事实拟题：NetBSD 8.0 发行亮点：USB 栈重构与内核混音器	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.11.6.3	题文不合	thesis：年表供刻度，叙事由各章承担。	正文为发行日期片段，叙事分章无正文支撑；题面按可证事实拟为“NetBSD 发行年表：1.6 版至 4.0 版与 7.1 版至 9.0 版”（详 final-rev/batches/ftitle-V41-c11-b001.md）	—	按可证事实拟题：NetBSD 发行年表：1.6 版至 4.0 版与 7.1 版至 9.0 版	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.11.6.4	题文不合	thesis：发行节奏随工程能力变化。	正文为发行日期片段，工程能力无正文支撑；题面按可证事实拟为“NetBSD 发行日期疏密变化：6.x 至 7.0.1 密集段与 9.1 至 11.0 稀疏段”（详 final-rev/batches/ftitle-V41-c11-b001.md）	—	按可证事实拟题：NetBSD 发行日期疏密变化：6.x 至 7.0.1 密集段与 9.1 至 11.0 稀疏段	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.11.6.5	题文不合	thesis：时间线须按技术线而非年序阅读。	正文为发行日期片段，按技术线读无正文支撑；题面按可证事实拟为“UNIX 系统家族树与 NetBSD 年序的并置”（详 final-rev/batches/ftitle-V41-c11-b001.md）	—	按可证事实拟题：UNIX 系统家族树与 NetBSD 年序的并置	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.12.2.2	题文不合	thesis：新平台引入经邮件列表讨论与评审。	旧题新平台引入与正文 new features 讨论与评审不合；题面按可证事实拟为“新特性引入前的邮件列表讨论与评审”（详 final-rev/batches/ftitle-V41-c12-b001.md）	—	按可证事实拟题：新特性引入前的邮件列表讨论与评审	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.12.2.3	题文不合	thesis：配置变更须评审以保兼容。	thesis 配置变更须评审保兼容，正文只引 autoconf(9) 定义；题面按可证事实拟为“autoconf 引导时的设备匹配与 config(1) 配置表生成”（详 final-rev/batches/ftitle-V41-c12-b001.md）	—	按可证事实拟题：autoconf 引导时的设备匹配与 config(1) 配置表生成	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.12.3.3	跨节重复	thesis：规范由评审与提交纪律执行。	多节共用提交指南同一批段落，跨节引文重复；题面按可证事实拟为“提交资格：熟悉度、评审与赞助人确认”（详 final-rev/batches/ftitle-V41-c12-b001.md）	—	按可证事实拟题：提交资格：熟悉度、评审与赞助人确认	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.12.3.4	题文不合	thesis：规范降低移植时的阅读成本。	thesis 规范降低移植阅读成本，正文讲提交原子性与提交日志理由；题面按可证事实拟为“提交的单一性与提交日志的理由书写”（详 final-rev/batches/ftitle-V41-c12-b001.md）	—	按可证事实拟题：提交的单一性与提交日志的理由书写	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.12.4.3	题文不合	thesis：覆盖随子系统改造推进。	thesis 覆盖随子系统改造推进，正文只讲限定子系统测试与 root 最大覆盖；题面按可证事实拟为“子系统限定测试与 root 最大覆盖”（详 final-rev/batches/ftitle-V41-c12-b001.md）	—	按可证事实拟题：子系统限定测试与 root 最大覆盖	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.12.5.1	题文不合	thesis：文书含公告、安装说明与镜像说明。	thesis 文书含公告与安装说明，正文只有 release(7) 目录与 iso-image 目标；题面按可证事实拟为“make release 结束时的 release(7) 布局与镜像目标”（详 final-rev/batches/ftitle-V41-c12-b001.md）	—	按可证事实拟题：make release 结束时的 release(7) 布局与镜像目标	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.12.5.2	题文不合	thesis：镜像由构建产物打包生成。	旧题安装镜像与正文 live-image 可引导镜像及 release 前提不符；题面按可证事实拟为“live-image 目标的可引导镜像与发行件前提”（详 final-rev/batches/ftitle-V41-c12-b001.md）	—	按可证事实拟题：live-image 目标的可引导镜像与发行件前提	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.12.5.3	题文不合	thesis：说明以变更清单为准绳。	旧题编写准绳与正文 NetBSD 8.0 公告亮点清单不符；题面按可证事实拟为“NetBSD 8.0 发行公告的亮点清单与条目”（详 final-rev/batches/ftitle-V41-c12-b001.md）	—	按可证事实拟题：NetBSD 8.0 发行公告的亮点清单与条目	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.12.5.4	拼合命题	thesis：交接以清单与责任人为准。	交接单系拼合 build.sh 目标与 PR 致谢两段；题面按可证事实拟为“内核发布目标清单与 PR 致谢要求”（详 final-rev/batches/ftitle-V41-c12-b001.md）	—	按可证事实拟题：内核发布目标清单与 PR 致谢要求	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.12.6.1	题文不合	thesis：批量构建由调度器分配构建机。	thesis 调度器分配构建机，正文只列 pbulk 与 bob 及节点形态；题面按可证事实拟为“pbulk 分布式构建的 chroot 与 SSH 远程节点”（详 final-rev/batches/ftitle-V41-c12-b001.md）	—	按可证事实拟题：pbulk 分布式构建的 chroot 与 SSH 远程节点	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.12.6.2	题文不合	thesis：矩阵按平台与架构组合。	thesis 平台架构组合，正文是非默认批量构建与出错记录字段；题面按可证事实拟为“非默认批量构建与报错记录字段”（详 final-rev/batches/ftitle-V41-c12-b001.md）	—	按可证事实拟题：非默认批量构建与报错记录字段	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.12.6.3	题文不合	thesis：中断按日志分类转交维护者。	thesis 按日志分类转交维护者，正文只有 bob log 与报上游；题面按可证事实拟为“bob 构建出错后的日志、重建与上游报告”（详 final-rev/batches/ftitle-V41-c12-b001.md）	—	按可证事实拟题：bob 构建出错后的日志、重建与上游报告	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.12.6.4	题文不合	thesis：资源配给决定构建频度。	thesis 资源配给决定构建频度，正文只有磁盘属性与配额；题面按可证事实拟为“批量构建的磁盘属性与六项配额”（详 final-rev/batches/ftitle-V41-c12-b001.md）	—	按可证事实拟题：批量构建的磁盘属性与六项配额	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.12.7.1	跨节重复	thesis：man 页随代码改动同步更新。	多节共用提交指南同一批段落（groff 排版验证等）；题面按可证事实拟为“man 页的一致性守则”（详 final-rev/batches/ftitle-V41-c12-b001.md）	—	按可证事实拟题：man 页的一致性守则	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.12.7.2	题文不合	thesis：文档按角色与任务组织。	开发者文档实为面向 Unix 迁移读者的 NetBSD Guide，旧题章法空泛；题面按可证事实拟为“NetBSD Guide 的读者定位与投稿渠道”（详 final-rev/batches/ftitle-V41-c12-b001.md）	—	按可证事实拟题：NetBSD Guide 的读者定位与投稿渠道	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.12.7.3	跨节重复	thesis：同步以提交纪律保证。	多节共用提交指南同一批段落（PR 署名为等）；题面按可证事实拟为“man 页排版验证与提交日志理由”（详 final-rev/batches/ftitle-V41-c12-b001.md）	—	按可证事实拟题：man 页排版验证与提交日志理由	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.12.8.1	题文不合	thesis：互移以代码同源与许可相容为前提。	旧题补丁互移与正文外来代码来源与许可复核不合；题面按可证事实拟为“外来代码的来源限制与许可复核”（详 final-rev/batches/ftitle-V41-c12-b001.md）	—	按可证事实拟题：外来代码的来源限制与许可复核	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.12.8.2	题文不合	thesis：回馈经问题报告与提交说明。	上游回馈实为 PR 署名与提交日志理由；题面按可证事实拟为“来自 PR 的代码署名与提交日志理由”（详 final-rev/batches/ftitle-V41-c12-b001.md）	—	按可证事实拟题：来自 PR 的代码署名与提交日志理由	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.12.8.3	题文不合	thesis：许可约束决定能否并入。	旧题流动中的许可闸门与正文 LLM 生成码受污染推定不合；题面按可证事实拟为“外来代码许可复核与模型生成码推定”（详 final-rev/batches/ftitle-V41-c12-b001.md）	—	按可证事实拟题：外来代码许可复核与模型生成码推定	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.12.8.4	跨节重复	thesis：惯例以礼节与署名维系。	多节共用提交指南同一批段落（不回退提交等）；题面按可证事实拟为“不回退他人提交与 PR 恰当署名”（详 final-rev/batches/ftitle-V41-c12-b001.md）	—	按可证事实拟题：不回退他人提交与 PR 恰当署名	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.12.9.3	题文不合	thesis：判准为通用性与可维护性。	thesis 判准通用性与可维护性，正文是 extern 声明位置与头文件包含规则；题面按可证事实拟为“extern 声明的位置与头文件包含节制”（详 final-rev/batches/ftitle-V41-c12-b001.md）	—	按可证事实拟题：extern 声明的位置与头文件包含节制	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.12.9.4	题文不合	thesis：美学主张须落到工程约束。	美学主张与工程折冲实为 indent(1) 配置档非权威定位与 80 字符折行；题面按可证事实拟为“indent(1) 配置档的定位与 80 字符折行”（详 final-rev/batches/ftitle-V41-c12-b001.md）	—	按可证事实拟题：indent(1) 配置档的定位与 80 字符折行	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.13.1.1	一例支撑	thesis：运行时按语言惯例打包。	两例均为 Perl，语言运行时的复数命题仅 Perl 一例支撑；题面按可证事实拟为“Perl 运行时与模块的更新次序及 CPAN 依赖链”（详 final-rev/batches/ftitle-V41-c13-b001.md）	—	按可证事实拟题：Perl 运行时与模块的更新次序及 CPAN 依赖链	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.13.1.3	要点未入正文	thesis：生态维护按语言分派维护者。	要点块 Ben Colver 退信未见于正文；题面按可证事实拟为“包维护者的请辞与接管：py-gdmodule 与 svgalib”（详 final-rev/batches/ftitle-V41-c13-b001.md）	—	按可证事实拟题：包维护者的请辞与接管：py-gdmodule 与 svgalib	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.13.1.4	自限概括	thesis：各语言打包规范有别。	正文自承未逐一比较各语言框架文件，仅 Python 与 Ruby 两宏为例；题面按可证事实拟为“Python 的版本接受宏与 Ruby 默认版本宏及取值差异”（详 final-rev/batches/ftitle-V41-c13-b001.md）	—	按可证事实拟题：Python 的版本接受宏与 Ruby 默认版本宏及取值差异	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.13.1.5	一面缺证	thesis：边界受上游许可与平台支持限制。	thesis 平台支持限制无据，正文自承两例皆属许可一面；题面按可证事实拟为“字体打包的衍生判定与 pkgsrc/licenses 许可登记”（详 final-rev/batches/ftitle-V41-c13-b001.md）	—	按可证事实拟题：字体打包的衍生判定与 pkgsrc/licenses 许可登记	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.13.2.1	正文过薄	thesis：编译器移植先解决后端与运行时。	正文过薄仅一条 2000 年 11 月 23 日 Jonathan Stone 自述，编译器先解后端无据；题面按可证事实拟为“ECOFF 的存废：mips 共享库标准与 pmax 清除”（详 final-rev/batches/ftitle-V41-c13-b001.md）	—	按可证事实拟题：ECOFF 的存废：mips 共享库标准与 pmax 清除	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.13.2.2	间接推论	thesis：工具链按平台分发并预构建。	thesis 预构建由 build.sh 首次调用间接推出；Heinz 质疑一节未展开；题面按可证事实拟为“nbmake 包装器与 m68k 端口的新工具链切换”（详 final-rev/batches/ftitle-V41-c13-b001.md）	—	按可证事实拟题：nbmake 包装器与 m68k 端口的新工具链切换	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.13.3.1	张力	thesis：脚本语言以基本系统提供常用解释器。	thesis 肯定表述与正文 Neither argument is good 存在张力；题面按可证事实拟为“python 解释器：/usr/bin/env 与基本系统同配置之争”（详 final-rev/batches/ftitle-V41-c13-b001.md）	—	按可证事实拟题：python 解释器：/usr/bin/env 与基本系统同配置之争	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.13.3.4	一面缺证	thesis：取舍在体积与依赖间平衡。	thesis 体积与依赖平衡，体积一面缺直接引文；题面按可证事实拟为“PHP 扩展拆分与 Perl 模块 TeX 依赖链的精简”（详 final-rev/batches/ftitle-V41-c13-b001.md）	—	按可证事实拟题：PHP 扩展拆分与 Perl 模块 TeX 依赖链的精简	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.4.1.1	正文过薄	thesis：单处理器模型假定独占硬件，前提塑造内核结构。	正文仅 2 条官方文档要点块，无展开散文；题面按可证事实拟为“单处理器内核的独占假设与全局锁保护”（详 final-rev/batches/ftitle-V41-c4-b001.md）	—	按可证事实拟题：单处理器内核的独占假设与全局锁保护	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.4.1.2	正文过薄	thesis：早期内核以粗粒度锁维持一致，安排简单而扩展性差。	正文仅 2 条官方文档要点块，无展开散文；题面按可证事实拟为“1.5 的通用内核锁与 kernel_lock 的 MT 安全标记”（详 final-rev/batches/ftitle-V41-c4-b001.md）	—	按可证事实拟题：1.5 的通用内核锁与 kernel_lock 的 MT 安全标记	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.4.1.3	正文过薄	thesis：临界区以中断屏蔽实现，约定决定并发安全边界。	正文仅 2 条官方文档要点块，无展开散文；题面按可证事实拟为“中断屏蔽划定的临界区”（详 final-rev/batches/ftitle-V41-c4-b001.md）	—	按可证事实拟题：中断屏蔽划定的临界区	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.4.1.4	正文过薄／题文不合	thesis：多处理器需求先见于服务器与工作站市场。	正文仅 2 条要点块，thesis 的需求先见于服务器与工作站市场无对应展开；题面按可证事实拟为“1.5 的通用内核锁准备与 2.0 的 SMP 部分兑现”（详 final-rev/batches/ftitle-V41-c4-b001.md）	—	按可证事实拟题：1.5 的通用内核锁准备与 2.0 的 SMP 部分兑现	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.4.1.5	正文过薄／题文不合	thesis：结构惯性使并发改造代价高昂。	正文仅 2 条要点块，thesis 的结构惯性使改造代价高昂无对应展开；题面按可证事实拟为“kernel_lock 的中断兜底与未做 MT 安全的标记”（详 final-rev/batches/ftitle-V41-c4-b001.md）	—	按可证事实拟题：kernel_lock 的中断兜底与未做 MT 安全的标记	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.4.2.1	年份不一	thesis：初期 SMP 以平台相关启动代码建立处理器间协作。	文献标 2000 年，补证称 2002-01-07 Drochner；正文另有大量重复补写；题面按可证事实拟为“初期 SMP 的平台相关启动协议：hatch、spin-up 与 AP 蹦床”（详 final-rev/batches/ftitle-V41-c4-b001.md）	—	按可证事实拟题：初期 SMP 的平台相关启动协议：hatch、spin-up 与 AP 蹦床	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.4.2.2	词形不一	thesis：处理器间中断承担唤醒与同步职责。	引文作 TLP IPI rendezvous failed，正文另处写 TLB shootdown；重复补写多；题面按可证事实拟为“处理器间中断的唤醒与同步”（详 final-rev/batches/ftitle-V41-c4-b001.md）	—	按可证事实拟题：处理器间中断的唤醒与同步	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.4.2.5	题文不合	thesis：核数增加后瓶颈显现，压力集中于共享数据结构。	thesis 称压力集中于共享数据结构，正文只言全局锁无法随多处理器扩展、内核实际只跑一颗处理器；题面按可证事实拟为“全局锁的扩展瓶颈与 5.0 的细粒度锁收益”（详 final-rev/batches/ftitle-V41-c4-b001.md）	—	按可证事实拟题：全局锁的扩展瓶颈与 5.0 的细粒度锁收益	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.4.3.4	题文不合	thesis：锁序在 2.0 定型，布局对应子系统边界。	thesis 称锁序在 2.0 定型且布局对应子系统边界，正文两条引用无 2.0 时点与子系统边界内容；题面按可证事实拟为“互斥锁与读写锁的一致获取顺序及死锁防范”（详 final-rev/batches/ftitle-V41-c4-b001.md）	—	按可证事实拟题：互斥锁与读写锁的一致获取顺序及死锁防范	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.4.3.5	引文错配	thesis：验收门槛以多平台启动与压力测试为准。	文献标 tpcalib 改动，正文引文未涉 tpcalib；重复补写多；题面按可证事实拟为“跨平台编译与六小时压测的验收标准”（详 final-rev/batches/ftitle-V41-c4-b001.md）	—	按可证事实拟题：跨平台编译与六小时压测的验收标准	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.4.4.1	题文不合	thesis：5.x 的并发重构覆盖调度、网络与存储三条线。	thesis 称三条线为调度、网络与存储，正文实际是虚拟内存、内存分配器与文件系统框架；题面按可证事实拟为“NetBSD 5.0 的虚拟内存、内存分配器与文件系统并发化”（详 final-rev/batches/ftitle-V41-c4-b001.md）	—	按可证事实拟题：NetBSD 5.0 的虚拟内存、内存分配器与文件系统并发化	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.4.4.4	重复补写	thesis：重构期回归增多，损耗由测试吸收。	正文大段重复补写；题面按可证事实拟为“inpcb 重构回归与 fpu.c 回滚的 ATF 测试”（详 final-rev/batches/ftitle-V41-c4-b001.md）	—	按可证事实拟题：inpcb 重构回归与 fpu.c 回滚的 ATF 测试	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.4.4.5	题文不合	thesis：遗留项集中在驱动与文件系统层。	thesis 称遗留项集中于驱动与文件系统层，正文讲网络栈全局锁；题面按可证事实拟为“网络栈的大锁遗留与 5.0 的下一轮资助目标”（详 final-rev/batches/ftitle-V41-c4-b001.md）	—	按可证事实拟题：网络栈的大锁遗留与 5.0 的下一轮资助目标	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.4.5.2	题文不合	thesis：驱动改造分批推进，批次按使用频度排序。	旧题按频度分批于正文无据；正文内容与 4.4.5 的大锁主题重叠；题面按可证事实拟为“未同步驱动的 kernel_lock 兜底与网络接口残留”（详 final-rev/batches/ftitle-V41-c4-b001.md）	—	按可证事实拟题：未同步驱动的 kernel_lock 兜底与网络接口残留	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.4.5.3	名实不合	thesis：开关按需启用，语义兼顾兼容与性能。	旧题 NET_MPSAFE 与正文 SYSCALL_MPSAFE 标志、netinet MPSAFE 两例不合；重复补写多；题面按可证事实拟为“SYSCALL_MPSAFE 的逐调用开关与参照 FreeBSD 的 netinet 改造”（详 final-rev/batches/ftitle-V41-c4-b001.md）	—	按可证事实拟题：SYSCALL_MPSAFE 的逐调用开关与参照 FreeBSD 的 netinet 改造	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.4.5.4	题文不合	thesis：验收以压力测试与锁序检查为准。	thesis 称压测与锁序检查，正文为 10.0 内核并发检查器与 LOCKDEBUG；题面按可证事实拟为“10.0 内核并发检查器与 LOCKDEBUG 运行时核验”（详 final-rev/batches/ftitle-V41-c4-b001.md）	—	按可证事实拟题：10.0 内核并发检查器与 LOCKDEBUG 运行时核验	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.4.5.5	题文不合	thesis：进度以源码树内待办清单公开。	thesis 称源码树待办清单，正文为项目页工作计划步骤清单；题面按可证事实拟为“SMP 网络改造计划的步骤清单与 5.0 资助方向”（详 final-rev/batches/ftitle-V41-c4-b001.md）	—	按可证事实拟题：SMP 网络改造计划的步骤清单与 5.0 资助方向	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.4.6.2	正文过薄	thesis：性能回归以基准测试监测，装置防止倒退。	正文仅 2 条 2003 年基准要点块，thesis 所称回归监测装置无展开；题面按可证事实拟为“BSD 扩展性基准测试的 2003 年重跑请求与评述”（详 final-rev/batches/ftitle-V41-c4-b001.md）	—	按可证事实拟题：BSD 扩展性基准测试的 2003 年重跑请求与评述	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.4.6.3	重复补写	thesis：内核选项随版本演化，步调影响用户配置负担。	正文为 2005、2021 两则选项极性回复，重复补写多；题面按可证事实拟为“内核选项的极性反转与 64 位原子平台默认值”（详 final-rev/batches/ftitle-V41-c4-b001.md）	—	按可证事实拟题：内核选项的极性反转与 64 位原子平台默认值	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.4.6.4	题文不合	thesis：测试组合按平台与核数编排。	正文仅 10.0 测试用例数与 9.0 CPU 上限标注，thesis 所称测试组合编排无据；题面按可证事实拟为“10.0 的两千余测试用例与 9.0 的 CPU 上限标注”（详 final-rev/batches/ftitle-V41-c4-b001.md）	—	按可证事实拟题：10.0 的两千余测试用例与 9.0 的 CPU 上限标注	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.4.6.5	正文未展开	thesis：长期维护成本随平台数量上升。	补证另提 2005-12-17 spl 层级次序不一致，正文未展开；题面按可证事实拟为“平台数量与长期维护成本的递增关系”（详 final-rev/batches/ftitle-V41-c4-b001.md）	—	按可证事实拟题：平台数量与长期维护成本的递增关系	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.4.7.1	题文不合	thesis：调度器在多核下须权衡公平与缓存局部性。	thesis 称公平与缓存局部性，正文为快慢核混合负载分摊与 5.0 默认调度器重写；题面按可证事实拟为“调度器的快慢核负载分摊与 5.0 重构”（详 final-rev/batches/ftitle-V41-c4-b001.md）	—	按可证事实拟题：调度器的快慢核负载分摊与 5.0 重构	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.4.7.2	题文不合	thesis：度量以吞吐与延迟双指标并行。	thesis 称吞吐与延迟双指标，正文无延迟；题面按可证事实拟为“lockstat 的锁事件统计与 aarch64 吞吐改善”（详 final-rev/batches/ftitle-V41-c4-b001.md）	—	按可证事实拟题：lockstat 的锁事件统计与 aarch64 吞吐改善	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.4.7.3	题文不合	thesis：锁竞争定位依赖计数器与采样。	thesis 称计数器与采样，正文仅 lockstat 与 10.0 并发检查器；题面按可证事实拟为“lockstat 的锁事件汇总与 10.0 并发检查器”（详 final-rev/batches/ftitle-V41-c4-b001.md）	—	按可证事实拟题：lockstat 的锁事件汇总与 10.0 并发检查器	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V41.4.7.5	重复补写	thesis：优化止于可测边界，越界改动风险高。	正文重复补写多，补证另提 2005 年 splx 优化与 KERN_CP_TIME 归一未在正文展开；题面按可证事实拟为“测量条件与优化余地：UP 内核锁基准及 I/O 合并”（详 final-rev/batches/ftitle-V41-c4-b001.md）	—	按可证事实拟题：测量条件与优化余地：UP 内核锁基准及 I/O 合并	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.1.1.1	正文过薄	thesis 称 NetBSD 四人创始	正文仅 2 条 claim（NetBSD 官史四人名单、1994-11-08 1.0 公告 SPARCstation），无独立论述段	—	题面按两条 claim 拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.1.1.2	题文不完全对应	thesis 称 SPARC 移植	正文仅 2 条 claim；Cranor 一条含 MVME-147（非 SPARC）移植 CPU，与题面 SPARC 移植不完全对应；捐赠者匿名	—	题面按两条 claim 拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.1.1.3	thesis 衔接	题面 1995 年重演为分叉	正文仅 2 条 claim；claim 记 1993 年立项与 1994-12-20 请退，1995 年重演需靠 thesis 衔接	—	题面按两条 claim 拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.1.2.1	正文过薄	thesis 称早期列表	正文仅 2 条 claim，无独立论述段	—	题面按两条 claim 拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.1.2.2	正文过薄	thesis 称早期列表	正文仅 2 条 claim，无独立论述段	—	题面按两条 claim 拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.1.2.3	thesis 无据	thesis 称分叉日期并存 1995 年 4 月与 1996 年 5 月两说	正文 claim 只给 de Raadt 官方 1995-10-18 与另一说来源其不知，Run BSD 记 1.2 版 1996-07，thesis 两说无正文支撑	—	题面按官方日期拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.1.2.4	正文过薄	thesis 称早期列表	正文仅 2 条 claim，无独立论述段	—	题面按两条 claim 拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.1.3.1	正文过薄	thesis 称列表不设审稿	正文仅 2 条 claim（列表页不设审稿、Hansteen 记 tech@ 公开讨论），无决断实例	—	题面按正文降级改拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.1.3.2	正文过薄	thesis 称公开讨论	正文仅 2 条 claim	—	题面按两条 claim 拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.1.3.3	正文过薄	thesis 称公开讨论	正文仅 2 条 claim	—	题面按两条 claim 拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.1.3.4	错置／泛集 claim	thesis 称安全优先写成永不停歇的审计	正文 12 条 claim 全为 2007 年列表帖（securelevel、Kerberos 4、PHP、systrace、aperture、认证、反 blob 等）	—	题面按正文降级改拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.1.3.5	正文过薄	thesis 称公开讨论	正文仅 2 条 claim	—	题面按两条 claim 拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.1.4.1	错置块	thesis 称 DARPA 2003 撤资	正文 claims 与 DARPA 撤资无关（Lerner 与 Tirole 2000 IDC 数据及 bind、LiveCD、qmail、syslogd 等列表问答）	—	题面按正文降级	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.1.4.2	著录重复	thesis 称 InfoWorld／Wired 报道	正文 3 条均引同一 claim CL-RM-502606（InfoWorld／Wired 2003-04-24）	—	题面按该报道拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.1.4.3	错置块	thesis 称完全披露立场	正文 claims 与完全披露立场无关（Adaptec 1210SA、MROUTING、ntfs、raidctl、xdm 等使用问答）	—	题面按正文降级	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.1.4.4	正文过薄	thesis 称版权政策	正文仅 1 条 claim（OpenBSD 版权政策页）	—	题面按该条拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.1.4.5	题文不合	thesis 称热爱与指摘之间摆动	正文为 2010-12-14 起 de Raadt 后门指控、Scott Lowe 自辩至 2011-01-03 的跨年线程（另夹 1 条指纹分流 Windows 流量无关 claim）	—	题面按跨年线程改拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.1.5.1	正文为空	thesis 称分期界标 1995／2003／2011	正文为空，仅 frontmatter＋H1（403 字节），分期界标只能据 thesis	—	题面按 thesis 拟并注明正文过薄	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.1.5.2	正文过薄	thesis 称分期	正文仅 2 条 claim	—	题面按两条 claim 拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.1.5.3	thesis 无据	thesis 列审计持续性、发布准时与代码可读三项	正文仅见前两项（security.html、2009 release engineering 讲稿），代码可读无 claim	—	题面按两项拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.1.5.4	正文过薄	thesis 称分期	正文仅 2 条 claim	—	题面按两条 claim 拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.1.5.5	正文为空	thesis 称只评决策后果、不评人格	正文为空，仅 frontmatter＋H1，该判无正文支撑	—	题面按 thesis 拟并注明正文过薄	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.1.6.1	题文不全	旧题漏 art（Accoom 网卡）	正文 2 条同引 CL-RM-502321，另含 urio 驱动	—	题面补 art 与 urio	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.1.6.2	thesis 无据	thesis 称协议淘汰先于代码删除	正文仅 1 条 claim，代码删除未见正文	—	题面按该条拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.1.6.3	正文过薄	thesis 称协议淘汰	正文 2 条 claim	—	题面按两条 claim 拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.1.6.4	thesis 无据	thesis 称守护进程改用 fork+exec	正文仅 1 条 claim（pledge(2) 453／707），该改用未见 claim	—	题面按该条拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.1.6.5	正文过薄	thesis 称协议淘汰	正文仅 1 条 claim	—	题面按该条拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.1.7.1	著录重复	thesis 称国际开发者	正文 2 条同引 CL-RM-501666	—	题面按该条拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.1.7.2	正文过薄	thesis 称国际开发者	正文仅 1 条 claim	—	题面按该条拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.1.7.3	thesis 无据	thesis／旧题称名单与地图	正文 claim 仅记全球来源、自费参会、h2k26 届 15 名，无名单／地图依据	—	题面按该 claim 改拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.1.7.4	正文过薄	thesis 称国际开发者	正文仅 1 条 claim	—	题面按该条拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.3.1.4	错置块	thesis 称商业产品大量采用 OpenSSH 却少有企业资助	正文 12 则 ROW_MINE 块全为 unix.bsd.openbsd.misc 邮件列表条目（ISAKMP VPN 黑屏、BIND 8 与 9、BIOS 时钟、ports-current、IPF 争议、pkg_update、DECstation egcs 等）	—	题面按正文改拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.3.2.4	错置块	thesis 称 sudo 自 1994 年起同一人维护	正文 12 则邮件条目（systrace、mrouted、Dell PowerEdge、ntpd 端口、route 度量、Fvwm 补丁、g++ pthread、MAC、vi.recover、许可证论战）	—	题面按正文改拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.3.4.1	错置块	thesis 称 3.6 起自带 ntpd 的动机	正文 12 则邮件条目（Linux 迁移、mrouted、sd1 安装、SSE2、ksh、根分区超 8 GB、rarpd/tftpd、Win2K 磁盘、base30.tgz、fsck、GPL 争论）	—	题面按正文改拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.3.4.3	thesis 无据	thesis 称 OpenNTPD 被其他分支采用，扩大外部读者	正文实记 2015 年 Brent Cook 的 OpenNTPD-portable 构建树重建、github 公开与多平台 adjtime 测试（OpenBSD 每秒 5000 微秒、Linux 500 微秒、Solaris 不收敛）	—	题面按正文改拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.3.2.5	旧题过强	旧题称替换惯例	正文仅 3 条来自 Miller 与 de Raadt 1999 年 FREENIX 论文（strncpy 与 strncat 滥用普遍、计划逐处替换、旧代码仍大量存在）；thesis 的留下记录无据	—	题面改拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.3.5.1	旧题与正文冲突	旧题称署名惯例	正文自陈署名以提交记录为准只得一半支撑（只有 CamBus 2016 年 g2k16 凭提交权以 CVS 记录署名的当事人叙述），并明言署名是否成文仍属存疑	—	题面改拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.3.5.3	材料内部不一致	thesis 称代号署名	正文自记 c2k10、j2k10、p2k10 三代号前后两段分别署 Ty Semaka 与 Damon Mlekuz；两段名单合计 35 条目位、去重 32 代号，正文未裁定	—	题面按可证事实拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.3.5.4	口径不齐	thesis 只提早期聚会 18 人	正文另记 c99 为 10 名开发者（1999 年首次）、c2k2 为 42 名、2024 年条目 17 developers and an itinerant cat 等	—	题面按可证事实拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.3.1.5	正文为空	thesis 称 strlcpy 等	正文为空（仅 H1）	—	题面按 thesis 拟并注明待补填	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.3.2.1	正文为空	thesis 称 1996 年 sudo 已随树分发	正文为空（status: closed、resolution_reason: unresolvable）；本节溯源注写外部核 OpenBSD innovations（strlcpy，1998），未见 1996 年依据	—	题面按 thesis 拟并注明待补填	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.3.5.2	正文为空	thesis 称	正文为空（仅 H1；closed）	—	题面按 thesis 拟并注明待补填	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.3.5.5	正文过薄／证据重复	thesis 称	正文仅 2 条 claim；另 3.2.2、3.2.3、3.5.5 三节均引用 strlcpy(3) 手册页 AUTHORS 栏（CL-RM-501453／502501／502555），3.3.2 与 3.4.5 同引 ospfd 由 Norby 与 Jeker 2001-01-28 导入（CL-RM-502148／502393）	—	题面按两条 claim 拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.4.1.3	错置块	thesis 称基金会与项目的主体区分	正文为 list44 unix.bsd.openbsd.misc 的 chpass 时间戳、login_passwd、RAIDframe 等问答考据	—	题面按正文改拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.4.1.4	thesis 过断	thesis 称拨款按次结算	正文自认仅为条目格式推论、非会计事实	—	题面按逐次署名拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.4.2.1	错置块	thesis 称早期自筹的经费来源	正文为 pppoe、NTFS、GRUB 引导链、BSD 许可证等 misc 问答考据	—	题面按正文改拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.4.2.2	正文过薄	thesis 称 1997—2011 年按年名单分层	正文仅 2000-03-10 Steve Murphree 一条硬件征集贴	—	题面按该贴拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.4.2.3	旧题无据	旧题称记账方式	正文为 want.html、Alteon 卡购置、机器寄送三块，无记账证据	—	题面按三块改拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.4.3.2	thesis 判读	thesis 称场地支持	正文自认 support 不专指场地	—	题面按 support 署名格式改题	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.4.3.3	thesis 无据	thesis 称稳定网络与长期志愿者	正文仅 Markus Hall 会衫署名跨年重复，Pedro Almeida 仅见一次	—	题面按可证事实拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.4.3.4	thesis 无据	thesis 称早期构成变化	正文仅引 2025—2026 年六场条目，早期 DARPA／NLnet 仅为转述	—	题面按六场条目拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.4.4.2	口径不符	thesis 称十余人到六十余人	与正文 2023—2025 年九场 4—28 人不合，正文自认 62 人出自他段	—	题面按九场人数拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.4.4.3	旧题无据	旧题称名单与参会记录的重合	正文仅三块（首届卡尔加里、邀请制、h2k26 15 名开发者）	—	题面按三块改拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.4.4.4	thesis 过宽	thesis 称产出以协议栈为主	正文指出类型词只是议题标签，仅首届有直接产出记载	—	题面按该记载拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.4.4.5	错置块	thesis 称非开发者参与位置	正文为 PPPoE、Adaptec 1542 恐慌、AT&T 诉讼等 misc 问答考据	—	题面按正文改拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.5.1.4	错置块	thesis 称文献留存的分布不均	正文为漏洞披露、UFS 快照、RAID5、mtree 等 misc 问答考据	—	题面按正文改拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.5.2.2	旧题对象不合	旧题称二进制对象的取舍	正文只记 NDA 要求与不签 NDA、开放驱动，未及二进制对象	—	题面改拟 NDA 与开放驱动	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.5.3.3	正文为空	thesis 称	正文仅 H1 无块	—	题面按 thesis 拟并注明待补填	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.5.4.1	正文为空	thesis 称	正文仅 H1 无块	—	题面按 thesis 拟并注明待补填	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.5.4.2	正文为空	thesis 称	正文仅 H1 无块	—	题面按 thesis 拟并注明待补填	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.5.4.3	正文为空	thesis 称	正文仅 H1 无块	—	题面按 thesis 拟并注明待补填	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V46.5.4.4	正文为空	thesis 称	正文仅 H1 无块	—	题面按 thesis 拟并注明待补填	请责任组修订 thesis 或补块；本线按新正文 sha 复核
