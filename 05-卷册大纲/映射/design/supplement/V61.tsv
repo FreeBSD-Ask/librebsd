@@ -287,3 +287,4 @@ V61.5.10.5	corpus_gap	2290	CL-RM-508148	official_doc	primary	D2	w2g5-t307-b067	s
 V61.5.9.1	corpus_gap	12830	CL-RM-508153	official_doc	primary	D2	w2g5-t307-b068	supplemented	T307 重取源：Wikipedia 引文换为 OpenBSD 安全页（ref12830）＋NetBSD 安全页（ref11102）
 V61.5.9.2	corpus_gap	12830	CL-RM-508155	official_doc	primary	D2	w2g5-t307-b069	supplemented	T307 重取源：Wikipedia 引文换为 OpenBSD 安全页（ref12830）＋OpenBSD 3.3 发行说明（ref11173）＋NetBSD 安全页（ref11102）
 V61.5.9.3	corpus_gap	11917	CL-RM-508168	official_doc	primary	D2	w2g5-t307-b070	supplemented	T307 重取源：Wikipedia 引文换为 OpenBSD FAQ 安装指南（ref11917）＋OpenBSD 安全页（ref12830）
+V61.5.9.4	corpus_gap	4239	CL-RM-508171	official_doc	primary	D2	w2g5-t307-b071	supplemented	T307 重取源：Wikipedia 引文换为 pledge(2) 手册页（ref4239）＋capsicum(4)（ref10514）＋OpenBSD 安全页（ref12830）
