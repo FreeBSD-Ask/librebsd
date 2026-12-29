@@ -34,11 +34,11 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 41	1	1.7	1.7.3	按平台成熟度编排的发行组合名录	skeleton	
 41	1	1.7	1.7.4	移植者邮件协作与合并节奏	skeleton	
 41	1	1.7	1.7.5	发行间隔期的驱动归并与共享进度	skeleton	
-41	2	2.1	2.1.1	作为早期发行主力平台的 i386	skeleton	
-41	2	2.1	2.1.2	自 4.3BSD 继承驱动的 68k 工作站	skeleton	
-41	2	2.1	2.1.3	VAX 地址空间限制下的内存管理适配	skeleton	
-41	2	2.1	2.1.4	sun4 系列移植与总线、MMU 差异	skeleton	
-41	2	2.1	2.1.5	按维护者熟悉度分派的四平台并行	skeleton	
+41	2	2.1	2.1.1	作为早期发行主力平台的 i386	filled	
+41	2	2.1	2.1.2	自 4.3BSD 继承驱动的 68k 工作站	filled	
+41	2	2.1	2.1.3	VAX 地址空间限制下的内存管理适配	filled	
+41	2	2.1	2.1.4	sun4 系列移植与总线、MMU 差异	filled	
+41	2	2.1	2.1.5	按维护者熟悉度分派的四平台并行	filled	
 41	2	2.2	2.2.1	PowerPC 移植逐项可溯的既有驱动与工具链	skeleton	
 41	2	2.2	2.2.2	MIPS 支持缘何转向评估板？	skeleton	
 41	2	2.2	2.2.3	嵌入式移植的板级资源裁剪	skeleton	
