@@ -170,10 +170,10 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 49	6	6.1	6.1.4	网络性能的调优记录	filled	
 49	6	6.1	6.1.5	继承栈的长期维护策略	filled	
 49	6	6.2	6.2.1	驱动来源与移植路径	filled	
-49	6	6.2	6.2.2	内核 API 分叉的适配成本	skeleton	
-49	6	6.2	6.2.3	gtaskqueue 的引入用途	skeleton	
+49	6	6.2	6.2.2	内核 API 分叉的适配成本	filled	
+49	6	6.2	6.2.3	gtaskqueue 的引入用途	filled	
 49	6	6.2	6.2.4	无线与 USB 网络驱动同步	filled	
-49	6	6.2	6.2.5	驱动体系的版本滞后	skeleton	
+49	6	6.2	6.2.5	驱动体系的版本滞后	filled	
 49	6	6.3	6.3.1	存储控制器驱动的覆盖面	filled	
 49	6	6.3	6.3.2	SCSI 与 RAID 适配现状	skeleton	
 49	6	6.3	6.3.3	存储栈与 HAMMER 的配合	filled	
