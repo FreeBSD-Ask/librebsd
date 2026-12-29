@@ -104,8 +104,8 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 41	4	4.1	4.1.3	中断屏蔽划定的临界区	filled	
 41	4	4.1	4.1.4	SMP 在 1.5 规划中立项	filled	
 41	4	4.1	4.1.5	粗锁惯性拖住多核改造	filled	
-41	4	4.2	4.2.1	初期 SMP 由平台启动代码拉起	skeleton	
-41	4	4.2	4.2.2	处理器间中断的唤醒与同步	skeleton	
+41	4	4.2	4.2.1	初期 SMP 由平台启动代码拉起	filled	
+41	4	4.2	4.2.2	处理器间中断的唤醒与同步	filled	
 41	4	4.2	4.2.3	按子系统切锁仍不够细	filled	
 41	4	4.2	4.2.4	初期 SMP 的四个平台名单	filled	
 41	4	4.2	4.2.5	核数一升共享结构即瓶颈	filled	
@@ -121,7 +121,7 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 41	4	4.4	4.4.5	网络栈还剩一把大锁	filled	
 41	4	4.5	4.5.1	VFS 把文件系统操作推向多核并行	filled	
 41	4	4.5	4.5.2	驱动改造按频度分批	filled	
-41	4	4.5	4.5.3	NET_MPSAFE 按接口逐项开关	skeleton	
+41	4	4.5	4.5.3	NET_MPSAFE 按接口逐项开关	filled	
 41	4	4.5	4.5.4	MP-safe 验收看压测与锁序	filled	
 41	4	4.5	4.5.5	改造进度是一份源码树清单	filled	
 41	4	4.6	4.6.1	多核维护按子系统分片包干	skeleton	
