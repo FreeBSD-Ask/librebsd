@@ -124,16 +124,16 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 41	4	4.5	4.5.3	NET_MPSAFE 按接口逐项开关	filled	
 41	4	4.5	4.5.4	MP-safe 验收看压测与锁序	filled	
 41	4	4.5	4.5.5	改造进度是一份源码树清单	filled	
-41	4	4.6	4.6.1	多核维护按子系统分片包干	skeleton	
+41	4	4.6	4.6.1	多核维护按子系统分片包干	filled	
 41	4	4.6	4.6.2	性能回归由基准测试盯住	filled	
-41	4	4.6	4.6.3	内核选项的增删节奏	skeleton	
+41	4	4.6	4.6.3	内核选项的增删节奏	filled	
 41	4	4.6	4.6.4	多核测试组合按平台与核数分档编排	filled	
-41	4	4.6	4.6.5	平台愈多则维护愈贵	skeleton	
+41	4	4.6	4.6.5	平台愈多则维护愈贵	filled	
 41	4	4.7	4.7.1	调度器在公平与缓存间取舍	filled	
 41	4	4.7	4.7.2	吞吐与延迟并列度量	filled	
 41	4	4.7	4.7.3	用 lockstat 追踪锁竞争	filled	
 41	4	4.7	4.7.4	优化收益因平台而异	filled	
-41	4	4.7	4.7.5	优化止步于可测上限	skeleton	
+41	4	4.7	4.7.5	优化止步于可测上限	filled	
 41	5	5.1	5.1.1	build.sh 随 1.6 首发	filled	
 41	5	5.1	5.1.2	跨构建工具链落在 tooldir 目录	filled	
 41	5	5.1	5.1.3	DESTDIR 承接安装树	filled	
