@@ -281,3 +281,4 @@ V61.5.18.4	corpus_gap	12835	CL-RM-508121	official_doc	primary	D2	w2g5-t307-b061	
 V61.5.18.5	corpus_gap	12837	CL-RM-508124	official_doc	primary	D2	w2g5-t307-b062	supplemented	T307 重取源：Wikipedia 引文换为 Linux 内核 seccomp 文档（ref12837）＋Apple SIP（ref12839）＋SELinux README（ref12835）＋capsicum(4)（ref10514）
 V61.5.10.1	corpus_gap	11189	CL-RM-508132	official_doc	primary	D2	w2g5-t307-b063	supplemented	T307 重取源：Wikipedia 引文换为 OpenBSD 5.9 发行说明（ref11189）＋pledge(2)（ref4239）＋capsicum(4)（ref10514）
 V61.5.10.2	corpus_gap	4247	CL-RM-508141	official_doc	primary	D2	w2g5-t307-b064	supplemented	T307 重取源：Wikipedia 引文换为 unveil(2) 手册页（ref4247）＋capsicum(4)（ref10514）
+V61.5.10.3	corpus_gap	11566	CL-RM-508143	official_doc	primary	D2	w2g5-t307-b065	supplemented	T307 重取源：Wikipedia 引文换为 Capsicum 论文（ref11566）＋capsicum(4)（ref10514）
