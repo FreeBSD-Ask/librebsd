@@ -10,3 +10,9 @@
 ## 逐字引文池
 
 - Only the two most recent OpenBSD releases receive security and reliability fixes for the base system.
+
+## 补录（2026-12-29，w2g2-b150；curl 直取 https://www.openbsd.org/faq/faq5.html，HTTP 200）
+
+“Preparing a Diff”一节原文：
+
+> If you have made changes to the source code that you want to share with developers, follow these conventions:   Base your diff on a -current checkout.   Use cvs diff -uNp to generate the diff.   Send your diff inline in an email to the tech mailing list.   Make sure your email client does not mangle the whitespace.

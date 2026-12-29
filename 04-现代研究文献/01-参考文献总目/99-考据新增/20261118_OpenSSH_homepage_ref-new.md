@@ -11,3 +11,9 @@
 - **限度**：①“Linux 普遍预装”是编纂论旨的背景判断，页面只载出身与许可事实；②页面为现行版（10.6p2 时点），随版本演进更新；③“a few developers”不指明名单，出处考据不据此断言具体开发者。
 - **本批落点**：V35.3.7.2
 - **考据日期**：2026-11-18（Task 8.2 G4 V35 P2 批 b030；official_doc／L3）
+
+## 补录（2026-12-29，w2g2-b150；curl 直取 https://www.openssh.com/，HTTP 200）
+
+> OpenSSH is the premier connectivity tool for remote login with the SSH protocol. It encrypts all traffic to eliminate eavesdropping, connection hijacking, and other attacks.
+
+> OpenSSH is incorporated into many commercial products, but very few of those companies assist OpenSSH with funding.
