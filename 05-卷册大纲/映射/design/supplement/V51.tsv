@@ -216,3 +216,18 @@ V51.6.4.4	corpus_gap	12818	CL-RM-507893	official_doc	primary	D1	w2g3-b088	supple
 V51.6.4.4	corpus_gap	12818	CL-RM-507894	official_doc	primary	D1	w2g3-b088	supplemented	DOC_MINE ref12818#9（进程/线程）
 V51.6.4.5	corpus_gap	10523	CL-RM-507887	news	primary	D1	w2g3-b088	supplemented	DOC_MINE ref10523#0（持续记录）
 V51.6.4.5	corpus_gap	12818	CL-RM-507895	official_doc	primary	D1	w2g3-b088	supplemented	DOC_MINE ref12818#10（文件缓存）
+V51.1.5.3	corpus_gap	10249	CL-RM-505990	official_doc	primary	D1	w2g3-b089	supplemented	DOC_MINE ref10249#4（进度）
+V51.4.3.5	corpus_gap	12818	CL-RM-507889	official_doc	primary	D1	w2g3-b089	supplemented	DOC_MINE ref12818#1（重大修改）
+V51.4.3.5	corpus_gap	4076	CL-RM-503164	academic_work	primary	D1	w2g3-b089	supplemented	DOC_MINE ref4076#0（公告站点）
+V51.6.1.6	corpus_gap	12818	CL-RM-507897	official_doc	primary	D1	w2g3-b089	supplemented	DOC_MINE ref12818#11（IPI）
+V51.6.1.6	corpus_gap	12818	CL-RM-507898	official_doc	primary	D1	w2g3-b089	supplemented	DOC_MINE ref12818#14（磁盘）
+V51.6.3.1	corpus_gap	12818	CL-RM-507899	official_doc	primary	D1	w2g3-b089	supplemented	DOC_MINE ref12818#15（调度器）
+V51.6.3.1	corpus_gap	12818	CL-RM-507900	official_doc	primary	D1	w2g3-b089	supplemented	DOC_MINE ref12818#16（NUMA）
+V51.6.3.2	corpus_gap	12818	CL-RM-507901	official_doc	primary	D1	w2g3-b089	supplemented	DOC_MINE ref12818#18（swap）
+V51.6.3.2	corpus_gap	12818	CL-RM-507902	official_doc	primary	D1	w2g3-b089	supplemented	DOC_MINE ref12818#20（HAMMER 快照）
+V51.6.3.3	corpus_gap	12818	CL-RM-507903	official_doc	primary	D1	w2g3-b089	supplemented	DOC_MINE ref12818#22（nullfs）
+V51.6.3.3	corpus_gap	12818	CL-RM-507904	official_doc	primary	D1	w2g3-b089	supplemented	DOC_MINE ref12818#23（tmpfs）
+V51.6.3.4	corpus_gap	12818	CL-RM-507906	official_doc	primary	D1	w2g3-b089	supplemented	DOC_MINE ref12818#25（dm_target_crypt）
+V51.6.3.4	corpus_gap	12818	CL-RM-507907	official_doc	primary	D1	w2g3-b089	supplemented	DOC_MINE ref12818#26（LUKS）
+V51.6.3.5	corpus_gap	12818	CL-RM-507907	official_doc	primary	D1	w2g3-b089	supplemented	DOC_MINE ref12818#26（LUKS）
+V51.6.3.5	corpus_gap	12818	CL-RM-507897	official_doc	primary	D1	w2g3-b089	supplemented	DOC_MINE ref12818#11（IPI）
