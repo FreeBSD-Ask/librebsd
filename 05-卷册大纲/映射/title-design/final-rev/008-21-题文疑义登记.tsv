@@ -2433,3 +2433,31 @@ V41.9.11.1	模板化正文	thesis：取舍依据为威胁模型与工程成本�
 V41.9.11.2	模板化正文	thesis：默认安全与可用性须配平。	正文模板化；题面按可证事实拟为“每用户 /tmp 临时存储与 PaX ASLR 的逐程序开关”（详 final-rev/batches/ftitle-V41-c9-b001.md）	—	按可证事实拟题：每用户 /tmp 临时存储与 PaX ASLR 的逐程序开关	请责任组修订 thesis 或补块；本线按新正文 sha 复核
 V41.9.11.3	题文不合	thesis：维护成本随机制数量上升。	thesis 称维护成本随机制数量上升，正文无据，仅 Segvguard 记录与全局开关；题面按可证事实拟为“PaX Segvguard 的每用户记录成本与全局开关”（详 final-rev/batches/ftitle-V41-c9-b001.md）	—	按可证事实拟题：PaX Segvguard 的每用户记录成本与全局开关	请责任组修订 thesis 或补块；本线按新正文 sha 复核
 V41.9.11.4	题文不合	thesis：评价以长期可用性为准。	thesis 称评价以长期可用性为准，正文无据，仅 SSP 默认化与 ASLR 互补定位；题面按可证事实拟为“SSP 的 NetBSD 6.0 默认化与 PaX ASLR 的互补定位”（详 final-rev/batches/ftitle-V41-c9-b001.md）	—	按可证事实拟题：SSP 的 NetBSD 6.0 默认化与 PaX ASLR 的互补定位	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V45.1.1.4	thesis 无据	thesis 称分叉前史取向以技术优劣定案、不把立场之争写入工程判断	正文仅 2001-09-03 Christian Gruber 回击 DeSovietizing 帖，反对将技术志愿者社区政治化类比，未及技术优劣定案	—	题面按该回击改拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V45.1.5.4	thesis 过宽	thesis 称经证实的严重缺陷在公告后极短时间内出补丁、响应不排期	正文三件为 de Raadt 的 Sun M-class 定级、MAX Username 拒绝改造与 Miller 的 ahc 补丁即将合入，无明确时限；一件取源正文为无关广告文本	—	题面按三例定级与补丁节奏改拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V45.1.7.3	题文不合	thesis 称监听网络的子进程降为普通用户并自囚目录、特权留在父进程	正文仅 2001-06-28 Jeff Bachtel 一则，论 ftpd chroot 场景下向匿名 FTP 用户显示 motd 会破坏隔离	—	题面按 ftpd chroot 与 motd 改拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V45.2.2.2	thesis 无据	thesis 称软件包树仍有违例程序、安装器以专用挂载选项保留其可用性	正文仅 2000-07-18 chuck yerkes 一则：以 noexec nosuid nodev 挂载可写分区、提议 ports 增设 /usr/ports/tmp 目录	—	题面按 noexec 挂载与 tmp 目录提案改拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V45.2.3.1	thesis 无据	thesis 称链接器把两张跳转表移出可写区、仅 ld.so 自身保有写权限	正文仅 2005-09-07 Ted Unangst 评价 PLT 与 GOT 安全补丁方案：atexit 思路类似轻量进程监管，非直接防御栈破坏	—	题面按该评价改拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V45.2.3.3	题文不合	thesis 称跳转表保护由 ld.so 承担、作者与 W^X 工作同批署名	正文仅 1999-01-08 de Raadt 论动态链接的 ABI 兼容：共享库不兼容修改时主次版本号同步、兼容有纪律保证	—	题面按 ABI 兼容性纪律保证改拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V45.2.8.4	题文不合	thesis 称编译器的寄存器分配次序被改写以减少多态返回指令	正文仅 2005-05-31 Can Erkin Acar 的 ac97 补丁修 AD1888 单声道与音量控制、重整 ac97.h 寄存器宏	—	题面按 ac97 补丁改拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V45.3.5.1	题文不合	thesis 称程序以空格分隔的承诺串声明将来所需子系统集合	正文仅 2017-06-11 Cheloha 提醒 pledge(2) 手册第一参数由 request 更名 promises、McIntyre 跟进修订	—	题面按参数更名术语定型改拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V45.3.6.1	题文不合	thesis 称承诺集合可逐次收窄、已撤销子系统不得重开	正文仅 2017-07-18 de Raadt 否决 chroot(2) 后的 pledge(2) 补丁，要求推迟 pledge(2) 调用至 chroot(2) 之后	—	题面按调用次序约束改拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V45.3.7.1	题文不合	thesis 称目录级授权向下覆盖、更具体规则优先形成分层视图	正文仅 2016-03-14 Marie 剖析 kern_pledge.c 的 resolvpath() 服务于 wl_paths 及 chroot 内相对路径解析	—	题面按 wl_paths 与相对路径解析改拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V45.3.9.1	thesis 过宽	thesis 称进程与派生承诺配合才允许派生并执行另一程序	正文两件为 2015-10-10 exec 语义之辩与 2017-12-12 crontab 的 execpromises 示范 diff，正文自陈 fork 一侧材料未载	—	题面按 execpromises 成形改拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V45.3.10.2	题文不合	thesis 称文件识别命令被整体重写并把沙箱与权限分离纳入实现	正文唯一块为 BSDCan 2018 Bob Beck 口述（L1），称 OpenSSL 命令行工具已启用 pledge 沙箱	—	题面按该口述改拟并注明存疑等级	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V45.4.1.1	thesis 无据	thesis 称防火墙由两名开发者重写、动机直指既有实现的非自由许可	正文仅 2001-06-04 de Raadt 一则，论 IPFilter 许可效力以书面许可文本的授权范围为准、非个人诠释	—	题面按许可文本论改拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V45.4.2.1	题文不合	thesis 称首个匹配通过规则的包即建状态、后续同流不逐包判定	正文仅 Hartmeier 一则：以空规则集逐步添加哑规则、观察吞吐随规则数下降以诊断是否无状态过滤	—	题面按哑规则吞吐诊断改拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V45.4.2.3	thesis 过宽	thesis 称新规则集整体启用、出错则整体回退、不留半生效状态	正文两件 2003-07 材料为规则集出错撤回与 erik 的 ip-up 与 ip-down 切换两套规则集，正文自陈非原子回退机制	—	题面按整套切换与出错诊断改拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V45.4.4.2	thesis 过宽	thesis 称规则集以命名锚点嵌套、层次模拟文件系统路径	正文仅 2007-10-18 Jeremie Le Hen 分析匿名外层锚时内层同名锚改写为 pf 前缀加序号、pfctl -t 无法命中	—	题面按匿名锚命名改写改拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V45.6.3.3	题文不合	thesis 称配置解析被重构以便在分离边界两侧精确序列化状态	正文仅 2000-04-24 Nicholas Lee 报告 vtund 承载 IPSec 后两侧网段互 ping 全丢包	—	题面按该故障报告改拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V45.7.6.3	题文不合	thesis 称新系统调用让惰性绑定在写执行互斥下仍可用	正文三件为阻塞描述符、线程栈 union 改堆与 -pthread 链接选项的多线程兼容性材料，且第一件块摘要与正文错位	—	题面按三侧实际内容改拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V45.7.7.2	题文不合	thesis 称静态链接的启动件与安装介质改为位置无关	正文仅 2011-05-24 Ted Unangst 回复：OpenBSD 上库一般不依赖其他库以保链接行完整、静态链接同样成立	—	题面按库依赖与链接行保证改拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V45.7.8.3	题文不合	thesis 称符号剥离改由 LLVM 工具完成、基础工具趋向同源	正文仅 2007-03-16 Brad 提交 libevent 信号处理简化补丁，由 Nivers Provos 与 Scott Lamb 上游提交改写	—	题面按该补丁改拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V45.9.11.1	题文不合	thesis 称地址自动配置改由新的常驻进程承担、旧客户端退役	正文仅 mips 一则：给 /etc/rc 打补丁，启动时读取 audioctl.conf 与 mixerctl.conf 自动配置音频设备	—	题面按 rc 音频配置补丁改拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V45.10.4.3	题文不合	thesis 称校验工具另留跳过签名的关键字、供特殊场景显式关闭	正文仅 2011-06-07 Rafael Sadowski 回复：Alexander Schrijver 指出 yacc 与 lex 语法规则中关键字未排序	—	题面按关键字排序修正改拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V45.12.1.3	题文不合	thesis 称串行转换驱动被扩到特定无线控制器、控制台支持随之扩展	正文五件为 ATA／SATA 存储控制器（82801EB、6300ESB、PERC2/DC、0x2652）与 USB 3 口述，无一涉无线控制器	—	题面按 SATA 控制器版本边界改拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V45.12.3.3	题文不合	thesis 称多数机器自启动介质加载固件、可引导介质制作步骤增多	正文仅 2009-07-17 Nick Holland 建议移除 FAQ 的登出清空控制台条目，因滚动缓冲区与平台差异	—	题面按该提案改拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V45.13.12.3	thesis 过宽	thesis 称每个发行版配勘误页、版本缺陷在固定页面留痕	正文仅一则答复：补丁早已按惯例登在官网 errata31 与 errata32 页面并给出链接	—	题面按两页惯例登载改拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V45.14.1.3	thesis 过宽	thesis 称镜像可由外部用户自建、代码分发不依赖唯一服务器	正文仅 2008-04-06 Unix Fan 一则：建议待 4.3 预定五月一日发行后再试或试当地镜像 -CURRENT 快照	—	题面按该取舍改拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V45.14.3.3	thesis 过宽	thesis 称严重问题不得悬置、节奏以问题处置为前提	正文两件 2002 材料为 pf 作者回应缺陷指责与 fdisk 分区 63 扇区升级故障，正文自陈与发布节奏无关	—	题面按严重问题判据改拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
+V45.14.6.3	thesis 过宽	thesis 称补丁集不全时按缺失跳过、安装不以缺件强行推进	正文六件补丁集材料（azalia 补 spl、umass 留待、bsd.port.mk 文档、npppd break 等），正文自陈非安装器流程	—	题面按三种处置改拟	请责任组修订 thesis 或补块；本线按新正文 sha 复核
