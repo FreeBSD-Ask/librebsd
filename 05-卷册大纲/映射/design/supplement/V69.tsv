@@ -67,3 +67,6 @@ V69.9.11.5	corpus_gap	12720	CL-RM-504809	official_doc	secondary_authoritative	D1
 V69.1.3.1	corpus_gap	10872	CL-RM-496092	official_doc	secondary_authoritative	D1	supp-V69-b098	supplemented	ref10872#url｜FreeBSD 手册自述其起点：1993 年初由“非官方 386BSD 补丁包”最后三位协调者（Nate Williams、Rod Grimes、Jordan Hubbard）发起，早期工作名即 386BSD 0.5／386BSD Interim；等级：L3
 V69.7.3.5	corpus_gap	10265	CL-RM-499402	official_doc	secondary_authoritative	D1	supp-V69-b099	supplemented	ref10265#url｜FreeBSD 官方手册 Jails 章记：chroot 逃逸路径经年累积，已不适合服务加固；jail 把虚拟化扩展到文件系统、用户集与网络子系统三个攻击面，并以细粒度控制调校 jailed 环境的访问；等级：L3
 V69.9.11.2	corpus_gap	10911	CL-RM-503329	official_doc	secondary_authoritative	D1	supp-V69-b101	supplemented	ref10911#58｜FreeBSD 基金会季报自述其职能包括 organizes events and developer summits，并在 2025 年第四季度 Advocacy 栏记 11 月 6–7 日于 San Jose 举行的活动；等级：L4
+V69.2.12.1	corpus_gap	10892	CL-RM-504023	official_doc	secondary_authoritative	D1	supp-V69-b103	supplemented	ref10892#url｜FreeBSD 2.1 是自上一版 2.0.5 起、在 2.1-STABLE 分支上六个月工作的顶点；等级：L3
+V69.8.10.4	corpus_gap	10254	CL-RM-493882	official_doc	secondary_authoritative	D1	supp-V69-b103	supplemented	ref10254#url｜赞助方组文件按年代排列，处置定为永久保存：满 20 年后按 5 年一批移交国家档案馆；等级：L3
+V69.9.4.6	corpus_gap	10912	CL-RM-496314	official_doc	secondary_authoritative	D1	supp-V69-b103	supplemented	ref10912#url｜馆藏全宗含技术手册、草稿与笔记，并有大量磁带盘与 CD-ROM 载各阶段完整发行——移交范围由档案导引界定；等级：L4
