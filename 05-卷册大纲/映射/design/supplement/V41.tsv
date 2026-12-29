@@ -321,3 +321,11 @@ V41.12.4.4	corpus_gap	12755	CL-RM-506554	official_doc	primary	D2	w2g15-v41-b019	
 V41.12.4.4	corpus_gap	12755	CL-RM-506555	official_doc	primary	D2	w2g15-v41-b019	supplemented	安装集与 /usr/tests。（ref12755 blk3，2026-12-29 实取）
 V41.12.5.3	corpus_gap	12756	CL-RM-506556	official_doc	primary	D2	w2g15-v41-b019	supplemented	发行公告的亮点。（ref12756 blk0，2026-12-29 实取）
 V41.12.5.3	corpus_gap	12756	CL-RM-506557	official_doc	primary	D2	w2g15-v41-b019	supplemented	亮点清单的条目。（ref12756 blk1，2026-12-29 实取）
+V41.12.6.1	corpus_gap	12757	CL-RM-506584	official_doc	primary	D2	w2g15-v41-b020	supplemented	批量构建系统。（ref12757 blk3，2026-12-29 实取）
+V41.12.6.1	corpus_gap	12757	CL-RM-506585	official_doc	primary	D2	w2g15-v41-b020	supplemented	分布式批量构建的节点。（ref12757 blk14，2026-12-29 实取）
+V41.12.6.2	corpus_gap	12757	CL-RM-506586	official_doc	primary	D2	w2g15-v41-b020	supplemented	非默认批量构建。（ref12757 blk28，2026-12-29 实取）
+V41.12.6.2	corpus_gap	12757	CL-RM-506587	official_doc	primary	D2	w2g15-v41-b020	supplemented	失败记录的平台字段。（ref12757 blk32，2026-12-29 实取）
+V41.12.6.3	corpus_gap	12757	CL-RM-506588	official_doc	primary	D2	w2g15-v41-b020	supplemented	失败日志与重建。（ref12757 blk18，2026-12-29 实取）
+V41.12.6.3	corpus_gap	12757	CL-RM-506589	official_doc	primary	D2	w2g15-v41-b020	supplemented	报告上游。（ref12757 blk34，2026-12-29 实取）
+V41.12.6.4	corpus_gap	12757	CL-RM-506590	official_doc	primary	D2	w2g15-v41-b020	supplemented	磁盘空间的属性。（ref12757 blk26，2026-12-29 实取）
+V41.12.6.4	corpus_gap	12757	CL-RM-506591	official_doc	primary	D2	w2g15-v41-b020	supplemented	各项空间配额。（ref12757 blk27，2026-12-29 实取）
