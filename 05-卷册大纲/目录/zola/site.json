@@ -83,7 +83,8 @@
       }
     ],
     "edit_link_pattern": "https://github.com/FreeBSD-Ask/librebsd/edit/main/:path",
-    "pagefind": true
+    "pagefind": true,
+    "sidebar_render": "active-chapter"
   },
   "content": {
     "volume_heading": "第 {no} 卷 {title}",
