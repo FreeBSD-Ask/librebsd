@@ -51,7 +51,7 @@ multiple-versions = "warn"
 # public crate，allow-wildcard-paths 不适用；彻底修复须在各成员 Cargo.toml 加
 # publish=false 或给 path 依赖补版本号（属 Cargo.toml 修改，归另一批）。
 # 本批只写 deny.toml／ADR，故降级为 "warn" 并在注释中登记豁免；恢复硬阻断的判据见 ADR-0028。
-wildcards = "warn"
+wildcards = "deny"
 highlight = "all"
 allow = []
 deny = []
