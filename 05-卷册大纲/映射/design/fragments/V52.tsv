@@ -116,13 +116,13 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 52	4	4.3	4.3.3	DragonFly 从 RELENG_4 切出的时点	filled	
 52	4	4.3	4.3.4	以消息传递区分于 FreeBSD 5 的立场	filled	
 52	4	4.3	4.3.5	分叉时的提交者规模	skeleton	
-52	4	4.3	4.3.6	CSRG 发行版的承继起点	skeleton	
+52	4	4.3	4.3.6	CSRG 发行版的承继起点	filled	
 52	4	4.4	4.4.1	Ports 树与预编译包的双轨供给	filled	
-52	4	4.4	4.4.2	Ports 树规模的量级与体积	skeleton	
+52	4	4.4	4.4.2	Ports 树规模的量级与体积	filled	
 52	4	4.4	4.4.3	pkgsrc 对其他系统的引导安装	filled	
 52	4	4.4	4.4.4	pkgsrc 分支制与季度发布	filled	
 52	4	4.4	4.4.5	包管理工具在基本系统中的位置	filled	
-52	4	4.4	4.4.6	pkgsrc 支持的系统与架构基数	skeleton	
+52	4	4.4	4.4.6	pkgsrc 支持的系统与架构基数	filled	
 52	4	4.5	4.5.1	OpenSSH 对受限许可的清理动机	filled	
 52	4	4.5	4.5.2	从 ssh 1.2.12 到 OSSH 的来源链	filled	
 52	4	4.5	4.5.3	首次导入的 1999 年节点	filled	
@@ -133,11 +133,11 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 52	4	4.6	4.6.2	以内核模块实现的移植形态	skeleton	
 52	4	4.6	4.6.3	CTF 类型数据对探针的支持	skeleton	
 52	4	4.6	4.6.4	CDDL 与二进制分发条件	filled	
-52	4	4.6	4.6.5	root 独占使用权的安全落差	skeleton	
+52	4	4.6	4.6.5	root 独占使用权的安全落差	filled	
 52	4	4.6	4.6.6	探针参数不兼容对脚本移植的阻碍	filled	
 52	4	4.7	4.7.1	eBPF 作为内核内虚拟机的角色	filled	
 52	4	4.7	4.7.2	eBPF 在 Linux 的 2014 年发端	filled	
-52	4	4.7	4.7.3	动态追踪与过滤共用同一虚拟机	skeleton	
+52	4	4.7	4.7.3	动态追踪与过滤共用同一虚拟机	filled	
 52	4	4.7	4.7.4	移植前对 Linux 组件的拆解	skeleton	
 52	4	4.7	4.7.5	解释器与 JIT 的双实现	filled	
 52	4	4.7	4.7.6	钩子缺失对追踪能力的限制	filled	
