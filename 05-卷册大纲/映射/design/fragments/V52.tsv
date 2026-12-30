@@ -138,15 +138,15 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 52	4	4.7	4.7.1	eBPF 作为内核内虚拟机的角色	filled	
 52	4	4.7	4.7.2	eBPF 在 Linux 的 2014 年发端	filled	
 52	4	4.7	4.7.3	动态追踪与过滤共用同一虚拟机	filled	
-52	4	4.7	4.7.4	移植前对 Linux 组件的拆解	skeleton	
+52	4	4.7	4.7.4	移植前对 Linux 组件的拆解	filled	
 52	4	4.7	4.7.5	解释器与 JIT 的双实现	filled	
 52	4	4.7	4.7.6	钩子缺失对追踪能力的限制	filled	
 52	4	4.8	4.8.1	Junos 的 FreeBSD 出身	filled	
 52	4	4.8	4.8.2	开源软件在设备环境中的加固改写	filled	
-52	4	4.8	4.8.3	进程隔离对设备弹性的支撑	skeleton	
-52	4	4.8	4.8.4	OpenSSH 进入其他系统的路径	skeleton	
-52	4	4.8	4.8.5	OpenZFS 在 Linux 与 BSD 间的双向流动	skeleton	
-52	4	4.8	4.8.6	BSD 代码进入商业产品的许可空间	skeleton	
+52	4	4.8	4.8.3	进程隔离对设备弹性的支撑	filled	
+52	4	4.8	4.8.4	OpenSSH 进入其他系统的路径	filled	
+52	4	4.8	4.8.5	OpenZFS 在 Linux 与 BSD 间的双向流动	filled	
+52	4	4.8	4.8.6	BSD 代码进入商业产品的许可空间	filled	
 52	5	5.1	5.1.1	基本系统 2008 年 6 月迁出 CVS	filled	
 52	5	5.1	5.1.2	文档树 2012 年的迁移	skeleton	
 52	5	5.1	5.1.3	基本系统迁入 Git 的年份	skeleton	
