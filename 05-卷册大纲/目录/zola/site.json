@@ -13,7 +13,7 @@
     "build_search_index": false,
     "generate_feeds": true,
     "feed_filenames": [
-      "feed.xml",
+      "rss.xml",
       "atom.xml"
     ],
     "feed_limit": 20,
@@ -61,7 +61,7 @@
     "favicon": "favicon.ico",
     "og_image": "",
     "og_locale": "zh_CN",
-    "feed_url": "{base_url}/feed.rss",
+    "feed_url": "",
     "sidebar_offset": "nav",
     "nav_title_fit": "content",
     "nav": [

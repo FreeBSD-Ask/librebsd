@@ -98,10 +98,10 @@ sh build.sh
 - 每日 18:00 UTC（北京时间次日 02:00）定时构建，收取卷树正文改动；
 - 手动 `workflow_dispatch`。
 
-不在每次卷树提交时部署：全书 19 363 页、产物约 588 MB，逐次提交会连续触发全量重建与
+不在每次卷树提交时部署：全书 19 363 页、产物约 970 MB（2026-12-30 实测 970,167,114 字节，距 1 GB 十进制上限 1,000,000,000 仅余 29,832,886 字节，约 2.98%），逐次提交会连续触发全量重建与
 重复上传。目录结构变动时立即部署，正文改动由每日定时任务收口；需要即时发布时手动触发。
 
-流程：检出书稿 → 检出主题（固定到 `v1.1.0` 提交 SHA，见下节） → 安装 Zola 0.23.6 →
+流程：检出书稿 → 检出主题（固定到 `v1.2.0` 提交 SHA，见下节） → 安装 Zola 0.23.6 →
 构建 `dbtool` → 运行主题 `scripts/install-pagefind.sh` 安装扩展版 Pagefind →
 `dbtool build-zola` 生成站点 → `sh build.sh` → 上传 `public/` → 部署 GitHub Pages。
 `base_url` 取 `configure-pages` 的输出并归一化为 HTTPS；缺失时回退到
@@ -109,8 +109,8 @@ sh build.sh
 
 ## 主题版本固定 {#theme-pin}
 
-部署工作流检出主题仓库时固定到 `v1.1.0` 的完整提交 SHA
-`e69edac9a354dded45f4cabcaef534b3f9ca9063`，不使用可移动的 `main` 分支：
+部署工作流检出主题仓库时固定到 `v1.2.0` 的完整提交 SHA
+`64dd6f6385d92c4f887203fee27f8e4cb74403a0`，不使用可移动的 `main` 分支：
 标签（`v1`、`v1.x.y`）在服务端可以被移动，只有提交 SHA 与执行的渲染文件一一对应，
 可避免分支移动或误推带来的渲染漂移与供应链风险。标签只用于解析提交，核对后仍写 40 位 SHA。
 
@@ -120,13 +120,13 @@ sh build.sh
 2. 解析并核对发布标签对应的提交 SHA（`commits/<ref>` 对轻量标签与附注标签都适用）：
 
    ```sh
-   gh api repos/FreeBSD-Ask/zola-vitepress-theme/commits/v1.1.0 --jq .sha
-   # e69edac9a354dded45f4cabcaef534b3f9ca9063
+   gh api repos/FreeBSD-Ask/zola-vitepress-theme/commits/v1.2.0 --jq .sha
+   # 64dd6f6385d92c4f887203fee27f8e4cb74403a0
    ```
 
-   把 `v1.1.0` 换成目标版本，确认输出与主题仓库 Tags 页面一致；也可以用
+   把 `v1.2.0` 换成目标版本，确认输出与主题仓库 Tags 页面一致；也可以用
    `git ls-remote https://github.com/FreeBSD-Ask/zola-vitepress-theme.git refs/tags/<版本>` 复核。
-3. 修改 `.github/workflows/deploy-zola-pages.yml` 的 `ref:` 与行尾版本注释，同步更新本文件
+3. 禁止回选 `v1.1.0`（早于 2026-12-30 审计修复，会撤销阻断审计与渲染修复）；只选经回归验证的 `v1.2.0` 或更新版本。修改 `.github/workflows/deploy-zola-pages.yml` 的 `ref:` 与行尾版本注释，同步更新本文件
    与 ADR-0030 中的 SHA，提交后用 `workflow_dispatch` 手动运行一次部署工作流确认通过。
 
 ## 站点约定
@@ -138,7 +138,7 @@ sh build.sh
   第一卷第 1 章实测 38 项，即章组、“本卷目录”与“本章目录”两个入口、5 个节、30 个小节。
   整卷树不进侧栏是产物体积所限，实测外推会让全书多出约 1.5 GB，超过 GitHub Pages 上限。
 - 搜索：Pagefind 静态索引，首页与各内容页共用顶部搜索框。
-- 体积：全书 19 363 个小节页，本地全量 `public/` 约 588 MB（含 Pagefind 索引），
+- 体积：全书 19 363 个小节页，本地全量 `public/` 2026-12-30 实测 970,167,114 字节（约 970 MB，含 Pagefind 索引），
   低于 GitHub Pages 1 GB 上限。
 
 ## 实测基线（2026-12-09，本地）
@@ -147,7 +147,7 @@ sh build.sh
 - 构建：Zola 生成 19 363 页与 614 个 section，约 15.6 s；Pagefind 索引约 17.8 s。
 - 浏览器验证：首页、卷页、章页、小节页、搜索、暗色模式、移动端抽屉与横向溢出检查全部通过。
 - 主题兼容：以 zola-vitepress-theme `main`（`git archive` 导出的干净副本；2026-12-23 起
-  部署固定到发布提交，2026-12-26 起为 `v1.1.0` 提交 `e69edac…`）构建通过，`zola check` 与站内链接由构建期解析保障。
+  部署固定到发布提交，2026-12-30 起为 `v1.2.0` 提交 `64dd6f63…`）构建通过；部署工作流先执行 `zola check --skip-external-links`，构建后运行阻断式 `zola-sep-audit`（普通模式，缺二进制即失败），站内链接与产物资源均由门禁覆盖。
 - 线上：2026-12-09 部署到 `https://docs.bsdcn.org/librebsd/` 成功，首页、卷页、章页、
   小节页、`feed.rss` 与 Pagefind 索引均返回 200；站点经 Cloudflare 前置，自动化浏览器
   访问会被挑战页阻断，线上以状态码与产物哈希核对，交互行为用本机构建验证。

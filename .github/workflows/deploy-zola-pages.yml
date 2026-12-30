@@ -31,7 +31,6 @@ jobs:
     timeout-minutes: 120
     permissions:
       contents: read
-      pages: write
     steps:
       - name: 统一新仓库默认分支名
         # actions/checkout 内部会执行裸 git init，未配置时 Git 会打印
@@ -49,10 +48,10 @@ jobs:
         with:
           repository: FreeBSD-Ask/zola-vitepress-theme
           path: theme
-          # 固定到主题仓库提交 SHA（2026-12-30 审计修复 a6f8b69），不使用可移动的
-          # main 分支：外部主题代码须与执行的渲染文件一一对应；升级时按
-          # ADR-0030／zola/README.md 替换。
-          ref: a6f8b69a528b9523ead8081bcbf95cb13e667305  # 2026-12-30 audit fixes
+          # 固定到主题仓库 v1.2.0 提交 SHA，不使用可移动的 main 分支：
+          # 外部主题代码须与执行的渲染文件一一对应；升级时按 ADR-0030／
+          # ADR-0035／zola/README.md 替换，禁止回选 v1.1.0。
+          ref: 74dcb310c1943c0569c8e5fd714f81ffce2e2372  # v1.2.0
           fetch-depth: 1
           persist-credentials: false
 
@@ -60,6 +59,13 @@ jobs:
         uses: taiki-e/install-action@22bcfa50df7492e061fabef284e558f934ac863e  # v2.91.9
         with:
           tool: zola@0.23.6
+
+      - name: 缓存 dbtool 构建产物
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
+        with:
+          path: 00-编纂规则与格式规范/01-规则/脚本与命令/rust/target
+          key: dbtool-${{ runner.os }}-${{ hashFiles('00-编纂规则与格式规范/01-规则/脚本与命令/rust/Cargo.lock') }}
+          restore-keys: dbtool-${{ runner.os }}-
 
       - name: 构建 dbtool（Rust 站点生成器）
         working-directory: 00-编纂规则与格式规范/01-规则/脚本与命令/rust
@@ -113,34 +119,56 @@ jobs:
           test -f "$SITE_DIR/zola.toml"
           test -f "$SITE_DIR/content/_index.md"
 
-      - name: 构建并索引（zola build → feed.rss → pagefind）
+      - name: 安装主题审计器 zola-sep-audit（v1.2.0 发布资产）
+        run: |
+          INSTALL_DIR="$RUNNER_TEMP/zvt-bin" GITBOOK2ZOLA_VERSION=1.2.0 \
+            bash theme/scripts/install-gitbook2zola.sh
+          test -x "$RUNNER_TEMP/zvt-bin/zola-sep-audit"
+
+      - name: 构建并索引（zola check → zola build → rss/feed 兼容别名 → pagefind）
         env:
           SITE_DIR: ${{ runner.temp }}/site
         run: |
           cd "$SITE_DIR"
+          zola check --skip-external-links
           sh build.sh
           test -f public/index.html
+          test -f public/rss.xml
           test -f public/feed.rss
+          test -f public/feed.xml
           test -f public/atom.xml
+          grep -q '<item' public/rss.xml
           grep -q '<item' public/feed.rss
           grep -q '<entry' public/atom.xml
           test -d public/pagefind
           du -sh public
 
-      # Pages 单站上限 1 GB。2026-12-14 本地全量实测 public/ 875 MB：
-      # 留 100 MB 余量即告警，达上限即失败，避免部署中途被平台拒绝。
-      - name: 部署体积警戒（Pages 上限 1 GB）
+      - name: 产物审计（zola-sep-audit，阻断门禁）
+        env:
+          SITE_DIR: ${{ runner.temp }}/site
+        run: |
+          cd "$SITE_DIR"
+          zola-sep-audit public --config zola.toml
+
+      # Pages 单站上限 1 GB（按十进制 1,000,000,000 字节计）。
+      # 2026-12-30 实测 public = 970,167,114 字节（余 29,832,886 字节，约 2.98%）；
+      # 按实际余量输出告警文案，达上限即失败，避免部署中途被平台拒绝。
+      - name: 部署体积警戒（Pages 上限 1 GB = 1e9 字节）
         env:
           SITE_DIR: ${{ runner.temp }}/site
         run: |
           BYTES=$(du -sb "$SITE_DIR/public" | cut -f1)
+          LIMIT=1000000000
+          WARN=950000000
           echo "public = $BYTES bytes"
-          if [ "$BYTES" -ge 1000000000 ]; then
-            echo "::error::public 已达 $BYTES 字节，超过 GitHub Pages 1 GB 上限"
+          if [ "$BYTES" -ge "$LIMIT" ]; then
+            echo "::error::public 已达 $BYTES 字节，超过 GitHub Pages 1 GB（1,000,000,000 字节）上限"
             exit 1
           fi
-          if [ "$BYTES" -ge 900000000 ]; then
-            echo "::warning::public 已超 900 MB（$BYTES 字节），距 1 GB 上限不足 100 MB"
+          if [ "$BYTES" -ge "$WARN" ]; then
+            REMAIN=$((LIMIT - BYTES))
+            PERCENT=$((REMAIN * 100 / LIMIT))
+            echo "::warning::public 已用 $BYTES 字节，距 1 GB（1e9 字节）上限仅余 $REMAIN 字节（约 ${PERCENT}%）"
           fi
 
       - name: Drop _headers from the Pages artifact

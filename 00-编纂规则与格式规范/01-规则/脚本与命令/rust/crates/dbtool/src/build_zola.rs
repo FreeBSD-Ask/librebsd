@@ -1728,8 +1728,10 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8> {
                     ("children".into(), J::Arr(children)),
                 ]));
             }
+            // 章页正文由生成器综合 SUMMARY 标题与模板合成，仓库中没有独立的
+            // 章级总览文件；编辑入口指向维护章标题与顺序的 05-卷册大纲/SUMMARY.md。
             let ch_index_text = format!(
-                "+++\ntitle = {}\ndescription = {}\nweight = {}\nsort_by = \"weight\"\n[extra]\nnav_key = {}\n+++\n\n{}\n",
+                "+++\ntitle = {}\ndescription = {}\nweight = {}\nsort_by = \"weight\"\n[extra]\nnav_key = {}\nedit_path = {}\n+++\n\n{}\n",
                 jkey(&ch_title),
                 jkey(&fill_template(
                     &chapter_description,
@@ -1741,6 +1743,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8> {
                 )),
                 ch.no,
                 jkey(&c_seg),
+                jkey("05-卷册大纲/SUMMARY.md"),
                 ch_body.join("\n").trim_end(),
             );
             write_file(
@@ -1852,8 +1855,9 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8> {
     write_file(
         &out.join("content").join("_index.md"),
         &format!(
-            "+++\ntitle = {}\nsort_by = \"weight\"\n[extra]\nnav_key = \"_index\"\n+++\n\n{}\n",
+            "+++\ntitle = {}\nsort_by = \"weight\"\n[extra]\nnav_key = \"_index\"\nedit_path = {}\n+++\n\n{}\n",
             jkey(&title),
+            jkey("05-卷册大纲/目录/zola/site.json"),
             home_body.trim_end()
         ),
     )?;
