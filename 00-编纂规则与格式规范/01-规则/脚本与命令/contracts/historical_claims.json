@@ -1,6 +1,6 @@
 {
   "db": "historical_claims",
-  "generated_at": 1796086096,
+  "generated_at": 1798651192,
   "path": "04-现代研究文献/historical_claims.duckdb",
   "tables": [
     {
@@ -302,20 +302,10 @@
           "comment": null,
           "name": "created_at",
           "nullable": true,
-          "type": "VARCHAR"
+          "type": "TIMESTAMP"
         }
       ],
       "constraints": [
-        {
-          "constraint_text": "CHECK((\"role\" IN ('supporting', 'unspecified', 'primary', 'secondary')))",
-          "constraint_type": "CHECK",
-          "table_name": "claim_evidence"
-        },
-        {
-          "constraint_text": "FOREIGN KEY (claim_id) REFERENCES claim(claim_id)",
-          "constraint_type": "FOREIGN KEY",
-          "table_name": "claim_evidence"
-        },
         {
           "constraint_text": "FOREIGN KEY (evidence_id) REFERENCES evidence(evidence_id)",
           "constraint_type": "FOREIGN KEY",
