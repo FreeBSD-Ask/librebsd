@@ -107,11 +107,11 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 52	4	4.1	4.1.6	4.4BSD-Lite 重建对代码基线的重置	filled	
 52	4	4.2	4.2.1	port 作为受支持架构的命名惯例	filled	
 52	4	4.2	4.2.2	三层分级对平台维护义务的划分	filled	
-52	4	4.2	4.2.3	MI 变更须惠及重点平台的规则	skeleton	
-52	4	4.2	4.2.4	机器相关支持的开发者责任	skeleton	
-52	4	4.2	4.2.5	同一 MACHINE_ARCH 的用户态共享	skeleton	
+52	4	4.2	4.2.3	MI 变更须惠及重点平台的规则	filled	
+52	4	4.2	4.2.4	机器相关支持的开发者责任	filled	
+52	4	4.2	4.2.5	同一 MACHINE_ARCH 的用户态共享	filled	
 52	4	4.2	4.2.6	长期失修移植平台的限期清退	filled	
-52	4	4.3	4.3.1	OpenBSD 的 4.4BSD 派生身份	skeleton	
+52	4	4.3	4.3.1	OpenBSD 的 4.4BSD 派生身份	filled	
 52	4	4.3	4.3.2	项目宗旨中的主动安全条款	filled	
 52	4	4.3	4.3.3	DragonFly 从 RELENG_4 切出的时点	filled	
 52	4	4.3	4.3.4	以消息传递区分于 FreeBSD 5 的立场	filled	
@@ -160,7 +160,7 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 52	5	5.2	5.2.5	代码冻结期审批口令的格式	skeleton	
 52	5	5.2	5.2.6	主线与稳定线的合并等待	skeleton	
 52	5	5.3	5.3.1	测试套件的首次出现	skeleton	
-52	5	5.3	5.3.2	ATF 在 NetBSD 的引入	skeleton	
+52	5	5.3	5.3.2	ATF 在 NetBSD 的引入	filled	
 52	5	5.3	5.3.3	Kyua 作为测试驱动的角色	skeleton	
 52	5	5.3	5.3.4	测试套件默认安装的版本界标	skeleton	
 52	5	5.3	5.3.5	四系共用测试工具的收敛程度	filled	
