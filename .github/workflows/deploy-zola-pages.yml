@@ -51,7 +51,7 @@ jobs:
           # 固定到主题仓库 v1.2.0 提交 SHA，不使用可移动的 main 分支：
           # 外部主题代码须与执行的渲染文件一一对应；升级时按 ADR-0030／
           # ADR-0035／zola/README.md 替换，禁止回选 v1.1.0。
-          ref: 44746e62fe0ef5c53d83b584293d75d342edd27e  # main-2026-12-31
+          ref: 44746e659cd03817c624dd02b9478201da4bef8b  # main-2026-12-31
           fetch-depth: 1
           persist-credentials: false
 
