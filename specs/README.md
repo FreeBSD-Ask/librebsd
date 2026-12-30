@@ -28,7 +28,7 @@
 | 009 | rust-production-stack | [009-Rust生产栈迁移建议书-20261214.md](../01-项目管理/01-编纂规划与报告归档/009-Rust生产栈迁移建议书-20261214.md) | 齐 | closed | A（`serve-index`）＋B（`build-zola`）已落地；全量逐字节对照通过；Playwright 测试面例外保留 |
 | 010 | storage-runtime-governance | [010-存储与运行时治理建议书-20261221.md](../01-项目管理/01-编纂规划与报告归档/010-存储与运行时治理建议书-20261221.md) | 齐 | in-progress | Phase A 止血：root-manifest、script 配额、B2 根目录拦截、第四十件扩展；存量由其他会话处置；Phase B—D 待窗口 |
 | 011 | zola-site-deployment-and-audit-hardening | [011-Zola部署链与审计门禁加固建议书-20261230.md](../01-项目管理/01-编纂规划与报告归档/011-Zola部署链与审计门禁加固建议书-20261230.md) | 齐 | approved | 部署链 v1.2.0 钉定、`zola check`＋阻断 `zola-sep-audit`、540 编辑链接、条幅体积告警、`dbtool cache/gc` 修复、37 源文修复 |
-| 012 | full-project-consistency-audit | [011-全项目一致性与完备性审计及治理建议书-20261228.md](../01-项目管理/01-编纂规划与报告归档/011-全项目一致性与完备性审计及治理建议书-20261228.md) | 齐 | draft | 全量一致性与完备性审计（2026-12-27—28）：69 件门禁基线＋四层精读＋整改方案 Phase A—D；整改执行另批明示 |
+| 012 | full-project-consistency-audit | [012-全项目一致性与完备性审计及治理建议书-20261228.md](../01-项目管理/01-编纂规划与报告归档/012-全项目一致性与完备性审计及治理建议书-20261228.md) | 齐 | draft | 全量一致性与完备性审计（2026-12-27—28）：69 件门禁基线＋四层精读＋整改方案 Phase A—D；整改执行另批明示 |
 
 **008 号说明**：原 008 公理化证明任务书与 spec 已于 2026-11-30 并入 007（任务书附录 C＋`specs/007-project-structure-standardization/annex-008-axiomatic-proof/`）；原 008 顶级编号已释放。按 ykla 2026-11-30 令，新任务书从 008 起另立。现 008 号位由新任务（claim 库与释疑库证据基座重建）重新立项，不复用原 008 内容。
 
