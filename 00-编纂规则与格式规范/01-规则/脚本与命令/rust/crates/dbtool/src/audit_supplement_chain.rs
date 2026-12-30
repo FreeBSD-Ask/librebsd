@@ -36,8 +36,10 @@ fn head_map(s: &str) -> Option<&'static str> {
         "web_archive" => "网页存档",
         "reference_book" => "工具书记载",
         "talk_interview" => "事后追述",
-        // 公开邮件列表／新闻组帖的网页存档件，归入「网页存档」抬头（2026-12-15 ykla 扩充）。
+        // 公开邮件列表／新闻组帖的网页存档件，归入“网页存档”抬头（2026-12-15 ykla 扩充）。
         "newsgroup-post" | "mail_usenet" | "mailing_list" => "网页存档",
+        // 代码评审页（Phabricator 等）的网页存档件，归入“网页存档”抬头（2026-12-29 ykla 批准）。
+        "code_review" => "网页存档",
         _ => return None,
     })
 }

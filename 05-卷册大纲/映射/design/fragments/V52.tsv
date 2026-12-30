@@ -156,13 +156,13 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 52	5	5.2	5.2.1	提交前评审的惯例强度	filled	
 52	5	5.2	5.2.2	提交说明的首行与正文分界	skeleton	
 52	5	5.2	5.2.3	patchkit 机制的能力边界	skeleton	
-52	5	5.2	5.2.4	提交权限的分区授予	skeleton	
+52	5	5.2	5.2.4	提交权限的分区授予	filled	
 52	5	5.2	5.2.5	代码冻结期审批口令的格式	skeleton	
 52	5	5.2	5.2.6	主线与稳定线的合并等待	skeleton	
 52	5	5.3	5.3.1	测试套件的首次出现	skeleton	
 52	5	5.3	5.3.2	ATF 在 NetBSD 的引入	filled	
 52	5	5.3	5.3.3	Kyua 作为测试驱动的角色	skeleton	
-52	5	5.3	5.3.4	测试套件默认安装的版本界标	skeleton	
+52	5	5.3	5.3.4	测试套件默认安装的版本界标	filled	
 52	5	5.3	5.3.5	四系共用测试工具的收敛程度	filled	
 52	5	5.3	5.3.6	测试框架对多语言的容纳	skeleton	
 52	5	5.4	5.4.1	点发布与零点发布的区分	skeleton	
@@ -175,10 +175,10 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 52	5	5.5	5.5.2	多架构功能的测试义务	skeleton	
 52	5	5.5	5.5.3	构建故障的责任提案	skeleton	
 52	5	5.5	5.5.4	测试回归的回退时限	skeleton	
-52	5	5.5	5.5.5	移植平台分级作为引入门槛	skeleton	
+52	5	5.5	5.5.5	移植平台分级作为引入门槛	filled	
 52	5	5.5	5.5.6	首页对平台覆盖的自述	skeleton	
 52	5	5.6	5.6.1	mdoc 语义标记对手册的限定	skeleton	
-52	5	5.6	5.6.2	mandoc 自 4.8 起构建全部系统手册	skeleton	
+52	5	5.6	5.6.2	mandoc 自 4.8 起构建全部系统手册	filled	
 52	5	5.6	5.6.3	同一源文件多格式输出的配置	skeleton	
 52	5	5.6	5.6.4	手册校验模式对体例的强制	skeleton	
 52	5	5.6	5.6.5	文档树的独立冻结节点	skeleton	
@@ -192,7 +192,7 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 52	5	5.8	5.8.1	MFC 对稳定分支的补丁回流	filled	
 52	5	5.8	5.8.2	三日等待下限的例外情形	skeleton	
 52	5	5.8	5.8.3	vendor 分支与原树的界线	filled	
-52	5	5.8	5.8.4	上游改动进入下游的渠道	skeleton	
+52	5	5.8	5.8.4	上游改动进入下游的渠道	filled	
 52	5	5.8	5.8.5	工具跨系引入的实例	skeleton	
 52	5	5.8	5.8.6	代码共享与分支分化的平衡	skeleton	
 52	6	6.1	6.1.1	重点级移植平台的八席分布	skeleton	
