@@ -123,12 +123,12 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 52	4	4.4	4.4.4	pkgsrc 分支制与季度发布	filled	
 52	4	4.4	4.4.5	包管理工具在基本系统中的位置	filled	
 52	4	4.4	4.4.6	pkgsrc 支持的系统与架构基数	skeleton	
-52	4	4.5	4.5.1	OpenSSH 对受限许可的清理动机	skeleton	
-52	4	4.5	4.5.2	从 ssh 1.2.12 到 OSSH 的来源链	skeleton	
-52	4	4.5	4.5.3	首次导入的 1999 年节点	skeleton	
+52	4	4.5	4.5.1	OpenSSH 对受限许可的清理动机	filled	
+52	4	4.5	4.5.2	从 ssh 1.2.12 到 OSSH 的来源链	filled	
+52	4	4.5	4.5.3	首次导入的 1999 年节点	filled	
 52	4	4.5	4.5.4	核心开发与移植分支的分离	filled	
-52	4	4.5	4.5.5	OpenZFS 跨平台上游的合并方式	skeleton	
-52	4	4.5	4.5.6	WireGuard 从 Linux 内核向外扩散	skeleton	
+52	4	4.5	4.5.5	OpenZFS 跨平台上游的合并方式	filled	
+52	4	4.5	4.5.6	WireGuard 从 Linux 内核向外扩散	filled	
 52	4	4.6	4.6.1	DTrace 在 Sun 的原始用途	skeleton	
 52	4	4.6	4.6.2	以内核模块实现的移植形态	skeleton	
 52	4	4.6	4.6.3	CTF 类型数据对探针的支持	skeleton	
