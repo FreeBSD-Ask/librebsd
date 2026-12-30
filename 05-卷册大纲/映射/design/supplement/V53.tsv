@@ -241,3 +241,11 @@ V53.9.2.5	corpus_gap	12752	CL-RM-508298	official_doc	primary	D1	w2g3-b109	supple
 V53.9.2.5	corpus_gap	12752	CL-RM-508299	official_doc	primary	D1	w2g3-b109	supplemented	DOC_MINE ref12752#46（函数体开括号在第 1 列）
 V53.9.2.6	corpus_gap	12752	CL-RM-508300	official_doc	primary	D1	w2g3-b109	supplemented	DOC_MINE ref12752#2（indent 配置）
 V53.9.2.6	corpus_gap	12727	CL-RM-508301	official_doc	primary	D1	w2g3-b109	supplemented	DOC_MINE ref12727#0（代码检查器）
+V53.7.3.5	corpus_gap	4125	CL-RM-508349	academic_work	primary	D1	w2g3-b110	supplemented	DOC_MINE ref4125#0（许可授予档案）
+V53.7.3.6	corpus_gap	10672	CL-RM-504486	official_doc	primary	D1	w2g3-b110	supplemented	DOC_MINE ref10672#1（GPL 组件遗留）
+V53.7.3.6	corpus_gap	10672	CL-RM-508351	official_doc	primary	D1	w2g3-b110	supplemented	DOC_MINE ref10672#3（GPL 传染条款）
+V53.9.2.1	corpus_gap	12752	CL-RM-508352	official_doc	primary	D1	w2g3-b110	supplemented	DOC_MINE ref12752#2（KNF 旧名与 Berkeley style 1.12）
+V53.9.2.1	corpus_gap	12727	CL-RM-508295	official_doc	primary	D1	w2g3-b110	supplemented	DOC_MINE ref12727#0（CSRG 的 KNF）
+V53.4.8.6	corpus_gap	1818	CL-RM-508353	academic_work	primary	D1	w2g3-b110	supplemented	DOC_MINE ref1818#412（安全级别 -1）
+V53.4.8.6	corpus_gap	1818	CL-RM-508354	academic_work	primary	D1	w2g3-b110	supplemented	DOC_MINE ref1818#486（jail 内禁用 chflags）
+V53.4.8.7	corpus_gap	1818	CL-RM-508355	academic_work	primary	D1	w2g3-b110	supplemented	DOC_MINE ref1818#412（安全级别设定）
