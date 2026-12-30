@@ -2,7 +2,7 @@ vol	filled_scope	total	h1_drift	state	batches	pending_acceptance	last_acceptance
 V01	209	370	0	TR-EXCLUDED	1	1	—	仅作标准与对照	金标准参照卷，不纳入重拟（ykla 2026-12-23 裁定）	定稿 209（filled 208／closed 1）／skeleton 161；金标准参照卷
 V02	102	102	0	TR-ACCEPTED	4	0	V02 全卷（2026-12-23：保留 14／替换 88）	待 T312 全链落账（合并者单写）	—	定稿 102（filled 102／closed 0）／skeleton 0；2026-12-27 正序清障：6 题 B2 日期起头定点修订落账（b002／b003）
 V03	90	90	0	TR-SUBMITTED	7	1	—	待 ykla 验收（90 题）	—	定稿 90（filled 90／closed 0）／skeleton 0
-V04	67	168	0	TR-SUBMITTED	5	1	—	待 ykla 验收（67 题）	—	定稿 67（filled 67／closed 0）／skeleton 101
+V04	168	168	0	TR-DRAFTING	5	0	—	余 101 题（c2 5／c3 22／c4 30／c5 22／c6 22）＋回炉 24 题（c1 15／c2 3／c3 2／c5 2／c6 2）续拟	—	定稿 168（filled 168／closed 0）／skeleton 0；2026-12-30 正序补遗开线：台账 filled_scope 67→168 订正（008-4 b033／b041 后实测），sha 漂移 24 行列回炉
 V05	120	160	0	TR-SUBMITTED	8	1	—	待 ykla 验收（120 题）	—	定稿 120（filled 120／closed 0）／skeleton 40
 V06	50	70	0	TR-SUBMITTED	5	1	—	待 ykla 验收（50 题）	—	定稿 50（filled 50／closed 0）／skeleton 20
 V07	270	270	1	TR-SUBMITTED	30	1	—	待 ykla 验收（270 题）	—	定稿 270（filled 270／closed 0）／skeleton 0
@@ -72,5 +72,5 @@ V70	57	171	55	TR-SUBMITTED	5	1	—	待 ykla 验收（57 题）	—	定稿 57（f
 V71	152	225	0	TR-SUBMITTED	5	1	—	待 ykla 验收（152 题）	—	定稿 152（filled 152／closed 0）／skeleton 73
 V72	67	262	47	TR-SUBMITTED	6	1	—	待 ykla 验收（67 题：c1—c6）	—	定稿 67（filled 67／closed 0）／skeleton 195
 V73	161	196	0	TR-SUBMITTED	5	1	—	待 ykla 验收（161 题）	—	定稿 161（filled 161／closed 0）／skeleton 35
-V74	91	183	15	TR-SUBMITTED	6	1	—	待 ykla 验收（91 题）	—	定稿 91（filled 91／closed 0）／skeleton 92
+V74	91	183	15	TR-SUBMITTED	8	1	—	待 ykla 验收（136 题）	—	定稿 91（filled 91／closed 0）／skeleton 92
 V75	351	579	0	TR-SUBMITTED	12	1	c12、c11、c10、c9（86 题）	待 ykla 验收（351 题：c1—c12；c12—c9 已批 86）	—	定稿 351（filled 351／closed 0）／skeleton 228
