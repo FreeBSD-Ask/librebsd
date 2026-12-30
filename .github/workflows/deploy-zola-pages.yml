@@ -48,10 +48,10 @@ jobs:
         with:
           repository: FreeBSD-Ask/zola-vitepress-theme
           path: theme
-          # 固定到主题仓库 v1.2.0 提交 SHA，不使用可移动的 main 分支：
+          # 固定到主题仓库 v1.3.0 提交 SHA，不使用可移动的 main 分支：
           # 外部主题代码须与执行的渲染文件一一对应；升级时按 ADR-0030／
           # ADR-0035／zola/README.md 替换，禁止回选 v1.1.0。
-          ref: 90a9dac26f761945d104259575ede41eb8bcea45  # main-2026-12-31
+          ref: 51e50fd3a4eeb3229c6ea69874b4b32b78e1b00c  # v1.3.0
           fetch-depth: 1
           persist-credentials: false
 
@@ -119,9 +119,9 @@ jobs:
           test -f "$SITE_DIR/zola.toml"
           test -f "$SITE_DIR/content/_index.md"
 
-      - name: 安装主题审计器 zola-sep-audit（v1.2.0 发布资产）
+      - name: 安装主题审计器 zola-sep-audit（v1.3.0 发布资产）
         run: |
-          INSTALL_DIR="$RUNNER_TEMP/zvt-bin" GITBOOK2ZOLA_VERSION=1.2.0 \
+          INSTALL_DIR="$RUNNER_TEMP/zvt-bin" GITBOOK2ZOLA_VERSION=1.3.0 \
             bash theme/scripts/install-gitbook2zola.sh
           test -x "$RUNNER_TEMP/zvt-bin/zola-sep-audit"
 
