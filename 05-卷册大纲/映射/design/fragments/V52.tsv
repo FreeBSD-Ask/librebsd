@@ -101,11 +101,11 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 52	3	3.4	3.4.5	云平台可用性作为路线的材料限度	skeleton	
 52	4	4.1	4.1.1	386BSD 补丁包的三位协调者	filled	
 52	4	4.1	4.1.2	FreeBSD 1.0 的 Net-2 底本	filled	
-52	4	4.1	4.1.3	NetBSD 建项目时的补丁质量困境	skeleton	
-52	4	4.1	4.1.4	NetBSD 四位创始人的组成	skeleton	
-52	4	4.1	4.1.5	架构无关取向与 i386 取向的分岔	skeleton	
-52	4	4.1	4.1.6	4.4BSD-Lite 重建对代码基线的重置	skeleton	
-52	4	4.2	4.2.1	port 作为受支持架构的命名惯例	skeleton	
+52	4	4.1	4.1.3	NetBSD 建项目时的补丁质量困境	filled	
+52	4	4.1	4.1.4	NetBSD 四位创始人的组成	filled	
+52	4	4.1	4.1.5	架构无关取向与 i386 取向的分岔	filled	
+52	4	4.1	4.1.6	4.4BSD-Lite 重建对代码基线的重置	filled	
+52	4	4.2	4.2.1	port 作为受支持架构的命名惯例	filled	
 52	4	4.2	4.2.2	三层分级对平台维护义务的划分	filled	
 52	4	4.2	4.2.3	MI 变更须惠及重点平台的规则	skeleton	
 52	4	4.2	4.2.4	机器相关支持的开发者责任	skeleton	
