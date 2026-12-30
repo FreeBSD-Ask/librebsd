@@ -233,3 +233,11 @@ V53.4.3.5	corpus_gap	3995	CL-RM-508280	academic_work	primary	D1	w2g3-b108	supple
 V53.5.4.4	corpus_gap	10064	CL-RM-508278	official_doc	primary	D1	w2g3-b108	supplemented	DOC_MINE ref10064#0（hackathon 不是开发者培训）
 V53.9.4.4	corpus_gap	3995	CL-RM-508281	academic_work	primary	D1	w2g3-b108	supplemented	DOC_MINE ref3995#0（主题改写）
 V53.9.4.2	corpus_gap	10064	CL-RM-508244	official_doc	primary	D1	w2g3-b108	supplemented	DOC_MINE ref10064#0（刮痕纪念首届集会）
+V53.7.7.5	corpus_gap	4164	CL-RM-508293	academic_work	primary	D1	w2g3-b109	supplemented	DOC_MINE ref4164#0（非显然修正应有审查）
+V53.9.2.2	corpus_gap	12727	CL-RM-504979	official_doc	primary	D1	w2g3-b109	supplemented	DOC_MINE ref12727#0（基于 4.4BSD-Lite2 风格文件）
+V53.9.2.3	corpus_gap	12752	CL-RM-508296	official_doc	primary	D1	w2g3-b109	supplemented	DOC_MINE ref12752#7（80 字符换行）
+V53.9.2.3	corpus_gap	12752	CL-RM-508297	official_doc	primary	D1	w2g3-b109	supplemented	DOC_MINE ref12752#25（可斟酌的缩进与换行）
+V53.9.2.5	corpus_gap	12752	CL-RM-508298	official_doc	primary	D1	w2g3-b109	supplemented	DOC_MINE ref12752#30（结构体成员声明示例）
+V53.9.2.5	corpus_gap	12752	CL-RM-508299	official_doc	primary	D1	w2g3-b109	supplemented	DOC_MINE ref12752#46（函数体开括号在第 1 列）
+V53.9.2.6	corpus_gap	12752	CL-RM-508300	official_doc	primary	D1	w2g3-b109	supplemented	DOC_MINE ref12752#2（indent 配置）
+V53.9.2.6	corpus_gap	12727	CL-RM-508301	official_doc	primary	D1	w2g3-b109	supplemented	DOC_MINE ref12727#0（代码检查器）
