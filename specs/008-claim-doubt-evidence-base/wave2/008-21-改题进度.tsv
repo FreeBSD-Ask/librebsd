@@ -3,7 +3,7 @@ V01	209	370	0	TR-EXCLUDED	1	1	—	仅作标准与对照	金标准参照卷，不
 V02	102	102	0	TR-ACCEPTED	4	0	V02 全卷（2026-12-23：保留 14／替换 88）	待 T312 全链落账（合并者单写）	—	定稿 102（filled 102／closed 0）／skeleton 0；2026-12-27 正序清障：6 题 B2 日期起头定点修订落账（b002／b003）
 V03	90	90	0	TR-SUBMITTED	7	1	—	待 ykla 验收（90 题）	—	定稿 90（filled 90／closed 0）／skeleton 0
 V04	168	168	0	TR-SUBMITTED	9	1	—	待 ykla 验收（168 题）	—	定稿 168（filled 168／closed 0）／skeleton 0；2026-12-30 正序补遗开线：台账 filled_scope 67→168 订正（008-4 b033／b041 后实测），sha 漂移 24 行列回炉
-V05	120	160	0	TR-SUBMITTED	8	1	—	待 ykla 验收（120 题）	—	定稿 120（filled 120／closed 0）／skeleton 40
+V05	160	160	0	TR-DRAFTING	8	0	—	余 63 题（补遗 40／回炉 23）续拟	—	定稿 160（filled 160／closed 0）／skeleton 0；2026-12-31 正序开线：filled 120→160 订正（008 填充推高），sha 漂移 23 行列回炉
 V06	50	70	0	TR-SUBMITTED	5	1	—	待 ykla 验收（50 题）	—	定稿 50（filled 50／closed 0）／skeleton 20
 V07	270	270	1	TR-SUBMITTED	30	1	—	待 ykla 验收（270 题）	—	定稿 270（filled 270／closed 0）／skeleton 0
 V08	340	340	0	TR-SUBMITTED	11	1	—	待 ykla 验收（340 题）	—	定稿 340（filled 340／closed 0）／skeleton 0
