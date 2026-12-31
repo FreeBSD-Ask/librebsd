@@ -274,11 +274,11 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 49	8	8.8	8.8.3	4.x 与 5.x 的节奏间距	filled	
 49	8	8.8	8.8.4	6.x 系列的收尾版本	filled	
 49	8	8.8	8.8.5	point release 与主版本的关系	filled	
-49	9	9.1	9.1.1	CVS 至 git 的转换工程	skeleton	
-49	9	9.1	9.1.2	提交历史的迁移损失	skeleton	
-49	9	9.1	9.1.3	转换后的工作流规程	skeleton	
-49	9	9.1	9.1.4	转换时点的史料痕迹	skeleton	
-49	9	9.1	9.1.5	版本控制转换的长远效应	skeleton	
+49	9	9.1	9.1.1	CVS 至 git 的转换工程	filled	
+49	9	9.1	9.1.2	提交历史的迁移损失	filled	
+49	9	9.1	9.1.3	转换后的工作流规程	filled	
+49	9	9.1	9.1.4	转换时点的史料痕迹	filled	
+49	9	9.1	9.1.5	版本控制转换的长远效应	filled	
 49	9	9.2	9.2.1	submit 邮件的评审环节	skeleton	
 49	9	9.2	9.2.2	提交权的授予与收回	skeleton	
 49	9	9.2	9.2.3	同行评审的实际强度	skeleton	
