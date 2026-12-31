@@ -63,3 +63,11 @@ V60.10.2.4	corpus_gap	12864	CL-RM-508794	official_doc	primary	D2	w2g8-b199	suppl
 V60.10.2.4	corpus_gap	12867	CL-RM-508795	official_doc	primary	D2	w2g8-b199	supplemented	rpki-client 首页：输出格式
 V60.10.2.5	corpus_gap	12864	CL-RM-508796	official_doc	primary	D2	w2g8-b199	supplemented	OpenBGPD 首页：普通机器作路由器
 V60.10.2.5	corpus_gap	12864	CL-RM-508797	official_doc	primary	D2	w2g8-b199	supplemented	OpenBGPD 首页：用户评价
+V60.10.3.2	corpus_gap	12876	CL-RM-508882	official_doc	primary	D2	w2g8-b200	supplemented	OpenNTPD 首页：每六个月随 OpenBSD 作基础组件发布
+V60.10.3.2	corpus_gap	12876	CL-RM-508883	official_doc	primary	D2	w2g8-b200	supplemented	OpenNTPD 首页：可移植版周期 tarball 发布
+V60.10.3.3	corpus_gap	12876	CL-RM-508884	official_doc	primary	D2	w2g8-b200	supplemented	OpenNTPD 首页：base component 发布形态
+V60.10.3.3	corpus_gap	12879	CL-RM-508885	official_doc	primary	D2	w2g8-b200	supplemented	OpenNTPD 手册页索引：三份手册页
+V60.10.3.4	corpus_gap	12880	CL-RM-508886	official_doc	primary	D2	w2g8-b200	supplemented	OpenNTPD 可移植版页：autotool 与兼容层
+V60.10.3.4	corpus_gap	12880	CL-RM-508887	official_doc	primary	D2	w2g8-b200	supplemented	OpenNTPD 可移植版页：原生接口越多越直接可用
+V60.10.3.5	corpus_gap	12877	CL-RM-508888	official_doc	primary	D2	w2g8-b200	supplemented	OpenNTPD 目标页：安全 DNS 查询与 NTP 池互通
+V60.10.3.5	corpus_gap	12878	CL-RM-508889	official_doc	primary	D2	w2g8-b200	supplemented	OpenNTPD 特性页：HTTPS 二次源校验
