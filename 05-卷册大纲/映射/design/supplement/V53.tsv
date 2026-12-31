@@ -263,3 +263,23 @@ V53.7.9.1	corpus_gap	11663	CL-RM-508437	official_doc	primary	D1	w2g3-b112	supple
 V53.7.9.1	corpus_gap	11663	CL-RM-508438	official_doc	primary	D1	w2g3-b112	supplemented	DOC_MINE ref11663#3（捐助用途）
 V53.2.6.6	corpus_gap	11519	CL-RM-508439	official_doc	primary	D1	w2g3-b112	supplemented	DOC_MINE ref11519#1（基金会支持 OpenSSH 等）
 V53.2.6.6	corpus_gap	11663	CL-RM-508440	official_doc	primary	D1	w2g3-b112	supplemented	DOC_MINE ref11663#1（OpenSSH 等为本项目开发）
+V53.6.8.3	corpus_gap	10809	CL-RM-508457	official_doc	primary	D1	w2g3-b113	supplemented	DOC_MINE ref10809#13（欺凌或辱骂性语言→送审；重复违规→静默丢弃）
+V53.6.8.3	corpus_gap	10809	CL-RM-508458	official_doc	primary	D1	w2g3-b113	supplemented	DOC_MINE ref10809#13（离题→送审或丢弃）
+V53.9.4.5	corpus_gap	10809	CL-RM-508459	official_doc	primary	D1	w2g3-b113	supplemented	DOC_MINE ref10809#6（不含纯文本→径行拒绝；少量附件类型→许可清单）
+V53.9.4.5	corpus_gap	10809	CL-RM-508460	official_doc	primary	D1	w2g3-b113	supplemented	DOC_MINE ref10809#6（其他附件类型→送审）
+V53.6.4.1	corpus_gap	10064	CL-RM-508461	official_doc	primary	D1	w2g3-b113	supplemented	DOC_MINE ref10064#0（资助集会或旅费→联系 Theo de Raadt）
+V53.6.4.1	corpus_gap	10064	CL-RM-508462	official_doc	primary	D1	w2g3-b113	supplemented	DOC_MINE ref10064#0（一般性经费更受关注，也接受免费场地）
+V53.4.1.4	corpus_gap	4421	CL-RM-508463	academic_work	primary	D1	w2g3-b113	supplemented	DOC_MINE ref4421#0（版权 1988 归麦库西克、保留一切权利；许可可向本人申请）
+V53.4.1.4	corpus_gap	4421	CL-RM-508464	academic_work	primary	D1	w2g3-b113	supplemented	DOC_MINE ref4421#0（版权人与创作者均为麦库西克）
+V53.9.3.3	corpus_gap	4421	CL-RM-508464	academic_work	primary	D1	w2g3-b113	supplemented	DOC_MINE ref4421#0（版权人与创作者为麦库西克）
+V53.9.3.3	corpus_gap	4421	CL-RM-508463	academic_work	primary	D1	w2g3-b113	supplemented	DOC_MINE ref4421#0（BSD Daemon Copyright 1988 by McKusick, All Rights Reserved）
+V53.5.1.1	corpus_gap	4421	CL-RM-508465	academic_work	primary	D1	w2g3-b113	supplemented	DOC_MINE ref4421#0（该页引用 Nemeth 在《Unix 系统管理手册》关于守护进程的说法）
+V53.5.1.1	corpus_gap	4421	CL-RM-508464	academic_work	primary	D1	w2g3-b113	supplemented	DOC_MINE ref4421#0（personal daemon 类比 guardian angel）
+V53.4.7.3	corpus_gap	4421	CL-RM-508463	academic_work	primary	D1	w2g3-b114	supplemented	DOC_MINE ref4421#0（版权 1988 归麦库西克、保留一切权利；许可可向本人申请）
+V53.4.7.3	corpus_gap	4421	CL-RM-508382	academic_work	primary	D1	w2g3-b114	supplemented	DOC_MINE ref4421#0（BSD Daemon 最早形象由 John Lasseter 创作）
+V53.9.3.5	corpus_gap	4421	CL-RM-508664	academic_work	primary	D1	w2g3-b114	supplemented	DOC_MINE ref4421#0（图库入口：若干 FreeBSD 出版物使用该形象变体）
+V53.9.3.5	corpus_gap	4421	CL-RM-508382	academic_work	primary	D1	w2g3-b114	supplemented	DOC_MINE ref4421#0（装点众多页面的那个红色小家伙就是 BSD Daemon）
+V53.5.2.4	corpus_gap	4421	CL-RM-508736	academic_work	primary	D1	w2g3-b115	supplemented	DOC_MINE ref4421#0（personal daemon 类比 guardian angel）
+V53.5.2.4	corpus_gap	4421	CL-RM-508465	academic_work	primary	D1	w2g3-b115	supplemented	DOC_MINE ref4421#0（该页引用 Nemeth 在《Unix 系统管理手册》关于守护进程的说法）
+V53.7.9.2	corpus_gap	11663	CL-RM-508767	official_doc	primary	D1	w2g3-b116	supplemented	DOC_MINE ref11663#4（基金会按章程协助项目）
+V53.7.9.2	corpus_gap	11663	CL-RM-508440	official_doc	primary	D1	w2g3-b116	supplemented	DOC_MINE ref11663#1（项目开发 OpenSSH 等重要软件）
