@@ -370,3 +370,8 @@ V61.4.5.2	corpus_gap	12886	CL-RM-508961	official_doc	primary	D2	w2g5-t307-b126	s
 V61.4.5.3	corpus_gap	12887	CL-RM-508965	official_doc	primary	D2	w2g5-t307-b126	supplemented	T307 重取源：Wikipedia 段换 AFL 白皮书＋OSS-Fuzz 文档（ref12886／12887）
 V61.4.5.4	corpus_gap	12886	CL-RM-508969	official_doc	primary	D2	w2g5-t307-b126	supplemented	T307 重取源：Wikipedia 段换 AFL 白皮书＋OSS-Fuzz 文档（ref12886／12887）
 V61.4.5.5	corpus_gap	12886	CL-RM-508973	official_doc	primary	D2	w2g5-t307-b126	supplemented	T307 重取源：Wikipedia 段换 AFL 白皮书＋OSS-Fuzz 文档（ref12886／12887）
+V61.4.6.1	corpus_gap	12895	CL-RM-509018	official_doc	primary	D2	w2g5-t307-b127	supplemented	T307 重取源：Wikipedia 段换 seL4 验证页／假设页／首页（ref12895／12896／12897）
+V61.4.6.2	corpus_gap	12895	CL-RM-509022	official_doc	primary	D2	w2g5-t307-b127	supplemented	T307 重取源：Wikipedia 段换 seL4 验证页／假设页／首页（ref12895／12896／12897）
+V61.4.6.3	corpus_gap	12896	CL-RM-509026	official_doc	primary	D2	w2g5-t307-b127	supplemented	T307 重取源：Wikipedia 段换 seL4 验证页／假设页／首页（ref12895／12896／12897）
+V61.4.6.4	corpus_gap	12896	CL-RM-509030	official_doc	primary	D2	w2g5-t307-b127	supplemented	T307 重取源：Wikipedia 段换 seL4 验证页／假设页／首页（ref12895／12896／12897）
+V61.4.6.5	corpus_gap	12897	CL-RM-509034	official_doc	primary	D2	w2g5-t307-b127	supplemented	T307 重取源：Wikipedia 段换 seL4 验证页／假设页／首页（ref12895／12896／12897）
