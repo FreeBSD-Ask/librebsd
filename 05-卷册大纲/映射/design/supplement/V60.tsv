@@ -81,3 +81,13 @@ V60.10.4.4	corpus_gap	12881	CL-RM-508921	official_doc	primary	D2	w2g8-b201	suppl
 V60.10.4.4	corpus_gap	12883	CL-RM-508922	official_doc	primary	D2	w2g8-b201	supplemented	OpenSMTPD 安全页：同一套严格安全流程
 V60.10.4.5	corpus_gap	12881	CL-RM-508923	official_doc	primary	D2	w2g8-b201	supplemented	OpenSMTPD 首页：起于对其他实现不满
 V60.10.4.5	corpus_gap	12882	CL-RM-508924	official_doc	primary	D2	w2g8-b201	supplemented	OpenSMTPD 目标页：已接受邮件不得丢失
+V60.11.1.1	corpus_gap	12888	CL-RM-508977	official_doc	primary	D2	w2g8-b202	supplemented	mandoc 首页：mdoc／man 工具集
+V60.11.1.1	corpus_gap	12888	CL-RM-508978	official_doc	primary	D2	w2g8-b202	supplemented	mandoc 首页：libmandoc 校验编译器
+V60.11.1.2	corpus_gap	12889	CL-RM-508979	official_doc	primary	D2	w2g8-b202	supplemented	mandoc 历史页：mdocml 加终端输出与 man(7)
+V60.11.1.2	corpus_gap	12888	CL-RM-508980	official_doc	primary	D2	w2g8-b202	supplemented	mandoc 首页：支持的自由与非自由系统
+V60.11.1.3	corpus_gap	12888	CL-RM-508981	official_doc	primary	D2	w2g8-b202	supplemented	mandoc 首页：小、ISO C、ISC 许可
+V60.11.1.3	corpus_gap	12889	CL-RM-508982	official_doc	primary	D2	w2g8-b202	supplemented	mandoc 历史页：2008 年 12 月 mdoc 转 HTML
+V60.11.1.4	corpus_gap	12888	CL-RM-508983	official_doc	primary	D2	w2g8-b202	supplemented	mandoc 首页：OpenBSD 与 BSD.lv 项目
+V60.11.1.4	corpus_gap	12889	CL-RM-508984	official_doc	primary	D2	w2g8-b202	supplemented	mandoc 历史页：2009 年 4 月 6 日导入 OpenBSD
+V60.11.1.5	corpus_gap	12890	CL-RM-508985	official_doc	primary	D2	w2g8-b202	supplemented	mandoc(1) 手册页：-W level
+V60.11.1.5	corpus_gap	12890	CL-RM-508986	official_doc	primary	D2	w2g8-b202	supplemented	mandoc(1) 手册页：退出值六档
