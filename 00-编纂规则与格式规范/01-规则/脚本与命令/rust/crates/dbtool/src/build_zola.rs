@@ -1059,6 +1059,9 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8> {
     let limit_vol: u32 = arg(args, "limit-vol")
         .and_then(|v| v.parse().ok())
         .unwrap_or(0);
+    // 可选的稳定页面日期（TOML offset datetime）。Zola 只为带 date 的页面生成
+    // feed 条目；留空时保持旧行为。
+    let page_date = arg(args, "date");
     let (Some(out_dir), Some(theme_dir), Some(base_url_raw)) = (out_dir, theme_dir, base_url_raw)
     else {
         if arg(args, "out").is_none() {
@@ -1375,7 +1378,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8> {
     ));
     zola_toml.push_str(&format!(
         "feed_filenames = {}\n",
-        zola_json_or("feed_filenames", "[\"feed.xml\"]")
+        zola_json_or("feed_filenames", "[\"feed.xml\", \"atom.xml\"]")
     ));
     zola_toml.push_str(&format!(
         "feed_limit = {}\n",
@@ -1725,8 +1728,10 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8> {
                     ("children".into(), J::Arr(children)),
                 ]));
             }
+            // 章页正文由生成器综合 SUMMARY 标题与模板合成，仓库中没有独立的
+            // 章级总览文件；编辑入口指向维护章标题与顺序的 05-卷册大纲/SUMMARY.md。
             let ch_index_text = format!(
-                "+++\ntitle = {}\ndescription = {}\nweight = {}\nsort_by = \"weight\"\n[extra]\nnav_key = {}\n+++\n\n{}\n",
+                "+++\ntitle = {}\ndescription = {}\nweight = {}\nsort_by = \"weight\"\n[extra]\nnav_key = {}\nedit_path = {}\n+++\n\n{}\n",
                 jkey(&ch_title),
                 jkey(&fill_template(
                     &chapter_description,
@@ -1738,6 +1743,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8> {
                 )),
                 ch.no,
                 jkey(&c_seg),
+                jkey("05-卷册大纲/SUMMARY.md"),
                 ch_body.join("\n").trim_end(),
             );
             write_file(
@@ -1803,8 +1809,12 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8> {
                             jkey(&n.2)
                         ));
                     }
+                    let date_line = page_date
+                        .as_deref()
+                        .map(|date| format!("date = {date}\n"))
+                        .unwrap_or_default();
                     let page_text = format!(
-                        "+++\ntitle = {}\ndescription = {}\nweight = {page_weight}\n[extra]\n{}\n+++\n\n{text}\n",
+                        "+++\ntitle = {}\ndescription = {}\n{date_line}weight = {page_weight}\n[extra]\n{}\n+++\n\n{text}\n",
                         jkey(&format!("{} {}", sub.num, plain_title(&sub.title))),
                         jkey(&desc),
                         extra_lines.join("\n"),
@@ -1845,8 +1855,9 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8> {
     write_file(
         &out.join("content").join("_index.md"),
         &format!(
-            "+++\ntitle = {}\nsort_by = \"weight\"\n[extra]\nnav_key = \"_index\"\n+++\n\n{}\n",
+            "+++\ntitle = {}\nsort_by = \"weight\"\n[extra]\nnav_key = \"_index\"\nedit_path = {}\n+++\n\n{}\n",
             jkey(&title),
+            jkey("05-卷册大纲/目录/zola/site.json"),
             home_body.trim_end()
         ),
     )?;

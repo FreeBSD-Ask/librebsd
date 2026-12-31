@@ -33,12 +33,12 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 52	1	1.6	1.6.2	崩溃后免全盘检查的恢复次序	skeleton	
 52	1	1.6	1.6.3	快照挂起窗口与文件系统体量	skeleton	
 52	1	1.6	1.6.4	WAPBL 日志重放的秒级恢复	skeleton	
-52	1	1.6	1.6.5	日志与软更新的互斥关系	skeleton	
-52	1	1.6	1.6.6	元数据标签的三写安排	skeleton	
-52	1	1.7	1.7.1	merkle 树在校验链中的位置	skeleton	
-52	1	1.7	1.7.2	HAMMER 放弃传播到根指针的取舍	skeleton	
+52	1	1.6	1.6.5	日志与软更新的互斥关系	filled	
+52	1	1.6	1.6.6	元数据标签的三写安排	filled	
+52	1	1.7	1.7.1	merkle 树在校验链中的位置	filled	
+52	1	1.7	1.7.2	HAMMER 放弃传播到根指针的取舍	filled	
 52	1	1.7	1.7.3	校验码的层次差异	filled	
-52	1	1.7	1.7.4	单盘池自愈能力的缺位	skeleton	
+52	1	1.7	1.7.4	单盘池自愈能力的缺位	filled	
 52	1	1.7	1.7.5	ZIL 自校验块的导入读取条件	skeleton	
 52	1	1.7	1.7.6	数据集级快照的对象界定	skeleton	
 52	1	1.8	1.8.1	设计目标陈述作为维度来源	filled	
@@ -48,151 +48,151 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 52	1	1.8	1.8.5	横向比较与分支编年的划界	skeleton	
 52	1	1.8	1.8.6	单支材料的引用限度	skeleton	
 52	2	2.1	2.1.1	单锁内核在对称多处理下的限度	filled	
-52	2	2.1	2.1.2	OpenBSD 多处理器支持的 2000 年起点	skeleton	
+52	2	2.1	2.1.2	OpenBSD 多处理器支持的 2000 年起点	filled	
 52	2	2.1	2.1.3	NetBSD 5.0 的线程模型改写	filled	
-52	2	2.1	2.1.4	处理器亲和性与运行队列的分置	skeleton	
-52	2	2.1	2.1.5	中断线程化对执行上下文的改造	skeleton	
-52	2	2.1	2.1.6	从 4.4BSD 调度器到多核调度的过渡	skeleton	
+52	2	2.1	2.1.4	处理器亲和性与运行队列的分置	filled	
+52	2	2.1	2.1.5	中断线程化对执行上下文的改造	filled	
+52	2	2.1	2.1.6	从 4.4BSD 调度器到多核调度的过渡	filled	
 52	2	2.2	2.2.1	SMPng 起点的 BSDi 经验输入	skeleton	
-52	2	2.2	2.2.2	Giant 与 sched_lock 的初始分工	skeleton	
+52	2	2.2	2.2.2	Giant 与 sched_lock 的初始分工	filled	
 52	2	2.2	2.2.3	锁拆分的测量依据	skeleton	
-52	2	2.2	2.2.4	六年拆锁周期的收尾判定	skeleton	
+52	2	2.2	2.2.4	六年拆锁周期的收尾判定	filled	
 52	2	2.2	2.2.5	遗留 giant 锁子系统的清单	filled	
-52	2	2.2	2.2.6	从拆锁转向测量的重心迁移	skeleton	
+52	2	2.2	2.2.6	从拆锁转向测量的重心迁移	filled	
 52	2	2.3	2.3.1	LWKT 对执行上下文与地址空间的解耦	skeleton	
-52	2	2.3	2.3.2	每处理器自含调度器的绑定规则	skeleton	
-52	2	2.3	2.3.3	仅允许中断线程抢占的次序	skeleton	
-52	2	2.3	2.3.4	跨处理器调度的异步 IPI 通路	skeleton	
-52	2	2.3	2.3.5	内核调度器与用户调度器的两层分工	skeleton	
-52	2	2.4	2.4.1	以消息传递替代共享锁的设计取向	skeleton	
-52	2	2.4	2.4.2	资源归属处理器与消息路由的编排	skeleton	
-52	2	2.4	2.4.3	从 FreeBSD 4 分支切出的代码基线	skeleton	
-52	2	2.4	2.4.4	网络协议线程的按协议分派	skeleton	
-52	2	2.4	2.4.5	用户态消息传递的落地进度	skeleton	
-52	2	2.4	2.4.6	消息式驱动框架的改造幅度	skeleton	
+52	2	2.3	2.3.2	每处理器自含调度器的绑定规则	filled	
+52	2	2.3	2.3.3	仅允许中断线程抢占的次序	filled	
+52	2	2.3	2.3.4	跨处理器调度的异步 IPI 通路	filled	
+52	2	2.3	2.3.5	内核调度器与用户调度器的两层分工	filled	
+52	2	2.4	2.4.1	以消息传递替代共享锁的设计取向	filled	
+52	2	2.4	2.4.2	资源归属处理器与消息路由的编排	filled	
+52	2	2.4	2.4.3	从 FreeBSD 4 分支切出的代码基线	filled	
+52	2	2.4	2.4.4	网络协议线程的按协议分派	filled	
+52	2	2.4	2.4.5	用户态消息传递的落地进度	filled	
+52	2	2.4	2.4.6	消息式驱动框架的改造幅度	filled	
 52	2	2.5	2.5.1	细粒度锁与无锁分区的成本对照	filled	
-52	2	2.5	2.5.2	SMPng 与 LWKT 对 NUMA 的预设差异	skeleton	
-52	2	2.5	2.5.3	OpenBSD 大锁模型的保守收益	skeleton	
-52	2	2.5	2.5.4	NetBSD 调度器模块化的可选余地	skeleton	
+52	2	2.5	2.5.2	SMPng 与 LWKT 对 NUMA 的预设差异	filled	
+52	2	2.5	2.5.3	OpenBSD 大锁模型的保守收益	filled	
+52	2	2.5	2.5.4	NetBSD 调度器模块化的可选余地	filled	
 52	2	2.5	2.5.5	OpenBSD rthread 的一对一实现	filled	
 52	2	2.5	2.5.6	SMPng 收尾目标的公开表述	filled	
-52	3	3.1	3.1.1	vkernel 作为用户态 DragonFly 系统的定位	skeleton	
+52	3	3.1	3.1.1	vkernel 作为用户态 DragonFly 系统的定位	filled	
 52	3	3.1	3.1.2	用户态内核的 gdb 直接调试手段	skeleton	
 52	3	3.1	3.1.3	内核内存由临时文件承载的回收机制	skeleton	
-52	3	3.1	3.1.4	vke 设备与 mbuf 簇的分配规则	skeleton	
+52	3	3.1	3.1.4	vke 设备与 mbuf 簇的分配规则	filled	
 52	3	3.1	3.1.5	VKERNEL64 配置与内核构建入口	skeleton	
-52	3	3.1	3.1.6	虚拟内核平台的 world 构建限制	skeleton	
+52	3	3.1	3.1.6	虚拟内核平台的 world 构建限制	filled	
 52	3	3.2	3.2.1	bhyve 在 FreeBSD 10.0 的入树时点	filled	
 52	3	3.2	3.2.2	bhyve 的 BSD 许可与基本系统身份	skeleton	
 52	3	3.2	3.2.3	EPT 与 RVI 的硬件前提	skeleton	
-52	3	3.2	3.2.4	virtio 为主、AHCI 等仿真为辅	skeleton	
-52	3	3.2	3.2.5	串行控制台与图形控制台的缺省	skeleton	
-52	3	3.2	3.2.6	vmm 设备节点对虚拟机生命周期的绑定	skeleton	
-52	3	3.3	3.3.1	EC2 区域的 AMI 检索路径	skeleton	
-52	3	3.3	3.3.2	Azure 与 GCE 的上架状态差异	skeleton	
-52	3	3.3	3.3.3	UFS 与 ZFS 双镜像的发行安排	skeleton	
-52	3	3.3	3.3.4	预装镜像格式的兼容取舍	skeleton	
-52	3	3.3	3.3.5	Hyper-V 客体的半虚拟化驱动	skeleton	
-52	3	3.3	3.3.6	云平台清单的四家并列	skeleton	
+52	3	3.2	3.2.4	virtio 为主、AHCI 等仿真为辅	filled	
+52	3	3.2	3.2.5	串行控制台与图形控制台的缺省	filled	
+52	3	3.2	3.2.6	vmm 设备节点对虚拟机生命周期的绑定	filled	
+52	3	3.3	3.3.1	EC2 区域的 AMI 检索路径	filled	
+52	3	3.3	3.3.2	Azure 与 GCE 的上架状态差异	filled	
+52	3	3.3	3.3.3	UFS 与 ZFS 双镜像的发行安排	filled	
+52	3	3.3	3.3.4	预装镜像格式的兼容取舍	filled	
+52	3	3.3	3.3.5	Hyper-V 客体的半虚拟化驱动	filled	
+52	3	3.3	3.3.6	云平台清单的四家并列	filled	
 52	3	3.4	3.4.1	监控器与虚拟机的对象关系	skeleton	
-52	3	3.4	3.4.2	OpenBSD vmm 的内核内监控器定位	skeleton	
-52	3	3.4	3.4.3	privsep 与 pledge 对 VM 进程的约束	skeleton	
-52	3	3.4	3.4.4	客体运行对硬件支持的要求	skeleton	
+52	3	3.4	3.4.2	OpenBSD vmm 的内核内监控器定位	filled	
+52	3	3.4	3.4.3	privsep 与 pledge 对 VM 进程的约束	filled	
+52	3	3.4	3.4.4	客体运行对硬件支持的要求	filled	
 52	3	3.4	3.4.5	云平台可用性作为路线的材料限度	skeleton	
-52	4	4.1	4.1.1	386BSD 补丁包的三位协调者	skeleton	
-52	4	4.1	4.1.2	FreeBSD 1.0 的 Net-2 底本	skeleton	
-52	4	4.1	4.1.3	NetBSD 建项目时的补丁质量困境	skeleton	
-52	4	4.1	4.1.4	NetBSD 四位创始人的组成	skeleton	
-52	4	4.1	4.1.5	架构无关取向与 i386 取向的分岔	skeleton	
-52	4	4.1	4.1.6	4.4BSD-Lite 重建对代码基线的重置	skeleton	
-52	4	4.2	4.2.1	port 作为受支持架构的命名惯例	skeleton	
-52	4	4.2	4.2.2	三层分级对平台维护义务的划分	skeleton	
-52	4	4.2	4.2.3	MI 变更须惠及重点平台的规则	skeleton	
-52	4	4.2	4.2.4	机器相关支持的开发者责任	skeleton	
-52	4	4.2	4.2.5	同一 MACHINE_ARCH 的用户态共享	skeleton	
-52	4	4.2	4.2.6	长期失修移植平台的限期清退	skeleton	
-52	4	4.3	4.3.1	OpenBSD 的 4.4BSD 派生身份	skeleton	
+52	4	4.1	4.1.1	386BSD 补丁包的三位协调者	filled	
+52	4	4.1	4.1.2	FreeBSD 1.0 的 Net-2 底本	filled	
+52	4	4.1	4.1.3	NetBSD 建项目时的补丁质量困境	filled	
+52	4	4.1	4.1.4	NetBSD 四位创始人的组成	filled	
+52	4	4.1	4.1.5	架构无关取向与 i386 取向的分岔	filled	
+52	4	4.1	4.1.6	4.4BSD-Lite 重建对代码基线的重置	filled	
+52	4	4.2	4.2.1	port 作为受支持架构的命名惯例	filled	
+52	4	4.2	4.2.2	三层分级对平台维护义务的划分	filled	
+52	4	4.2	4.2.3	MI 变更须惠及重点平台的规则	filled	
+52	4	4.2	4.2.4	机器相关支持的开发者责任	filled	
+52	4	4.2	4.2.5	同一 MACHINE_ARCH 的用户态共享	filled	
+52	4	4.2	4.2.6	长期失修移植平台的限期清退	filled	
+52	4	4.3	4.3.1	OpenBSD 的 4.4BSD 派生身份	filled	
 52	4	4.3	4.3.2	项目宗旨中的主动安全条款	filled	
-52	4	4.3	4.3.3	DragonFly 从 RELENG_4 切出的时点	skeleton	
-52	4	4.3	4.3.4	以消息传递区分于 FreeBSD 5 的立场	skeleton	
+52	4	4.3	4.3.3	DragonFly 从 RELENG_4 切出的时点	filled	
+52	4	4.3	4.3.4	以消息传递区分于 FreeBSD 5 的立场	filled	
 52	4	4.3	4.3.5	分叉时的提交者规模	skeleton	
-52	4	4.3	4.3.6	CSRG 发行版的承继起点	skeleton	
+52	4	4.3	4.3.6	CSRG 发行版的承继起点	filled	
 52	4	4.4	4.4.1	Ports 树与预编译包的双轨供给	filled	
-52	4	4.4	4.4.2	Ports 树规模的量级与体积	skeleton	
+52	4	4.4	4.4.2	Ports 树规模的量级与体积	filled	
 52	4	4.4	4.4.3	pkgsrc 对其他系统的引导安装	filled	
 52	4	4.4	4.4.4	pkgsrc 分支制与季度发布	filled	
-52	4	4.4	4.4.5	包管理工具在基本系统中的位置	skeleton	
-52	4	4.4	4.4.6	pkgsrc 支持的系统与架构基数	skeleton	
-52	4	4.5	4.5.1	OpenSSH 对受限许可的清理动机	skeleton	
-52	4	4.5	4.5.2	从 ssh 1.2.12 到 OSSH 的来源链	skeleton	
-52	4	4.5	4.5.3	首次导入的 1999 年节点	skeleton	
+52	4	4.4	4.4.5	包管理工具在基本系统中的位置	filled	
+52	4	4.4	4.4.6	pkgsrc 支持的系统与架构基数	filled	
+52	4	4.5	4.5.1	OpenSSH 对受限许可的清理动机	filled	
+52	4	4.5	4.5.2	从 ssh 1.2.12 到 OSSH 的来源链	filled	
+52	4	4.5	4.5.3	首次导入的 1999 年节点	filled	
 52	4	4.5	4.5.4	核心开发与移植分支的分离	filled	
-52	4	4.5	4.5.5	OpenZFS 跨平台上游的合并方式	skeleton	
-52	4	4.5	4.5.6	WireGuard 从 Linux 内核向外扩散	skeleton	
+52	4	4.5	4.5.5	OpenZFS 跨平台上游的合并方式	filled	
+52	4	4.5	4.5.6	WireGuard 从 Linux 内核向外扩散	filled	
 52	4	4.6	4.6.1	DTrace 在 Sun 的原始用途	skeleton	
 52	4	4.6	4.6.2	以内核模块实现的移植形态	skeleton	
 52	4	4.6	4.6.3	CTF 类型数据对探针的支持	skeleton	
-52	4	4.6	4.6.4	CDDL 与二进制分发条件	skeleton	
-52	4	4.6	4.6.5	root 独占使用权的安全落差	skeleton	
-52	4	4.6	4.6.6	探针参数不兼容对脚本移植的阻碍	skeleton	
+52	4	4.6	4.6.4	CDDL 与二进制分发条件	filled	
+52	4	4.6	4.6.5	root 独占使用权的安全落差	filled	
+52	4	4.6	4.6.6	探针参数不兼容对脚本移植的阻碍	filled	
 52	4	4.7	4.7.1	eBPF 作为内核内虚拟机的角色	filled	
-52	4	4.7	4.7.2	eBPF 在 Linux 的 2014 年发端	skeleton	
-52	4	4.7	4.7.3	动态追踪与过滤共用同一虚拟机	skeleton	
-52	4	4.7	4.7.4	移植前对 Linux 组件的拆解	skeleton	
-52	4	4.7	4.7.5	解释器与 JIT 的双实现	skeleton	
-52	4	4.7	4.7.6	钩子缺失对追踪能力的限制	skeleton	
-52	4	4.8	4.8.1	Junos 的 FreeBSD 出身	skeleton	
-52	4	4.8	4.8.2	开源软件在设备环境中的加固改写	skeleton	
-52	4	4.8	4.8.3	进程隔离对设备弹性的支撑	skeleton	
-52	4	4.8	4.8.4	OpenSSH 进入其他系统的路径	skeleton	
-52	4	4.8	4.8.5	OpenZFS 在 Linux 与 BSD 间的双向流动	skeleton	
-52	4	4.8	4.8.6	BSD 代码进入商业产品的许可空间	skeleton	
-52	5	5.1	5.1.1	基本系统 2008 年 6 月迁出 CVS	skeleton	
+52	4	4.7	4.7.2	eBPF 在 Linux 的 2014 年发端	filled	
+52	4	4.7	4.7.3	动态追踪与过滤共用同一虚拟机	filled	
+52	4	4.7	4.7.4	移植前对 Linux 组件的拆解	filled	
+52	4	4.7	4.7.5	解释器与 JIT 的双实现	filled	
+52	4	4.7	4.7.6	钩子缺失对追踪能力的限制	filled	
+52	4	4.8	4.8.1	Junos 的 FreeBSD 出身	filled	
+52	4	4.8	4.8.2	开源软件在设备环境中的加固改写	filled	
+52	4	4.8	4.8.3	进程隔离对设备弹性的支撑	filled	
+52	4	4.8	4.8.4	OpenSSH 进入其他系统的路径	filled	
+52	4	4.8	4.8.5	OpenZFS 在 Linux 与 BSD 间的双向流动	filled	
+52	4	4.8	4.8.6	BSD 代码进入商业产品的许可空间	filled	
+52	5	5.1	5.1.1	基本系统 2008 年 6 月迁出 CVS	filled	
 52	5	5.1	5.1.2	文档树 2012 年的迁移	skeleton	
 52	5	5.1	5.1.3	基本系统迁入 Git 的年份	skeleton	
-52	5	5.1	5.1.4	Ports 树 2021 年的迁移	skeleton	
-52	5	5.1	5.1.5	git2svn 导出对旧分支的维持	skeleton	
+52	5	5.1	5.1.4	Ports 树 2021 年的迁移	filled	
+52	5	5.1	5.1.5	git2svn 导出对旧分支的维持	filled	
 52	5	5.1	5.1.6	CVS 作为长期中央仓库的时期	skeleton	
-52	5	5.2	5.2.1	提交前评审的惯例强度	skeleton	
+52	5	5.2	5.2.1	提交前评审的惯例强度	filled	
 52	5	5.2	5.2.2	提交说明的首行与正文分界	skeleton	
 52	5	5.2	5.2.3	patchkit 机制的能力边界	skeleton	
-52	5	5.2	5.2.4	提交权限的分区授予	skeleton	
+52	5	5.2	5.2.4	提交权限的分区授予	filled	
 52	5	5.2	5.2.5	代码冻结期审批口令的格式	skeleton	
 52	5	5.2	5.2.6	主线与稳定线的合并等待	skeleton	
 52	5	5.3	5.3.1	测试套件的首次出现	skeleton	
-52	5	5.3	5.3.2	ATF 在 NetBSD 的引入	skeleton	
+52	5	5.3	5.3.2	ATF 在 NetBSD 的引入	filled	
 52	5	5.3	5.3.3	Kyua 作为测试驱动的角色	skeleton	
-52	5	5.3	5.3.4	测试套件默认安装的版本界标	skeleton	
+52	5	5.3	5.3.4	测试套件默认安装的版本界标	filled	
 52	5	5.3	5.3.5	四系共用测试工具的收敛程度	filled	
 52	5	5.3	5.3.6	测试框架对多语言的容纳	skeleton	
 52	5	5.4	5.4.1	点发布与零点发布的区分	skeleton	
 52	5	5.4	5.4.2	发布周期里程碑的排定	skeleton	
-52	5	5.4	5.4.3	代码冻结对提交权的收束	skeleton	
+52	5	5.4	5.4.3	代码冻结对提交权的收束	filled	
 52	5	5.4	5.4.4	ALPHA 构建对稳定分支的预告	skeleton	
 52	5	5.4	5.4.5	公告体例中的镜像与校验清单	skeleton	
 52	5	5.4	5.4.6	支持窗口与终止期限	skeleton	
-52	5	5.5	5.5.1	MI 与 MD 的代码分层	skeleton	
+52	5	5.5	5.5.1	MI 与 MD 的代码分层	filled	
 52	5	5.5	5.5.2	多架构功能的测试义务	skeleton	
 52	5	5.5	5.5.3	构建故障的责任提案	skeleton	
 52	5	5.5	5.5.4	测试回归的回退时限	skeleton	
-52	5	5.5	5.5.5	移植平台分级作为引入门槛	skeleton	
+52	5	5.5	5.5.5	移植平台分级作为引入门槛	filled	
 52	5	5.5	5.5.6	首页对平台覆盖的自述	skeleton	
 52	5	5.6	5.6.1	mdoc 语义标记对手册的限定	skeleton	
-52	5	5.6	5.6.2	mandoc 自 4.8 起构建全部系统手册	skeleton	
+52	5	5.6	5.6.2	mandoc 自 4.8 起构建全部系统手册	filled	
 52	5	5.6	5.6.3	同一源文件多格式输出的配置	skeleton	
-52	5	5.6	5.6.4	手册校验模式对体例的强制	skeleton	
+52	5	5.6	5.6.4	手册校验模式对体例的强制	filled	
 52	5	5.6	5.6.5	文档树的独立冻结节点	skeleton	
 52	5	5.6	5.6.6	手册页与内核接口的对应	filled	
-52	5	5.7	5.7.1	KNF 作为四系共同底本	skeleton	
-52	5	5.7	5.7.2	制表符缩进与八字符宽度	skeleton	
+52	5	5.7	5.7.1	KNF 作为四系共同底本	filled	
+52	5	5.7	5.7.2	制表符缩进与八字符宽度	filled	
 52	5	5.7	5.7.3	函数返回类型独立成行	skeleton	
 52	5	5.7	5.7.4	GNU 规范的自洽性原则	skeleton	
-52	5	5.7	5.7.5	纯风格改动对合并的干扰	skeleton	
-52	5	5.7	5.7.6	纯风格提交的谨慎要求	skeleton	
+52	5	5.7	5.7.5	纯风格改动对合并的干扰	filled	
+52	5	5.7	5.7.6	纯风格提交的谨慎要求	filled	
 52	5	5.8	5.8.1	MFC 对稳定分支的补丁回流	filled	
 52	5	5.8	5.8.2	三日等待下限的例外情形	skeleton	
-52	5	5.8	5.8.3	vendor 分支与原树的界线	skeleton	
-52	5	5.8	5.8.4	上游改动进入下游的渠道	skeleton	
+52	5	5.8	5.8.3	vendor 分支与原树的界线	filled	
+52	5	5.8	5.8.4	上游改动进入下游的渠道	filled	
 52	5	5.8	5.8.5	工具跨系引入的实例	skeleton	
 52	5	5.8	5.8.6	代码共享与分支分化的平衡	skeleton	
 52	6	6.1	6.1.1	重点级移植平台的八席分布	skeleton	
@@ -210,12 +210,12 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 52	6	6.3	6.3.1	netgraph 图状结构对协议组合的支撑	filled	
 52	6	6.3	6.3.2	节点类型按需自动装载的机制	skeleton	
 52	6	6.3	6.3.3	桥接对 MAC 学习表的依赖	skeleton	
-52	6	6.3	6.3.4	生成树协议对环路的抑制	skeleton	
-52	6	6.3	6.3.5	链路聚合六种协议的并存	skeleton	
+52	6	6.3	6.3.4	生成树协议对环路的抑制	filled	
+52	6	6.3	6.3.5	链路聚合六种协议的并存	filled	
 52	6	6.3	6.3.6	VNET 把全局变量改为每实例	skeleton	
 52	6	6.4	6.4.1	netmap 对三项包处理成本的处理	filled	
-52	6	6.4	6.4.2	单核 14.88 Mpps 的实测上限	skeleton	
-52	6	6.4	6.4.3	零拷贝与内核内存保护的兼顾	skeleton	
+52	6	6.4	6.4.2	单核 14.88 Mpps 的实测上限	filled	
+52	6	6.4	6.4.3	零拷贝与内核内存保护的兼顾	filled	
 52	6	6.4	6.4.4	iflib 对驱动样板代码的收拢	skeleton	
 52	6	6.4	6.4.5	驱动框架的三层职能划分	skeleton	
 52	6	6.4	6.4.6	SCTP 协议的多宿主支持	skeleton	

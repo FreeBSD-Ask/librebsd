@@ -1,6 +1,14 @@
 subsection_id	kind	reason	proposal	status	resolution_kind	resolution_ref	resolution_claim_id	registered_date	date_src
+V52.1.1.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-fs.messages.1200012	CL-RM-305206	2026-12-29	git
+V52.1.1.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-fs.messages.1199911	CL-RM-305181	2026-12-29	git
+V52.1.1.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-fs.messages.1199914	CL-RM-305182	2026-12-29	git
+V52.1.1.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-fs.messages.1199916	CL-RM-305183	2026-12-29	git
+V52.1.1.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-fs.messages.1199921	CL-RM-305185	2026-12-29	git
+V52.1.1.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-fs.messages.1199924	CL-RM-305186	2026-12-29	git
+V52.1.1.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-fs.messages.1199927	CL-RM-305187	2026-12-29	git
 V52.1.1.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	doc_mine	ref:10316	CL-RM-494171	2026-11-06	git
-V52.1.1.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
+V52.1.1.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	doc_mine	DOC_MINE:ref690#10	CL-6-214	2026-12-29	git
+V52.1.1.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	doc_mine	DOC_MINE:ref667#22	CL-RM-496699	2026-12-29	git
 V52.1.1.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	doc_mine	ref:10316	CL-RM-496696	2026-11-06	git
 V52.1.1.6	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	doc_mine	ref:10316	CL-RM-494167	2026-11-06	git
 V52.1.2.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	doc_mine	DOC_MINE:ref728#4	CL-6-001	2026-11-06	git
@@ -9,171 +17,235 @@ V52.1.2.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内�
 V52.1.2.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	doc_mine	DOC_MINE:ref688#43	CL-6-005	2026-11-06	git
 V52.1.2.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	doc_mine	ref:667	CL-RM-495048	2026-11-06	git
 V52.1.2.6	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	doc_mine	DOC_MINE:ref688#50	CL-6-006	2026-11-06	git
-V52.1.3.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.1.3.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.1.3.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.1.3.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.1.3.6	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.1.4.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.1.4.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.1.4.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.1.4.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.1.4.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.1.4.6	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.1.5.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.1.5.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.1.5.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.1.5.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.1.5.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.1.5.6	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.1.6.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.1.6.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.1.6.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.1.6.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.1.6.6	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.1.7.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.1.7.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.1.7.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
+V52.1.3.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	doc_mine	DOC_MINE:ref3760#0	CL-6-215	2026-12-29	git
+V52.1.3.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-geom.messages.1218166	CL-RM-019413	2026-12-29	git
+V52.1.3.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	doc_mine	DOC_MINE:ref10349#4	CL-RM-494086	2026-12-29	git
+V52.1.3.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-hackers.messages.1290367	CL-RM-109359	2026-12-29	git
+V52.1.3.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	doc_mine	DOC_MINE:ref3760#0	CL-6-216	2026-12-29	git
+V52.1.3.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-geom.messages.1218117	CL-RM-019399	2026-12-29	git
+V52.1.3.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-fs.messages.1211505	CL-RM-316587	2026-12-29	git
+V52.1.3.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-fs.messages.1211506	CL-RM-316588	2026-12-29	git
+V52.1.3.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-fs.messages.1211777	CL-RM-319934	2026-12-29	git
+V52.1.3.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-fs.messages.1211779	CL-RM-319936	2026-12-29	git
+V52.1.3.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-fs.messages.1212425	CL-RM-320219	2026-12-29	git
+V52.1.3.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:usenet_mail.messages.181743	CL-RM-055545	2026-12-29	git
+V52.1.3.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	doc_mine	DOC_MINE:ref3760#0	CL-6-217	2026-12-29	git
+V52.1.3.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-doc.messages.1129480	CL-RM-242699	2026-12-29	git
+V52.1.3.6	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	doc_mine	DOC_MINE:ref3760#0	CL-6-218	2026-12-29	git
+V52.1.3.6	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-current.messages.1045484	CL-RM-233644	2026-12-29	git
+V52.1.4.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	doc_mine	DOC_MINE:ref2073#0	CL-RM-501869	2026-12-29	git
+V52.1.4.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:dragonfly_mail.messages.1576324	CL-RM-046127	2026-12-29	git
+V52.1.4.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	doc_mine	DOC_MINE:ref10521#5	CL-RM-506592	2026-12-29	git
+V52.1.4.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:dragonfly_mail.messages.1562984	CL-RM-046031	2026-12-29	git
+V52.1.4.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	doc_mine	DOC_MINE:ref10521#4	CL-RM-506542	2026-12-29	git
+V52.1.4.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:dragonfly_mail.messages.1583701	CL-RM-046025	2026-12-29	git
+V52.1.4.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:dragonfly_mail.messages.1986934	CL-RM-046138	2026-12-29	git
+V52.1.4.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:dragonfly_mail.messages.1986939	CL-RM-046139	2026-12-29	git
+V52.1.4.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:dragonfly_mail.messages.2204518	CL-RM-505792	2026-12-29	git
+V52.1.4.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:tech-kern.messages.362218	CL-RM-310432	2026-12-29	git
+V52.1.4.6	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	doc_mine	DOC_MINE:ref10521#5	CL-RM-507385	2026-12-29	git
+V52.1.4.6	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:dragonfly_mail.messages.1538829	CL-RM-506153	2026-12-29	git
+V52.1.5.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	doc_mine	DOC_MINE:ref10521#1	CL-RM-507383	2026-12-29	git
+V52.1.5.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:dragonfly_mail.messages.2185426	CL-RM-505791	2026-12-29	git
+V52.1.5.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:dragonfly_mail.messages.2127424	CL-RM-047730	2026-12-29	git
+V52.1.5.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:dragonfly_mail.messages.2185426	CL-RM-505791	2026-12-29	git
+V52.1.5.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	doc_mine	DOC_MINE:ref10509#1	CL-RM-506465	2026-12-29	git
+V52.1.5.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:dragonfly_mail.messages.2127424	CL-RM-047730	2026-12-29	git
+V52.1.5.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:dragonfly_mail.messages.2185426	CL-RM-505791	2026-12-29	git
+V52.1.5.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:dragonfly_mail.messages.2127424	CL-RM-047730	2026-12-29	git
+V52.1.5.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:dragonfly_mail.messages.2185426	CL-RM-505791	2026-12-29	git
+V52.1.5.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:dragonfly_mail.messages.2127424	CL-RM-047730	2026-12-29	git
+V52.1.5.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:dragonfly_mail.messages.2185426	CL-RM-505791	2026-12-29	git
+V52.1.5.6	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:dragonfly_mail.messages.1579597	CL-RM-046071	2026-12-29	git
+V52.1.5.6	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:dragonfly_mail.messages.2185426	CL-RM-505791	2026-12-29	git
+V52.1.6.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-fs.messages.1211992	CL-RM-320037	2026-12-29	git
+V52.1.6.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:usenet_mail.messages.232631	CL-RM-106501	2026-12-29	git
+V52.1.6.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:tech-kern.messages.225517	CL-RM-267070	2026-12-29	git
+V52.1.6.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:tech-kern.messages.215155	CL-RM-245613	2026-12-29	git
+V52.1.6.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-hackers.messages.1290032	CL-RM-109278	2026-12-29	git
+V52.1.6.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	doc_mine	DOC_MINE:ref12769#18	CL-RM-506867	2026-12-29	git
+V52.1.6.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	doc_mine	DOC_MINE:ref12769#3	CL-RM-506865	2026-12-29	git
+V52.1.6.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:tech-kern.messages.152807	CL-RM-186047	2026-12-29	git
+V52.1.6.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:tech-kern.messages.153518	CL-RM-186606	2026-12-30	git
+V52.1.6.6	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-fs.messages.1204214	CL-RM-306814	2026-12-30	git
+V52.1.7.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-fs.messages.1204429	CL-RM-306897	2026-12-30	git
+V52.1.7.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:dragonfly_mail.messages.2197527	CL-RM-505797	2026-12-30	git
+V52.1.7.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-fs.messages.1199937	CL-RM-305189	2026-12-29	git
+V52.1.7.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-fs.messages.1199973	CL-RM-305202	2026-12-29	git
+V52.1.7.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-hackers.messages.1301471	CL-RM-128625	2026-12-30	git
 V52.1.7.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
 V52.1.7.6	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
+V52.1.8.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-fs.messages.1209043	CL-RM-315660	2026-12-29	git
+V52.1.8.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-fs.messages.1212413	CL-RM-320215	2026-12-29	git
+V52.1.8.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-fs.messages.1212414	CL-RM-320216	2026-12-29	git
+V52.1.8.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-fs.messages.1212417	CL-RM-320217	2026-12-29	git
+V52.1.8.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-fs.messages.1212418	CL-RM-320218	2026-12-29	git
+V52.1.8.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-fs.messages.1212660	CL-RM-320304	2026-12-29	git
+V52.1.8.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-fs.messages.1212665	CL-RM-320306	2026-12-29	git
+V52.1.8.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:usenet_mail.messages.180491	CL-RM-054885	2026-12-29	git
+V52.1.8.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-fs.messages.1208802	CL-RM-315532	2026-12-29	git
+V52.1.8.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-fs.messages.1210461	CL-RM-316285	2026-12-29	git
 V52.1.8.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
 V52.1.8.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
 V52.1.8.6	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
 V52.2.1.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	doc_mine	ref:532	CL-RM-495050	2026-11-06	git
-V52.2.1.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.2.1.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.2.1.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.2.1.6	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
+V52.2.1.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:openbsd_mail.messages.202281	CL-RM-422599	2026-12-30	git
+V52.2.1.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:tech-kern.messages.213852	CL-RM-033499	2026-12-29	git
+V52.2.1.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:tech-kern.messages.213871	CL-RM-033500	2026-12-29	git
+V52.2.1.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:tech-kern.messages.213878	CL-RM-033502	2026-12-29	git
+V52.2.1.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:tech-kern.messages.213926	CL-RM-033505	2026-12-29	git
+V52.2.1.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:tech-kern.messages.213975	CL-RM-033508	2026-12-29	git
+V52.2.1.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:tech-kern.messages.214388	CL-RM-033509	2026-12-29	git
+V52.2.1.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:tech-kern.messages.214429	CL-RM-033511	2026-12-29	git
+V52.2.1.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-smp.messages.2508469	CL-RM-132121	2026-12-30	git
+V52.2.1.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:tech-kern.messages.310804	CL-RM-300209	2026-12-30	git
+V52.2.1.6	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-smp.messages.2509220	CL-RM-132330	2026-12-30	git
 V52.2.2.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.2.2.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
+V52.2.2.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:tech-kern.messages.121435	CL-RM-119242	2026-12-30	git
 V52.2.2.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.2.2.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.2.2.6	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
+V52.2.2.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-smp.messages.2503716	CL-RM-130384	2026-12-30	git
+V52.2.2.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-smp.messages.2504113	CL-RM-130434	2026-12-29	git
+V52.2.2.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-smp.messages.2504117	CL-RM-130435	2026-12-29	git
+V52.2.2.6	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-hackers.messages.1278724	CL-RM-098040	2026-12-30	git
 V52.2.3.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.2.3.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.2.3.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.2.3.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.2.3.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.2.4.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.2.4.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.2.4.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.2.4.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.2.4.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.2.4.6	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.2.5.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.2.5.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.2.5.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
+V52.2.3.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:dragonfly_mail.messages.1395403	CL-RM-502946	2026-12-30	git
+V52.2.3.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:dragonfly_mail.messages.17696	CL-RM-045876	2026-12-30	git
+V52.2.3.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:dragonfly_mail.messages.1335317	CL-RM-502969	2026-12-30	git
+V52.2.3.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:dragonfly_mail.messages.1477100	CL-RM-502949	2026-12-30	git
+V52.2.4.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:dragonfly_mail.messages.1335320	CL-RM-503010	2026-12-30	git
+V52.2.4.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:dragonfly_mail.messages.1335320	CL-RM-503010	2026-12-30	git
+V52.2.4.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:dragonfly_mail.messages.1335377	CL-RM-502947	2026-12-30	git
+V52.2.4.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:dragonfly_mail.messages.283248	CL-RM-504446	2026-12-30	git
+V52.2.4.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:dragonfly_mail.messages.1344520	CL-RM-506080	2026-12-30	git
+V52.2.4.6	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:dragonfly_mail.messages.1335299	CL-RM-502975	2026-12-30	git
+V52.2.5.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-smp.messages.2504104	CL-RM-130429	2026-12-29	git
+V52.2.5.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:tech-net.messages.265538	CL-RM-016067	2026-12-29	git
+V52.2.5.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:tech-net.messages.265550	CL-RM-016069	2026-12-29	git
+V52.2.5.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:dragonfly_mail.messages.1802277	CL-RM-505101	2026-12-30	git
+V52.2.5.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:tech-kern.messages.209155	CL-RM-234617	2026-12-30	git
+V52.2.5.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:dragonfly_mail.messages.1527011	CL-RM-505006	2026-12-30	git
 V52.2.5.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:usenet_mail.messages.209457	CL-RM-095873	2026-11-06	git
 V52.2.5.6	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	doc_mine	ref:532	CL-RM-495052	2026-11-06	git
-V52.3.1.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
+V52.3.1.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:dragonfly_mail.messages.1542222	CL-RM-506011	2026-12-30	git
 V52.3.1.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
 V52.3.1.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.3.1.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
+V52.3.1.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:dragonfly_mail.messages.1542262	CL-RM-045790	2026-12-30	git
 V52.3.1.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.3.1.6	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
+V52.3.1.6	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:dragonfly_mail.messages.1542266	CL-RM-506012	2026-12-30	git
 V52.3.2.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
 V52.3.2.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.3.2.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.3.2.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.3.2.6	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.3.3.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.3.3.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.3.3.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.3.3.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.3.3.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.3.3.6	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
+V52.3.2.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:tech-kern.messages.218173	CL-RM-258336	2026-12-30	git
+V52.3.2.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-arm.messages.904395	CL-RM-255583	2026-12-30	git
+V52.3.2.6	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-doc.messages.1132975	CL-RM-257966	2026-12-30	git
+V52.3.3.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-cloud.messages.1022759	CL-RM-010268	2026-12-30	git
+V52.3.3.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-arm.messages.908349	CL-RM-271826	2026-12-30	git
+V52.3.3.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-cloud.messages.1022952	CL-RM-010270	2026-12-30	git
+V52.3.3.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-ppc.messages.2142344	CL-RM-150293	2026-12-30	git
+V52.3.3.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-net.messages.1480370	CL-RM-148784	2026-12-30	git
+V52.3.3.6	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-cloud.messages.1022901	CL-RM-010269	2026-12-30	git
 V52.3.4.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.3.4.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.3.4.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.3.4.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
+V52.3.4.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:pkgsrc-users.messages.414226	CL-RM-256646	2026-12-30	git
+V52.3.4.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:openbsd_mail.messages.233061	CL-RM-025761	2026-12-30	git
+V52.3.4.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-arm.messages.911378	CL-RM-272198	2026-12-30	git
 V52.3.4.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.4.1.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.4.1.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.4.1.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.4.1.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.4.1.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.4.1.6	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.4.2.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.4.2.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.4.2.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.4.2.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.4.2.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.4.2.6	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.4.3.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
+V52.4.1.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:usenet_mail.messages.172278	CL-RM-493851	2026-12-30	git
+V52.4.1.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-sparc64.messages.2515624	CL-RM-138330	2026-12-30	git
+V52.4.1.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:usenet_mail.messages.132088	CL-RM-016919	2026-12-30	git
+V52.4.1.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:usenet_mail.messages.130542	CL-RM-016800	2026-12-30	git
+V52.4.1.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:usenet_mail.messages.159991	CL-RM-506427	2026-12-30	git
+V52.4.1.6	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-lite.messages.9129	CL-RM-010172	2026-12-30	git
+V52.4.2.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:netbsd-ports.messages.41273	CL-RM-010981	2026-12-30	git
+V52.4.2.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:port-arm.messages.260572	CL-RM-066000	2026-12-30	git
+V52.4.2.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-sparc64.messages.2516015	CL-RM-138409	2026-12-30	git
+V52.4.2.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-sparc64.messages.2515215	CL-RM-138220	2026-12-30	git
+V52.4.2.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:port-sparc64.messages.455020	CL-RM-011287	2026-12-30	git
+V52.4.2.6	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:port-arm.messages.260577	CL-RM-066001	2026-12-30	git
+V52.4.3.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:usenet_mail.messages.140966	CL-RM-017282	2026-12-30	git
 V52.4.3.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:usenet_mail.messages.219807	CL-RM-107343	2026-11-06	git
-V52.4.3.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.4.3.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
+V52.4.3.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd_mail_core.messages.872829	CL-RM-502977	2026-12-30	git
+V52.4.3.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:dragonfly_mail.messages.1335377	CL-RM-502947	2026-12-30	git
 V52.4.3.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.4.3.6	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.4.4.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.4.4.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.4.4.6	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.4.5.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.4.5.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.4.5.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.4.5.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.4.5.6	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
+V52.4.3.6	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-ports.messages.1681542	CL-RM-387281	2026-12-30	git
+V52.4.4.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:openbsd_mail.messages.209717	CL-RM-441972	2026-12-29	git
+V52.4.4.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-questions.messages.2692702	CL-RM-507027	2026-12-30	git
+V52.4.4.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:tech-pkg.messages.273373	CL-RM-155947	2026-12-29	git
+V52.4.4.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:tech-pkg.messages.272296	CL-RM-054122	2026-12-29	git
+V52.4.4.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:tech-pkg.messages.273365	CL-RM-155945	2026-12-29	git
+V52.4.4.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-pkgbase.messages.1552472	CL-RM-010406	2026-12-30	git
+V52.4.4.6	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:pkgsrc-users.messages.412192	CL-RM-256141	2026-12-30	git
+V52.4.5.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-ports.messages.1694187	CL-RM-418313	2026-12-30	git
+V52.4.5.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-ports.messages.1676030	CL-RM-369637	2026-12-30	git
+V52.4.5.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:usenet_mail.messages.186533	CL-RM-011965	2026-12-30	git
+V52.4.5.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-security.messages.2497058	CL-RM-330647	2026-12-29	git
+V52.4.5.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-security.messages.2497059	CL-RM-330648	2026-12-29	git
+V52.4.5.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-dtrace.messages.1145504	CL-RM-010550	2026-12-30	git
+V52.4.5.6	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-current.messages.1038887	CL-RM-203246	2026-12-30	git
 V52.4.6.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	doc_mine	DOC_MINE:ref205#4	CL-6-009	2026-11-06	git
 V52.4.6.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	doc_mine	DOC_MINE:ref591#5	CL-6-011	2026-11-06	git
 V52.4.6.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-ports.messages.1673637	CL-RM-367571	2026-11-06	git
-V52.4.6.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.4.6.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.4.6.6	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.4.7.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.4.7.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.4.7.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.4.7.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.4.7.6	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.4.8.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.4.8.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.4.8.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.4.8.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.4.8.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.4.8.6	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.5.1.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
+V52.4.6.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-questions.messages.2311489	CL-RM-270556	2026-12-30	git
+V52.4.6.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-current.messages.1044827	CL-RM-233426	2026-12-30	git
+V52.4.6.6	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-hackers.messages.1303835	CL-RM-139307	2026-12-30	git
+V52.4.7.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:tech-net.messages.265754	CL-RM-016085	2026-12-29	git
+V52.4.7.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:tech-net.messages.265778	CL-RM-016088	2026-12-29	git
+V52.4.7.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:tech-kern.messages.2334852	CL-RM-321879	2026-12-30	git
+V52.4.7.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:tech-kern.messages.2334852	CL-RM-321879	2026-12-30	git
+V52.4.7.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:tech-net.messages.270124	CL-RM-016433	2026-12-30	git
+V52.4.7.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-i386.messages.1349247	CL-RM-134150	2026-12-30	git
+V52.4.7.6	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-hackers.messages.2535189	CL-RM-299449	2026-12-30	git
+V52.4.8.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-net.messages.1468729	CL-RM-135263	2026-12-30	git
+V52.4.8.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-hackers.messages.1308484	CL-RM-148303	2026-12-30	git
+V52.4.8.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-net.messages.1468729	CL-RM-135263	2026-12-30	git
+V52.4.8.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:openbsd_mail.messages.231696	CL-RM-493581	2026-12-30	git
+V52.4.8.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-afs.messages.830775	CL-RM-010419	2026-12-30	git
+V52.4.8.6	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-advocacy.messages.830792	CL-RM-196661	2026-12-30	git
+V52.5.1.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:ctm-announce.messages.22513	CL-RM-010215	2026-12-30	git
 V52.5.1.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
 V52.5.1.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.5.1.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.5.1.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
+V52.5.1.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-ports.messages.1672955	CL-RM-365220	2026-12-30	git
+V52.5.1.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-announce.messages.855524	CL-RM-500209	2026-12-30	git
 V52.5.1.6	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.5.2.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
+V52.5.2.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:tech-kern.messages.222785	CL-RM-262105	2026-12-30	git
 V52.5.2.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
 V52.5.2.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.5.2.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
+V52.5.2.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-ports.messages.1676425	CL-RM-378843	2026-12-30	git
 V52.5.2.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
 V52.5.2.6	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
 V52.5.3.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.5.3.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
+V52.5.3.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:atf-devel.messages.26	CL-RM-010265	2026-12-30	git
 V52.5.3.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.5.3.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
+V52.5.3.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-testing.messages.15497	CL-RM-010608	2026-12-30	git
+V52.5.3.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:tech-net.messages.265715	CL-RM-016081	2026-12-29	git
+V52.5.3.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:tech-net.messages.265719	CL-RM-016082	2026-12-29	git
 V52.5.3.6	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
 V52.5.4.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
 V52.5.4.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.5.4.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
+V52.5.4.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-ports-announce.messages.1674251	CL-RM-500814	2026-12-30	git
 V52.5.4.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
 V52.5.4.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
 V52.5.4.6	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.5.5.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
+V52.5.5.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-smp.messages.2510189	CL-RM-132515	2026-12-30	git
 V52.5.5.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
 V52.5.5.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
 V52.5.5.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.5.5.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
+V52.5.5.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-questions.messages.2217074	CL-RM-134687	2026-12-30	git
 V52.5.5.6	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
 V52.5.6.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.5.6.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
+V52.5.6.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-doc.messages.1135854	CL-RM-265113	2026-12-30	git
 V52.5.6.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.5.6.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
+V52.5.6.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:openbsd_mail.messages.231557	CL-RM-493466	2026-12-30	git
 V52.5.6.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
 V52.5.6.6	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	doc_mine	ref:10432	CL-RM-495054	2026-11-06	git
-V52.5.7.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.5.7.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
+V52.5.7.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:tech-kern.messages.222421	CL-RM-261865	2026-12-30	git
+V52.5.7.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:tech-kern.messages.127888	CL-RM-147506	2026-12-30	git
 V52.5.7.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
 V52.5.7.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.5.7.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.5.7.6	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
+V52.5.7.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-hackers.messages.2584694	CL-RM-381237	2026-12-30	git
+V52.5.7.6	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-hackers.messages.1309245	CL-RM-149494	2026-12-30	git
+V52.5.8.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-advocacy.messages.826506	CL-RM-196109	2026-12-29	git
 V52.5.8.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.5.8.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.5.8.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
+V52.5.8.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-hackers.messages.2585762	CL-RM-381632	2026-12-30	git
+V52.5.8.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-net.messages.1463316	CL-RM-133385	2026-12-30	git
 V52.5.8.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
 V52.5.8.6	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
 V52.6.1.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
@@ -181,18 +253,23 @@ V52.6.1.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内�
 V52.6.1.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
 V52.6.1.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
 V52.6.1.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
+V52.6.1.6	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-isdn.messages.1370063	CL-RM-062112	2026-12-29	git
+V52.6.1.6	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-isdn.messages.1370106	CL-RM-062121	2026-12-29	git
 V52.6.2.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
 V52.6.2.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
+V52.6.2.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:usenet_mail.messages.185250	CL-RM-059523	2026-12-29	git
+V52.6.2.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:usenet_mail.messages.185251	CL-RM-059524	2026-12-29	git
 V52.6.2.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
 V52.6.2.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
 V52.6.2.6	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
+V52.6.3.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:openbsd_mail.messages.210256	CL-RM-442373	2026-12-29	git
 V52.6.3.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
 V52.6.3.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.6.3.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.6.3.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
+V52.6.3.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-net.messages.1444783	CL-RM-121301	2026-12-30	git
+V52.6.3.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-net.messages.1462164	CL-RM-133239	2026-12-30	git
 V52.6.3.6	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	doc_mine	ref671#5	CL-5-104	2026-11-06	git
-V52.6.4.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
-V52.6.4.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
+V52.6.4.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-net.messages.1466637	CL-RM-134551	2026-12-30	git
+V52.6.4.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-net.messages.1463567	CL-RM-133416	2026-12-30	git
 V52.6.4.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-drivers.messages.1144709	CL-RM-011169	2026-11-06	git
 V52.6.4.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
 V52.6.4.6	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
@@ -219,13 +296,40 @@ V52.7.3.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内�
 V52.7.3.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
 V52.7.3.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
 V52.7.3.6	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	doc_mine	DOC_MINE:ref206#1	CL-6-016	2026-11-06	git
+V52.7.4.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷） ｜ 同题多块：ROW_MINE:tech-pkg.messages.272343；ROW_MINE:tech-pkg.messages.272415	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:tech-pkg.messages.272343	CL-RM-054131;CL-RM-054143	2026-12-29	git
 V52.7.4.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
 V52.7.4.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
+V52.7.4.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷） ｜ 同题多块：ROW_MINE:tech-pkg.messages.272321；ROW_MINE:tech-pkg.messages.272377	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:tech-pkg.messages.272321	CL-RM-054128;CL-RM-054137	2026-12-29	git
+V52.7.4.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:tech-pkg.messages.272285	CL-RM-054121	2026-12-29	git
+V52.7.4.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:dragonfly_mail.messages.307	CL-RM-046422	2026-12-29	git
+V52.7.4.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:dragonfly_mail.messages.10186	CL-RM-046461	2026-12-29	git
 V52.7.4.6	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
+V52.7.5.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:usenet_mail.messages.180346	CL-RM-054869	2026-12-29	git
+V52.7.5.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:usenet_mail.messages.180362	CL-RM-054870	2026-12-29	git
 V52.7.5.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
 V52.7.5.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
 V52.7.5.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
+V52.7.5.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:usenet_mail.messages.147009	CL-RM-037048	2026-12-29	git
+V52.7.5.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:usenet_mail.messages.180429	CL-RM-054877	2026-12-29	git
+V52.7.5.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:usenet_mail.messages.181377	CL-RM-055510	2026-12-29	git
+V52.7.5.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:usenet_mail.messages.181986	CL-RM-055584	2026-12-29	git
+V52.7.5.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:dragonfly_mail.messages.2069748	CL-RM-046431	2026-12-29	git
+V52.7.5.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:dragonfly_mail.messages.2066916	CL-RM-046434	2026-12-29	git
+V52.7.5.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:dragonfly_mail.messages.10161	CL-RM-046437	2026-12-29	git
+V52.7.5.5	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:dragonfly_mail.messages.1613786	CL-RM-046439	2026-12-29	git
 V52.7.5.6	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
+V52.7.6.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-fs.messages.1210258	CL-RM-316203	2026-12-29	git
+V52.7.6.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:freebsd-fs.messages.1210259	CL-RM-316204	2026-12-29	git
+V52.7.6.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:tech-kern.messages.116923	CL-RM-112911	2026-12-29	git
+V52.7.6.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:tech-kern.messages.116924	CL-RM-112912	2026-12-29	git
+V52.7.6.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:tech-kern.messages.116925	CL-RM-112913	2026-12-29	git
+V52.7.6.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:tech-kern.messages.116927	CL-RM-112915	2026-12-29	git
+V52.7.6.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:tech-kern.messages.116933	CL-RM-112921	2026-12-29	git
+V52.7.6.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:tech-kern.messages.116935	CL-RM-112923	2026-12-29	git
+V52.7.6.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:tech-kern.messages.116937	CL-RM-112925	2026-12-29	git
+V52.7.6.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:tech-kern.messages.116940	CL-RM-112928	2026-12-29	git
+V52.7.6.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:tech-kern.messages.116944	CL-RM-112932	2026-12-29	git
+V52.7.6.1	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:tech-kern.messages.117021	CL-RM-112980	2026-12-29	git
 V52.7.6.2	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
 V52.7.6.3	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git
 V52.7.6.4	corpus_gap	8.4 判读：V52 料域 653 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-06	git

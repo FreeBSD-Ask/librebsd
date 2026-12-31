@@ -5,3 +5,54 @@ V70.2.4.2	corpus_gap	10665	CL-RM-499169	official_doc	primary	D2	supp-V70-b001	su
 V70.2.4.3	corpus_gap	11417	CL-RM-499170	news	primary	D2	supp-V70-b001	supplemented	联网新建：逐字取证（20261127_novell_completes_usl_acquisition_ref-new）
 V70.2.4.4	corpus_gap	11415	CL-RM-499171	academic_work	primary	D2	supp-V70-b001	supplemented	联网新建：逐字取证（20261127_mckusick_twenty_years_berkeley_unix_ref-new）
 V70.2.4.5	corpus_gap	11416	CL-RM-499172	academic_work	secondary_authoritative	D2	supp-V70-b001	supplemented	联网新建：逐字取证（20261127_bernstein_review_ferguson_virtual_history_ref-new）
+V70.1.3.4	corpus_gap	3778	CL-RM-501127	academic_work	primary	D1	008-16-b064	supplemented	ref3778#36｜McKusick 1999 记述：第二期 DARPA 合同两年、经费约为首期五倍
+V70.3.3.2	corpus_gap	11520	CL-RM-500715	official_doc	secondary_authoritative	D1	008-16-b064	supplemented	ref11520#url｜OpenBSD 安全页：审计团队通常六至十二人
+V70.5.3.4	corpus_gap	12036	CL-RM-500687	official_doc	primary	D1	008-16-b064	supplemented	ref12036#url｜FreeBSD 基金会 20 周年公告（另 ref11643#url／CL-RM-500570）
+V70.1.6.5	corpus_gap	11507	CL-RM-500062	official_doc	primary	D1	008-16-b064	supplemented	ref11507#url｜1999-07-22 伯克利撤销广告致谢条款（另 ref11049#url／CL-RM-497365、ref2549#url／CL-RM-498034）
+V70.4.1.4	corpus_gap	10865	CL-RM-496055	official_doc	primary	D1	008-16-b064	supplemented	ref10865#url｜FreeBSD 基金会法人自述页（另 ref2150#url／CL-RM-495795）
+V70.3.4.4	corpus_gap	11604	CL-RM-500226	official_doc	primary	D1	008-16-b064	supplemented	ref11604#1686387｜DragonFly 史页：HAMMER 2007-2008 开发、2008-07 随 2.0 发行
+V70.4.3.5	corpus_gap	11510	CL-RM-502227	official_doc	secondary_authoritative	D1	008-16-b065	supplemented	ref11510#3｜OpenBSD 目标页：GPL 与 NDA 不可接受
+V70.3.4.3	corpus_gap	10249	CL-RM-493821	official_doc	primary	D1	008-16-b065	supplemented	ref10249#0｜DragonFly 史页：内核原生聚类的最初目标
+V70.3.3.1	corpus_gap	11520	CL-RM-500041	official_doc	secondary_authoritative	D1	008-16-b065	supplemented	ref11520#url｜OpenBSD 安全页：逐文件分析（另 ref1575#23／CL-RM-500998）
+V70.4.2.5	corpus_gap	2281	CL-RM-503846	official_doc	primary	D1	008-16-b065	supplemented	ref2281#url｜NetBSD About 页：互联网与邮件组织
+V70.5.10.5	corpus_gap	10234	CL-RM-493754	official_doc	primary	D1	008-16-b065	supplemented	ref10234#url｜Bernstein 判决程序史：源代码受第一修正案保护
+V70.1.3.3	corpus_gap	3778	CL-RM-498849	academic_work	primary	D1	008-16-b072	supplemented	ref3778#url｜McKusick 1999：源码共享的同行惯例
+V70.5.10.2	corpus_gap	2095	CL-RM-505279	academic_work	secondary_authoritative	D1	008-16-b072	supplemented	ref2095#url｜Bernstein v. DOJ 第九巡回判决：源代码受第一修正案保护
+V70.5.9.5	corpus_gap	11050	CL-RM-497871	official_doc	primary	D1	008-16-b072	supplemented	ref11050#url｜FreeBSD 两条款许可：无公开源码或改动之义务
+V70.3.1.3	corpus_gap	12652	CL-RM-503836	official_doc	primary	D1	008-16-b072	supplemented	ref12652#url｜FreeBSD 管理页：核心团队的方向职责
+V70.1.3.1	corpus_gap	3778	CL-RM-501129	academic_work	primary	D1	008-16-b074	supplemented	ref3778#30｜McKusick：DARPA 在操作系统层统一（另 ref1575#8／CL-RM-501821）
+V70.3.4.2	corpus_gap	12327	CL-RM-500736	official_doc	primary	D1	008-16-b074	supplemented	ref12327#url｜DragonFly token(9)：LWKT 令牌（另 ref11664#url）
+V70.3.3.4	corpus_gap	11015	CL-RM-497779	web_archive	primary	D1	008-16-b074	supplemented	ref11015#url｜Hansteen APNIC：OpenBSD 自加拿大协调与出口管制
+V70.5.1.5	corpus_gap	10672	CL-RM-500499	official_doc	primary	D1	008-16-b079	supplemented	ref10672#1｜OpenBSD 版权政策：GPL 组件与替换（另 ref10672#3／CL-RM-498104）
+V70.5.10.1	corpus_gap	11510	CL-RM-500009	official_doc	primary	D1	008-16-b079	supplemented	ref11510#3｜OpenBSD 目标页：ANY PURPOSE 无限制取用
+V70.5.10.4	corpus_gap	11654	CL-RM-501698	official_doc	primary	D1	008-16-b079	supplemented	ref11654#1｜ISC 许可：任何目的无偿使用（另 ref10672#6／CL-RM-495424）
+V70.3.4.5	corpus_gap	10509	CL-RM-506679	official_doc	primary	D1	008-16-b080	supplemented	ref10509#1｜DragonFly 首页：vkernel 作为用户进程运行（另 ref10252#url／CL-RM-494152）
+V70.4.4.2	corpus_gap	10509	CL-RM-506465	official_doc	primary	D1	008-16-b080	supplemented	ref10509#1｜DragonFly 首页：HAMMER2 快照压缩去重（另 ref10521#url／CL-RM-494883）
+V70.4.4.3	corpus_gap	10509	CL-RM-504912	official_doc	primary	D1	008-16-b080	supplemented	ref10509#3｜DragonFly 首页：swapcache 与存储栈
+V70.4.4.1	corpus_gap	10509	CL-RM-494858	official_doc	primary	D1	008-16-b081	supplemented	ref10509#url｜DragonFly 首页：锁简化与 SMP 重写（另 ref10509#4／CL-RM-506543）
+V70.3.6.4	corpus_gap	10509	CL-RM-504911	official_doc	primary	D1	008-16-b081	supplemented	ref10509#1｜DragonFly 首页：同属一类操作系统与祖先代码
+V70.4.6.2	corpus_gap	10509	CL-RM-505192	official_doc	primary	D1	008-16-b081	supplemented	ref10509#4｜DragonFly 首页：dports 数千应用（另 ref10509#url／CL-RM-495870）
+V70.5.9.1	corpus_gap	3778	CL-RM-506474	academic_work	primary	D1	008-16-b082	supplemented	ref3778#66｜McKusick：Net/2 1991-06、4.4BSD-Lite 1994-06、Release 2 后解散（另 #85／#88）
+V70.5.9.3	corpus_gap	3778	CL-RM-506651	academic_work	primary	D1	008-16-b082	supplemented	ref3778#88｜McKusick：CSRG 解散与多组并行（另 #86）
+V70.5.9.4	corpus_gap	3778	CL-RM-506471	academic_work	primary	D1	008-16-b082	supplemented	ref3778#68｜McKusick：NetBSD／FreeBSD 成立次序（另 #70／#86）
+V70.5.3.3	corpus_gap	11510	CL-RM-500649	official_doc	primary	D1	008-16-b083	supplemented	ref11510#4｜OpenBSD 目标页：鼓励公司按需取用（另 CL-RM-502364 同句）
+V70.4.3.1	corpus_gap	10672	CL-RM-495456	official_doc	primary	D1	008-16-b083	supplemented	ref10672#url｜OpenBSD 版权政策：分发面与伯克利同样广（另 ref10672#5／CL-RM-497453）
+V70.5.4.4	corpus_gap	10672	CL-RM-495426	official_doc	primary	D1	008-16-b083	supplemented	ref10672#url｜OpenBSD 版权政策：完全宽松判准（另 ref10672#2／CL-RM-495428）
+V70.5.2.5	corpus_gap	10672	CL-RM-495427	official_doc	primary	D1	008-16-b084	supplemented	ref10672#url｜OpenBSD 版权政策：Apache 2 不可并入（另 ref11510#3／CL-RM-500003）
+V70.4.5.4	corpus_gap	10672	CL-RM-495457	official_doc	primary	D1	008-16-b084	supplemented	ref10672#url｜OpenBSD 版权政策：整树可自由再分发（另 ref11510#4／CL-RM-502364）
+V70.4.6.4	corpus_gap	11510	CL-RM-502378	official_doc	primary	D1	008-16-b084	supplemented	ref11510#4｜OpenBSD 目标页：商业衍生与回馈无契约约束（另 ref10672#url／CL-RM-497511）
+V70.3.2.5	corpus_gap	1586	CL-RM-500370	official_doc	primary	D1	008-16-b085	supplemented	ref1586#0｜NetBSD 史页：质量与架构独立（另 ref12410#url／CL-RM-500487）
+V70.4.3.3	corpus_gap	11510	CL-RM-499769	official_doc	primary	D1	008-16-b085	supplemented	ref11510#1｜OpenBSD 目标页：先于他人修复（另 ref11510#2／CL-RM-502255）
+V70.3.6.5	corpus_gap	10509	CL-RM-506678	official_doc	primary	D1	008-16-b086	supplemented	ref10509#1｜DragonFly 首页：另一条成长方向（另 ref10509#4／CL-RM-504913）
+V70.3.6.1	corpus_gap	1575	CL-RM-500328	academic_work	primary	D1	008-16-b086	supplemented	ref1575#470｜McKusick：4.4BSD-Lite 条款（另 ref3778#86／CL-RM-506649）
+V70.4.6.5	corpus_gap	10672	CL-RM-495425	official_doc	primary	D1	008-16-b087	supplemented	ref10672#url｜OpenBSD 版权政策：CSRG 榜样（另 ref10509#1／CL-RM-504911）
+V70.3.6.2	corpus_gap	10672	CL-RM-495457	official_doc	primary	D1	008-16-b087	supplemented	ref10672#url｜OpenBSD 版权政策：整树自由再分发（另 ref11510#4／CL-RM-502378）
+V70.1.6.1	corpus_gap	1575	CL-RM-507517	academic_work	primary	D1	008-16-b088	supplemented	ref1575#19｜McKusick：BSD 从未纯二进制发布（另 ref1575#20／CL-RM-507506）
+V70.1.7.2	corpus_gap	1575	CL-RM-506618	academic_work	primary	D1	008-16-b088	supplemented	ref1575#18｜McKusick：厂商转向 System V 与继承并存（另 #16／ref810#906）
+V70.1.7.4	corpus_gap	1575	CL-RM-502716	academic_work	primary	D1	008-16-b088	supplemented	ref1575#10｜McKusick：4.1BSD 两年约 400 份（另 ref1575#5／CL-RM-507515）
+V70.1.6.3	corpus_gap	3778	CL-RM-506474	academic_work	primary	D1	008-16-b089	supplemented	ref3778#66｜McKusick：$1,000 fee 与 free redistribution（另 ref1575#20／CL-RM-507506）
+V70.1.7.1	corpus_gap	1575	CL-RM-507520	academic_work	primary	D1	008-16-b089	supplemented	ref1575#10｜McKusick：5BSD 命名与 AT&T 反对（另 ref810#906／CL-RM-506613）
+V70.5.6.1	corpus_gap	3920	CL-RM-499925	academic_work	primary	D1	008-16-b090	supplemented	ref3920#0｜Platforms 页：支持架构清单（另 ref11502#0／CL-RM-499793）
+V70.5.6.2	corpus_gap	12763	CL-RM-506689	official_doc	primary	D1	008-16-b090	supplemented	ref12763#0｜NetBSD/riscv 移植页：port 登记与 CPU 变体（另 ref12763#2／CL-RM-506690）
+V70.5.6.5	corpus_gap	2027	CL-RM-498693	academic_work	primary	D1	008-16-b090	supplemented	ref2027#url｜Maste：Tier 1/2/3 定义（另 ref11502#0／CL-RM-499796）
+V70.4.3.2	corpus_gap	2055	CL-RM-498105	academic_work	primary	D1	008-16-b091	supplemented	ref2055#url｜OpenBSD 5.6：LibreSSL 分叉目标（另 ROW_MINE openbsd_mail.messages.231722／CL-RM-493602）

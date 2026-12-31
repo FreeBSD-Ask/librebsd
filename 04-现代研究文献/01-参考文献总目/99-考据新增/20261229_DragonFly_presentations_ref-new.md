@@ -1,0 +1,14 @@
+# DragonFly presentations 页面引用卡
+
+- 性质：官方网页快照（正文文本）
+- source_url：https://www.dragonflybsd.org/presentations/
+- 取回：2026-12-29，UTF-8；HTML 标签剥离，按节切 2 块（文档清单／In the press）
+- 用途：V51 补证批 w2g3-b062（3.7.4／3.7.5／5.2.5）；官方文档（L3）
+
+---
+
+presentations Document list Document Formats Released Date UCB Slides on DragonFlyBSD PDF , OpenOffice SXD 23 October 2003 AsiaBSDCon 2004 DragonFly presentation PDF 11 March 2004 Instructions for Upgrading from FreeBSD 4.9 HTML 21 February 2004 How long does your nanosleep() really sleep? HTML 08 January 2004 BAFUG Slides on DragonFlyBSD PDF , OpenOffice SXD 08 January 2004 USENIX2005 BOF Slides on DragonFlyBSD PDF , OpenOffice SXD April 2005 Pkgsrc on DragonFlyBSD HTML May 2006 USENIX2005 BSD Slides on DragonFlyBSD PDF , OpenOffice SXD April 2005 BayLISA presentation on SMP timing in DragonFly PDF , OpenOffice SXD , Google Video 15 December 2005 BSDTalk episode 22 interview of Matthew Dillon MP3 OGG 07 March 2006 BSDTalk episode 53 interview of Matthew Dillon MP3 , OGG 12 July 2006 BSDTalk episode 98 interview of Matthew Dillon MP3 , OGG 07 February 2007 BSDTalk episode 125 interview of Matthew Dillon MP3 , OGG 15 August 2007 BSDTalk episode 154 interview of Matthew Dillon MP3 , OGG 08 July 2008 Matthew Dillon's Hammer presentation at NYCBSDCon 2008 HTML 11 October 2008 BSDTalk episode 169 interview of Justin Sherrill MP3 , OGG 04 January 2009 Robert Luciani's "Threading in DragonFly BSD" presentation at DCBSDCon 2009 PDF , Video 11 April 2009 BSDTalk episode 184 interview of Matthew Dillon MP3 , OGG 07 January 2010 Presentation about HAMMER at KIT PDF , ODP 27 January 2010 Justin Sherrill on the BSD Show podcast MP3 , OGG 04 September 2010 BSDTalk episode 202 interview of Matthew Dillon MP3 , OGG 06 November 2010 BSDTalk episode 248 interview of Matthew Dillon MP3 , OGG 19 November 2014
+
+--
+
+In the press Title Released Date Behind DragonFly BSD 08 July 2004 DragonFlyBSD 1.0A: A strong start 09 August 2004 Articles about DragonFly BSD (russian) 2005 A Quick Review of DragonFly BSD 1.4 18 January 2006 First looks: DragonFly BSD 1.4 09 January 2006 New DragonFly Released For BSD Users 10 January 2006 DragonFly BSD 1.6 Cuts the Cord 25 July 2006 DragonFlyBSD: Designing a Highly Available Clustering Filesystem 27 February 2007 A peek at the DragonFly Virtual Kernel (part 1) 29 March 2007 A peek at the DragonFly Virtual Kernel (part 2) 16 April 2007 DragonFly BSD 2.0, HAMMER Filesystem 21 July 2008 DragonFly BSD 2.0 erschienen (german) 21 July 2008 DragonFlyBSD — another very credible choice for server or desktop 03 December 2008 DragonFly BSD 2.6.1 with new swapcache released 07 April 2010 DragonFly BSD 2.6: towards a free clustering operating system 21 April 2010 DragonFly BSD / presentations

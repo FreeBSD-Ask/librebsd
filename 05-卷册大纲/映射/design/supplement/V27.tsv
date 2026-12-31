@@ -151,3 +151,81 @@ V27.4.6.2	corpus_gap	10938	CL-RM-497625	official_doc	primary	D2	supp-V27-b014r4	
 V27.4.6.2	corpus_gap	11157	CL-RM-497958	talk_interview	primary	D2	supp-V27-b014r4	supplemented	url:11157｜第二宿主绑定
 V27.4.6.3	corpus_gap	1229	CL-RM-498746	academic_work	primary	D2	supp-V27-b014r4	supplemented	url:1229｜学术回顾
 V27.4.6.3	corpus_gap	11161	CL-RM-497988	official_doc	primary	D2	supp-V27-b014r4	supplemented	url:11161｜第二宿主绑定
+V27.5.8.1	corpus_gap	159178	CL-RM-506795	mailing_list	primary	D1	supp-V27-b044	supplemented	usenet 159178：BSDI 的 BSD/386 与 NetBSD、386BSD 同出 Net/2
+V27.5.8.1	corpus_gap	159178	CL-RM-506796	mailing_list	primary	D1	supp-V27-b044	supplemented	usenet 159178：AT&T 起诉 BSDI 与 UCB（Net/2 或其衍生版）
+V27.5.8.4	corpus_gap	141209	CL-RM-506797	mailing_list	primary	D1	supp-V27-b044	supplemented	usenet 141209：OpenBSD 合入 FreeBSD 大部分用户态改动
+V27.5.8.4	corpus_gap	159279	CL-RM-506798	mailing_list	primary	D1	supp-V27-b044	supplemented	usenet 159279：因方向意见不一，一支分出称 NetBSD
+V27.5.8.5	corpus_gap	159178	CL-RM-506799	mailing_list	primary	D1	supp-V27-b044	supplemented	usenet 159178：非同一系统，尽管同出 Net/2 代码基
+V27.5.8.5	corpus_gap	141209	CL-RM-506800	mailing_list	primary	D1	supp-V27-b044	supplemented	usenet 141209：合入而非同一
+V27.5.7.2	corpus_gap	148335	CL-RM-506879	mailing_list	primary	D1	supp-V27-b045	supplemented	usenet 148335：Theo 称 core 未就争议事项联系
+V27.5.7.2	corpus_gap	148330	CL-RM-506880	mailing_list	primary	D1	supp-V27-b045	supplemented	usenet 148330：Chacon 反驳称移出 core 后无技术投入
+V27.5.16.3	corpus_gap	148320	CL-RM-506881	mailing_list	primary	D1	supp-V27-b045	supplemented	usenet 148320：Theo 称被从邮件列表删除
+V27.5.16.3	corpus_gap	148335	CL-RM-506882	mailing_list	primary	D1	supp-V27-b045	supplemented	usenet 148335：Theo 称 core 未联系
+V27.5.7.5	corpus_gap	148320	CL-RM-506883	mailing_list	primary	D1	supp-V27-b045	supplemented	usenet 148320：Theo 称被从邮件列表删除
+V27.5.7.5	corpus_gap	148330	CL-RM-506884	mailing_list	primary	D1	supp-V27-b045	supplemented	usenet 148330：Chacon 反驳称无技术投入
+V27.5.3.2	corpus_gap	141209	CL-RM-506885	mailing_list	primary	D1	supp-V27-b045	supplemented	usenet 141209：OpenBSD 合入 FreeBSD 用户态改动
+V27.5.3.2	corpus_gap	153374	CL-RM-506886	mailing_list	primary	D1	supp-V27-b045	supplemented	usenet 153374：comp.unix.bsd FAQ 标题列四系
+V27.5.17.1	corpus_gap	159279	CL-RM-506984	mailing_list	primary	D1	supp-V27-b046	supplemented	usenet 159279：方向分歧与 NetBSD 分出
+V27.5.17.1	corpus_gap	148330	CL-RM-506985	mailing_list	primary	D1	supp-V27-b046	supplemented	usenet 148330：Chacon 反驳称移出 core 后无技术投入
+V27.5.16.1	corpus_gap	183631	CL-RM-506986	mailing_list	primary	D1	supp-V27-b046	supplemented	usenet 183631：OpenBSD 建组讨论帖
+V27.5.16.1	corpus_gap	148320	CL-RM-506987	mailing_list	primary	D1	supp-V27-b046	supplemented	usenet 148320：Theo 称被从邮件列表删除
+V27.5.7.3	corpus_gap	148320	CL-RM-506988	mailing_list	primary	D1	supp-V27-b046	supplemented	usenet 148320：Theo 称被从邮件列表删除
+V27.5.7.3	corpus_gap	153374	CL-RM-506989	mailing_list	primary	D1	supp-V27-b046	supplemented	usenet 153374：comp.unix.bsd FAQ 标题列四系
+V27.5.4.5	corpus_gap	141209	CL-RM-506990	mailing_list	primary	D1	supp-V27-b046	supplemented	usenet 141209：OpenBSD 合入 FreeBSD 用户态改动
+V27.5.4.5	corpus_gap	159178	CL-RM-506991	mailing_list	primary	D1	supp-V27-b046	supplemented	usenet 159178：BSDI 与 NetBSD／386BSD 同出 Net/2
+V27.5.16.4	corpus_gap	148320	CL-RM-507157	mailing_list	primary	D1	supp-V27-b047	supplemented	usenet 148320：Theo 称被从邮件列表删除
+V27.5.16.4	corpus_gap	148330	CL-RM-507158	mailing_list	primary	D1	supp-V27-b047	supplemented	usenet 148330：Chacon 反驳称移出 core 后无技术投入
+V27.5.4.3	corpus_gap	159178	CL-RM-507159	mailing_list	primary	D1	supp-V27-b047	supplemented	usenet 159178：AT&T 起诉 BSDI 与 UCB（Net/2 或其衍生版）
+V27.5.4.3	corpus_gap	159178	CL-RM-507160	mailing_list	primary	D1	supp-V27-b047	supplemented	usenet 159178：BSDI 与 NetBSD／386BSD 同出 Net/2
+V27.5.2.2	corpus_gap	159279	CL-RM-507161	mailing_list	primary	D1	supp-V27-b047	supplemented	usenet 159279：新基础二进制发行版将名为 FreeBSD
+V27.5.2.2	corpus_gap	183631	CL-RM-507162	mailing_list	primary	D1	supp-V27-b047	supplemented	usenet 183631：OpenBSD 2.0 发行与用户群增长
+V27.5.9.2	corpus_gap	141209	CL-RM-507163	mailing_list	primary	D1	supp-V27-b047	supplemented	usenet 141209：OpenBSD 合入 FreeBSD 用户态改动
+V27.5.9.2	corpus_gap	153374	CL-RM-507164	mailing_list	primary	D1	supp-V27-b047	supplemented	usenet 153374：comp.unix.bsd FAQ 标题列四系
+V27.5.3.3	corpus_gap	182576	CL-RM-507455	mailing_list	primary	D1	supp-V27-b048	supplemented	usenet 182576：三支独立团队各自维护内核（重复建设）
+V27.5.3.3	corpus_gap	172191	CL-RM-507456	mailing_list	primary	D1	supp-V27-b048	supplemented	usenet 172191：BSDI 工作刺激他人创建竞争产品
+V27.5.13.3	corpus_gap	150401	CL-RM-507457	mailing_list	primary	D1	supp-V27-b048	supplemented	usenet 150401：OpenBSD 是自 NetBSD 分出的一支
+V27.5.13.3	corpus_gap	157511	CL-RM-507458	mailing_list	primary	D1	supp-V27-b048	supplemented	usenet 157511：FreeBSD 与 NetBSD 自 386BSD 分化、各成独立发行版
+V27.5.10.5	corpus_gap	132732	CL-RM-507459	mailing_list	primary	D1	supp-V27-b048	supplemented	usenet 132732：*BSD family 称谓与 Jolitz 先行者
+V27.5.10.5	corpus_gap	174713	CL-RM-507460	mailing_list	primary	D1	supp-V27-b048	supplemented	usenet 174713：BSD 为基于 CSRG 工作的一族操作系统
+V27.5.5.3	corpus_gap	144652	CL-RM-507461	mailing_list	primary	D1	supp-V27-b048	supplemented	usenet 144652：各派合作很多、部分贡献者同时为 BSDI 工作
+V27.5.5.3	corpus_gap	218270	CL-RM-507462	mailing_list	primary	D1	supp-V27-b048	supplemented	usenet 218270：极化前两项目间有大量交叉授粉
+V27.5.3.4	corpus_gap	179283	CL-RM-507497	mailing_list	primary	D1	supp-V27-b049	supplemented	usenet 179283：同一份 BSD 代码在四系上编译有 4 套限制（巴尔干化）
+V27.5.3.4	corpus_gap	146618	CL-RM-507498	mailing_list	primary	D1	supp-V27-b049	supplemented	usenet 146618：三系使用同一份代码、各有调整、逐行计大体一致
+V27.5.3.5	corpus_gap	150401	CL-RM-507499	mailing_list	primary	D1	supp-V27-b049	supplemented	usenet 150401：竞争并非必然是好是坏
+V27.5.3.5	corpus_gap	145773	CL-RM-507500	mailing_list	primary	D1	supp-V27-b049	supplemented	usenet 145773：四系 BSD 互相攻击与外界成见
+V27.5.13.4	corpus_gap	218256	CL-RM-507501	mailing_list	primary	D1	supp-V27-b049	supplemented	usenet 218256：OpenBSD 自 NetBSD fork off 且代码直接出自 NetBSD 代码基
+V27.5.13.4	corpus_gap	218211	CL-RM-507502	mailing_list	primary	D1	supp-V27-b049	supplemented	usenet 218211：OpenBSD/NetBSD 分裂核心是情绪与代码归属之争
+V27.5.16.2	corpus_gap	218270	CL-RM-507503	mailing_list	primary	D1	supp-V27-b049	supplemented	usenet 218270：难以说 NetBSD 或 FreeBSD 谁在先
+V27.5.16.2	corpus_gap	180759	CL-RM-507504	mailing_list	primary	D1	supp-V27-b049	supplemented	usenet 180759：没有 Jolitz 的原始努力就没有这些项目
+V27.5.9.3	corpus_gap	146618	CL-RM-507537	mailing_list	primary	D1	supp-V27-b050	supplemented	usenet 146618：三组互读 PR 数据库并共享修补（交叉授粉）
+V27.5.9.3	corpus_gap	145773	CL-RM-507538	mailing_list	primary	D1	supp-V27-b050	supplemented	usenet 145773：BSD 一方被说成一帮琐碎争吵的笨蛋
+V27.5.5.4	corpus_gap	182582	CL-RM-507539	mailing_list	primary	D1	supp-V27-b050	supplemented	usenet 182582：即便各 BSD 统一仍要面对 Linux 庞然大物
+V27.5.5.4	corpus_gap	173013	CL-RM-507540	mailing_list	primary	D1	supp-V27-b050	supplemented	usenet 173013：OpenBSD 的 PF 并入 FreeBSD、NetBSD 与 DragonFlyBSD
+V27.5.9.4	corpus_gap	218256	CL-RM-507541	mailing_list	primary	D1	supp-V27-b050	supplemented	usenet 218256：前沿功能先现于 FreeBSD，NetBSD 一两个点版本后跟进
+V27.5.9.4	corpus_gap	218305	CL-RM-507542	mailing_list	primary	D1	supp-V27-b050	supplemented	usenet 218305：OpenBSD 的安全方向是几年后才形成的
+V27.5.11.1	corpus_gap	159350	CL-RM-507543	mailing_list	primary	D1	supp-V27-b050	supplemented	usenet 159350：NetBSD 0.9 公告发布
+V27.5.11.1	corpus_gap	156373	CL-RM-507544	mailing_list	primary	D1	supp-V27-b050	supplemented	usenet 156373：FreeBSD 2.0 ALPHA 公告发布
+V27.5.15.1	corpus_gap	173693	CL-RM-507616	mailing_list	primary	D1	supp-V27-b051	supplemented	usenet 173693：各 BSD 没有统一的 SMP 实现（大锁与细粒度）
+V27.5.15.1	corpus_gap	231430	CL-RM-507617	mailing_list	primary	D1	supp-V27-b051	supplemented	usenet 231430：soft updates 的数据丢失窗口更大
+V27.5.15.2	corpus_gap	216991	CL-RM-507618	mailing_list	primary	D1	supp-V27-b051	supplemented	usenet 216991：OpenBSD 核心团队人少且需要硬件捐赠与开发者
+V27.5.15.2	corpus_gap	217474	CL-RM-507619	mailing_list	primary	D1	supp-V27-b051	supplemented	usenet 217474：捐赠硬件须雇主许可
+V27.5.5.5	corpus_gap	161764	CL-RM-507620	mailing_list	primary	D1	supp-V27-b051	supplemented	usenet 161764：386BSD BOF 在 USENIX 公告
+V27.5.5.5	corpus_gap	162633	CL-RM-507621	mailing_list	primary	D1	supp-V27-b051	supplemented	usenet 162633：USENIX 386bsd BOF 发起
+V27.5.11.2	corpus_gap	230865	CL-RM-507622	mailing_list	primary	D1	supp-V27-b051	supplemented	usenet 230865：OpenBSD 2.6 正式发布
+V27.5.11.2	corpus_gap	144652	CL-RM-507623	mailing_list	primary	D1	supp-V27-b051	supplemented	usenet 144652：四系各有优点且相对兼容
+V27.5.17.3	corpus_gap	146339	CL-RM-507668	mailing_list	primary	D1	supp-V27-b052	supplemented	usenet 146339：不是技术问题而是商业问题
+V27.5.17.3	corpus_gap	233911	CL-RM-507669	mailing_list	primary	D1	supp-V27-b052	supplemented	usenet 233911：商业决定而非技术或许可决定
+V27.5.16.5	corpus_gap	145856	CL-RM-507670	mailing_list	primary	D1	supp-V27-b052	supplemented	usenet 145856：期待看到 NetBSD 源码树的 cvs 日志
+V27.5.16.5	corpus_gap	180759	CL-RM-507671	mailing_list	primary	D1	supp-V27-b052	supplemented	usenet 180759：收到 C&D 函后空军特别调查处上门问话
+V27.5.17.4	corpus_gap	234773	CL-RM-507672	mailing_list	primary	D1	supp-V27-b052	supplemented	usenet 234773：NetBSD 的 CVS 提交信息发往公开存档邮件列表
+V27.5.17.4	corpus_gap	218212	CL-RM-507673	mailing_list	primary	D1	supp-V27-b052	supplemented	usenet 218212：NetBSD 的代码树确曾受限
+V27.5.13.2	corpus_gap	218211	CL-RM-507674	mailing_list	primary	D1	supp-V27-b052	supplemented	usenet 218211：CVS 更新在 NetBSD 受控制而在 OpenBSD 较少受控
+V27.5.13.2	corpus_gap	218237	CL-RM-507675	mailing_list	primary	D1	supp-V27-b052	supplemented	usenet 218237：OpenBSD 为开放 CVS 访问而实行代码审查
+V27.5.14.2	corpus_gap	154773	CL-RM-507732	mailing_list	primary	D1	supp-V27-b053	supplemented	usenet 154773：4.3 与 4.4 均需许可，4.4BSD-Lite 可自由再分发
+V27.5.14.2	corpus_gap	218207	CL-RM-507733	mailing_list	primary	D1	supp-V27-b053	supplemented	usenet 218207：NetBSD 的树需法律安排方可完整访问
+V27.5.9.5	corpus_gap	180747	CL-RM-507734	mailing_list	primary	D1	supp-V27-b053	supplemented	usenet 180747：各 BSD 项目几乎不提 Bill 的贡献
+V27.5.9.5	corpus_gap	234773	CL-RM-507735	mailing_list	primary	D1	supp-V27-b053	supplemented	usenet 234773：CVS 提交信息发往公开存档的邮件列表
+V27.5.9.1	corpus_gap	185042	CL-RM-507736	mailing_list	primary	D1	supp-V27-b053	supplemented	usenet 185042：用户由 FreeBSD 转到 NetBSD
+V27.5.9.1	corpus_gap	212485	CL-RM-507737	mailing_list	primary	D1	supp-V27-b053	supplemented	usenet 212485：个人在 FreeBSD 与 NetBSD 间移植 PF
+V27.4.7.4	corpus_gap	192015	CL-RM-507738	mailing_list	primary	D1	supp-V27-b053	supplemented	usenet 192015：DragonFly BSD 是否也该有新闻组
+V27.4.7.4	corpus_gap	197517	CL-RM-507739	mailing_list	primary	D1	supp-V27-b053	supplemented	usenet 197517：DragonflyBSD 是“FreeBSD 5.0 本该做成的那样”

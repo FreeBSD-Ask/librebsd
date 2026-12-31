@@ -19,3 +19,270 @@ V62.2.5.1	corpus_gap	12633	CL-RM-502802	official_doc	primary	D2	w2g2-b008	supple
 V62.2.5.1	corpus_gap	12633	CL-RM-502803	official_doc	primary	D2	w2g2-b008	supplemented	V62.2.5.1：RFC 2026 §4.1.1 把 （ref12633）
 V62.2.5.2	corpus_gap	12634	CL-RM-502804	official_doc	primary	D2	w2g2-b008	supplemented	V62.2.5.2：RFC 2119 定义 MUST、S（ref12634）
 V62.2.5.2	corpus_gap	12635	CL-RM-502805	official_doc	primary	D2	w2g2-b008	supplemented	V62.2.5.2：RFC 8174 更新 RFC 21（ref12635）
+V62.1.10.1	corpus_gap	12581	CL-RM-505616	official_doc	primary	D2	w2g2-b107	supplemented	V62.1.10.1：OpenChain 规范 §3.1.（ref12581）
+V62.1.10.1	corpus_gap	12581	CL-RM-505617	official_doc	primary	D2	w2g2-b107	supplemented	V62.1.10.1：OpenChain 规范 §3.6.（ref12581）
+V62.2.4.1	corpus_gap	12633	CL-RM-505618	official_doc	primary	D2	w2g2-b107	supplemented	V62.2.4.1：RFC 2026 规定，拟成为互联网（ref12633）
+V62.2.4.1	corpus_gap	12633	CL-RM-505619	official_doc	primary	D2	w2g2-b107	supplemented	V62.2.4.1：RFC 2026 指出，即使规范已成（ref12633）
+V62.5.2.2	corpus_gap	12630	CL-RM-505620	official_doc	primary	D2	w2g2-b107	supplemented	V62.5.2.2：SPDX 许可证清单为每个许可证与例（ref12630）
+V62.5.2.2	corpus_gap	12630	CL-RM-505621	official_doc	primary	D2	w2g2-b107	supplemented	V62.5.2.2：SPDX 许可证清单的目的在于使许可（ref12630）
+V62.1.3.1	corpus_gap	12746	CL-RM-505671	official_doc	primary	D2	w2g2-b108	supplemented	V62.1.3.1：SPDX 3.0.1 把 Relat（ref12746）
+V62.1.3.1	corpus_gap	12746	CL-RM-505672	official_doc	primary	D2	w2g2-b108	supplemented	V62.1.3.1：SPDX 3.0.1 规定，若明确断（ref12746）
+V62.1.3.4	corpus_gap	12747	CL-RM-505673	official_doc	primary	D2	w2g2-b108	supplemented	V62.1.3.4：SPDX 3.0.1 的 Relat（ref12747）
+V62.1.3.4	corpus_gap	12747	CL-RM-505674	official_doc	primary	D2	w2g2-b108	supplemented	V62.1.3.4：SPDX 3.0.1 的关系完整性词（ref12747）
+V62.1.4.1	corpus_gap	12748	CL-RM-505708	official_doc	primary	D2	w2g2-b109	supplemented	V62.1.4.1：SPDX 3.0.1 规范把合规点分（ref12748）
+V62.1.4.1	corpus_gap	12748	CL-RM-505709	official_doc	primary	D2	w2g2-b109	supplemented	V62.1.4.1：SPDX 3.0.1 规范称其必填字（ref12748）
+V62.1.5.1	corpus_gap	12749	CL-RM-505710	official_doc	primary	D2	w2g2-b109	supplemented	V62.1.5.1：SPDX 许可证清单匹配指南用于把许（ref12749）
+V62.1.5.1	corpus_gap	12749	CL-RM-505711	official_doc	primary	D2	w2g2-b109	supplemented	V62.1.5.1：匹配指南的目的，是使不同的 SPDX（ref12749）
+V62.1.7.2	corpus_gap	12611	CL-RM-505736	official_doc	primary	D2	w2g2-b110	supplemented	V62.1.7.2：SPDX 表达式规定：若在两种或以上（ref12611）
+V62.1.7.2	corpus_gap	12611	CL-RM-505737	official_doc	primary	D2	w2g2-b110	supplemented	V62.1.7.2：SPDX 表达式规定“OR”运算符可（ref12611）
+V62.1.7.4	corpus_gap	12611	CL-RM-505738	official_doc	primary	D2	w2g2-b110	supplemented	V62.1.7.4：SPDX 表达式规定：运算符的应用次（ref12611）
+V62.1.7.4	corpus_gap	12611	CL-RM-505739	official_doc	primary	D2	w2g2-b110	supplemented	V62.1.7.4：SPDX 表达式规定 AND 优先于（ref12611）
+V62.2.3.2	corpus_gap	12753	CL-RM-506417	official_doc	primary	D2	w2g2-b111	supplemented	V62.2.3.2：RFC 2026 把 IESG 定义（ref12753）
+V62.2.3.2	corpus_gap	12753	CL-RM-506418	official_doc	primary	D2	w2g2-b111	supplemented	V62.2.3.2：RFC 2026 规定标准行动由负责（ref12753）
+V62.2.4.5	corpus_gap	12753	CL-RM-506419	official_doc	primary	D2	w2g2-b111	supplemented	V62.2.4.5：RFC 2026 规定 RFC 的出（ref12753）
+V62.2.4.5	corpus_gap	12753	CL-RM-506420	official_doc	primary	D2	w2g2-b111	supplemented	V62.2.4.5：RFC 2026 规定 IESG 审（ref12753）
+V62.2.3.1	corpus_gap	12753	CL-RM-506467	official_doc	primary	D2	w2g2-b112	supplemented	V62.2.3.1：RFC 2026 把工作组定义为“由（ref12753）
+V62.2.3.1	corpus_gap	12753	CL-RM-506468	official_doc	primary	D2	w2g2-b112	supplemented	V62.2.3.1：RFC 2026 把 IETF 领域（ref12753）
+V62.2.4.3	corpus_gap	12753	CL-RM-506469	official_doc	primary	D2	w2g2-b112	supplemented	V62.2.4.3：RFC 2026 把互联网标准定义为（ref12753）
+V62.2.4.3	corpus_gap	12753	CL-RM-506470	official_doc	primary	D2	w2g2-b112	supplemented	V62.2.4.3：RFC 2026 规定：已有至少两个（ref12753）
+V62.2.7.1	corpus_gap	12753	CL-RM-506489	official_doc	primary	D2	w2g2-b113	supplemented	V62.2.7.1：RFC 2026 把互联网描述为通过（ref12753）
+V62.2.7.1	corpus_gap	12753	CL-RM-506490	official_doc	primary	D2	w2g2-b113	supplemented	V62.2.7.1：RFC 2026 规定候选规范须经多（ref12753）
+V62.2.5.4	corpus_gap	12753	CL-RM-506491	official_doc	primary	D2	w2g2-b113	supplemented	V62.2.5.4：RFC 2026 规定：已发表为 R（ref12753）
+V62.2.5.4	corpus_gap	12753	CL-RM-506492	official_doc	primary	D2	w2g2-b113	supplemented	V62.2.5.4：RFC 2026 规定：互联网草案随（ref12753）
+V62.1.11.4	corpus_gap	12581	CL-RM-506535	official_doc	primary	D2	w2g2-b114	supplemented	V62.1.11.4：OpenChain 规范规定：每项要（ref12581）
+V62.1.11.4	corpus_gap	12581	CL-RM-506536	official_doc	primary	D2	w2g2-b114	supplemented	V62.1.11.4：OpenChain 规范 §3.3.（ref12581）
+V62.1.10.2	corpus_gap	12581	CL-RM-506537	official_doc	primary	D2	w2g2-b114	supplemented	V62.1.10.2：OpenChain 规范规定：一项计（ref12581）
+V62.1.10.2	corpus_gap	12581	CL-RM-506538	official_doc	primary	D2	w2g2-b114	supplemented	V62.1.10.2：OpenChain 规范规定：仅满足（ref12581）
+V62.1.4.2	corpus_gap	12758	CL-RM-506580	official_doc	primary	D2	w2g2-b115	supplemented	V62.1.4.2：SPDX 3.0.1 把软件物料清单（ref12758）
+V62.1.4.2	corpus_gap	12758	CL-RM-506581	official_doc	primary	D2	w2g2-b115	supplemented	V62.1.4.2：SPDX 3.0.1 说明 SBOM（ref12758）
+V62.1.4.4	corpus_gap	12759	CL-RM-506582	official_doc	primary	D2	w2g2-b115	supplemented	V62.1.4.4：SPDX 3.0.1 说明 SBOM（ref12759）
+V62.1.4.4	corpus_gap	12759	CL-RM-506583	official_doc	primary	D2	w2g2-b115	supplemented	V62.1.4.4：SPDX 3.0.1 的 analy（ref12759）
+V62.1.13.2	corpus_gap	12761	CL-RM-506634	official_doc	primary	D2	w2g2-b116	supplemented	V62.1.13.2：SPDX 3.0.1 把“构建”定义（ref12761）
+V62.1.13.2	corpus_gap	12761	CL-RM-506635	official_doc	primary	D2	w2g2-b116	supplemented	V62.1.13.2：SPDX 3.0.1 说明 Buil（ref12761）
+V62.1.14.5	corpus_gap	12762	CL-RM-506636	official_doc	primary	D2	w2g2-b116	supplemented	V62.1.14.5：SPDX 3.0.1 把 envir（ref12762）
+V62.1.14.5	corpus_gap	12762	CL-RM-506637	official_doc	primary	D2	w2g2-b116	supplemented	V62.1.14.5：SPDX 3.0.1 区分 envi（ref12762）
+V62.1.4.3	corpus_gap	12764	CL-RM-506691	official_doc	primary	D2	w2g2-b117	supplemented	V62.1.4.3：SPDX 3.0.1 的 Licen（ref12764）
+V62.1.4.3	corpus_gap	12764	CL-RM-506692	official_doc	primary	D2	w2g2-b117	supplemented	V62.1.4.3：SPDX 3.0.1 规定：若某制品（ref12764）
+V62.1.3.3	corpus_gap	12764	CL-RM-506693	official_doc	primary	D2	w2g2-b117	supplemented	V62.1.3.3：SPDX 3.0.1 规定与许可相关（ref12764）
+V62.1.3.3	corpus_gap	12764	CL-RM-506694	official_doc	primary	D2	w2g2-b117	supplemented	V62.1.3.3：SPDX 3.0.1 的 Licen（ref12764）
+V62.1.6.1	corpus_gap	12767	CL-RM-506738	official_doc	primary	D2	w2g2-b118	supplemented	V62.1.6.1：SPDX 3.0.1 的 attri（ref12767）
+V62.1.6.1	corpus_gap	12767	CL-RM-506739	official_doc	primary	D2	w2g2-b118	supplemented	V62.1.6.1：SPDX 3.0.1 说明 attr（ref12767）
+V62.1.5.3	corpus_gap	12768	CL-RM-506740	official_doc	primary	D2	w2g2-b118	supplemented	V62.1.5.3：SPDX 3.0.1 把片段（Sni（ref12768）
+V62.1.5.3	corpus_gap	12768	CL-RM-506741	official_doc	primary	D2	w2g2-b118	supplemented	V62.1.5.3：SPDX 3.0.1 说明片段的用途（ref12768）
+V62.1.14.3	corpus_gap	10689	CL-RM-506787	official_doc	primary	D2	w2g2-b119	supplemented	V62.1.14.3：reproducible-build（ref10689）
+V62.1.14.3	corpus_gap	10689	CL-RM-506788	official_doc	primary	D2	w2g2-b119	supplemented	V62.1.14.3：reproducible-build（ref10689）
+V62.1.13.1	corpus_gap	11452	CL-RM-506789	official_doc	primary	D2	w2g2-b119	supplemented	V62.1.13.1：signify(1) 的 -C 模式（ref11452）
+V62.1.13.1	corpus_gap	11452	CL-RM-506790	official_doc	primary	D2	w2g2-b119	supplemented	V62.1.13.1：signify(1) 的用法示例显示（ref11452）
+V62.1.11.1	corpus_gap	12581	CL-RM-506807	official_doc	primary	D2	w2g2-b120	supplemented	V62.1.11.1：OpenChain 规范要求以一份成（ref12581）
+V62.1.11.1	corpus_gap	12581	CL-RM-506808	official_doc	primary	D2	w2g2-b120	supplemented	V62.1.11.1：OpenChain 规范要求以一份成（ref12581）
+V62.1.11.2	corpus_gap	12581	CL-RM-506809	official_doc	primary	D2	w2g2-b120	supplemented	V62.1.11.2：OpenChain 规范要求存在一份（ref12581）
+V62.1.11.2	corpus_gap	12581	CL-RM-506810	official_doc	primary	D2	w2g2-b120	supplemented	V62.1.11.2：OpenChain 规范说明：本规范（ref12581）
+V62.1.11.3	corpus_gap	12581	CL-RM-506843	official_doc	primary	D2	w2g2-b121	supplemented	V62.1.11.3：OpenChain 规范要求有一份成（ref12581）
+V62.1.11.3	corpus_gap	12581	CL-RM-506844	official_doc	primary	D2	w2g2-b121	supplemented	V62.1.11.3：OpenChain 规范说明：物料清（ref12581）
+V62.1.11.5	corpus_gap	12581	CL-RM-506845	official_doc	primary	D2	w2g2-b121	supplemented	V62.1.11.5：OpenChain 规范要求有一份成（ref12581）
+V62.1.11.5	corpus_gap	12581	CL-RM-506846	official_doc	primary	D2	w2g2-b121	supplemented	V62.1.11.5：OpenChain 规范要求有一份内（ref12581）
+V62.1.6.2	corpus_gap	12772	CL-RM-506861	official_doc	primary	D2	w2g2-b122	supplemented	V62.1.6.2：Apache 2.0 第 4(d) （ref12772）
+V62.1.6.2	corpus_gap	12772	CL-RM-506862	official_doc	primary	D2	w2g2-b122	supplemented	V62.1.6.2：Apache 2.0 说明：NOTI（ref12772）
+V62.1.6.3	corpus_gap	12772	CL-RM-506863	official_doc	primary	D2	w2g2-b122	supplemented	V62.1.6.3：Apache 2.0 第 4 条说明（ref12772）
+V62.1.6.3	corpus_gap	12772	CL-RM-506864	official_doc	primary	D2	w2g2-b122	supplemented	V62.1.6.3：Apache 2.0 第 4(d) （ref12772）
+V62.1.7.1	corpus_gap	12773	CL-RM-506907	official_doc	primary	D2	w2g2-b123	supplemented	V62.1.7.1：SPDX 3.0.1 把合取许可集定（ref12773）
+V62.1.7.1	corpus_gap	12773	CL-RM-506908	official_doc	primary	D2	w2g2-b123	supplemented	V62.1.7.1：SPDX 3.0.1 说明：许可表达（ref12773）
+V62.1.7.3	corpus_gap	12774	CL-RM-506909	official_doc	primary	D2	w2g2-b123	supplemented	V62.1.7.3：SPDX 3.0.1 把析取许可集定（ref12774）
+V62.1.7.3	corpus_gap	12774	CL-RM-506910	official_doc	primary	D2	w2g2-b123	supplemented	V62.1.7.3：SPDX 3.0.1 说明：数据使用（ref12774）
+V62.1.2.3	corpus_gap	12784	CL-RM-506962	official_doc	primary	D2	w2g2-b124	supplemented	V62.1.2.3：Linux 内核的许可规则要求：SP（ref12784）
+V62.1.2.3	corpus_gap	12784	CL-RM-506963	official_doc	primary	D2	w2g2-b124	supplemented	V62.1.2.3：Linux 内核的许可规则说明：SP（ref12784）
+V62.1.6.4	corpus_gap	12784	CL-RM-506964	official_doc	primary	D2	w2g2-b124	supplemented	V62.1.6.4：Linux 内核文档说明：SPDX （ref12784）
+V62.1.6.4	corpus_gap	12784	CL-RM-506965	official_doc	primary	D2	w2g2-b124	supplemented	V62.1.6.4：Linux 内核文档说明：作为样板文（ref12784）
+V62.1.6.5	corpus_gap	12764	CL-RM-506980	official_doc	primary	D2	w2g2-b125	supplemented	V62.1.6.5：SPDX 3.0.1 说明：若未给出（ref12764）
+V62.1.6.5	corpus_gap	12764	CL-RM-506981	official_doc	primary	D2	w2g2-b125	supplemented	V62.1.6.5：SPDX 3.0.1 指出：缺失的已（ref12764）
+V62.1.5.2	corpus_gap	12749	CL-RM-506982	official_doc	primary	D2	w2g2-b125	supplemented	V62.1.5.2：SPDX 匹配指南说明：其目的不在于（ref12749）
+V62.1.5.2	corpus_gap	12749	CL-RM-506983	official_doc	primary	D2	w2g2-b125	supplemented	V62.1.5.2：SPDX 匹配指南说明其目的：确保不（ref12749）
+V62.2.3.5	corpus_gap	12753	CL-RM-507011	official_doc	primary	D2	w2g2-b126	supplemented	V62.2.3.5：RFC 2026 规定：IAB 的决（ref12753）
+V62.2.3.5	corpus_gap	12753	CL-RM-507012	official_doc	primary	D2	w2g2-b126	supplemented	V62.2.3.5：RFC 2026 规定：IAB 不得（ref12753）
+V62.2.4.2	corpus_gap	12753	CL-RM-507013	official_doc	primary	D2	w2g2-b126	supplemented	V62.2.4.2：RFC 2026 说明：互联网标准程（ref12753）
+V62.2.4.2	corpus_gap	12753	CL-RM-507014	official_doc	primary	D2	w2g2-b126	supplemented	V62.2.4.2：RFC 2026 规定：候选规范须经（ref12753）
+V62.2.3.3	corpus_gap	12753	CL-RM-507102	official_doc	primary	D2	w2g2-b127	supplemented	V62.2.3.3：RFC 2026 说明：标准化的每一（ref12753）
+V62.2.3.3	corpus_gap	12753	CL-RM-507103	official_doc	primary	D2	w2g2-b127	supplemented	V62.2.3.3：RFC 2026 规定：最后呼叫的评（ref12753）
+V62.2.7.4	corpus_gap	12753	CL-RM-507104	official_doc	primary	D2	w2g2-b127	supplemented	V62.2.7.4：RFC 2026 规定：贡献者及其组（ref12753）
+V62.2.7.4	corpus_gap	12753	CL-RM-507105	official_doc	primary	D2	w2g2-b127	supplemented	V62.2.7.4：RFC 2026 说明：该许可包括以（ref12753）
+V62.2.3.4	corpus_gap	12753	CL-RM-507135	official_doc	primary	D2	w2g2-b128	supplemented	V62.2.3.4：RFC 2026 规定：规范在草案标（ref12753）
+V62.2.3.4	corpus_gap	12753	CL-RM-507136	official_doc	primary	D2	w2g2-b128	supplemented	V62.2.3.4：RFC 2026 规定：若为会议，公（ref12753）
+V62.2.4.4	corpus_gap	12753	CL-RM-507137	official_doc	primary	D2	w2g2-b128	supplemented	V62.2.4.4：RFC 2026 规定：IETF 与（ref12753）
+V62.2.4.4	corpus_gap	12753	CL-RM-507138	official_doc	primary	D2	w2g2-b128	supplemented	V62.2.4.4：RFC 2026 规定：组织的标准相（ref12753）
+V62.2.2.3	corpus_gap	12753	CL-RM-507185	official_doc	primary	D2	w2g2-b129	supplemented	V62.2.2.3：RFC 2026 说明：“实验性”标（ref12753）
+V62.2.2.3	corpus_gap	12753	CL-RM-507186	official_doc	primary	D2	w2g2-b129	supplemented	V62.2.2.3：RFC 2026 说明：实验性规范可（ref12753）
+V62.2.5.5	corpus_gap	12753	CL-RM-507187	official_doc	primary	D2	w2g2-b129	supplemented	V62.2.5.5：RFC 2026 说明：可预期将作为（ref12753）
+V62.2.5.5	corpus_gap	12753	CL-RM-507188	official_doc	primary	D2	w2g2-b129	supplemented	V62.2.5.5：RFC 2026 说明：技术规范可自（ref12753）
+V62.1.15.2	corpus_gap	11102	CL-RM-507389	official_doc	primary	D2	w2g2-b130	supplemented	V62.1.15.2：NetBSD 安全页说明：严重安全问（ref11102）
+V62.1.15.2	corpus_gap	11102	CL-RM-507390	official_doc	primary	D2	w2g2-b130	supplemented	V62.1.15.2：NetBSD 安全页说明：安全团队可（ref11102）
+V62.1.15.3	corpus_gap	12809	CL-RM-507453	official_doc	primary	D2	w2g2-b130b	supplemented	V62.1.15.3：NetBSD 安全页说明：安全问题会（ref12809）
+V62.1.15.3	corpus_gap	12809	CL-RM-507454	official_doc	primary	D2	w2g2-b130b	supplemented	V62.1.15.3：NetBSD 安全页说明：与同样分发（ref12809）
+V62.2.2.2	corpus_gap	12753	CL-RM-507533	official_doc	primary	D2	w2g2-b131	supplemented	V62.2.2.2：RFC 2026 把工作组定义为由 （ref12753）
+V62.2.2.2	corpus_gap	12753	CL-RM-507534	official_doc	primary	D2	w2g2-b131	supplemented	V62.2.2.2：RFC 2026 规定：组织的正式记（ref12753）
+V62.2.2.5	corpus_gap	12753	CL-RM-507535	official_doc	primary	D2	w2g2-b131	supplemented	V62.2.2.5：RFC 2026 说明：不在标准轨道（ref12753）
+V62.2.2.5	corpus_gap	12753	CL-RM-507536	official_doc	primary	D2	w2g2-b131	supplemented	V62.2.2.5：RFC 2026 说明：信息性规范仅（ref12753）
+V62.1.9.1	corpus_gap	12581	CL-RM-507573	official_doc	primary	D2	w2g2-b132	supplemented	V62.1.9.1：OpenChain 规范要求：须有创（ref12581）
+V62.1.9.1	corpus_gap	12581	CL-RM-507574	official_doc	primary	D2	w2g2-b132	supplemented	V62.1.9.1：OpenChain 规范要求：须有成（ref12581）
+V62.1.9.4	corpus_gap	12581	CL-RM-507575	official_doc	primary	D2	w2g2-b132	supplemented	V62.1.9.4：OpenChain 规范要求：须有审（ref12581）
+V62.1.9.4	corpus_gap	12581	CL-RM-507576	official_doc	primary	D2	w2g2-b132	supplemented	V62.1.9.4：OpenChain 规范要求：须有成（ref12581）
+V62.1.9.2	corpus_gap	12581	CL-RM-507624	official_doc	primary	D2	w2g2-b133	supplemented	V62.1.9.2：OpenChain 规范要求：须有一（ref12581）
+V62.1.9.2	corpus_gap	12581	CL-RM-507625	official_doc	primary	D2	w2g2-b133	supplemented	V62.1.9.2：OpenChain 规范说明：不同计（ref12581）
+V62.1.9.3	corpus_gap	12581	CL-RM-507626	official_doc	primary	D2	w2g2-b133	supplemented	V62.1.9.3：OpenChain 规范要求：计划须（ref12581）
+V62.1.9.3	corpus_gap	12581	CL-RM-507627	official_doc	primary	D2	w2g2-b133	supplemented	V62.1.9.3：OpenChain 规范要求：须有成（ref12581）
+V62.1.15.4	corpus_gap	12809	CL-RM-507658	official_doc	primary	D2	w2g2-b134	supplemented	V62.1.15.4：NetBSD 安全页说明：包集合提供（ref12809）
+V62.1.15.4	corpus_gap	12809	CL-RM-507659	official_doc	primary	D2	w2g2-b134	supplemented	V62.1.15.4：NetBSD 安全页说明：为应对第三（ref12809）
+V62.1.15.5	corpus_gap	12809	CL-RM-507660	official_doc	primary	D2	w2g2-b134	supplemented	V62.1.15.5：NetBSD 安全页说明：不再受支持（ref12809）
+V62.1.15.5	corpus_gap	12809	CL-RM-507661	official_doc	primary	D2	w2g2-b134	supplemented	V62.1.15.5：NetBSD 安全页建议：运行 Ne（ref12809）
+V62.1.14.4	corpus_gap	12814	CL-RM-507690	official_doc	primary	D2	w2g2-b135	supplemented	V62.1.14.4：SPDX 3.0.1 说明：若工具链（ref12814）
+V62.1.14.4	corpus_gap	12815	CL-RM-507691	official_doc	primary	D2	w2g2-b135	supplemented	V62.1.14.4：SPDX 3.0.1 说明：构建入口（ref12815）
+V62.1.15.1	corpus_gap	12809	CL-RM-507692	official_doc	primary	D2	w2g2-b135	supplemented	V62.1.15.1：NetBSD 安全页说明：安全问题由（ref12809）
+V62.1.15.1	corpus_gap	12809	CL-RM-507693	official_doc	primary	D2	w2g2-b135	supplemented	V62.1.15.1：NetBSD 安全页说明：三个组对新（ref12809）
+V62.1.14.1	corpus_gap	12816	CL-RM-507740	official_doc	primary	D2	w2g2-b136	supplemented	V62.1.14.1：SPDX 3.0.1 说明：buil（ref12816）
+V62.1.14.1	corpus_gap	12816	CL-RM-507741	official_doc	primary	D2	w2g2-b136	supplemented	V62.1.14.1：SPDX 3.0.1 说明：若使用非（ref12816）
+V62.1.14.2	corpus_gap	12817	CL-RM-507742	official_doc	primary	D2	w2g2-b136	supplemented	V62.1.14.2：SPDX 3.0.1 说明：buil（ref12817）
+V62.1.14.2	corpus_gap	12817	CL-RM-507743	official_doc	primary	D2	w2g2-b136	supplemented	V62.1.14.2：SPDX 3.0.1 说明：该标识符（ref12817）
+V62.1.3.2	corpus_gap	12768	CL-RM-506740	official_doc	primary	D1	w2g2-b170	supplemented	ref12768#url
+V62.1.13.4	corpus_gap	11452	CL-RM-499414	official_doc	primary	D1	w2g2-b170	supplemented	ref11452#url
+V62.1.5.4	corpus_gap	12581	CL-RM-506536	official_doc	primary	D1	w2g2-b171	supplemented	ref12581#url
+V62.1.7.5	corpus_gap	12773	CL-RM-506908	official_doc	primary	D1	w2g2-b171	supplemented	ref12773#url
+V62.1.5.5	corpus_gap	12749	CL-RM-505710	official_doc	primary	D1	w2g2-b171	supplemented	ref12749#url
+V62.1.8.1	corpus_gap	10672	CL-RM-495427	official_doc	primary	D1	w2g2-b172	supplemented	ref10672#url
+V62.2.7.2	corpus_gap	12753	CL-RM-506489	official_doc	primary	D1	w2g2-b172	supplemented	ref12753#url
+V62.1.8.5	corpus_gap	10672	CL-RM-498104	official_doc	primary	D1	w2g2-b172	supplemented	ref10672#url
+V62.3.4.1	corpus_gap	5566	CL-RM-507957	official_doc	primary	D1	w2g2-b173	supplemented	ref5566#url
+V62.3.6.2	corpus_gap	5566	CL-RM-507955	official_doc	primary	D1	w2g2-b173	supplemented	ref5566#url
+V62.3.6.4	corpus_gap	5566	CL-RM-507958	official_doc	primary	D1	w2g2-b173	supplemented	ref5566#url
+V62.1.10.3	corpus_gap	12826	CL-RM-507960	official_doc	primary	D1	w2g2-b174	supplemented	ref12826#url
+V62.1.10.4	corpus_gap	12827	CL-RM-507965	official_doc	primary	D1	w2g2-b174	supplemented	ref12827#url
+V62.1.10.5	corpus_gap	12827	CL-RM-507966	official_doc	primary	D1	w2g2-b174	supplemented	ref12827#url
+V62.4.3.2	corpus_gap	12828	CL-RM-507982	official_doc	primary	D1	w2g2-b175	supplemented	ref12828#url
+V62.4.3.3	corpus_gap	12828	CL-RM-507982	official_doc	primary	D1	w2g2-b175	supplemented	ref12828#url
+V62.4.3.4	corpus_gap	12828	CL-RM-507981	official_doc	primary	D1	w2g2-b175	supplemented	ref12828#url
+V62.3.1.1	corpus_gap	12829	CL-RM-507986	official_doc	primary	D1	w2g2-b176	supplemented	ref12829#url
+V62.3.3.1	corpus_gap	12829	CL-RM-507984	official_doc	primary	D1	w2g2-b176	supplemented	ref12829#url
+V62.3.3.4	corpus_gap	12829	CL-RM-507985	official_doc	primary	D1	w2g2-b176	supplemented	ref12829#url
+V62.3.1.4	corpus_gap	12829	CL-RM-507986	official_doc	primary	D1	w2g2-b177	supplemented	ref12829#url
+V62.3.3.3	corpus_gap	12829	CL-RM-507989	official_doc	primary	D1	w2g2-b177	supplemented	ref12829#url
+V62.3.3.5	corpus_gap	12829	CL-RM-507985	official_doc	primary	D1	w2g2-b177	supplemented	ref12829#url
+V62.5.2.1	corpus_gap	10689	CL-RM-495498	official_doc	primary	D1	w2g2-b178	supplemented	ref10689#url
+V62.5.2.4	corpus_gap	12749	CL-RM-505711	official_doc	primary	D1	w2g2-b178	supplemented	ref12749#url
+V62.5.2.5	corpus_gap	12746	CL-RM-505672	official_doc	primary	D1	w2g2-b178	supplemented	ref12746#url
+V62.5.1.2	corpus_gap	12753	CL-RM-507994	official_doc	primary	D1	w2g2-b179	supplemented	ref12753#url
+V62.5.1.4	corpus_gap	12753	CL-RM-507995	official_doc	primary	D1	w2g2-b179	supplemented	ref12753#url
+V62.5.1.5	corpus_gap	12753	CL-RM-507996	official_doc	primary	D1	w2g2-b179	supplemented	ref12753#url
+V62.5.7.1	corpus_gap	10672	CL-RM-495426	official_doc	primary	D1	w2g2-b180	supplemented	ref10672#url
+V62.5.7.2	corpus_gap	10672	CL-RM-500566	official_doc	primary	D1	w2g2-b180	supplemented	ref10672#url
+V62.5.7.5	corpus_gap	10672	CL-RM-495425	official_doc	primary	D1	w2g2-b180	supplemented	ref10672#url
+V62.1.13.3	corpus_gap	11452	CL-RM-499416	official_doc	primary	D1	w2g2-b181	supplemented	ref11452#url
+V62.1.13.5	corpus_gap	11452	CL-RM-499413	official_doc	primary	D1	w2g2-b181	supplemented	ref11452#url
+V62.1.3.5	corpus_gap	12747	CL-RM-505674	official_doc	primary	D1	w2g2-b181	supplemented	ref12747#url
+V62.5.5.2	corpus_gap	12581	CL-RM-507624	official_doc	primary	D1	w2g2-b182	supplemented	ref12581#url
+V62.5.3.1	corpus_gap	12581	CL-RM-505616	official_doc	primary	D1	w2g2-b182	supplemented	ref12581#url
+V62.5.5.5	corpus_gap	12747	CL-RM-505674	official_doc	primary	D1	w2g2-b182	supplemented	ref12747#url
+V62.3.4.4	corpus_gap	5566	CL-RM-507957	official_doc	primary	D1	w2g2-b183	supplemented	ref5566#url
+V62.3.3.2	corpus_gap	12829	CL-RM-507988	official_doc	primary	D1	w2g2-b183	supplemented	ref12829#url
+V62.3.6.5	corpus_gap	5566	CL-RM-507956	official_doc	primary	D1	w2g2-b183	supplemented	ref5566#url
+V62.4.4.1	corpus_gap	12831	CL-RM-508016	official_doc	primary	D1	w2g2-b184	supplemented	ref12831#url
+V62.4.5.1	corpus_gap	12831	CL-RM-508018	official_doc	primary	D1	w2g2-b184	supplemented	ref12831#url
+V62.4.5.3	corpus_gap	12831	CL-RM-508019	official_doc	primary	D1	w2g2-b184	supplemented	ref12831#url
+V62.4.5.4	corpus_gap	12831	CL-RM-508019	official_doc	primary	D1	w2g2-b185	supplemented	ref12831#url
+V62.3.1.3	corpus_gap	12829	CL-RM-507988	official_doc	primary	D1	w2g2-b185	supplemented	ref12829#url
+V62.3.4.2	corpus_gap	5566	CL-RM-507957	official_doc	primary	D1	w2g2-b185	supplemented	ref5566#url
+V62.3.1.2	corpus_gap	12829	CL-RM-507985	official_doc	primary	D1	w2g2-b186	supplemented	ref12829#url
+V62.3.1.5	corpus_gap	10672	CL-RM-495426	official_doc	primary	D1	w2g2-b186	supplemented	ref10672#url
+V62.3.6.1	corpus_gap	12829	CL-RM-507984	official_doc	primary	D1	w2g2-b186	supplemented	ref12829#url
+V62.4.6.1	corpus_gap	12831	CL-RM-508020	official_doc	primary	D1	w2g2-b187	supplemented	ref12831#url
+V62.4.6.3	corpus_gap	12831	CL-RM-508019	official_doc	primary	D1	w2g2-b187	supplemented	ref12831#url
+V62.3.4.5	corpus_gap	5566	CL-RM-507955	official_doc	primary	D1	w2g2-b187	supplemented	ref5566#url
+V62.4.3.1	corpus_gap	12828	CL-RM-507982	official_doc	primary	D1	w2g2-b188	supplemented	ref12828#url
+V62.4.3.5	corpus_gap	12828	CL-RM-507982	official_doc	primary	D1	w2g2-b188	supplemented	ref12828#url
+V62.3.4.3	corpus_gap	12581	CL-RM-505617	official_doc	primary	D1	w2g2-b188	supplemented	ref12581#url
+V62.1.4.5	corpus_gap	12834	CL-RM-508067	official_doc	primary	D1	w2g2-b189	supplemented	ref12834#url
+V62.5.7.3	corpus_gap	12630	CL-RM-502780	official_doc	primary	D1	w2g2-b189	supplemented	ref12630#url
+V62.5.7.4	corpus_gap	12826	CL-RM-507962	official_doc	primary	D1	w2g2-b189	supplemented	ref12826#url
+V62.5.6.1	corpus_gap	1571	CL-RM-494433	official_doc	primary	D1	w2g2-b190	supplemented	ref1571#url
+V62.5.6.2	corpus_gap	1571	CL-RM-494452	official_doc	primary	D1	w2g2-b190	supplemented	ref1571#url
+V62.5.6.4	corpus_gap	1571	CL-RM-494379	official_doc	primary	D1	w2g2-b190	supplemented	ref1571#url
+V62.5.6.3	corpus_gap	1571	CL-RM-494293	official_doc	primary	D1	w2g2-b191	supplemented	ref1571#url
+V62.5.6.5	corpus_gap	12747	CL-RM-505674	official_doc	primary	D1	w2g2-b191	supplemented	ref12747#url
+V62.5.5.1	corpus_gap	12581	CL-RM-506535	official_doc	primary	D1	w2g2-b191	supplemented	ref12581#url
+V62.1.12.1	corpus_gap	10575	CL-RM-495114	official_doc	primary	D1	w2g2-b192	supplemented	ref10575#url
+V62.1.12.2	corpus_gap	11324	CL-RM-505951	official_doc	primary	D1	w2g2-b192	supplemented	ref11324#url
+V62.1.2.5	corpus_gap	12841	CL-RM-508128	official_doc	primary	D1	w2g2-b192	supplemented	ref12841#url
+V62.1.12.3	corpus_gap	12766	CL-RM-506753	official_doc	primary	D1	w2g2-b193	supplemented	ref12766#url
+V62.1.12.4	corpus_gap	12766	CL-RM-507813	official_doc	primary	D1	w2g2-b193	supplemented	ref12766#url
+V62.1.12.5	corpus_gap	11463	CL-RM-499445	official_doc	primary	D1	w2g2-b193	supplemented	ref11463#url
+V62.2.6.1	corpus_gap	11209	CL-RM-501478	official_doc	primary	D1	w2g2-b194	supplemented	ref11209#url
+V62.2.6.2	corpus_gap	10491	CL-RM-494761	official_doc	primary	D1	w2g2-b194	supplemented	ref10491#url
+V62.2.6.5	corpus_gap	11209	CL-RM-498201	official_doc	primary	D1	w2g2-b194	supplemented	ref11209#url
+V62.2.7.3	corpus_gap	10862	CL-RM-496037	official_doc	primary	D1	w2g2-b195	supplemented	ref10862#url
+V62.2.6.4	corpus_gap	10924	CL-RM-508177	academic_work	primary	D1	w2g2-b195	supplemented	ref10924#url
+V62.2.6.3	corpus_gap	10465	CL-RM-501403	official_doc	primary	D1	w2g2-b195	supplemented	ref10465#url
+V62.4.4.5	corpus_gap	12588	CL-RM-502654	official_doc	primary	D1	w2g2-b196	supplemented	ref12588#url
+V62.5.2.3	corpus_gap	12758	CL-RM-506580	official_doc	primary	D1	w2g2-b196	supplemented	ref12758#url
+V62.1.8.2	corpus_gap	11599	CL-RM-500177	official_doc	primary	D1	w2g2-b196	supplemented	ref11599#url
+V62.1.8.3	corpus_gap	10338	CL-RM-508189	official_doc	primary	D1	w2g2-b197	supplemented	ref10338#url
+V62.1.9.5	corpus_gap	11323	CL-RM-498776	official_doc	primary	D1	w2g2-b197	supplemented	ref11323#url
+V62.2.2.1	corpus_gap	10937	CL-RM-496591	academic_work	primary	D1	w2g2-b197	supplemented	ref10937#url
+V62.4.10.1	corpus_gap	12842	CL-RM-508197	official_doc	primary	D1	w2g2-b198	supplemented	ref12842#url
+V62.4.10.2	corpus_gap	12842	CL-RM-508198	official_doc	primary	D1	w2g2-b198	supplemented	ref12842#url
+V62.4.5.5	corpus_gap	12842	CL-RM-508197	official_doc	primary	D1	w2g2-b198	supplemented	ref12842#url
+V62.5.5.4	corpus_gap	11082	CL-RM-497617	official_doc	primary	D1	w2g2-b199	supplemented	ref11082#url
+V62.4.2.5	corpus_gap	11082	CL-RM-497529	official_doc	primary	D1	w2g2-b199	supplemented	ref11082#url
+V62.4.10.3	corpus_gap	12842	CL-RM-508199	official_doc	primary	D1	w2g2-b199	supplemented	ref12842#url
+V62.2.2.4	corpus_gap	10254	CL-RM-493877	official_doc	primary	D1	w2g2-b200	supplemented	ref10254#url
+V62.5.5.3	corpus_gap	10254	CL-RM-494040	official_doc	primary	D1	w2g2-b200	supplemented	ref10254#url
+V62.4.10.4	corpus_gap	12842	CL-RM-508199	official_doc	primary	D1	w2g2-b200	supplemented	ref12842#url
+V62.4.10.5	corpus_gap	12842	CL-RM-508254	official_doc	primary	D1	w2g2-b201	supplemented	ref12842#url
+V62.4.9.1	corpus_gap	12842	CL-RM-508201	official_doc	primary	D1	w2g2-b201	supplemented	ref12842#url
+V62.4.2.4	corpus_gap	12842	CL-RM-508199	official_doc	primary	D1	w2g2-b201	supplemented	ref12842#url
+V62.2.7.5	corpus_gap	10680	CL-RM-502657	official_doc	primary	D1	w2g2-b202	supplemented	ref10680#url
+V62.5.4.1	corpus_gap	11208	CL-RM-498200	academic_work	primary	D1	w2g2-b202	supplemented	ref11208#url
+V62.5.4.2	corpus_gap	12262	CL-RM-508263	talk_interview	primary	D1	w2g2-b202	supplemented	ref12262#url
+V62.5.4.3	corpus_gap	10937	CL-RM-496591	academic_work	primary	D1	w2g2-b203	supplemented	ref10937#url
+V62.5.4.4	corpus_gap	11208	CL-RM-498200	academic_work	primary	D1	w2g2-b203	supplemented	ref11208#url
+V62.5.4.5	corpus_gap	11208	CL-RM-498200	academic_work	primary	D1	w2g2-b203	supplemented	ref11208#url
+V62.5.3.2	corpus_gap	11045	CL-RM-497356	official_doc	primary	D1	w2g2-b204	supplemented	ref11045#url
+V62.5.3.3	corpus_gap	10716	CL-RM-495710	official_doc	primary	D1	w2g2-b204	supplemented	ref10716#url
+V62.5.3.4	corpus_gap	11045	CL-RM-497356	official_doc	primary	D1	w2g2-b204	supplemented	ref11045#url
+V62.4.8.1	corpus_gap	11077	CL-RM-497526	official_doc	primary	D1	w2g2-b205	supplemented	ref11077#url
+V62.4.8.2	corpus_gap	11077	CL-RM-497523	official_doc	primary	D1	w2g2-b205	supplemented	ref11077#url
+V62.4.8.4	corpus_gap	11077	CL-RM-497571	official_doc	primary	D1	w2g2-b205	supplemented	ref11077#url
+V62.4.8.3	corpus_gap	11077	CL-RM-497567	official_doc	primary	D1	w2g2-b206	supplemented	ref11077#url
+V62.4.2.1	corpus_gap	11079	CL-RM-497521	official_doc	primary	D1	w2g2-b206	supplemented	ref11079#url
+V62.4.2.2	corpus_gap	11077	CL-RM-497523	official_doc	primary	D1	w2g2-b206	supplemented	ref11077#url
+V62.1.8.4	corpus_gap	11599	CL-RM-500177	official_doc	primary	D1	w2g2-b207	supplemented	ref11599#url
+V62.5.3.5	corpus_gap	12826	CL-RM-507959	official_doc	primary	D1	w2g2-b207	supplemented	ref12826#url
+V62.4.2.3	corpus_gap	12831	CL-RM-508018	official_doc	primary	D1	w2g2-b207	supplemented	ref12831#url
+V62.4.1.1	corpus_gap	12843	CL-RM-508357	official_doc	primary	D1	w2g2-b208	supplemented	ref12843#url
+V62.4.1.2	corpus_gap	12843	CL-RM-508359	official_doc	primary	D1	w2g2-b208	supplemented	ref12843#url
+V62.4.1.3	corpus_gap	12843	CL-RM-508358	official_doc	primary	D1	w2g2-b208	supplemented	ref12843#url
+V62.4.1.4	corpus_gap	12843	CL-RM-508368	official_doc	primary	D1	w2g2-b209	supplemented	ref12843#url
+V62.4.1.5	corpus_gap	12843	CL-RM-508370	official_doc	primary	D1	w2g2-b209	supplemented	ref12843#url
+V62.4.4.2	corpus_gap	12844	CL-RM-508395	official_doc	primary	D1	w2g2-b210	supplemented	ref12844#url
+V62.4.4.3	corpus_gap	12844	CL-RM-508393	official_doc	primary	D1	w2g2-b210	supplemented	ref12844#url
+V62.4.4.4	corpus_gap	12844	CL-RM-508400	official_doc	primary	D1	w2g2-b210	supplemented	ref12844#url
+V62.4.5.2	corpus_gap	12844	CL-RM-508391	official_doc	primary	D1	w2g2-b211	supplemented	ref12844#url
+V62.4.6.2	corpus_gap	12844	CL-RM-508401	official_doc	primary	D1	w2g2-b211	supplemented	ref12844#url
+V62.4.6.4	corpus_gap	12844	CL-RM-508403	official_doc	primary	D1	w2g2-b211	supplemented	ref12844#url
+V62.4.6.5	corpus_gap	12844	CL-RM-508402	official_doc	primary	D1	w2g2-b212	supplemented	ref12844#url
+V62.4.7.1	corpus_gap	12844	CL-RM-508392	official_doc	primary	D1	w2g2-b212	supplemented	ref12844#url
+V62.4.7.2	corpus_gap	12844	CL-RM-508395	official_doc	primary	D1	w2g2-b212	supplemented	ref12844#url
+V62.4.7.3	corpus_gap	12844	CL-RM-508397	official_doc	primary	D1	w2g2-b213	supplemented	ref12844#url
+V62.4.7.4	corpus_gap	12844	CL-RM-508441	official_doc	primary	D1	w2g2-b213	supplemented	ref12844#url
+V62.4.7.5	corpus_gap	12844	CL-RM-508392	official_doc	primary	D1	w2g2-b213	supplemented	ref12844#url
+V62.4.8.5	corpus_gap	12844	CL-RM-508411	official_doc	primary	D1	w2g2-b214	supplemented	ref12844#url
+V62.4.9.2	corpus_gap	12844	CL-RM-508409	official_doc	primary	D1	w2g2-b214	supplemented	ref12844#url
+V62.4.9.3	corpus_gap	12844	CL-RM-508408	official_doc	primary	D1	w2g2-b214	supplemented	ref12844#url
+V62.4.9.4	corpus_gap	12844	CL-RM-508407	official_doc	primary	D1	w2g2-b215	supplemented	ref12844#url
+V62.4.9.5	corpus_gap	12844	CL-RM-508411	official_doc	primary	D1	w2g2-b215	supplemented	ref12844#url
+V62.3.2.1	corpus_gap	12849	CL-RM-508502	official_doc	primary	D1	w2g2-b216	supplemented	ref12849#url
+V62.3.2.2	corpus_gap	12849	CL-RM-508504	official_doc	primary	D1	w2g2-b216	supplemented	ref12849#url
+V62.3.2.3	corpus_gap	12849	CL-RM-508503	official_doc	primary	D1	w2g2-b216	supplemented	ref12849#url
+V62.3.2.4	corpus_gap	12849	CL-RM-508506	official_doc	primary	D1	w2g2-b216	supplemented	ref12849#url
+V62.3.2.5	corpus_gap	12849	CL-RM-508512	official_doc	primary	D1	w2g2-b216	supplemented	ref12849#url
+V62.3.5.1	corpus_gap	12853	CL-RM-508562	official_doc	primary	D1	w2g2-b216	supplemented	ref12853#url
+V62.3.5.2	corpus_gap	12851	CL-RM-508552	official_doc	primary	D1	w2g2-b216	supplemented	ref12851#url
+V62.3.5.3	corpus_gap	12853	CL-RM-508564	official_doc	primary	D1	w2g2-b216	supplemented	ref12853#url
+V62.3.5.4	corpus_gap	12853	CL-RM-508566	official_doc	primary	D1	w2g2-b216	supplemented	ref12853#url
+V62.3.5.5	corpus_gap	12855	CL-RM-508572	official_doc	primary	D1	w2g2-b216	supplemented	ref12855#url

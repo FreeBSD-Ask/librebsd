@@ -13,7 +13,7 @@ pub enum Cmd {
         #[arg(long)]
         json: bool,
     },
-    /// 清理可再生构建产物（缺省 dry-run；profile 取 dev／release／all）
+    /// 清理可再生构建产物（缺省 dry-run；profile 取 dev／coverage／release／all）
     Clean {
         #[arg(long, default_value = "dev")]
         profile: String,
@@ -126,11 +126,18 @@ fn exe_sizes(release: &Path) -> Vec<(String, u64)> {
     };
     for e in rd.filter_map(|e| e.ok()) {
         let p = e.path();
-        if p.extension().and_then(|s| s.to_str()) != Some("exe") {
+        let name = e.file_name().to_string_lossy().to_string();
+        // Windows 二进制带 .exe 后缀；Unix 下 release 二进制无扩展名。
+        let is_exe = if cfg!(windows) {
+            p.extension().and_then(|s| s.to_str()) == Some("exe")
+        } else {
+            p.extension().is_none() && !name.starts_with('.')
+        };
+        if !is_exe {
             continue;
         }
         let size = e.metadata().map(|m| m.len()).unwrap_or(0);
-        out.push((e.file_name().to_string_lossy().to_string(), size));
+        out.push((name, size));
     }
     out.sort();
     out
@@ -279,9 +286,10 @@ pub fn run_clean(root: &Path, profile: &str, apply: bool) -> Result<()> {
     let before: u64 = target_entries(&target).iter().map(|(_, s)| *s).sum();
     let profiles: Vec<&str> = match profile {
         "dev" => vec!["debug"],
+        "coverage" => vec!["llvm-cov-target"],
         "release" => vec!["release"],
-        "all" => vec!["debug", "release"],
-        other => bail!("--profile 只接受 dev／release／all，收到：{other}"),
+        "all" => vec!["debug", "llvm-cov-target", "release"],
+        other => bail!("--profile 只接受 dev／coverage／release／all，收到：{other}"),
     };
     let mut targets = Vec::new();
     for name in profiles {

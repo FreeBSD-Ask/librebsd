@@ -47,3 +47,219 @@ V53.1.5.4	corpus_gap	11604	CL-RM-502552	official_doc	primary_authoritative	D2	su
 V53.1.5.4	corpus_gap	11604	CL-RM-502553	official_doc	primary_authoritative	D2	supp-V53-b160	supplemented	DOC_MINE ref11604#0：第1章-比较史的历史前提与共同基线/1.5-DragonFly BSD：2003 年分叉及其历史条件/1.5.4-缓存一致性目标的降级.md
 V53.1.5.5	corpus_gap	11605	CL-RM-502585	official_doc	primary_authoritative	D2	supp-V53-b161	supplemented	DOC_MINE ref11605#0：第1章-比较史的历史前提与共同基线/1.5-DragonFly BSD：2003 年分叉及其历史条件/1.5.5-另一条道路的公开表述.md
 V53.1.5.5	corpus_gap	11605	CL-RM-502586	official_doc	primary_authoritative	D2	supp-V53-b161	supplemented	DOC_MINE ref11605#0：第1章-比较史的历史前提与共同基线/1.5-DragonFly BSD：2003 年分叉及其历史条件/1.5.5-另一条道路的公开表述.md
+V53.1.7.4	corpus_gap	12724	CL-RM-506803	official_doc	primary	D1	w2g3-b067	supplemented	DOC_MINE ref12724#0（安全目标）
+V53.1.7.5	corpus_gap	12724	CL-RM-506805	official_doc	primary	D1	w2g3-b067	supplemented	DOC_MINE ref12724#0（机器无关）
+V53.2.2.3	corpus_gap	12724	CL-RM-506803	official_doc	primary	D1	w2g3-b068	supplemented	DOC_MINE ref12724#0（安全目标位置）
+V53.2.2.1	corpus_gap	4206	CL-RM-507037	academic_work	primary	D1	w2g3-b069	supplemented	DOC_MINE ref4206#0（非发行版定位）
+V53.2.2.6	corpus_gap	4206	CL-RM-507039	academic_work	primary	D1	w2g3-b069	supplemented	DOC_MINE ref4206#0（三类使用者）
+V53.2.3.5	corpus_gap	4206	CL-RM-507038	academic_work	primary	D1	w2g3-b069	supplemented	DOC_MINE ref4206#0（国际共同体）
+V53.2.6.2	corpus_gap	4206	CL-RM-507042	academic_work	primary	D1	w2g3-b069	supplemented	DOC_MINE ref4206#0（名称来历）
+V53.1.6.1	corpus_gap	4206	CL-RM-507042	academic_work	primary	D1	w2g3-b070	supplemented	DOC_MINE ref4206#0（互联网协作）
+V53.2.5.2	corpus_gap	4206	CL-RM-507129	academic_work	primary	D1	w2g3-b070	supplemented	DOC_MINE ref4206#0（科学计算社群）
+V53.2.7.4	corpus_gap	4206	CL-RM-507131	academic_work	primary	D1	w2g3-b070	supplemented	DOC_MINE ref4206#0（基金会法人商标）
+V53.3.1.2	corpus_gap	4206	CL-RM-507133	academic_work	primary	D1	w2g3-b070	supplemented	DOC_MINE ref4206#0（可重复构建）
+V53.3.2.5	corpus_gap	4206	CL-RM-507339	academic_work	primary	D1	w2g3-b071	supplemented	DOC_MINE ref4206#0（自动化测试）
+V53.3.4.5	corpus_gap	4206	CL-RM-507343	academic_work	primary	D1	w2g3-b071	supplemented	DOC_MINE ref4206#0（ZFS 存储）
+V53.3.5.1	corpus_gap	4206	CL-RM-507341	academic_work	primary	D1	w2g3-b071	supplemented	DOC_MINE ref4206#0（PaX MPROTECT）
+V53.5.3.6	corpus_gap	4206	CL-RM-507345	academic_work	primary	D1	w2g3-b071	supplemented	DOC_MINE ref4206#0（向后兼容）
+V53.1.6.5	corpus_gap	4206	CL-RM-507040	academic_work	primary	D1	w2g3-b072	supplemented	DOC_MINE ref4206#0（可移植目标）
+V53.4.5.5	corpus_gap	4206	CL-RM-507134	academic_work	primary	D1	w2g3-b072	supplemented	DOC_MINE ref4206#0（stable/current 分工）
+V53.3.7.2	corpus_gap	4206	CL-RM-507352	academic_work	primary	D1	w2g3-b072	supplemented	DOC_MINE ref4206#0（质量长期积累）
+V53.2.6.3	corpus_gap	10509	CL-RM-507354	official_doc	primary	D1	w2g3-b072	supplemented	DOC_MINE ref10509#4（共同体气质）
+V53.3.4.2	corpus_gap	10521	CL-RM-507383	official_doc	primary	D1	w2g3-b073	supplemented	DOC_MINE ref10521#1（写时复制与快照）
+V53.3.4.3	corpus_gap	10521	CL-RM-506592	official_doc	primary	D1	w2g3-b073	supplemented	DOC_MINE ref10521#5（崩溃恢复与无 fsck）
+V53.3.4.4	corpus_gap	10521	CL-RM-507386	official_doc	primary	D1	w2g3-b073	supplemented	DOC_MINE ref10521#5（细粒度历史）
+V53.8.4.3	corpus_gap	10521	CL-RM-507387	official_doc	primary	D1	w2g3-b073	supplemented	DOC_MINE ref10521#5（默认快照保留）
+V53.1.7.6	corpus_gap	12724	CL-RM-507448	official_doc	primary	D1	w2g3-b074	supplemented	DOC_MINE ref12724#0（商业取用）
+V53.3.5.6	corpus_gap	10509	CL-RM-507449	official_doc	primary	D1	w2g3-b074	supplemented	DOC_MINE ref10509#2（SMP 稳定性）
+V53.8.4.5	corpus_gap	10509	CL-RM-507451	official_doc	primary	D1	w2g3-b074	supplemented	DOC_MINE ref10509#2（网络栈重写）
+V53.3.4.1	corpus_gap	10521	CL-RM-506542	official_doc	primary	D1	w2g3-b074	supplemented	DOC_MINE ref10521#4（HAMMER 定位）
+V53.2.2.4	corpus_gap	10509	CL-RM-506679	official_doc	primary	D1	w2g3-b075	supplemented	DOC_MINE ref10509#1（虚拟内核用途）
+V53.4.4.4	corpus_gap	10509	CL-RM-506539	official_doc	primary	D1	w2g3-b075	supplemented	DOC_MINE ref10509#5（参与入口）
+V53.7.5.2	corpus_gap	4206	CL-RM-507340	academic_work	primary	D1	w2g3-b075	supplemented	DOC_MINE ref4206#0（安全设备）
+V53.3.6.1	corpus_gap	10509	CL-RM-507451	official_doc	primary	D1	w2g3-b075	supplemented	DOC_MINE ref10509#2（清理幅度）
+V53.1.6.2	corpus_gap	1818	CL-RM-507525	academic_work	primary	D1	w2g3-b076	supplemented	DOC_MINE ref1818#42（宽松许可）
+V53.2.4.4	corpus_gap	1818	CL-RM-507527	academic_work	primary	D1	w2g3-b076	supplemented	DOC_MINE ref1818#43（TCP/IP 位次）
+V53.3.4.6	corpus_gap	1818	CL-RM-507529	academic_work	primary	D1	w2g3-b076	supplemented	DOC_MINE ref1818#43（OpenZFS 集成）
+V53.3.5.2	corpus_gap	1818	CL-RM-507531	academic_work	primary	D1	w2g3-b076	supplemented	DOC_MINE ref1818#43（安全特性层次）
+V53.2.7.5	corpus_gap	1818	CL-RM-507565	academic_work	primary	D1	w2g3-b077	supplemented	DOC_MINE ref1818#42（类 UNIX 平台清单）
+V53.3.2.1	corpus_gap	1818	CL-RM-507567	academic_work	primary	D1	w2g3-b077	supplemented	DOC_MINE ref1818#56（提交者推送权）
+V53.3.6.6	corpus_gap	1818	CL-RM-507569	academic_work	primary	D1	w2g3-b077	supplemented	DOC_MINE ref1818#55（CVS→SVN→Git）
+V53.3.5.5	corpus_gap	1818	CL-RM-507571	academic_work	primary	D1	w2g3-b077	supplemented	DOC_MINE ref1818#44（对等主张）
+V53.2.5.1	corpus_gap	1818	CL-RM-507581	academic_work	primary	D1	w2g3-b078	supplemented	DOC_MINE ref1818#54（商业采用许可前提）
+V53.2.5.6	corpus_gap	1818	CL-RM-507581	academic_work	primary	D1	w2g3-b078	supplemented	DOC_MINE ref1818#54（树内 GPL 约束）
+V53.2.6.4	corpus_gap	1818	CL-RM-507583	academic_work	primary	D1	w2g3-b078	supplemented	DOC_MINE ref1818#43（预编译包写法）
+V53.3.1.5	corpus_gap	1818	CL-RM-507585	academic_work	primary	D1	w2g3-b078	supplemented	DOC_MINE ref1818#43（手册页构件）
+V53.2.3.4	corpus_gap	1818	CL-RM-507628	academic_work	primary	D1	w2g3-b079	supplemented	DOC_MINE ref1818#52（Walnut Creek 支撑）
+V53.5.3.1	corpus_gap	1818	CL-RM-507630	academic_work	primary	D1	w2g3-b079	supplemented	DOC_MINE ref1818#52（用户征询）
+V53.1.6.3	corpus_gap	1818	CL-RM-507632	academic_work	primary	D1	w2g3-b079	supplemented	DOC_MINE ref1818#43（单一仓库）
+V53.5.2.3	corpus_gap	1818	CL-RM-507634	academic_work	primary	D1	w2g3-b079	supplemented	DOC_MINE ref1818#54（使命句式）
+V53.8.7.4	corpus_gap	1818	CL-RM-507640	academic_work	primary	D1	w2g3-b080	supplemented	DOC_MINE ref1818#48（Juniper 回传）
+V53.8.7.3	corpus_gap	1818	CL-RM-507642	academic_work	primary	D1	w2g3-b080	supplemented	DOC_MINE ref1818#48（Netflix 零偏差）
+V53.4.8.5	corpus_gap	1818	CL-RM-507644	academic_work	primary	D1	w2g3-b080	supplemented	DOC_MINE ref1818#121（hier(7)）
+V53.2.1.3	corpus_gap	1818	CL-RM-507646	academic_work	primary	D1	w2g3-b080	supplemented	DOC_MINE ref1818#52（Jolitz 撤回）
+V53.5.2.2	corpus_gap	1818	CL-RM-507662	academic_work	primary	D1	w2g3-b081	supplemented	DOC_MINE ref1818#57（基金会使命）
+V53.8.5.3	corpus_gap	1818	CL-RM-507664	academic_work	primary	D1	w2g3-b081	supplemented	DOC_MINE ref1818#49（Stormshield 许可）
+V53.7.5.1	corpus_gap	1818	CL-RM-507527	academic_work	primary	D1	w2g3-b081	supplemented	DOC_MINE ref1818#43（TCP/IP 入口）
+V53.8.5.2	corpus_gap	1818	CL-RM-507666	academic_work	primary	D1	w2g3-b081	supplemented	DOC_MINE ref1818#48（Sony 定制）
+V53.2.1.5	corpus_gap	1579	CL-RM-507712	academic_work	primary	D1	w2g3-b082	supplemented	DOC_MINE ref1579#51（同心圆）
+V53.3.1.1	corpus_gap	1818	CL-RM-507632	academic_work	primary	D1	w2g3-b082	supplemented	DOC_MINE ref1818#43（统一构建系统）
+V53.8.1.1	corpus_gap	1818	CL-RM-507715	academic_work	primary	D1	w2g3-b082	supplemented	DOC_MINE ref1818#48（OpenConnect）
+V53.4.9.5	corpus_gap	1797	CL-RM-507716	academic_work	primary	D1	w2g3-b082	supplemented	DOC_MINE ref1797#11（三类提交位）
+V53.4.5.3	corpus_gap	10509	CL-RM-507772	official_doc	primary	D1	w2g3-b083	supplemented	DOC_MINE ref10509#0（6.4 系列与点版本）
+V53.3.1.4	corpus_gap	10509	CL-RM-507775	official_doc	primary	D1	w2g3-b083	supplemented	DOC_MINE ref10509#0（DPorts 季度分支）
+V53.7.2.2	corpus_gap	12734	CL-RM-507777	official_doc	primary	D1	w2g3-b083	supplemented	DOC_MINE ref12734#3（免责与责任限制）
+V53.7.8.4	corpus_gap	12734	CL-RM-507779	official_doc	primary	D1	w2g3-b083	supplemented	DOC_MINE ref12734#4（观点声明）
+V53.1.6.4	corpus_gap	11663	CL-RM-507972	official_doc	primary	D1	w2g3-b095	supplemented	DOC_MINE ref11663#2（志愿者驱动）
+V53.1.6.4	corpus_gap	11519	CL-RM-500551	official_doc	primary	D1	w2g3-b095	supplemented	DOC_MINE ref11519#2（基金会资金用途）
+V53.2.3.1	corpus_gap	10063	CL-RM-500495	official_doc	primary	D1	w2g3-b095	supplemented	DOC_MINE ref10063#0（Cybera 会员费）
+V53.2.3.1	corpus_gap	4233	CL-RM-500498	academic_work	primary	D1	w2g3-b095	supplemented	DOC_MINE ref4233#0（章程宗旨）
+V53.2.3.3	corpus_gap	11663	CL-RM-507973	official_doc	primary	D1	w2g3-b095	supplemented	DOC_MINE ref11663#3（捐助用途）
+V53.2.3.3	corpus_gap	11519	CL-RM-500551	official_doc	primary	D1	w2g3-b095	supplemented	DOC_MINE ref11519#2（基金会资金用途）
+V53.3.3.4	corpus_gap	10672	CL-RM-504486	official_doc	primary	D1	w2g3-b095	supplemented	DOC_MINE ref10672#1（GPL 组件遗留）
+V53.3.3.4	corpus_gap	12563	CL-RM-507975	official_doc	primary	D1	w2g3-b095	supplemented	DOC_MINE ref12563#0（基本系统第三方产品）
+V53.2.5.5	corpus_gap	12563	CL-RM-507974	official_doc	primary	D1	w2g3-b095	supplemented	DOC_MINE ref12563#0（产品纳入与许可）
+V53.2.5.5	corpus_gap	12546	CL-RM-504989	web_archive	primary	D1	w2g3-b095	supplemented	DOC_MINE ref12546#3（ipf 许可）
+V53.2.1.1	corpus_gap	3778	CL-RM-501169	academic_work	primary	D1	w2g3-b096	supplemented	DOC_MINE ref3778#84（1994-01 和解）
+V53.2.1.1	corpus_gap	1571	CL-RM-501078	official_doc	primary	D1	w2g3-b096	supplemented	DOC_MINE ref1571#13（保留条款）
+V53.2.1.2	corpus_gap	3778	CL-RM-501165	academic_work	primary	D1	w2g3-b096	supplemented	DOC_MINE ref3778#77（USL 致函 BSDI）
+V53.2.1.2	corpus_gap	3778	CL-RM-501168	academic_work	primary	D1	w2g3-b096	supplemented	DOC_MINE ref3778#82（加州大学反诉）
+V53.2.3.6	corpus_gap	2791	CL-RM-501204	academic_work	primary	D1	w2g3-b096	supplemented	DOC_MINE ref2791#0（pkgsrc 定位）
+V53.2.3.6	corpus_gap	1797	CL-RM-504870	academic_work	primary	D1	w2g3-b096	supplemented	DOC_MINE ref1797#64（ports 补充基本系统）
+V53.3.1.6	corpus_gap	171	CL-RM-500469	academic_work	primary	D1	w2g3-b096	supplemented	DOC_MINE ref171#1（匿名 CVS 论文）
+V53.3.1.6	corpus_gap	1797	CL-RM-500675	academic_work	primary	D1	w2g3-b096	supplemented	DOC_MINE ref1797#63（CVS 仓库）
+V53.3.2.3	corpus_gap	4125	CL-RM-505678	academic_work	primary	D1	w2g3-b096	supplemented	DOC_MINE ref4125#0（提交权限）
+V53.3.2.3	corpus_gap	1797	CL-RM-504388	academic_work	primary	D1	w2g3-b096	supplemented	DOC_MINE ref1797#64（提交权变迁）
+V53.6.3.6	corpus_gap	4225	CL-RM-500486	academic_work	primary	D1	w2g3-b097	supplemented	DOC_MINE ref4225#0（NetBSD 基金会章程）
+V53.6.3.6	corpus_gap	2790	CL-RM-500758	academic_work	primary	D1	w2g3-b097	supplemented	DOC_MINE ref2790#0（OpenBSD 基金会章程）
+V53.7.6.3	corpus_gap	1589	CL-RM-500494	academic_work	primary	D1	w2g3-b097	supplemented	DOC_MINE ref1589#91（两条开发轨）
+V53.7.6.3	corpus_gap	1589	CL-RM-507997	academic_work	primary	D1	w2g3-b097	supplemented	DOC_MINE ref1589#95（可移植版发布）
+V53.4.11.5	corpus_gap	902	CL-RM-507580	academic_work	primary	D1	w2g3-b097	supplemented	DOC_MINE ref902#41（数据集局限）
+V53.4.11.5	corpus_gap	902	CL-RM-505168	academic_work	primary	D1	w2g3-b097	supplemented	DOC_MINE ref902#21（第二版源码复原）
+V53.2.7.1	corpus_gap	1662	CL-RM-506650	academic_work	primary	D1	w2g3-b097	supplemented	DOC_MINE ref1662#13（派生系统侧重点）
+V53.2.7.1	corpus_gap	1586	CL-RM-500463	academic_work	primary	D1	w2g3-b097	supplemented	DOC_MINE ref1586#51（NetBSD 创始人）
+V53.7.1.1	corpus_gap	3778	CL-RM-504545	academic_work	primary	D1	w2g3-b097	supplemented	DOC_MINE ref3778#84（谈判起点）
+V53.7.1.1	corpus_gap	1571	CL-RM-504707	official_doc	primary	D1	w2g3-b097	supplemented	DOC_MINE ref1571#17（协议落款）
+V53.7.1.2	corpus_gap	3778	CL-RM-501170	academic_work	primary	D1	w2g3-b098	supplemented	DOC_MINE ref3778#84（移除三个文件）
+V53.7.1.2	corpus_gap	1571	CL-RM-501070	official_doc	primary	D1	w2g3-b098	supplemented	DOC_MINE ref1571#3（UNIX Derived Files）
+V53.7.1.3	corpus_gap	3778	CL-RM-501171	academic_work	primary	D1	w2g3-b098	supplemented	DOC_MINE ref3778#84（约 70 个文件加注）
+V53.7.1.3	corpus_gap	1571	CL-RM-501069	official_doc	primary	D1	w2g3-b098	supplemented	DOC_MINE ref1571#18（附件文件清单）
+V53.7.1.5	corpus_gap	3778	CL-RM-501077	academic_work	primary	D1	w2g3-b098	supplemented	DOC_MINE ref3778#78（仅凭六文件重述）
+V53.7.1.5	corpus_gap	2520	CL-RM-501067	academic_work	primary	D1	w2g3-b098	supplemented	DOC_MINE ref2520#2（反诉致谢条款）
+V53.7.1.6	corpus_gap	1571	CL-RM-501068	official_doc	primary	D1	w2g3-b098	supplemented	DOC_MINE ref1571#4（版权声明样式）
+V53.7.1.6	corpus_gap	1571	CL-RM-504741	official_doc	primary	D1	w2g3-b098	supplemented	DOC_MINE ref1571#39（联合新闻稿）
+V53.4.3.1	corpus_gap	10064	CL-RM-508003	official_doc	primary	D1	w2g3-b098	supplemented	DOC_MINE ref10064#0（首次 hackathon 与造词）
+V53.4.3.1	corpus_gap	10063	CL-RM-500496	official_doc	primary	D1	w2g3-b098	supplemented	DOC_MINE ref10063#0（p2k25 Ports 黑客松）
+V53.7.4.6	corpus_gap	2494	CL-RM-500909	academic_work	primary	D1	w2g3-b099	supplemented	DOC_MINE ref2494#0（GPL 2(b)）
+V53.7.4.6	corpus_gap	2397	CL-RM-500904	academic_work	primary	D1	w2g3-b099	supplemented	DOC_MINE ref2397#0（GPL 2(b)）
+V53.7.2.3	corpus_gap	10971	CL-RM-507752	official_doc	primary	D1	w2g3-b099	supplemented	DOC_MINE ref10971#0（名称背书禁令）
+V53.7.2.3	corpus_gap	12734	CL-RM-505383	official_doc	primary	D1	w2g3-b099	supplemented	DOC_MINE ref12734#0（署名段落）
+V53.7.8.5	corpus_gap	1565	CL-RM-507753	academic_work	primary	D1	w2g3-b099	supplemented	DOC_MINE ref1565#387（386BSD 第 4 条）
+V53.7.8.5	corpus_gap	10366	CL-RM-507761	official_doc	primary	D1	w2g3-b099	supplemented	DOC_MINE ref10366#0（BSD-2-Clause 头）
+V53.7.4.5	corpus_gap	1579	CL-RM-500888	academic_work	primary	D1	w2g3-b099	supplemented	DOC_MINE ref1579#5（GPL 与 BSD 偏好）
+V53.7.4.5	corpus_gap	993	CL-RM-502916	academic_work	primary	D1	w2g3-b099	supplemented	DOC_MINE ref993#7（libcxxrt 替换）
+V53.7.7.3	corpus_gap	10553	CL-RM-507886	official_doc	primary	D1	w2g3-b099	supplemented	DOC_MINE ref10553#1（PayPal 账户）
+V53.7.7.3	corpus_gap	10553	CL-RM-507946	official_doc	primary	D1	w2g3-b099	supplemented	DOC_MINE ref10553#4（硬件捐赠）
+V53.4.9.1	corpus_gap	810	CL-RM-503787	academic_work	primary	D1	w2g3-b100	supplemented	DOC_MINE ref810#692（最早 BSD 含 ex）
+V53.4.9.1	corpus_gap	810	CL-RM-503786	academic_work	primary	D1	w2g3-b100	supplemented	DOC_MINE ref810#644（Joy 造 vi 与 termcap）
+V53.2.1.6	corpus_gap	1875	CL-RM-504544	academic_work	primary	D1	w2g3-b100	supplemented	DOC_MINE ref1875#76（Lite 贡献软件）
+V53.2.1.6	corpus_gap	1818	CL-RM-501178	academic_work	primary	D1	w2g3-b100	supplemented	DOC_MINE ref1818#53（FreeBSD 2.0 转移）
+V53.4.5.6	corpus_gap	4078	CL-RM-504863	academic_work	primary	D1	w2g3-b100	supplemented	DOC_MINE ref4078#0（Legacy 分支公告）
+V53.4.5.6	corpus_gap	1579	CL-RM-504752	academic_work	primary	D1	w2g3-b100	supplemented	DOC_MINE ref1579#28（3.X 分支终止）
+V53.4.5.4	corpus_gap	4078	CL-RM-504863	academic_work	primary	D1	w2g3-b100	supplemented	DOC_MINE ref4078#0（Legacy 分支公告）
+V53.4.5.4	corpus_gap	1579	CL-RM-504752	academic_work	primary	D1	w2g3-b100	supplemented	DOC_MINE ref1579#28（3.X 分支终止）
+V53.2.4.1	corpus_gap	1875	CL-RM-505471	academic_work	primary	D1	w2g3-b100	supplemented	DOC_MINE ref1875#134（Tier-1 时点）
+V53.2.4.1	corpus_gap	705	CL-RM-500681	academic_work	primary	D1	w2g3-b100	supplemented	DOC_MINE ref705#59（包源档位构建）
+V53.4.6.1	corpus_gap	10809	CL-RM-508079	official_doc	primary	D1	w2g3-b101	supplemented	DOC_MINE ref10809#6（纯文本与 72 列）
+V53.4.6.1	corpus_gap	10809	CL-RM-508078	official_doc	primary	D1	w2g3-b101	supplemented	DOC_MINE ref10809#3（列表性质）
+V53.4.6.2	corpus_gap	10809	CL-RM-508079	official_doc	primary	D1	w2g3-b101	supplemented	DOC_MINE ref10809#6（纯文本与 72 列）
+V53.4.6.2	corpus_gap	10809	CL-RM-508078	official_doc	primary	D1	w2g3-b101	supplemented	DOC_MINE ref10809#3（列表性质）
+V53.4.6.3	corpus_gap	10809	CL-RM-508080	official_doc	primary	D1	w2g3-b101	supplemented	DOC_MINE ref10809#10（主题行）
+V53.4.6.3	corpus_gap	10809	CL-RM-508082	official_doc	primary	D1	w2g3-b101	supplemented	DOC_MINE ref10809#13（帖子主题）
+V53.4.6.5	corpus_gap	10809	CL-RM-508081	official_doc	primary	D1	w2g3-b101	supplemented	DOC_MINE ref10809#12（签名行）
+V53.4.6.5	corpus_gap	10809	CL-RM-508083	official_doc	primary	D1	w2g3-b101	supplemented	DOC_MINE ref10809#17（争论礼节）
+V53.8.3.3	corpus_gap	11520	CL-RM-508084	official_doc	primary	D1	w2g3-b101	supplemented	DOC_MINE ref11520#1（Secure by Default）
+V53.8.3.3	corpus_gap	11520	CL-RM-508085	official_doc	primary	D1	w2g3-b101	supplemented	DOC_MINE ref11520#4（强安全）
+V53.8.3.1	corpus_gap	11520	CL-RM-508105	official_doc	primary	D1	w2g3-b102	supplemented	DOC_MINE ref11520#3（审计团队规模与起始）
+V53.8.3.1	corpus_gap	11520	CL-RM-508110	official_doc	primary	D1	w2g3-b102	supplemented	DOC_MINE ref11520#2（逐文件分析）
+V53.8.3.4	corpus_gap	11520	CL-RM-508106	official_doc	primary	D1	w2g3-b102	supplemented	DOC_MINE ref11520#5（审计发现）
+V53.8.3.4	corpus_gap	11520	CL-RM-508108	official_doc	primary	D1	w2g3-b102	supplemented	DOC_MINE ref11520#8（审计主动性）
+V53.9.7.3	corpus_gap	11520	CL-RM-508107	official_doc	primary	D1	w2g3-b102	supplemented	DOC_MINE ref11520#7（收益递减）
+V53.9.7.3	corpus_gap	11520	CL-RM-508109	official_doc	primary	D1	w2g3-b102	supplemented	DOC_MINE ref11520#12（军备竞赛）
+V53.9.7.4	corpus_gap	11520	CL-RM-508084	official_doc	primary	D1	w2g3-b102	supplemented	DOC_MINE ref11520#1（Secure by Default）
+V53.9.7.4	corpus_gap	11520	CL-RM-508112	official_doc	primary	D1	w2g3-b102	supplemented	DOC_MINE ref11520#10（完全披露）
+V53.6.4.6	corpus_gap	11520	CL-RM-508085	official_doc	primary	D1	w2g3-b102	supplemented	DOC_MINE ref11520#4（强安全与改动）
+V53.6.4.6	corpus_gap	11520	CL-RM-508111	official_doc	primary	D1	w2g3-b102	supplemented	DOC_MINE ref11520#9（审计目标）
+V53.3.3.1	corpus_gap	1875	CL-RM-501215	academic_work	primary	D1	w2g3-b103	supplemented	DOC_MINE ref1875#118（LLVM 采用）
+V53.3.3.1	corpus_gap	60	CL-RM-505865	academic_work	primary	D1	w2g3-b103	supplemented	DOC_MINE ref60#4843（构建前提）
+V53.3.3.3	corpus_gap	4091	CL-RM-501046	academic_work	primary	D1	w2g3-b103	supplemented	DOC_MINE ref4091#0（BIND 移除）
+V53.3.3.3	corpus_gap	60	CL-RM-505298	academic_work	primary	D1	w2g3-b103	supplemented	DOC_MINE ref60#5408（resolv.conf 转发器）
+V53.4.8.1	corpus_gap	10672	CL-RM-508135	official_doc	primary	D1	w2g3-b103	supplemented	DOC_MINE ref10672#2（ISC 首选）
+V53.4.8.1	corpus_gap	10672	CL-RM-508136	official_doc	primary	D1	w2g3-b103	supplemented	DOC_MINE ref10672#5（版权法律）
+V53.4.9.3	corpus_gap	2614	CL-RM-502778	official_doc	primary	D1	w2g3-b103	supplemented	DOC_MINE ref2614#4（同意令第五条）
+V53.4.9.3	corpus_gap	2614	CL-RM-502769	official_doc	primary	D1	w2g3-b103	supplemented	DOC_MINE ref2614#6（专利许可）
+V53.6.1.3	corpus_gap	4370	CL-RM-500679	official_doc	primary	D1	w2g3-b104	supplemented	DOC_MINE ref4370#0（章程批准）
+V53.6.1.3	corpus_gap	1818	CL-RM-508163	academic_work	primary	D1	w2g3-b104	supplemented	DOC_MINE ref1818#56（提交者定义）
+V53.6.2.4	corpus_gap	4370	CL-RM-500103	official_doc	primary	D1	w2g3-b104	supplemented	DOC_MINE ref4370#0（提前选举触发线）
+V53.6.2.4	corpus_gap	1818	CL-RM-508164	academic_work	primary	D1	w2g3-b104	supplemented	DOC_MINE ref1818#56（核心团队选举）
+V53.6.2.5	corpus_gap	4370	CL-RM-500104	official_doc	primary	D1	w2g3-b104	supplemented	DOC_MINE ref4370#0（修章门槛）
+V53.6.2.5	corpus_gap	1818	CL-RM-508165	academic_work	primary	D1	w2g3-b104	supplemented	DOC_MINE ref1818#56（核心团队定位）
+V53.6.6.5	corpus_gap	4370	CL-RM-500115	official_doc	primary	D1	w2g3-b104	supplemented	DOC_MINE ref4370#0（活跃贡献者定义）
+V53.6.6.5	corpus_gap	1818	CL-RM-508166	academic_work	primary	D1	w2g3-b104	supplemented	DOC_MINE ref1818#56（核心团队职能）
+V53.6.9.4	corpus_gap	4370	CL-RM-500112	official_doc	primary	D1	w2g3-b104	supplemented	DOC_MINE ref4370#0（新章程生效）
+V53.6.9.4	corpus_gap	1818	CL-RM-508167	academic_work	primary	D1	w2g3-b104	supplemented	DOC_MINE ref1818#56（核心团队首要任务）
+V53.6.6.2	corpus_gap	4164	CL-RM-500492	academic_work	primary	D1	w2g3-b105	supplemented	DOC_MINE ref4164#0（不得擅自回退他人提交）
+V53.6.6.2	corpus_gap	1818	CL-RM-508166	academic_work	primary	D1	w2g3-b105	supplemented	DOC_MINE ref1818#56（核心团队邀请职能）
+V53.6.6.3	corpus_gap	4164	CL-RM-500490	academic_work	primary	D1	w2g3-b105	supplemented	DOC_MINE ref4164#0（提交者请熟手复核）
+V53.6.6.3	corpus_gap	1818	CL-RM-508167	academic_work	primary	D1	w2g3-b105	supplemented	DOC_MINE ref1818#56（核心团队首要任务）
+V53.6.6.4	corpus_gap	4164	CL-RM-500491	academic_work	primary	D1	w2g3-b105	supplemented	DOC_MINE ref4164#0（每次提交一个问题）
+V53.6.6.4	corpus_gap	1818	CL-RM-508165	academic_work	primary	D1	w2g3-b105	supplemented	DOC_MINE ref1818#56（核心团队定位）
+V53.6.8.4	corpus_gap	4164	CL-RM-500488	academic_work	primary	D1	w2g3-b105	supplemented	DOC_MINE ref4164#0（核心团队调解权威）
+V53.6.8.4	corpus_gap	1818	CL-RM-508164	academic_work	primary	D1	w2g3-b105	supplemented	DOC_MINE ref1818#56（核心团队选举）
+V53.6.9.6	corpus_gap	4164	CL-RM-500485	academic_work	primary	D1	w2g3-b105	supplemented	DOC_MINE ref4164#0（长期回归不可接受）
+V53.6.9.6	corpus_gap	1818	CL-RM-508188	academic_work	primary	D1	w2g3-b105	supplemented	DOC_MINE ref1818#56（核心成员志愿者身份）
+V53.4.10.1	corpus_gap	3911	CL-RM-508217	official_doc	primary	D1	w2g3-b106	supplemented	DOC_MINE ref3911#0（准则基本规则）
+V53.4.10.2	corpus_gap	3911	CL-RM-500111	official_doc	primary	D1	w2g3-b106	supplemented	DOC_MINE ref3911#0（适用场所清单）
+V53.4.10.3	corpus_gap	12688	CL-RM-508224	official_doc	primary	D1	w2g3-b106	supplemented	DOC_MINE ref12688#0（工作组决定回应）
+V53.4.10.4	corpus_gap	3911	CL-RM-508220	official_doc	primary	D1	w2g3-b106	supplemented	DOC_MINE ref3911#0（域外违规影响参与）
+V53.4.10.5	corpus_gap	3911	CL-RM-508222	official_doc	primary	D1	w2g3-b106	supplemented	DOC_MINE ref3911#0（请求停止即停止）
+V53.2.2.2	corpus_gap	12724	CL-RM-506806	official_doc	primary	D1	w2g3-b107	supplemented	DOC_MINE ref12724#0（跟进并实现标准）
+V53.4.3.2	corpus_gap	10064	CL-RM-508244	official_doc	primary	D1	w2g3-b107	supplemented	DOC_MINE ref10064#0（首届集会 IPv6 与 IPSEC 栈）
+V53.4.3.3	corpus_gap	10064	CL-RM-508245	official_doc	primary	D1	w2g3-b107	supplemented	DOC_MINE ref10064#0（hackathon 无演讲无日程）
+V53.9.4.1	corpus_gap	10064	CL-RM-508247	official_doc	primary	D1	w2g3-b107	supplemented	DOC_MINE ref10064#0（到场连续写代码）
+V53.9.4.3	corpus_gap	10064	CL-RM-508249	official_doc	primary	D1	w2g3-b107	supplemented	DOC_MINE ref10064#0（纪念衫只发给到场者）
+V53.4.3.4	corpus_gap	10064	CL-RM-500497	official_doc	primary	D1	w2g3-b108	supplemented	DOC_MINE ref10064#0（参会须凭邀请）
+V53.4.3.5	corpus_gap	3995	CL-RM-508280	academic_work	primary	D1	w2g3-b108	supplemented	DOC_MINE ref3995#0（三张音频 CD）
+V53.5.4.4	corpus_gap	10064	CL-RM-508278	official_doc	primary	D1	w2g3-b108	supplemented	DOC_MINE ref10064#0（hackathon 不是开发者培训）
+V53.9.4.4	corpus_gap	3995	CL-RM-508281	academic_work	primary	D1	w2g3-b108	supplemented	DOC_MINE ref3995#0（主题改写）
+V53.9.4.2	corpus_gap	10064	CL-RM-508244	official_doc	primary	D1	w2g3-b108	supplemented	DOC_MINE ref10064#0（刮痕纪念首届集会）
+V53.7.7.5	corpus_gap	4164	CL-RM-508293	academic_work	primary	D1	w2g3-b109	supplemented	DOC_MINE ref4164#0（非显然修正应有审查）
+V53.9.2.2	corpus_gap	12727	CL-RM-504979	official_doc	primary	D1	w2g3-b109	supplemented	DOC_MINE ref12727#0（基于 4.4BSD-Lite2 风格文件）
+V53.9.2.3	corpus_gap	12752	CL-RM-508296	official_doc	primary	D1	w2g3-b109	supplemented	DOC_MINE ref12752#7（80 字符换行）
+V53.9.2.3	corpus_gap	12752	CL-RM-508297	official_doc	primary	D1	w2g3-b109	supplemented	DOC_MINE ref12752#25（可斟酌的缩进与换行）
+V53.9.2.5	corpus_gap	12752	CL-RM-508298	official_doc	primary	D1	w2g3-b109	supplemented	DOC_MINE ref12752#30（结构体成员声明示例）
+V53.9.2.5	corpus_gap	12752	CL-RM-508299	official_doc	primary	D1	w2g3-b109	supplemented	DOC_MINE ref12752#46（函数体开括号在第 1 列）
+V53.9.2.6	corpus_gap	12752	CL-RM-508300	official_doc	primary	D1	w2g3-b109	supplemented	DOC_MINE ref12752#2（indent 配置）
+V53.9.2.6	corpus_gap	12727	CL-RM-508301	official_doc	primary	D1	w2g3-b109	supplemented	DOC_MINE ref12727#0（代码检查器）
+V53.7.3.5	corpus_gap	4125	CL-RM-508349	academic_work	primary	D1	w2g3-b110	supplemented	DOC_MINE ref4125#0（许可授予档案）
+V53.7.3.6	corpus_gap	10672	CL-RM-504486	official_doc	primary	D1	w2g3-b110	supplemented	DOC_MINE ref10672#1（GPL 组件遗留）
+V53.7.3.6	corpus_gap	10672	CL-RM-508351	official_doc	primary	D1	w2g3-b110	supplemented	DOC_MINE ref10672#3（GPL 传染条款）
+V53.9.2.1	corpus_gap	12752	CL-RM-508352	official_doc	primary	D1	w2g3-b110	supplemented	DOC_MINE ref12752#2（KNF 旧名与 Berkeley style 1.12）
+V53.9.2.1	corpus_gap	12727	CL-RM-508295	official_doc	primary	D1	w2g3-b110	supplemented	DOC_MINE ref12727#0（CSRG 的 KNF）
+V53.4.8.6	corpus_gap	1818	CL-RM-508353	academic_work	primary	D1	w2g3-b110	supplemented	DOC_MINE ref1818#412（安全级别 -1）
+V53.4.8.6	corpus_gap	1818	CL-RM-508354	academic_work	primary	D1	w2g3-b110	supplemented	DOC_MINE ref1818#486（jail 内禁用 chflags）
+V53.4.8.7	corpus_gap	1818	CL-RM-508355	academic_work	primary	D1	w2g3-b110	supplemented	DOC_MINE ref1818#412（安全级别设定）
+V53.6.7.5	corpus_gap	12688	CL-RM-508375	official_doc	primary	D1	w2g3-b111	supplemented	DOC_MINE ref12688#0（准则委员会由核心团队管理）
+V53.6.8.2	corpus_gap	3911	CL-RM-508377	official_doc	primary	D1	w2g3-b111	supplemented	DOC_MINE ref3911#0（骚扰与排斥性行为列举）
+V53.7.3.2	corpus_gap	10672	CL-RM-508135	official_doc	primary	D1	w2g3-b111	supplemented	DOC_MINE ref10672#2（ISC 等价与首选）
+V53.7.3.2	corpus_gap	10672	CL-RM-508379	official_doc	primary	D1	w2g3-b111	supplemented	DOC_MINE ref10672#4（许可模板）
+V53.5.4.2	corpus_gap	10064	CL-RM-508380	official_doc	primary	D1	w2g3-b111	supplemented	DOC_MINE ref10064#0（集会令开发进程受益匪浅）
+V53.4.1.6	corpus_gap	4421	CL-RM-508381	academic_work	primary	D1	w2g3-b111	supplemented	DOC_MINE ref4421#0（红色小家伙装点众多页面）
+V53.6.7.1	corpus_gap	3911	CL-RM-508431	official_doc	primary	D1	w2g3-b112	supplemented	DOC_MINE ref3911#0（派生自 Django 与 Speak Up!）
+V53.4.5.2	corpus_gap	1890	CL-RM-508433	official_doc	primary	D1	w2g3-b112	supplemented	DOC_MINE ref1890#4（正式发行的定位）
+V53.4.5.2	corpus_gap	1890	CL-RM-508434	official_doc	primary	D1	w2g3-b112	supplemented	DOC_MINE ref1890#3（版本表序号与日期）
+V53.6.1.4	corpus_gap	4370	CL-RM-508435	official_doc	primary	D1	w2g3-b112	supplemented	DOC_MINE ref4370#0（核心由 9 名活跃提交者选出）
+V53.7.9.1	corpus_gap	11663	CL-RM-508437	official_doc	primary	D1	w2g3-b112	supplemented	DOC_MINE ref11663#2（志愿者软件团体）
+V53.7.9.1	corpus_gap	11663	CL-RM-508438	official_doc	primary	D1	w2g3-b112	supplemented	DOC_MINE ref11663#3（捐助用途）
+V53.2.6.6	corpus_gap	11519	CL-RM-508439	official_doc	primary	D1	w2g3-b112	supplemented	DOC_MINE ref11519#1（基金会支持 OpenSSH 等）
+V53.2.6.6	corpus_gap	11663	CL-RM-508440	official_doc	primary	D1	w2g3-b112	supplemented	DOC_MINE ref11663#1（OpenSSH 等为本项目开发）

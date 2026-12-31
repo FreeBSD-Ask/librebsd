@@ -68,10 +68,11 @@
 | `newsgroup-post` | 网页存档（新闻组帖的网页存档件） |
 | `mail_usenet` | 网页存档（Usenet 邮件网页存档件） |
 | `mailing_list` | 网页存档（邮件列表帖子网页存档件） |
+| `code_review` | 网页存档（代码评审页的网页存档件） |
 | `reference_book` | 工具书记载 |
 | `talk_interview` | 事后追述 |
 
-表外来源类型不应写块；先按 `controlled_vocab` 归型，归型不能者进例外。新闻组帖（`newsgroup-post`）、Usenet 邮件（`mail_usenet`）与邮件列表帖子（`mailing_list`）的实际载体均为网页存档，故统一归入“网页存档”抬头（2026-12-15 ykla 扩充；门禁 `head_map` 同口径）。
+表外来源类型不应写块；先按 `controlled_vocab` 归型，归型不能者进例外。新闻组帖（`newsgroup-post`）、Usenet 邮件（`mail_usenet`）、邮件列表帖子（`mailing_list`）与代码评审页（`code_review`）的实际载体均为网页存档，故统一归入“网页存档”抬头（2026-12-15／2026-12-29 ykla 扩充；门禁 `head_map` 同口径）。
 
 ### 4.2 等级语义对照（承 `historical_claims.schema_meta.evidence_level_convention`；仅供判级查阅，不写入正文）
 

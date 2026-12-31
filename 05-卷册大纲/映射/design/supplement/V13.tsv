@@ -34,3 +34,213 @@ V13.1.6.3	corpus_gap	86553	CL-RM-503073	mailing_list	primary	D1	supp-V13-b028	su
 V13.1.6.4	corpus_gap	86553	CL-RM-503074	mailing_list	primary	D1	supp-V13-b029	supplemented	usenet 86553（Gurwitz MTP 无手册页）＋87153（Crocker SMTP 与格式标准修订）
 V13.1.6.5	corpus_gap	1575	CL-RM-503075	academic_work	primary	D1	supp-V13-b030	supplemented	本地全文逐字取证；块锚 ref1575#16／#17（Karels 评估与第三方评测结论）
 V13.1.6.6	corpus_gap	86553	CL-RM-503076	mailing_list	primary	D1	supp-V13-b031	supplemented	usenet 86553 逐字取证（NET(5) 手册页随 Digest 存世、MTP 无手册页）；TUHS 4.1BSD 页仅存标题
+V13.1.7.1	corpus_gap	1557	CL-RM-503270	academic_work	primary	D1	supp-V13-b032	supplemented	本地全文逐字取证；块锚 ref1557#1／#5；另证 usenet 86801（curses 包缺陷帖）
+V13.1.7.2	corpus_gap	1557	CL-RM-503271	academic_work	primary	D1	supp-V13-b033	supplemented	块锚 ref1557#1（#! 解释器行）；另证 usenet 944（vt100 termcap 条目误发）
+V13.1.7.3	corpus_gap	86128	CL-RM-503272	mailing_list	primary	D1	supp-V13-b034	supplemented	usenet 86128／983 逐字取证（adm5 termcap 条目；tgetent hopcount）；另证 86885
+V13.1.7.4	corpus_gap	1557	CL-RM-503273	academic_work	primary	D1	supp-V13-b035	supplemented	块锚 ref1557#1（Volume 2c）；另证 usenet 87176（wgetstr 修复）
+V13.1.7.5	corpus_gap	944	CL-RM-503274	mailing_list	primary	D1	supp-V13-b036	supplemented	usenet 944／936 逐字取证（vi 3.7 与 cs 能力）；另证 983
+V13.1.7.6	corpus_gap	1557	CL-RM-503275	academic_work	primary	D1	supp-V13-b037	supplemented	块锚 ref1557#1；另证 usenet 86850（curses 维护与滚动区终端）
+V13.1.8.1	corpus_gap	1678	CL-RM-503703	academic_work	primary	D1	supp-V13-b038	supplemented	块锚 ref1678#1（4.2BSD 手册）；另证 ref1542#618（FFS 论文）、ref1927#1（4.3BSD 系统管理手册）
+V13.1.8.2	corpus_gap	1542	CL-RM-503704	academic_work	primary	D1	supp-V13-b039	supplemented	块锚 ref1542#618（FFS 论文）；另证 ref1603#1、ref1611#1（4.2BSD 期论文致谢）
+V13.1.8.3	corpus_gap	1575	CL-RM-503705	academic_work	primary	D1	supp-V13-b040	supplemented	块锚 ref1575#12／#11（回顾文）；委员会名单、开会频次与资金结构
+V13.1.8.4	corpus_gap	1575	CL-RM-503706	academic_work	primary	D1	supp-V13-b041	supplemented	块锚 ref1575#11／#14／#15（续约、期限、发行）；另证 ref1678#1（4.2BSD 手册致谢）
+V13.1.8.5	corpus_gap	1575	CL-RM-503707	academic_work	primary	D1	supp-V13-b042	supplemented	块锚 ref1575#12／#15（人事序列）；另证 ref1575#14（Joy 转赴 Sun）
+V13.1.8.6	corpus_gap	1678	CL-RM-503708	academic_work	primary	D1	supp-V13-b043	supplemented	块锚 ref1678#1／ref1542#618／ref1927#1（三文档致谢栏配对）
+V13.1.9.1	corpus_gap	88964	CL-RM-504027	mailing_list	primary	D1	supp-V13-b044	supplemented	usenet 88964／86134 逐字取证（许可协议调查；中心联系人）
+V13.1.9.2	corpus_gap	87343	CL-RM-504028	mailing_list	primary	D1	supp-V13-b045	supplemented	usenet 87343／86134／86818 逐字取证（驱动转达；联系人；手册订购）
+V13.1.9.3	corpus_gap	810	CL-RM-504030	academic_work	primary	D1	supp-V13-b046	supplemented	块锚 ref810#688／#692（32V 渊源）；另证 usenet 87134／86134（许可门槛与联系人）
+V13.1.9.4	corpus_gap	1575	CL-RM-504032	academic_work	primary	D1	supp-V13-b047	supplemented	块锚 ref1575#15（4.2BSD 站点许可）；另证 usenet 88964／86818／87501（间接证据三例）
+V13.1.9.5	corpus_gap	1575	CL-RM-504034	academic_work	primary	D1	supp-V13-b048	supplemented	块锚 ref1575#11（合同目标）；另证 usenet 87134／86255（动机两型与求助帖）
+V13.1.9.6	corpus_gap	88964	CL-RM-504035	mailing_list	primary	D1	supp-V13-b049	supplemented	usenet 88964／86134／87501／86255 逐字取证（史料限制三形态）
+V13.1.10.1	corpus_gap	1575	CL-RM-504184	academic_work	primary	D1	supp-V13-b050	supplemented	块锚 ref1575#13（4.1a 网络试验定位与本地发行）；另证 usenet 87546／88093（无官方发行；兼容板丢字符）
+V13.1.10.2	corpus_gap	1575	CL-RM-504186	academic_work	primary	D1	supp-V13-b051	supplemented	块锚 ref1575#13／#14（4.1b 新文件系统并入与转储要求）
+V13.1.10.3	corpus_gap	1575	CL-RM-504187	academic_work	primary	D1	supp-V13-b052	supplemented	块锚 ref1575#15（4.1c 分发与厂商移植底本）；另证 usenet 87819／87687（csh 与 rmail 缺陷）
+V13.1.10.4	corpus_gap	1575	CL-RM-504189	academic_work	primary	D1	supp-V13-b053	supplemented	块锚 ref1575#13／#14／#15（交付序列四时点）；另证 usenet 1131／1098（setgid 行为与 longjmp 缺陷）
+V13.1.10.5	corpus_gap	1131	CL-RM-504191	mailing_list	primary	D1	supp-V13-b054	supplemented	usenet 1131／87546／87819／1098 逐字取证（中间版本零散帖与层级差）
+V13.1.10.6	corpus_gap	1575	CL-RM-504192	academic_work	primary	D1	supp-V13-b055	supplemented	块锚 ref1575#13／#14／#15（三条去向线）；另证 usenet 87687（4.1c rmail 采用痕迹）
+V13.1.11.1	corpus_gap	804	CL-RM-504939	academic_work	primary	D1	supp-V13-b056	supplemented	块锚 ref804#140／ref902#24／ref1575#10（平台竞争态势与基准之争）；另证 usenet 87027／114029
+V13.1.11.2	corpus_gap	804	CL-RM-504942	academic_work	primary	D1	supp-V13-b057	supplemented	块锚 ref804#138（System III／System V 谱系）；另证 ref1575#16 与 usenet 86905／87130／87134
+V13.1.11.3	corpus_gap	1575	CL-RM-504947	academic_work	primary	D1	supp-V13-b058	supplemented	块锚 ref1575#10／#15／ref804#140／#144（许可与演进分野）；另证 usenet 87130／87134
+V13.1.11.4	corpus_gap	1575	CL-RM-504950	academic_work	primary	D1	supp-V13-b059	supplemented	块锚 ref1575#10／ref804#140／#138（比较对与不选项）；另证 usenet 87027／87134
+V13.1.11.5	corpus_gap	3715	CL-RM-504953	academic_work	primary	D1	supp-V13-b060	supplemented	块锚 ref3715#24／#25／#40（批评方题旨、方法与结论）；另证 ref1575#10 与 usenet 87027／87130
+V13.1.11.6	corpus_gap	1575	CL-RM-504956	academic_work	primary	D1	supp-V13-b061	supplemented	块锚 ref1575#16／ref804#140／ref902#24（断代限度）；另证 usenet 87130／87134
+V13.2.1.1	corpus_gap	1575	CL-RM-505059	academic_work	primary	D1	supp-V13-b062	supplemented	块锚 ref1575#11（委员会组建）／ref804#140／ref810#712／#716（资助时间与目标）
+V13.2.1.2	corpus_gap	1575	CL-RM-505062	academic_work	primary	D1	supp-V13-b063	supplemented	块锚 ref1575#11／#12（召集角色与 1981-07 初始文件）；另证 ref810#716（DARPA 议程）
+V13.2.1.3	corpus_gap	1575	CL-RM-505065	academic_work	primary	D1	supp-V13-b064	supplemented	块锚 ref1575#12（十四人名单）／ref810#1026／ref804#140
+V13.2.1.4	corpus_gap	1575	CL-RM-505068	academic_work	primary	D1	supp-V13-b065	supplemented	块锚 ref1575#11／#12／#13／#15（会期跨度与里程碑）
+V13.2.1.5	corpus_gap	1575	CL-RM-505070	academic_work	primary	D1	supp-V13-b066	supplemented	块锚 ref1575#11／#12（委员会职责与 CSRG 分工）
+V13.2.1.6	corpus_gap	1575	CL-RM-505072	academic_work	primary	D1	supp-V13-b067	supplemented	块锚 ref1575#11／#12／ref804#140／ref810#1026／#712（留痕四处）
+V13.2.2.1	corpus_gap	1575	CL-RM-505251	academic_work	primary	D1	supp-V13-b068	supplemented	块锚 ref1575#13（4.1a 交付、r 工具、System Manual）；另证 usenet 88154（UUCP over 4.1a TCP/IP sockets）
+V13.2.2.2	corpus_gap	1575	CL-RM-505254	academic_work	primary	D1	supp-V13-b069	supplemented	块锚 ref1575#12／#13（Gurwitz 交代码、Joy 集成调优）；另证 ref810#716 与 usenet 86807
+V13.2.2.3	corpus_gap	1575	CL-RM-505257	academic_work	primary	D1	supp-V13-b070	supplemented	块锚 ref1575#13／ref804#144／ref810#716／ref12733#6（原型 IPC 与 socket 雏形）；另证 usenet 1175／1178／1158
+V13.2.2.4	corpus_gap	1575	CL-RM-505261	academic_work	primary	D1	supp-V13-b071	supplemented	块锚 ref1575#12／ref810#1026／#716（承接起点与改造幅度）；另证 usenet 86807
+V13.2.2.5	corpus_gap	1575	CL-RM-505264	academic_work	primary	D1	supp-V13-b072	supplemented	块锚 ref1575#13（反馈与 System Manual）；另证 usenet 1175／1178／88446／88550／88247／88154
+V13.2.2.6	corpus_gap	1575	CL-RM-505267	academic_work	primary	D1	supp-V13-b073	supplemented	块锚 ref1575#13／ref804#144／ref12733#1／#3／#6（凭证链三层）；另证 usenet 88154／88247
+V13.2.3.1	corpus_gap	20	CL-RM-505302	academic_work	primary	D1	supp-V13-b074	supplemented	块锚 ref20#6（动因：2% 带宽、保留抽象）＋ref1575#12（1981 年夏 McKusick 加入）
+V13.2.3.2	corpus_gap	20	CL-RM-505305	academic_work	primary	D1	supp-V13-b075	supplemented	块锚 ref1575#12／#13（实现担当与时点）＋ref20#1／#101／#3（署名、收稿录用、资助）
+V13.2.3.3	corpus_gap	20	CL-RM-505307	academic_work	primary	D1	supp-V13-b076	supplemented	块锚 ref20#16／#1／#19／#28／#31／#34（柱面组、块大小、布局策略）
+V13.2.3.4	corpus_gap	20	CL-RM-505310	academic_work	primary	D1	supp-V13-b077	supplemented	块锚 ref20#39／#42／#1／#36（表 IIa／IIb、带宽口径、十倍、inode 布局）
+V13.2.3.5	corpus_gap	1575	CL-RM-505313	academic_work	primary	D1	supp-V13-b078	supplemented	块锚 ref1575#13／#14（4.1b 时点、未发行、Leffler 系统调用）＋ref20#47（功能增强）
+V13.2.3.6	corpus_gap	20	CL-RM-505316	academic_work	primary	D1	supp-V13-b079	supplemented	块锚 ref20#16／#31／#101／ref1575#13／ref2679#58（设计文档与回顾文互证、缺口）
+V13.2.4.1	corpus_gap	1575	CL-RM-505411	academic_work	primary	D1	supp-V13-b080	supplemented	块锚 ref1575#14／#15（过渡发行、分发、Pauline Schwartz、缺陷跟踪、范围削减）
+V13.2.4.2	corpus_gap	1575	CL-RM-505414	academic_work	primary	D1	supp-V13-b081	supplemented	块锚 ref1575#14／#15（承诺春与 8 月发行、Joy 离队、Fabry 交权、工作清单）
+V13.2.4.3	corpus_gap	88432	CL-RM-505417	mailing_list	primary	D1	supp-V13-b082	supplemented	usenet 88432／88505／1202／1228／1147／1152／1166／1167／1177／1200／1201 逐字取证（站点使用与缺陷）
+V13.2.4.4	corpus_gap	89953	CL-RM-505421	mailing_list	primary	D1	supp-V13-b083	supplemented	usenet 89953（4.2 性能）＋块锚 ref1575#16（4.3 批评与调优年）
+V13.2.4.5	corpus_gap	1575	CL-RM-505424	academic_work	primary	D1	supp-V13-b084	supplemented	块锚 ref1575#15／#14／ref20#47（差距清单）
+V13.2.4.6	corpus_gap	1575	CL-RM-505427	academic_work	primary	D1	supp-V13-b085	supplemented	块锚 ref1575#15（时点骨架）；另证 usenet 1147／1152／88432／88505／1202／89953
+V13.2.5.1	corpus_gap	2698	CL-RM-505481	academic_work	primary	D1	supp-V13-b086	supplemented	块锚 ref2698#9／ref1575#12／#13（抉择的记录）；另证 usenet 103253（SNA 反对意见）
+V13.2.5.2	corpus_gap	1575	CL-RM-505484	academic_work	primary	D1	supp-V13-b087	supplemented	块锚 ref1575#12／#13／ref804#144（通用性诉求与后果）；另证 usenet 1184／89069
+V13.2.5.3	corpus_gap	1575	CL-RM-505488	academic_work	primary	D1	supp-V13-b088	supplemented	块锚 ref1575#12／ref810#716／ref804#144（通用、性能、移植三面）；另证 usenet 1253／1309
+V13.2.5.4	corpus_gap	2698	CL-RM-505491	academic_work	primary	D1	supp-V13-b089	supplemented	块锚 ref2698#17／#28／#29（分层结构）；另证 usenet 89288（域无关语法）
+V13.2.5.5	corpus_gap	2698	CL-RM-505495	academic_work	primary	D1	supp-V13-b090	supplemented	块锚 ref2698#38／#20／#22／#23／#57／#45（原语契约）；另证 usenet 66911（传文件描述符示例）
+V13.2.5.6	corpus_gap	2698	CL-RM-505499	academic_work	primary	D1	supp-V13-b091	supplemented	块锚 ref2698#9／ref804#144（扩散前史）；另证 usenet 88154／89048／89290
+V13.2.6.1	corpus_gap	1575	CL-RM-505524	academic_work	primary	D1	supp-V13-b092	supplemented	块锚 ref1575#14／#11／#12（重组事实、动因、并行）
+V13.2.6.2	corpus_gap	1575	CL-RM-505527	academic_work	primary	D1	supp-V13-b093	supplemented	块锚 ref1575#14／#12／#13（模块归位：机器依赖隔离）
+V13.2.6.3	corpus_gap	1575	CL-RM-505530	academic_work	primary	D1	supp-V13-b094	supplemented	块锚 ref1575#14／#15（三棒交接）
+V13.2.6.4	corpus_gap	902	CL-RM-505533	academic_work	primary	D1	supp-V13-b095	supplemented	块锚 ref902#26／ref1611#11／#28／#50／ref804#144（版本对照）
+V13.2.6.5	corpus_gap	1575	CL-RM-505537	academic_work	primary	D1	supp-V13-b096	supplemented	块锚 ref1575#14（重组唯一记载）／ref902#26／ref1611#11／ref804#144／ref1575#12／#13／#15
+V13.2.6.6	corpus_gap	1575	CL-RM-505540	academic_work	primary	D1	supp-V13-b097	supplemented	块锚 ref1575#14／#12／#15／#5／#13／ref810#716（个人作用与集体协作）
+V13.2.7.1	corpus_gap	1575	CL-RM-505583	academic_work	primary	D1	supp-V13-b098	supplemented	块锚 ref1575#14／ref804#102／#47（界定标准与分类证据）
+V13.2.7.2	corpus_gap	1575	CL-RM-505586	academic_work	primary	D1	supp-V13-b099	supplemented	块锚 ref1575#14／#19／ref804#102（抽取路径）
+V13.2.7.3	corpus_gap	804	CL-RM-505589	academic_work	primary	D1	supp-V13-b100	supplemented	块锚 ref804#47／#49／ref1575#18／#19（多机型现实与支持清单）
+V13.2.7.4	corpus_gap	1575	CL-RM-505592	academic_work	primary	D1	supp-V13-b101	supplemented	块锚 ref1575#19／#18（分离成效的后续检验）
+V13.2.7.5	corpus_gap	1575	CL-RM-505595	academic_work	primary	D1	supp-V13-b102	supplemented	块锚 ref1575#14／#19／#18（分离不彻底与遗留）
+V13.2.7.6	corpus_gap	1575	CL-RM-505598	academic_work	primary	D1	supp-V13-b103	supplemented	块锚 ref804#102／#47／ref1575#14／#19（版本证据与解读规则）
+V13.2.8.1	corpus_gap	1575	CL-RM-505648	academic_work	primary	D1	supp-V13-b104	supplemented	块锚 ref1575#9／#12／ref810#982（人员序列与全职规模）
+V13.2.8.2	corpus_gap	1575	CL-RM-505651	academic_work	primary	D1	supp-V13-b105	supplemented	块锚 ref1575#12／#15／ref810#760（双轨与节奏）
+V13.2.8.3	corpus_gap	1736	CL-RM-505654	academic_work	primary	D1	supp-V13-b106	supplemented	块锚 ref1736#98／ref1575#9／ref810#712（提案署名与教师参与）
+V13.2.8.4	corpus_gap	1575	CL-RM-505657	academic_work	primary	D1	supp-V13-b107	supplemented	块锚 ref1575#9／#11／ref810#712（合同与版本疏密）
+V13.2.8.5	corpus_gap	1575	CL-RM-505660	academic_work	primary	D1	supp-V13-b108	supplemented	块锚 ref1575#14／ref810#760／ref1575#18（三处交接）
+V13.2.8.6	corpus_gap	2683	CL-RM-505663	academic_work	primary	D1	supp-V13-b109	supplemented	块锚 ref2683#13／ref1736#98／ref1575#9（三类档案）
+V13.2.9.1	corpus_gap	1575	CL-RM-505718	academic_work	primary	D1	supp-V13-b110	supplemented	块锚 ref1575#9／#17／#11（合同框架、分工、协调方）
+V13.2.9.2	corpus_gap	1736	CL-RM-505721	academic_work	primary	D1	supp-V13-b111	supplemented	块锚 ref1736#98／ref1575#11／#17（系统增强职责）
+V13.2.9.3	corpus_gap	1575	CL-RM-505724	academic_work	primary	D1	supp-V13-b112	supplemented	块锚 ref1575#12／ref810#716／ref1575#16（BBN 协议栈职责）
+V13.2.9.4	corpus_gap	1575	CL-RM-505727	academic_work	primary	D1	supp-V13-b113	supplemented	块锚 ref1575#11／#12／#17（DARPA 居间协调）
+V13.2.9.5	corpus_gap	1575	CL-RM-505730	academic_work	primary	D1	supp-V13-b114	supplemented	块锚 ref1575#17／ref810#716（接口争议）
+V13.2.9.6	corpus_gap	1575	CL-RM-505733	academic_work	primary	D1	supp-V13-b115	supplemented	块锚 ref1575#17／ref810#716／ref1575#11（史料互补）
+V13.2.10.1	corpus_gap	1575	CL-RM-505768	academic_work	primary	D1	supp-V13-b116	supplemented	块锚 ref1575#13／#14／#15（过渡版本形态）
+V13.2.10.2	corpus_gap	810	CL-RM-505771	academic_work	primary	D1	supp-V13-b117	supplemented	块锚 ref810#728／ref1575#13／#15（序列与完整性）
+V13.2.10.3	corpus_gap	2683	CL-RM-505774	academic_work	primary	D1	supp-V13-b118	supplemented	块锚 ref2683#21／#19／#5（工程制度雏形）
+V13.2.10.4	corpus_gap	2683	CL-RM-505777	academic_work	primary	D1	supp-V13-b119	supplemented	块锚 ref2683#21／ref810#728（分级）
+V13.2.10.5	corpus_gap	1575	CL-RM-505780	academic_work	primary	D1	supp-V13-b120	supplemented	块锚 ref1575#14／ref2683#19／#6（方法意涵）
+V13.2.10.6	corpus_gap	1575	CL-RM-505783	academic_work	primary	D1	supp-V13-b121	supplemented	块锚 ref1575#13／#15／ref810#728（断代）
+V13.2.11.1	corpus_gap	1137	CL-RM-505842	academic_work	primary	D1	supp-V13-b122	supplemented	块锚 ref1137#218／ref1826#272／ref1575#16（SVR3 同期参照）
+V13.2.11.2	corpus_gap	810	CL-RM-505845	academic_work	primary	D1	supp-V13-b123	supplemented	块锚 ref810#930／ref10997#0（SunOS 4.0 发行背景）
+V13.2.11.3	corpus_gap	1137	CL-RM-505848	academic_work	primary	D1	supp-V13-b124	supplemented	块锚 ref1137#218／ref810#930／ref10997#0（对照系选取口径）
+V13.2.11.4	corpus_gap	1575	CL-RM-505851	academic_work	primary	D1	supp-V13-b125	supplemented	块锚 ref1575#19／ref1826#272／ref1575#16（多平台 BSD 位置）
+V13.2.11.5	corpus_gap	1575	CL-RM-505854	academic_work	primary	D1	supp-V13-b126	supplemented	块锚 ref1575#18／#19／ref1137#218（时间对齐）
+V13.2.11.6	corpus_gap	1826	CL-RM-505857	academic_work	primary	D1	supp-V13-b127	supplemented	块锚 ref1826#272／ref10997#0／ref1575#16（史料分层）
+V13.3.1.1	corpus_gap	1575	CL-RM-505879	academic_work	primary	D1	supp-V13-b128	supplemented	块锚 ref1575#14／#15／ref810#728（收束节点）
+V13.3.1.2	corpus_gap	1575	CL-RM-505882	academic_work	primary	D1	supp-V13-b129	supplemented	块锚 ref1575#15／ref810#728（时点确认）
+V13.3.1.3	corpus_gap	1575	CL-RM-505885	academic_work	primary	D1	supp-V13-b130	supplemented	块锚 ref1575#15／ref810#728／#760（多源对勘）
+V13.3.1.4	corpus_gap	1575	CL-RM-505888	academic_work	primary	D1	supp-V13-b131	supplemented	块锚 ref1575#15／#14（最后冲刺）
+V13.3.1.5	corpus_gap	1575	CL-RM-505891	academic_work	primary	D1	supp-V13-b132	supplemented	块锚 ref1575#15／ref810#760（当事人材料）
+V13.3.1.6	corpus_gap	1575	CL-RM-505894	academic_work	primary	D1	supp-V13-b133	supplemented	块锚 ref1575#14／#15／ref2683#5（团队状态）
+V13.3.2.1	corpus_gap	1575	CL-RM-505930	academic_work	primary	D1	supp-V13-b134	supplemented	块锚 ref1575#13（三面组成）
+V13.3.2.2	corpus_gap	804	CL-RM-505933	academic_work	primary	D1	supp-V13-b135	supplemented	块锚 ref804#49／ref810#728（继承清单）
+V13.3.2.3	corpus_gap	810	CL-RM-505936	academic_work	primary	D1	supp-V13-b136	supplemented	块锚 ref810#728／ref1575#15／ref804#49（比例）
+V13.3.2.4	corpus_gap	1575	CL-RM-505939	academic_work	primary	D1	supp-V13-b137	supplemented	块锚 ref1575#13（文档依据）
+V13.3.2.5	corpus_gap	1575	CL-RM-505942	academic_work	primary	D1	supp-V13-b138	supplemented	块锚 ref1575#13／#10／ref810#728（命名序列）
+V13.3.2.6	corpus_gap	1826	CL-RM-505945	academic_work	primary	D1	supp-V13-b139	supplemented	块锚 ref1826#272／ref1575#16（源码印证）
+V13.3.3.1	corpus_gap	1575	CL-RM-505962	academic_work	primary	D1	supp-V13-b140	supplemented	块锚 ref1575#12／#13／ref804#49（正式整合）
+V13.3.3.2	corpus_gap	1137	CL-RM-505965	academic_work	primary	D1	supp-V13-b141	supplemented	块锚 ref1137#430／#407／ref1575#13（内核驻留）
+V13.3.3.3	corpus_gap	1575	CL-RM-505968	academic_work	primary	D1	supp-V13-b142	supplemented	块锚 ref1575#19／ref804#49（命名）
+V13.3.3.4	corpus_gap	1137	CL-RM-505971	academic_work	primary	D1	supp-V13-b143	supplemented	块锚 ref1137#257／ref1575#12（耦合）
+V13.3.3.6	corpus_gap	804	CL-RM-505974	academic_work	primary	D1	supp-V13-b144	supplemented	块锚 ref804#49／ref1137#257（技术评估）
+V13.3.4.4	corpus_gap	20	CL-RM-506017	academic_work	primary	D1	supp-V13-b145	supplemented	块锚 ref20#47／ref2709#3／#5（配额随带引入）
+V13.3.4.5	corpus_gap	20	CL-RM-506020	academic_work	primary	D1	supp-V13-b146	supplemented	块锚 ref20#1／#47（清单化）
+V13.3.4.6	corpus_gap	20	CL-RM-506023	academic_work	primary	D1	supp-V13-b147	supplemented	块锚 ref20#1／#3／ref2709#0（一手出处）
+V13.3.5.1	corpus_gap	10417	CL-RM-506057	academic_work	primary	D1	supp-V13-b148	supplemented	块锚 ref10417#34／ref1527#6964／ref11024#25（V7 源头）
+V13.3.5.2	corpus_gap	10417	CL-RM-506060	academic_work	primary	D1	supp-V13-b149	supplemented	块锚 ref10417#34／ref1682#22／ref1527#6974（考订辨正）
+V13.3.5.3	corpus_gap	1527	CL-RM-506063	academic_work	primary	D1	supp-V13-b150	supplemented	块锚 ref1527#6984／ref10417#34／ref1527#6974（讹传订正）
+V13.3.5.4	corpus_gap	804	CL-RM-506066	academic_work	primary	D1	supp-V13-b151	supplemented	块锚 ref804#49／ref1575#15（首发清单）
+V13.3.5.5	corpus_gap	10417	CL-RM-506069	academic_work	primary	D1	supp-V13-b152	supplemented	块锚 ref10417#34／ref1575#11／#15（版本归属）
+V13.3.5.6	corpus_gap	1527	CL-RM-506072	academic_work	primary	D1	supp-V13-b153	supplemented	块锚 ref1527#6974／ref10417#34／ref1527#6984（方法示范）
+V13.3.6.1	corpus_gap	2683	CL-RM-506103	academic_work	primary	D1	supp-V13-b154	supplemented	块锚 ref2683#5／ref810#982／ref1575#12（开发者盘点）
+V13.3.6.3	corpus_gap	2683	CL-RM-506109	academic_work	primary	D1	supp-V13-b156	supplemented	块锚 ref2683#16／ref2683#16／usenet 170（通信痕迹）
+V13.3.6.4	corpus_gap	2683	CL-RM-506112	academic_work	primary	D1	supp-V13-b157	supplemented	块锚 ref2683#1／ref1137#60（署名与致谢）
+V13.3.6.5	corpus_gap	2683	CL-RM-506115	academic_work	primary	D1	supp-V13-b158	supplemented	块锚 ref2683#30／#38／#16（非正式规则）
+V13.3.6.6	corpus_gap	1575	CL-RM-506118	academic_work	primary	D1	supp-V13-b159	supplemented	块锚 ref1575#12／ref810#760（史料评级）
+V13.3.7.1	corpus_gap	1575	CL-RM-506174	academic_work	primary	D1	supp-V13-b160	supplemented	块锚 ref1575#14／ref810#870（离职与创业）
+V13.3.7.2	corpus_gap	810	CL-RM-506177	academic_work	primary	D1	supp-V13-b161	supplemented	块锚 ref810#870／ref1575#14（参与度）
+V13.3.7.3	corpus_gap	1575	CL-RM-506180	academic_work	primary	D1	supp-V13-b162	supplemented	块锚 ref1575#14／#15／ref2683#13（冲击）
+V13.3.7.4	corpus_gap	1575	CL-RM-506183	academic_work	primary	D1	supp-V13-b163	supplemented	块锚 ref1575#4／#5／ref810#716（技术遗产）
+V13.3.7.5	corpus_gap	1575	CL-RM-506186	academic_work	primary	D1	supp-V13-b164	supplemented	块锚 ref1575#14／ref810#870（界线）
+V13.3.7.6	corpus_gap	1575	CL-RM-506189	academic_work	primary	D1	supp-V13-b165	supplemented	块锚 ref1575#14／ref810#870（史料口径）
+V13.3.8.1	corpus_gap	1575	CL-RM-506213	academic_work	primary	D1	supp-V13-b166	supplemented	块锚 ref1575#19／ref1575#20（许可文本）
+V13.3.8.2	corpus_gap	1575	CL-RM-506216	academic_work	primary	D1	supp-V13-b167	supplemented	块锚 ref1575#19／ref1575#20（依存结构）
+V13.3.8.3	corpus_gap	1575	CL-RM-506219	academic_work	primary	D1	supp-V13-b168	supplemented	块锚 ref1575#10／ref1575#20（计价方式）
+V13.3.8.4	corpus_gap	1575	CL-RM-506222	academic_work	primary	D1	supp-V13-b169	supplemented	块锚 ref1575#15／ref804#49／ref1575#12（传播网络）
+V13.3.8.5	corpus_gap	1575	CL-RM-506225	academic_work	primary	D1	supp-V13-b170	supplemented	块锚 ref1575#20／ref810#870（实际运作）
+V13.3.8.6	corpus_gap	1575	CL-RM-506228	academic_work	primary	D1	supp-V13-b171	supplemented	块锚 ref1575#19／ref1575#20（许可条件）
+V13.3.9.1	corpus_gap	3744	CL-RM-506266	academic_work	primary	D1	supp-V13-b172	supplemented	块锚 ref3744#25／#100／ref810#906（横向对照）
+V13.3.9.2	corpus_gap	810	CL-RM-506269	academic_work	primary	D1	supp-V13-b173	supplemented	块锚 ref810#902／ref3726#45／ref810#866（微型机分化）
+V13.3.9.3	corpus_gap	810	CL-RM-506272	academic_work	primary	D1	supp-V13-b174	supplemented	块锚 ref810#874／#902／#906（版本站位）
+V13.3.9.4	corpus_gap	810	CL-RM-506275	academic_work	primary	D1	supp-V13-b175	supplemented	块锚 ref810#910／ref3744#72（个人机并置）
+V13.3.9.5	corpus_gap	810	CL-RM-506278	academic_work	primary	D1	supp-V13-b176	supplemented	块锚 ref810#910／#902（取舍原则）
+V13.3.9.6	corpus_gap	1559	CL-RM-506281	academic_work	primary	D1	supp-V13-b177	supplemented	块锚 ref1559#0／ref3744#100／ref810#910（史料层级）
+V13.3.10.1	corpus_gap	1927	CL-RM-506315	academic_work	primary	D1	supp-V13-b178	supplemented	块锚 ref1927#831／#847／#2（sendmail 定型）
+V13.3.10.2	corpus_gap	1927	CL-RM-506318	academic_work	primary	D1	supp-V13-b179	supplemented	块锚 ref1927#846／#852（delivermail 到 sendmail）
+V13.3.10.3	corpus_gap	2714	CL-RM-506321	academic_work	primary	D1	supp-V13-b180	supplemented	块锚 ref2714#397／#394／#6（BIND 立项）
+V13.3.10.4	corpus_gap	1927	CL-RM-506324	academic_work	primary	D1	supp-V13-b181	supplemented	块锚 ref1927#3／#2／ref2714#9（系列成形）
+V13.3.10.5	corpus_gap	1927	CL-RM-506327	academic_work	primary	D1	supp-V13-b182	supplemented	块锚 ref1927#851／#212／ref2714#12（耦合）
+V13.3.10.6	corpus_gap	2714	CL-RM-506330	academic_work	primary	D1	supp-V13-b183	supplemented	块锚 ref2714#0／ref1550#3190／ref2713#1（档案支撑）
+V13.4.1.1	corpus_gap	1575	CL-RM-506341	academic_work	primary	D1	supp-V13-b184	supplemented	块锚 ref1575#15／#16／ref2683#17（开发背景）
+V13.4.1.2	corpus_gap	1575	CL-RM-506344	academic_work	primary	D1	supp-V13-b185	supplemented	块锚 ref1575#16／ref810#732（性能账）
+V13.4.1.3	corpus_gap	2683	CL-RM-506347	academic_work	primary	D1	supp-V13-b186	supplemented	块锚 ref2683#11／#12／#17（改进清单）
+V13.4.1.4	corpus_gap	1575	CL-RM-506350	academic_work	primary	D1	supp-V13-b187	supplemented	块锚 ref1575#14／#16／#17（DARPA 期待）
+V13.4.1.5	corpus_gap	1575	CL-RM-506353	academic_work	primary	D1	supp-V13-b188	supplemented	块锚 ref1575#16／ref2683#3／#21（当事人交代）
+V13.4.1.6	corpus_gap	1575	CL-RM-506356	academic_work	primary	D1	supp-V13-b189	supplemented	块锚 ref1575#18／ref2683#5／#9（史料边界）
+V13.4.2.1	corpus_gap	1575	CL-RM-506363	academic_work	primary	D1	supp-V13-b190	supplemented	块锚 ref1575#18／ref1927#174／#601（时点确认）
+V13.4.2.2	corpus_gap	1927	CL-RM-506366	academic_work	primary	D1	supp-V13-b191	supplemented	块锚 ref1927#601／#602／#610（版本构成）
+V13.4.2.3	corpus_gap	1927	CL-RM-506369	academic_work	primary	D1	supp-V13-b192	supplemented	块锚 ref1927#651／ref804#152／ref2683#6（差异要点）
+V13.4.2.4	corpus_gap	1927	CL-RM-506372	academic_work	primary	D1	supp-V13-b193	supplemented	块锚 ref1927#183／#178（介质包装）
+V13.4.2.5	corpus_gap	1575	CL-RM-506375	academic_work	primary	D1	supp-V13-b194	supplemented	块锚 ref1575#10／#11／ref804#156（命名沿用）
+V13.4.2.6	corpus_gap	1927	CL-RM-506378	academic_work	primary	D1	supp-V13-b195	supplemented	块锚 ref1927#601／#651／#175（一手出处）
+V13.4.3.1	corpus_gap	1575	CL-RM-506444	academic_work	primary	D1	supp-V13-b196	supplemented	块锚 ref1575#16／ref1927#601（主攻方向；坏件重建，保留原 MAIL_INSIGHT／ROW_MINE 块）
+V13.4.3.2	corpus_gap	1575	CL-RM-506447	academic_work	primary	D1	supp-V13-b197	supplemented	块锚 ref1575#16／ref1927#651／#654（延续回合）
+V13.4.3.3	corpus_gap	810	CL-RM-506450	academic_work	primary	D1	supp-V13-b198	supplemented	块锚 ref810#732／ref804#1080／ref1927#683（机制改造）
+V13.4.3.5	corpus_gap	1927	CL-RM-506453	academic_work	primary	D1	supp-V13-b199	supplemented	块锚 ref1927#601／ref1575#18／ref804#152（基准复核）
+V13.4.3.6	corpus_gap	804	CL-RM-506456	academic_work	primary	D1	supp-V13-b200	supplemented	块锚 ref804#47／#49／ref1927#601（版本映射）
+V13.4.4.1	corpus_gap	1927	CL-RM-506558	academic_work	primary	D1	supp-V13-b201	supplemented	块锚 ref1927#602／#652／#644（网络扩展；坏件重建，保留原 ROW_MINE 块）
+V13.4.4.2	corpus_gap	1575	CL-RM-506561	academic_work	primary	D1	supp-V13-b202	supplemented	块锚 ref1575#17（DARPA 裁决）
+V13.4.4.3	corpus_gap	1575	CL-RM-506564	academic_work	primary	D1	supp-V13-b203	supplemented	块锚 ref1575#16／#17（胜出原委）
+V13.4.4.4	corpus_gap	1927	CL-RM-506567	academic_work	primary	D1	supp-V13-b204	supplemented	块锚 ref1927#646／#626／#621（管理工具）
+V13.4.4.5	corpus_gap	2714	CL-RM-506570	academic_work	primary	D1	supp-V13-b205	supplemented	块锚 ref2714#9／ref1927#212（域名服务；坏件重建，保留原 ROW_MINE 块）
+V13.4.4.6	corpus_gap	1927	CL-RM-506573	academic_work	primary	D1	supp-V13-b206	supplemented	块锚 ref1927#174／ref2714#0／ref1550#3190（文档依据）
+V13.4.5.1	corpus_gap	810	CL-RM-506603	academic_work	primary	D1	supp-V13-b207	supplemented	块锚 ref810#906／ref2683#16／ref810#732（站点更新）
+V13.4.5.2	corpus_gap	804	CL-RM-506606	academic_work	primary	D1	supp-V13-b208	supplemented	块锚 ref804#49／ref2714#394／ref810#732（科研机构）
+V13.4.5.3	corpus_gap	810	CL-RM-506609	academic_work	primary	D1	supp-V13-b209	supplemented	块锚 ref810#732／ref1575#18／ref810#926（派生版本）
+V13.4.5.4	corpus_gap	2683	CL-RM-506612	academic_work	primary	D1	supp-V13-b210	supplemented	块锚 ref2683#16／ref810#906／ref2714#394（地理展开）
+V13.4.5.5	corpus_gap	2715	CL-RM-506615	academic_work	primary	D1	supp-V13-b211	supplemented	块锚 ref2715#0／ref2683#16（商业支援）
+V13.4.5.6	corpus_gap	1575	CL-RM-506618	academic_work	primary	D1	supp-V13-b212	supplemented	块锚 ref1575#18／ref11929#3／ref810#946（厂商渠道）
+V13.4.7.1	corpus_gap	2683	CL-RM-506811	academic_work	primary	D1	supp-V13-b219	supplemented	块锚 ref2683#12／ref2683#17／ref1575#17（取舍条件）
+V13.4.7.2	corpus_gap	2683	CL-RM-506814	academic_work	primary	D1	supp-V13-b220	supplemented	块锚 ref2683#19／ref1575#17／ref1575#19（未延续清点）
+V13.4.7.3	corpus_gap	1575	CL-RM-506817	academic_work	primary	D1	supp-V13-b221	supplemented	块锚 ref1575#17／ref1575#21（落选理由）
+V13.4.7.4	corpus_gap	1575	CL-RM-506820	academic_work	primary	D1	supp-V13-b222	supplemented	块锚 ref1575#18／#19／#22＋usenet 102098（时点标记）
+V13.4.7.5	corpus_gap	2683	CL-RM-506824	academic_work	primary	D1	supp-V13-b223	supplemented	块锚 ref2683#14／#26／#34＋usenet 3536（史料留存）
+V13.4.7.6	corpus_gap	2683	CL-RM-506828	academic_work	primary	D1	supp-V13-b224	supplemented	块锚 ref2683#21／#17＋usenet 3536／121249（时序还原）
+V13.4.8.1	corpus_gap	2683	CL-RM-506944	academic_work	primary	D1	supp-V13-b225	supplemented	块锚 ref2683#16／#40／ref2714#394（节点扩展）
+V13.4.8.2	corpus_gap	2715	CL-RM-506947	academic_work	primary	D1	supp-V13-b226	supplemented	块锚 ref2715#0／#0／ref1927#581（DEC 派员）
+V13.4.8.3	corpus_gap	1927	CL-RM-506950	academic_work	primary	D1	supp-V13-b227	supplemented	块锚 ref1927#653／#370／#531（贡献名录）
+V13.4.8.4	corpus_gap	810	CL-RM-506953	academic_work	primary	D1	supp-V13-b228	supplemented	块锚 ref810#906＋usenet 2044／1645（mt Xinu；坏件重建，保留原 ROW_MINE 块）
+V13.4.8.5	corpus_gap	1550	CL-RM-506956	academic_work	primary	D1	supp-V13-b229	supplemented	块锚 ref1550#2853／#2829／ref1927#653（致谢证据）
+V13.4.8.6	corpus_gap	2683	CL-RM-506959	academic_work	primary	D1	supp-V13-b230	supplemented	块锚 ref2683#13／#14／#11（组织文档）
+V13.4.9.1	corpus_gap	1137	CL-RM-507084	academic_work	primary	D1	supp-V13-b231	supplemented	块锚 ref1137#51／#254／#492（清点）
+V13.4.9.2	corpus_gap	1137	CL-RM-507087	academic_work	primary	D1	supp-V13-b232	supplemented	块锚 ref1137#492／#254／#51（OSI 时序排除）
+V13.4.9.3	corpus_gap	1137	CL-RM-507090	academic_work	primary	D1	supp-V13-b233	supplemented	块锚 ref1137#388／#254／ref1575#21（VM 下传）
+V13.4.9.4	corpus_gap	11522	CL-RM-507093	academic_work	primary	D1	supp-V13-b234	supplemented	块锚 ref11522#4／#10／#7（拥塞控制时点）
+V13.4.9.5	corpus_gap	1137	CL-RM-507096	academic_work	primary	D1	supp-V13-b235	supplemented	块锚 ref1575#18／ref1137#631／#51（承接图谱）
+V13.4.9.6	corpus_gap	1137	CL-RM-507099	academic_work	primary	D1	supp-V13-b236	supplemented	块锚 ref1137#254／ref1575#30／#21（时点边界）
+V13.4.10.1	corpus_gap	1575	CL-RM-507139	academic_work	primary	D1	supp-V13-b237	supplemented	块锚 ref1575#18／#19（转场）
+V13.4.10.2	corpus_gap	1575	CL-RM-507142	academic_work	primary	D1	supp-V13-b238	supplemented	块锚 ref1575#16／#17（BBN 余波）
+V13.4.10.3	corpus_gap	1927	CL-RM-507145	academic_work	primary	D1	supp-V13-b239	supplemented	块锚 ref1927#652（前夜态势）
+V13.4.10.4	corpus_gap	810	CL-RM-507148	academic_work	primary	D1	supp-V13-b240	supplemented	块锚 ref810#732＋usenet 3536（Tahoe 先声）
+V13.4.10.5	corpus_gap	1575	CL-RM-507151	academic_work	primary	D1	supp-V13-b241	supplemented	块锚 ref1575#19／ref810#732（分工界定）
+V13.4.10.6	corpus_gap	810	CL-RM-507154	academic_work	primary	D1	supp-V13-b242	supplemented	块锚 ref810#732／ref1575#18／#30（卷际分工）
+V13.4.11.1	corpus_gap	1136	CL-RM-507414	academic_work	primary	D1	supp-V13-b243	supplemented	块锚 ref1136#134／#2965（Mach 起点）
+V13.4.11.2	corpus_gap	1136	CL-RM-507417	academic_work	primary	D1	supp-V13-b244	supplemented	块锚 ref1136#150／ref885#12／ref1136#5072（BSD 底座）
+V13.4.11.3	corpus_gap	10383	CL-RM-507420	academic_work	primary	D1	supp-V13-b245	supplemented	块锚 ref10383#36／ref1566#40（Athena）
+V13.4.11.4	corpus_gap	1137	CL-RM-507423	academic_work	primary	D1	supp-V13-b246	supplemented	块锚 ref1137#218／ref1575#16／ref1137#233（System V 对照）
+V13.4.11.5	corpus_gap	1136	CL-RM-507426	academic_work	primary	D1	supp-V13-b247	supplemented	块锚 ref1136#134／#128（路线差异）
+V13.4.11.6	corpus_gap	1575	CL-RM-507429	academic_work	primary	D1	supp-V13-b248	supplemented	块锚 ref1575#18／ref1136#128／#2965（断代限度）

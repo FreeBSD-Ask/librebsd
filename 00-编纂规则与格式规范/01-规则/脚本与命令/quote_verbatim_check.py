@@ -40,6 +40,9 @@ W2G17_VOLS = [26, 38, 44, 50, 52]
 DOC_RE = re.compile(r"<!--\s*DOC_MINE:\s*ref(\d+)#([0-9a-zA-Z_-]+)\s*-->")
 ROW_RE = re.compile(r"<!--\s*ROW_MINE:\s*([a-z0-9_.-]+)\.messages\.(\d+)b?\s*-->")
 BLOCK_START = re.compile(r"^\s*<!--\s*(DOC_MINE|ROW_MINE)")
+# 逐层引用标记：按行剥尽前导 ">"（含 "> > >" 逐层嵌套；源侧与引文侧同口径）
+LEAD_QUOTE = re.compile(r"^(?:\s*>\s?)+")
+SUB_FILE_RE = re.compile(r"^\d+\.\d+\.\d+-")
 
 
 LIGATURES = {
@@ -55,7 +58,7 @@ def norm(text: str) -> str:
     """空白归一化：去逐层引用标记与行内反引号，拆 OCR 连字，再折叠空白。"""
     for k, v in LIGATURES.items():
         text = text.replace(k, v)
-    lines = [re.sub(r"^\s*>+\s?", "", ln) for ln in text.splitlines()]
+    lines = [LEAD_QUOTE.sub("", ln) for ln in text.splitlines()]
     joined = " ".join(lines).replace("`", "")
     return re.sub(r"\s+", " ", joined).strip()
 
@@ -70,7 +73,7 @@ def quote_paragraphs(body: str) -> list[str]:
     cur: list[str] = []
     for line in body.splitlines():
         if line.startswith(">"):
-            cur.append(line[1:].strip())
+            cur.append(LEAD_QUOTE.sub("", line).strip())
         else:
             if cur:
                 paras.append(" ".join(cur))
@@ -209,6 +212,10 @@ def main() -> int:
     for v in vols:
         for d in sorted(OUTLINE.glob(f"第{v:02d}卷-*")):
             for p in sorted(d.rglob("*.md")):
+                # 判据 Q 只针对小节文件（^\d+\.\d+\.\d+-）；卷根 00-总览.md 为生成件，
+                # 其中的 ">" 行是卷分工注而非引文，跳过以免恒 FAIL（2026-12-28 008-8 b128）。
+                if not SUB_FILE_RE.match(p.name):
+                    continue
                 total += 1
                 fails, warns = check_file(p, src)
                 if warns and not fails:

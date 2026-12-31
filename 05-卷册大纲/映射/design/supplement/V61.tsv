@@ -196,3 +196,153 @@ V61.5.3.3	corpus_gap	499	CL-5-012	academic_work	primary	D1	supp-V61-b026	supplem
 V61.5.3.1	corpus_gap	499	CL-5-011	academic_work	primary	D1	supp-V61-b027	supplemented	2026-12-10 008-10 补全批：Jails 论文块 1（摘要），全文库已入故 D1
 V61.5.3.4	corpus_gap	10265	CL-RM-499402	official_doc	primary	D2	supp-V61-b028	supplemented	2026-12-10 008-10 补全批：FreeBSD Handbook Jails 章（未入全文故 D2）
 V61.7.2.2	corpus_gap	11092	CL-RM-497621	official_doc	primary	D2	supp-V61-b029	supplemented	2026-12-10 008-10 补全批：NVD 官方页（未入全文故 D2）
+V61.4.9.1	corpus_gap	12363	CL-RM-507355	official_doc	primary	D2	w2g5-t307-b003	supplemented	T307 落块补正：补 DOC_MINE 块（D2）；原 A_local 叙述保留
+V61.4.9.5	corpus_gap	12363	CL-RM-507356	official_doc	primary	D2	w2g5-t307-b003	supplemented	T307 落块补正：补 DOC_MINE 块（D2）；原 A_local 叙述保留
+V61.4.11.1	corpus_gap	3928	CL-RM-507357	academic_work	primary	D2	w2g5-t307-b003	supplemented	T307 落块补正：补 DOC_MINE 块（D2）；原 A_local 叙述保留
+V61.4.11.2	corpus_gap	3928	CL-RM-507358	academic_work	primary	D2	w2g5-t307-b003	supplemented	T307 落块补正：补 DOC_MINE 块（D2）；原 A_local 叙述保留
+V61.4.11.4	corpus_gap	3928	CL-RM-507359	academic_work	primary	D2	w2g5-t307-b003	supplemented	T307 落块补正：补 DOC_MINE 块（D2）；原 A_local 叙述保留
+V61.4.11.5	corpus_gap	1367	CL-RM-507360	academic_work	primary	D2	w2g5-t307-b003	supplemented	T307 落块补正：补 DOC_MINE 块（D2）；原 A_local 叙述保留
+V61.4.12.1	corpus_gap	1996	CL-RM-507361	academic_work	primary	D2	w2g5-t307-b003	supplemented	T307 落块补正：补 DOC_MINE 块（D2）；原 A_local 叙述保留
+V61.4.12.3	corpus_gap	1996	CL-RM-507362	academic_work	primary	D2	w2g5-t307-b003	supplemented	T307 落块补正：补 DOC_MINE 块（D2）；原 A_local 叙述保留
+V61.4.12.4	corpus_gap	1996	CL-RM-507363	academic_work	primary	D2	w2g5-t307-b003	supplemented	T307 落块补正：补 DOC_MINE 块（D2）；原 A_local 叙述保留
+V61.4.13.2	corpus_gap	1795	CL-RM-507364	academic_work	primary	D2	w2g5-t307-b003	supplemented	T307 落块补正：补 DOC_MINE 块（D2）；原 A_local 叙述保留
+V61.4.13.3	corpus_gap	1795	CL-RM-507365	academic_work	primary	D2	w2g5-t307-b003	supplemented	T307 落块补正：补 DOC_MINE 块（D2）；原 A_local 叙述保留
+V61.6.2.2	corpus_gap	12799	CL-RM-507366	official_doc	primary	D2	w2g5-t307-b003	supplemented	T307 落块补正：补 DOC_MINE 块（D2）；原 A_local 叙述保留
+V61.6.6.1	corpus_gap	12800	CL-RM-507367	official_doc	primary	D2	w2g5-t307-b003	supplemented	T307 落块补正：补 DOC_MINE 块（D2）；原 A_local 叙述保留
+V61.6.6.2	corpus_gap	12800	CL-RM-507368	official_doc	primary	D2	w2g5-t307-b003	supplemented	T307 落块补正：补 DOC_MINE 块（D2）；原 A_local 叙述保留
+V61.6.6.3	corpus_gap	12802	CL-RM-507369	official_doc	primary	D2	w2g5-t307-b003	supplemented	T307 落块补正：补 DOC_MINE 块（D2）；原 A_local 叙述保留
+V61.6.6.4	corpus_gap	12800	CL-RM-507370	official_doc	primary	D2	w2g5-t307-b003	supplemented	T307 落块补正：补 DOC_MINE 块（D2）；原 A_local 叙述保留
+V61.6.6.5	corpus_gap	12800	CL-RM-507371	official_doc	primary	D2	w2g5-t307-b003	supplemented	T307 落块补正：补 DOC_MINE 块（D2）；原 A_local 叙述保留
+V61.6.9.2	corpus_gap	10155	CL-RM-507372	official_doc	primary	D2	w2g5-t307-b003	supplemented	T307 落块补正：补 DOC_MINE 块（D2）；原 A_local 叙述保留
+V61.6.9.5	corpus_gap	10155	CL-RM-507373	official_doc	primary	D2	w2g5-t307-b003	supplemented	T307 落块补正：补 DOC_MINE 块（D2）；原 A_local 叙述保留
+V61.6.13.3	corpus_gap	12799	CL-RM-507374	official_doc	primary	D2	w2g5-t307-b003	supplemented	T307 落块补正：补 DOC_MINE 块（D2）；原 A_local 叙述保留
+V61.7.1.4	corpus_gap	12799	CL-RM-507375	official_doc	primary	D2	w2g5-t307-b003	supplemented	T307 落块补正：补 DOC_MINE 块（D2）；原 A_local 叙述保留
+V61.7.1.5	corpus_gap	12801	CL-RM-507376	official_doc	primary	D2	w2g5-t307-b003	supplemented	T307 落块补正：补 DOC_MINE 块（D2）；原 A_local 叙述保留
+V61.7.3.1	corpus_gap	12803	CL-RM-507403	official_doc	primary	D2	w2g5-t307-b004	supplemented	T307 重取源：Wikipedia 引文换为 Git 官网／《Pro Git》原文（4 条）
+V61.7.3.4	corpus_gap	12807	CL-RM-507445	official_doc	primary	D2	w2g5-t307-b005	supplemented	T307 重取源：Wikipedia 引文换为《Pro Git》原文（4 条）
+V61.7.3.5	corpus_gap	12808	CL-RM-507446	official_doc	primary	D2	w2g5-t307-b005	supplemented	T307 重取源：Wikipedia 引文换为《Pro Git》原文（4 条）
+V61.7.3.3	corpus_gap	12810	CL-RM-507473	official_doc	primary	D2	w2g5-t307-b006	supplemented	T307 重取源：Wikipedia 引文换为《Pro Git》原文（4 条）
+V61.6.11.2	corpus_gap	12812	CL-RM-507485	mailing_list	primary	D2	w2g5-t307-b007	supplemented	T307 重取源：Wikipedia 引文换为 Andres Freund oss-security 原始披露帖（4 条）
+V61.6.11.3	corpus_gap	12812	CL-RM-507496	mailing_list	primary	D2	w2g5-t307-b008	supplemented	T307 重取源：Wikipedia 引文换为 Andres Freund oss-security 原始披露帖（4 条）
+V61.4.12.5	corpus_gap	12813	CL-RM-507523	official_doc	primary	D2	w2g5-t307-b009	supplemented	T307 重取源：Wikipedia 引文换为 Capsicum 论文与 FreeBSD 提交 Drop cloudabi
+V61.4.13.1	corpus_gap	1795	CL-RM-507563	academic_work	primary	D2	w2g5-t307-b010	supplemented	T307 重取源：Wikipedia 引文换为 Ed Schouten 期刊文章（ref1795）
+V61.4.13.5	corpus_gap	12813	CL-RM-507564	official_doc	primary	D2	w2g5-t307-b011	supplemented	T307 重取源：Wikipedia 引文换为 Ed Schouten 期刊文章与 FreeBSD 提交 Drop cloudabi
+V61.5.2.3	corpus_gap	1996	CL-RM-507587	academic_work	primary	D2	w2g5-t307-b012	supplemented	T307 重取源：Wikipedia 引文换为 Capsicum 论文（ref1996）
+V61.5.2.4	corpus_gap	1996	CL-RM-507771	academic_work	primary	D2	w2g5-t307-b013	supplemented	T307 重取源：Wikipedia 引文换为 Capsicum 论文（ref1996）
+V61.4.12.2	corpus_gap	1996	CL-RM-507833	academic_work	primary	D2	w2g5-t307-b014	supplemented	T307 重取源：Wikipedia 引文换为 Capsicum 论文（ref1996）
+V61.5.12.1	corpus_gap	1996	CL-RM-507834	academic_work	primary	D2	w2g5-t307-b014	supplemented	T307 重取源：Wikipedia 引文换为 Capsicum 论文（ref1996）
+V61.5.12.2	corpus_gap	1795	CL-RM-507835	academic_work	primary	D2	w2g5-t307-b014	supplemented	T307 重取源：Wikipedia 引文换为 Ed Schouten 期刊文章（ref1795）
+V61.5.2.1	corpus_gap	1996	CL-RM-507836	academic_work	primary	D2	w2g5-t307-b015	supplemented	T307 重取源：Wikipedia 引文换为 Capsicum 论文（ref1996）
+V61.6.11.1	corpus_gap	12812	CL-RM-507845	mailing_list	primary	D2	w2g5-t307-b016	supplemented	T307 重取源：Wikipedia 引文换为 Andres Freund oss-security 原始披露帖（ref12812），并整节重写
+V61.6.11.4	corpus_gap	12812	CL-RM-507846	mailing_list	primary	D2	w2g5-t307-b017	supplemented	T307 重取源：Wikipedia 引文换为 Andres Freund oss-security 原始披露帖（ref12812），并整节重写
+V61.6.12.4	corpus_gap	12800	CL-RM-507370	official_doc	primary	D2	w2g5-t307-b019	supplemented	T307 重取源：Wikipedia 引文换为 FreeBSD-SA-19:08.rack 公告（ref12800）
+V61.6.12.5	corpus_gap	12799	CL-RM-507366	official_doc	primary	D2	w2g5-t307-b020	supplemented	T307 重取源：Wikipedia 引文换为 FreeBSD-SA-25:06.xz 公告（ref12799）
+V61.6.14.1	corpus_gap	12799	CL-RM-507375	official_doc	primary	D2	w2g5-t307-b021	supplemented	T307 重取源：Wikipedia 引文换为 FreeBSD-SA-25:06.xz 公告（ref12799）
+V61.6.14.3	corpus_gap	12799	CL-RM-507366	official_doc	primary	D2	w2g5-t307-b022	supplemented	T307 重取源：Wikipedia 引文换为 FreeBSD-SA-25:06.xz 公告（ref12799）
+V61.6.14.4	corpus_gap	12799	CL-RM-507375	official_doc	primary	D2	w2g5-t307-b023	supplemented	T307 重取源：Wikipedia 引文换为 FreeBSD-SA-25:06.xz 公告（ref12799）
+V61.6.3.2	corpus_gap	12799	CL-RM-507366	official_doc	primary	D2	w2g5-t307-b024	supplemented	T307 重取源：Wikipedia 引文换为 FreeBSD-SA-25:06.xz 公告（ref12799）
+V61.6.3.5	corpus_gap	12799	CL-RM-507375	official_doc	primary	D2	w2g5-t307-b025	supplemented	T307 重取源：Wikipedia 引文换为 FreeBSD-SA-25:06.xz 公告（ref12799）
+V61.6.4.5	corpus_gap	12799	CL-RM-507375	official_doc	primary	D2	w2g5-t307-b026	supplemented	T307 重取源：Wikipedia 引文换为 FreeBSD-SA-25:06.xz 公告（ref12799）
+V61.7.10.2	corpus_gap	12799	CL-RM-507366	official_doc	primary	D2	w2g5-t307-b027	supplemented	T307 重取源：Wikipedia 引文换为 FreeBSD-SA-25:06.xz 公告（ref12799）
+V61.7.10.3	corpus_gap	12812	CL-RM-507485	mailing_list	primary	D2	w2g5-t307-b028	supplemented	T307 重取源：Wikipedia 引文换为 Andres Freund oss-security 披露帖（ref12812）
+V61.7.11.4	corpus_gap	12812	CL-RM-507485	mailing_list	primary	D2	w2g5-t307-b029	supplemented	T307 重取源：Wikipedia 引文换为 Andres Freund oss-security 披露帖（ref12812）
+V61.6.1.4	corpus_gap	12812	CL-RM-507485	mailing_list	primary	D2	w2g5-t307-b030	supplemented	T307 重取源：Wikipedia 引文换为 Andres Freund oss-security 披露帖（ref12812）
+V61.6.10.5	corpus_gap	12799	CL-RM-507375	official_doc	primary	D2	w2g5-t307-b031	supplemented	T307 重取源：Wikipedia 引文换为 FreeBSD-SA-25:06.xz 公告（ref12799）
+V61.6.14.5	corpus_gap	12799	CL-RM-507366	official_doc	primary	D2	w2g5-t307-b032	supplemented	T307 重取源：Wikipedia 引文换为 FreeBSD-SA-25:06.xz 公告（ref12799）
+V61.7.2.3	corpus_gap	12812	CL-RM-507485	mailing_list	primary	D2	w2g5-t307-b033	supplemented	T307 重取源：Wikipedia 引文换为 Andres Freund oss-security 披露帖（ref12812）
+V61.7.7.2	corpus_gap	12812	CL-RM-507485	mailing_list	primary	D2	w2g5-t307-b034	supplemented	T307 重取源：Wikipedia 引文换为 Andres Freund oss-security 披露帖（ref12812）
+V61.7.7.4	corpus_gap	12812	CL-RM-507485	mailing_list	primary	D2	w2g5-t307-b035	supplemented	T307 重取源：Wikipedia 引文换为 Andres Freund oss-security 披露帖（ref12812）
+V61.5.8.1	corpus_gap	12799	CL-RM-507366	official_doc	primary	D2	w2g5-t307-b036	supplemented	T307 重取源：Wikipedia 引文换为 FreeBSD-SA-25:06.xz 公告（ref12799）
+V61.5.8.3	corpus_gap	12812	CL-RM-507485	mailing_list	primary	D2	w2g5-t307-b037	supplemented	T307 重取源：Wikipedia 引文换为 Andres Freund oss-security 披露帖（ref12812）
+V61.5.8.5	corpus_gap	12812	CL-RM-507485	mailing_list	primary	D2	w2g5-t307-b038	supplemented	T307 重取源：Wikipedia 引文换为 Andres Freund oss-security 披露帖（ref12812）
+V61.5.17.2	corpus_gap	12812	CL-RM-507485	mailing_list	primary	D2	w2g5-t307-b039	supplemented	T307 重取源：Wikipedia 引文换为 Andres Freund oss-security 披露帖（ref12812）
+V61.5.14.2	corpus_gap	12830	CL-RM-508002	official_doc	primary	D2	w2g5-t307-b040	supplemented	T307 重取源：Wikipedia 引文换为 OpenBSD 官方安全页（新建 ref）
+V61.5.14.3	corpus_gap	63	CL-RM-508004	academic_work	primary	D2	w2g5-t307-b041	supplemented	T307 重取源：Wikipedia 引文换为 Beck BSDCan 2018 报告（ref63）＋Espie EuroBSDCon 2016 报告（ref102）
+V61.5.14.4	corpus_gap	12563	CL-RM-508010	official_doc	primary	D2	w2g5-t307-b042	supplemented	T307 重取源：Wikipedia 引文换为 OpenBSD FAQ 第 1 章（ref12563）＋OpenBSD 安全页（ref12830）
+V61.5.14.5	corpus_gap	10982	CL-RM-508012	official_doc	primary	D2	w2g5-t307-b043	supplemented	T307 重取源：Wikipedia 引文换为 OpenSSH Project History（ref10982）＋Portable Release（ref12311）
+V61.5.15.1	corpus_gap	12643	CL-RM-508014	official_doc	primary	D2	w2g5-t307-b044	supplemented	T307 重取源：Wikipedia 引文换为 DragonFly 团队页（ref12643）＋项目史记（ref10249）
+V61.5.15.2	corpus_gap	10249	CL-RM-508022	official_doc	primary	D2	w2g5-t307-b045	supplemented	T307 重取源：Wikipedia 引文换为 DragonFly 史记（ref10249）＋3.6 发行说明（ref10463）＋首页（ref10509）
+V61.5.15.3	corpus_gap	12818	CL-RM-508030	official_doc	primary	D2	w2g5-t307-b046	supplemented	T307 重取源：Wikipedia 引文换为 DragonFly 特性清单页（ref12818）＋HAMMER 页（ref10521）＋msgport(9)（ref10508）
+V61.5.15.4	corpus_gap	12832	CL-RM-508033	official_doc	primary	D2	w2g5-t307-b047	supplemented	T307 重取源：Wikipedia 引文换为 DragonFly 1.4 发行说明（新建 ref）＋手册引言（ref12822）＋3.8 发行说明（ref10462）
+V61.5.15.5	corpus_gap	12822	CL-RM-508036	official_doc	primary	D2	w2g5-t307-b048	supplemented	T307 重取源：Wikipedia 引文换为 DragonFly 手册引言（ref12822）＋2.4 发行说明（ref10464）＋3.8 发行说明（ref10462）＋1.4 发行说明（ref12832）
+V61.5.16.1	corpus_gap	12830	CL-RM-508044	official_doc	primary	D2	w2g5-t307-b049	supplemented	T307 重取源：Wikipedia 引文换为四系官方安全文本（ref12830＋ref10409＋ref11102＋新建 DFly 手册安全章 ref）
+V61.5.16.2	corpus_gap	11173	CL-RM-508048	official_doc	primary	D2	w2g5-t307-b050	supplemented	T307 重取源：Wikipedia 引文换为 OpenBSD 3.3／3.4 发行说明（ref11173／ref11174）＋capsicum(4)（ref10514）＋NetBSD 安全页（ref11102）＋DragonFly 特性清单页（ref12818）
+V61.5.16.3	corpus_gap	12830	CL-RM-508053	official_doc	primary	D2	w2g5-t307-b051	supplemented	T307 重取源：Wikipedia 引文换为 OpenBSD 安全页（ref12830）＋NetBSD 安全页（ref11102）＋DragonFly 1.4 发行说明（ref12832）
+V61.5.16.4	corpus_gap	11176	CL-RM-508062	official_doc	primary	D2	w2g5-t307-b052	supplemented	T307 重取源：Wikipedia 引文换为 FreeBSD About 页（ref11176）＋NetBSD 史记（ref12741）＋OpenBSD FAQ（ref12563）＋DragonFly 史记（ref10249）
+V61.5.16.5	corpus_gap	12724	CL-RM-508071	official_doc	primary	D2	w2g5-t307-b053	supplemented	T307 重取源：Wikipedia 引文换为 OpenBSD 项目目标页（ref12724）＋FreeBSD 基金会 About 页（ref12719）＋NetBSD 基金会页（ref2150）＋DragonFly 团队页（ref12643）
+V61.5.17.1	corpus_gap	10409	CL-RM-508075	official_doc	primary	D2	w2g5-t307-b054	supplemented	T307 重取源：Wikipedia 引文换为 FreeBSD 安全页（ref10409）＋OpenBSD 安全页（ref12830）＋NetBSD 安全页（ref11102）
+V61.5.17.3	corpus_gap	10063	CL-RM-508086	official_doc	primary	D2	w2g5-t307-b055	supplemented	T307 重取源：Wikipedia 引文换为 OpenBSD 基金会活动页（ref10063）＋NetBSD 安全页（ref11102）＋FreeBSD 基金会 About 页（ref12719）
+V61.5.17.4	corpus_gap	10064	CL-RM-508089	official_doc	primary	D2	w2g5-t307-b056	supplemented	T307 重取源：Wikipedia 引文换为 OpenBSD Hackathons 页（ref10064）＋NetBSD 安全页（ref11102）＋DragonFly 团队页（ref12643）
+V61.5.17.5	corpus_gap	12830	CL-RM-508096	official_doc	primary	D2	w2g5-t307-b057	supplemented	T307 重取源：Wikipedia 引文换为 OpenBSD 安全页（ref12830）＋unveil(2)（ref4247）＋capsicum(4)（ref10514）＋pledge(2)（ref4239）
+V61.5.18.1	corpus_gap	12835	CL-RM-508100	official_doc	primary	D2	w2g5-t307-b058	supplemented	T307 重取源：Wikipedia 引文换为 SELinux README（新建 ref）＋Microsoft Learn MIC（新建 ref）＋capsicum(4)（ref10514）
+V61.5.18.2	corpus_gap	12837	CL-RM-508103	official_doc	primary	D2	w2g5-t307-b059	supplemented	T307 重取源：Wikipedia 引文换为 Linux 内核 seccomp 文档（新建 ref）＋capsicum(4)（ref10514）
+V61.5.18.3	corpus_gap	12838	CL-RM-508117	official_doc	primary	D2	w2g5-t307-b060	supplemented	T307 重取源：Wikipedia 引文换为 Microsoft Learn TPM 概述（新建 ref）＋Apple SIP 页（新建 ref）＋Microsoft Learn UAC 页（新建 ref）＋Microsoft Learn MIC（ref12836）
+V61.5.18.4	corpus_gap	12835	CL-RM-508121	official_doc	primary	D2	w2g5-t307-b061	supplemented	T307 重取源：Wikipedia 引文换为 SELinux README（ref12835）＋Microsoft Learn MIC（ref12836）＋capsicum(4)（ref10514）
+V61.5.18.5	corpus_gap	12837	CL-RM-508124	official_doc	primary	D2	w2g5-t307-b062	supplemented	T307 重取源：Wikipedia 引文换为 Linux 内核 seccomp 文档（ref12837）＋Apple SIP（ref12839）＋SELinux README（ref12835）＋capsicum(4)（ref10514）
+V61.5.10.1	corpus_gap	11189	CL-RM-508132	official_doc	primary	D2	w2g5-t307-b063	supplemented	T307 重取源：Wikipedia 引文换为 OpenBSD 5.9 发行说明（ref11189）＋pledge(2)（ref4239）＋capsicum(4)（ref10514）
+V61.5.10.2	corpus_gap	4247	CL-RM-508141	official_doc	primary	D2	w2g5-t307-b064	supplemented	T307 重取源：Wikipedia 引文换为 unveil(2) 手册页（ref4247）＋capsicum(4)（ref10514）
+V61.5.10.3	corpus_gap	11566	CL-RM-508143	official_doc	primary	D2	w2g5-t307-b065	supplemented	T307 重取源：Wikipedia 引文换为 Capsicum 论文（ref11566）＋capsicum(4)（ref10514）
+V61.5.10.4	corpus_gap	11189	CL-RM-508145	official_doc	primary	D2	w2g5-t307-b066	supplemented	T307 重取源：Wikipedia 引文换为 OpenBSD 5.9 发行说明（ref11189）＋OpenBSD 安全页（ref12830）＋Capsicum 论文（ref11566）
+V61.5.10.5	corpus_gap	2290	CL-RM-508148	official_doc	primary	D2	w2g5-t307-b067	supplemented	T307 重取源：Wikipedia 引文换为 OpenBSD 5.8／5.9 发行说明（ref2290／ref11189）＋Capsicum 论文（ref11566）＋pledge(2)（ref4239）
+V61.5.9.1	corpus_gap	12830	CL-RM-508153	official_doc	primary	D2	w2g5-t307-b068	supplemented	T307 重取源：Wikipedia 引文换为 OpenBSD 安全页（ref12830）＋NetBSD 安全页（ref11102）
+V61.5.9.2	corpus_gap	12830	CL-RM-508155	official_doc	primary	D2	w2g5-t307-b069	supplemented	T307 重取源：Wikipedia 引文换为 OpenBSD 安全页（ref12830）＋OpenBSD 3.3 发行说明（ref11173）＋NetBSD 安全页（ref11102）
+V61.5.9.3	corpus_gap	11917	CL-RM-508168	official_doc	primary	D2	w2g5-t307-b070	supplemented	T307 重取源：Wikipedia 引文换为 OpenBSD FAQ 安装指南（ref11917）＋OpenBSD 安全页（ref12830）
+V61.5.9.4	corpus_gap	4239	CL-RM-508171	official_doc	primary	D2	w2g5-t307-b071	supplemented	T307 重取源：Wikipedia 引文换为 pledge(2) 手册页（ref4239）＋capsicum(4)（ref10514）＋OpenBSD 安全页（ref12830）
+V61.5.9.5	corpus_gap	10672	CL-RM-508174	official_doc	primary	D2	w2g5-t307-b072	supplemented	T307 重取源：Wikipedia 引文换为 OpenBSD 版权政策页（ref10672）＋FreeBSD 版权页（ref11050）＋NetBSD 许可与再分发页（ref11675）
+V61.5.8.4	corpus_gap	12812	CL-RM-507485	mailing_list	primary	D2	w2g5-t307-b073	supplemented	T307 重取源：Wikipedia 引文换为 oss-security 披露帖（ref12812）＋FreeBSD-SA-25:06.xz（ref12799）＋pkgsrc 指南第 8 章（ref12757）
+V61.5.8.2	corpus_gap	12812	CL-RM-507485	mailing_list	primary	D2	w2g5-t307-b074	supplemented	T307 重取源：Wikipedia 引文换为 oss-security 披露帖（ref12812）＋pkgsrc 指南第 8 章（ref12757）＋Porter's Handbook 第 5.8 节（ref11324）
+V61.5.11.1	corpus_gap	12724	CL-RM-508181	official_doc	primary	D2	w2g5-t307-b075	supplemented	T307 重取源：Wikipedia 引文换为 OpenBSD 目标页（ref12724）＋NetBSD 史记（ref12741）＋DragonFly 史记（ref10249）＋FreeBSD About 页（ref11176）
+V61.5.11.2	corpus_gap	11102	CL-RM-508185	official_doc	primary	D2	w2g5-t307-b076	supplemented	T307 重取源：Wikipedia 引文换为 NetBSD 安全页（ref11102）＋DragonFly 团队页（ref12643）＋FreeBSD About 页（ref11176）
+V61.5.11.3	corpus_gap	12719	CL-RM-508190	official_doc	primary	D2	w2g5-t307-b077	supplemented	T307 重取源：Wikipedia 引文换为 FreeBSD 基金会 About 页（ref12719）＋FreeBSD 安全页（ref10409）＋NetBSD 基金会页（ref2150）＋OpenBSD 基金会活动页（ref10063）
+V61.5.11.5	corpus_gap	12724	CL-RM-508194	official_doc	primary	D2	w2g5-t307-b078	supplemented	T307 重取源：Wikipedia 引文换为 OpenBSD 目标页（ref12724）＋DragonFly 史记（ref10249）＋OpenSSH 史记（ref10982）
+V61.5.12.3	corpus_gap	12719	CL-RM-508204	official_doc	primary	D2	w2g5-t307-b079	supplemented	T307 重取源：Wikipedia 段换 FreeBSD 基金会 About 页（ref12719）＋季报（ref10155）＋Journal（ref1795）
+V61.5.12.4	corpus_gap	10409	CL-RM-508210	official_doc	primary	D2	w2g5-t307-b080	supplemented	T307 重取源：Wikipedia 段换 FreeBSD About 页（ref11176）＋FreeBSD 安全页（ref10409）＋季报（ref10155／ref11767）
+V61.5.12.5	corpus_gap	1818	CL-RM-508213	official_doc	primary	D2	w2g5-t307-b081	supplemented	T307 重取源：Wikipedia 段换 FreeBSD Handbook（ref1818）＋FreeBSD 版权页（ref11050）；Journal 段保留（ref1795）
+V61.5.13.1	corpus_gap	11102	CL-RM-508216	official_doc	primary	D2	w2g5-t307-b082	supplemented	T307 重取源：Wikipedia 段换 NetBSD 安全页（ref11102）
+V61.5.13.2	corpus_gap	11102	CL-RM-508227	official_doc	primary	D2	w2g5-t307-b083	supplemented	T307 重取源：Wikipedia 段换 NetBSD 安全页（ref11102）
+V61.5.13.3	corpus_gap	11102	CL-RM-508228	official_doc	primary	D2	w2g5-t307-b084	supplemented	T307 重取源：Wikipedia 段换 NetBSD 安全页（ref11102）
+V61.5.13.4	corpus_gap	12789	CL-RM-508233	official_doc	primary	D2	w2g5-t307-b085	supplemented	T307 重取源：Wikipedia 段换 NetBSD 可移植性页（ref12789）＋项目史记（ref12741）＋安全页（ref11102）
+V61.5.13.5	corpus_gap	11102	CL-RM-508236	official_doc	primary	D2	w2g5-t307-b086	supplemented	T307 重取源：Wikipedia 段换 NetBSD 安全页（ref11102）＋可移植性页（ref12789）
+V61.5.1.2	corpus_gap	12836	CL-RM-508238	official_doc	primary	D2	w2g5-t307-b087	supplemented	T307 重取源：Wikipedia 段换 Microsoft Learn MIC（ref12836）＋SELinux README（ref12835）＋capsicum(4)（ref10514）
+V61.5.1.3	corpus_gap	12836	CL-RM-508241	official_doc	primary	D2	w2g5-t307-b088	supplemented	T307 重取源：Wikipedia 段换 Microsoft Learn MIC（ref12836）＋SELinux README（ref12835）＋capsicum(4)（ref10514）
+V61.5.1.4	corpus_gap	12835	CL-RM-508251	official_doc	primary	D2	w2g5-t307-b089	supplemented	T307 重取源：Wikipedia 段换 SELinux README（ref12835）＋Microsoft Learn MIC（ref12836）＋capsicum(4)（ref10514）
+V61.5.1.5	corpus_gap	12836	CL-RM-508256	official_doc	primary	D2	w2g5-t307-b090	supplemented	T307 重取源：Wikipedia 段换 Microsoft Learn MIC（ref12836）＋SELinux README（ref12835）＋capsicum(4)（ref10514）
+V61.5.2.2	corpus_gap	10514	CL-RM-508259	official_doc	primary	D2	w2g5-t307-b091	supplemented	T307 重取源：Wikipedia 段换 capsicum(4)（ref10514）＋Microsoft Learn MIC（ref12836）
+V61.5.2.5	corpus_gap	10514	CL-RM-508261	official_doc	primary	D2	w2g5-t307-b092	supplemented	T307 重取源：Wikipedia 段换 capsicum(4)（ref10514）＋Microsoft Learn MIC（ref12836）
+V61.5.3.2	corpus_gap	10417	CL-RM-508265	official_doc	primary	D2	w2g5-t307-b093	supplemented	T307 重取源：Wikipedia 段换 chroot(2)（ref10417）＋jail(2)（ref10430）＋Jails 论文（ref2689）
+V61.5.3.5	corpus_gap	10417	CL-RM-508273	official_doc	primary	D2	w2g5-t307-b094	supplemented	T307 重取源：Wikipedia 段换 chroot(2)（ref10417）＋jail(2)（ref10430）＋Jails 论文（ref2689）＋jail(8)（ref10418）
+V61.5.4.1	corpus_gap	4232	CL-RM-508282	official_doc	primary	D2	w2g5-t307-b095	supplemented	T307 重取源：Wikipedia 段换 pf.conf(5)（ref4232）＋NPF 官方文档（ref12785）
+V61.5.4.2	corpus_gap	4232	CL-RM-508289	official_doc	primary	D2	w2g5-t307-b096	supplemented	T307 重取源：Wikipedia 段换 pf.conf(5)（ref4232）＋NPF 官方文档（ref12785）
+V61.5.4.3	corpus_gap	4232	CL-RM-508291	official_doc	primary	D2	w2g5-t307-b097	supplemented	T307 重取源：Wikipedia 段换 pf.conf(5)（ref4232）＋NPF 官方文档（ref12785）
+V61.5.4.4	corpus_gap	12785	CL-RM-508302	official_doc	primary	D2	w2g5-t307-b098	supplemented	T307 重取源：Wikipedia 段换 NPF 官方文档（ref12785）＋pf.conf(5)（ref4232）
+V61.5.4.5	corpus_gap	4232	CL-RM-508304	official_doc	primary	D2	w2g5-t307-b099	supplemented	T307 重取源：Wikipedia 段换 pf.conf(5)（ref4232）＋NPF 官方文档（ref12785）＋npf(7)（ref4215）
+V61.5.5.1	corpus_gap	11173	CL-RM-508312	official_doc	primary	D2	w2g5-t307-b100	supplemented	T307 重取源：Wikipedia 段换 OpenBSD 3.3 发行说明（ref11173）＋OpenBSD 安全页（ref12830）
+V61.5.5.2	corpus_gap	11173	CL-RM-508319	official_doc	primary	D2	w2g5-t307-b101	supplemented	T307 重取源：Wikipedia 段换 OpenBSD 3.3／3.4 发行说明（ref11173／ref11174）＋NetBSD 安全页（ref11102）
+V61.5.5.3	corpus_gap	10385	CL-RM-508322	official_doc	primary	D2	w2g5-t307-b102	supplemented	T307 重取源：Wikipedia 段换 FreeBSD 13.0 发行说明（ref10385）＋Hackfest 2015 讲稿（ref1185）
+V61.5.5.4	corpus_gap	11102	CL-RM-508324	official_doc	primary	D2	w2g5-t307-b103	supplemented	T307 重取源：Wikipedia 段换 NetBSD 安全页（ref11102）＋Hackfest 2015 讲稿（ref1185）
+V61.5.5.5	corpus_gap	11174	CL-RM-508326	official_doc	primary	D2	w2g5-t307-b104	supplemented	T307 重取源：Wikipedia 段换 OpenBSD 3.4 发行说明（ref11174）＋NetBSD 安全页（ref11102）＋OpenBSD 安全页（ref12830）
+V61.5.6.1	corpus_gap	4214	CL-RM-508334	official_doc	primary	D2	w2g5-t307-b105	supplemented	T307 重取源：Wikipedia 段换 veriexec(4)（ref4214）＋Microsoft Learn TPM 概述（ref12838）＋Apple SIP（ref12839）
+V61.5.6.2	corpus_gap	4214	CL-RM-508343	official_doc	primary	D2	w2g5-t307-b106	supplemented	T307 重取源：Wikipedia 段换 veriexec(4)（ref4214）＋Microsoft Learn TPM 概述（ref12838）
+V61.5.6.3	corpus_gap	11434	CL-RM-508345	official_doc	primary	D2	w2g5-t307-b107	supplemented	T307 重取源：Wikipedia 段换 veriexec(8)（ref11434）＋veriexec(4)（ref4214）
+V61.5.6.4	corpus_gap	11434	CL-RM-508347	official_doc	primary	D2	w2g5-t307-b108	supplemented	T307 重取源：Wikipedia 段换 veriexec(8)（ref11434）＋veriexec(4)（ref4214）
+V61.5.6.5	corpus_gap	12838	CL-RM-508361	official_doc	primary	D2	w2g5-t307-b109	supplemented	T307 重取源：Wikipedia 段换 Microsoft Learn TPM 概述（ref12838）＋Apple SIP（ref12839）
+V61.5.7.1	corpus_gap	11451	CL-RM-508371	official_doc	primary	D2	w2g5-t307-b110	supplemented	T307 重取源：Wikipedia 段换 FreeBSD random(4)（ref11451）
+V61.5.7.2	corpus_gap	10350	CL-RM-508383	official_doc	primary	D2	w2g5-t307-b111	supplemented	T307 重取源：Wikipedia 段换 geli(8)（ref10350）＋Baldwin 2022 讲稿（ref744）
+V61.5.7.3	corpus_gap	10350	CL-RM-508387	official_doc	primary	D2	w2g5-t307-b112	supplemented	T307 重取源：Wikipedia 段换 geli(8)（ref10350）
+V61.5.7.4	corpus_gap	10350	CL-RM-508412	official_doc	primary	D2	w2g5-t307-b113	supplemented	T307 重取源：Wikipedia 段换 geli(8)（ref10350）＋Baldwin 2022 讲稿（ref744）
+V61.5.7.5	corpus_gap	10350	CL-RM-508417	official_doc	primary	D2	w2g5-t307-b114	supplemented	T307 重取源：Wikipedia 段换 geli(8)（ref10350）＋Paeps 2009 讲稿（ref548）
+V61.3.3.1	corpus_gap	12846	CL-RM-508427	official_doc	primary	D2	w2g5-t307-b115	supplemented	T307 重取源：Wikipedia 段换 mac_biba(4)（ref12846）
+V61.3.3.2	corpus_gap	12846	CL-RM-508442	official_doc	primary	D2	w2g5-t307-b116	supplemented	T307 重取源：Wikipedia 段换 mac_biba(4)（ref12846）＋mac_mls(4)（ref12845）
+V61.3.3.3	corpus_gap	12847	CL-RM-508487	official_doc	primary	D2	w2g5-t307-b117	supplemented	T307 重取源：Wikipedia 段换 mac_lomac(4)（ref12847）＋mac_biba(4)（ref12846）
+V61.3.3.4	corpus_gap	12846	CL-RM-508492	official_doc	primary	D2	w2g5-t307-b118	supplemented	T307 重取源：Wikipedia 段换 mac_biba(4)（ref12846）＋mac_mls(4)（ref12845）
+V61.3.3.5	corpus_gap	12845	CL-RM-508497	official_doc	primary	D2	w2g5-t307-b119	supplemented	T307 重取源：Wikipedia 段换 mac_mls(4)（ref12845）＋mac_biba(4)（ref12846）
+V61.3.4.1	corpus_gap	12856	CL-RM-508584	academic_work	primary	D2	w2g5-t307-b120	supplemented	T307 重取源：Wikipedia 段换 Clark & Wilson 1987 论文（ref12856）
+V61.3.4.2	corpus_gap	12856	CL-RM-508589	academic_work	primary	D2	w2g5-t307-b120	supplemented	T307 重取源：Wikipedia 段换 Clark & Wilson 1987 论文（ref12856）
+V61.3.4.3	corpus_gap	12856	CL-RM-508594	academic_work	primary	D2	w2g5-t307-b120	supplemented	T307 重取源：Wikipedia 段换 Clark & Wilson 1987 论文（ref12856）
+V61.3.4.4	corpus_gap	12856	CL-RM-508599	academic_work	primary	D2	w2g5-t307-b120	supplemented	T307 重取源：Wikipedia 段换 Clark & Wilson 1987 论文（ref12856）
+V61.3.4.5	corpus_gap	12856	CL-RM-508604	academic_work	primary	D2	w2g5-t307-b120	supplemented	T307 重取源：Wikipedia 段换 Clark & Wilson 1987 论文（ref12856）
+V61.3.5.1	corpus_gap	12857	CL-RM-508639	academic_work	primary	D2	w2g5-t307-b121	supplemented	T307 重取源：Wikipedia 段换 Brewer & Nash 1989 论文（ref12857）
+V61.3.5.2	corpus_gap	12857	CL-RM-508643	academic_work	primary	D2	w2g5-t307-b121	supplemented	T307 重取源：Wikipedia 段换 Brewer & Nash 1989 论文（ref12857）
+V61.3.5.3	corpus_gap	12857	CL-RM-508647	academic_work	primary	D2	w2g5-t307-b121	supplemented	T307 重取源：Wikipedia 段换 Brewer & Nash 1989 论文（ref12857）
+V61.3.5.4	corpus_gap	12857	CL-RM-508651	academic_work	primary	D2	w2g5-t307-b121	supplemented	T307 重取源：Wikipedia 段换 Brewer & Nash 1989 论文（ref12857）
+V61.3.5.5	corpus_gap	12857	CL-RM-508655	academic_work	primary	D2	w2g5-t307-b121	supplemented	T307 重取源：Wikipedia 段换 Brewer & Nash 1989 论文（ref12857）

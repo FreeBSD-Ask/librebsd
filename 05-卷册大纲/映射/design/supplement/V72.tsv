@@ -65,3 +65,393 @@ V72.1.9.4	corpus_gap	1571	CL-4-119	official_doc	secondary_authoritative	D1	w2g15
 V72.1.9.4	corpus_gap	1575	CL-RM-502711	academic_work	secondary_authoritative	D1	w2g15-fill-b010	supplemented	块锚 ref1575#29；和解结果
 V72.1.9.5	corpus_gap	1575	CL-RM-500328	academic_work	secondary_authoritative	D1	w2g15-fill-b010	supplemented	块锚 ref1575#470；Lite 条款
 V72.1.9.5	corpus_gap	10742	CL-RM-495705	web_archive	secondary_authoritative	D2	w2g15-fill-b010	supplemented	块锚 ref10742#url；旧版材料
+V72.2.1.1	corpus_gap	52	CL-RM-503515	academic_work	primary	D1	w2g15-b036	supplemented	商标权源于商业使用，注册仅为所有权证据。（ref52 blk615，2026-12-28 实取）
+V72.2.1.1	corpus_gap	52	CL-RM-503516	academic_work	primary	D1	w2g15-b036	supplemented	商标的保护范围系于其代表的商誉，取决于对消费者的影响。（ref52 blk619，2026-12-28 实取）
+V72.2.1.2	corpus_gap	52	CL-RM-503517	academic_work	primary	D1	w2g15-b037	supplemented	开源许可证授予著作权与部分专利，从不包含商标许可。（ref52 blk615，2026-12-28 实取）
+V72.2.1.2	corpus_gap	52	CL-RM-503518	academic_work	primary	D1	w2g15-b037	supplemented	商标法要求权利人持续行使质量控制，否则商标可能泛化失效。（ref52 blk619，2026-12-28 实取）
+V72.2.1.3	corpus_gap	3859	CL-RM-503519	academic_work	primary	D1	w2g15-b038	supplemented	USL 依联邦兰纳姆法与各州普通法起诉 BSDI 未经授权使用 UNIX 商标。（ref3859 blk10，2026-12-28 实取）
+V72.2.1.3	corpus_gap	52	CL-RM-503520	academic_work	primary	D1	w2g15-b038	supplemented	商标权源于商业中的使用。（ref52 blk615，2026-12-28 实取）
+V72.2.1.4	corpus_gap	52	CL-RM-503521	academic_work	primary	D1	w2g15-b039	supplemented	开源许可证不包含商标许可。（ref52 blk615，2026-12-28 实取）
+V72.2.1.4	corpus_gap	52	CL-RM-503522	academic_work	primary	D1	w2g15-b039	supplemented	BSD 许可限制被许可人以机构或贡献者名义为衍生产品背书。（ref52 blk627，2026-12-28 实取）
+V72.2.1.5	corpus_gap	52	CL-RM-503523	academic_work	primary	D1	w2g15-b040	supplemented	商标侵权分仿冒与反向仿冒，判断落点在消费者混淆。（ref52 blk619，2026-12-28 实取）
+V72.2.1.5	corpus_gap	52	CL-RM-503524	academic_work	primary	D1	w2g15-b040	supplemented	商业模式受商标保护，未必受著作权或专利保护。（ref52 blk637，2026-12-28 实取）
+V72.2.2.1	corpus_gap	1575	CL-RM-503525	academic_work	primary	D1	w2g15-b041	supplemented	1977 年 Joy 集成 Berkeley Software Distribution 并发起分发。（ref1575 blk4，2026-12-28 实取）
+V72.2.2.1	corpus_gap	1575	CL-RM-503526	academic_work	primary	D1	w2g15-b041	supplemented	4.1BSD 于 1981 年 6 月发布，版本号以 4.x 递增。（ref1575 blk10，2026-12-28 实取）
+V72.2.2.2	corpus_gap	52	CL-RM-503527	academic_work	primary	D1	w2g15-b042	supplemented	商标保护范围系于商誉与消费者识别。（ref52 blk619，2026-12-28 实取）
+V72.2.2.2	corpus_gap	52	CL-RM-503528	academic_work	primary	D1	w2g15-b042	supplemented	官方版本的存在与商标控制使商标成为许可管理工具。（ref52 blk637，2026-12-28 实取）
+V72.2.2.3	corpus_gap	52	CL-RM-503529	academic_work	primary	D1	w2g15-b043	supplemented	BSD 许可条款限制以机构或贡献者名义背书衍生产品。（ref52 blk627，2026-12-28 实取）
+V72.2.2.3	corpus_gap	1565	CL-RM-503530	academic_work	primary	D1	w2g15-b043	supplemented	386BSD 许可第 3、4 条要求广告注明组件并禁止以开发者或 386BSD 之名背书。（ref1565 blk417，2026-12-28 实取）
+V72.2.2.4	corpus_gap	1575	CL-RM-503744	academic_work	primary	D1	w2g15-b044	supplemented	Networking Release 1 许可要求保留版权声明并注明含加州大学代码。（ref1575 blk20，2026-12-28 实取）
+V72.2.2.4	corpus_gap	1575	CL-RM-503745	academic_work	primary	D1	w2g15-b044	supplemented	Berkeley 以署名换取志愿者重写 Unix 工具。（ref1575 blk22，2026-12-28 实取）
+V72.2.2.5	corpus_gap	52	CL-RM-503746	academic_work	primary	D1	w2g15-b045	supplemented	开源项目多以指南管理商标，Tux 标识未系统管理。（ref52 blk623，2026-12-28 实取）
+V72.2.2.5	corpus_gap	5444	CL-RM-503747	academic_work	primary	D1	w2g15-b045	supplemented	X/Open 管理并保护 UNIX 商标，按出货量收费。（ref5444 blk5，2026-12-28 实取）
+V72.2.3.1	corpus_gap	5444	CL-RM-503748	academic_work	primary	D1	w2g15-b046	supplemented	Novell 将 UNIX 商标转让给 X/Open，称开放标准不能由单一厂商持有。（ref5444 blk4，2026-12-28 实取）
+V72.2.3.1	corpus_gap	5444	CL-RM-503749	academic_work	primary	D1	w2g15-b046	supplemented	市场由单一规范统一，由 X/Open 代表治理。（ref5444 blk2，2026-12-28 实取）
+V72.2.3.2	corpus_gap	5444	CL-RM-503750	academic_work	primary	D1	w2g15-b047	supplemented	UNIX 注册商标是 Novell 收购 USL 时受让的资产。（ref5444 blk2，2026-12-28 实取）
+V72.2.3.2	corpus_gap	5444	CL-RM-503751	academic_work	primary	D1	w2g15-b047	supplemented	X/Open 管理并保护 UNIX 商标，使用者按出货量付费。（ref5444 blk5，2026-12-28 实取）
+V72.2.3.4	corpus_gap	4399	CL-RM-503752	academic_work	primary	D1	w2g15-b048	supplemented	仅完全符合并认证于单一 UNIX 规范的系统可用 UNIX 商标。（ref4399 blk0，2026-12-28 实取）
+V72.2.3.4	corpus_gap	5444	CL-RM-503753	academic_work	primary	D1	w2g15-b048	supplemented	所有冠以 UNIX 之名的系统将由 X/Open 测试并授权。（ref5444 blk3，2026-12-28 实取）
+V72.2.3.5	corpus_gap	3859	CL-RM-503754	academic_work	primary	D1	w2g15-b049	supplemented	USL 依兰纳姆法提起商标侵权、虚假广告与不正当竞争之诉。（ref3859 blk10，2026-12-28 实取）
+V72.2.3.5	corpus_gap	1543	CL-RM-503755	official_doc	primary	D1	w2g15-b049	supplemented	诉状十一项请求含联邦版权与商标请求、州法商标淡化请求。（ref1543 blk99，2026-12-28 实取）
+V72.2.4.2	corpus_gap	5444	CL-RM-503756	academic_work	primary	D1	w2g15-b050	supplemented	Spec 1170 单一规范将配齐测试套件。（ref5444 blk2，2026-12-28 实取）
+V72.2.4.2	corpus_gap	1136	CL-RM-503757	academic_work	primary	D1	w2g15-b050	supplemented	SUS 第 2 版（UNIX 98）与第 3 版（UNIX 03）修订了标准。（ref1136 blk6485，2026-12-28 实取）
+V72.2.4.3	corpus_gap	4399	CL-RM-503758	academic_work	primary	D1	w2g15-b051	supplemented	Open Group 提供认证产品登记册供查看。（ref4399 blk0，2026-12-28 实取）
+V72.2.4.3	corpus_gap	5444	CL-RM-503759	academic_work	primary	D1	w2g15-b051	supplemented	所有冠以 UNIX 之名的系统将由 X/Open 测试并授权。（ref5444 blk3，2026-12-28 实取）
+V72.2.4.4	corpus_gap	4399	CL-RM-503797	academic_work	primary	D1	w2g15-b052	supplemented	仅完全符合并认证于单一 UNIX 规范的系统可用 UNIX 商标。（ref4399 blk0，2026-12-28 实取）
+V72.2.4.4	corpus_gap	5444	CL-RM-503798	academic_work	primary	D1	w2g15-b052	supplemented	所有冠以 UNIX 之名的系统将由 X/Open 测试并授权。（ref5444 blk3，2026-12-28 实取）
+V72.2.6.2	corpus_gap	4195	CL-RM-503799	academic_work	primary	D1	w2g15-b053	supplemented	McKusick 称守护神本无名字，Chuck 之名源自 Walnut Creek 广告。（ref4195 blk0，2026-12-28 实取）
+V72.2.6.2	corpus_gap	4421	CL-RM-503800	academic_work	primary	D1	w2g15-b053	supplemented	FreeBSD 项目页称守护神为 BSD Daemon，著作权人为 McKusick。（ref4421 blk0，2026-12-28 实取）
+V72.2.6.3	corpus_gap	4421	CL-RM-503801	academic_work	primary	D1	w2g15-b054	supplemented	守护神形象的使用须向 McKusick 申请许可。（ref4421 blk0，2026-12-28 实取）
+V72.2.6.3	corpus_gap	52	CL-RM-503802	academic_work	primary	D1	w2g15-b054	supplemented	开源项目以指南管理商标与标识使用。（ref52 blk623，2026-12-28 实取）
+V72.2.6.5	corpus_gap	4421	CL-RM-503803	academic_work	primary	D1	w2g15-b055	supplemented	BSD Daemon 著作权人为 McKusick。（ref4421 blk0，2026-12-28 实取）
+V72.2.6.5	corpus_gap	52	CL-RM-503804	academic_work	primary	D1	w2g15-b055	supplemented	商标法以消费者保护为前提。（ref52 blk619，2026-12-28 实取）
+V72.2.7.1	corpus_gap	1797	CL-RM-503805	academic_work	primary	D1	w2g15-b056	supplemented	多家公司取用 FreeBSD 全部或部分代码。（ref1797 blk8，2026-12-28 实取）
+V72.2.7.1	corpus_gap	1875	CL-RM-503806	academic_work	primary	D1	w2g15-b056	supplemented	Isilon、NetApp、Netflix、Juniper 等使用 FreeBSD。（ref1875 blk48，2026-12-28 实取）
+V72.2.7.2	corpus_gap	1030	CL-RM-503807	academic_work	primary	D1	w2g15-b057	supplemented	pfSense 为 Netgate 赞助的 FreeBSD 发行版。（ref1030 blk16，2026-12-28 实取）
+V72.2.7.2	corpus_gap	1714	CL-RM-503808	academic_work	primary	D1	w2g15-b057	supplemented	当今 BSD 系统均基于 4.4BSD-Lite。（ref1714 blk2，2026-12-28 实取）
+V72.2.7.3	corpus_gap	11550	CL-RM-503809	academic_work	primary	D1	w2g15-b058	supplemented	FreeBSD 9.0 发布说明载有商标声明页。（ref11550 blk0，2026-12-28 实取）
+V72.2.7.3	corpus_gap	1586	CL-RM-503810	academic_work	primary	D1	w2g15-b058	supplemented	NetBSD 为 NetBSD Foundation 注册商标。（ref1586 blk124，2026-12-28 实取）
+V72.2.7.5	corpus_gap	1797	CL-RM-503811	academic_work	primary	D1	w2g15-b059	supplemented	围绕 FreeBSD 发展的系统被商业产品消费。（ref1797 blk8，2026-12-28 实取）
+V72.2.7.5	corpus_gap	1875	CL-RM-503812	academic_work	primary	D1	w2g15-b059	supplemented	FreeBSD 用于数十万台计算机。（ref1875 blk48，2026-12-28 实取）
+V72.2.3.3	corpus_gap	10681	CL-RM-503938	official_doc	primary	D1	w2g15-b060	supplemented	The Open Group 在美及其他国家注册的商标清单包含 UNIX 与 UNIXWARE。（ref10681 blk2，2026-12-28 实取）
+V72.2.3.3	corpus_gap	2539	CL-RM-503939	academic_work	primary	D1	w2g15-b060	supplemented	SCO／Novell 1995 APA 排除资产清单仅将 UNIX 与 UnixWare 两枚商标列入交易资产。（ref2539 blk61，2026-12-28 实取）
+V72.2.6.4	corpus_gap	12689	CL-RM-503940	official_doc	primary	D1	w2g15-b061	supplemented	McKusick 自述曾几乎失去 BSD Daemon 形象，此后认真尽职保护。（ref12689 blk4，2026-12-28 实取）
+V72.2.6.4	corpus_gap	12689	CL-RM-503941	official_doc	primary	D1	w2g15-b061	supplemented	BSD Daemon 著作权归 McKusick，他人制作 T 恤须事先取得书面许可。（ref12689 blk1，2026-12-28 实取）
+V72.2.7.4	corpus_gap	1797	CL-RM-503942	academic_work	primary	D1	w2g15-b062	supplemented	Apple、NetApp、Isilon、Juniper、Sony 等公司取用 FreeBSD 全部或部分代码作为自有产品基础。（ref1797 blk8，2026-12-28 实取）
+V72.2.7.4	corpus_gap	52	CL-RM-503943	academic_work	primary	D1	w2g15-b062	supplemented	开源商业模式受商标保护，商标控制可强于版权。（ref52 blk637，2026-12-28 实取）
+V72.2.8.1	corpus_gap	4399	CL-RM-503944	academic_work	primary	D1	w2g15-b063	supplemented	只有完全符合并认证于单一 UNIX 规范的系统才有资格使用 UNIX 商标。（ref4399 blk0，2026-12-28 实取）
+V72.2.8.1	corpus_gap	836	CL-RM-503945	academic_work	primary	D1	w2g15-b063	supplemented	TCP/IP 可从 BSD 版 UNIX 的既有实现复制并改进。（ref836 blk290，2026-12-28 实取）
+V72.2.8.2	corpus_gap	52	CL-RM-503946	academic_work	primary	D1	w2g15-b064	supplemented	BSD 许可要求在分发中保留版权声明、条件列表与免责声明。（ref52 blk501，2026-12-28 实取）
+V72.2.8.2	corpus_gap	1578	CL-RM-503947	academic_work	primary	D1	w2g15-b064	supplemented	copyleft 要求加入或合并后的整体也自由且 copylefted。（ref1578 blk36，2026-12-28 实取）
+V72.2.8.3	corpus_gap	5444	CL-RM-503948	academic_work	primary	D1	w2g15-b065	supplemented	所有冠以 UNIX 之名的系统将由 X/Open 测试并授权，厂商同意遵守品牌计划。（ref5444 blk3，2026-12-28 实取）
+V72.2.8.3	corpus_gap	836	CL-RM-503949	academic_work	primary	D1	w2g15-b065	supplemented	开放系统在知识产权规则下难以同时维持协作与竞争，冲突需求不可调和。（ref836 blk286，2026-12-28 实取）
+V72.2.8.4	corpus_gap	52	CL-RM-503950	academic_work	primary	D1	w2g15-b066	supplemented	BSD 许可含明示条款限制被许可人使用商标与组织名称。（ref52 blk627，2026-12-28 实取）
+V72.2.8.4	corpus_gap	3859	CL-RM-503951	academic_work	primary	D1	w2g15-b066	supplemented	USL 诉 BSDI 起诉状以电话号码与广告材料中的 UNIX 商标使用为商标侵权对象。（ref3859 blk10，2026-12-28 实取）
+V72.2.8.5	corpus_gap	60	CL-RM-503952	academic_work	primary	D1	w2g15-b067	supplemented	FreeBSD 于 1994 年 12 月发布 2.0，随后发布 2.0.5。（ref60 blk122，2026-12-28 实取）
+V72.2.8.5	corpus_gap	1136	CL-RM-503953	academic_work	primary	D1	w2g15-b067	supplemented	Single UNIX Specification v2（UNIX 98）与 v3（UNIX 03）先后更新。（ref1136 blk6485，2026-12-28 实取）
+V72.3.1.1	corpus_gap	2539	CL-RM-504160	academic_work	primary	D1	w2g15-b068	supplemented	APA Recitals 把 Business 定义为 Unix 与 UnixWare 产品线、许可销售、支持及相关产品。（ref2539 blk7，2026-12-28 实取）
+V72.3.1.1	corpus_gap	4453	CL-RM-504161	academic_work	primary	D1	w2g15-b068	supplemented	SCO 起诉 Novell 诽谤所有权，起因是 Novell 称出售某些资产时保留了版权。（ref4453 blk6，2026-12-28 实取）
+V72.3.1.3	corpus_gap	5445	CL-RM-504162	academic_work	primary	D1	w2g15-b069	supplemented	UNIX 注册商标是 Novell 收购 USL 所受让的资产之一。（ref5445 blk0，2026-12-28 实取）
+V72.3.1.3	corpus_gap	4454	CL-RM-504163	academic_work	primary	D1	w2g15-b069	supplemented	APA 附表 1.1(a) 知识产权部分仅含 UNIX 与 UnixWare 商标；1.1(b) 排除版权与商标（除该两枚）。（ref4454 blk8，2026-12-28 实取）
+V72.3.1.4	corpus_gap	11907	CL-RM-504164	official_doc	primary	D1	w2g15-b070	supplemented	SCO 自 Novell 收购 UNIX System 源码技术业务与 UnixWare 2。（ref11907 blk4，2026-12-28 实取）
+V72.3.1.4	corpus_gap	5447	CL-RM-504165	academic_work	primary	D1	w2g15-b070	supplemented	SCO Group 于 2011 年 1 月把几乎全部软件业务售予 Xinuos。（ref5447 blk3，2026-12-28 实取）
+V72.3.1.5	corpus_gap	4453	CL-RM-504166	academic_work	primary	D1	w2g15-b071	supplemented	Novell 保留 SVRX 版税全部权利，尽管 SVRX 许可已转让。（ref4453 blk9，2026-12-28 实取）
+V72.3.1.5	corpus_gap	4454	CL-RM-504167	academic_work	primary	D1	w2g15-b071	supplemented	APA 经修订案 1 把 UNIX 与 UnixWare 版权排除在转让资产之外。（ref4454 blk15，2026-12-28 实取）
+V72.3.2.1	corpus_gap	11907	CL-RM-504168	official_doc	primary	D1	w2g15-b072	supplemented	SCO 交付 UnixWare 7 操作系统。（ref11907 blk5，2026-12-28 实取）
+V72.3.2.1	corpus_gap	5447	CL-RM-504169	academic_work	primary	D1	w2g15-b072	supplemented	二巡裁定审理 Xinuos 对 IBM 的版权主张。（ref5447 blk1，2026-12-28 实取）
+V72.3.2.2	corpus_gap	5447	CL-RM-504170	academic_work	primary	D1	w2g15-b073	supplemented	SCO Group 于 2011 年把几乎全部软件业务售予 Xinuos。（ref5447 blk3，2026-12-28 实取）
+V72.3.2.2	corpus_gap	5436	CL-RM-504171	academic_work	primary	D1	w2g15-b073	supplemented	SCO 在把 IP 售予 Xinuos 后改名 TSG Group。（ref5436 blk2，2026-12-28 实取）
+V72.3.2.3	corpus_gap	11907	CL-RM-504172	official_doc	primary	D1	w2g15-b074	supplemented	SCO 服务器软件所支撑的 Intel 平台解决方案市场达 40 亿美元。（ref11907 blk17，2026-12-28 实取）
+V72.3.2.3	corpus_gap	2649	CL-RM-504173	academic_work	primary	D1	w2g15-b074	supplemented	SCO 通过并购取得 UNIX 与 UnixWare 源码、软件与再许可协议。（ref2649 blk3，2026-12-28 实取）
+V72.3.2.4	corpus_gap	5447	CL-RM-504174	academic_work	primary	D1	w2g15-b075	supplemented	SCO Group 2007 年破产，2011 年 1 月把几乎全部软件业务售予 Xinuos。（ref5447 blk3，2026-12-28 实取）
+V72.3.2.4	corpus_gap	5436	CL-RM-504175	academic_work	primary	D1	w2g15-b075	supplemented	和解动议由 TSG Group 破产受托人提出。（ref5436 blk2，2026-12-28 实取）
+V72.3.3.1	corpus_gap	10681	CL-RM-504176	official_doc	primary	D1	w2g15-b076	supplemented	Open Group 商标清单含 UNIX 与 UNIXWARE。（ref10681 blk2，2026-12-28 实取）
+V72.3.3.1	corpus_gap	4454	CL-RM-504177	academic_work	primary	D1	w2g15-b076	supplemented	Novell 是 UNIX 与 UnixWare 版权的所有人。（ref4454 blk16，2026-12-28 实取）
+V72.3.3.2	corpus_gap	5444	CL-RM-504178	academic_work	primary	D1	w2g15-b077	supplemented	UNIX 是注册商标，由 X/Open Company Ltd. 独家许可。（ref5444 blk5，2026-12-28 实取）
+V72.3.3.2	corpus_gap	2539	CL-RM-504179	academic_work	primary	D1	w2g15-b077	supplemented	APA 第 1.6 条回授许可为免版税、永久、全球。（ref2539 blk11，2026-12-28 实取）
+V72.3.3.3	corpus_gap	4399	CL-RM-504180	academic_work	primary	D1	w2g15-b078	supplemented	只有完全符合并认证于单一 UNIX 规范的系统才有资格使用 UNIX 商标。（ref4399 blk0，2026-12-28 实取）
+V72.3.3.3	corpus_gap	5444	CL-RM-504181	academic_work	primary	D1	w2g15-b078	supplemented	厂商同意遵守品牌计划以使用 UNIX 商标。（ref5444 blk3，2026-12-28 实取）
+V72.3.3.4	corpus_gap	10681	CL-RM-504182	official_doc	primary	D1	w2g15-b079	supplemented	不得未经许可把 Open Group 商标用作公司名、产品名、服务名或域名。（ref10681 blk11，2026-12-28 实取）
+V72.3.3.4	corpus_gap	10681	CL-RM-504183	official_doc	primary	D1	w2g15-b079	supplemented	商标指引页把 UNIX-based、UNIX-like、PC-to-UNIX 列为错误写法。（ref10681 blk43，2026-12-28 实取）
+V72.3.3.5	corpus_gap	5444	CL-RM-504227	academic_work	primary	D1	w2g15-b080	supplemented	所有冠以 UNIX 之名的系统将由 X/Open 测试并授权。（ref5444 blk3，2026-12-28 实取）
+V72.3.3.5	corpus_gap	4454	CL-RM-504228	academic_work	primary	D1	w2g15-b080	supplemented	APA 经修订案 1 把 UNIX 与 UnixWare 版权排除在转让资产之外。（ref4454 blk15，2026-12-28 实取）
+V72.3.4.2	corpus_gap	2649	CL-RM-504229	academic_work	primary	D1	w2g15-b081	supplemented	SCO 要求 DC 提供合规认证。（ref2649 blk1，2026-12-28 实取）
+V72.3.4.2	corpus_gap	2649	CL-RM-504230	academic_work	primary	D1	w2g15-b081	supplemented	SCO 于 2003-12-18 要求 DC 依 §2.05 出具合规认证。（ref2649 blk6，2026-12-28 实取）
+V72.3.4.3	corpus_gap	5447	CL-RM-504231	academic_work	primary	D1	w2g15-b082	supplemented	SCO Group 2011 年 1 月把几乎全部软件业务售予 Xinuos。（ref5447 blk3，2026-12-28 实取）
+V72.3.4.3	corpus_gap	5447	CL-RM-504232	academic_work	primary	D1	w2g15-b082	supplemented	Xinuos 起诉 IBM 与 Red Hat 侵犯其软件代码版权。（ref5447 blk6，2026-12-28 实取）
+V72.3.4.4	corpus_gap	4454	CL-RM-504233	academic_work	primary	D1	w2g15-b083	supplemented	SCO 于 2007-09-14 申请 Chapter 11 破产。（ref4454 blk20，2026-12-28 实取）
+V72.3.4.4	corpus_gap	5447	CL-RM-504234	academic_work	primary	D1	w2g15-b083	supplemented	SCO Group 2007 年在特拉华州申请破产。（ref5447 blk3，2026-12-28 实取）
+V72.3.4.5	corpus_gap	5447	CL-RM-504235	academic_work	primary	D1	w2g15-b084	supplemented	SCO Group 于 2007 年在特拉华州申请破产。（ref5447 blk3，2026-12-28 实取）
+V72.3.4.5	corpus_gap	4454	CL-RM-504236	academic_work	primary	D1	w2g15-b084	supplemented	SCO 仅在 2003 年实现盈利。（ref4454 blk11，2026-12-28 实取）
+V72.3.5.1	corpus_gap	4454	CL-RM-504254	academic_work	primary	D1	w2g15-b085	supplemented	APA 经修订案 1 把 UNIX 与 UnixWare 版权排除在转让资产之外。（ref4454 blk15，2026-12-28 实取）
+V72.3.5.1	corpus_gap	4454	CL-RM-504255	academic_work	primary	D1	w2g15-b085	supplemented	十巡 2009 年部分推翻并发回重审，2010 年陪审团裁定 Novell 拥有版权，2011 年十巡维持。（ref4454 blk20，2026-12-28 实取）
+V72.3.5.2	corpus_gap	2652	CL-RM-504256	academic_work	primary	D1	w2g15-b086	supplemented	SCO 拒绝指明具体侵权源码，Red Hat 提起宣告性判决之诉。（ref2652 blk4，2026-12-28 实取）
+V72.3.5.2	corpus_gap	5447	CL-RM-504257	academic_work	primary	D1	w2g15-b086	supplemented	争点不在复制范围，而在 IBM 是否有权使用代码。（ref5447 blk12，2026-12-28 实取）
+V72.3.5.3	corpus_gap	5447	CL-RM-504258	academic_work	primary	D1	w2g15-b087	supplemented	2021 年提起的版权主张已过三年时效。（ref5447 blk9，2026-12-28 实取）
+V72.3.5.3	corpus_gap	5447	CL-RM-504259	academic_work	primary	D1	w2g15-b087	supplemented	版权诉讼须在请求发生起三年内提起（17 U.S.C. § 507(b)）。（ref5447 blk10，2026-12-28 实取）
+V72.3.5.4	corpus_gap	5447	CL-RM-504260	academic_work	primary	D1	w2g15-b088	supplemented	1998 年 IBM 与 Santa Cruz 开展 Project Monterey。（ref5447 blk1，2026-12-28 实取）
+V72.3.5.4	corpus_gap	2652	CL-RM-504261	academic_work	primary	D1	w2g15-b088	supplemented	SCO 起诉 IBM 称其将 UNIX 代码商业秘密贡献给 Linux。（ref2652 blk1，2026-12-28 实取）
+V72.3.5.5	corpus_gap	5436	CL-RM-504262	academic_work	primary	D1	w2g15-b089	supplemented	诉讼标的巨大，胜诉可能主张对 Linux 的部分所有权。（ref5436 blk1，2026-12-28 实取）
+V72.3.5.5	corpus_gap	5447	CL-RM-504263	academic_work	primary	D1	w2g15-b089	supplemented	二巡裁定审理 Xinuos 对 IBM 的版权主张。（ref5447 blk1，2026-12-28 实取）
+V72.3.6.1	corpus_gap	5447	CL-RM-504322	academic_work	primary	D1	w2g15-b090	supplemented	SCO Group 2011 年 1 月把几乎全部软件业务售予 Xinuos。（ref5447 blk3，2026-12-28 实取）
+V72.3.6.1	corpus_gap	11907	CL-RM-504323	official_doc	primary	D1	w2g15-b090	supplemented	SCO 交付 UnixWare 7 Release 7.1 及 Business／Data Center 版。（ref11907 blk15，2026-12-28 实取）
+V72.3.6.2	corpus_gap	10681	CL-RM-504324	official_doc	primary	D1	w2g15-b091	supplemented	Open Group 商标清单含 UNIX 与 UNIXWARE。（ref10681 blk2，2026-12-28 实取）
+V72.3.6.2	corpus_gap	5447	CL-RM-504325	academic_work	primary	D1	w2g15-b091	supplemented	SCO Group 2011 年把几乎全部软件业务售予 Xinuos。（ref5447 blk3，2026-12-28 实取）
+V72.3.6.3	corpus_gap	11907	CL-RM-504326	official_doc	primary	D1	w2g15-b092	supplemented	SCO 交付 UnixWare 7 Release 7.1 及 Business／Data Center 版。（ref11907 blk15，2026-12-28 实取）
+V72.3.6.3	corpus_gap	5447	CL-RM-504327	academic_work	primary	D1	w2g15-b092	supplemented	SCO Group 2011 年把几乎全部软件业务售予 Xinuos。（ref5447 blk3，2026-12-28 实取）
+V72.3.6.4	corpus_gap	5447	CL-RM-504328	academic_work	primary	D1	w2g15-b093	supplemented	二巡裁定维持地区法院判决，Xinuos 其余主张无实据。（ref5447 blk16，2026-12-28 实取）
+V72.3.6.4	corpus_gap	5447	CL-RM-504329	academic_work	primary	D1	w2g15-b093	supplemented	Xinuos 上诉对象是地区法院对版权主张的即决判决。（ref5447 blk1，2026-12-28 实取）
+V72.3.6.5	corpus_gap	11907	CL-RM-504330	official_doc	primary	D1	w2g15-b094	supplemented	SCO 服务器软件所支撑的 Intel 平台解决方案市场达 40 亿美元。（ref11907 blk17，2026-12-28 实取）
+V72.3.6.5	corpus_gap	5436	CL-RM-504331	academic_work	primary	D1	w2g15-b094	supplemented	和解动议由 TSG Group 破产受托人提出。（ref5436 blk2，2026-12-28 实取）
+V72.4.1.1	corpus_gap	2434	CL-RM-504390	academic_work	primary	D1	w2g15-b095	supplemented	联邦巡回法院认定艺术许可条款为可执行的版权条件。（ref2434 blk0，2026-12-28 实取）
+V72.4.1.1	corpus_gap	3856	CL-RM-504391	academic_work	primary	D1	w2g15-b095	supplemented	法庭之友意见书称初审定性错误，将打乱版权人执行公共许可的期待。（ref3856 blk0，2026-12-28 实取）
+V72.4.1.2	corpus_gap	2434	CL-RM-504392	academic_work	primary	D1	w2g15-b096	supplemented	初审以违约诉因定性拒绝临时禁令。（ref2434 blk0，2026-12-28 实取）
+V72.4.1.2	corpus_gap	52	CL-RM-504393	academic_work	primary	D1	w2g15-b096	supplemented	2007 年裁定把开源许可违规定性为合同而非版权。（ref52 blk896，2026-12-28 实取）
+V72.4.1.3	corpus_gap	2434	CL-RM-504394	academic_work	primary	D1	w2g15-b097	supplemented	许可要求保留许可与署名信息，使下游知悉来源与许可范围。（ref2434 blk0，2026-12-28 实取）
+V72.4.1.3	corpus_gap	52	CL-RM-504395	academic_work	primary	D1	w2g15-b097	supplemented	开源许可通知义务包括在分发物上放置版权声明。（ref52 blk501，2026-12-28 实取）
+V72.4.1.4	corpus_gap	2434	CL-RM-504396	academic_work	primary	D1	w2g15-b098	supplemented	版权人以开放代码换取协作工作，条件旨在保护下游与保持可获取。（ref2434 blk0，2026-12-28 实取）
+V72.4.1.4	corpus_gap	52	CL-RM-504397	academic_work	primary	D1	w2g15-b098	supplemented	合同须具备要约、承诺与对价，GPL 包含要约。（ref52 blk904，2026-12-28 实取）
+V72.4.1.5	corpus_gap	2434	CL-RM-504398	academic_work	primary	D1	w2g15-b099	supplemented	本案因含专利无效声明而进入联邦巡回上诉法院管辖。（ref2434 blk0，2026-12-28 实取）
+V72.4.1.5	corpus_gap	52	CL-RM-504399	academic_work	primary	D1	w2g15-b099	supplemented	案件结果暗示 GPL 可执行，但不等于法院明确认定。（ref52 blk890，2026-12-28 实取）
+V72.4.2.1	corpus_gap	3853	CL-RM-504408	academic_work	primary	D1	w2g15-b100	supplemented	原告同时提出违约与版权侵权两项请求。（ref3853 blk0，2026-12-28 实取）
+V72.4.2.1	corpus_gap	3852	CL-RM-504409	academic_work	primary	D1	w2g15-b100	supplemented	两项请求源于同一开源协议违反行为。（ref3852 blk0，2026-12-28 实取）
+V72.4.2.2	corpus_gap	3852	CL-RM-504410	academic_work	primary	D1	w2g15-b101	supplemented	原告请求多种损害赔偿与律师费。（ref3852 blk0，2026-12-28 实取）
+V72.4.2.2	corpus_gap	2425	CL-RM-504411	academic_work	primary	D1	w2g15-b101	supplemented	Hancom 动议限定违约请求下的金钱救济范围。（ref2425 blk0，2026-12-28 实取）
+V72.4.2.3	corpus_gap	3852	CL-RM-504412	academic_work	primary	D1	w2g15-b102	supplemented	Ghostscript 采用商业许可与开源许可双轨模式。（ref3852 blk0，2026-12-28 实取）
+V72.4.2.3	corpus_gap	2434	CL-RM-504413	academic_work	primary	D1	w2g15-b102	supplemented	版权人以开放代码换取协作工作。（ref2434 blk0，2026-12-28 实取）
+V72.4.2.4	corpus_gap	3852	CL-RM-504414	academic_work	primary	D1	w2g15-b103	supplemented	商业许可价值可作赔偿估算依据，条款不可施加。（ref3852 blk0，2026-12-28 实取）
+V72.4.2.4	corpus_gap	2425	CL-RM-504415	academic_work	primary	D1	w2g15-b103	supplemented	GPL 是非金钱合同，不可用商业许可替代。（ref2425 blk0，2026-12-28 实取）
+V72.4.2.5	corpus_gap	3852	CL-RM-504416	academic_work	primary	D1	w2g15-b104	supplemented	GPL 第 6 条要求分发或要约提供源码。（ref3852 blk0，2026-12-28 实取）
+V72.4.2.5	corpus_gap	2425	CL-RM-504417	academic_work	primary	D1	w2g15-b104	supplemented	Hancom 主张合同自动终止。（ref2425 blk0，2026-12-28 实取）
+V72.4.3.2	corpus_gap	2434	CL-RM-504449	academic_work	primary	D1	w2g15-b105	supplemented	初审认为条件不限制许可范围，违反仅构成违约。（ref2434 blk0，2026-12-28 实取）
+V72.4.3.2	corpus_gap	52	CL-RM-504450	academic_work	primary	D1	w2g15-b105	supplemented	2007 年裁定把开源许可违规定性为合同而非版权。（ref52 blk896，2026-12-28 实取）
+V72.4.3.3	corpus_gap	2434	CL-RM-504451	academic_work	primary	D1	w2g15-b106	supplemented	条款既为承诺又为条件则适用版权法，仅承诺则适用合同法。（ref2434 blk0，2026-12-28 实取）
+V72.4.3.3	corpus_gap	3856	CL-RM-504452	academic_work	primary	D1	w2g15-b106	supplemented	初审定性错误。（ref3856 blk0，2026-12-28 实取）
+V72.4.3.4	corpus_gap	2434	CL-RM-504453	academic_work	primary	D1	w2g15-b107	supplemented	本案因含专利无效声明而进入联邦巡回上诉法院管辖。（ref2434 blk0，2026-12-28 实取）
+V72.4.3.4	corpus_gap	52	CL-RM-504454	academic_work	primary	D1	w2g15-b107	supplemented	Jacobsen 因专利索赔提起宣告性救济之诉。（ref52 blk894，2026-12-28 实取）
+V72.4.4.1	corpus_gap	2434	CL-RM-504455	academic_work	primary	D1	w2g15-b108	supplemented	争点在于条款是条件还是承诺。（ref2434 blk0，2026-12-28 实取）
+V72.4.4.1	corpus_gap	52	CL-RM-504456	academic_work	primary	D1	w2g15-b108	supplemented	案件结果暗示 GPL 可执行，但不等于法院明确认定。（ref52 blk890，2026-12-28 实取）
+V72.4.4.2	corpus_gap	2434	CL-RM-504457	academic_work	primary	D1	w2g15-b109	supplemented	认定版权条件后发回按禁令标准重审。（ref2434 blk0，2026-12-28 实取）
+V72.4.4.2	corpus_gap	3856	CL-RM-504458	academic_work	primary	D1	w2g15-b109	supplemented	公共许可体系依赖版权救济。（ref3856 blk0，2026-12-28 实取）
+V72.4.4.3	corpus_gap	3853	CL-RM-504476	academic_work	primary	D1	w2g15-b110	supplemented	原告请求永久禁令并向下游提供源码。（ref3853 blk0，2026-12-28 实取）
+V72.4.4.3	corpus_gap	2434	CL-RM-504477	academic_work	primary	D1	w2g15-b110	supplemented	Jacobsen 提起版权侵权之诉并申请临时禁令。（ref2434 blk0，2026-12-28 实取）
+V72.4.4.4	corpus_gap	2434	CL-RM-504478	academic_work	primary	D1	w2g15-b111	supplemented	初审未就胜诉可能性作事实认定。（ref2434 blk0，2026-12-28 实取）
+V72.4.4.4	corpus_gap	52	CL-RM-504479	academic_work	primary	D1	w2g15-b111	supplemented	案件结果暗示 GPL 可执行，但不等于法院明确认定。（ref52 blk890，2026-12-28 实取）
+V72.4.4.5	corpus_gap	2434	CL-RM-504480	academic_work	primary	D1	w2g15-b112	supplemented	许可条件保护下游用户、保持代码可获取。（ref2434 blk0，2026-12-28 实取）
+V72.4.4.5	corpus_gap	3856	CL-RM-504481	academic_work	primary	D1	w2g15-b112	supplemented	公共许可体系依赖版权救济。（ref3856 blk0，2026-12-28 实取）
+V72.4.5.1	corpus_gap	3853	CL-RM-504482	academic_work	primary	D1	w2g15-b113	supplemented	Ghostscript 采用商业许可与 GPL 双轨模式。（ref3853 blk0，2026-12-28 实取）
+V72.4.5.1	corpus_gap	3852	CL-RM-504483	academic_work	primary	D1	w2g15-b113	supplemented	Hancom 网站声明依 GPL 许可使用 Ghostscript。（ref3852 blk0，2026-12-28 实取）
+V72.4.5.2	corpus_gap	2425	CL-RM-504484	academic_work	primary	D1	w2g15-b114	supplemented	Hancom 动议限定违约请求下的金钱救济范围。（ref2425 blk0，2026-12-28 实取）
+V72.4.5.2	corpus_gap	3852	CL-RM-504485	academic_work	primary	D1	w2g15-b114	supplemented	商业许可价值可作赔偿依据，条款不可施加。（ref3852 blk0，2026-12-28 实取）
+V72.4.5.3	corpus_gap	3852	CL-RM-504531	academic_work	primary	D1	w2g15-b115	supplemented	商业许可价值可作赔偿依据，条款不可施加。（ref3852 blk0，2026-12-28 实取）
+V72.4.5.3	corpus_gap	2425	CL-RM-504532	academic_work	primary	D1	w2g15-b115	supplemented	GPL 是非金钱合同，不可用商业许可替代。（ref2425 blk0，2026-12-28 实取）
+V72.4.5.4	corpus_gap	3852	CL-RM-504533	academic_work	primary	D1	w2g15-b116	supplemented	GPL 第 6 条要求分发或要约提供源码。（ref3852 blk0，2026-12-28 实取）
+V72.4.5.4	corpus_gap	2425	CL-RM-504534	academic_work	primary	D1	w2g15-b116	supplemented	Hancom 在使用期间从未分发源码。（ref2425 blk0，2026-12-28 实取）
+V72.4.5.5	corpus_gap	2425	CL-RM-504535	academic_work	primary	D1	w2g15-b117	supplemented	Hancom 仅为动议目的假定违约成立。（ref2425 blk0，2026-12-28 实取）
+V72.4.5.5	corpus_gap	3852	CL-RM-504536	academic_work	primary	D1	w2g15-b117	supplemented	法院引导双方进入和解会议。（ref3852 blk0，2026-12-28 实取）
+V72.4.6.2	corpus_gap	2625	CL-RM-504537	academic_work	primary	D1	w2g15-b118	supplemented	SFLC 代表 BusyBox 开发者起诉 Verizon 并达成撤诉协议。（ref2625 blk0，2026-12-28 实取）
+V72.4.6.2	corpus_gap	3858	CL-RM-504538	academic_work	primary	D1	w2g15-b118	supplemented	SFC 与 Erik Andersen 为 14 被告案原告。（ref3858 blk3，2026-12-28 实取）
+V72.4.6.3	corpus_gap	2625	CL-RM-504539	academic_work	primary	D1	w2g15-b119	supplemented	Actiontec 以合规承诺换取撤诉。（ref2625 blk0，2026-12-28 实取）
+V72.4.6.3	corpus_gap	3858	CL-RM-504540	academic_work	primary	D1	w2g15-b119	supplemented	其余 13 家全部庭外和解。（ref3858 blk7，2026-12-28 实取）
+V72.4.6.4	corpus_gap	4449	CL-RM-504562	academic_work	primary	D1	w2g15-b120	supplemented	SFLC 先联系推动合规，失败后起诉。（ref4449 blk6，2026-12-28 实取）
+V72.4.6.4	corpus_gap	4451	CL-RM-504563	academic_work	primary	D1	w2g15-b120	supplemented	SFLC 称遗憾起诉，但高兴被告将合规。（ref4451 blk10，2026-12-28 实取）
+V72.4.6.5	corpus_gap	2625	CL-RM-504564	academic_work	primary	D1	w2g15-b121	supplemented	GPL 要求再分发者确保每位下游受者取得源码。（ref2625 blk0，2026-12-28 实取）
+V72.4.6.5	corpus_gap	4449	CL-RM-504565	academic_work	primary	D1	w2g15-b121	supplemented	和解条款要求发布源码并通知既往接收者。（ref4449 blk9，2026-12-28 实取）
+V72.4.7.1	corpus_gap	4450	CL-RM-504566	academic_work	primary	D1	w2g15-b122	supplemented	SFLC 提起美国首例 GPL 侵权之诉（07-CV-8205）。（ref4450 blk6，2026-12-28 实取）
+V72.4.7.1	corpus_gap	4450	CL-RM-504567	academic_work	primary	D1	w2g15-b122	supplemented	Monsoon 未按 GPL 提供源代码。（ref4450 blk8，2026-12-28 实取）
+V72.4.7.2	corpus_gap	2625	CL-RM-504568	academic_work	primary	D1	w2g15-b123	supplemented	GPL 要求再分发者确保每位下游受者取得源码。（ref2625 blk0，2026-12-28 实取）
+V72.4.7.2	corpus_gap	4449	CL-RM-504569	academic_work	primary	D1	w2g15-b123	supplemented	被告未向下游接收者提供源码。（ref4449 blk6，2026-12-28 实取）
+V72.4.7.3	corpus_gap	4451	CL-RM-504570	academic_work	primary	D1	w2g15-b124	supplemented	停止分发直至源码发布并经验证。（ref4451 blk9，2026-12-28 实取）
+V72.4.7.3	corpus_gap	4449	CL-RM-504571	academic_work	primary	D1	w2g15-b124	supplemented	起诉状请求禁令、损害赔偿与诉讼费用。（ref4449 blk6，2026-12-28 实取）
+V72.4.7.4	corpus_gap	4449	CL-RM-504720	academic_work	primary	D1	w2g15-b125	supplemented	High-Gain Antennas 案在 S.D.N.Y. 登记案号 1:07-cv-10456。（ref4449 blk4，2026-12-28 实取）
+V72.4.7.4	corpus_gap	4451	CL-RM-504721	academic_work	primary	D1	w2g15-b125	supplemented	Xterasys 案在 S.D.N.Y. 登记案号 1:07-cv-10455。（ref4451 blk4，2026-12-28 实取）
+V72.4.7.5	corpus_gap	4449	CL-RM-504722	academic_work	primary	D1	w2g15-b125	supplemented	High-Gain Antennas 和解含合规官、发布源码、通知接收者与未披露金额。（ref4449 blk9，2026-12-28 实取）
+V72.4.7.5	corpus_gap	2625	CL-RM-504723	academic_work	primary	D1	w2g15-b125	supplemented	Actiontec 任命合规官、发布源码、通知既往接收者。（ref2625 blk0，2026-12-28 实取）
+V72.4.8.1	corpus_gap	2625	CL-RM-504724	academic_work	primary	D1	w2g15-b125	supplemented	善意讨论促成撤诉。（ref2625 blk0，2026-12-28 实取）
+V72.4.8.1	corpus_gap	3858	CL-RM-504725	academic_work	primary	D1	w2g15-b125	supplemented	各被告此前被私下联系但未合规。（ref3858 blk5，2026-12-28 实取）
+V72.4.8.2	corpus_gap	12716	CL-RM-504726	official_doc	primary	D1	w2g15-b125	supplemented	FSF 与 Conservancy 共同领导 GPL 合规工作。（ref12716 blk1，2026-12-28 实取）
+V72.4.8.2	corpus_gap	12716	CL-RM-504727	official_doc	primary	D1	w2g15-b125	supplemented	法律行动是最后手段。（ref12716 blk6，2026-12-28 实取）
+V72.4.8.3	corpus_gap	4449	CL-RM-504728	academic_work	primary	D1	w2g15-b125	supplemented	被告 CEO 称这是一次关于 GPL 的教育。（ref4449 blk10，2026-12-28 实取）
+V72.4.8.3	corpus_gap	3858	CL-RM-504729	academic_work	primary	D1	w2g15-b125	supplemented	Westinghouse 缺席判决三倍赔偿 9 万美元并永久禁令。（ref3858 blk7，2026-12-28 实取）
+V72.4.8.4	corpus_gap	2625	CL-RM-504756	academic_work	primary	D1	w2g15-b126	supplemented	GPL 要求再分发者确保下游接收者取得源码。（ref2625 blk0，2026-12-28 实取）
+V72.4.8.4	corpus_gap	2590	CL-RM-504757	academic_work	primary	D1	w2g15-b126	supplemented	Welte 称庭上应诉可能值得。（ref2590 blk0，2026-12-28 实取）
+V72.4.9.1	corpus_gap	2402	CL-RM-504758	academic_work	primary	D1	w2g15-b126	supplemented	一审驳回起诉。（ref2402 blk0，2026-12-28 实取）
+V72.4.9.1	corpus_gap	2584	CL-RM-504759	academic_work	primary	D1	w2g15-b126	supplemented	二审驳回上诉。（ref2584 blk0，2026-12-28 实取）
+V72.4.9.2	corpus_gap	4448	CL-RM-504760	academic_work	primary	D1	w2g15-b126	supplemented	Welte 是 netfilter/iptables 核心成员。（ref4448 blk6，2026-12-28 实取）
+V72.4.9.2	corpus_gap	2590	CL-RM-504761	academic_work	primary	D1	w2g15-b126	supplemented	法院认为 McHardy 仅编辑作者。（ref2590 blk0，2026-12-28 实取）
+V72.4.9.3	corpus_gap	2429	CL-RM-504762	academic_work	primary	D1	w2g15-b126	supplemented	VirtualApp 两次变更许可后删除 GPLv3。（ref2429 blk1，2026-12-28 实取）
+V72.4.9.3	corpus_gap	3865	CL-RM-504763	academic_work	primary	D1	w2g15-b126	supplemented	法院认定删除 GPL V3 无回溯力。（ref3865 blk0，2026-12-28 实取）
+V72.4.9.4	corpus_gap	2429	CL-RM-504764	academic_work	primary	D1	w2g15-b126	supplemented	域外参照 Jacobsen 案与 Welte 案。（ref2429 blk2，2026-12-28 实取）
+V72.4.9.4	corpus_gap	4448	CL-RM-504765	academic_work	primary	D1	w2g15-b126	supplemented	Sitecom 案确认 GPL 有效合同与侵权认定。（ref4448 blk18，2026-12-28 实取）
+V72.4.10.1	corpus_gap	3852	CL-RM-504786	academic_work	primary	D1	w2g15-b127	supplemented	GPL 第 6 条要求提供全部源码副本。（ref3852 blk0，2026-12-28 实取）
+V72.4.10.1	corpus_gap	4448	CL-RM-504787	academic_work	primary	D1	w2g15-b127	supplemented	GPL 第 3 条要求附源码或书面要约。（ref4448 blk8，2026-12-28 实取）
+V72.4.10.2	corpus_gap	4448	CL-RM-504788	academic_work	primary	D1	w2g15-b127	supplemented	Sitecom 网站提供 WL-122 固件下载。（ref4448 blk6，2026-12-28 实取）
+V72.4.10.2	corpus_gap	4451	CL-RM-504789	academic_work	primary	D1	w2g15-b127	supplemented	Xterasys 在 WR-254 固件中分发 BusyBox。（ref4451 blk6，2026-12-28 实取）
+V72.4.10.3	corpus_gap	3865	CL-RM-504790	academic_work	primary	D1	w2g15-b127	supplemented	首次提交 507 个文件、31097 行。（ref3865 blk0，2026-12-28 实取）
+V72.4.10.3	corpus_gap	3865	CL-RM-504791	academic_work	primary	D1	w2g15-b127	supplemented	贡献者提交次数与行数记录。（ref3865 blk0，2026-12-28 实取）
+V72.4.10.4	corpus_gap	3865	CL-RM-504792	academic_work	primary	D1	w2g15-b127	supplemented	GitHub 记录许可文本加入与更换日期。（ref3865 blk0，2026-12-28 实取）
+V72.4.10.4	corpus_gap	2429	CL-RM-504793	academic_work	primary	D1	w2g15-b127	supplemented	VirtualApp 2017-10-29 删除 GPLv3 协议。（ref2429 blk1，2026-12-28 实取）
+V72.4.9.5	corpus_gap	2648	CL-RM-504784	academic_work	primary	D1	w2g15-b127	supplemented	SFLC 官网新闻确认案号与承办法官。（ref2648 blk0，2026-12-28 实取）
+V72.4.9.5	corpus_gap	2590	CL-RM-504785	academic_work	primary	D1	w2g15-b127	supplemented	Welte 认为个人开发者应有执行许可的权利。（ref2590 blk0，2026-12-28 实取）
+V72.4.10.5	corpus_gap	2434	CL-RM-504814	academic_work	primary	D1	w2g15-b128	supplemented	违约不产生不可弥补损害推定，驳回临时禁令。（ref2434 blk0，2026-12-28 实取）
+V72.4.10.5	corpus_gap	3865	CL-RM-504815	academic_work	primary	D1	w2g15-b128	supplemented	玩友公司主张代码源自 VirtualXposed 但未提交证据。（ref3865 blk0，2026-12-28 实取）
+V72.4.11.1	corpus_gap	3857	CL-RM-504816	academic_work	primary	D1	w2g15-b128	supplemented	上诉法院确认 Novell 拥有版权并保留许可权利。（ref3857 blk0，2026-12-28 实取）
+V72.4.11.1	corpus_gap	4453	CL-RM-504817	academic_work	primary	D1	w2g15-b128	supplemented	APA 排除条款排除全部版权与商标。（ref4453 blk9，2026-12-28 实取）
+V72.4.11.2	corpus_gap	4448	CL-RM-504818	academic_work	primary	D1	w2g15-b128	supplemented	GPL 第 1 条要求标注版权声明。（ref4448 blk8，2026-12-28 实取）
+V72.4.11.2	corpus_gap	3865	CL-RM-504819	academic_work	primary	D1	w2g15-b128	supplemented	GPL V3 第 7 条允许要求标示修改。（ref3865 blk0，2026-12-28 实取）
+V72.4.11.3	corpus_gap	2434	CL-RM-504820	academic_work	primary	D1	w2g15-b128	supplemented	地区法院认定只构成违约。（ref2434 blk0，2026-12-28 实取）
+V72.4.11.3	corpus_gap	2434	CL-RM-504821	academic_work	primary	D1	w2g15-b128	supplemented	上诉法院认定许可条款为版权条件。（ref2434 blk0，2026-12-28 实取）
+V72.4.11.4	corpus_gap	3857	CL-RM-504822	academic_work	primary	D1	w2g15-b128	supplemented	争议焦点为版权归属与许可权利。（ref3857 blk0，2026-12-28 实取）
+V72.4.11.4	corpus_gap	3865	CL-RM-504823	academic_work	primary	D1	w2g15-b128	supplemented	违约救济与侵权救济竞合，由当事人选择。（ref3865 blk0，2026-12-28 实取）
+V72.5.1.1	corpus_gap	52	CL-RM-504882	academic_work	primary	D1	w2g15-b129	supplemented	专利为非授权性权利（nonenabling rights）。（ref52 blk535，2026-12-28 实取）
+V72.5.1.1	corpus_gap	2438	CL-RM-504883	academic_work	primary	D1	w2g15-b129	supplemented	§102(b) 排除思想与程序方法。（ref2438 blk0，2026-12-28 实取）
+V72.5.1.2	corpus_gap	1578	CL-RM-504884	academic_work	primary	D1	w2g15-b129	supplemented	宪法以有限时间授予排他权以促进进步。（ref1578 blk122，2026-12-28 实取）
+V72.5.1.2	corpus_gap	52	CL-RM-504885	academic_work	primary	D1	w2g15-b129	supplemented	现有技术使发明显而易见则专利无效。（ref52 blk561，2026-12-28 实取）
+V72.5.1.3	corpus_gap	52	CL-RM-504886	academic_work	primary	D1	w2g15-b129	supplemented	专利只赋予排除权，不赋予实施权。（ref52 blk535，2026-12-28 实取）
+V72.5.1.3	corpus_gap	52	CL-RM-504887	academic_work	primary	D1	w2g15-b129	supplemented	独立发明不是专利侵权抗辩。（ref52 blk535，2026-12-28 实取）
+V72.5.1.4	corpus_gap	2593	CL-RM-504888	academic_work	primary	D1	w2g15-b129	supplemented	§101 规定可专利客体。（ref2593 blk0，2026-12-28 实取）
+V72.5.1.4	corpus_gap	2438	CL-RM-504889	academic_work	primary	D1	w2g15-b129	supplemented	§102(a) 原创作品要件。（ref2438 blk0，2026-12-28 实取）
+V72.5.1.5	corpus_gap	52	CL-RM-504890	academic_work	primary	D1	w2g15-b129	supplemented	开源许可直接由作者授予全体被许可人。（ref52 blk593，2026-12-28 实取）
+V72.5.1.5	corpus_gap	4378	CL-RM-504891	academic_work	primary	D1	w2g15-b129	supplemented	Apache 2.0 版权许可范围。（ref4378 blk0，2026-12-28 实取）
+V72.5.2.2	corpus_gap	52	CL-RM-504901	academic_work	primary	D1	w2g15-b130	supplemented	防御性专利组合用于反诉。（ref52 blk539，2026-12-28 实取）
+V72.5.2.2	corpus_gap	52	CL-RM-504902	academic_work	primary	D1	w2g15-b130	supplemented	OIN 是保卫开源的专利组合倡议之一。（ref52 blk565，2026-12-28 实取）
+V72.5.2.4	corpus_gap	52	CL-RM-504903	academic_work	primary	D1	w2g15-b130	supplemented	troll 公司以专利进攻为主。（ref52 blk545，2026-12-28 实取）
+V72.5.2.4	corpus_gap	52	CL-RM-504904	academic_work	primary	D1	w2g15-b130	supplemented	投资基金专注专利诉讼。（ref52 blk545，2026-12-28 实取）
+V72.5.3.1	corpus_gap	4378	CL-RM-504905	academic_work	primary	D1	w2g15-b130	supplemented	Apache 2.0 专利许可的全球免费不可撤销。（ref4378 blk0，2026-12-28 实取）
+V72.5.3.1	corpus_gap	4378	CL-RM-504906	academic_work	primary	D1	w2g15-b130	supplemented	专利许可限于必然侵犯的权利要求。（ref4378 blk0，2026-12-28 实取）
+V72.5.3.2	corpus_gap	4378	CL-RM-504907	academic_work	primary	D1	w2g15-b130	supplemented	Apache 2.0 版权许可。（ref4378 blk0，2026-12-28 实取）
+V72.5.3.2	corpus_gap	4378	CL-RM-504908	academic_work	primary	D1	w2g15-b130	supplemented	双轨授权结构对称。（ref4378 blk0，2026-12-28 实取）
+V72.5.3.3	corpus_gap	4378	CL-RM-504909	academic_work	primary	D1	w2g15-b130	supplemented	起诉即终止专利许可。（ref4378 blk0，2026-12-28 实取）
+V72.5.3.3	corpus_gap	4378	CL-RM-504910	academic_work	primary	D1	w2g15-b130	supplemented	反诉也属触发事由。（ref4378 blk0，2026-12-28 实取）
+V72.5.3.4	corpus_gap	52	CL-RM-504921	academic_work	primary	D1	w2g15-b131	supplemented	专利和平条款的定义。（ref52 blk1377，2026-12-28 实取）
+V72.5.3.4	corpus_gap	52	CL-RM-504922	academic_work	primary	D1	w2g15-b131	supplemented	起诉即终止并不罕见。（ref52 blk599，2026-12-28 实取）
+V72.5.4.1	corpus_gap	4378	CL-RM-504923	academic_work	primary	D1	w2g15-b131	supplemented	终止条款的触发要件。（ref4378 blk0，2026-12-28 实取）
+V72.5.4.1	corpus_gap	4378	CL-RM-504924	academic_work	primary	D1	w2g15-b131	supplemented	直接与帮助性侵权均属触发事由。（ref4378 blk0，2026-12-28 实取）
+V72.5.4.3	corpus_gap	1578	CL-RM-504925	academic_work	primary	D1	w2g15-b131	supplemented	专利期限 20 年。（ref1578 blk156，2026-12-28 实取）
+V72.5.4.3	corpus_gap	1578	CL-RM-504926	academic_work	primary	D1	w2g15-b131	supplemented	软件专利可封锁二十年。（ref1578 blk49，2026-12-28 实取）
+V72.5.4.4	corpus_gap	4378	CL-RM-504927	academic_work	primary	D1	w2g15-b131	supplemented	反诉列入触发事由。（ref4378 blk0，2026-12-28 实取）
+V72.5.4.4	corpus_gap	52	CL-RM-504928	academic_work	primary	D1	w2g15-b131	supplemented	MPL 8.2 的触发条款。（ref52 blk599，2026-12-28 实取）
+V72.5.4.5	corpus_gap	4378	CL-RM-504929	academic_work	primary	D1	w2g15-b131	supplemented	许可限于必然侵犯的权利要求。（ref4378 blk0，2026-12-28 实取）
+V72.5.4.5	corpus_gap	52	CL-RM-504930	academic_work	primary	D1	w2g15-b131	supplemented	CDDL 的必然侵犯限定。（ref52 blk593，2026-12-28 实取）
+V72.5.5.2	corpus_gap	12726	CL-RM-504960	academic_work	primary	D1	w2g15-b132	supplemented	§1201(a)(1)(A) 禁止规避访问控制。（ref12726 blk1，2026-12-28 实取）
+V72.5.5.2	corpus_gap	12726	CL-RM-504961	academic_work	primary	D1	w2g15-b132	supplemented	§1201(a)(2) 禁止交易访问规避工具。（ref12726 blk4，2026-12-28 实取）
+V72.5.5.3	corpus_gap	12726	CL-RM-504962	academic_work	primary	D1	w2g15-b132	supplemented	三年一核的程序。（ref12726 blk1，2026-12-28 实取）
+V72.5.5.3	corpus_gap	12726	CL-RM-504963	academic_work	primary	D1	w2g15-b132	supplemented	例外类别与 3 年期。（ref12726 blk3，2026-12-28 实取）
+V72.5.5.4	corpus_gap	12726	CL-RM-504964	academic_work	primary	D1	w2g15-b132	supplemented	版权局建议、馆长判定。（ref12726 blk1，2026-12-28 实取）
+V72.5.5.4	corpus_gap	12726	CL-RM-504965	academic_work	primary	D1	w2g15-b132	supplemented	核定须审查五类因素。（ref12726 blk2，2026-12-28 实取）
+V72.5.5.5	corpus_gap	12726	CL-RM-504966	academic_work	primary	D1	w2g15-b132	supplemented	例外只免除使用者责任。（ref12726 blk1，2026-12-28 实取）
+V72.5.5.5	corpus_gap	12726	CL-RM-504967	academic_work	primary	D1	w2g15-b132	supplemented	例外不得作为其他诉讼抗辩。（ref12726 blk3，2026-12-28 实取）
+V72.5.6.1	corpus_gap	12726	CL-RM-504968	academic_work	primary	D1	w2g15-b132	supplemented	例外以类别清单列举。（ref12726 blk3，2026-12-28 实取）
+V72.5.6.1	corpus_gap	12726	CL-RM-504969	academic_work	primary	D1	w2g15-b132	supplemented	类别划定须审查因素。（ref12726 blk2，2026-12-28 实取）
+V72.5.6.2	corpus_gap	12726	CL-RM-505038	academic_work	primary	D1	w2g15-b133	supplemented	例外续期以三年为周期。（ref12726 blk1，2026-12-28 实取）
+V72.5.6.2	corpus_gap	12726	CL-RM-505039	academic_work	primary	D1	w2g15-b133	supplemented	续期只对随后的 3 年期有效。（ref12726 blk3，2026-12-28 实取）
+V72.5.6.3	corpus_gap	12726	CL-RM-505040	academic_work	primary	D1	w2g15-b133	supplemented	不利影响门槛。（ref12726 blk1，2026-12-28 实取）
+V72.5.6.3	corpus_gap	12726	CL-RM-505041	academic_work	primary	D1	w2g15-b133	supplemented	核定审查因素。（ref12726 blk2，2026-12-28 实取）
+V72.5.6.4	corpus_gap	12726	CL-RM-505042	academic_work	primary	D1	w2g15-b133	supplemented	商务部意见进入例外评估。（ref12726 blk1，2026-12-28 实取）
+V72.5.6.4	corpus_gap	12726	CL-RM-505043	academic_work	primary	D1	w2g15-b133	supplemented	市场影响因素。（ref12726 blk2，2026-12-28 实取）
+V72.5.7.2	corpus_gap	12726	CL-RM-505044	academic_work	primary	D1	w2g15-b133	supplemented	规避禁令。（ref12726 blk1，2026-12-28 实取）
+V72.5.7.2	corpus_gap	12726	CL-RM-505045	academic_work	primary	D1	w2g15-b133	supplemented	交易禁令。（ref12726 blk4，2026-12-28 实取）
+V72.5.7.3	corpus_gap	12726	CL-RM-505046	academic_work	primary	D1	w2g15-b133	supplemented	营销规避工具列入禁令。（ref12726 blk4，2026-12-28 实取）
+V72.5.7.3	corpus_gap	12726	CL-RM-505047	academic_work	primary	D1	w2g15-b133	supplemented	用途标准。（ref12726 blk4，2026-12-28 实取）
+V72.5.7.4	corpus_gap	12726	CL-RM-505049	academic_work	primary	D1	w2g15-b134	supplemented	豁免以三年为周期。（ref12726 blk1，2026-12-28 实取）
+V72.5.7.4	corpus_gap	12726	CL-RM-505050	academic_work	primary	D1	w2g15-b134	supplemented	豁免只对随后的 3 年期有效。（ref12726 blk3，2026-12-28 实取）
+V72.5.8.1	corpus_gap	12726	CL-RM-505051	academic_work	primary	D1	w2g15-b134	supplemented	例外以类别清单纳入。（ref12726 blk3，2026-12-28 实取）
+V72.5.8.1	corpus_gap	12726	CL-RM-505052	academic_work	primary	D1	w2g15-b134	supplemented	类别纳入的门槛。（ref12726 blk1，2026-12-28 实取）
+V72.5.8.2	corpus_gap	12726	CL-RM-505053	academic_work	primary	D1	w2g15-b134	supplemented	例外以非侵权使用为目的限定。（ref12726 blk1，2026-12-28 实取）
+V72.5.8.2	corpus_gap	12726	CL-RM-505054	academic_work	primary	D1	w2g15-b134	supplemented	审查因素以使用目的为轴。（ref12726 blk2，2026-12-28 实取）
+V72.5.8.3	corpus_gap	12726	CL-RM-505055	academic_work	primary	D1	w2g15-b134	supplemented	例外只覆盖非侵权使用。（ref12726 blk1，2026-12-28 实取）
+V72.5.8.3	corpus_gap	12726	CL-RM-505056	academic_work	primary	D1	w2g15-b134	supplemented	第 1201 条不影响版权法上的抗辩。（ref12726 blk8，2026-12-28 实取）
+V72.5.8.4	corpus_gap	12726	CL-RM-505057	academic_work	primary	D1	w2g15-b134	supplemented	清单三年更新。（ref12726 blk1，2026-12-28 实取）
+V72.5.8.4	corpus_gap	12726	CL-RM-505058	academic_work	primary	D1	w2g15-b134	supplemented	合规窗口为随后的 3 年期。（ref12726 blk3，2026-12-28 实取）
+V72.5.8.5	corpus_gap	12726	CL-RM-505123	academic_work	primary	D1	w2g15-b135	supplemented	技术措施控制访问。（ref12726 blk1，2026-12-28 实取）
+V72.5.8.5	corpus_gap	12726	CL-RM-505124	academic_work	primary	D1	w2g15-b135	supplemented	用户权益以例外形式得到承认。（ref12726 blk1，2026-12-28 实取）
+V72.5.9.1	corpus_gap	52	CL-RM-505125	academic_work	primary	D1	w2g15-b135	supplemented	OIN 是保卫开源的专利组合倡议之一。（ref52 blk565，2026-12-28 实取）
+V72.5.9.1	corpus_gap	52	CL-RM-505126	academic_work	primary	D1	w2g15-b135	supplemented	专利和平条款的定义。（ref52 blk1377，2026-12-28 实取）
+V72.5.9.2	corpus_gap	12732	CL-RM-505127	academic_work	primary	D1	w2g15-b135	supplemented	Tier 5 免费入会。（ref12732 blk3，2026-12-28 实取）
+V72.5.9.2	corpus_gap	12732	CL-RM-505128	academic_work	primary	D1	w2g15-b135	supplemented	Tier 4 年费 $1,000。（ref12732 blk4，2026-12-28 实取）
+V72.5.9.3	corpus_gap	52	CL-RM-505129	academic_work	primary	D1	w2g15-b135	supplemented	专利诉讼最低成本约百万美元。（ref52 blk539，2026-12-28 实取）
+V72.5.9.3	corpus_gap	52	CL-RM-505130	academic_work	primary	D1	w2g15-b135	supplemented	专利申请成本 1—2 万美元。（ref52 blk539，2026-12-28 实取）
+V72.5.9.4	corpus_gap	4378	CL-RM-505131	academic_work	primary	D1	w2g15-b135	supplemented	专利许可（贡献者→被许可人）。（ref4378 blk0，2026-12-28 实取）
+V72.5.9.4	corpus_gap	4378	CL-RM-505132	academic_work	primary	D1	w2g15-b135	supplemented	终止条款（被许可人→贡献者）。（ref4378 blk0，2026-12-28 实取）
+V72.5.10.1	corpus_gap	2554	CL-RM-505156	academic_work	primary	D1	w2g15-b136	supplemented	GPL 整体授权条款。（ref2554 blk19，2026-12-28 实取）
+V72.5.10.1	corpus_gap	2554	CL-RM-505157	academic_work	primary	D1	w2g15-b136	supplemented	GPL 修改声明条款。（ref2554 blk18，2026-12-28 实取）
+V72.5.10.2	corpus_gap	1544	CL-RM-505158	academic_work	primary	D1	w2g15-b136	supplemented	BSD 条件 1：保留声明。（ref1544 blk5888，2026-12-28 实取）
+V72.5.10.2	corpus_gap	1544	CL-RM-505159	academic_work	primary	D1	w2g15-b136	supplemented	BSD 条件 2：二进制复制声明。（ref1544 blk5890，2026-12-28 实取）
+V72.5.10.3	corpus_gap	1544	CL-RM-505160	academic_work	primary	D1	w2g15-b136	supplemented	BSD 条件 4：名称背书禁令。（ref1544 blk5897，2026-12-28 实取）
+V72.5.10.3	corpus_gap	1544	CL-RM-505161	academic_work	primary	D1	w2g15-b136	supplemented	BSD 条件 3：广告条款。（ref1544 blk5893，2026-12-28 实取）
+V72.5.10.4	corpus_gap	2554	CL-RM-505162	academic_work	primary	D1	w2g15-b136	supplemented	GPL 序言的目的表述。（ref2554 blk4，2026-12-28 实取）
+V72.5.10.4	corpus_gap	2554	CL-RM-505163	academic_work	primary	D1	w2g15-b136	supplemented	GPL 序言的自由含义。（ref2554 blk5，2026-12-28 实取）
+V72.5.9.5	corpus_gap	52	CL-RM-505154	academic_work	primary	D1	w2g15-b136	supplemented	专利构成推定通知。（ref52 blk535，2026-12-28 实取）
+V72.5.9.5	corpus_gap	52	CL-RM-505155	academic_work	primary	D1	w2g15-b136	supplemented	检索的成本与风险。（ref52 blk535，2026-12-28 实取）
+V72.5.11.1	corpus_gap	2370	CL-RM-505232	academic_work	primary	D1	w2g15-b137	supplemented	上诉法院部分维持垄断维持认定。（ref2370 blk0，2026-12-28 实取）
+V72.5.11.1	corpus_gap	2370	CL-RM-505233	academic_work	primary	D1	w2g15-b137	supplemented	微软以非法手段维持垄断。（ref2370 blk0，2026-12-28 实取）
+V72.5.11.2	corpus_gap	2370	CL-RM-505234	academic_work	primary	D1	w2g15-b137	supplemented	合理原则取代本身违法。（ref2370 blk0，2026-12-28 实取）
+V72.5.11.2	corpus_gap	2370	CL-RM-505235	academic_work	primary	D1	w2g15-b137	supplemented	撤销本身违法认定并发回。（ref2370 blk0，2026-12-28 实取）
+V72.5.11.3	corpus_gap	2370	CL-RM-505236	academic_work	primary	D1	w2g15-b137	supplemented	全盘撤销救济判决。（ref2370 blk0，2026-12-28 实取）
+V72.5.11.3	corpus_gap	2370	CL-RM-505237	academic_work	primary	D1	w2g15-b137	supplemented	撤销救济的理由。（ref2370 blk0，2026-12-28 实取）
+V72.5.11.4	corpus_gap	2609	CL-RM-505238	academic_work	primary	D1	w2g15-b137	supplemented	续期作品保护期 95 年。（ref2609 blk0，2026-12-28 实取）
+V72.5.11.4	corpus_gap	2655	CL-RM-505239	academic_work	primary	D1	w2g15-b137	supplemented	已有版权作品延至发表后 95 年。（ref2655 blk0，2026-12-28 实取）
+V72.5.11.5	corpus_gap	2655	CL-RM-505240	academic_work	primary	D1	w2g15-b137	supplemented	§302(c) 的 95／120 年。（ref2655 blk0，2026-12-28 实取）
+V72.5.11.5	corpus_gap	2655	CL-RM-505241	academic_work	primary	D1	w2g15-b137	supplemented	1976 年法的 75／100 年。（ref2655 blk0，2026-12-28 实取）
+V72.6.4.2	corpus_gap	2540	CL-RM-505277	academic_work	primary	D1	w2g15-b138	supplemented	高级语言更接近自然语言。（ref2540 blk16，2026-12-28 实取）
+V72.6.4.2	corpus_gap	2540	CL-RM-505278	academic_work	primary	D1	w2g15-b138	supplemented	代码写在纸上属受保护言论。（ref2540 blk9，2026-12-28 实取）
+V72.6.4.3	corpus_gap	2095	CL-RM-505279	academic_work	primary	D1	w2g15-b138	supplemented	九巡以三项理由认定违宪。（ref2095 blk0，2026-12-28 实取）
+V72.6.4.3	corpus_gap	2095	CL-RM-505280	academic_work	primary	D1	w2g15-b138	supplemented	裁量无边的认定。（ref2095 blk0，2026-12-28 实取）
+V72.6.5.1	corpus_gap	2540	CL-RM-505281	academic_work	primary	D1	w2g15-b138	supplemented	五项物项含论文与源代码。（ref2540 blk3，2026-12-28 实取）
+V72.6.5.1	corpus_gap	2540	CL-RM-505282	academic_work	primary	D1	w2g15-b138	supplemented	CJ 裁定只涉源代码不涉论文。（ref2540 blk3，2026-12-28 实取）
+V72.6.5.3	corpus_gap	2540	CL-RM-505283	academic_work	primary	D1	w2g15-b138	supplemented	原告的言论自由主张。（ref2540 blk4，2026-12-28 实取）
+V72.6.5.3	corpus_gap	2540	CL-RM-505284	academic_work	primary	D1	w2g15-b138	supplemented	原告的程序违宪主张。（ref2540 blk4，2026-12-28 实取）
+V72.6.5.4	corpus_gap	2540	CL-RM-505285	academic_work	primary	D1	w2g15-b138	supplemented	O'Brien 标准不适用。（ref2540 blk12，2026-12-28 实取）
+V72.6.5.4	corpus_gap	2540	CL-RM-505286	academic_work	primary	D1	w2g15-b138	supplemented	仅为可诉性适用 O'Brien。（ref2540 blk12，2026-12-28 实取）
+V72.6.4.4	corpus_gap	2095	CL-RM-505396	academic_work	primary	D1	w2g15-b139	supplemented	九巡认定事前限制违宪。（ref2095 blk0，2026-12-29 实取）
+V72.6.4.4	corpus_gap	2095	CL-RM-505397	academic_work	primary	D1	w2g15-b139	supplemented	略窄理由维持地院判决。（ref2095 blk0，2026-12-29 实取）
+V72.6.5.2	corpus_gap	2540	CL-RM-505398	academic_work	primary	D1	w2g15-b139	supplemented	ITAR 的商品管辖权程序。（ref2540 blk2，2026-12-29 实取）
+V72.6.5.2	corpus_gap	2540	CL-RM-505399	academic_work	primary	D1	w2g15-b139	supplemented	1992-06-30 首次 CJ 请求。（ref2540 blk2，2026-12-29 实取）
+V72.6.5.5	corpus_gap	2540	CL-RM-505400	academic_work	primary	D1	w2g15-b139	supplemented	定性为行为是迂回曲折的。（ref2540 blk9，2026-12-29 实取）
+V72.6.5.5	corpus_gap	2540	CL-RM-505401	academic_work	primary	D1	w2g15-b139	supplemented	功能性软件亦为可保护表达。（ref2540 blk9，2026-12-29 实取）
+V72.6.6.1	corpus_gap	4447	CL-RM-505402	academic_work	primary	D1	w2g15-b139	supplemented	Junger 的学术用途。（ref4447 blk4，2026-12-29 实取）
+V72.6.6.1	corpus_gap	4447	CL-RM-505403	academic_work	primary	D1	w2g15-b139	supplemented	Junger 的商品分类申请与认定。（ref4447 blk5，2026-12-29 实取）
+V72.6.6.4	corpus_gap	4447	CL-RM-505404	academic_work	primary	D1	w2g15-b139	supplemented	源代码受第一修正案保护。（ref4447 blk9，2026-12-29 实取）
+V72.6.6.4	corpus_gap	4447	CL-RM-505405	academic_work	primary	D1	w2g15-b139	supplemented	源代码兼具表达性与功能性。（ref4447 blk10，2026-12-29 实取）
+V72.6.6.2	corpus_gap	2374	CL-RM-505440	academic_work	primary	D1	w2g15-b140	supplemented	行政令移交管辖权。（ref2374 blk0，2026-12-29 实取）
+V72.6.6.2	corpus_gap	2374	CL-RM-505441	academic_work	primary	D1	w2g15-b140	supplemented	网络发布构成出口。（ref2374 blk0，2026-12-29 实取）
+V72.6.6.3	corpus_gap	4447	CL-RM-505442	academic_work	primary	D1	w2g15-b140	supplemented	一审的功能性判断。（ref4447 blk7，2026-12-29 实取）
+V72.6.6.3	corpus_gap	4447	CL-RM-505443	academic_work	primary	D1	w2g15-b140	supplemented	O'Brien 中间审查。（ref4447 blk11，2026-12-29 实取）
+V72.6.6.5	corpus_gap	4447	CL-RM-505444	academic_work	primary	D1	w2g15-b140	supplemented	教学与发表的活动。（ref4447 blk4，2026-12-29 实取）
+V72.6.6.5	corpus_gap	2540	CL-RM-505445	official_doc	primary	D1	w2g15-b140	supplemented	教学与发表受限。（ref2540 blk3，2026-12-29 实取）
+V72.6.7.4	corpus_gap	2374	CL-RM-505446	academic_work	primary	D1	w2g15-b140	supplemented	网络发布即出口。（ref2374 blk0，2026-12-29 实取）
+V72.6.7.4	corpus_gap	4447	CL-RM-505447	academic_work	primary	D1	w2g15-b140	supplemented	书盘差异。（ref4447 blk4，2026-12-29 实取）
+V72.6.7.5	corpus_gap	2540	CL-RM-505448	official_doc	primary	D1	w2g15-b140	supplemented	被告的行为定性主张。（ref2540 blk9，2026-12-29 实取）
+V72.6.7.5	corpus_gap	2540	CL-RM-505449	official_doc	primary	D1	w2g15-b140	supplemented	源码是言论的认定。（ref2540 blk12，2026-12-29 实取）
+V72.6.1.2	corpus_gap	2540	CL-RM-505508	official_doc	primary	D1	w2g15-b141	supplemented	AECA 的授权。（ref2540 blk2，2026-12-29 实取）
+V72.6.1.2	corpus_gap	2404	CL-RM-505509	academic_work	primary	D1	w2g15-b141	supplemented	商品管辖权程序划界。（ref2404 blk242，2026-12-29 实取）
+V72.6.1.5	corpus_gap	2095	CL-RM-505516	academic_work	primary	D1	w2g15-b141	supplemented	国家安全理由。（ref2095 blk0，2026-12-29 实取）
+V72.6.1.5	corpus_gap	2095	CL-RM-505517	academic_work	primary	D1	w2g15-b141	supplemented	外交政策理由。（ref2095 blk0，2026-12-29 实取）
+V72.6.3.5	corpus_gap	10861	CL-RM-505514	official_doc	primary	D1	w2g15-b141	supplemented	创始人属地 CANADA。（ref10861 blk11，2026-12-29 实取）
+V72.6.3.5	corpus_gap	10861	CL-RM-505515	official_doc	primary	D1	w2g15-b141	supplemented	跨属地开发方式。（ref10861 blk12，2026-12-29 实取）
+V72.6.7.1	corpus_gap	2404	CL-RM-505512	academic_work	primary	D1	w2g15-b141	supplemented	公有领域排除。（ref2404 blk242，2026-12-29 实取）
+V72.6.7.1	corpus_gap	2404	CL-RM-505513	academic_work	primary	D1	w2g15-b141	supplemented	公有领域的定义。（ref2404 blk242，2026-12-29 实取）
+V72.6.7.2	corpus_gap	2095	CL-RM-505510	academic_work	primary	D1	w2g15-b141	supplemented	表达属性的双方承认。（ref2095 blk0，2026-12-29 实取）
+V72.6.7.2	corpus_gap	2095	CL-RM-505511	academic_work	primary	D1	w2g15-b141	supplemented	源代码的显著特征。（ref2095 blk0，2026-12-29 实取）
+V72.6.1.3	corpus_gap	12743	CL-RM-505554	official_doc	primary	D1	w2g15-b142	supplemented	ENC 例外的适用范围。（ref12743 blk1，2026-12-29 实取）
+V72.6.1.3	corpus_gap	12743	CL-RM-505555	official_doc	primary	D1	w2g15-b142	supplemented	无需分类请求的通道。（ref12743 blk2，2026-12-29 实取）
+V72.6.1.4	corpus_gap	12742	CL-RM-505556	official_doc	primary	D1	w2g15-b142	supplemented	已发布的资讯与软件排除。（ref12742 blk20，2026-12-29 实取）
+V72.6.1.4	corpus_gap	12742	CL-RM-505557	official_doc	primary	D1	w2g15-b142	supplemented	课堂教学的排除。（ref12742 blk23，2026-12-29 实取）
+V72.6.7.3	corpus_gap	12743	CL-RM-505558	official_doc	primary	D1	w2g15-b142	supplemented	分类要求先于豁免。（ref12743 blk14，2026-12-29 实取）
+V72.6.7.3	corpus_gap	12743	CL-RM-505559	official_doc	primary	D1	w2g15-b142	supplemented	非大众市场部件的分类。（ref12743 blk59，2026-12-29 实取）
+V72.6.8.4	corpus_gap	12743	CL-RM-505560	official_doc	primary	D1	w2g15-b142	supplemented	大众市场物的分类结果。（ref12743 blk1，2026-12-29 实取）
+V72.6.8.4	corpus_gap	12743	CL-RM-505561	official_doc	primary	D1	w2g15-b142	supplemented	两条分类路径。（ref12743 blk13，2026-12-29 实取）
+V72.6.8.5	corpus_gap	12743	CL-RM-505562	official_doc	primary	D1	w2g15-b142	supplemented	目的地限度。（ref12743 blk1，2026-12-29 实取）
+V72.6.8.5	corpus_gap	12743	CL-RM-505563	official_doc	primary	D1	w2g15-b142	supplemented	私营部门最终用户定义。（ref12743 blk8，2026-12-29 实取）
+V72.6.4.5	corpus_gap	12744	CL-RM-505607	official_doc	primary	D1	w2g15-b143	supplemented	祖父条款。（ref12744 blk25，2026-12-29 实取）
+V72.6.4.5	corpus_gap	10861	CL-RM-505608	official_doc	primary	D1	w2g15-b143	supplemented	RSA 专利到期前的分发。（ref10861 blk3，2026-12-29 实取）
+V72.6.8.1	corpus_gap	12745	CL-RM-505601	official_doc	primary	D1	w2g15-b143	supplemented	行政令第 1 节。（ref12745 blk8，2026-12-29 实取）
+V72.6.8.1	corpus_gap	12745	CL-RM-505602	official_doc	primary	D1	w2g15-b143	supplemented	行政令生效条款。（ref12745 blk11，2026-12-29 实取）
+V72.6.8.2	corpus_gap	12744	CL-RM-505603	official_doc	primary	D1	w2g15-b143	supplemented	65 FR 2492 摘要。（ref12744 blk17，2026-12-29 实取）
+V72.6.8.2	corpus_gap	12744	CL-RM-505604	official_doc	primary	D1	w2g15-b143	supplemented	56 位门槛。（ref12744 blk28，2026-12-29 实取）
+V72.6.8.3	corpus_gap	12744	CL-RM-505605	official_doc	primary	D1	w2g15-b143	supplemented	1999-09-16 新方针。（ref12744 blk22，2026-12-29 实取）
+V72.6.8.3	corpus_gap	12744	CL-RM-505606	official_doc	primary	D1	w2g15-b143	supplemented	任何密钥长度授权。（ref12744 blk23，2026-12-29 实取）
+V72.6.9.4	corpus_gap	12744	CL-RM-505609	official_doc	primary	D1	w2g15-b143	supplemented	零售授权。（ref12744 blk23，2026-12-29 实取）
+V72.6.9.4	corpus_gap	12744	CL-RM-505610	official_doc	primary	D1	w2g15-b143	supplemented	目的地放开。（ref12744 blk28，2026-12-29 实取）
+V72.6.2.5	corpus_gap	1589	CL-RM-505638	academic_work	primary	D1	w2g15-b144	supplemented	OpenSSH 的发行定位。（ref1589 blk26，2026-12-29 实取）
+V72.6.2.5	corpus_gap	10861	CL-RM-505639	official_doc	primary	D1	w2g15-b144	supplemented	首次导入与发行。（ref10861 blk10，2026-12-29 实取）
+V72.6.3.1	corpus_gap	1589	CL-RM-505640	academic_work	primary	D1	w2g15-b144	supplemented	发布地点卡尔加里。（ref1589 blk26，2026-12-29 实取）
+V72.6.3.1	corpus_gap	1589	CL-RM-505641	academic_work	primary	D1	w2g15-b144	supplemented	RSA 专利与境外下载。（ref1589 blk27，2026-12-29 实取）
+V72.6.3.2	corpus_gap	1589	CL-RM-505642	academic_work	primary	D1	w2g15-b144	supplemented	美国法的禁止。（ref1589 blk27，2026-12-29 实取）
+V72.6.3.2	corpus_gap	1589	CL-RM-505643	academic_work	primary	D1	w2g15-b144	supplemented	出口强加密的转折。（ref1589 blk25，2026-12-29 实取）
+V72.6.3.4	corpus_gap	12745	CL-RM-505644	official_doc	primary	D1	w2g15-b144	supplemented	移交后的审查安排。（ref12745 blk10，2026-12-29 实取）
+V72.6.3.4	corpus_gap	12744	CL-RM-505645	official_doc	primary	D1	w2g15-b144	supplemented	分部门放宽并入与限制移除。（ref12744 blk23，2026-12-29 实取）
+V72.6.9.2	corpus_gap	1589	CL-RM-505646	academic_work	primary	D1	w2g15-b144	supplemented	分域分发。（ref1589 blk27，2026-12-29 实取）
+V72.6.9.2	corpus_gap	10861	CL-RM-505647	official_doc	primary	D1	w2g15-b144	supplemented	OpenSSH 的起点。（ref10861 blk1，2026-12-29 实取）
+V72.6.2.2	corpus_gap	1589	CL-RM-505681	academic_work	primary	D1	w2g15-b145	supplemented	分发常态。（ref1589 blk27，2026-12-29 实取）
+V72.6.2.2	corpus_gap	1589	CL-RM-505682	academic_work	primary	D1	w2g15-b145	supplemented	下载的普遍性。（ref1589 blk27，2026-12-29 实取）
+V72.6.2.4	corpus_gap	1589	CL-RM-505683	academic_work	primary	D1	w2g15-b145	supplemented	专利约束。（ref1589 blk27，2026-12-29 实取）
+V72.6.2.4	corpus_gap	1589	CL-RM-505684	academic_work	primary	D1	w2g15-b145	supplemented	RSA 专利到期。（ref1589 blk3，2026-12-29 实取）
+V72.6.3.3	corpus_gap	10861	CL-RM-505685	official_doc	primary	D1	w2g15-b145	supplemented	非美籍开发者 Markus Friedl。（ref10861 blk2，2026-12-29 实取）
+V72.6.3.3	corpus_gap	10861	CL-RM-505686	official_doc	primary	D1	w2g15-b145	supplemented	非美籍开发者 Björn Grönvall。（ref10861 blk8，2026-12-29 实取）
+V72.6.9.1	corpus_gap	1589	CL-RM-505687	academic_work	primary	D1	w2g15-b145	supplemented	版本时序。（ref1589 blk3，2026-12-29 实取）
+V72.6.9.1	corpus_gap	1589	CL-RM-505688	academic_work	primary	D1	w2g15-b145	supplemented	OpenSSH 的来源。（ref1589 blk26，2026-12-29 实取）
+V72.6.9.3	corpus_gap	10861	CL-RM-505689	official_doc	primary	D1	w2g15-b145	supplemented	许可证变迁。（ref10861 blk6，2026-12-29 实取）
+V72.6.9.3	corpus_gap	10861	CL-RM-505690	official_doc	primary	D1	w2g15-b145	supplemented	许可起点。（ref10861 blk5，2026-12-29 实取）
+V72.6.9.5	corpus_gap	12743	CL-RM-505691	official_doc	primary	D1	w2g15-b145	supplemented	记录保存要求。（ref12743 blk1，2026-12-29 实取）
+V72.6.9.5	corpus_gap	12743	CL-RM-505692	official_doc	primary	D1	w2g15-b145	supplemented	自我分类即时授权。（ref12743 blk15，2026-12-29 实取）

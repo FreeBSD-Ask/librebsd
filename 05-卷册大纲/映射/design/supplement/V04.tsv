@@ -80,3 +80,95 @@ V04.3.3.1	corpus_gap	810	CL-RM-503095	academic_work	primary	D1	w2g4-fill-b016	su
 V04.3.4.4	corpus_gap	3715	CL-RM-503096	academic_work	primary	D1	w2g4-fill-b016	supplemented	SOUG 1980-01-15 记 USENIX 会费每套安装 100 美元、个人 12 美元；表决倾向 DECUS、拟减免
 V04.3.4.5	corpus_gap	3715	CL-RM-503097	academic_work	primary	D1	w2g4-fill-b016	supplemented	DECUS 有分发设施，Tilson 志愿任通讯编辑；志愿投入支撑组织运转
 V04.3.5.1	corpus_gap	810	CL-RM-503098	academic_work	primary	D1	w2g4-fill-b016	supplemented	利昂斯 1977 年讲义与注释本，因教学竞争而编；UNIX NEWS 公告、1978 停供、复印最多
+V04.3.2.3	corpus_gap	810	CL-RM-503264	academic_work	primary	D1	w2g4-fill-b017	supplemented	萨卢斯记 1973 年冬免版税信函协议；伯克利许可一张纸、50 美元一卷带；2BSD 由乔伊一人寄出
+V04.3.2.5	corpus_gap	810	CL-RM-503265	academic_work	primary	D1	w2g4-fill-b017	supplemented	信函协议与社群通讯两类经手记录；IIASA 库尔普 1979 年购 VAX/780
+V04.3.3.2	corpus_gap	810	CL-RM-503266	academic_work	primary	D1	w2g4-fill-b017	supplemented	UNSW 汇编课程须 PDP-11 汇编器，写 U-200 驱动保 RSX-11；Interdata、VAX-11/780
+V04.3.3.3	corpus_gap	810	CL-RM-503267	academic_work	primary	D1	w2g4-fill-b017	supplemented	72/73 年冬 QMC 教学系统基于 Unix；UNSW 75-76 成功；1977 Lions 注释本；1987 改教理论
+V04.3.3.5	corpus_gap	810	CL-RM-503268	academic_work	primary	D1	w2g4-fill-b017	supplemented	AUUG 1984-08-27 成立、非正式九年；英国 1976 通讯→DECUS SIG；荷兰私人通信
+V04.3.5.3	corpus_gap	810	CL-RM-503269	academic_work	primary	D1	w2g4-fill-b017	supplemented	UNIX NEWS 手册承印启事：第六版手册全文复制、文档集省略第 1、13 节
+V04.4.4.1	corpus_gap	810	CL-RM-503498	academic_work	primary	D1	w2g4-fill-b018	supplemented	TECO→QED→ed 谱系；roff 接力；Haley 与 Joy 取 em 改 ex、做 vi 与 termcap
+V04.4.4.2	corpus_gap	810	CL-RM-503499	academic_work	primary	D1	w2g4-fill-b018	supplemented	Model 33→ADM-3 终端更替催生 ex；vi 与 termcap
+V04.4.5.2	corpus_gap	810	CL-RM-503500	academic_work	primary	D1	w2g4-fill-b018	supplemented	约翰逊首写可移植 C 编译器、lint、spell；与里奇合作 Interdata 8/32 移植
+V04.4.5.3	corpus_gap	810	CL-RM-503501	academic_work	primary	D1	w2g4-fill-b018	supplemented	yacc 诞生：阿霍手工制分析表出错，约翰逊提出写程序自动生成
+V04.4.2.3	corpus_gap	810	CL-RM-503502	academic_work	primary	D1	w2g4-fill-b018	supplemented	管道落地当夜 grep/cat 改读标准输入；模式搜索与 grep 家族流行条件
+V04.4.3.1	corpus_gap	810	CL-RM-503503	academic_work	primary	D1	w2g4-fill-b018	supplemented	Multics 给 shell 之名；初代 shell 七页纸；Bill 取 Mashey shell 写 csh
+V04.4.1.1	corpus_gap	810	CL-RM-503738	academic_work	primary	D1	w2g4-fill-b019	supplemented	克尼汉谈 awk 来历（1977）：阿霍正则、温伯格数据库、克尼汉编辑器；三人合作粘合
+V04.4.1.4	corpus_gap	810	CL-RM-503739	academic_work	primary	D1	w2g4-fill-b019	supplemented	《编程风格要素》与《软件工具》：批评式教法、选拉特福、FORTRAN 版居磁带首
+V04.4.1.6	corpus_gap	810	CL-RM-503740	academic_work	primary	D1	w2g4-fill-b019	supplemented	V7 后性能改进点名与 2.8.1BSD 发行；名录与图书版次见署名更动
+V04.4.2.1	corpus_gap	810	CL-RM-503741	academic_work	primary	D1	w2g4-fill-b019	supplemented	正则表达式为基本概念；模式搜索／grep 家族／编辑器；awk 三条线索含罗奇金德校验工具
+V04.4.3.2	corpus_gap	810	CL-RM-503742	academic_work	primary	D1	w2g4-fill-b019	supplemented	初版 shell 七页纸；开发在下班后／Whippany，公共房间喊话约定
+V04.4.5.4	corpus_gap	810	CL-RM-503743	academic_work	primary	D1	w2g4-fill-b019	supplemented	C、yacc、管道汇合；预处理器与 troff；yacc 源于手算解析表出错
+V04.4.4.3	corpus_gap	810	CL-RM-503786	academic_work	primary	D1	w2g4-fill-b020	supplemented	Joy 因 ADM-3a 造 vi、以特性表解释器生 termcap；V8 移植 vi/curses/termcap；中学按配置寄引导带
+V04.4.4.4	corpus_gap	810	CL-RM-503787	academic_work	primary	D1	w2g4-fill-b020	supplemented	屏幕终端→ex；ADM-3a→vi、termcap；vi 缺多窗口源于磁盘崩溃；初版 BSD 由 Pascal 系统与 ex 组成
+V04.4.3.4	corpus_gap	810	CL-RM-503788	academic_work	primary	D1	w2g4-fill-b020	supplemented	早期 shell 无库例程，有重定向无管道，元字符展开外调 /etc/glob，脚本少数
+V04.4.3.5	corpus_gap	810	CL-RM-503789	academic_work	primary	D1	w2g4-fill-b020	supplemented	Ken 离开后 Bill 与 Chuck Haley 接手，升 V6 并 50 Bugs 带、后升 V7
+V04.4.5.6	corpus_gap	810	CL-RM-503790	academic_work	primary	D1	w2g4-fill-b020	supplemented	约翰逊 yacc/lint/可移植 C 编译器/Interdata 移植；Who's Who 著录科尼汉等
+V04.4.2.6	corpus_gap	810	CL-RM-503791	academic_work	primary	D1	w2g4-fill-b020	supplemented	Who's Who 人名小传、索引页码、V7 命令清单三类记载并置做归属考据
+V04.4.3.3	corpus_gap	810	CL-RM-504332	academic_work	primary	D1	w2g4-fill-b022	supplemented	shell 各代语法分野与承袭印记
+V04.4.3.6	corpus_gap	810	CL-RM-504333	academic_work	primary	D1	w2g4-fill-b022	supplemented	初版归属口径不一与判定难点
+V04.4.4.5	corpus_gap	810	CL-RM-504334	academic_work	primary	D1	w2g4-fill-b022	supplemented	小工具署名与匿名并存的常态
+V04.4.4.6	corpus_gap	810	CL-RM-504335	academic_work	primary	D1	w2g4-fill-b022	supplemented	手册与变更日志的残缺痕迹
+V04.4.5.1	corpus_gap	810	CL-RM-504336	academic_work	primary	D1	w2g4-fill-b022	supplemented	编译器分工处的接口约定
+V04.4.5.5	corpus_gap	810	CL-RM-504337	academic_work	primary	D1	w2g4-fill-b022	supplemented	工具链以约定衔接成稳定协作秩序
+V04.4.1.2	corpus_gap	810	CL-RM-504036	academic_work	primary	D1	w2g4-fill-b021	supplemented	阿霍正则理论经 egrep、yacc 转译为 awk 首版的协作链
+V04.4.1.3	corpus_gap	810	CL-RM-504037	academic_work	primary	D1	w2g4-fill-b021	supplemented	温伯格解释器实现与省字节、省解析的压缩技巧
+V04.4.1.5	corpus_gap	810	CL-RM-504038	academic_work	primary	D1	w2g4-fill-b021	supplemented	三条线索汇合与三人协商的语言理论与脚本折中
+V04.4.2.2	corpus_gap	1956	CL-RM-504039	academic_work	primary	D1	w2g4-fill-b021	supplemented	sed 为批处理场景而生、场景约束塑造命令结构
+V04.4.2.4	corpus_gap	810	CL-RM-504040	academic_work	primary	D1	w2g4-fill-b021	supplemented	表达力与算力之间的长期权衡
+V04.4.2.5	corpus_gap	55	CL-RM-504041	academic_work	primary	D1	w2g4-fill-b021	supplemented	grep／sed／awk 命名由来与共同体切口
+V04.3.2.6	corpus_gap	810	CL-RM-504546	academic_work	primary	D1	w2g4-fill-b023	supplemented	经手人视角的许可运作流程
+V04.3.3.4	corpus_gap	810	CL-RM-504547	academic_work	primary	D1	w2g4-fill-b023	supplemented	教学与科研的采用动机
+V04.3.3.6	corpus_gap	810	CL-RM-504548	academic_work	primary	D1	w2g4-fill-b023	supplemented	采用名录的口径与存疑
+V04.3.4.6	corpus_gap	810	CL-RM-504549	academic_work	primary	D1	w2g4-fill-b023	supplemented	创立期记录的缺失
+V04.3.5.4	corpus_gap	810	CL-RM-504550	academic_work	primary	D1	w2g4-fill-b023	supplemented	学生笔记与课堂实况
+V04.3.5.5	corpus_gap	810	CL-RM-504551	academic_work	primary	D1	w2g4-fill-b023	supplemented	师承关系与教学源流
+V04.3.5.6	corpus_gap	810	CL-RM-504651	academic_work	primary	D1	w2g4-fill-b024	supplemented	讲义存本的版本线索
+V04.5.1.2	corpus_gap	810	CL-RM-504652	academic_work	primary	D1	w2g4-fill-b024	supplemented	卷章体例为全书文档传统搭出骨架
+V04.5.1.3	corpus_gap	810	CL-RM-504653	academic_work	primary	D1	w2g4-fill-b024	supplemented	语例如何把备忘变成教程
+V04.5.1.4	corpus_gap	810	CL-RM-504654	academic_work	primary	D1	w2g4-fill-b024	supplemented	修订链记下维护组织
+V04.5.1.5	corpus_gap	810	CL-RM-504655	academic_work	primary	D1	w2g4-fill-b024	supplemented	写作规范从惯例里一点点长出来
+V04.5.1.6	corpus_gap	810	CL-RM-504656	academic_work	primary	D1	w2g4-fill-b024	supplemented	署名缺席而致谢在场
+V04.5.2.1	corpus_gap	810	CL-RM-504699	academic_work	primary	D1	w2g4-fill-b025	supplemented	实践者也能提笔写教材
+V04.5.2.2	corpus_gap	810	CL-RM-504700	academic_work	primary	D1	w2g4-fill-b025	supplemented	出版渠道与读者圈子
+V04.5.2.3	corpus_gap	810	CL-RM-504701	academic_work	primary	D1	w2g4-fill-b025	supplemented	术语定名成了共同体的语言基础设施
+V04.5.2.4	corpus_gap	810	CL-RM-504702	academic_work	primary	D1	w2g4-fill-b025	supplemented	书评与来信怎样推动再版？
+V04.5.2.5	corpus_gap	55	CL-RM-504703	academic_work	primary	D1	w2g4-fill-b025	supplemented	版税与声誉一起激励写作
+V04.5.2.6	corpus_gap	810	CL-RM-504704	academic_work	primary	D1	w2g4-fill-b025	supplemented	书稿与通信散存可寻
+V04.5.3.1	corpus_gap	810	CL-RM-504735	academic_work	primary	D1	w2g4-fill-b026	supplemented	署名次序按贡献排定
+V04.5.3.3	corpus_gap	902	CL-RM-504736	academic_work	primary	D1	w2g4-fill-b026	supplemented	合著排序藏着团队内部的贡献共识
+V04.5.3.4	corpus_gap	878	CL-RM-504737	academic_work	primary	D1	w2g4-fill-b026	supplemented	引用数据标出影响位置
+V04.5.3.5	corpus_gap	902	CL-RM-504738	academic_work	primary	D1	w2g4-fill-b026	supplemented	幕后贡献常常不入署名
+V04.5.3.6	corpus_gap	902	CL-RM-504739	academic_work	primary	D1	w2g4-fill-b026	supplemented	署名考据要三面对照
+V04.5.4.1	corpus_gap	810	CL-RM-504740	academic_work	primary	D1	w2g4-fill-b026	supplemented	口述项目多由机构发起
+V04.5.4.2	corpus_gap	55	CL-RM-504794	academic_work	primary	D1	w2g4-fill-b027	supplemented	采访关系决定陈述能开放到什么程度
+V04.5.4.3	corpus_gap	905	CL-RM-504795	academic_work	primary	D1	w2g4-fill-b027	supplemented	从提纲到现场引导
+V04.5.4.4	corpus_gap	810	CL-RM-504796	academic_work	primary	D1	w2g4-fill-b027	supplemented	转录与授权逐件登记
+V04.5.4.5	corpus_gap	905	CL-RM-504797	academic_work	primary	D1	w2g4-fill-b027	supplemented	口述记忆非与文献校核不可
+V04.5.4.6	corpus_gap	905	CL-RM-504798	academic_work	primary	D1	w2g4-fill-b027	supplemented	再运用须守住授权范围与语境
+V04.6.1.1	corpus_gap	902	CL-RM-504799	academic_work	primary	D1	w2g4-fill-b027	supplemented	独作叙事的产生与固化
+V04.2.3.6	corpus_gap	12645	CL-RM-504915	academic_work	primary	D1	w2g4-fill-b028	supplemented	岗位记录的机构史价值
+V04.2.4.2	corpus_gap	12645	CL-RM-504916	academic_work	primary	D1	w2g4-fill-b028	supplemented	会议纪要与决策留痕
+V04.2.4.4	corpus_gap	55	CL-RM-504917	academic_work	primary	D1	w2g4-fill-b028	supplemented	口述补录的优先排序
+V04.2.4.5	corpus_gap	12645	CL-RM-504918	academic_work	primary	D1	w2g4-fill-b028	supplemented	机构档案的查阅条件
+V04.2.4.6	corpus_gap	55	CL-RM-504919	academic_work	primary	D1	w2g4-fill-b028	supplemented	缺档论题的立题前提
+V04.6.1.3	corpus_gap	12645	CL-RM-504920	academic_work	primary	D1	w2g4-fill-b028	supplemented	批评视角的引入经过
+V04.6.1.4	corpus_gap	810	CL-RM-505032	academic_work	primary	D1	w2g4-fill-b029	supplemented	署名争议的典型个案
+V04.6.1.5	corpus_gap	878	CL-RM-505033	academic_work	primary	D1	w2g4-fill-b029	supplemented	修正叙事的书写方案
+V04.6.1.6	corpus_gap	55	CL-RM-505034	academic_work	primary	D1	w2g4-fill-b029	supplemented	行迹重估的史实基础
+V04.6.2.2	corpus_gap	12645	CL-RM-505035	academic_work	primary	D1	w2g4-fill-b029	supplemented	密码传闻的传播路径
+V04.6.2.3	corpus_gap	12645	CL-RM-505036	academic_work	primary	D1	w2g4-fill-b029	supplemented	丹尼斯·里奇与肯·汤普森的回应立场
+V04.6.2.4	corpus_gap	12645	CL-RM-505037	academic_work	primary	D1	w2g4-fill-b029	supplemented	系统归属传闻的辨析
+V04.6.2.5	corpus_gap	12645	CL-RM-505090	academic_work	primary	D1	w2g4-fill-b030	supplemented	当事人文本的证据效力
+V04.6.2.6	corpus_gap	12645	CL-RM-505091	academic_work	primary	D1	w2g4-fill-b030	supplemented	传闻考据的操作流程
+V04.6.3.1	corpus_gap	55	CL-RM-505092	academic_work	primary	D1	w2g4-fill-b030	supplemented	形象传播的三类载体
+V04.6.3.2	corpus_gap	55	CL-RM-505093	academic_work	primary	D1	w2g4-fill-b030	supplemented	照片档案的形象定格
+V04.6.3.3	corpus_gap	810	CL-RM-505094	academic_work	primary	D1	w2g4-fill-b030	supplemented	访谈文本的记忆筛选
+V04.6.3.4	corpus_gap	55	CL-RM-505095	academic_work	primary	D1	w2g4-fill-b030	supplemented	纪念文本的写作框架
+V04.6.3.5	corpus_gap	55	CL-RM-505164	academic_work	primary	D1	w2g4-fill-b031	supplemented	讣闻措辞与悼念场合
+V04.6.3.6	corpus_gap	55	CL-RM-505165	academic_work	primary	D1	w2g4-fill-b031	supplemented	形象材料的采集范围
+V04.6.4.1	corpus_gap	810	CL-RM-505166	academic_work	primary	D1	w2g4-fill-b031	supplemented	人物行迹的全卷收束
+V04.6.4.2	corpus_gap	12645	CL-RM-505167	academic_work	primary	D1	w2g4-fill-b031	supplemented	创造者与维护者的并置
+V04.6.4.3	corpus_gap	902	CL-RM-505168	academic_work	primary	D1	w2g4-fill-b031	supplemented	记录强弱的全卷盘点
+V04.6.4.4	corpus_gap	55	CL-RM-505169	academic_work	primary	D1	w2g4-fill-b031	supplemented	悬置论题的移交清单
+V04.6.4.5	corpus_gap	55	CL-RM-505249	academic_work	primary	D1	w2g4-fill-b032	supplemented	通向第五卷的衔接
+V04.6.4.6	corpus_gap	902	CL-RM-505250	academic_work	primary	D1	w2g4-fill-b032	supplemented	收束节的写作边界

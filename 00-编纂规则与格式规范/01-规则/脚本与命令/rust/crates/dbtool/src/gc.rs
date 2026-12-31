@@ -1,7 +1,12 @@
 //! `dbtool gc` —— 可再生垃圾分类扫描与清理（默认 dry-run）。
 //!
-//! 清理范围（正向白名单，2026-12-03 决策，见《007-E 任务书》§6.6.6）：
-//!   - `rust/target/release`、`rust/target/debug`（构建产物，分列）
+//! 清理范围（正向白名单，2026-12-03 决策，见《007-E 任务书》§6.6.6；
+//! 2026-12-30 012 批次修订）：
+//!   - `rust/target/debug`（开发构建产物）
+//!   - `rust/target/llvm-cov-target`（覆盖率插桩产物）
+//!   - `rust/target/release` 默认**不清理**：三个计划任务直接调用
+//!     `rust/target/release/dbtool.exe`，删除会让定时备份静默失效；
+//!     需要重建时用 `dbtool cache clean --profile release --apply` 显式执行。
 //!   - `script/**/target`（临时演练构建目录）
 //!   - `rust/**/*.dSYM`（macOS 调试符号包）
 //!   - `*.pdb`（Windows 调试符号）
@@ -17,8 +22,8 @@ use std::fs;
 use std::path::{Component, Path, PathBuf};
 use walkdir::WalkDir;
 
-const LABEL_TARGET_RELEASE: &str = "rust/target/release";
 const LABEL_TARGET_DEBUG: &str = "rust/target/debug";
+const LABEL_TARGET_COVERAGE: &str = "rust/target/llvm-cov-target";
 const LABEL_SCRIPT_TARGET: &str = "script/**/target";
 const LABEL_DSYM: &str = "rust/**/*.dSYM";
 const LABEL_PDB: &str = "*.pdb";
@@ -27,8 +32,8 @@ const LABEL_TMP: &str = "rust/target/**/*.tmp";
 
 /// 输出顺序（同时是扫描顺序的约束：先目录后其内文件，避免重复计数）。
 const LABEL_ORDER: &[&str] = &[
-    LABEL_TARGET_RELEASE,
     LABEL_TARGET_DEBUG,
+    LABEL_TARGET_COVERAGE,
     LABEL_SCRIPT_TARGET,
     LABEL_DSYM,
     LABEL_PDB,
@@ -112,8 +117,8 @@ fn scan(root: &Path) -> Vec<Finding> {
     let mut claimed: Vec<PathBuf> = Vec::new();
 
     for (label, sub) in [
-        (LABEL_TARGET_RELEASE, "release"),
         (LABEL_TARGET_DEBUG, "debug"),
+        (LABEL_TARGET_COVERAGE, "llvm-cov-target"),
     ] {
         let p = rust.join("target").join(sub);
         if !is_dir_no_follow(&p) {
@@ -406,6 +411,7 @@ mod tests {
         let t = TempRoot::new("dry");
         let release = t.touch_rust("target/release/dbtool.exe");
         let debug = t.touch_rust("target/debug/dbtool-debug.exe");
+        let coverage = t.touch_rust("target/llvm-cov-target/instrumented.o");
         let pdb = t.touch("crash/dump.pdb");
         let pyc = t.touch("tools/__pycache__/mod.cpython-315.pyc");
         let script_target = t.touch("script/demo/target/obj.o");
@@ -423,6 +429,7 @@ mod tests {
         for p in [
             &release,
             &debug,
+            &coverage,
             &pdb,
             &pyc,
             &script_target,
@@ -440,6 +447,7 @@ mod tests {
         let t = TempRoot::new("apply");
         let release = t.touch_rust("target/release/dbtool.exe");
         let debug = t.touch_rust("target/debug/dbtool-debug.exe");
+        let coverage = t.touch_rust("target/llvm-cov-target/instrumented.o");
         let pdb = t.touch("build/dump.pdb");
         let pyc = t.touch("tools/__pycache__/a.pyc");
         let script_target = t.touch("script/x/target/a.o");
@@ -455,10 +463,12 @@ mod tests {
         let git_pdb = t.touch(".git/objects/x.pdb");
 
         assert_eq!(run(t.root(), true).unwrap(), 0);
-        for p in [&release, &debug, &pdb, &pyc, &script_target, &dsym, &tmp] {
+        for p in [&debug, &coverage, &pdb, &pyc, &script_target, &dsym, &tmp] {
             assert!(!p.exists(), "应删除 {}", p.display());
         }
         for p in [
+            // release 受保护：三个计划任务直接调用 release/dbtool.exe，gc 不得删除。
+            &release,
             &budget,
             &lock,
             &src,

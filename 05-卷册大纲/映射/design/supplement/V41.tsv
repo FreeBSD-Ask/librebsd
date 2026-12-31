@@ -131,3 +131,473 @@ V41.4.7.3	corpus_gap	11201	CL-RM-498194	official_doc	primary	D2	supp-V41-b013	su
 V41.4.7.3	corpus_gap	2197	CL-RM-498195	official_doc	primary	D2	supp-V41-b013	supplemented	V41.4.7.3 块（supp-V41-b013）
 V41.4.7.4	corpus_gap	2197	CL-RM-498196	official_doc	primary	D2	supp-V41-b013	supplemented	V41.4.7.4 块（supp-V41-b013）
 V41.4.7.4	corpus_gap	11197	CL-RM-498197	official_doc	primary	D2	supp-V41-b013	supplemented	V41.4.7.4 块（supp-V41-b013）
+V41.1.1.1	corpus_gap	1575	CL-RM-504111	academic_work	primary	D1	w2g15-v41-b001	supplemented	伯克利逐文件清理 32/V 来源代码，余六个内核文件未清，决定以 Networking Release 2 之名发布已清理部分。（ref1575 blk23，2026-12-28 实取）
+V41.1.1.1	corpus_gap	11096	CL-RM-504112	news	primary	D1	w2g15-v41-b001	supplemented	NetBSD 0.8 源码源自 386BSD 0.1 并补入 Net/2 中 386BSD 缺失的程序。（ref11096 blk0，2026-12-28 实取）
+V41.1.1.2	corpus_gap	1575	CL-RM-504113	academic_work	primary	D1	w2g15-v41-b001	supplemented	Jolitz 补齐六个缺失文件后以 386/BSD 之名免费分发，数月后用户另组 NetBSD 小组接手维护。（ref1575 blk24，2026-12-28 实取）
+V41.1.1.2	corpus_gap	11096	CL-RM-504114	news	primary	D1	w2g15-v41-b001	supplemented	NetBSD 0.8 公告称另有名字与版本号，意在脱离政治纷争并尽快推出生产质量发行。（ref11096 blk0，2026-12-28 实取）
+V41.1.1.3	corpus_gap	1586	CL-RM-504115	academic_work	primary	D1	w2g15-v41-b001	supplemented	NetBSD 源自 UCB 4.3BSD，经 Net/2 与 386BSD 而来；项目由四人创立。（ref1586 blk51，2026-12-28 实取）
+V41.1.1.3	corpus_gap	11096	CL-RM-504116	news	primary	D1	w2g15-v41-b001	supplemented	NetBSD 0.8 公告致谢 CSRG、Jolitz 夫妇与众贡献者，主张群体对项目未来有发言权。（ref11096 blk0，2026-12-28 实取）
+V41.1.1.4	corpus_gap	1575	CL-RM-504117	academic_work	primary	D1	w2g15-v41-b001	supplemented	4.4BSD-Lite 条款同 Networking 发行，和解约定 USL 不起诉以其为基础的系统，各 BSD 团体以其重起基线。（ref1575 blk30，2026-12-28 实取）
+V41.1.1.4	corpus_gap	1586	CL-RM-504118	academic_work	primary	D1	w2g15-v41-b001	supplemented	NetBSD 历史页称此后引入变更包括 4.4BSD Lite，NetBSD 亦被用作其他衍生的基础。（ref1586 blk53，2026-12-28 实取）
+V41.1.1.5	corpus_gap	1565	CL-RM-504119	academic_work	primary	D1	w2g15-v41-b001	supplemented	386BSD 移植取用伯克利汇集的多平台驱动存量，满足初始驱动需求的一半以上。（ref1565 blk307，2026-12-28 实取）
+V41.1.1.5	corpus_gap	1565	CL-RM-504120	academic_work	primary	D1	w2g15-v41-b001	supplemented	自动配置是伯克利 UNIX 的早期创新，至今仍是伯克利系 UNIX 的标志。（ref1565 blk311，2026-12-28 实取）
+V41.1.2.4	corpus_gap	10451	CL-RM-504217	official_doc	primary	D2	w2g15-v41-b002	supplemented	bus_space 的目标是让单一驱动源文件跨架构、单一驱动目标文件跨多种总线操作设备。（ref10451 url，2026-12-28 实取）
+V41.1.2.4	corpus_gap	10451	CL-RM-504218	official_doc	primary	D2	w2g15-v41-b002	supplemented	并非所有总线须实现全部函数，未实现者应致编译期错误，接口以函数原型给出。（ref10451 url，2026-12-28 实取）
+V41.1.2.5	corpus_gap	10451	CL-RM-504219	official_doc	primary	D2	w2g15-v41-b002	supplemented	bus_space_tag_t 的内容属机器相关，机器无关代码应视其为不透明。（ref10451 url，2026-12-28 实取）
+V41.1.2.5	corpus_gap	10450	CL-RM-504220	official_doc	primary	D2	w2g15-v41-b002	supplemented	softc 结构虽局部于驱动，仍应采用 NetBSD 标准配置与命名约定。（ref10450 url，2026-12-28 实取）
+V41.1.4.3	corpus_gap	10452	CL-RM-504221	official_doc	primary	D2	w2g15-v41-b002	supplemented	bus_dma_segment_t 的 ds_addr 与 ds_len 可直接编程进 DMA 控制器的地址与长度寄存器。（ref10452 url，2026-12-28 实取）
+V41.1.4.3	corpus_gap	10452	CL-RM-504222	official_doc	primary	D2	w2g15-v41-b002	supplemented	bus_dmamap_load 为 DMA 传输装载映射，假定参与传输的页均已被连线。（ref10452 url，2026-12-28 实取）
+V41.1.5.4	corpus_gap	10449	CL-RM-504223	official_doc	primary	D2	w2g15-v41-b002	supplemented	自动配置是设备与驱动相匹配的过程，其基本形态是递归地发现并附着总线上的所有设备。（ref10449 url，2026-12-28 实取）
+V41.1.5.4	corpus_gap	10449	CL-RM-504224	official_doc	primary	D2	w2g15-v41-b002	supplemented	config_detach 由父设备调用以解挂子设备，标志分强制与安静两种，且总在线程上下文中调用。（ref10449 url，2026-12-28 实取）
+V41.1.5.5	corpus_gap	10451	CL-RM-504225	official_doc	primary	D2	w2g15-v41-b002	supplemented	bus_space 的目标是让单一驱动源文件跨架构、单一驱动目标文件跨多种总线。（ref10451 url，2026-12-28 实取）
+V41.1.5.5	corpus_gap	10450	CL-RM-504226	official_doc	primary	D2	w2g15-v41-b002	supplemented	每个设备驱动须向系统提供标准的自动配置接口，该接口由 cfattach 结构提供。（ref10450 url，2026-12-28 实取）
+V41.5.1.2	corpus_gap	1993	CL-RM-504312	academic_work	primary	D1	w2g15-v41-b003	supplemented	工具链在宿主上编译后放入自身目录，默认落点为 tooldir.host。（ref1993 blk436，2026-12-28 实取）
+V41.5.1.2	corpus_gap	1993	CL-RM-504313	academic_work	primary	D1	w2g15-v41-b003	supplemented	构建输出摘要打印 TOOLDIR path、DESTDIR path 与 RELEASEDIR path，工具构建至 tooldir 目录。（ref1993 blk435，2026-12-28 实取）
+V41.5.1.3	corpus_gap	1993	CL-RM-504314	academic_work	primary	D1	w2g15-v41-b003	supplemented	DESTDIR 路径不得以斜杠结尾，装入系统根目录须置空，且须位于支持长文件名与硬链接的文件系统。（ref1993 blk447，2026-12-28 实取）
+V41.5.1.3	corpus_gap	1993	CL-RM-504315	academic_work	primary	D1	w2g15-v41-b003	supplemented	build.sh 选项 -D 设定 DESTDIR，默认值为 destdir.MACHINE。（ref1993 blk445，2026-12-28 实取）
+V41.5.1.4	corpus_gap	1993	CL-RM-504316	academic_work	primary	D1	w2g15-v41-b003	supplemented	构建摘要并列给出 Build platform 与 MACHINE／MACHINE_ARCH。（ref1993 blk435，2026-12-28 实取）
+V41.5.1.4	corpus_gap	1993	CL-RM-504317	academic_work	primary	D1	w2g15-v41-b003	supplemented	build.sh 的 -m 选项设定 MACHINE，默认从宿主系统推导。（ref1993 blk445，2026-12-28 实取）
+V41.5.1.5	corpus_gap	1993	CL-RM-504318	academic_work	primary	D1	w2g15-v41-b003	supplemented	build.sh 的 -P 选项把 MKREPRO 与 MKREPRO_TIMESTAMP 设为源码最新 CVS 时间戳以用于可重复构建。（ref1993 blk445，2026-12-28 实取）
+V41.5.1.5	corpus_gap	1993	CL-RM-504319	academic_work	primary	D1	w2g15-v41-b003	supplemented	build.sh 的 -T 选项把 TOOLDIR 设为指定目录；未设定时 nbmake 将被无条件重建。（ref1993 blk445，2026-12-28 实取）
+V41.5.2.1	corpus_gap	1993	CL-RM-504320	academic_work	primary	D1	w2g15-v41-b003	supplemented	通过 cvs(1) 可取的两个主要源码模块为 src 与 xsrc。（ref1993 blk481，2026-12-28 实取）
+V41.5.2.1	corpus_gap	1993	CL-RM-504321	academic_work	primary	D1	w2g15-v41-b003	supplemented	X11SRCDIR／MKX11 与 EXTSRCSRCDIR／MKEXTSRC 成对控制 X11 与 extsrc 的源码目录与是否构建。（ref1993 blk446，2026-12-28 实取）
+V41.5.2.4	corpus_gap	1993	CL-RM-504369	academic_work	primary	D1	w2g15-v41-b004	supplemented	CVS 用于取回 NetBSD 源码树并使其与改动同步；两个主要源码模块为 src 与 xsrc。（ref1993 blk431，2026-12-28 实取）
+V41.5.2.4	corpus_gap	1993	CL-RM-504370	academic_work	primary	D1	w2g15-v41-b004	supplemented	指南警告须选对分支标签以免降级源码树，取源前须设定 CVSROOT。（ref1993 blk431，2026-12-28 实取）
+V41.5.3.1	corpus_gap	1993	CL-RM-504371	academic_work	primary	D1	w2g15-v41-b004	supplemented	内核配置目录列有 std.amd64、std.xen 等文件；起手式是复制 GENERIC 再修改。（ref1993 blk454，2026-12-28 实取）
+V41.5.3.1	corpus_gap	1993	CL-RM-504372	academic_work	primary	D1	w2g15-v41-b004	supplemented	配置文件中以“#”注释启停各行，可用 dmesg 输出核对。（ref1993 blk455，2026-12-28 实取）
+V41.5.3.2	corpus_gap	1993	CL-RM-504373	academic_work	primary	D1	w2g15-v41-b004	supplemented	工具链分阶段工作：先构建工具链，再构建内核。（ref1993 blk440，2026-12-28 实取）
+V41.5.3.2	corpus_gap	1993	CL-RM-504374	academic_work	primary	D1	w2g15-v41-b004	supplemented	build.sh 的命令将编译完整用户空间放入目标对象目录，然后构建发行版。（ref1993 blk441，2026-12-28 实取）
+V41.5.3.3	corpus_gap	1993	CL-RM-504375	academic_work	primary	D1	w2g15-v41-b004	supplemented	release 命令先编译用户空间放入目标对象目录，再构建发行版。（ref1993 blk441，2026-12-28 实取）
+V41.5.3.3	corpus_gap	1993	CL-RM-504376	academic_work	primary	D1	w2g15-v41-b004	supplemented	内核构建分四步：创建或修改配置文件、构建内核、安装内核。（ref1993 blk453，2026-12-28 实取）
+V41.5.3.4	corpus_gap	1993	CL-RM-504377	academic_work	primary	D1	w2g15-v41-b004	supplemented	工具已建时可用 -u 只重建发生变化的工具。（ref1993 blk435，2026-12-28 实取）
+V41.5.3.4	corpus_gap	1993	CL-RM-504378	academic_work	primary	D1	w2g15-v41-b004	supplemented	build.sh 的 -u 把 MKUPDATE 设为 yes，使构建不先运行 make cleandir。（ref1993 blk446，2026-12-28 实取）
+V41.6.4.1	corpus_gap	1993	CL-RM-504459	academic_work	primary	D1	w2g15-v41-b005	supplemented	RAIDframe 自动判定哪些组件属于哪些 RAID 集合。（ref1993 blk185，2026-12-28 实取）
+V41.6.4.1	corpus_gap	1993	CL-RM-504460	academic_work	primary	D1	w2g15-v41-b005	supplemented	RAIDframe 要求所有组件大小相同，对大小不一的组件取其最低公分母。（ref1993 blk189，2026-12-28 实取）
+V41.6.4.5	corpus_gap	1993	CL-RM-504461	academic_work	primary	D1	w2g15-v41-b005	supplemented	选用何种 RAID 由使用者自行决定，指南建议考虑可管理性、厂商支持等因素。（ref1993 blk183，2026-12-28 实取）
+V41.6.4.5	corpus_gap	1993	CL-RM-504462	academic_work	primary	D1	w2g15-v41-b005	supplemented	RAIDframe 提供硬件故障冗余，但不是可靠备份的替代品。（ref1993 blk183，2026-12-28 实取）
+V41.6.5.1	corpus_gap	1993	CL-RM-504463	academic_work	primary	D1	w2g15-v41-b005	supplemented	cgdconfig 从 /dev/random 读取以生成口令盐，熵不足时可能阻塞。（ref1993 blk161，2026-12-28 实取）
+V41.6.5.1	corpus_gap	1993	CL-RM-504464	academic_work	primary	D1	w2g15-v41-b005	supplemented	加密密钥由口令与盐派生，指南提醒选一个不会忘记、别人也猜不到的口令。（ref1993 blk161，2026-12-28 实取）
+V41.6.5.2	corpus_gap	1993	CL-RM-504465	academic_work	primary	D1	w2g15-v41-b005	supplemented	cgd 设备对操作系统而言与任何其他磁盘驱动无异，却是叠在另一块块设备之上的逻辑功能。（ref1993 blk155，2026-12-28 实取）
+V41.6.5.2	corpus_gap	1993	CL-RM-504466	academic_work	primary	D1	w2g15-v41-b005	supplemented	建成的 cgd 盘可像任何其他新盘一样分区、做交换、建文件系统并挂载。（ref1993 blk155，2026-12-28 实取）
+V41.6.5.3	corpus_gap	1993	CL-RM-504467	academic_work	primary	D1	w2g15-v41-b005	supplemented	NetBSD 含若干类似的逻辑块设备，可与 cgd 堆叠。（ref1993 blk155，2026-12-28 实取）
+V41.6.5.3	corpus_gap	1993	CL-RM-504468	academic_work	primary	D1	w2g15-v41-b005	supplemented	在 cgd 自身内部创建 disklabel。（ref1993 blk170，2026-12-28 实取）
+V41.6.1.1	corpus_gap	1997	CL-RM-504517	academic_work	primary	D1	w2g15-v41-b006	supplemented	论文描述从原 512 字节 UNIX 文件系统到随 4.2BSD 发布的新文件系统的改动。（ref1997 blk736，2026-12-28 实取）
+V41.6.1.1	corpus_gap	1997	CL-RM-504518	academic_work	primary	D1	w2g15-v41-b006	supplemented	每个分区可含一个文件系统，文件系统从不跨分区。（ref1997 blk738，2026-12-28 实取）
+V41.6.1.2	corpus_gap	1997	CL-RM-504519	academic_work	primary	D1	w2g15-v41-b006	supplemented	文件系统 I/O 由内核缓冲、操作看起来同步。（ref1997 blk737，2026-12-28 实取）
+V41.6.1.2	corpus_gap	1997	CL-RM-504520	academic_work	primary	D1	w2g15-v41-b006	supplemented	UNIX 启动时应始终执行文件系统一致性检查。（ref1997 blk373，2026-12-28 实取）
+V41.6.1.3	corpus_gap	1997	CL-RM-504521	academic_work	primary	D1	w2g15-v41-b006	supplemented	新文件系统把顺序访问的数据聚集成簇并提供两种块大小。（ref1997 blk735，2026-12-28 实取）
+V41.6.1.3	corpus_gap	1997	CL-RM-504522	academic_work	primary	D1	w2g15-v41-b006	supplemented	4096 字节块配 512 字节片段的文件系统浪费空间与 512 字节块系统相当。（ref1997 blk749，2026-12-28 实取）
+V41.6.1.4	corpus_gap	1997	CL-RM-504523	academic_work	primary	D1	w2g15-v41-b006	supplemented	改造保留抽象、只换底层实现，用户未面临大规模软件转换。（ref1997 blk737，2026-12-28 实取）
+V41.6.1.4	corpus_gap	1997	CL-RM-504524	academic_work	primary	D1	w2g15-v41-b006	supplemented	论文讨论了程序接口上久已需要的增强。（ref1997 blk735，2026-12-28 实取）
+V41.6.1.5	corpus_gap	1997	CL-RM-504525	academic_work	primary	D1	w2g15-v41-b006	supplemented	tunefs 的 -m 选项设定最小空闲空间阈值。（ref1997 blk163，2026-12-28 实取）
+V41.6.1.5	corpus_gap	1997	CL-RM-504526	academic_work	primary	D1	w2g15-v41-b006	supplemented	块大小须在文件系统创建时决定，不重建不能更改。（ref1997 blk742，2026-12-28 实取）
+V41.6.2.1	corpus_gap	1792	CL-RM-504552	academic_work	primary	D1	w2g15-v41-b007	supplemented	Soft Updates 对元数据改动采用延迟写，跟踪依赖并在写回时强制执行。（ref1792 blk27，2026-12-28 实取）
+V41.6.2.1	corpus_gap	1792	CL-RM-504553	academic_work	primary	D1	w2g15-v41-b007	supplemented	传统上文件系统用同步写来为稳定存储上的改动排序。（ref1792 blk25，2026-12-28 实取）
+V41.6.2.2	corpus_gap	1792	CL-RM-504554	academic_work	primary	D1	w2g15-v41-b007	supplemented	文件系统须在不可预测的系统崩溃面前维护元数据的完整性。（ref1792 blk25，2026-12-28 实取）
+V41.6.2.2	corpus_gap	1792	CL-RM-504555	academic_work	primary	D1	w2g15-v41-b007	supplemented	磁盘映像须无悬空指针、无资源归属含糊、无未引用活资源。（ref1792 blk25，2026-12-28 实取）
+V41.6.2.3	corpus_gap	1792	CL-RM-504556	academic_work	primary	D1	w2g15-v41-b007	supplemented	同步写迫使应用程序等待磁盘写，文件操作以磁盘速度进行。（ref1792 blk26，2026-12-28 实取）
+V41.6.2.3	corpus_gap	1792	CL-RM-504557	academic_work	primary	D1	w2g15-v41-b007	supplemented	非正常关机后 fsck 须遍历所有 inode 并修正位图。（ref1792 blk28，2026-12-28 实取）
+V41.6.2.4	corpus_gap	1792	CL-RM-504558	academic_work	primary	D1	w2g15-v41-b007	supplemented	元数据为原始存储容量赋予结构，提供指针与描述把扇区链接成文件。（ref1792 blk25，2026-12-28 实取）
+V41.6.2.4	corpus_gap	1792	CL-RM-504559	academic_work	primary	D1	w2g15-v41-b007	supplemented	大多数元数据块含许多指针，仅在块粒度记录依赖会频繁出现循环依赖。（ref1792 blk27，2026-12-28 实取）
+V41.6.2.5	corpus_gap	1792	CL-RM-504560	academic_work	primary	D1	w2g15-v41-b007	supplemented	另一种做法是把每组有依赖的更新作为原子操作，以预写日志或影子分页实现。（ref1792 blk26，2026-12-28 实取）
+V41.6.2.5	corpus_gap	1792	CL-RM-504561	academic_work	primary	D1	w2g15-v41-b007	supplemented	日志含恢复所需信息，崩溃后 fsck 的变体遍历日志识别并释放之。（ref1792 blk35，2026-12-28 实取）
+V41.10.2.1	corpus_gap	11512	CL-RM-504634	official_doc	primary	D1	w2g15-v41-b008	supplemented	nvmm 驱动由通用 MI 前端与可插接的 MD 后端构成。（ref11512 blk1，2026-12-28 实取）
+V41.10.2.1	corpus_gap	11512	CL-RM-504635	official_doc	primary	D1	w2g15-v41-b008	supplemented	实践中 nvmm 由 libnvmm(3) API 使用以实现 hypervisor。（ref11512 blk2，2026-12-28 实取）
+V41.10.2.2	corpus_gap	1993	CL-RM-504636	academic_work	primary	D1	w2g15-v41-b008	supplemented	nvmm(4) 是 NetBSD 原生 hypervisor，常规用法是作为 QEMU 的加速器。（ref1993 blk417，2026-12-28 实取）
+V41.10.2.2	corpus_gap	1993	CL-RM-504637	academic_work	primary	D1	w2g15-v41-b008	supplemented	nvmmctl identify 输出列出最大机器数、每台最大 VCPU 与最大内存。（ref1993 blk418，2026-12-28 实取）
+V41.10.2.3	corpus_gap	1993	CL-RM-504638	academic_work	primary	D1	w2g15-v41-b008	supplemented	QEMU 启动命令以 -accel nvmm 指定 NVMM 为加速器。（ref1993 blk419，2026-12-28 实取）
+V41.10.2.3	corpus_gap	1993	CL-RM-504639	academic_work	primary	D1	w2g15-v41-b008	supplemented	无加速时每一条 CPU 指令都将不得不被模拟。（ref1993 blk419，2026-12-28 实取）
+V41.10.2.4	corpus_gap	1993	CL-RM-504640	academic_work	primary	D1	w2g15-v41-b008	supplemented	NVMM 借 CPU 虚拟化扩展使虚拟机运行得更快。（ref1993 blk417，2026-12-28 实取）
+V41.10.2.4	corpus_gap	1993	CL-RM-504641	academic_work	primary	D1	w2g15-v41-b008	supplemented	目前需要支持 AMD SVM 或 Intel VMX 的 CPU。（ref1993 blk417，2026-12-28 实取）
+V41.10.2.5	corpus_gap	1993	CL-RM-504642	academic_work	primary	D1	w2g15-v41-b008	supplemented	/dev/nvmm 设备默认属 root 与 nvmm 组。（ref1993 blk418，2026-12-28 实取）
+V41.10.2.5	corpus_gap	1993	CL-RM-504643	academic_work	primary	D1	w2g15-v41-b008	supplemented	开机加载 NVMM 使系统可以 securelevel 1 运行。（ref1993 blk418，2026-12-28 实取）
+V41.5.2.2	corpus_gap	1993	CL-RM-505758	academic_work	primary	D2	w2g15-v41-b009	supplemented	sys/arch 目录分列。（ref1993 blk454，2026-12-29 实取）
+V41.5.2.2	corpus_gap	1993	CL-RM-505759	academic_work	primary	D2	w2g15-v41-b009	supplemented	平台特定构建。（ref1993 blk438，2026-12-29 实取）
+V41.5.4.1	corpus_gap	11509	CL-RM-505764	official_doc	primary	D2	w2g15-v41-b009	supplemented	releng 的 pull-up。（ref11509 blk13，2026-12-29 实取）
+V41.5.4.1	corpus_gap	11509	CL-RM-505765	official_doc	primary	D2	w2g15-v41-b009	supplemented	pull-up 前的测试。（ref11509 blk11，2026-12-29 实取）
+V41.5.4.4	corpus_gap	11509	CL-RM-505766	official_doc	primary	D2	w2g15-v41-b009	supplemented	提交日志记录原因。（ref11509 blk15，2026-12-29 实取）
+V41.5.4.4	corpus_gap	11509	CL-RM-505767	official_doc	primary	D2	w2g15-v41-b009	supplemented	补丁分离。（ref11509 blk14，2026-12-29 实取）
+V41.5.5.2	corpus_gap	1993	CL-RM-505760	academic_work	primary	D2	w2g15-v41-b009	supplemented	每架构一份镜像。（ref1993 blk56，2026-12-29 实取）
+V41.5.5.2	corpus_gap	1993	CL-RM-505761	academic_work	primary	D2	w2g15-v41-b009	supplemented	源码集与镜像分流。（ref1993 blk68，2026-12-29 实取）
+V41.5.5.3	corpus_gap	1993	CL-RM-505762	academic_work	primary	D2	w2g15-v41-b009	supplemented	镜像来自发行版构建。（ref1993 blk467，2026-12-29 实取）
+V41.5.5.3	corpus_gap	1993	CL-RM-505763	academic_work	primary	D2	w2g15-v41-b009	supplemented	build.sh 框架。（ref1993 blk434，2026-12-29 实取）
+V41.2.4.1	corpus_gap	12711	CL-RM-505818	official_doc	primary	D2	w2g15-v41-b010	supplemented	evb 的来历。（ref12711 blk1，2026-12-29 实取）
+V41.2.4.1	corpus_gap	12711	CL-RM-505819	official_doc	primary	D2	w2g15-v41-b010	supplemented	支持的板列表。（ref12711 blk8，2026-12-29 实取）
+V41.2.4.2	corpus_gap	12711	CL-RM-505820	official_doc	primary	D2	w2g15-v41-b010	supplemented	CPU 变体。（ref12711 blk4，2026-12-29 实取）
+V41.2.4.2	corpus_gap	12711	CL-RM-505821	official_doc	primary	D2	w2g15-v41-b010	supplemented	端序与位数变体。（ref12711 blk5，2026-12-29 实取）
+V41.2.4.3	corpus_gap	12711	CL-RM-505822	official_doc	primary	D2	w2g15-v41-b010	supplemented	板特定 U-Boot 镜像。（ref12711 blk7，2026-12-29 实取）
+V41.2.4.3	corpus_gap	12711	CL-RM-505823	official_doc	primary	D2	w2g15-v41-b010	supplemented	单一内核的引导。（ref12711 blk2，2026-12-29 实取）
+V41.2.4.4	corpus_gap	12711	CL-RM-505824	official_doc	primary	D2	w2g15-v41-b010	supplemented	通用内核。（ref12711 blk2，2026-12-29 实取）
+V41.2.4.4	corpus_gap	12711	CL-RM-505825	official_doc	primary	D2	w2g15-v41-b010	supplemented	端序洁净测试。（ref12711 blk6，2026-12-29 实取）
+V41.2.4.5	corpus_gap	12711	CL-RM-505826	official_doc	primary	D2	w2g15-v41-b010	supplemented	用户配置。（ref12711 blk10，2026-12-29 实取）
+V41.2.4.5	corpus_gap	12711	CL-RM-505827	official_doc	primary	D2	w2g15-v41-b010	supplemented	测试工具。（ref12711 blk12，2026-12-29 实取）
+V41.5.2.5	corpus_gap	1993	CL-RM-505875	academic_work	primary	D2	w2g15-v41-b011	supplemented	可移植性与代码质量。（ref1993 blk50，2026-12-29 实取）
+V41.5.2.5	corpus_gap	1993	CL-RM-505876	academic_work	primary	D2	w2g15-v41-b011	supplemented	支持的平台。（ref1993 blk50，2026-12-29 实取）
+V41.5.3.5	corpus_gap	1993	CL-RM-505877	academic_work	primary	D2	w2g15-v41-b011	supplemented	build.sh 构建发行版。（ref1993 blk441，2026-12-29 实取）
+V41.5.3.5	corpus_gap	1993	CL-RM-505878	academic_work	primary	D2	w2g15-v41-b011	supplemented	build.sh 的 update 语义。（ref1993 blk440，2026-12-29 实取）
+V41.6.4.2	corpus_gap	1993	CL-RM-505869	academic_work	primary	D2	w2g15-v41-b011	supplemented	RAIDframe 与 ccd(4)。（ref1993 blk182，2026-12-29 实取）
+V41.6.4.2	corpus_gap	1993	CL-RM-505870	academic_work	primary	D2	w2g15-v41-b011	supplemented	组件大小约束。（ref1993 blk189，2026-12-29 实取）
+V41.6.4.3	corpus_gap	1993	CL-RM-505871	academic_work	primary	D2	w2g15-v41-b011	supplemented	降级后的继续运行。（ref1993 blk186，2026-12-29 实取）
+V41.6.4.3	corpus_gap	1993	CL-RM-505872	academic_work	primary	D2	w2g15-v41-b011	supplemented	热备与重建。（ref1993 blk201，2026-12-29 实取）
+V41.6.4.4	corpus_gap	1993	CL-RM-505873	academic_work	primary	D2	w2g15-v41-b011	supplemented	RAID 级别的冗余与限度。（ref1993 blk183，2026-12-29 实取）
+V41.6.4.4	corpus_gap	1993	CL-RM-505874	academic_work	primary	D2	w2g15-v41-b011	supplemented	RAID-1 的适用。（ref1993 blk186，2026-12-29 实取）
+V41.10.1.1	corpus_gap	12751	CL-RM-505897	official_doc	primary	D2	w2g15-v41-b012	supplemented	Xen 的定位。（ref12751 blk0，2026-12-29 实取）
+V41.10.1.1	corpus_gap	74	CL-RM-505898	academic_work	primary	D2	w2g15-v41-b012	supplemented	授权表条目。（ref74 blk151，2026-12-29 实取）
+V41.10.1.2	corpus_gap	74	CL-RM-505899	academic_work	primary	D2	w2g15-v41-b012	supplemented	XenStore 的后端／前端字段。（ref74 blk79，2026-12-29 实取）
+V41.10.1.2	corpus_gap	74	CL-RM-505900	academic_work	primary	D2	w2g15-v41-b012	supplemented	授权表与环。（ref74 blk85，2026-12-29 实取）
+V41.10.1.3	corpus_gap	74	CL-RM-505901	academic_work	primary	D2	w2g15-v41-b012	supplemented	PV 与 HVM 的驱动分工。（ref74 blk45，2026-12-29 实取）
+V41.10.1.3	corpus_gap	74	CL-RM-505902	academic_work	primary	D2	w2g15-v41-b012	supplemented	共享环。（ref74 blk69，2026-12-29 实取）
+V41.10.1.4	corpus_gap	12751	CL-RM-505903	official_doc	primary	D2	w2g15-v41-b012	supplemented	来历。（ref12751 blk0，2026-12-29 实取）
+V41.10.1.4	corpus_gap	12751	CL-RM-505904	official_doc	primary	D2	w2g15-v41-b012	supplemented	Xen 的定位（同 10.1.1）。（ref12751 blk0，2026-12-29 实取）
+V41.10.1.5	corpus_gap	12751	CL-RM-505905	official_doc	primary	D2	w2g15-v41-b012	supplemented	适配性质。（ref12751 blk0，2026-12-29 实取）
+V41.10.1.5	corpus_gap	74	CL-RM-505906	academic_work	primary	D2	w2g15-v41-b012	supplemented	驱动实现。（ref74 blk1，2026-12-29 实取）
+V41.9.10.1	corpus_gap	10500	CL-RM-505952	official_doc	primary	D2	w2g15-v41-b013	supplemented	SSP 的架构鼓励与默认。（ref10500 blk0，2026-12-29 实取）
+V41.9.10.1	corpus_gap	10500	CL-RM-505953	official_doc	primary	D2	w2g15-v41-b013	supplemented	地址 0 映射限制。（ref10500 blk0，2026-12-29 实取）
+V41.9.11.1	corpus_gap	10500	CL-RM-505954	official_doc	primary	D2	w2g15-v41-b013	supplemented	缓解特性的目的与影响。（ref10500 blk0，2026-12-29 实取）
+V41.9.11.1	corpus_gap	10576	CL-RM-505955	official_doc	primary	D2	w2g15-v41-b013	supplemented	PaX MPROTECT 的取值。（ref10576 blk0，2026-12-29 实取）
+V41.9.11.2	corpus_gap	10500	CL-RM-505956	official_doc	primary	D2	w2g15-v41-b013	supplemented	每用户临时存储。（ref10500 blk0，2026-12-29 实取）
+V41.9.11.2	corpus_gap	10500	CL-RM-505957	official_doc	primary	D2	w2g15-v41-b013	supplemented	PaX ASLR 的逐程序启用。（ref10500 blk0，2026-12-29 实取）
+V41.9.11.3	corpus_gap	10500	CL-RM-505958	official_doc	primary	D2	w2g15-v41-b013	supplemented	Segvguard 的记录成本。（ref10500 blk0，2026-12-29 实取）
+V41.9.11.3	corpus_gap	10500	CL-RM-505959	official_doc	primary	D2	w2g15-v41-b013	supplemented	Segvguard 的全局开关。（ref10500 blk0，2026-12-29 实取）
+V41.9.11.4	corpus_gap	10500	CL-RM-505960	official_doc	primary	D2	w2g15-v41-b013	supplemented	SSP 的默认化。（ref10500 blk0，2026-12-29 实取）
+V41.9.11.4	corpus_gap	10500	CL-RM-505961	official_doc	primary	D2	w2g15-v41-b013	supplemented	PaX ASLR 的定位。（ref10500 blk0，2026-12-29 实取）
+V41.12.1.1	corpus_gap	1993	CL-RM-506026	academic_work	primary	D2	w2g15-v41-b014	supplemented	build.sh 框架的产出范围。（ref1993 blk433，2026-12-29 实取）
+V41.12.1.1	corpus_gap	1993	CL-RM-506027	academic_work	primary	D2	w2g15-v41-b014	supplemented	sets 目标与 DESTDIR。（ref1993 blk444，2026-12-29 实取）
+V41.12.1.2	corpus_gap	1993	CL-RM-506028	academic_work	primary	D2	w2g15-v41-b014	supplemented	工具链的组成。（ref1993 blk434，2026-12-29 实取）
+V41.12.1.2	corpus_gap	1993	CL-RM-506029	academic_work	primary	D2	w2g15-v41-b014	supplemented	用户态与发行件阶段。（ref1993 blk441，2026-12-29 实取）
+V41.12.1.3	corpus_gap	1993	CL-RM-506030	academic_work	primary	D2	w2g15-v41-b014	supplemented	以构建成功校验架构。（ref1993 blk442，2026-12-29 实取）
+V41.12.1.3	corpus_gap	1993	CL-RM-506031	academic_work	primary	D2	w2g15-v41-b014	supplemented	TOOLCHAIN_MISSING 变量。（ref1993 blk452，2026-12-29 实取）
+V41.12.1.4	corpus_gap	1993	CL-RM-506032	academic_work	primary	D2	w2g15-v41-b014	supplemented	nbmake 包装器。（ref1993 blk457，2026-12-29 实取）
+V41.12.1.4	corpus_gap	1993	CL-RM-506033	academic_work	primary	D2	w2g15-v41-b014	supplemented	TOOLDIR 的唯一性。（ref1993 blk450，2026-12-29 实取）
+V41.12.2.1	corpus_gap	1993	CL-RM-506034	academic_work	primary	D2	w2g15-v41-b014	supplemented	CVS 与两个源码模块。（ref1993 blk431，2026-12-29 实取）
+V41.12.2.1	corpus_gap	1993	CL-RM-506035	academic_work	primary	D2	w2g15-v41-b014	supplemented	稳定分支与 -r 选项。（ref1993 blk432，2026-12-29 实取）
+V41.12.2.2	corpus_gap	11509	CL-RM-506093	official_doc	primary	D2	w2g15-v41-b015	supplemented	新特性须先经邮件列表讨论。（ref11509 blk9，2026-12-29 实取）
+V41.12.2.2	corpus_gap	11509	CL-RM-506094	official_doc	primary	D2	w2g15-v41-b015	supplemented	批准程度按侵入性分级。（ref11509 blk7，2026-12-29 实取）
+V41.12.2.3	corpus_gap	10449	CL-RM-506095	official_doc	primary	D2	w2g15-v41-b015	supplemented	自动配置的定义。（ref10449 blk0，2026-12-29 实取）
+V41.12.2.3	corpus_gap	10449	CL-RM-506096	official_doc	primary	D2	w2g15-v41-b015	supplemented	自动配置的表驱动。（ref10449 blk0，2026-12-29 实取）
+V41.12.2.4	corpus_gap	11509	CL-RM-506097	official_doc	primary	D2	w2g15-v41-b015	supplemented	仓库来源的唯一性。（ref11509 blk6，2026-12-29 实取）
+V41.12.2.4	corpus_gap	1993	CL-RM-506098	academic_work	primary	D2	w2g15-v41-b015	supplemented	tar 包与 CVS 目录。（ref1993 blk429，2026-12-29 实取）
+V41.12.3.3	corpus_gap	11509	CL-RM-506099	official_doc	primary	D2	w2g15-v41-b015	supplemented	熟悉与评审。（ref11509 blk4，2026-12-29 实取）
+V41.12.3.3	corpus_gap	11509	CL-RM-506100	official_doc	primary	D2	w2g15-v41-b015	supplemented	不得自行回退。（ref11509 blk17，2026-12-29 实取）
+V41.12.3.4	corpus_gap	11509	CL-RM-506101	official_doc	primary	D2	w2g15-v41-b015	supplemented	提交的单一性。（ref11509 blk13，2026-12-29 实取）
+V41.12.3.4	corpus_gap	11509	CL-RM-506102	official_doc	primary	D2	w2g15-v41-b015	supplemented	提交日志的理由记录。（ref11509 blk15，2026-12-29 实取）
+V41.12.5.2	corpus_gap	1993	CL-RM-506381	academic_work	primary	D2	w2g15-v41-b016	supplemented	镜像以发行件为前提。（ref1993 blk467，2026-12-29 实取）
+V41.12.5.2	corpus_gap	1993	CL-RM-506382	academic_work	primary	D2	w2g15-v41-b016	supplemented	live-image 目标。（ref1993 blk444，2026-12-29 实取）
+V41.12.7.1	corpus_gap	11509	CL-RM-506383	official_doc	primary	D2	w2g15-v41-b016	supplemented	man 页改动的验证。（ref11509 blk11，2026-12-29 实取）
+V41.12.7.1	corpus_gap	11623	CL-RM-506384	official_doc	primary	D2	w2g15-v41-b016	supplemented	mdoc 的语义标注。（ref11623 blk1，2026-12-29 实取）
+V41.12.8.2	corpus_gap	11509	CL-RM-506385	official_doc	primary	D2	w2g15-v41-b016	supplemented	问题报告的署名。（ref11509 blk16，2026-12-29 实取）
+V41.12.8.2	corpus_gap	11509	CL-RM-506386	official_doc	primary	D2	w2g15-v41-b016	supplemented	提交日志的理由。（ref11509 blk15，2026-12-29 实取）
+V41.12.8.3	corpus_gap	11509	CL-RM-506387	official_doc	primary	D2	w2g15-v41-b016	supplemented	许可的复核。（ref11509 blk2，2026-12-29 实取）
+V41.12.8.3	corpus_gap	11509	CL-RM-506388	official_doc	primary	D2	w2g15-v41-b016	supplemented	模型生成代码的推定。（ref11509 blk5，2026-12-29 实取）
+V41.12.8.4	corpus_gap	11509	CL-RM-506389	official_doc	primary	D2	w2g15-v41-b016	supplemented	不回退他人提交。（ref11509 blk17，2026-12-29 实取）
+V41.12.8.4	corpus_gap	11509	CL-RM-506390	official_doc	primary	D2	w2g15-v41-b016	supplemented	恰当署名。（ref11509 blk16，2026-12-29 实取）
+V41.12.3.1	corpus_gap	12752	CL-RM-506434	official_doc	primary	D2	w2g15-v41-b017	supplemented	宏的命名与空白。（ref12752 blk26，2026-12-29 实取）
+V41.12.3.1	corpus_gap	12752	CL-RM-506435	official_doc	primary	D2	w2g15-v41-b017	supplemented	运算符的空白与括号。（ref12752 blk41，2026-12-29 实取）
+V41.12.9.1	corpus_gap	12752	CL-RM-506436	official_doc	primary	D2	w2g15-v41-b017	supplemented	公开结构的限定。（ref12752 blk11，2026-12-29 实取）
+V41.12.9.1	corpus_gap	12752	CL-RM-506437	official_doc	primary	D2	w2g15-v41-b017	supplemented	不透明结构的指针。（ref12752 blk15，2026-12-29 实取）
+V41.12.9.2	corpus_gap	12752	CL-RM-506438	official_doc	primary	D2	w2g15-v41-b017	supplemented	成员名的词头。（ref12752 blk30，2026-12-29 实取）
+V41.12.9.2	corpus_gap	12752	CL-RM-506439	official_doc	primary	D2	w2g15-v41-b017	supplemented	原型不写参数名。（ref12752 blk25，2026-12-29 实取）
+V41.12.9.3	corpus_gap	12752	CL-RM-506440	official_doc	primary	D2	w2g15-v41-b017	supplemented	extern 声明的位置。（ref12752 blk16，2026-12-29 实取）
+V41.12.9.3	corpus_gap	12752	CL-RM-506441	official_doc	primary	D2	w2g15-v41-b017	supplemented	头文件包含的克制。（ref12752 blk9，2026-12-29 实取）
+V41.12.9.4	corpus_gap	12752	CL-RM-506442	official_doc	primary	D2	w2g15-v41-b017	supplemented	indent(1) 配置档的定位。（ref12752 blk2，2026-12-29 实取）
+V41.12.9.4	corpus_gap	12752	CL-RM-506443	official_doc	primary	D2	w2g15-v41-b017	supplemented	行宽的折行。（ref12752 blk7，2026-12-29 实取）
+V41.12.3.2	corpus_gap	1137	CL-RM-506479	academic_work	primary	D2	w2g15-v41-b018	supplemented	MI／MD 的隔离。（ref1137 blk345，2026-12-29 实取）
+V41.12.3.2	corpus_gap	1137	CL-RM-506480	academic_work	primary	D2	w2g15-v41-b018	supplemented	启动阶段的 MI／MD 分工。（ref1137 blk2965，2026-12-29 实取）
+V41.12.5.1	corpus_gap	1993	CL-RM-506481	academic_work	primary	D2	w2g15-v41-b018	supplemented	release(7) 布局。（ref1993 blk452，2026-12-29 实取）
+V41.12.5.1	corpus_gap	1993	CL-RM-506482	academic_work	primary	D2	w2g15-v41-b018	supplemented	iso-image 目标。（ref1993 blk444，2026-12-29 实取）
+V41.12.7.3	corpus_gap	11509	CL-RM-506483	official_doc	primary	D2	w2g15-v41-b018	supplemented	man 页的验证。（ref11509 blk11，2026-12-29 实取）
+V41.12.7.3	corpus_gap	11509	CL-RM-506484	official_doc	primary	D2	w2g15-v41-b018	supplemented	提交日志的理由。（ref11509 blk15，2026-12-29 实取）
+V41.12.7.4	corpus_gap	1993	CL-RM-506485	academic_work	primary	D2	w2g15-v41-b018	supplemented	libxslt 与 TeX。（ref1993 blk469，2026-12-29 实取）
+V41.12.7.4	corpus_gap	1993	CL-RM-506486	academic_work	primary	D2	w2g15-v41-b018	supplemented	元包安装工具。（ref1993 blk473，2026-12-29 实取）
+V41.12.8.1	corpus_gap	11509	CL-RM-506487	official_doc	primary	D2	w2g15-v41-b018	supplemented	同源的要求。（ref11509 blk6，2026-12-29 实取）
+V41.12.8.1	corpus_gap	11509	CL-RM-506488	official_doc	primary	D2	w2g15-v41-b018	supplemented	许可的复核。（ref11509 blk2，2026-12-29 实取）
+V41.12.4.1	corpus_gap	12754	CL-RM-506548	official_doc	primary	D2	w2g15-v41-b019	supplemented	ATF 的定位。（ref12754 blk3，2026-12-29 实取）
+V41.12.4.1	corpus_gap	12754	CL-RM-506549	official_doc	primary	D2	w2g15-v41-b019	supplemented	套件—程序—用例三级。（ref12754 blk4，2026-12-29 实取）
+V41.12.4.2	corpus_gap	12755	CL-RM-506550	official_doc	primary	D2	w2g15-v41-b019	supplemented	运行与报告。（ref12755 blk14，2026-12-29 实取）
+V41.12.4.2	corpus_gap	12755	CL-RM-506551	official_doc	primary	D2	w2g15-v41-b019	supplemented	归档原始输出。（ref12755 blk17，2026-12-29 实取）
+V41.12.4.3	corpus_gap	12755	CL-RM-506552	official_doc	primary	D2	w2g15-v41-b019	supplemented	限定子系统测试。（ref12755 blk18，2026-12-29 实取）
+V41.12.4.3	corpus_gap	12755	CL-RM-506553	official_doc	primary	D2	w2g15-v41-b019	supplemented	最大覆盖与 root。（ref12755 blk19，2026-12-29 实取）
+V41.12.4.4	corpus_gap	12755	CL-RM-506554	official_doc	primary	D2	w2g15-v41-b019	supplemented	测试与开发同源。（ref12755 blk2，2026-12-29 实取）
+V41.12.4.4	corpus_gap	12755	CL-RM-506555	official_doc	primary	D2	w2g15-v41-b019	supplemented	安装集与 /usr/tests。（ref12755 blk3，2026-12-29 实取）
+V41.12.5.3	corpus_gap	12756	CL-RM-506556	official_doc	primary	D2	w2g15-v41-b019	supplemented	发行公告的亮点。（ref12756 blk0，2026-12-29 实取）
+V41.12.5.3	corpus_gap	12756	CL-RM-506557	official_doc	primary	D2	w2g15-v41-b019	supplemented	亮点清单的条目。（ref12756 blk1，2026-12-29 实取）
+V41.12.6.1	corpus_gap	12757	CL-RM-506584	official_doc	primary	D2	w2g15-v41-b020	supplemented	批量构建系统。（ref12757 blk3，2026-12-29 实取）
+V41.12.6.1	corpus_gap	12757	CL-RM-506585	official_doc	primary	D2	w2g15-v41-b020	supplemented	分布式批量构建的节点。（ref12757 blk14，2026-12-29 实取）
+V41.12.6.2	corpus_gap	12757	CL-RM-506586	official_doc	primary	D2	w2g15-v41-b020	supplemented	非默认批量构建。（ref12757 blk28，2026-12-29 实取）
+V41.12.6.2	corpus_gap	12757	CL-RM-506587	official_doc	primary	D2	w2g15-v41-b020	supplemented	失败记录的平台字段。（ref12757 blk32，2026-12-29 实取）
+V41.12.6.3	corpus_gap	12757	CL-RM-506588	official_doc	primary	D2	w2g15-v41-b020	supplemented	失败日志与重建。（ref12757 blk18，2026-12-29 实取）
+V41.12.6.3	corpus_gap	12757	CL-RM-506589	official_doc	primary	D2	w2g15-v41-b020	supplemented	报告上游。（ref12757 blk34，2026-12-29 实取）
+V41.12.6.4	corpus_gap	12757	CL-RM-506590	official_doc	primary	D2	w2g15-v41-b020	supplemented	磁盘空间的属性。（ref12757 blk26，2026-12-29 实取）
+V41.12.6.4	corpus_gap	12757	CL-RM-506591	official_doc	primary	D2	w2g15-v41-b020	supplemented	各项空间配额。（ref12757 blk27，2026-12-29 实取）
+V41.9.10.2	corpus_gap	12755	CL-RM-506632	official_doc	primary	D2	w2g15-v41-b021	supplemented	运行测试的场景。（ref12755 blk5，2026-12-29 实取）
+V41.9.10.2	corpus_gap	12755	CL-RM-506633	official_doc	primary	D2	w2g15-v41-b021	supplemented	结果报告的内容。（ref12755 blk14，2026-12-29 实取）
+V41.9.8.1	corpus_gap	12756	CL-RM-506624	official_doc	primary	D2	w2g15-v41-b021	supplemented	硬件缓解的处理器限定。（ref12756 blk4，2026-12-29 实取）
+V41.9.8.1	corpus_gap	12756	CL-RM-506625	official_doc	primary	D2	w2g15-v41-b021	supplemented	硬件防护的启用条款。（ref12756 blk5，2026-12-29 实取）
+V41.9.8.2	corpus_gap	12756	CL-RM-506626	official_doc	primary	D2	w2g15-v41-b021	supplemented	SMAP 与访问约束。（ref12756 blk5，2026-12-29 实取）
+V41.9.8.2	corpus_gap	12756	CL-RM-506627	official_doc	primary	D2	w2g15-v41-b021	supplemented	内存布局硬化。（ref12756 blk6，2026-12-29 实取）
+V41.9.8.3	corpus_gap	12756	CL-RM-506628	official_doc	primary	D2	w2g15-v41-b021	supplemented	W^X 的架构清单。（ref12756 blk2，2026-12-29 实取）
+V41.9.8.3	corpus_gap	12756	CL-RM-506629	official_doc	primary	D2	w2g15-v41-b021	supplemented	PIE 的架构清单。（ref12756 blk3，2026-12-29 实取）
+V41.9.8.4	corpus_gap	12756	CL-RM-506630	official_doc	primary	D2	w2g15-v41-b021	supplemented	旧硬件的失效情形。（ref12756 blk5，2026-12-29 实取）
+V41.9.8.4	corpus_gap	12756	CL-RM-506631	official_doc	primary	D2	w2g15-v41-b021	supplemented	xen 的失效情形。（ref12756 blk18，2026-12-29 实取）
+V41.5.6.1	corpus_gap	12755	CL-RM-506661	official_doc	primary	D2	w2g15-v41-b022	supplemented	ATF 的起点版本。（ref12755 blk29，2026-12-29 实取）
+V41.5.6.1	corpus_gap	12754	CL-RM-506662	official_doc	primary	D2	w2g15-v41-b022	supplemented	ATF 的定位。（ref12754 blk3，2026-12-29 实取）
+V41.5.6.2	corpus_gap	12755	CL-RM-506663	official_doc	primary	D2	w2g15-v41-b022	supplemented	tests.tgz 安装集。（ref12755 blk3，2026-12-29 实取）
+V41.5.6.2	corpus_gap	12755	CL-RM-506664	official_doc	primary	D2	w2g15-v41-b022	supplemented	安装时选择 tests.tgz。（ref12755 blk10，2026-12-29 实取）
+V41.5.6.3	corpus_gap	12754	CL-RM-506665	official_doc	primary	D2	w2g15-v41-b022	supplemented	atf-report 的转换。（ref12754 blk12，2026-12-29 实取）
+V41.5.6.3	corpus_gap	12754	CL-RM-506666	official_doc	primary	D2	w2g15-v41-b022	supplemented	atf-formats 的格式说明。（ref12754 blk19，2026-12-29 实取）
+V41.5.6.4	corpus_gap	12755	CL-RM-506667	official_doc	primary	D2	w2g15-v41-b022	supplemented	周期重跑。（ref12755 blk9，2026-12-29 实取）
+V41.5.6.4	corpus_gap	12755	CL-RM-506668	official_doc	primary	D2	w2g15-v41-b022	supplemented	结果报告。（ref12755 blk14，2026-12-29 实取）
+V41.5.6.5	corpus_gap	12755	CL-RM-506669	official_doc	primary	D2	w2g15-v41-b022	supplemented	失败报告渠道。（ref12755 blk26，2026-12-29 实取）
+V41.5.6.5	corpus_gap	12755	CL-RM-506670	official_doc	primary	D2	w2g15-v41-b022	supplemented	测试程序集增长。（ref12755 blk29，2026-12-29 实取）
+V41.2.5.1	corpus_gap	12711	CL-RM-506681	official_doc	primary	D2	w2g15-v41-b023	supplemented	evbarm 的定位。（ref12711 blk1，2026-12-29 实取）
+V41.2.5.1	corpus_gap	12711	CL-RM-506682	official_doc	primary	D2	w2g15-v41-b023	supplemented	aarch64 变体。（ref12711 blk5，2026-12-29 实取）
+V41.2.5.3	corpus_gap	12711	CL-RM-506683	official_doc	primary	D2	w2g15-v41-b023	supplemented	earmv7hf 变体。（ref12711 blk4，2026-12-29 实取）
+V41.2.5.3	corpus_gap	12711	CL-RM-506684	official_doc	primary	D2	w2g15-v41-b023	supplemented	端序与测试。（ref12711 blk6，2026-12-29 实取）
+V41.2.5.4	corpus_gap	12711	CL-RM-506685	official_doc	primary	D2	w2g15-v41-b023	supplemented	单一内核的机器范围。（ref12711 blk2，2026-12-29 实取）
+V41.2.5.4	corpus_gap	12711	CL-RM-506686	official_doc	primary	D2	w2g15-v41-b023	supplemented	发行信息条目。（ref12711 blk3，2026-12-29 实取）
+V41.2.5.5	corpus_gap	12711	CL-RM-506687	official_doc	primary	D2	w2g15-v41-b023	supplemented	anita 测试构建。（ref12711 blk11，2026-12-29 实取）
+V41.2.5.5	corpus_gap	12711	CL-RM-506688	official_doc	primary	D2	w2g15-v41-b023	supplemented	qemu 与 autobuild 命名。（ref12711 blk12，2026-12-29 实取）
+V41.2.6.1	corpus_gap	12763	CL-RM-506689	official_doc	primary	D2	w2g15-v41-b023	supplemented	NetBSD/riscv 的定位。（ref12763 blk0，2026-12-29 实取）
+V41.2.6.1	corpus_gap	12763	CL-RM-506690	official_doc	primary	D2	w2g15-v41-b023	supplemented	RV64/SV39 与 U-Boot。（ref12763 blk2，2026-12-29 实取）
+V41.8.4.1	corpus_gap	12757	CL-RM-506713	official_doc	primary	D2	w2g15-v41-b024	supplemented	pbulk 构建的两步。（ref12757 blk8，2026-12-29 实取）
+V41.8.4.1	corpus_gap	12757	CL-RM-506714	official_doc	primary	D2	w2g15-v41-b024	supplemented	pbulk.sh -n 与引导套件。（ref12757 blk10，2026-12-29 实取）
+V41.8.4.5	corpus_gap	12757	CL-RM-506715	official_doc	primary	D2	w2g15-v41-b024	supplemented	批量构建报告位置。（ref12757 blk13，2026-12-29 实取）
+V41.8.4.5	corpus_gap	12757	CL-RM-506716	official_doc	primary	D2	w2g15-v41-b024	supplemented	bob publish 报告。（ref12757 blk19，2026-12-29 实取）
+V41.8.5.3	corpus_gap	12757	CL-RM-506717	official_doc	primary	D2	w2g15-v41-b024	supplemented	源码构建的重复。（ref12757 blk3，2026-12-29 实取）
+V41.8.5.3	corpus_gap	12757	CL-RM-506718	official_doc	primary	D2	w2g15-v41-b024	supplemented	pkg_summary 与 pkgin。（ref12757 blk16，2026-12-29 实取）
+V41.8.6.3	corpus_gap	12757	CL-RM-506719	official_doc	primary	D2	w2g15-v41-b024	supplemented	bob rebuild -a。（ref12757 blk18，2026-12-29 实取）
+V41.8.6.3	corpus_gap	12757	CL-RM-506720	official_doc	primary	D2	w2g15-v41-b024	supplemented	bob clean 与单独扫描。（ref12757 blk17，2026-12-29 实取）
+V41.8.6.4	corpus_gap	12757	CL-RM-506721	official_doc	primary	D2	w2g15-v41-b024	supplemented	磁盘空间属性。（ref12757 blk26，2026-12-29 实取）
+V41.8.6.4	corpus_gap	12757	CL-RM-506722	official_doc	primary	D2	w2g15-v41-b024	supplemented	各项空间配额。（ref12757 blk27，2026-12-29 实取）
+V41.8.3.1	corpus_gap	12765	CL-RM-506744	official_doc	primary	D2	w2g15-v41-b025	supplemented	四个根目录。（ref12765 blk1，2026-12-29 实取）
+V41.8.3.1	corpus_gap	12765	CL-RM-506745	official_doc	primary	D2	w2g15-v41-b025	supplemented	root 安装的默认位置。（ref12765 blk2，2026-12-29 实取）
+V41.8.3.3	corpus_gap	12765	CL-RM-506746	official_doc	primary	D2	w2g15-v41-b025	supplemented	db/pkg 目录。（ref12765 blk9，2026-12-29 实取）
+V41.8.3.3	corpus_gap	12766	CL-RM-506747	official_doc	primary	D2	w2g15-v41-b025	supplemented	bootstrap 创建 /usr/pkg。（ref12766 blk6，2026-12-29 实取）
+V41.8.3.4	corpus_gap	12766	CL-RM-506748	official_doc	primary	D2	w2g15-v41-b025	supplemented	pkgin upgrade。（ref12766 blk11，2026-12-29 实取）
+V41.8.3.4	corpus_gap	12766	CL-RM-506749	official_doc	primary	D2	w2g15-v41-b025	supplemented	季度分支的仓库调整。（ref12766 blk12，2026-12-29 实取）
+V41.8.3.5	corpus_gap	12766	CL-RM-506750	official_doc	primary	D2	w2g15-v41-b025	supplemented	pkg_info。（ref12766 blk13，2026-12-29 实取）
+V41.8.3.5	corpus_gap	12766	CL-RM-506751	official_doc	primary	D2	w2g15-v41-b025	supplemented	pkg_admin。（ref12766 blk21，2026-12-29 实取）
+V41.8.7.3	corpus_gap	12766	CL-RM-506752	official_doc	primary	D2	w2g15-v41-b025	supplemented	pkg_admin audit。（ref12766 blk16，2026-12-29 实取）
+V41.8.7.3	corpus_gap	12766	CL-RM-506753	official_doc	primary	D2	w2g15-v41-b025	supplemented	fetch-pkg-vulnerabilities。（ref12766 blk15，2026-12-29 实取）
+V41.8.5.1	corpus_gap	12766	CL-RM-506833	official_doc	primary	D2	w2g15-v41-b026	supplemented	仓库的三级选择。（ref12766 blk5，2026-12-29 实取）
+V41.8.5.1	corpus_gap	12766	CL-RM-506834	official_doc	primary	D2	w2g15-v41-b026	supplemented	CDN 上的二进制包集合。（ref12766 blk2，2026-12-29 实取）
+V41.8.5.2	corpus_gap	12766	CL-RM-506835	official_doc	primary	D2	w2g15-v41-b026	supplemented	pkgin 的前置包处理。（ref12766 blk10，2026-12-29 实取）
+V41.8.5.2	corpus_gap	12766	CL-RM-506836	official_doc	primary	D2	w2g15-v41-b026	supplemented	多来源 PKG_PATH。（ref12766 blk9，2026-12-29 实取）
+V41.8.7.1	corpus_gap	12766	CL-RM-506837	official_doc	primary	D2	w2g15-v41-b026	supplemented	已知漏洞列表。（ref12766 blk14，2026-12-29 实取）
+V41.8.7.1	corpus_gap	12766	CL-RM-506838	official_doc	primary	D2	w2g15-v41-b026	supplemented	每日更新与审计。（ref12766 blk19，2026-12-29 实取）
+V41.8.7.2	corpus_gap	12766	CL-RM-506839	official_doc	primary	D2	w2g15-v41-b026	supplemented	pkgin upgrade 更新通道。（ref12766 blk11，2026-12-29 实取）
+V41.8.7.2	corpus_gap	12766	CL-RM-506840	official_doc	primary	D2	w2g15-v41-b026	supplemented	crontab 定时审计。（ref12766 blk18，2026-12-29 实取）
+V41.8.7.4	corpus_gap	12766	CL-RM-506841	official_doc	primary	D2	w2g15-v41-b026	supplemented	CVE 与修复标记。（ref12766 blk15，2026-12-29 实取）
+V41.8.7.4	corpus_gap	12766	CL-RM-506842	official_doc	primary	D2	w2g15-v41-b026	supplemented	每日下载漏洞文件。（ref12766 blk17，2026-12-29 实取）
+V41.6.3.1	corpus_gap	12769	CL-RM-506865	official_doc	primary	D2	w2g15-v41-b027	supplemented	WAPBL 的定位。（ref12769 blk3，2026-12-29 实取）
+V41.6.3.1	corpus_gap	12769	CL-RM-506866	official_doc	primary	D2	w2g15-v41-b027	supplemented	日志位置（文件系统之后）。（ref12769 blk5，2026-12-29 实取）
+V41.6.3.2	corpus_gap	12769	CL-RM-506867	official_doc	primary	D2	w2g15-v41-b027	supplemented	启动时不再需要 fsck。（ref12769 blk18，2026-12-29 实取）
+V41.6.3.2	corpus_gap	12769	CL-RM-506868	official_doc	primary	D2	w2g15-v41-b027	supplemented	日志分配失败与悬空 inode。（ref12769 blk26，2026-12-29 实取）
+V41.6.3.3	corpus_gap	12769	CL-RM-506869	official_doc	primary	D2	w2g15-v41-b027	supplemented	超级块须 UFS2。（ref12769 blk24，2026-12-29 实取）
+V41.6.3.3	corpus_gap	12769	CL-RM-506870	official_doc	primary	D2	w2g15-v41-b027	supplemented	旧系统的只读限制。（ref12769 blk23，2026-12-29 实取）
+V41.6.3.4	corpus_gap	12769	CL-RM-506871	official_doc	primary	D2	w2g15-v41-b027	supplemented	fsync 与额外延迟。（ref12769 blk25，2026-12-29 实取）
+V41.6.3.4	corpus_gap	12769	CL-RM-506872	official_doc	primary	D2	w2g15-v41-b027	supplemented	WAPBL_DEBUG 选项。（ref12769 blk19，2026-12-29 实取）
+V41.6.3.5	corpus_gap	12769	CL-RM-506873	official_doc	primary	D2	w2g15-v41-b027	supplemented	相对常规 FFS 的性能。（ref12769 blk3，2026-12-29 实取）
+V41.6.3.5	corpus_gap	12769	CL-RM-506874	official_doc	primary	D2	w2g15-v41-b027	supplemented	WAPBL 的来历与起点版本。（ref12769 blk21，2026-12-29 实取）
+V41.6.6.1	corpus_gap	12770	CL-RM-506897	official_doc	primary	D2	w2g15-v41-b028	supplemented	tmpfs 的内存文件系统定位。（ref12770 blk3，2026-12-29 实取）
+V41.6.6.1	corpus_gap	12770	CL-RM-506898	official_doc	primary	D2	w2g15-v41-b028	supplemented	挂载到 /tmp。（ref12770 blk12，2026-12-29 实取）
+V41.6.6.2	corpus_gap	12770	CL-RM-506899	official_doc	primary	D2	w2g15-v41-b028	supplemented	-s 大小配额。（ref12770 blk9，2026-12-29 实取）
+V41.6.6.2	corpus_gap	12770	CL-RM-506900	official_doc	primary	D2	w2g15-v41-b028	supplemented	-n 节点配额。（ref12770 blk7，2026-12-29 实取）
+V41.6.6.3	corpus_gap	12771	CL-RM-506901	official_doc	primary	D2	w2g15-v41-b028	supplemented	puffs 的挂接接口。（ref12771 blk3，2026-12-29 实取）
+V41.6.6.3	corpus_gap	12771	CL-RM-506902	official_doc	primary	D2	w2g15-v41-b028	supplemented	卸载与自动卸载。（ref12771 blk4，2026-12-29 实取）
+V41.6.6.4	corpus_gap	12771	CL-RM-506903	official_doc	primary	D2	w2g15-v41-b028	supplemented	puffs(3) 便利库。（ref12771 blk3，2026-12-29 实取）
+V41.6.6.4	corpus_gap	12770	CL-RM-506904	official_doc	primary	D2	w2g15-v41-b028	supplemented	元数据不可换页。（ref12770 blk18，2026-12-29 实取）
+V41.6.6.5	corpus_gap	12771	CL-RM-506905	official_doc	primary	D2	w2g15-v41-b028	supplemented	puffs 的版本刻度。（ref12771 blk5，2026-12-29 实取）
+V41.6.6.5	corpus_gap	12770	CL-RM-506906	official_doc	primary	D2	w2g15-v41-b028	supplemented	节点数限制。（ref12770 blk18，2026-12-29 实取）
+V41.6.7.1	corpus_gap	12782	CL-RM-506933	official_doc	primary	D2	w2g15-v41-b029	supplemented	ZFS 的引入来源。（ref12782 blk33，2026-12-29 实取）
+V41.6.7.1	corpus_gap	12782	CL-RM-506934	official_doc	primary	D2	w2g15-v41-b029	supplemented	OpenZFS 的协调角色。（ref12782 blk32，2026-12-29 实取）
+V41.6.7.2	corpus_gap	12782	CL-RM-506935	official_doc	primary	D2	w2g15-v41-b029	supplemented	池与文件系统的创建。（ref12782 blk12，2026-12-29 实取）
+V41.6.7.2	corpus_gap	12782	CL-RM-506936	official_doc	primary	D2	w2g15-v41-b029	supplemented	手册页与 zdb(8)。（ref12782 blk13，2026-12-29 实取）
+V41.6.7.3	corpus_gap	12782	CL-RM-506937	official_doc	primary	D2	w2g15-v41-b029	supplemented	挂载次序问题。（ref12782 blk20，2026-12-29 实取）
+V41.6.7.3	corpus_gap	12782	CL-RM-506938	official_doc	primary	D2	w2g15-v41-b029	supplemented	80% 阈值的说法。（ref12782 blk15，2026-12-29 实取）
+V41.6.7.4	corpus_gap	12782	CL-RM-506939	official_doc	primary	D2	w2g15-v41-b029	supplemented	ARC 上限与锁定。（ref12782 blk10，2026-12-29 实取）
+V41.6.7.4	corpus_gap	12782	CL-RM-506940	official_doc	primary	D2	w2g15-v41-b029	supplemented	补丁与脚本。（ref12782 blk9，2026-12-29 实取）
+V41.6.7.5	corpus_gap	12782	CL-RM-506941	official_doc	primary	D2	w2g15-v41-b029	supplemented	CDDL 与专有 ZFS。（ref12782 blk32，2026-12-29 实取）
+V41.6.7.5	corpus_gap	12782	CL-RM-506942	official_doc	primary	D2	w2g15-v41-b029	supplemented	特性标志与互操作。（ref12782 blk30，2026-12-29 实取）
+V41.7.5.1	corpus_gap	12785	CL-RM-507015	official_doc	primary	D2	w2g15-v41-b030	supplemented	NPF 的设计重点。（ref12785 blk1，2026-12-29 实取）
+V41.7.5.1	corpus_gap	12785	CL-RM-507016	official_doc	primary	D2	w2g15-v41-b030	supplemented	NPF 的编写年份与许可。（ref12785 blk2，2026-12-29 实取）
+V41.7.5.3	corpus_gap	12785	CL-RM-507017	official_doc	primary	D2	w2g15-v41-b030	supplemented	BPF 字节码的即时编译。（ref12785 blk4，2026-12-29 实取）
+V41.7.5.3	corpus_gap	12785	CL-RM-507018	official_doc	primary	D2	w2g15-v41-b030	supplemented	协议无关的优势。（ref12785 blk5，2026-12-29 实取）
+V41.7.5.4	corpus_gap	1993	CL-RM-507019	academic_work	primary	D2	w2g15-v41-b030	supplemented	网关与包转发。（ref1993 blk353，2026-12-29 实取）
+V41.7.5.4	corpus_gap	1993	CL-RM-507020	academic_work	primary	D2	w2g15-v41-b030	supplemented	npfctl 的显示与验证。（ref1993 blk356，2026-12-29 实取）
+V41.7.5.5	corpus_gap	12785	CL-RM-507021	official_doc	primary	D2	w2g15-v41-b030	supplemented	规则过程接口。（ref12785 blk5，2026-12-29 实取）
+V41.7.5.5	corpus_gap	12785	CL-RM-507022	official_doc	primary	D2	w2g15-v41-b030	supplemented	模块与接口原则。（ref12785 blk6，2026-12-29 实取）
+V41.11.6.1	corpus_gap	1586	CL-RM-507115	academic_work	primary	D2	w2g15-v41-b031	supplemented	早期发行日期序列。（ref1586 blk58，2026-12-29 实取）
+V41.11.6.1	corpus_gap	1586	CL-RM-507116	academic_work	primary	D2	w2g15-v41-b031	supplemented	后期发行日期序列。（ref1586 blk105，2026-12-29 实取）
+V41.11.6.2	corpus_gap	12756	CL-RM-507117	official_doc	primary	D2	w2g15-v41-b031	supplemented	8.0 公告概述。（ref12756 blk0，2026-12-29 实取）
+V41.11.6.2	corpus_gap	12756	CL-RM-507118	official_doc	primary	D2	w2g15-v41-b031	supplemented	8.0 公告亮点清单。（ref12756 blk1，2026-12-29 实取）
+V41.11.6.3	corpus_gap	1586	CL-RM-507119	academic_work	primary	D2	w2g15-v41-b031	supplemented	发行公告列表（2002—2007）。（ref1586 blk1，2026-12-29 实取）
+V41.11.6.3	corpus_gap	1586	CL-RM-507120	academic_work	primary	D2	w2g15-v41-b031	supplemented	发行公告列表（2017—2020）。（ref1586 blk2，2026-12-29 实取）
+V41.11.6.4	corpus_gap	1586	CL-RM-507121	academic_work	primary	D2	w2g15-v41-b031	supplemented	6.x 至 7.0.1 发行日期。（ref1586 blk1，2026-12-29 实取）
+V41.11.6.4	corpus_gap	1586	CL-RM-507122	academic_work	primary	D2	w2g15-v41-b031	supplemented	9.1 至 11.0 发行日期。（ref1586 blk2，2026-12-29 实取）
+V41.11.1.1	corpus_gap	1993	CL-RM-507175	academic_work	primary	D2	w2g15-v41-b032	supplemented	基本特性清单。（ref1993 blk50，2026-12-29 实取）
+V41.11.1.1	corpus_gap	1586	CL-RM-507176	academic_work	primary	D2	w2g15-v41-b032	supplemented	最初重点与架构无关性。（ref1586 blk52，2026-12-29 实取）
+V41.11.1.2	corpus_gap	1993	CL-RM-507177	academic_work	primary	D2	w2g15-v41-b032	supplemented	间接优势与代码库。（ref1993 blk50，2026-12-29 实取）
+V41.11.1.2	corpus_gap	1648	CL-RM-507178	academic_work	primary	D2	w2g15-v41-b032	supplemented	C 语言可移植目标。（ref1648 blk8，2026-12-29 实取）
+V41.11.1.3	corpus_gap	1993	CL-RM-507179	academic_work	primary	D2	w2g15-v41-b032	supplemented	一致性选择。（ref1993 blk51，2026-12-29 实取）
+V41.11.1.3	corpus_gap	1993	CL-RM-507180	academic_work	primary	D2	w2g15-v41-b032	supplemented	范围与源码。（ref1993 blk49，2026-12-29 实取）
+V41.11.1.4	corpus_gap	11426	CL-RM-507181	official_doc	primary	D2	w2g15-v41-b032	supplemented	硬件范围。（ref11426 blk0，2026-12-29 实取）
+V41.11.1.4	corpus_gap	1993	CL-RM-507182	academic_work	primary	D2	w2g15-v41-b032	supplemented	平台清单。（ref1993 blk50，2026-12-29 实取）
+V41.11.1.5	corpus_gap	1993	CL-RM-507183	academic_work	primary	D2	w2g15-v41-b032	supplemented	新旧硬件性能。（ref1993 blk51，2026-12-29 实取）
+V41.11.1.5	corpus_gap	1648	CL-RM-507184	academic_work	primary	D2	w2g15-v41-b032	supplemented	可移植性的极限。（ref1648 blk11，2026-12-29 实取）
+V41.11.2.1	corpus_gap	12756	CL-RM-507393	official_doc	primary	D2	w2g15-v41-b033	supplemented	8.0 实现清单。（ref12756 blk3，2026-12-29 实取）
+V41.11.2.1	corpus_gap	12756	CL-RM-507394	official_doc	primary	D2	w2g15-v41-b033	supplemented	8.0 工具链清单。（ref12756 blk7，2026-12-29 实取）
+V41.11.2.2	corpus_gap	12756	CL-RM-507395	official_doc	primary	D2	w2g15-v41-b033	supplemented	FDT 与板卡数量。（ref12756 blk6，2026-12-29 实取）
+V41.11.2.2	corpus_gap	12711	CL-RM-507396	official_doc	primary	D2	w2g15-v41-b033	supplemented	单内核覆盖。（ref12711 blk2，2026-12-29 实取）
+V41.11.2.3	corpus_gap	1586	CL-RM-507397	academic_work	primary	D2	w2g15-v41-b033	supplemented	衍生与来源。（ref1586 blk53，2026-12-29 实取）
+V41.11.2.3	corpus_gap	1993	CL-RM-507398	academic_work	primary	D2	w2g15-v41-b033	supplemented	源流。（ref1993 blk49，2026-12-29 实取）
+V41.11.2.4	corpus_gap	11509	CL-RM-507399	official_doc	primary	D2	w2g15-v41-b033	supplemented	审批规范。（ref11509 blk7，2026-12-29 实取）
+V41.11.2.4	corpus_gap	12752	CL-RM-507400	official_doc	primary	D2	w2g15-v41-b033	supplemented	KNF 风格指南。（ref12752 blk2，2026-12-29 实取）
+V41.11.2.5	corpus_gap	1993	CL-RM-507401	academic_work	primary	D2	w2g15-v41-b033	supplemented	pkgsrc 集合。（ref1993 blk51，2026-12-29 实取）
+V41.11.2.5	corpus_gap	12755	CL-RM-507402	official_doc	primary	D2	w2g15-v41-b033	supplemented	测试套件。（ref12755 blk2，2026-12-29 实取）
+V41.11.3.1	corpus_gap	1993	CL-RM-507474	academic_work	primary	D2	w2g15-v41-b034	supplemented	BSD 分支的工具与思想。（ref1993 blk49，2026-12-29 实取）
+V41.11.3.1	corpus_gap	1137	CL-RM-507475	academic_work	primary	D2	w2g15-v41-b034	supplemented	套接字接口与多层网络架构。（ref1137 blk257，2026-12-29 实取）
+V41.11.3.2	corpus_gap	11266	CL-RM-507476	official_doc	primary	D2	w2g15-v41-b034	supplemented	if_bridge 源自 NetBSD。（ref11266 blk155，2026-12-29 实取）
+V41.11.3.2	corpus_gap	11015	CL-RM-507477	web_archive	primary	D2	w2g15-v41-b034	supplemented	OpenBSD 代码库分叉。（ref11015 blk5，2026-12-29 实取）
+V41.11.3.3	corpus_gap	1648	CL-RM-507478	academic_work	primary	D2	w2g15-v41-b034	supplemented	可移植的定义。（ref1648 blk0，2026-12-29 实取）
+V41.11.3.3	corpus_gap	1575	CL-RM-507479	academic_work	primary	D2	w2g15-v41-b034	supplemented	FreeBSD 小组成立。（ref1575 blk25，2026-12-29 实取）
+V41.11.3.4	corpus_gap	1586	CL-RM-507480	academic_work	primary	D2	w2g15-v41-b034	supplemented	早期发行日期。（ref1586 blk1，2026-12-29 实取）
+V41.11.3.4	corpus_gap	1586	CL-RM-507481	academic_work	primary	D2	w2g15-v41-b034	supplemented	近期发行日期。（ref1586 blk2，2026-12-29 实取）
+V41.11.3.5	corpus_gap	10339	CL-RM-507482	official_doc	primary	D2	w2g15-v41-b034	supplemented	gzip 移植。（ref10339 blk346，2026-12-29 实取）
+V41.11.3.5	corpus_gap	10385	CL-RM-507483	official_doc	primary	D2	w2g15-v41-b034	supplemented	GENET 驱动部分衍生。（ref10385 blk215，2026-12-29 实取）
+V41.11.4.1	corpus_gap	1648	CL-RM-507486	academic_work	primary	D2	w2g15-v41-b035	supplemented	接口差异。（ref1648 blk6，2026-12-29 实取）
+V41.11.4.1	corpus_gap	1137	CL-RM-507487	academic_work	primary	D2	w2g15-v41-b035	supplemented	人力限制。（ref1137 blk257，2026-12-29 实取）
+V41.11.4.2	corpus_gap	1993	CL-RM-507488	academic_work	primary	D2	w2g15-v41-b035	supplemented	平台数与代码质量。（ref1993 blk50，2026-12-29 实取）
+V41.11.4.2	corpus_gap	12757	CL-RM-507489	official_doc	primary	D2	w2g15-v41-b035	supplemented	批量构建资源消耗。（ref12757 blk4，2026-12-29 实取）
+V41.11.4.3	corpus_gap	12756	CL-RM-507490	official_doc	primary	D2	w2g15-v41-b035	supplemented	FDT 与内核数。（ref12756 blk6，2026-12-29 实取）
+V41.11.4.3	corpus_gap	12711	CL-RM-507491	official_doc	primary	D2	w2g15-v41-b035	supplemented	单内核。（ref12711 blk2，2026-12-29 实取）
+V41.11.4.4	corpus_gap	1137	CL-RM-507492	academic_work	primary	D2	w2g15-v41-b035	supplemented	三步发布。（ref1137 blk257，2026-12-29 实取）
+V41.11.4.4	corpus_gap	12754	CL-RM-507493	official_doc	primary	D2	w2g15-v41-b035	supplemented	ATF 自动化。（ref12754 blk3，2026-12-29 实取）
+V41.11.4.5	corpus_gap	1137	CL-RM-507494	academic_work	primary	D2	w2g15-v41-b035	supplemented	及时跟进发行。（ref1137 blk257，2026-12-29 实取）
+V41.11.4.5	corpus_gap	12757	CL-RM-507495	official_doc	primary	D2	w2g15-v41-b035	supplemented	限集构建。（ref12757 blk5，2026-12-29 实取）
+V41.11.5.1	corpus_gap	1993	CL-RM-507545	academic_work	primary	D2	w2g15-v41-b036	supplemented	4.4BSD Lite 整合。（ref1993 blk49，2026-12-29 实取）
+V41.11.5.1	corpus_gap	12754	CL-RM-507546	official_doc	primary	D2	w2g15-v41-b036	supplemented	ATF 工具。（ref12754 blk4，2026-12-29 实取）
+V41.11.5.2	corpus_gap	12751	CL-RM-507547	official_doc	primary	D2	w2g15-v41-b036	supplemented	xen 扩展。（ref12751 blk0，2026-12-29 实取）
+V41.11.5.2	corpus_gap	12711	CL-RM-507548	official_doc	primary	D2	w2g15-v41-b036	supplemented	单内核。（ref12711 blk2，2026-12-29 实取）
+V41.11.5.3	corpus_gap	12757	CL-RM-507549	official_doc	primary	D2	w2g15-v41-b036	supplemented	多机构建软件包。（ref12757 blk3，2026-12-29 实取）
+V41.11.5.3	corpus_gap	12711	CL-RM-507550	official_doc	primary	D2	w2g15-v41-b036	supplemented	evbarm 移植。（ref12711 blk1，2026-12-29 实取）
+V41.11.5.4	corpus_gap	1137	CL-RM-507551	academic_work	primary	D2	w2g15-v41-b036	supplemented	套接字接口小幅扩展。（ref1137 blk257，2026-12-29 实取）
+V41.11.5.4	corpus_gap	12752	CL-RM-507552	official_doc	primary	D2	w2g15-v41-b036	supplemented	KNF 风格指南。（ref12752 blk2，2026-12-29 实取）
+V41.11.5.5	corpus_gap	1586	CL-RM-507553	academic_work	primary	D2	w2g15-v41-b036	supplemented	发行记录。（ref1586 blk1，2026-12-29 实取）
+V41.11.5.5	corpus_gap	12756	CL-RM-507554	official_doc	primary	D2	w2g15-v41-b036	supplemented	源码许可。（ref12756 blk9，2026-12-29 实取）
+V41.11.6.5	corpus_gap	1586	CL-RM-507606	academic_work	primary	D2	w2g15-v41-b037	supplemented	家族树。（ref1586 blk119，2026-12-29 实取）
+V41.11.6.5	corpus_gap	1586	CL-RM-507607	academic_work	primary	D2	w2g15-v41-b037	supplemented	发行年序。（ref1586 blk1，2026-12-29 实取）
+V41.12.5.4	corpus_gap	1993	CL-RM-507608	academic_work	primary	D2	w2g15-v41-b037	supplemented	build.sh 目标清单。（ref1993 blk444，2026-12-29 实取）
+V41.12.5.4	corpus_gap	11509	CL-RM-507609	official_doc	primary	D2	w2g15-v41-b037	supplemented	致谢责任人。（ref11509 blk16，2026-12-29 实取）
+V41.12.7.2	corpus_gap	1993	CL-RM-507610	academic_work	primary	D2	w2g15-v41-b037	supplemented	指南读者。（ref1993 blk48，2026-12-29 实取）
+V41.12.7.2	corpus_gap	1993	CL-RM-507611	academic_work	primary	D2	w2g15-v41-b037	supplemented	贡献任务。（ref1993 blk470，2026-12-29 实取）
+V41.5.2.3	corpus_gap	12763	CL-RM-507612	official_doc	primary	D2	w2g15-v41-b037	supplemented	riscv 移植。（ref12763 blk0，2026-12-29 实取）
+V41.5.2.3	corpus_gap	12763	CL-RM-507613	official_doc	primary	D2	w2g15-v41-b037	supplemented	riscv 发行信息。（ref12763 blk1，2026-12-29 实取）
+V41.5.4.2	corpus_gap	11509	CL-RM-507614	official_doc	primary	D2	w2g15-v41-b037	supplemented	pull-up 前测试。（ref11509 blk11，2026-12-29 实取）
+V41.5.4.2	corpus_gap	11509	CL-RM-507615	official_doc	primary	D2	w2g15-v41-b037	supplemented	分支与单补丁提交。（ref11509 blk13，2026-12-29 实取）
+V41.5.4.5	corpus_gap	11509	CL-RM-507648	official_doc	primary	D2	w2g15-v41-b038	supplemented	releng 小组。（ref11509 blk11，2026-12-29 实取）
+V41.5.4.5	corpus_gap	12413	CL-RM-507649	official_doc	primary	D2	w2g15-v41-b038	supplemented	开发者名录。（ref12413 blk1，2026-12-29 实取）
+V41.5.5.1	corpus_gap	1586	CL-RM-507650	academic_work	primary	D2	w2g15-v41-b038	supplemented	早期发行日期。（ref1586 blk1，2026-12-29 实取）
+V41.5.5.1	corpus_gap	1586	CL-RM-507651	academic_work	primary	D2	w2g15-v41-b038	supplemented	近期发行日期。（ref1586 blk2，2026-12-29 实取）
+V41.5.5.4	corpus_gap	12756	CL-RM-507652	official_doc	primary	D2	w2g15-v41-b038	supplemented	下载渠道。（ref12756 blk8，2026-12-29 实取）
+V41.5.5.4	corpus_gap	12756	CL-RM-507653	official_doc	primary	D2	w2g15-v41-b038	supplemented	正式发布。（ref12756 blk0，2026-12-29 实取）
+V41.5.5.5	corpus_gap	12756	CL-RM-507654	official_doc	primary	D2	w2g15-v41-b038	supplemented	散列签署。（ref12756 blk9，2026-12-29 实取）
+V41.5.5.5	corpus_gap	12755	CL-RM-507655	official_doc	primary	D2	w2g15-v41-b038	supplemented	测试套件。（ref12755 blk3，2026-12-29 实取）
+V41.6.5.4	corpus_gap	1993	CL-RM-507656	academic_work	primary	D2	w2g15-v41-b038	supplemented	cgd 分层。（ref1993 blk155，2026-12-29 实取）
+V41.6.5.4	corpus_gap	1993	CL-RM-507657	academic_work	primary	D2	w2g15-v41-b038	supplemented	Adiantum 性能。（ref1993 blk156，2026-12-29 实取）
+V41.10.3.1	corpus_gap	1993	CL-RM-507680	academic_work	primary	D2	w2g15-v41-b039	supplemented	自定义镜像。（ref1993 blk467，2026-12-29 实取）
+V41.10.3.1	corpus_gap	1993	CL-RM-507681	academic_work	primary	D2	w2g15-v41-b039	supplemented	发行产物。（ref1993 blk441，2026-12-29 实取）
+V41.10.3.2	corpus_gap	12756	CL-RM-507682	official_doc	primary	D2	w2g15-v41-b039	supplemented	网络与 WAPBL。（ref12756 blk4，2026-12-29 实取）
+V41.10.3.2	corpus_gap	1993	CL-RM-507683	academic_work	primary	D2	w2g15-v41-b039	supplemented	cgd 逻辑磁盘驱动。（ref1993 blk155，2026-12-29 实取）
+V41.10.3.3	corpus_gap	1993	CL-RM-507684	academic_work	primary	D2	w2g15-v41-b039	supplemented	启动时加载约束。（ref1993 blk418，2026-12-29 实取）
+V41.10.3.3	corpus_gap	12756	CL-RM-507685	official_doc	primary	D2	w2g15-v41-b039	supplemented	虚拟固件与元数据。（ref12756 blk6，2026-12-29 实取）
+V41.10.3.4	corpus_gap	1993	CL-RM-507686	academic_work	primary	D2	w2g15-v41-b039	supplemented	自动化脚本。（ref1993 blk462，2026-12-29 实取）
+V41.10.3.4	corpus_gap	1993	CL-RM-507687	academic_work	primary	D2	w2g15-v41-b039	supplemented	镜像更新。（ref1993 blk466，2026-12-29 实取）
+V41.10.3.5	corpus_gap	12756	CL-RM-507688	official_doc	primary	D2	w2g15-v41-b039	supplemented	许可。（ref12756 blk9，2026-12-29 实取）
+V41.10.3.5	corpus_gap	1993	CL-RM-507689	academic_work	primary	D2	w2g15-v41-b039	supplemented	工作负载。（ref1993 blk417，2026-12-29 实取）
+V41.10.4.1	corpus_gap	1993	CL-RM-507722	academic_work	primary	D2	w2g15-v41-b040	supplemented	虚拟机用途。（ref1993 blk417，2026-12-29 实取）
+V41.10.4.1	corpus_gap	11512	CL-RM-507723	official_doc	primary	D2	w2g15-v41-b040	supplemented	NVMM 结构。（ref11512 blk1，2026-12-29 实取）
+V41.10.4.2	corpus_gap	1993	CL-RM-507724	academic_work	primary	D2	w2g15-v41-b040	supplemented	共享内核约束。（ref1993 blk418，2026-12-29 实取）
+V41.10.4.2	corpus_gap	1993	CL-RM-507725	academic_work	primary	D2	w2g15-v41-b040	supplemented	独立内核模拟。（ref1993 blk419，2026-12-29 实取）
+V41.10.4.3	corpus_gap	1993	CL-RM-507726	academic_work	primary	D2	w2g15-v41-b040	supplemented	便携设备。（ref1993 blk154，2026-12-29 实取）
+V41.10.4.3	corpus_gap	1993	CL-RM-507727	academic_work	primary	D2	w2g15-v41-b040	supplemented	权限与 securelevel。（ref1993 blk174，2026-12-29 实取）
+V41.10.4.4	corpus_gap	1993	CL-RM-507728	academic_work	primary	D2	w2g15-v41-b040	supplemented	CCD 拼接。（ref1993 blk176，2026-12-29 实取）
+V41.10.4.4	corpus_gap	1993	CL-RM-507729	academic_work	primary	D2	w2g15-v41-b040	supplemented	securelevel 2。（ref1993 blk292，2026-12-29 实取）
+V41.10.4.5	corpus_gap	11512	CL-RM-507730	official_doc	primary	D2	w2g15-v41-b040	supplemented	libnvmm。（ref11512 blk2，2026-12-29 实取）
+V41.10.4.5	corpus_gap	1993	CL-RM-507731	academic_work	primary	D2	w2g15-v41-b040	supplemented	swap_encrypt 开关。（ref1993 blk172，2026-12-29 实取）
+V41.10.5.1	corpus_gap	1841	CL-RM-507781	academic_work	primary	D2	w2g15-v41-b041	supplemented	启动过程。（ref1841 blk6，2026-12-29 实取）
+V41.10.5.1	corpus_gap	1841	CL-RM-507782	academic_work	primary	D2	w2g15-v41-b041	supplemented	2 秒。（ref1841 blk17，2026-12-29 实取）
+V41.10.5.2	corpus_gap	1993	CL-RM-507783	academic_work	primary	D2	w2g15-v41-b041	supplemented	硬件虚拟化。（ref1993 blk417，2026-12-29 实取）
+V41.10.5.2	corpus_gap	1841	CL-RM-507784	academic_work	primary	D2	w2g15-v41-b041	supplemented	精简设备模型。（ref1841 blk13，2026-12-29 实取）
+V41.10.5.3	corpus_gap	1841	CL-RM-507785	academic_work	primary	D2	w2g15-v41-b041	supplemented	内存。（ref1841 blk15，2026-12-29 实取）
+V41.10.5.3	corpus_gap	1841	CL-RM-507786	academic_work	primary	D2	w2g15-v41-b041	supplemented	精简内核配置。（ref1841 blk10，2026-12-29 实取）
+V41.10.5.4	corpus_gap	1841	CL-RM-507787	academic_work	primary	D2	w2g15-v41-b041	supplemented	hypercall。（ref1841 blk8，2026-12-29 实取）
+V41.10.5.4	corpus_gap	1993	CL-RM-507788	academic_work	primary	D2	w2g15-v41-b041	supplemented	多 hypervisor。（ref1993 blk417，2026-12-29 实取）
+V41.10.5.5	corpus_gap	1841	CL-RM-507789	academic_work	primary	D2	w2g15-v41-b041	supplemented	AWS Lambda。（ref1841 blk6，2026-12-29 实取）
+V41.10.5.5	corpus_gap	1993	CL-RM-507790	academic_work	primary	D2	w2g15-v41-b041	supplemented	无加速。（ref1993 blk417，2026-12-29 实取）
+V41.8.1.1	corpus_gap	2791	CL-RM-507799	academic_work	primary	D2	w2g15-v41-b042	supplemented	创建时点。（ref2791 blk0，2026-12-29 实取）
+V41.8.1.1	corpus_gap	2791	CL-RM-507800	academic_work	primary	D2	w2g15-v41-b042	supplemented	Ports 源头。（ref2791 blk7，2026-12-29 实取）
+V41.8.1.2	corpus_gap	2791	CL-RM-507801	academic_work	primary	D2	w2g15-v41-b042	supplemented	起步。（ref2791 blk4，2026-12-29 实取）
+V41.8.1.2	corpus_gap	2791	CL-RM-507802	academic_work	primary	D2	w2g15-v41-b042	supplemented	批量构建框架。（ref2791 blk5，2026-12-29 实取）
+V41.8.1.3	corpus_gap	61	CL-RM-507803	academic_work	primary	D2	w2g15-v41-b042	supplemented	字段表。（ref61 blk57，2026-12-29 实取）
+V41.8.1.3	corpus_gap	61	CL-RM-507804	academic_work	primary	D2	w2g15-v41-b042	supplemented	pkg-descr。（ref61 blk59，2026-12-29 实取）
+V41.8.1.4	corpus_gap	2791	CL-RM-507805	academic_work	primary	D2	w2g15-v41-b042	supplemented	跨平台外扩。（ref2791 blk1，2026-12-29 实取）
+V41.8.1.4	corpus_gap	2791	CL-RM-507806	academic_work	primary	D2	w2g15-v41-b042	supplemented	Open Packages。（ref2791 blk5，2026-12-29 实取）
+V41.8.1.5	corpus_gap	2791	CL-RM-507807	academic_work	primary	D2	w2g15-v41-b042	supplemented	规模。（ref2791 blk1，2026-12-29 实取）
+V41.8.1.5	corpus_gap	2791	CL-RM-507808	academic_work	primary	D2	w2g15-v41-b042	supplemented	规模扩展。（ref2791 blk8，2026-12-29 实取）
+V41.8.2.1	corpus_gap	2791	CL-RM-507812	academic_work	primary	D2	w2g15-v41-b043	supplemented	buildlink。（ref2791 blk1，2026-12-29 实取）
+V41.8.2.1	corpus_gap	12766	CL-RM-507813	official_doc	primary	D2	w2g15-v41-b043	supplemented	两种用法。（ref12766 blk1，2026-12-29 实取）
+V41.8.2.2	corpus_gap	2791	CL-RM-507814	academic_work	primary	D2	w2g15-v41-b043	supplemented	元数据。（ref2791 blk16，2026-12-29 实取）
+V41.8.2.2	corpus_gap	61	CL-RM-507815	academic_work	primary	D2	w2g15-v41-b043	supplemented	许可证字段。（ref61 blk243，2026-12-29 实取）
+V41.8.2.4	corpus_gap	2791	CL-RM-507816	academic_work	primary	D2	w2g15-v41-b043	supplemented	取向之别。（ref2791 blk9，2026-12-29 实取）
+V41.8.2.4	corpus_gap	2791	CL-RM-507817	academic_work	primary	D2	w2g15-v41-b043	supplemented	bsd.port.mk。（ref2791 blk10，2026-12-29 实取）
+V41.8.2.5	corpus_gap	2791	CL-RM-507818	academic_work	primary	D2	w2g15-v41-b043	supplemented	发行节奏。（ref2791 blk2，2026-12-29 实取）
+V41.8.2.5	corpus_gap	2791	CL-RM-507819	academic_work	primary	D2	w2g15-v41-b043	supplemented	补丁回拉。（ref2791 blk13，2026-12-29 实取）
+V41.8.3.2	corpus_gap	12766	CL-RM-507820	official_doc	primary	D2	w2g15-v41-b043	supplemented	src 树。（ref12766 blk2，2026-12-29 实取）
+V41.8.3.2	corpus_gap	12766	CL-RM-507821	official_doc	primary	D2	w2g15-v41-b043	supplemented	xbase 与 xcomp。（ref12766 blk25，2026-12-29 实取）
+V41.8.4.2	corpus_gap	2791	CL-RM-507822	academic_work	primary	D2	w2g15-v41-b044	supplemented	Zoularis。（ref2791 blk1，2026-12-29 实取）
+V41.8.4.2	corpus_gap	12757	CL-RM-507823	official_doc	primary	D2	w2g15-v41-b044	supplemented	配置片段。（ref12757 blk11，2026-12-29 实取）
+V41.8.4.3	corpus_gap	2791	CL-RM-507824	academic_work	primary	D2	w2g15-v41-b044	supplemented	平台幅面。（ref2791 blk0，2026-12-29 实取）
+V41.8.4.3	corpus_gap	2791	CL-RM-507825	academic_work	primary	D2	w2g15-v41-b044	supplemented	平台名录。（ref2791 blk13，2026-12-29 实取）
+V41.8.4.4	corpus_gap	12757	CL-RM-507826	official_doc	primary	D2	w2g15-v41-b044	supplemented	日志线索。（ref12757 blk18，2026-12-29 实取）
+V41.8.4.4	corpus_gap	12757	CL-RM-507827	official_doc	primary	D2	w2g15-v41-b044	supplemented	状态线索。（ref12757 blk17，2026-12-29 实取）
+V41.8.5.4	corpus_gap	12766	CL-RM-507828	official_doc	primary	D2	w2g15-v41-b044	supplemented	镜像仓库。（ref12766 blk8，2026-12-29 实取）
+V41.8.5.4	corpus_gap	12766	CL-RM-507829	official_doc	primary	D2	w2g15-v41-b044	supplemented	换季换仓。（ref12766 blk12，2026-12-29 实取）
+V41.8.5.5	corpus_gap	12766	CL-RM-507830	official_doc	primary	D2	w2g15-v41-b044	supplemented	平台匹配。（ref12766 blk5，2026-12-29 实取）
+V41.8.5.5	corpus_gap	2791	CL-RM-507831	academic_work	primary	D2	w2g15-v41-b044	supplemented	签名可验。（ref2791 blk1，2026-12-29 实取）
+V41.8.6.1	corpus_gap	2791	CL-RM-507837	academic_work	primary	D2	w2g15-v41-b045	supplemented	季度韵律。（ref2791 blk2，2026-12-29 实取）
+V41.8.6.1	corpus_gap	2791	CL-RM-507838	academic_work	primary	D2	w2g15-v41-b045	supplemented	季度维护。（ref2791 blk13，2026-12-29 实取）
+V41.8.6.2	corpus_gap	2791	CL-RM-507839	academic_work	primary	D2	w2g15-v41-b045	supplemented	浅层管理。（ref2791 blk5，2026-12-29 实取）
+V41.8.6.2	corpus_gap	2791	CL-RM-507840	academic_work	primary	D2	w2g15-v41-b045	supplemented	日常职责。（ref2791 blk12，2026-12-29 实取）
+V41.8.6.5	corpus_gap	2791	CL-RM-507841	academic_work	primary	D2	w2g15-v41-b045	supplemented	规模开销。（ref2791 blk8，2026-12-29 实取）
+V41.8.6.5	corpus_gap	2791	CL-RM-507842	academic_work	primary	D2	w2g15-v41-b045	supplemented	分支开销。（ref2791 blk5，2026-12-29 实取）
+V41.8.7.5	corpus_gap	12766	CL-RM-507843	official_doc	primary	D2	w2g15-v41-b045	supplemented	漏洞清单。（ref12766 blk14，2026-12-29 实取）
+V41.8.7.5	corpus_gap	12766	CL-RM-507844	official_doc	primary	D2	w2g15-v41-b045	supplemented	可利用性。（ref12766 blk15，2026-12-29 实取）
+V41.7.1.1	corpus_gap	1137	CL-RM-507853	academic_work	primary	D2	w2g15-v41-b046	supplemented	网络框架。（ref1137 blk2502，2026-12-29 实取）
+V41.7.1.1	corpus_gap	1137	CL-RM-507854	academic_work	primary	D2	w2g15-v41-b046	supplemented	内部结构。（ref1137 blk2505，2026-12-29 实取）
+V41.7.1.2	corpus_gap	1137	CL-RM-507855	academic_work	primary	D2	w2g15-v41-b046	supplemented	三层划分。（ref1137 blk2505，2026-12-29 实取）
+V41.7.1.2	corpus_gap	1137	CL-RM-507856	academic_work	primary	D2	w2g15-v41-b046	supplemented	传输层。（ref1137 blk2507，2026-12-29 实取）
+V41.7.1.3	corpus_gap	1137	CL-RM-507857	academic_work	primary	D2	w2g15-v41-b046	supplemented	数据下行。（ref1137 blk2510，2026-12-29 实取）
+V41.7.1.3	corpus_gap	1137	CL-RM-507858	academic_work	primary	D2	w2g15-v41-b046	supplemented	协议开关。（ref1137 blk2514，2026-12-29 实取）
+V41.7.1.4	corpus_gap	1137	CL-RM-507859	academic_work	primary	D2	w2g15-v41-b046	supplemented	协议定义。（ref1137 blk2514，2026-12-29 实取）
+V41.7.1.4	corpus_gap	1137	CL-RM-507860	academic_work	primary	D2	w2g15-v41-b046	supplemented	PR_RIGHTS。（ref1137 blk2521，2026-12-29 实取）
+V41.7.1.5	corpus_gap	1137	CL-RM-507861	academic_work	primary	D2	w2g15-v41-b046	supplemented	数据上行。（ref1137 blk2510，2026-12-29 实取）
+V41.7.1.5	corpus_gap	1137	CL-RM-507862	academic_work	primary	D2	w2g15-v41-b046	supplemented	PR_ADDR。（ref1137 blk2521，2026-12-29 实取）
+V41.7.3.1	corpus_gap	1137	CL-RM-507863	academic_work	primary	D2	w2g15-v41-b047	supplemented	接口标识。（ref1137 blk2523，2026-12-29 实取）
+V41.7.3.1	corpus_gap	1137	CL-RM-507864	academic_work	primary	D2	w2g15-v41-b047	supplemented	接口队列。（ref1137 blk2539，2026-12-29 实取）
+V41.7.3.3	corpus_gap	1137	CL-RM-507865	academic_work	primary	D2	w2g15-v41-b047	supplemented	门控标志。（ref1137 blk2539，2026-12-29 实取）
+V41.7.3.3	corpus_gap	1137	CL-RM-507866	academic_work	primary	D2	w2g15-v41-b047	supplemented	软件中断。（ref1137 blk2514，2026-12-29 实取）
+V41.7.3.4	corpus_gap	1137	CL-RM-507867	academic_work	primary	D2	w2g15-v41-b047	supplemented	输出交接。（ref1137 blk2539，2026-12-29 实取）
+V41.7.3.4	corpus_gap	1137	CL-RM-507868	academic_work	primary	D2	w2g15-v41-b047	supplemented	输入交接。（ref1137 blk2514，2026-12-29 实取）
+V41.7.6.1	corpus_gap	12785	CL-RM-507869	official_doc	primary	D2	w2g15-v41-b047	supplemented	NPF 定位。（ref12785 blk0，2026-12-29 实取）
+V41.7.6.1	corpus_gap	12785	CL-RM-507870	official_doc	primary	D2	w2g15-v41-b047	supplemented	NPF 自研。（ref12785 blk2，2026-12-29 实取）
+V41.7.6.5	corpus_gap	1993	CL-RM-507871	official_doc	primary	D2	w2g15-v41-b047	supplemented	转发默认。（ref1993 blk353，2026-12-29 实取）
+V41.7.6.5	corpus_gap	1993	CL-RM-507872	official_doc	primary	D2	w2g15-v41-b047	supplemented	npfctl。（ref1993 blk356，2026-12-29 实取）
+V41.7.4.2	corpus_gap	1993	CL-RM-507877	official_doc	primary	D2	w2g15-v41-b048	supplemented	接口统一。（ref1993 blk345，2026-12-29 实取）
+V41.7.4.2	corpus_gap	1993	CL-RM-507878	official_doc	primary	D2	w2g15-v41-b048	supplemented	用户态配置。（ref1993 blk344，2026-12-29 实取）
+V41.7.5.2	corpus_gap	1137	CL-RM-507879	academic_work	primary	D2	w2g15-v41-b048	supplemented	radix 查找。（ref1137 blk2613，2026-12-29 实取）
+V41.7.5.2	corpus_gap	1137	CL-RM-507880	academic_work	primary	D2	w2g15-v41-b048	supplemented	叶节点。（ref1137 blk2616，2026-12-29 实取）
+V41.7.6.2	corpus_gap	10458	CL-RM-507881	official_doc	primary	D2	w2g15-v41-b048	supplemented	IP 层落位。（ref10458 blk4，2026-12-29 实取）
+V41.7.6.2	corpus_gap	1993	CL-RM-507882	official_doc	primary	D2	w2g15-v41-b048	supplemented	IPsec 能力。（ref1993 blk333，2026-12-29 实取）
+V41.7.6.3	corpus_gap	12785	CL-RM-507883	official_doc	primary	D2	w2g15-v41-b048	supplemented	设计目标。（ref12785 blk1，2026-12-29 实取）
+V41.7.6.3	corpus_gap	12785	CL-RM-507884	official_doc	primary	D2	w2g15-v41-b048	supplemented	协议无关。（ref12785 blk4，2026-12-29 实取）

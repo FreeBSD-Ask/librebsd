@@ -29,3 +29,27 @@ V60.2.3.4	corpus_gap	11456	CL-RM-499424	official_doc	primary	D2	supp-V60-b003	su
 V60.2.3.4	corpus_gap	11457	CL-RM-499425	official_doc	primary	D2	supp-V60-b003	supplemented	ref posex 新建：POSIX ex 描述句 open／visual 两模式
 V60.2.3.5	corpus_gap	2721	CL-RM-499426	official_doc	primary	D2	supp-V60-b003	supplemented	ref2721 异句：- 选项脚本处理句
 V60.2.3.5	corpus_gap	11455	CL-RM-499427	official_doc	primary	D2	supp-V60-b003	supplemented	ref psosed 异句：脚本来源句
+V60.1.1.2	corpus_gap	1575	CL-RM-507505	academic_work	primary	D1	supp-V60-b249	supplemented	块锚 ref1575#19／#20／#30（许可前置）
+V60.1.1.3	corpus_gap	1575	CL-RM-507508	academic_work	primary	D1	supp-V60-b250	supplemented	块锚 ref1575#19／#19／#20（教学用途）
+V60.1.1.4	corpus_gap	1575	CL-RM-507511	academic_work	primary	D1	supp-V60-b251	supplemented	块锚 ref1575#30／#30／ref1137#58（文档集）
+V60.1.2.1	corpus_gap	1575	CL-RM-507514	academic_work	primary	D1	supp-V60-b252	supplemented	块锚 ref1575#4／#5／#10（发行单位）
+V60.1.2.2	corpus_gap	1575	CL-RM-507517	academic_work	primary	D1	supp-V60-b253	supplemented	块锚 ref1575#19／#10／#20（交付边界）
+V60.1.2.3	corpus_gap	1575	CL-RM-507520	academic_work	primary	D1	supp-V60-b254	supplemented	块锚 ref1575#10／#15（发行节奏）
+V60.1.2.4	corpus_gap	2683	CL-RM-507588	academic_work	primary	D1	supp-V60-b255	supplemented	块锚 ref2683#43／#39／#50（文档名录）
+V60.1.2.5	corpus_gap	1575	CL-RM-507591	academic_work	primary	D1	supp-V60-b256	supplemented	块锚 ref1575#25／#25／#26（机构接续）
+V60.1.3.2	corpus_gap	2683	CL-RM-507594	academic_work	primary	D1	supp-V60-b257	supplemented	块锚 ref2683#21／#30／#3（测试分工）
+V60.1.3.3	corpus_gap	2683	CL-RM-507597	academic_work	primary	D1	supp-V60-b258	supplemented	块锚 ref2683#6／#17／#44（过快节奏）
+V60.1.3.4	corpus_gap	2683	CL-RM-507600	academic_work	primary	D1	supp-V60-b259	supplemented	块锚 ref2683#5／#9／#14（提交纪律）
+V60.1.3.5	corpus_gap	2683	CL-RM-507603	academic_work	primary	D1	supp-V60-b260	supplemented	块锚 ref2683#6／#53／#46（固定节律）
+V60.1.4.1	corpus_gap	1137	CL-RM-507694	academic_work	primary	D1	supp-V60-b261	supplemented	块锚 ref1137#51／#53／ref2683#52（构成统计）
+V60.1.4.2	corpus_gap	1137	CL-RM-507697	academic_work	primary	D1	supp-V60-b262	supplemented	块锚 ref1137#53／ref2683#13／ref1137#238（构成层次）
+V60.1.4.3	corpus_gap	1575	CL-RM-507700	academic_work	primary	D1	supp-V60-b263	supplemented	块锚 ref1575#4／ref810#692／ref1927#632（配套关系）
+V60.1.4.4	corpus_gap	1575	CL-RM-507703	academic_work	primary	D1	supp-V60-b264	supplemented	块锚 ref1575#4／#5／#10（工具更替）
+V60.1.4.5	corpus_gap	2683	CL-RM-507706	academic_work	primary	D1	supp-V60-b265	supplemented	块锚 ref2683#51／ref1137#240／ref1137#243（工具取舍）
+V60.1.5.1	corpus_gap	12734	CL-RM-507709	academic_work	primary	D1	supp-V60-b266	supplemented	块锚 ref12734#5／#3／ref1575#30（四条条款）
+V60.1.5.2	corpus_gap	12734	CL-RM-507748	academic_work	primary	D1	supp-V60-b267	supplemented	块锚 ref12734#5／ref1575#20／ref3925#0（广告致谢存废）
+V60.1.5.3	corpus_gap	12734	CL-RM-507751	academic_work	primary	D1	supp-V60-b268	supplemented	块锚 ref12734#3／ref10971#0／ref1565#387（名称禁用界限）
+V60.1.5.4	corpus_gap	1575	CL-RM-507754	academic_work	primary	D1	supp-V60-b269	supplemented	块锚 ref1575#20／#30／ref12734#3（自由再分发条件）
+V60.1.5.5	corpus_gap	12734	CL-RM-507757	academic_work	primary	D1	supp-V60-b270	supplemented	块锚 ref12734#5／#5／#5（许可变更生效）
+V60.1.6.1	corpus_gap	10971	CL-RM-507760	academic_work	primary	D1	supp-V60-b271	supplemented	块锚 ref10971#0／ref10366#0／ref3925#0（现代承接）
+V60.1.6.2	corpus_gap	1575	CL-RM-507763	academic_work	primary	D1	supp-V60-b272	supplemented	块锚 ref1575#19／ref1137#216／ref3925#0（源码可得性）

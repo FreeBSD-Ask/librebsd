@@ -21,3 +21,74 @@ V69.1.6.3	corpus_gap	12563	CL-RM-502567	official_doc	primary	D2	supp-V69-b010	su
 V69.1.6.3	corpus_gap	12563	CL-RM-502568	official_doc	primary	D2	supp-V69-b010	supplemented	ref12563#2｜man pages 在网页与 man80.tgz 都有。
 V69.1.6.4	corpus_gap	12563	CL-RM-502583	official_doc	primary	D2	supp-V69-b011	supplemented	ref12563#url｜FAQ 第 1 章导航把手册页与邮件列表、迁移等并列。
 V69.1.6.4	corpus_gap	12567	CL-RM-502584	official_doc	primary	D2	supp-V69-b011	supplemented	ref12567#2｜移植手册自述讲 ports 系统与提交准则。
+V69.1.2.1	corpus_gap	10721	CL-RM-495616	official_doc	secondary_authoritative	D1	supp-V69-b048	supplemented	ref10721#1｜manpath 列表远端含 2.2.8 至 1.0-RELEASE 的远古发行手册层位，按版本连续列示；等级：L3
+V69.1.4.2	corpus_gap	60	CL-RM-505866	academic_work	secondary_authoritative	D1	supp-V69-b048	supplemented	ref60#534｜FreeBSD 手册记：Ports Collection 是一组 Makefile、补丁与描述文件，每套用于编译安装一个应用，称为一个 port，默认存于 /usr/ports；等级：L3
+V69.1.4.4	corpus_gap	61	CL-RM-505907	academic_work	secondary_authoritative	D1	supp-V69-b051	supplemented	ref61#265｜Porter's Handbook 记：OPTIONS 可分组为单选、多选与组选项，各组的约束不同；OPTIONS 定义须在引入 bsd.port.options.mk 之前出现；等级：L3
+V69.1.5.4	corpus_gap	2073	CL-RM-501803	official_doc	secondary_authoritative	D1	supp-V69-b048	supplemented	ref2073#url｜DragonFly 项目史称采用 pkgsrc 框架管理所有非基本系统的第三方应用，以与其他使用该框架的 BSD 项目共享资源；等级：L3
+V69.1.6.6	corpus_gap	60	CL-RM-503672	academic_work	secondary_authoritative	D1	supp-V69-b051	supplemented	ref60#4600｜Handbook 列明升级路径：支持同版本补丁级更新、同主版本内升级到更高次版本、升级到下一主版本；回退或跨主版本跳跃不受支持；等级：L3
+V69.1.11.1	corpus_gap	12720	CL-RM-504812	official_doc	secondary_authoritative	D1	supp-V69-b049	supplemented	ref12720#url｜doceng 可径行回退破坏链接或拖垮站点构建的改动，无须等待原提交者回应；等级：L3
+V69.1.11.2	corpus_gap	741	CL-RM-504662	academic_work	secondary_authoritative	D1	supp-V69-b049	supplemented	ref741#17｜Ladan 的讲稿称 portmgr 的政策制定由 core 通过 charter 控制，并形成一套政策，涵盖包构建、文档、安全、法律、Ports 树方向与 port 争议仲裁；等级：L4
+V69.2.14.5	corpus_gap	10777	CL-4-315	web_archive	primary	D1	supp-V69-b057	supplemented	ref10777#0｜TUHS 镜像之 Mahoney《An Oral History of Unix》页述其项目形态（访谈主要参与者、19M 音频总结、转写与电子书）；等级：L2
+V69.5.3.2	corpus_gap	1797	CL-RM-504864	academic_work	secondary_authoritative	D1	supp-V69-b058	supplemented	ref1797#65｜FreeBSD Journal 记项目源码库与主要开发机自 Walnut Creek CD-ROM 迁往 Yahoo（其全公司运行 FreeBSD），并述 Justin Gibbs 2000 年创设基金会；等级：L3
+V69.5.4.4	corpus_gap	1553	CL-5-010	academic_work	secondary_authoritative	D1	supp-V69-b058	supplemented	ref1553#552｜McKusick 与 Benno Rice 记 BSDi 2000 年收购 Walnut Creek CDROM，开发者由此接触 BSD/OS 源码，并述内核多线程化的技术分歧；等级：L4
+V69.9.8.3	corpus_gap	4195	CL-RM-503799	academic_work	secondary_authoritative	D1	supp-V69-b058	supplemented	ref4195#0｜mckusick 站 BSD Daemon 页：图中绘图与图像版权归 Marshall Kirk McKusick 所有，并称 daemon 本无正式名字（Chuck 系 Walnut Creek 广告讹传）；等级：L4
+V69.3.7.4	corpus_gap	10735	CL-RM-495639	official_doc	secondary_authoritative	D1	supp-V69-b059	supplemented	ref10735#url｜FreeBSD 列表 FAQ 成文规定发帖须符合列表章程、行宽 75 字符折行并尽量不用 MIME；等级：L3
+V69.9.4.1	corpus_gap	11068	CL-RM-497497	web_archive	secondary_authoritative	D1	supp-V69-b060	supplemented	ref11068#url｜Computing History 馆藏条目著录《贝尔系统技术期刊》57 卷 6 期之二：期号、ISSN、日期 1984 年 10 月、格式平装 415 页；等级：L3
+V69.9.4.2	corpus_gap	10788	CL-RM-499071	web_archive	secondary_authoritative	D1	supp-V69-b061	supplemented	ref10788#url｜CHM 口述史目录以访谈者与被访者并列著录（Feigenbaum 访 Knuth、McCarthy 与 Nilsson 对谈）；等级：L3
+V69.9.5.1	corpus_gap	4058	CL-RM-506131	academic_work	secondary_authoritative	D1	supp-V69-b062	supplemented	ref4058#0｜CSRG 档案四张 CD-ROM：#1 收 Berkeley Systems 1978—1986（1bsd 至 4.3 等）、#2 1987—1993（含 4.4BSD-Lite1）、#3 终版 4.4／4.4BSD-Lite2、#4 /usr/src 含 SCCS；等级：L3
+V69.9.6.3	corpus_gap	11396	CL-RM-499047	reference_book	secondary_authoritative	D1	supp-V69-b062	supplemented	ref11396#url｜TUHS Unix Tree 按版本逐条列确切年月：PDP-7 Unix 1970-01、First Edition Unix 1971-11；等级：L3
+V69.9.8.6	corpus_gap	11603	CL-RM-500217	official_doc	secondary_authoritative	D1	supp-V69-b062	supplemented	ref11603#url｜基金会商标条款列其在美国及他国使用之商标、服务标记与标识：THE POWER TO SERVE（Word Mark）；等级：L3
+V69.7.11.2	corpus_gap	804	CL-RM-504283	academic_work	secondary_authoritative	D1	supp-V69-b065	supplemented	ref804#26｜《4.3BSD UNIX 操作系统设计与实现》丛书页载属 Addison-Wesley Series in Computer Science，并列咨询编辑、赞助编辑与制作人员署名；等级：L3
+V69.9.4.4	corpus_gap	10867	CL-RM-496078	web_archive	secondary_authoritative	D1	supp-V69-b068	supplemented	ref10867#url｜TUHS 档案目录 McIlroy_v0：01-s1.pdf 等分节 PDF 依页段排列，另附 UnixEditionZero-OCR.pdf；等级：L3
+V69.9.10.2	corpus_gap	10741	CL-RM-496048	web_archive	secondary_authoritative	D1	supp-V69-b068	supplemented	ref10741#url｜TUHSI 为维多利亚州注册之协会，宗旨保存维护历史 UNIX 器物并为 UNIX 及史讨论提供论坛；等级：L3
+V69.9.5.3	corpus_gap	1787	CL-RM-505197	academic_work	secondary_authoritative	D1	supp-V69-b069	supplemented	ref1787#4｜FreeBSD Journal 专文：FreeBSD 源自学术研究，由加州大学伯克利分校 CSRG 于 1970 年代中期至 1990 年代开发的 4.4-Lite 版 BSD 衍生；等级：L4
+V69.9.10.4	corpus_gap	60	CL-RM-503006	academic_work	secondary_authoritative	D1	supp-V69-b069	supplemented	ref60#6193｜FreeBSD 手册指 CSRG 旧发行归档（mckusick.com/csrg）：4CD 集收 1BSD 至 4.4BSD 与 4.4BSD-Lite2（未收 2.11BSD），末盘另存最终源码与 SCCS；等级：L4
+V69.5.4.2	corpus_gap	12064	CL-RM-505575	magazine-article	secondary_authoritative	D1	supp-V69-b072	supplemented	ref12064#url｜2000-06《Boardwatch》：BSDI 与 Walnut Creek CD-ROM 合并把商业 BSD/OS 厂商与 FreeBSD 主要分发商带到一起；等级：L3
+V69.6.10.3	corpus_gap	12652	CL-RM-503170	official_doc	secondary_authoritative	D1	supp-V69-b072	supplemented	ref12652#0｜FreeBSD 官方管理页：Cluster Administrators 负责维护项目分布式工作与通信所依赖的机器与服务；等级：L4
+V69.6.6.1	corpus_gap	10482	CL-RM-494706	official_doc	secondary_authoritative	D1	supp-V69-b073	supplemented	ref10482#url｜BSDCan 2024 赞助页 A/V Sponsorships：BSDCons 租流媒体硬件花费过高，改以采购方式征集采集设备（200—3000 美元四档）；等级：L3
+V69.1.1.3	corpus_gap	12490	CL-RM-507809	official_doc	secondary_authoritative	D1	supp-V69-b077	supplemented	ref12490#0｜44doc 索引页称 O'Reilly 印刷本可取全缺失文档，但不值得折腾，且已相当过时；等级：L3
+V69.1.1.5	corpus_gap	12490	CL-RM-507810	official_doc	secondary_authoritative	D1	supp-V69-b077	supplemented	ref12490#0｜44doc 索引页把 4.4BSD Documents 分为 PAPERS、PSD、SMM、USD 与 IPv6 五类分册；等级：L3
+V69.2.14.1	corpus_gap	10791	CL-RM-495782	web_archive	secondary_authoritative	D1	supp-V69-b078	supplemented	ref10791#url｜BSD Now 订阅源载 689 条集目，首条 2013-09-04、末条 2026-11-12，周更积累逾十三年；等级：L3
+V69.3.7.2	corpus_gap	10736	CL-RM-495647	official_doc	secondary_authoritative	D1	supp-V69-b079	supplemented	ref10736#url｜Handbook 规则规定发帖话题须贴合所在列的基本描述，技术列须含技术讨论；等级：L3
+V69.9.8.2	corpus_gap	11603	CL-RM-500218	official_doc	secondary_authoritative	D1	supp-V69-b080	supplemented	ref11603#url｜商标许可由基金会独占授予：基金会代表项目授予商标使用许可，项目侧不另设授权口；等级：L3
+V69.9.8.5	corpus_gap	11550	CL-RM-503149	academic_work	secondary_authoritative	D1	supp-V69-b080	supplemented	ref11550#0｜FreeBSD 9.0-RELEASE 发布说明页眉写明“FreeBSD is a registered trademark of the FreeBSD Foundation”；等级：L4
+V69.9.10.3	corpus_gap	10741	CL-RM-496965	web_archive	secondary_authoritative	D1	supp-V69-b084	supplemented	ref10741#url｜TUHS 章程页记其宗旨为保存维护历史 UNIX 器件并提供讨论论坛，Unix Tree 提供旧源码的网页浏览；等级：L3
+V69.7.8.3	corpus_gap	10723	CL-RM-495618	official_doc	secondary_authoritative	D1	supp-V69-b085	supplemented	ref10723#url｜文档门户分列 Handbook／FAQ／Articles／Books／Manual pages 等体裁，手册页档自称世界最大手册页存档；等级：L3
+V69.3.5.6	corpus_gap	10733	CL-RM-495635	official_doc	secondary_authoritative	D1	supp-V69-b087	supplemented	ref10733#0｜lists.freebsd.org 统一索引项目公共列表，自述为全量建档并提供 mlmmj 迁移前后两段归档入口；等级：L3
+V69.3.6.4	corpus_gap	10809	CL-RM-500021	official_doc	secondary_authoritative	D1	supp-V69-b087	supplemented	ref10809#url｜OpenBSD 官方有意收紧列表数量：减少跨投并确保信息分发给广泛受众；等级：L3
+V69.9.10.1	corpus_gap	10741	CL-RM-497723	web_archive	secondary_authoritative	D1	supp-V69-b089	supplemented	ref10741#url｜TUHS 首页并列三项遗产服务：Unix Archive 镜像、Unix Tree 网页浏览与 Heritage Wiki（信息、轶事与论文）；等级：L3
+V69.3.7.6	corpus_gap	10809	CL-RM-495849	official_doc	secondary_authoritative	D1	supp-V69-b090	supplemented	ref10809#url｜礼法成文的功课条：发帖先查文档与归档；主题行要有用，空主题会被退回；等级：L3
+V69.3.12.5	corpus_gap	10809	CL-RM-500296	official_doc	secondary_authoritative	D1	supp-V69-b090	supplemented	ref10809#url｜主题行的基本规定：主题行须有意义，空主题退回列表管理并延迟送达；等级：L3
+V69.9.4.3	corpus_gap	11327	CL-RM-498782	web_archive	secondary_authoritative	D1	supp-V69-b090	supplemented	ref11327#url｜第五版手册（1974-06 制）存于 Computer History Museum，藏品编号 102641833，属该公司手册与营销资料藏品集，来源为 FIC 捐赠；等级：L3
+V69.9.6.2	corpus_gap	10699	CL-RM-495543	web_archive	secondary_authoritative	D1	supp-V69-b093	supplemented	ref10699#0｜TUHS 的 utree.pl 网页界面在线逐层列出 2BSD 发行源码树：页载 2BSD 简介、Henry Spencer 捐赠来源说明；等级：L3
+V69.3.9.5	corpus_gap	60	CL-RM-506171	academic_work	secondary_authoritative	D1	supp-V69-b095	supplemented	ref60#6197｜FreeBSD 手册记：发往 FreeBSD 邮件列表的信件会永久存档；当隐私成为顾虑时，可考虑用一次性次级邮箱地址并只发布公开信息；等级：L3
+V69.9.7.3	corpus_gap	12382	CL-RM-502151	official_doc	secondary_authoritative	D1	supp-V69-b096	supplemented	ref12382#0｜发行件的形态变化：8.0 发行镜像分 dvd1、disc1、livefs、bootonly、memstick 五种，各对应安装／救援／网络安装不同用途；等级：L3
+V69.9.11.5	corpus_gap	12720	CL-RM-504809	official_doc	secondary_authoritative	D1	supp-V69-b096	supplemented	ref12720#url｜doceng 章程载两类 doc 提交位：翻译提交位限于特定语言，完整提交位仅授予已证明英语写作能力的申请者；等级：L3
+V69.1.3.1	corpus_gap	10872	CL-RM-496092	official_doc	secondary_authoritative	D1	supp-V69-b098	supplemented	ref10872#url｜FreeBSD 手册自述其起点：1993 年初由“非官方 386BSD 补丁包”最后三位协调者（Nate Williams、Rod Grimes、Jordan Hubbard）发起，早期工作名即 386BSD 0.5／386BSD Interim；等级：L3
+V69.7.3.5	corpus_gap	10265	CL-RM-499402	official_doc	secondary_authoritative	D1	supp-V69-b099	supplemented	ref10265#url｜FreeBSD 官方手册 Jails 章记：chroot 逃逸路径经年累积，已不适合服务加固；jail 把虚拟化扩展到文件系统、用户集与网络子系统三个攻击面，并以细粒度控制调校 jailed 环境的访问；等级：L3
+V69.9.11.2	corpus_gap	10911	CL-RM-503329	official_doc	secondary_authoritative	D1	supp-V69-b101	supplemented	ref10911#58｜FreeBSD 基金会季报自述其职能包括 organizes events and developer summits，并在 2025 年第四季度 Advocacy 栏记 11 月 6–7 日于 San Jose 举行的活动；等级：L4
+V69.2.12.1	corpus_gap	10892	CL-RM-504023	official_doc	secondary_authoritative	D1	supp-V69-b103	supplemented	ref10892#url｜FreeBSD 2.1 是自上一版 2.0.5 起、在 2.1-STABLE 分支上六个月工作的顶点；等级：L3
+V69.8.10.4	corpus_gap	10254	CL-RM-493882	official_doc	secondary_authoritative	D1	supp-V69-b103	supplemented	ref10254#url｜赞助方组文件按年代排列，处置定为永久保存：满 20 年后按 5 年一批移交国家档案馆；等级：L3
+V69.9.4.6	corpus_gap	10912	CL-RM-496314	official_doc	secondary_authoritative	D1	supp-V69-b103	supplemented	ref10912#url｜馆藏全宗含技术手册、草稿与笔记，并有大量磁带盘与 CD-ROM 载各阶段完整发行——移交范围由档案导引界定；等级：L4
+V69.9.5.5	corpus_gap	4058	CL-RM-503882	academic_work	secondary_authoritative	D1	supp-V69-b104	supplemented	ref4058#0｜档案专藏含四张 CD-ROM：前两碟收 Berkeley Systems 各年代段版本，第三碟收最后发行，第四碟收含 SCCS 的最终 /usr/src；等级：L4
+V69.4.5.3	corpus_gap	10665	CL-RM-497311	official_doc	secondary_authoritative	D1	supp-V69-b106	supplemented	ref10665#url｜FreeBSD 官方手册史节载明：Jordan 为改善无网络便利者的分发渠道而接洽 Walnut Creek CDROM；后者不仅支持光盘发行 FreeBSD，更进一步向项目提供工作机与高速互联网连接；等级：L3
+V69.8.3.1	corpus_gap	10872	CL-RM-496165	official_doc	secondary_authoritative	D1	supp-V69-b106	supplemented	ref10872#url｜同一手册把和解诉讼写作“地平线上不期而至的乌云”——重大法律事件在项目自述中被边缘化为天气比喻；等级：L3
+V69.2.7.3	corpus_gap	1708	CL-RM-506170	academic_work	secondary_authoritative	D1	supp-V69-b107	supplemented	ref1708#1294｜法文 FreeBSD 手册开篇记：手册在持续演变，是许多人工作的成果，部分章节可能过时须更新；愿参与此项目者可致信 FreeBSD 文档项目邮件列表；等级：L3
+V69.8.3.5	corpus_gap	1575	CL-RM-500328	academic_work	secondary_authoritative	D1	supp-V69-b107	supplemented	ref1575#470｜4.4BSD-Lite 于 1994 年 6 月以网络发行的相同条款发布：允许源码与二进制形式的自由再分发，只要求保留加州大学版权声明并在使用时代码致谢；完整系统另作 4.4BSD-Encumbered 发行，仍须 USL 源码许可；等级：L4
+V69.3.10.4	corpus_gap	4076	CL-RM-503164	academic_work	secondary_authoritative	D1	supp-V69-b109	supplemented	ref4076#0｜Matthew Dillon 2003 年 7 月 16 日公告 DragonFly BSD——提交记录与公告给出可排序的时间证据；等级：L4
+V69.2.13.5	corpus_gap	61	CL-RM-503014	academic_work	primary	D1	supp-V69-b110	supplemented	ref61#662｜制作补丁前先抓取最新仓库并将改动变基其上，失败则须手动解决冲突；检查暂存改动后，用提交配合 format-patch 生成补丁，或由暂存差异生成统一 diff，其名取提交信息首行；等级：L2
+V69.8.5.4	corpus_gap	810	CL-RM-504652	academic_work	primary	D1	supp-V69-b111	supplemented	ref810#210｜萨卢斯记第一版《UNIX 程序员手册》（1971-11-03）按命令、系统调用、子程序、特殊文件、文件格式、用户维护程序、杂项分节，十五年后 4.3BSD 七卷手册仍按同样节次编排；等级：L2
+V69.7.3.3	corpus_gap	10316	CL-RM-496696	official_doc	secondary_authoritative	D1	supp-V69-b114	supplemented	ref10316#url｜FreeBSD 官方手册将数据完整性、池化存储与性能并列为 ZFS 三大设计目标，逐条陈述而未作轻重排序；等级：L3
+V69.8.4.1	corpus_gap	677	CL-RM-506758	academic_work	secondary_authoritative	D1	supp-V69-b114	supplemented	ref677#156｜BSD 之死叙事早期形态：ref677#156 记 Slashdot 评论“They say (said): BSD is dying.”；等级：L3
+V69.9.2.2	corpus_gap	1818	CL-RM-503148	academic_work	secondary_authoritative	D1	supp-V69-b114	supplemented	ref1818#57｜FreeBSD Foundation 是 501(c)(3) 非营利组织，代表项目签署合同与许可协议——商标与代管经法定实体对项目形成约束；等级：L4
+V69.5.5.5	corpus_gap	4113	CL-RM-503675	academic_work	secondary_authoritative	D1	supp-V69-b115	supplemented	ref4113#0｜13.2-RELEASE 公告说明另有 PGP 签名的公告版本（announce.asc），并逐项说明 dvd1 等镜像的用途；等级：L3
+V69.2.4.2	corpus_gap	12823	CL-RM-507938	web_archive	secondary_authoritative	D1	supp-V69-b117	supplemented	ref12823#url｜《4.4BSD 操作系统设计与实现》中译本由机械工业出版社 2012 年 1 月出版，李善平、刘文峰、马天驰译，ISBN 9787111366478；等级：L4
+V69.2.4.3	corpus_gap	55	CL-RM-502660	academic_work	secondary_authoritative	D1	supp-V69-b117	supplemented	ref55#180｜克尼汉《UNIX 传奇：历史与回忆》中的汤普森小传部分取自 2019 年 5 月东部复古电脑节的炉边谈话，活动视频可在 YouTube 找到；等级：L4
+V69.7.11.4	corpus_gap	1814	CL-RM-504688	academic_work	secondary_authoritative	D1	supp-V69-b121	supplemented	ref1814#27｜FreeBSD Journal 的代码评审专文称 Phabricator 等工具有若干优势：评审中的权衡与假设讨论若在私下邮件线程只留在参与者处，而在 Phabricator 中则被归档并可从提交的 URL 找到；等级：L4
+V69.7.9.6	corpus_gap	11509	CL-RM-500161	official_doc	secondary_authoritative	D1	supp-V69-b122	supplemented	ref11509#url｜生成式代码的准入禁令：大语言模型产出的代码被视为污染代码，须核心书面许可方可提交；等级：L3
+V69.4.5.1	corpus_gap	11064	CL-RM-497450	official_doc	secondary_authoritative	D1	supp-V69-b123	supplemented	ref11064#url｜FreeBSD 1.0-RELEASE packages/README 载明：二进制包（*_bin.tgz）装 /usr/local 或 /usr/gnu、源码包（*_src.tgz）装 /usr/ports；等级：L3
+V69.9.9.2	corpus_gap	1586	CL-RM-505355	academic_work	secondary_authoritative	D1	supp-V69-b124	supplemented	ref1586#4｜NetBSD 官方史页所附的家族树（文本图）把 FreeBSD 1.0、1.1、1.1.5、1.1.5.1 与 4.4BSD-Lite、NetBSD、BSD/386 等并列，用连线表示版本关系；等级：L4
+V69.6.6.4	corpus_gap	12563	CL-RM-503089	official_doc	secondary_authoritative	D1	supp-V69-b125	supplemented	ref12563#url｜OpenBSD FAQ 称项目持续需要现金以支付设备与网络连接等费用；Fogel 称雇主以薪资、办公场地与网络带宽三条通道补贴 BSD 项目；等级：L3
+V69.9.1.1	corpus_gap	10459	CL-RM-494584	official_doc	secondary_authoritative	D1	supp-V69-b129	supplemented	ref10459#url｜BSDCan 官方以二十周年表述 2024 年届，会期分教程两日与会议两日，会场为渥太华大学 Desmarais 楼；等级：L3
+V69.8.3.2	corpus_gap	3778	CL-RM-504545	academic_work	secondary_authoritative	D1	supp-V69-b134	supplemented	ref3778#84｜回忆录记：USL 被 AT&T 卖给 Novell 后，1994 年 1 月达成和解——Networking Release 2 的一万八千文件中移除三个文件，另作若干小改；等级：L4
+V69.8.3.3	corpus_gap	11762	CL-RM-501190	official_doc	secondary_authoritative	D1	supp-V69-b134	supplemented	ref11762#url｜2001 年 4 月 4 日，Jordan Hubbard 宣布 Wind River 收购 BSDi 的 BSD/OS 商业软件资产；等级：L4

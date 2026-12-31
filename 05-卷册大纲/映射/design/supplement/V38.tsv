@@ -59,3 +59,22 @@ V38.2.2.2	corpus_gap	4390	CL-4-394	academic_work	secondary_authoritative	D1	2026
 V38.2.2.2	corpus_gap	4418	CL-4-398	academic_work	secondary_authoritative	D1	2026-12-21 008-7 V38-K 填充	supplemented	2026-12-21 清障补登记：ref4418#0（tree block 已存在，按块头补 ledger 记录）
 V38.2.2.5	corpus_gap	1588	CL-RM-497464	academic_work	secondary_authoritative	D1	2026-12-21 008-7 V38-M 填充	supplemented	2026-12-21 清障补登记：ref1588#3（tree block 已存在，按块头补 ledger 记录）
 V38.2.2.5	corpus_gap	4370	CL-RM-500114	official_doc	primary_authoritative	D1	2026-12-21 008-7 V38-M 填充	supplemented	2026-12-21 清障补登记：ref4370#0（tree block 已存在，按块头补 ledger 记录）
+V38.1.1.3	corpus_gap	1579	CL-RM-500455	academic_work	secondary_authoritative	D1	w2g17-v38-b057	supplemented	ref1579#20 D1（Hubbard 史稿自述：最初工作名 386BSD 0.5 与 386BSD Interim 之后才采 Greenman 所拟 FreeBSD 之名）
+V38.1.1.5	corpus_gap	1579	CL-RM-500457	academic_work	secondary_authoritative	D1	w2g17-v38-b057	supplemented	ref1579#22 D1（Hubbard 史稿自述：Walnut Creek CDROM 不仅支持光盘发行，还提供开发机与高速网络）
+V38.1.1.6	corpus_gap	1579	CL-RM-496632	academic_work	secondary_authoritative	D1	w2g17-v38-b057	supplemented	ref1579#22 D1（Hubbard 史稿自述：采纳 David Greenman 所起的 FreeBSD 之名，更名发生在撤回认可之后）
+V38.3.1.1	corpus_gap	11157	CL-RM-498095	interview	primary	D1	w2g17-v38-b058	supplemented	ref11157#url D1（Dillon 访谈自述：3.x 到 4.x 的 VM 系统修复以其为主要推动者，缓冲缓存亦然）
+V38.3.1.2	corpus_gap	11157	CL-RM-497987	interview	primary	D1	w2g17-v38-b058	supplemented	ref11157#url D1（Dillon 2003 年 10 月称，DragonFly 内核模型各 CPU 隔离运行、不使用互斥锁）
+V38.1.5.1	corpus_gap	1544	CL-4-001	academic_work	secondary_authoritative	D1	w2g17-v38-b059	supplemented	ref1544#10449 D1（Jolitz 夫妇 1991 年论文自述 386BSD 项目缘起与分工）
+V38.1.6.4	corpus_gap	156323	CL-RM-027436	usenet_mail	primary	ROW_MINE	w2g17-v38-b060	supplemented	扩写块：usenet_mail.messages.156323（L3 1994-11-17 Kenneth Stailey 荐书）
+V38.1.6.4	corpus_gap	2555918	CL-RM-334098	freebsd-hackers	primary	ROW_MINE	w2g17-v38-b060	supplemented	扩写块：freebsd-hackers.messages.2555918（L3 1995-10-19 Michael Smith 评书）
+V38.1.6.4	corpus_gap	2596643	CL-RM-403452	freebsd-hackers	primary	ROW_MINE	w2g17-v38-b060	supplemented	扩写块：freebsd-hackers.messages.2596643（L3 1997-11-05 Chuck Robey 荐书）
+V38.1.6.4	corpus_gap	2349007	CL-RM-347914	freebsd-questions	primary	ROW_MINE	w2g17-v38-b060	supplemented	扩写块：freebsd-questions.messages.2349007（L3 2008-07-23 James Tanis 辨析两本书）
+V38.3.5.1	corpus_gap	533	CL-5-100	academic_work	secondary_authoritative	D1	w2g17-v38-b061	supplemented	ref533#1 D1（Evans 2006 jemalloc 论文：malloc(3) 成为多处理器系统的瓶颈）
+V38.3.5.2	corpus_gap	533	CL-5-102	academic_work	secondary_authoritative	D1	w2g17-v38-b062	supplemented	ref533#5 D1（jemalloc 多 arena 分配与 round-robin 线程分配）
+V38.3.5.3	corpus_gap	533	CL-5-101	academic_work	secondary_authoritative	D1	w2g17-v38-b063	supplemented	ref533#1 D1（jemalloc 的前任是 Kamp 1998 年实现的 phkmalloc）
+V38.3.5.4	corpus_gap	533	CL-5-101	academic_work	secondary_authoritative	D1	w2g17-v38-b064	supplemented	ref533#1 D1（jemalloc 的前任是 Kamp 1998 年实现的 phkmalloc，设计于多处理器系统尚少的年代）
+V38.3.5.5	corpus_gap	533	CL-5-100	academic_work	secondary_authoritative	D1	w2g17-v38-b064	supplemented	ref533#28 D1（jemalloc 源码属 FreeBSD libc、论文在 BSDCan 2006 发表（双载体））
+V38.3.5.6	corpus_gap	4085	CL-10-057	web	primary	D1	w2g17-v38-b064	supplemented	ref4085#0 D1（jemalloc 在 Facebook 的改造与使用（2009））
+V38.3.4.1	corpus_gap	894	CL-7-008	academic_work	secondary_authoritative	D1	w2g17-v38-b065	supplemented	ref894#1 D1（TrustedBSD MAC Framework 由 Watson 等设计实现，为 FreeBSD 提供模块化访问控制扩展环境）
+V38.3.4.2	corpus_gap	206	CL-6-015	academic_work	secondary_authoritative	D1	w2g17-v38-b065	supplemented	ref206#1 D1（Capsicum 是 Watson 等提出的面向 UNIX 的实用 capability 框架）
+V38.3.4.6	corpus_gap	978	CL-7-015	academic_work	secondary_authoritative	D1	w2g17-v38-b066	supplemented	ref978#1 D1（FreeBSD 基金会 2024-11 委托 Capsicum 与 bhyve 安全审计报告）

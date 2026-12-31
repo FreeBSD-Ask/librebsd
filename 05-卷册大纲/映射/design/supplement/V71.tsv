@@ -206,3 +206,313 @@ V71.3.12.4	corpus_gap	11028	CL-RM-496973	official_doc	primary	D2	supp-V71-b034	s
 V71.3.12.4	corpus_gap	11029	CL-RM-496974	official_doc	primary	D2	supp-V71-b034	supplemented	联网补证：微软规划章 3,600 台两月／400 台每日句（2026-11-18 V71—V75 线 b034）
 V71.3.12.5	corpus_gap	11031	CL-RM-496975	official_doc	primary	D2	supp-V71-b034	supplemented	联网补证：Brooks 白皮书管理模型不适＋稳定性未兑现评价句（2026-11-18 V71—V75 线 b034）
 V71.3.12.5	corpus_gap	11030	CL-RM-496976	official_doc	primary	D2	supp-V71-b034	supplemented	联网补证：微软部署章同硬件显著吞吐成果句（2026-11-18 V71—V75 线 b034）
+V71.5.1.1	corpus_gap	2550	CL-RM-494907	academic_work	primary	D1	w2g18-b035	supplemented	联网补证：SPDX BSD-2-Clause 第 1 条（源码保留声明）（2026-12-29 008-18 w2g18-b035；SPDX／OSF 原文与官网页核过）
+V71.5.1.1	corpus_gap	11050	CL-RM-497451	official_doc	primary	D2	w2g18-b035	supplemented	联网补证：FreeBSD license 两条款分发义务随形态而分（2026-12-29 008-18 w2g18-b035；SPDX／OSF 原文与官网页核过）
+V71.5.1.1	corpus_gap	12588	CL-RM-502654	official_doc	primary	D2	w2g18-b035	supplemented	联网补证：SPDX 源文本 BSD-2-Clause 两形态分列（2026-12-29 008-18 w2g18-b035；SPDX／OSF 原文与官网页核过）
+V71.5.1.1	corpus_gap	10213	CL-RM-500668	academic_work	primary	D2	w2g18-b035	supplemented	联网补证：DDJ 1991-04 对 BSD 式许可与 copyleft 的对照（2026-12-29 008-18 w2g18-b035；SPDX／OSF 原文与官网页核过）
+V71.5.1.2	corpus_gap	2549	CL-RM-494908	academic_work	primary	D1	w2g18-b035	supplemented	联网补证：SPDX BSD-3-Clause 第 2 条（二进制复现声明）（2026-12-29 008-18 w2g18-b035；SPDX／OSF 原文与官网页核过）
+V71.5.1.2	corpus_gap	2550	CL-RM-494909	academic_work	primary	D1	w2g18-b035	supplemented	联网补证：SPDX BSD-2-Clause 第 2 条同旨（2026-12-29 008-18 w2g18-b035；SPDX／OSF 原文与官网页核过）
+V71.5.1.2	corpus_gap	10561	CL-RM-495071	official_doc	primary	D2	w2g18-b035	supplemented	联网补证：NetApp 法律通告 notice 文件载第三方版权与许可信息（2026-12-29 008-18 w2g18-b035；SPDX／OSF 原文与官网页核过）
+V71.5.1.2	corpus_gap	10446	CL-RM-495070	official_doc	primary	D2	w2g18-b035	supplemented	联网补证：NetApp KB 把组件细节指向法律通告节（2026-12-29 008-18 w2g18-b035；SPDX／OSF 原文与官网页核过）
+V71.5.1.3	corpus_gap	11050	CL-RM-497871	official_doc	primary	D2	w2g18-b035	supplemented	联网补证：FreeBSD 两条款无公开源码或改动之义务（2026-12-29 008-18 w2g18-b035；SPDX／OSF 原文与官网页核过）
+V71.5.1.3	corpus_gap	10672	CL-RM-504487	official_doc	primary	D2	w2g18-b035	supplemented	联网补证：OpenBSD 政策页复述原伯克利版权对私人或商业使用不设限（2026-12-29 008-18 w2g18-b035；SPDX／OSF 原文与官网页核过）
+V71.5.1.3	corpus_gap	10213	CL-RM-500802	academic_work	primary	D2	w2g18-b035	supplemented	联网补证：BSD 式许可允许商业再分发（BSDI／BSD/386）（2026-12-29 008-18 w2g18-b035；SPDX／OSF 原文与官网页核过）
+V71.5.1.3	corpus_gap	11107	CL-RM-497682	official_doc	primary	D2	w2g18-b035	supplemented	联网补证：Netgate FAQ：pfSense Plus 自 pfSense 分叉且闭源（2026-12-29 008-18 w2g18-b035；SPDX／OSF 原文与官网页核过）
+V71.5.1.5	corpus_gap	1565	CL-RM-502966	academic_work		D1	w2g18-b035	supplemented	联网补证：DDJ 1991-04 所附 386BSD 四条款许可：义务主体是再分发者（2026-12-29 008-18 w2g18-b035；SPDX／OSF 原文与官网页核过）
+V71.5.1.5	corpus_gap	2554	CL-RM-500622	academic_work	primary	D1	w2g18-b035	supplemented	联网补证：GPL v2 第 3 条：目标码分发者的供源义务（2026-12-29 008-18 w2g18-b035；SPDX／OSF 原文与官网页核过）
+V71.5.1.5	corpus_gap	11049	CL-RM-497364	web_archive	primary	D2	w2g18-b035	supplemented	联网补证：Hoskins 1999-07-22 致被许可方与分发方公告（2026-12-29 008-18 w2g18-b035；SPDX／OSF 原文与官网页核过）
+V71.5.1.5	corpus_gap	10672	CL-RM-495457	official_doc	primary	D2	w2g18-b035	supplemented	联网补证：OpenBSD 政策页：整树可再分发，个别可选组件可以不是（2026-12-29 008-18 w2g18-b035；SPDX／OSF 原文与官网页核过）
+V71.5.1.5	corpus_gap	12586	CL-RM-502652	official_doc	primary	D2	w2g18-b035	supplemented	联网补证：pkgsrc 指南：许可标签与再分发限制分轨（2026-12-29 008-18 w2g18-b035；SPDX／OSF 原文与官网页核过）
+V71.5.1.5	corpus_gap	10585	CL-RM-495233	official_doc	primary	D2	w2g18-b035	supplemented	联网补证：Sleepycat 许可：任何形式重分发须附源码获取信息（2026-12-29 008-18 w2g18-b035；SPDX／OSF 原文与官网页核过）
+V71.5.2.2	corpus_gap	10446	CL-RM-495070	official_doc	primary	D2	w2g18-b036	supplemented	联网补证：NetApp KB 把组件细节指向 ONTAP 法律通告节（2026-12-29 008-18 w2g18-b036）
+V71.5.2.2	corpus_gap	10561	CL-RM-495071	official_doc	primary	D2	w2g18-b036	supplemented	联网补证：法律通告节：notice 文件载第三方版权与许可信息（2026-12-29 008-18 w2g18-b036）
+V71.5.2.2	corpus_gap	10560	CL-RM-495069	official_doc	primary	D2	w2g18-b036	supplemented	联网补证：ONTAP 版本通知报告按版本披露，所列组件不必尽用（2026-12-29 008-18 w2g18-b036）
+V71.5.2.2	corpus_gap	10345	CL-RM-494034	official_doc	primary	D2	w2g18-b036	supplemented	联网补证：Citrix ADC 13.0 第三方通知：组件名＋版本号＋版权行＋许可证名（2026-12-29 008-18 w2g18-b036）
+V71.5.2.3	corpus_gap	10971	CL-RM-496742	official_doc	primary	D1	w2g18-b036	supplemented	联网补证：tcp_input.c 文件头 UCB 版权行（1982—1995）（2026-12-29 008-18 w2g18-b036）
+V71.5.2.3	corpus_gap	10854	CL-RM-495995	official_doc	primary	D2	w2g18-b036	supplemented	联网补证：bionic regcomp.c 保留修订戳、SPDX 标识与原始版权行（2026-12-29 008-18 w2g18-b036）
+V71.5.2.3	corpus_gap	10345	CL-RM-494034	official_doc	primary	D2	w2g18-b036	supplemented	联网补证：Citrix ADC 13.0 第三方通知清单行（2026-12-29 008-18 w2g18-b036）
+V71.5.2.3	corpus_gap	10469	CL-RM-494650	official_doc	primary	D2	w2g18-b036	supplemented	联网补证：BSDI 发行说明致谢条款（This product includes…）（2026-12-29 008-18 w2g18-b036）
+V71.5.2.4	corpus_gap	10840	CL-RM-495938	official_doc	primary	D2	w2g18-b036	supplemented	联网补证：Open Group 规范页页脚：UNIX 注册商标（2026-12-29 008-18 w2g18-b036）
+V71.5.2.4	corpus_gap	10680	CL-RM-495475	official_doc	primary	D2	w2g18-b036	supplemented	联网补证：UNIX 认证程序逐产品授予商标使用许可（2026-12-29 008-18 w2g18-b036）
+V71.5.2.4	corpus_gap	10681	CL-RM-504183	official_doc	primary	D1	w2g18-b036	supplemented	联网补证：商标指南把 UNIX-like 等列为错误示例（2026-12-29 008-18 w2g18-b036）
+V71.5.2.4	corpus_gap	10701	CL-RM-495547	official_doc	primary	D2	w2g18-b036	supplemented	联网补证：NPL 1.1：Netscape 商标不在许可授权内（2026-12-29 008-18 w2g18-b036）
+V71.5.2.4	corpus_gap	11073	CL-RM-497509	official_doc	primary	D2	w2g18-b036	supplemented	联网补证：XigmaNAS 更名史（FreeNAS→NAS4Free→XigmaNAS）（2026-12-29 008-18 w2g18-b036）
+V71.5.2.5	corpus_gap	10602	CL-RM-495266	official_doc	primary	D2	w2g18-b036	supplemented	联网补证：OSI 三条款第 3 条固定措辞（2026-12-29 008-18 w2g18-b036）
+V71.5.2.5	corpus_gap	10971	CL-RM-496742	official_doc	primary	D1	w2g18-b036	supplemented	联网补证：tcp_input.c 版权行实例（年份连排）（2026-12-29 008-18 w2g18-b036）
+V71.5.2.5	corpus_gap	10854	CL-RM-495995	official_doc	primary	D2	w2g18-b036	supplemented	联网补证：bionic regcomp.c：SPDX 标识＋原版权行实例（2026-12-29 008-18 w2g18-b036）
+V71.5.2.5	corpus_gap	10345	CL-RM-494034	official_doc	primary	D2	w2g18-b036	supplemented	联网补证：Citrix ADC 通知清单行体例（2026-12-29 008-18 w2g18-b036）
+V71.5.2.5	corpus_gap	10469	CL-RM-494650	official_doc	primary	D2	w2g18-b036	supplemented	联网补证：BSDI 发行说明固定致谢句式（2026-12-29 008-18 w2g18-b036）
+V71.5.3.2	corpus_gap	1578	CL-RM-503947	academic_work		D1	w2g18-b037	supplemented	联网补证：Stallman 论 copyleft：‘堵洞’——并入者须整体亦自由 copylefted（2026-12-29 008-18 w2g18-b037）
+V71.5.3.2	corpus_gap	2554	CL-RM-500909	academic_work	primary	D1	w2g18-b037	supplemented	联网补证：GPLv2 第 2 条 b 项（衍生作品整体同一许可）（2026-12-29 008-18 w2g18-b037）
+V71.5.3.2	corpus_gap	52	CL-RM-503946	academic_work		D1	w2g18-b037	supplemented	联网补证：Meeker：通知义务（copyright notice on distributions）（2026-12-29 008-18 w2g18-b037）
+V71.5.3.2	corpus_gap	11050	CL-RM-497451	official_doc	primary	D2	w2g18-b037	supplemented	联网补证：FreeBSD 两条款：分发义务随形态而分（2026-12-29 008-18 w2g18-b037）
+V71.5.3.3	corpus_gap	10672	CL-RM-500650	official_doc	primary	D2	w2g18-b037	supplemented	联网补证：OpenBSD 底系统仍含 GPL 组件名单（2026-12-29 008-18 w2g18-b037）
+V71.5.3.3	corpus_gap	1818	CL-RM-503301	academic_work		D1	w2g18-b037	supplemented	联网补证：FreeBSD Handbook：GPL/LGPL 附加约束更多（2026-12-29 008-18 w2g18-b037）
+V71.5.3.3	corpus_gap	12419	CL-RM-500888	official_doc	primary	D2	w2g18-b037	supplemented	联网补证：FreeBSD FAQ：因商用复杂性更偏好 BSD 许可（2026-12-29 008-18 w2g18-b037）
+V71.5.3.3	corpus_gap	12586	CL-RM-502652	official_doc	primary	D2	w2g18-b037	supplemented	联网补证：pkgsrc：许可标签与再分发限制分轨（2026-12-29 008-18 w2g18-b037）
+V71.5.3.4	corpus_gap	2008	CL-RM-505148	academic_work	primary	D1	w2g18-b037	supplemented	联网补证：USL v. BSDi 和解协议开篇（Civil No. 92-1667）（2026-12-29 008-18 w2g18-b037）
+V71.5.3.4	corpus_gap	1569	CL-RM-505339	academic_work		D1	w2g18-b037	supplemented	联网补证：1993-03-03 裁定：十一项救济请求（2026-12-29 008-18 w2g18-b037）
+V71.5.3.4	corpus_gap	1569	CL-RM-503166	academic_work		D1	w2g18-b037	supplemented	联网补证：裁定：原告未能证明商业秘密，举证责任在指控方（2026-12-29 008-18 w2g18-b037）
+V71.5.3.4	corpus_gap	52	CL-RM-504450	academic_work		D1	w2g18-b037	supplemented	联网补证：Meeker 评 2007-08-17 裁定：合同而非版权（2026-12-29 008-18 w2g18-b037）
+V71.5.3.4	corpus_gap	2434	CL-RM-504821	academic_work		D1	w2g18-b037	supplemented	联网补证：Jacobsen v. Katzer：Artistic License 条款为可执行版权条件（2026-12-29 008-18 w2g18-b037）
+V71.5.3.5	corpus_gap	10971	CL-RM-496742	official_doc	primary	D1	w2g18-b037	supplemented	联网补证：tcp_input.c 文件头 UCB 版权行（声明文本）（2026-12-29 008-18 w2g18-b037）
+V71.5.3.5	corpus_gap	10854	CL-RM-495995	official_doc	primary	D2	w2g18-b037	supplemented	联网补证：bionic regcomp.c：SPDX 标识＋原版权行（2026-12-29 008-18 w2g18-b037）
+V71.5.3.5	corpus_gap	10345	CL-RM-494034	official_doc	primary	D2	w2g18-b037	supplemented	联网补证：Citrix ADC 13.0 第三方通知（组件清单）（2026-12-29 008-18 w2g18-b037）
+V71.5.3.5	corpus_gap	10560	CL-RM-495069	official_doc	primary	D2	w2g18-b037	supplemented	联网补证：NetApp 版本通知报告（组件清单）（2026-12-29 008-18 w2g18-b037）
+V71.5.3.5	corpus_gap	11320	CL-RM-498777	official_doc	primary	D2	w2g18-b037	supplemented	联网补证：m0n0wall 仓库页（源码可得性）（2026-12-29 008-18 w2g18-b037）
+V71.5.3.5	corpus_gap	11528	CL-RM-502784	official_doc	secondary_authoritative	D1	w2g18-b037	supplemented	联网补证：Open Group FAQ：UNIX 商标与代码流分离；证据规则三则（2026-12-29 008-18 w2g18-b037）
+V71.5.4.1	corpus_gap	10344	CL-RM-494033	official_doc	primary	D2	w2g18-b038	supplemented	联网补证：Citrix 13.1 第三方通知开篇（As-Is 声明）（2026-12-29 008-18 w2g18-b038）
+V71.5.4.1	corpus_gap	10654	CL-RM-495359	official_doc	primary	D2	w2g18-b038	supplemented	联网补证：Netscape 1998-01-22 开放源码新闻稿（2026-12-29 008-18 w2g18-b038）
+V71.5.4.1	corpus_gap	10596	CL-RM-495244	news	secondary_nonauthoritative	D2	w2g18-b038	supplemented	联网补证：CNET 1998-03-31 报道（源码上线）（2026-12-29 008-18 w2g18-b038）
+V71.5.4.1	corpus_gap	10561	CL-RM-495071	official_doc	primary	D2	w2g18-b038	supplemented	联网补证：NetApp 法律通告节（notice 文件）（2026-12-29 008-18 w2g18-b038）
+V71.5.4.1	corpus_gap	10322	CL-RM-494325	official_doc	primary	D2	w2g18-b038	supplemented	联网补证：NetScaler 数据表（与通知分置）（2026-12-29 008-18 w2g18-b038）
+V71.5.4.2	corpus_gap	10805	CL-RM-500294	official_doc	primary	D2	w2g18-b038	supplemented	联网补证：OpenBSD AnonCVS：tarball 预载与匿名下载（2026-12-29 008-18 w2g18-b038）
+V71.5.4.2	corpus_gap	1993	CL-RM-502531	academic_work		D1	w2g18-b038	supplemented	联网补证：NetBSD Guide：首选 tarball 再用 cvs（2026-12-29 008-18 w2g18-b038）
+V71.5.4.2	corpus_gap	10570	CL-RM-503652	official_doc	primary	D1	w2g18-b038	supplemented	联网补证：release(7)：快照产物的分发文件目录（2026-12-29 008-18 w2g18-b038）
+V71.5.4.2	corpus_gap	10943	CL-RM-496629	official_doc	primary	D2	w2g18-b038	supplemented	联网补证：FreeBSD 1.0 srcdist 分卷源码包（2026-12-29 008-18 w2g18-b038）
+V71.5.4.2	corpus_gap	11064	CL-RM-497450	official_doc	primary	D2	w2g18-b038	supplemented	联网补证：FreeBSD 1.0 packages/README：bin/src 双轨（2026-12-29 008-18 w2g18-b038）
+V71.5.4.3	corpus_gap	10561	CL-RM-495071	official_doc	primary	D2	w2g18-b038	supplemented	联网补证：法律通告节 notice 文件说（2026-12-29 008-18 w2g18-b038）
+V71.5.4.3	corpus_gap	10446	CL-RM-495070	official_doc	primary	D2	w2g18-b038	supplemented	联网补证：KB 指向法律通告节（2026-12-29 008-18 w2g18-b038）
+V71.5.4.3	corpus_gap	10345	CL-RM-494034	official_doc	primary	D2	w2g18-b038	supplemented	联网补证：Citrix 第三方通知组件条目体例（2026-12-29 008-18 w2g18-b038）
+V71.5.4.3	corpus_gap	10560	CL-RM-495069	official_doc	primary	D2	w2g18-b038	supplemented	联网补证：NetApp 版本通知报告开头（2026-12-29 008-18 w2g18-b038）
+V71.5.4.3	corpus_gap	10322	CL-RM-494325	official_doc	primary	D2	w2g18-b038	supplemented	联网补证：数据表与第三方通知分置（2026-12-29 008-18 w2g18-b038）
+V71.5.4.4	corpus_gap	10560	CL-RM-495104	official_doc	primary	D2	w2g18-b038	supplemented	联网补证：通知报告按条目列 FreeBSD 11.0／12.0／14.0.0（2026-12-29 008-18 w2g18-b038）
+V71.5.4.4	corpus_gap	10344	CL-RM-494484	official_doc	primary	D2	w2g18-b038	supplemented	联网补证：通知 As-Is 声明（按日期生成、可能不完整）（2026-12-29 008-18 w2g18-b038）
+V71.5.4.4	corpus_gap	10317	CL-RM-494288	official_doc	primary	D2	w2g18-b038	supplemented	联网补证：支持文档 uname 示例输出（2026-12-29 008-18 w2g18-b038）
+V71.5.4.4	corpus_gap	10322	CL-RM-494325	official_doc	primary	D2	w2g18-b038	supplemented	联网补证：数据表与通知分置（2026-12-29 008-18 w2g18-b038）
+V71.5.4.5	corpus_gap	10446	CL-RM-495070	official_doc	primary	D2	w2g18-b038	supplemented	联网补证：KB 指路：指向法律通告节（2026-12-29 008-18 w2g18-b038）
+V71.5.4.5	corpus_gap	10317	CL-RM-494326	official_doc	primary	D2	w2g18-b038	supplemented	联网补证：内核标识改名（11.4-NETSCALER-13.1）（2026-12-29 008-18 w2g18-b038）
+V71.5.4.5	corpus_gap	10344	CL-RM-494291	official_doc	primary	D2	w2g18-b038	supplemented	联网补证：通知以 FreeBSD-based Products 标题分类（2026-12-29 008-18 w2g18-b038）
+V71.5.4.5	corpus_gap	10322	CL-RM-494325	official_doc	primary	D2	w2g18-b038	supplemented	联网补证：数据表（入口之一）（2026-12-29 008-18 w2g18-b038）
+V71.5.4.5	corpus_gap	10561	CL-RM-495071	official_doc	primary	D2	w2g18-b038	supplemented	联网补证：法律通告节（法务页入口）（2026-12-29 008-18 w2g18-b038）
+V71.5.5.1	corpus_gap	10390	CL-RM-494349	official_doc	primary	D2	w2g18-b039	supplemented	联网补证：TrueNAS 博客：操作系统＝基础设施一部分（2026-12-29 008-18 w2g18-b039）
+V71.5.5.1	corpus_gap	10322	CL-RM-494323	official_doc	primary	D2	w2g18-b039	supplemented	联网补证：NetScaler MPX 数据表无系统名（2026-12-29 008-18 w2g18-b039）
+V71.5.5.1	corpus_gap	10322	CL-RM-494346	official_doc	primary	D2	w2g18-b039	supplemented	联网补证：NetScaler BLX 数据表（系统底座为条件）（2026-12-29 008-18 w2g18-b039）
+V71.5.5.1	corpus_gap	10416	CL-RM-494347	official_doc	primary	D2	w2g18-b039	supplemented	联网补证：2024 FreeBSD Summit 演讲摘要 Using FreeBSD in NetScaler（2026-12-29 008-18 w2g18-b039）
+V71.5.5.1	corpus_gap	10390	CL-RM-494482	official_doc	primary	D2	w2g18-b039	supplemented	联网补证：TrueNAS 更名（FreeNAS→TrueNAS CORE）（2026-12-29 008-18 w2g18-b039）
+V71.5.5.2	corpus_gap	10317	CL-RM-494326	official_doc	primary	D2	w2g18-b039	supplemented	联网补证：设备内核标识改名复合标识（2026-12-29 008-18 w2g18-b039）
+V71.5.5.2	corpus_gap	10317	CL-RM-493950	official_doc	primary	D2	w2g18-b039	supplemented	联网补证：uname -a 示例输出（2026-12-29 008-18 w2g18-b039）
+V71.5.5.2	corpus_gap	10317	CL-RM-494344	official_doc	primary	D2	w2g18-b039	supplemented	联网补证：进入 shell 三步才取到标识（2026-12-29 008-18 w2g18-b039）
+V71.5.5.2	corpus_gap	10317	CL-RM-494363	official_doc	primary	D2	w2g18-b039	supplemented	联网补证：构建路径 /usr/src/sys/NS64（2026-12-29 008-18 w2g18-b039）
+V71.5.5.2	corpus_gap	10322	CL-RM-494323	official_doc	primary	D2	w2g18-b039	supplemented	联网补证：MPX 数据表功能命名（2026-12-29 008-18 w2g18-b039）
+V71.5.5.2	corpus_gap	10322	CL-RM-494346	official_doc	primary	D2	w2g18-b039	supplemented	联网补证：BLX 数据表功能命名（2026-12-29 008-18 w2g18-b039）
+V71.5.5.3	corpus_gap	10390	CL-RM-494482	official_doc	primary	D2	w2g18-b039	supplemented	联网补证：更名于 12.0 发布点（2026-12-29 008-18 w2g18-b039）
+V71.5.5.3	corpus_gap	10390	CL-RM-494221	official_doc	primary	D2	w2g18-b039	supplemented	联网补证：更名细节（CORE/Enterprise）（2026-12-29 008-18 w2g18-b039）
+V71.5.5.3	corpus_gap	10390	CL-RM-494349	official_doc	primary	D2	w2g18-b039	supplemented	联网补证：操作系统作为基础设施（2026-12-29 008-18 w2g18-b039）
+V71.5.5.3	corpus_gap	10322	CL-RM-494323	official_doc	primary	D2	w2g18-b039	supplemented	联网补证：数据表无系统名（2026-12-29 008-18 w2g18-b039）
+V71.5.5.3	corpus_gap	10416	CL-RM-494347	official_doc	primary	D2	w2g18-b039	supplemented	联网补证：工程演讲仍在讲 FreeBSD（2026-12-29 008-18 w2g18-b039）
+V71.5.5.4	corpus_gap	10477	CL-RM-494685	talk_interview	primary	D2	w2g18-b039	supplemented	联网补证：OCA 软件栈由 Netflix 团队维护（2026-12-29 008-18 w2g18-b039）
+V71.5.5.4	corpus_gap	10477	CL-RM-494967	talk_interview	primary	D2	w2g18-b039	supplemented	联网补证：团队成员多为 FreeBSD 提交者/贡献者（2026-12-29 008-18 w2g18-b039）
+V71.5.5.4	corpus_gap	10479	CL-RM-494824	official_doc	primary	D2	w2g18-b039	supplemented	联网补证：CDN 团队与社区协作（KTLS）（2026-12-29 008-18 w2g18-b039）
+V71.5.5.4	corpus_gap	10408	CL-RM-494670	official_doc	primary	D1	w2g18-b039	supplemented	联网补证：发布工程：排期由发布工程团队定（2026-12-29 008-18 w2g18-b039）
+V71.5.5.4	corpus_gap	10408	CL-RM-494311	official_doc	primary	D2	w2g18-b039	supplemented	联网补证：发布后两周审批权移交安全官（2026-12-29 008-18 w2g18-b039）
+V71.5.5.4	corpus_gap	10408	CL-RM-494313	official_doc	primary	D2	w2g18-b039	supplemented	联网补证：冻结期提交须发布工程团队批准（2026-12-29 008-18 w2g18-b039）
+V71.5.5.5	corpus_gap	10322	CL-RM-494323	official_doc	primary	D2	w2g18-b039	supplemented	联网补证：数据表无系统名（隐名）（2026-12-29 008-18 w2g18-b039）
+V71.5.5.5	corpus_gap	10416	CL-RM-494347	official_doc	primary	D2	w2g18-b039	supplemented	联网补证：演讲摘要（显名）（2026-12-29 008-18 w2g18-b039）
+V71.5.5.5	corpus_gap	10344	CL-RM-494291	official_doc	primary	D2	w2g18-b039	supplemented	联网补证：通知标题 FreeBSD-based Products（2026-12-29 008-18 w2g18-b039）
+V71.5.5.5	corpus_gap	10390	CL-RM-494482	official_doc	primary	D2	w2g18-b039	supplemented	联网补证：品牌更名（换名）（2026-12-29 008-18 w2g18-b039）
+V71.5.5.5	corpus_gap	2538	CL-RM-494806	official_doc	primary	D1	w2g18-b039	supplemented	联网补证：4.4BSD-Encumbered 命名（后缀标许可状态）（2026-12-29 008-18 w2g18-b039）
+V71.5.5.5	corpus_gap	1571	CL-RM-494807	official_doc		D1	w2g18-b039	supplemented	联网补证：4.4 BSD(Lite) 命名（同系列三写法）（2026-12-29 008-18 w2g18-b039）
+V71.5.6.1	corpus_gap	2538	CL-RM-494802	official_doc	primary	D1	w2g18-b040	supplemented	联网补证：4.4BSD 备忘录：VM 源自 MACH，犹他移植（2026-12-29 008-18 w2g18-b040）
+V71.5.6.1	corpus_gap	1137	CL-RM-494775	academic_work	secondary_authoritative	D1	w2g18-b040	supplemented	联网补证：4.4BSD 以 POSIX 兼容终端驱动取代旧驱动（2026-12-29 008-18 w2g18-b040）
+V71.5.6.1	corpus_gap	1137	CL-RM-494770	academic_work	secondary_authoritative	D1	w2g18-b040	supplemented	联网补证：4.4BSD 设计目标：机器谱系显式记源（2026-12-29 008-18 w2g18-b040）
+V71.5.6.1	corpus_gap	10390	CL-RM-494276	official_doc	primary	D2	w2g18-b040	supplemented	联网补证：TrueNAS 中间件 OS independent ＋ REST/WebSocket API（2026-12-29 008-18 w2g18-b040）
+V71.5.6.1	corpus_gap	10390	CL-RM-494497	official_doc	primary	D2	w2g18-b040	supplemented	联网补证：Web UI Angular 新 API 且 OS independent（2026-12-29 008-18 w2g18-b040）
+V71.5.6.1	corpus_gap	10393	CL-RM-494275	official_doc	primary	D2	w2g18-b040	supplemented	联网补证：SCALE 同一套 TrueNAS 工具随 Linux 底座（2026-12-29 008-18 w2g18-b040）
+V71.5.6.2	corpus_gap	10694	CL-RM-495520	official_doc	primary	D2	w2g18-b040	supplemented	联网补证：POSIX socket() 变更史：Issue 6，取自 XNS 5.2（2026-12-29 008-18 w2g18-b040）
+V71.5.6.2	corpus_gap	10840	CL-RM-496116	official_doc	primary	D2	w2g18-b040	supplemented	联网补证：MSG_NOSIGNAL 来自 Open Group 2006 扩展 API 集（2026-12-29 008-18 w2g18-b040）
+V71.5.6.2	corpus_gap	10380	CL-RM-494178	official_doc	primary	D1	w2g18-b040	supplemented	联网补证：ktls(4)：走标准接口无需改动（2026-12-29 008-18 w2g18-b040）
+V71.5.6.2	corpus_gap	10537	CL-RM-494933	official_doc	primary	D1	w2g18-b040	supplemented	联网补证：audit(4)：实现 BSM 标准，最早见于 Solaris（2026-12-29 008-18 w2g18-b040）
+V71.5.6.2	corpus_gap	10390	CL-RM-494276	official_doc	primary	D2	w2g18-b040	supplemented	联网补证：OS independent API 一致（2026-12-29 008-18 w2g18-b040）
+V71.5.6.2	corpus_gap	10696	CL-RM-495521	official_doc	primary	D2	w2g18-b040	supplemented	联网补证：standards(7)：_POSIX_C_SOURCE 决定符合哪个标准（2026-12-29 008-18 w2g18-b040）
+V71.5.6.3	corpus_gap	10403	CL-RM-494327	official_doc	primary	D2	w2g18-b040	supplemented	联网补证：BLX 自带 TCP/IP 栈绕过 Linux 内核栈（2026-12-29 008-18 w2g18-b040）
+V71.5.6.3	corpus_gap	10403	CL-RM-494290	official_doc	primary	D2	w2g18-b040	supplemented	联网补证：BLX 用 Linux 驱动＋veth（2026-12-29 008-18 w2g18-b040）
+V71.5.6.3	corpus_gap	10319	CL-RM-494345	official_doc	primary	D2	w2g18-b040	supplemented	联网补证：BLX 经 veth 送日志至宿主 syslog（2026-12-29 008-18 w2g18-b040）
+V71.5.6.3	corpus_gap	10452	CL-RM-494737	official_doc	primary	D2	w2g18-b040	supplemented	联网补证：bus_dma(9)：总线与机器无关 DMA 接口（2026-12-29 008-18 w2g18-b040）
+V71.5.6.3	corpus_gap	10452	CL-RM-494565	official_doc	primary	D2	w2g18-b040	supplemented	联网补证：bus_dma(9)：类型常量由 port-specific header 定义（2026-12-29 008-18 w2g18-b040）
+V71.5.6.3	corpus_gap	10428	CL-RM-494486	official_doc	primary	D1	w2g18-b040	supplemented	联网补证：iflib(9)：网络接口驱动框架（2026-12-29 008-18 w2g18-b040）
+V71.5.6.3	corpus_gap	10429	CL-RM-494487	official_doc	primary	D1	w2g18-b040	supplemented	联网补证：iflibtxrx(9)：收发函数据接口定义（2026-12-29 008-18 w2g18-b040）
+V71.5.6.4	corpus_gap	10680	CL-RM-495473	official_doc	primary	D2	w2g18-b040	supplemented	联网补证：Open Group：仿制品分歧→厂商与用户共制 POSIX（2026-12-29 008-18 w2g18-b040）
+V71.5.6.4	corpus_gap	10680	CL-RM-495476	official_doc	primary	D2	w2g18-b040	supplemented	联网补证：UNIX 认证始于 1995，Linux 发行版亦取证（2026-12-29 008-18 w2g18-b040）
+V71.5.6.4	corpus_gap	11527	CL-RM-499872	official_doc	secondary_authoritative	D1	w2g18-b040	supplemented	联网补证：X/Open 新闻稿：冠名 UNIX 须 X/Open 检验授牌（2026-12-29 008-18 w2g18-b040）
+V71.5.6.4	corpus_gap	11528	CL-RM-499873	official_doc	secondary_authoritative	D1	w2g18-b040	supplemented	联网补证：Open Group：商标与代码流分离，允许多实现（2026-12-29 008-18 w2g18-b040）
+V71.5.6.4	corpus_gap	11431	CL-RM-499227	official_doc	primary	D2	w2g18-b040	supplemented	联网补证：新基金会公告：以 X/Open 与 POSIX 规范为起点（2026-12-29 008-18 w2g18-b040）
+V71.5.6.4	corpus_gap	804	CL-RM-499818	academic_work		D1	w2g18-b040	supplemented	联网补证：4.2BSD：无 clearly superior protocol，多协议求互操作（2026-12-29 008-18 w2g18-b040）
+V71.5.6.4	corpus_gap	11393	CL-RM-499140	reference_book	secondary_authoritative	D2	w2g18-b040	supplemented	联网补证：1987 AT&T 与 Sun 结盟统一市场到自家版本（2026-12-29 008-18 w2g18-b040）
+V71.5.6.5	corpus_gap	10537	CL-RM-494933	official_doc	primary	D1	w2g18-b040	supplemented	联网补证：audit(4)：BSM 标准 API 可考于手册（2026-12-29 008-18 w2g18-b040）
+V71.5.6.5	corpus_gap	10429	CL-RM-494487	official_doc	primary	D1	w2g18-b040	supplemented	联网补证：iflibtxrx(9)：函数接口为条目（2026-12-29 008-18 w2g18-b040）
+V71.5.6.5	corpus_gap	10428	CL-RM-494486	official_doc	primary	D1	w2g18-b040	supplemented	联网补证：iflib(9)：框架之手冊约定（2026-12-29 008-18 w2g18-b040）
+V71.5.6.5	corpus_gap	10380	CL-RM-494178	official_doc	primary	D1	w2g18-b040	supplemented	联网补证：ktls(4)：标准接口 SSL_read／SSL_write（2026-12-29 008-18 w2g18-b040）
+V71.5.6.5	corpus_gap	10450	CL-RM-494563	official_doc	primary	D2	w2g18-b040	supplemented	联网补证：driver(9)：NetBSD 自动配置接口（2026-12-29 008-18 w2g18-b040）
+V71.5.6.5	corpus_gap	10452	CL-RM-494737	official_doc	primary	D2	w2g18-b040	supplemented	联网补证：bus_dma(9)：接口自陈（2026-12-29 008-18 w2g18-b040）
+V71.5.6.5	corpus_gap	10694	CL-RM-495520	official_doc	primary	D2	w2g18-b040	supplemented	联网补证：POSIX socket() 变更史：约定入标准之时（2026-12-29 008-18 w2g18-b040）
+V71.5.6.5	corpus_gap	10840	CL-RM-496116	official_doc	primary	D2	w2g18-b040	supplemented	联网补证：MSG_NOSIGNAL 增补之标准出处（2026-12-29 008-18 w2g18-b040）
+V71.5.7.1	corpus_gap	10322	CL-RM-494323	official_doc	primary	D2	w2g18-b041	supplemented	联网补证：NetScaler 数据表 MPX 段无系统名（2026-12-29 008-18 w2g18-b041）
+V71.5.7.1	corpus_gap	10322	CL-RM-494346	official_doc	primary	D2	w2g18-b041	supplemented	联网补证：NetScaler BLX 段：系统底座非叙事中心（2026-12-29 008-18 w2g18-b041）
+V71.5.7.1	corpus_gap	10390	CL-RM-494349	official_doc	primary	D2	w2g18-b041	supplemented	联网补证：操作系统＝基础设施（2026-12-29 008-18 w2g18-b041）
+V71.5.7.1	corpus_gap	10390	CL-RM-494482	official_doc	primary	D2	w2g18-b041	supplemented	联网补证：FreeNAS 改称 TrueNAS CORE（2026-12-29 008-18 w2g18-b041）
+V71.5.7.1	corpus_gap	10416	CL-RM-494347	official_doc	primary	D2	w2g18-b041	supplemented	联网补证：系统之名见于演讲未进品牌页（2026-12-29 008-18 w2g18-b041）
+V71.5.7.1	corpus_gap	10317	CL-RM-494326	official_doc	primary	D2	w2g18-b041	supplemented	联网补证：uname 复合标识 11.4-NETSCALER-13.1（2026-12-29 008-18 w2g18-b041）
+V71.5.7.2	corpus_gap	10390	CL-RM-494221	official_doc	primary	D2	w2g18-b041	supplemented	联网补证：FreeNAS／TrueNAS 合为 TrueNAS Open Storage（2026-12-29 008-18 w2g18-b041）
+V71.5.7.2	corpus_gap	10391	CL-RM-494222	official_doc	primary	D2	w2g18-b041	supplemented	联网补证：CORE／SCALE 两版并存（2026-12-29 008-18 w2g18-b041）
+V71.5.7.2	corpus_gap	10392	CL-RM-494227	official_doc	primary	D2	w2g18-b041	supplemented	联网补证：CORE 进入 sustaining engineering（2026-12-29 008-18 w2g18-b041）
+V71.5.7.2	corpus_gap	10393	CL-RM-494275	official_doc	primary	D2	w2g18-b041	supplemented	联网补证：SCALE 同一套工具随 Linux 底座（2026-12-29 008-18 w2g18-b041）
+V71.5.7.2	corpus_gap	2010	CL-RM-494166	web_archive		D2	w2g18-b041	supplemented	联网补证：BSDi 余下公司改名 iXsystems（2026-12-29 008-18 w2g18-b041）
+V71.5.7.3	corpus_gap	10322	CL-RM-494323	official_doc	primary	D2	w2g18-b041	supplemented	联网补证：MPX 数据表能力叙事无系统名（2026-12-29 008-18 w2g18-b041）
+V71.5.7.3	corpus_gap	10322	CL-RM-494346	official_doc	primary	D2	w2g18-b041	supplemented	联网补证：BLX 数据表功能卖点（2026-12-29 008-18 w2g18-b041）
+V71.5.7.3	corpus_gap	10390	CL-RM-494349	official_doc	primary	D2	w2g18-b041	supplemented	联网补证：操作系统＝基础设施（2026-12-29 008-18 w2g18-b041）
+V71.5.7.3	corpus_gap	10390	CL-RM-494276	official_doc	primary	D2	w2g18-b041	supplemented	联网补证：中间件 OS independent（2026-12-29 008-18 w2g18-b041）
+V71.5.7.3	corpus_gap	10416	CL-RM-494347	official_doc	primary	D2	w2g18-b041	supplemented	联网补证：演讲摘要（2026-12-29 008-18 w2g18-b041）
+V71.5.7.3	corpus_gap	10317	CL-RM-494326	official_doc	primary	D2	w2g18-b041	supplemented	联网补证：uname 复合标识（2026-12-29 008-18 w2g18-b041）
+V71.5.7.4	corpus_gap	10391	CL-RM-494222	official_doc	primary	D2	w2g18-b041	supplemented	联网补证：CORE／SCALE 并存（2026-12-29 008-18 w2g18-b041）
+V71.5.7.4	corpus_gap	10393	CL-RM-494275	official_doc	primary	D2	w2g18-b041	supplemented	联网补证：SCALE Linux 底座（2026-12-29 008-18 w2g18-b041）
+V71.5.7.4	corpus_gap	10392	CL-RM-494227	official_doc	primary	D2	w2g18-b041	supplemented	联网补证：CORE／Linux 版 TrueNAS 分列（2026-12-29 008-18 w2g18-b041）
+V71.5.7.4	corpus_gap	10317	CL-RM-494326	official_doc	primary	D2	w2g18-b041	supplemented	联网补证：uname 复合标识（一对一的版本锁定）（2026-12-29 008-18 w2g18-b041）
+V71.5.7.4	corpus_gap	10390	CL-RM-494221	official_doc	primary	D2	w2g18-b041	supplemented	联网补证：品牌改名（系统身份入品牌）（2026-12-29 008-18 w2g18-b041）
+V71.5.7.4	corpus_gap	10322	CL-RM-494325	official_doc	primary	D2	w2g18-b041	supplemented	联网补证：数据表 vs 通知分置（2026-12-29 008-18 w2g18-b041）
+V71.5.7.5	corpus_gap	10250	CL-RM-493986	news	secondary_nonauthoritative	D2	w2g18-b041	supplemented	联网补证：OSNews：DragonFly 为 FreeBSD-4.x 逻辑延续（2026-12-29 008-18 w2g18-b041）
+V71.5.7.5	corpus_gap	2073	CL-RM-493987	official_doc		D1	w2g18-b041	supplemented	联网补证：官方史页：此说早已过时（2026-12-29 008-18 w2g18-b041）
+V71.5.7.5	corpus_gap	10250	CL-RM-493988	news	secondary_nonauthoritative	D2	w2g18-b041	supplemented	联网补证：OSNews：BSD base 全新方向（2026-12-29 008-18 w2g18-b041）
+V71.5.7.5	corpus_gap	2010	CL-RM-494212	web_archive		D2	w2g18-b041	supplemented	联网补证：记忆层“仅删三文件”vs 文书清单（2026-12-29 008-18 w2g18-b041）
+V71.5.7.5	corpus_gap	2010	CL-RM-494209	web_archive		D2	w2g18-b041	supplemented	联网补证：被记作 period of tension（2026-12-29 008-18 w2g18-b041）
+V71.5.7.5	corpus_gap	2542	CL-RM-494206	web_archive		D1	w2g18-b041	supplemented	联网补证：Groklaw 收束句（2026-12-29 008-18 w2g18-b041）
+V71.5.7.5	corpus_gap	10296	CL-RM-493929	official_doc	primary	D1	w2g18-b041	supplemented	联网补证：FreeBSD 5.0-RELEASE 公告（5.x 系列首发）（2026-12-29 008-18 w2g18-b041）
+V71.5.8.1	corpus_gap	10393	CL-RM-494224	official_doc	primary	D2	w2g18-b042	supplemented	联网补证：TrueNAS 自称部署最广开源 SDS（双底座）（2026-12-29 008-18 w2g18-b042）
+V71.5.8.1	corpus_gap	10445	CL-RM-494604	official_doc	primary	D2	w2g18-b042	supplemented	联网补证：集群后端网络 10/40/100/200 Gb（2026-12-29 008-18 w2g18-b042）
+V71.5.8.1	corpus_gap	10346	CL-RM-494036	talk_interview	secondary_authoritative	D2	w2g18-b042	supplemented	联网补证：NetScaler 六个 FreeBSD 版本节点（2026-12-29 008-18 w2g18-b042）
+V71.5.8.1	corpus_gap	10477	CL-RM-494679	talk_interview	primary	D2	w2g18-b042	supplemented	联网补证：Open Connect 是 Netflix 的 CDN（2026-12-29 008-18 w2g18-b042）
+V71.5.8.1	corpus_gap	10477	CL-RM-494684	talk_interview	primary	D2	w2g18-b042	supplemented	联网补证：OCA 是 Netflix 的 CDN 服务器（2026-12-29 008-18 w2g18-b042）
+V71.5.8.1	corpus_gap	11008	CL-RM-496864	official_doc	primary	D2	w2g18-b042	supplemented	联网补证：m0n0wall：FreeBSD 精简版嵌入式防火墙（2026-12-29 008-18 w2g18-b042）
+V71.5.8.1	corpus_gap	10447	CL-RM-494668	official_doc	primary	D2	w2g18-b042	supplemented	联网补证：NetApp 上游近 300 项改动（2026-12-29 008-18 w2g18-b042）
+V71.5.8.2	corpus_gap	10478	CL-RM-494681	official_doc	primary	D2	w2g18-b042	supplemented	联网补证：单机 10-120TB／1-4 万连接／10-40Gbps（2026-12-29 008-18 w2g18-b042）
+V71.5.8.2	corpus_gap	10502	CL-RM-494810	official_doc	primary	D2	w2g18-b042	supplemented	联网补证：2,277,845 TCP 连接（运营者自述）（2026-12-29 008-18 w2g18-b042）
+V71.5.8.2	corpus_gap	10501	CL-RM-494811	talk_interview	primary	D2	w2g18-b042	supplemented	联网补证：峰值 2.8M 连接（实验性）（2026-12-29 008-18 w2g18-b042）
+V71.5.8.2	corpus_gap	10479	CL-RM-494688	official_doc	primary	D2	w2g18-b042	supplemented	联网补证：375 Gbit/s、CPU 53% 自述（2026-12-29 008-18 w2g18-b042）
+V71.5.8.2	corpus_gap	10404	CL-RM-494509	official_doc	primary	D2	w2g18-b042	supplemented	联网补证：Bostic 供述：Net/2 下载 tens of thousands（2026-12-29 008-18 w2g18-b042）
+V71.5.8.2	corpus_gap	10323	CL-RM-493958	magazine-article	secondary_authoritative	D1	w2g18-b042	supplemented	联网补证：386BSD 0.1 下载 250,000（访谈）（2026-12-29 008-18 w2g18-b042）
+V71.5.8.2	corpus_gap	10226	CL-RM-493784	magazine-article	primary	D1	w2g18-b042	supplemented	联网补证：Release 0.0：一个月 100,000 站点（估计）（2026-12-29 008-18 w2g18-b042）
+V71.5.8.2	corpus_gap	10393	CL-RM-494224	official_doc	primary	D2	w2g18-b042	supplemented	联网补证：TrueNAS 最广（定性）（2026-12-29 008-18 w2g18-b042）
+V71.5.8.3	corpus_gap	10346	CL-RM-494036	talk_interview	secondary_authoritative	D2	w2g18-b042	supplemented	联网补证：NetScaler 六节点（网络类）（2026-12-29 008-18 w2g18-b042）
+V71.5.8.3	corpus_gap	10393	CL-RM-494224	official_doc	primary	D2	w2g18-b042	supplemented	联网补证：TrueNAS 部署（存储类）（2026-12-29 008-18 w2g18-b042）
+V71.5.8.3	corpus_gap	10477	CL-RM-494684	talk_interview	primary	D2	w2g18-b042	supplemented	联网补证：OCA（云服务类）（2026-12-29 008-18 w2g18-b042）
+V71.5.8.3	corpus_gap	11008	CL-RM-496864	official_doc	primary	D2	w2g18-b042	supplemented	联网补证：m0n0wall（嵌入式网络类）（2026-12-29 008-18 w2g18-b042）
+V71.5.8.3	corpus_gap	10950	CL-RM-496654	official_doc	primary	D2	w2g18-b042	supplemented	联网补证：W3Techs：Unix 92.2%／Linux 69.9%／BSD 0.1%（2026-12-29 008-18 w2g18-b042）
+V71.5.8.4	corpus_gap	10478	CL-RM-494689	official_doc	primary	D2	w2g18-b042	supplemented	联网补证：10-40Gbps 为设计目标（设计口径）（2026-12-29 008-18 w2g18-b042）
+V71.5.8.4	corpus_gap	10479	CL-RM-494688	official_doc	primary	D2	w2g18-b042	supplemented	联网补证：375 Gbit/s 自述（自述口径）（2026-12-29 008-18 w2g18-b042）
+V71.5.8.4	corpus_gap	10501	CL-RM-494811	talk_interview	primary	D2	w2g18-b042	supplemented	联网补证：2.8M 峰值为实验性（峰值口径）（2026-12-29 008-18 w2g18-b042）
+V71.5.8.4	corpus_gap	10950	CL-RM-496706	official_doc	primary	D2	w2g18-b042	supplemented	联网补证：W3Techs 每日更新、known OS 为分母（2026-12-29 008-18 w2g18-b042）
+V71.5.8.4	corpus_gap	10950	CL-RM-496654	official_doc	primary	D2	w2g18-b042	supplemented	联网补证：W3Techs 数值（2026-12-29 008-18 w2g18-b042）
+V71.5.8.4	corpus_gap	1575	CL-RM-496810	academic_work	secondary_authoritative	D1	w2g18-b042	supplemented	联网补证：4BSD 150 份／4.1BSD 约 400 份（约数）（2026-12-29 008-18 w2g18-b042）
+V71.5.8.4	corpus_gap	1575	CL-RM-496291	academic_work	secondary_authoritative	D1	w2g18-b042	supplemented	联网补证：一年约三十份免费副本（口径并存）（2026-12-29 008-18 w2g18-b042）
+V71.5.8.5	corpus_gap	10950	CL-RM-496706	official_doc	primary	D2	w2g18-b042	supplemented	联网补证：W3Techs 口径（该页自陈）（2026-12-29 008-18 w2g18-b042）
+V71.5.8.5	corpus_gap	10950	CL-RM-496654	official_doc	primary	D2	w2g18-b042	supplemented	联网补证：W3Techs 数值（已核层之例）（2026-12-29 008-18 w2g18-b042）
+V71.5.8.5	corpus_gap	10404	CL-RM-494509	official_doc	primary	D2	w2g18-b042	supplemented	联网补证：Bostic 供述（可推层之例）（2026-12-29 008-18 w2g18-b042）
+V71.5.8.5	corpus_gap	10323	CL-RM-493958	magazine-article	secondary_authoritative	D1	w2g18-b042	supplemented	联网补证：386BSD 下载 250,000（可推层之例）（2026-12-29 008-18 w2g18-b042）
+V71.5.8.5	corpus_gap	10502	CL-RM-494810	official_doc	primary	D2	w2g18-b042	supplemented	联网补证：2,277,845 连接自述（可推层之例）（2026-12-29 008-18 w2g18-b042）
+V71.5.8.5	corpus_gap	10393	CL-RM-494224	official_doc	primary	D2	w2g18-b042	supplemented	联网补证：“most widely deployed”（待证层之例）（2026-12-29 008-18 w2g18-b042）
+V71.5.9.1	corpus_gap	10950	CL-RM-496706	official_doc	L3	D2	w2g18-b043	supplemented	联网补证：W3Techs 报告每日更新、known OS 为分母（可考面之口径）（2026-12-29 008-18 w2g18-b043）
+V71.5.9.1	corpus_gap	10950	CL-RM-496654	official_doc	L3	D2	w2g18-b043	supplemented	联网补证：W3Techs 数值：Unix 92.2%／Linux 69.9%／BSD 0.1%（2026-12-29 008-18 w2g18-b043）
+V71.5.9.1	corpus_gap	10404	CL-RM-494509	official_doc	L5	D2	w2g18-b043	supplemented	联网补证：Bostic 供述：Net/2 下载 tens of thousands（旧时约数）（2026-12-29 008-18 w2g18-b043）
+V71.5.9.1	corpus_gap	10323	CL-RM-493958	magazine-article	L4	D1	w2g18-b043	supplemented	联网补证：386BSD 0.1 下载 250,000（访谈回忆）（2026-12-29 008-18 w2g18-b043）
+V71.5.9.1	corpus_gap	10393	CL-RM-494224	official_doc	L3	D2	w2g18-b043	supplemented	联网补证：TrueNAS 自称部署最广开源 SDS（定性无数）（2026-12-29 008-18 w2g18-b043）
+V71.5.9.1	corpus_gap	10479	CL-RM-494688	official_doc	L4	D2	w2g18-b043	supplemented	联网补证：375 Gbit/s、CPU 53% 自述（可考之自述数）（2026-12-29 008-18 w2g18-b043）
+V71.5.9.2	corpus_gap	10478	CL-RM-494681	official_doc	L3	D2	w2g18-b043	supplemented	联网补证：单机 10-120TB／1-4 万连接（设备数口径）（2026-12-29 008-18 w2g18-b043）
+V71.5.9.2	corpus_gap	10501	CL-RM-494811	talk_interview	L4	D2	w2g18-b043	supplemented	联网补证：峰值 2.8M 连接（连接数口径）（2026-12-29 008-18 w2g18-b043）
+V71.5.9.2	corpus_gap	10405	CL-RM-494779	official_doc	L4	D2	w2g18-b043	supplemented	联网补证：186 行对 170 万行（代码行口径）（2026-12-29 008-18 w2g18-b043）
+V71.5.9.2	corpus_gap	10479	CL-RM-494688	official_doc	L4	D2	w2g18-b043	supplemented	联网补证：375 Gbit/s（部署流量口径）（2026-12-29 008-18 w2g18-b043）
+V71.5.9.2	corpus_gap	10445	CL-RM-494604	official_doc	L3	D2	w2g18-b043	supplemented	联网补证：集群后端 10/40/100/200 Gb 以太网或 IB（2026-12-29 008-18 w2g18-b043）
+V71.5.9.2	corpus_gap	10478	CL-RM-494689	official_doc	L3	D2	w2g18-b043	supplemented	联网补证：10-40 Gbps 为设计目标（带宽口径）（2026-12-29 008-18 w2g18-b043）
+V71.5.9.3	corpus_gap	10478	CL-RM-494681	official_doc	L3	D2	w2g18-b043	supplemented	联网补证：设备规格为区间（10-120TB 等）而非点值（2026-12-29 008-18 w2g18-b043）
+V71.5.9.3	corpus_gap	10478	CL-RM-494689	official_doc	L3	D2	w2g18-b043	supplemented	联网补证：设计口径的区间（非实测点值）（2026-12-29 008-18 w2g18-b043）
+V71.5.9.3	corpus_gap	10405	CL-RM-494779	official_doc	L4	D2	w2g18-b043	supplemented	联网补证：以行为单位的占比推算（其数亦约数）（2026-12-29 008-18 w2g18-b043）
+V71.5.9.3	corpus_gap	1575	CL-RM-496810	academic_work	L2	D1	w2g18-b043	supplemented	联网补证：4BSD 150 份／4.1BSD 约 400 份（约数区间）（2026-12-29 008-18 w2g18-b043）
+V71.5.9.3	corpus_gap	10404	CL-RM-494509	official_doc	L5	D2	w2g18-b043	supplemented	联网补证：tens of thousands（万级之约）（2026-12-29 008-18 w2g18-b043）
+V71.5.9.3	corpus_gap	10323	CL-RM-493958	magazine-article	L4	D1	w2g18-b043	supplemented	联网补证：250,000 downloads（十万级约数）（2026-12-29 008-18 w2g18-b043）
+V71.5.9.4	corpus_gap	10950	CL-RM-496706	official_doc	L3	D2	w2g18-b043	supplemented	联网补证：更新频率＋分母（口径标注）（2026-12-29 008-18 w2g18-b043）
+V71.5.9.4	corpus_gap	10950	CL-RM-496654	official_doc	L3	D2	w2g18-b043	supplemented	联网补证：数值与口径并见（不确定性标注）（2026-12-29 008-18 w2g18-b043）
+V71.5.9.4	corpus_gap	10479	CL-RM-494688	official_doc	L4	D2	w2g18-b043	supplemented	联网补证：约数＋双条件并列（标注法）（2026-12-29 008-18 w2g18-b043）
+V71.5.9.4	corpus_gap	10501	CL-RM-494811	talk_interview	L4	D2	w2g18-b043	supplemented	联网补证：峰值／实验性（来源标注）（2026-12-29 008-18 w2g18-b043）
+V71.5.9.4	corpus_gap	10502	CL-RM-494810	official_doc	L3	D2	w2g18-b043	supplemented	联网补证：sysctl 实测 2,277,845（自述标注）（2026-12-29 008-18 w2g18-b043）
+V71.5.9.4	corpus_gap	1575	CL-RM-496810	academic_work	L2	D1	w2g18-b043	supplemented	联网补证：nearly 150／about 400（约词标注）（2026-12-29 008-18 w2g18-b043）
+V71.5.9.4	corpus_gap	1575	CL-RM-496291	academic_work	L3	D1	w2g18-b043	supplemented	联网补证：一年约三十份免费副本（约＋免费双标注）（2026-12-29 008-18 w2g18-b043）
+V71.5.9.5	corpus_gap	10950	CL-RM-496706	official_doc	L3	D2	w2g18-b043	supplemented	联网补证：口径与数值同页（可复算）（2026-12-29 008-18 w2g18-b043）
+V71.5.9.5	corpus_gap	10950	CL-RM-496654	official_doc	L3	D2	w2g18-b043	supplemented	联网补证：数值与抓取时点并见（2026-12-29 008-18 w2g18-b043）
+V71.5.9.5	corpus_gap	10479	CL-RM-494688	official_doc	L4	D2	w2g18-b043	supplemented	联网补证：自述约数须带约数＋双条件（2026-12-29 008-18 w2g18-b043）
+V71.5.9.5	corpus_gap	10404	CL-RM-494509	official_doc	L5	D2	w2g18-b043	supplemented	联网补证：1993 年文书之数须带案源与年份（2026-12-29 008-18 w2g18-b043）
+V71.5.9.5	corpus_gap	10323	CL-RM-493958	magazine-article	L4	D1	w2g18-b043	supplemented	联网补证：2000 年访谈之数须带来源与年份（2026-12-29 008-18 w2g18-b043）
+V71.5.9.5	corpus_gap	1575	CL-RM-496810	academic_work	L2	D1	w2g18-b043	supplemented	联网补证：约数与份之口径并注年份（2026-12-29 008-18 w2g18-b043）
+V71.5.10.1	corpus_gap	1875	CL-RM-503806	academic_work	L4	D1	w2g18-b044	supplemented	联网补证：Netflix 用 FreeBSD 交付全部视频（企业回馈）（2026-12-29 008-18 w2g18-b044）
+V71.5.10.1	corpus_gap	1070	CL-RM-496337	official_doc	L5	D2	w2g18-b044	supplemented	联网补证：Gleb Smirnoff 管理 OCA 定制固件（2026-12-29 008-18 w2g18-b044）
+V71.5.10.2	corpus_gap	10479	CL-RM-497518	official_doc	L3	D2	w2g18-b044	supplemented	联网补证：2012 PoC CDN 起于 vanilla FreeBSD 9.0-RELEASE（2026-12-29 008-18 w2g18-b044）
+V71.5.10.2	corpus_gap	10479	CL-RM-498019	official_doc	L3	D2	w2g18-b044	supplemented	联网补证：OCA 采用 FreeBSD-CURRENT 与社区对齐（2026-12-29 008-18 w2g18-b044）
+V71.5.10.3	corpus_gap	1070	CL-RM-496339	official_doc	L5	D2	w2g18-b044	supplemented	联网补证：Gallatin 25 年优化 FreeBSD for Open Connect（2026-12-29 008-18 w2g18-b044）
+V71.5.10.3	corpus_gap	11422	CL-RM-499195	academic_work	L3	D1	w2g18-b044	supplemented	联网补证：企业贡献者开发内核级重功能（ktls 卸载）（2026-12-29 008-18 w2g18-b044）
+V71.5.10.4	corpus_gap	11075	CL-RM-497514	official_doc	L3	D2	w2g18-b044	supplemented	联网补证：OCA 免费给满足条件的 ISP 伙伴（2026-12-29 008-18 w2g18-b044）
+V71.5.10.5	corpus_gap	1875	CL-RM-503806	academic_work	L4	D1	w2g18-b044	supplemented	联网补证：Netflix 用 FreeBSD 交付全部视频（框架判断）（2026-12-29 008-18 w2g18-b044）
+V71.5.10.5	corpus_gap	11075	CL-RM-497517	official_doc	L3	D2	w2g18-b044	supplemented	联网补证：OCA 健康值监控与配置下发机制（2026-12-29 008-18 w2g18-b044）
+V71.5.10.5	corpus_gap	11422	CL-RM-499195	academic_work	L3	D1	w2g18-b044	supplemented	联网补证：2024 社区调查企业贡献者（旁证）（2026-12-29 008-18 w2g18-b044）
+V71.4.3.1	corpus_gap	12778	CL-RM-506918	official_doc	L3	D2	w2g18-b047	supplemented	联网补证：Vita 官方 OSS 页列 FreeBSD 与 NetBSD（2026-12-29 008-18 w2g18-b047）
+V71.4.3.1	corpus_gap	12781	CL-RM-506921	official_doc	L3	D2	w2g18-b047	supplemented	联网补证：Vita 的 FreeBSD 版权页 1992-2010（2026-12-29 008-18 w2g18-b047）
+V71.4.4.2	corpus_gap	12777	CL-RM-506917	official_doc	L3	D2	w2g18-b047	supplemented	联网补证：PS5 官方 OSS 页只列六组件、未见 FreeBSD 内核（2026-12-29 008-18 w2g18-b047）
+V71.4.4.2	corpus_gap	12776	CL-RM-506916	official_doc	L3	D2	w2g18-b047	supplemented	联网补证：PS4 官方 OSS 页列 FreeBSD Kernel 等多组件（2026-12-29 008-18 w2g18-b047）
+V71.4.4.4	corpus_gap	12776	CL-RM-506916	official_doc	L3	D2	w2g18-b047	supplemented	联网补证：PS4 官方 OSS 页列 FreeBSD Kernel 等多组件（2026-12-29 008-18 w2g18-b047）
+V71.4.4.4	corpus_gap	12779	CL-RM-506919	official_doc	L3	D2	w2g18-b047	supplemented	联网补证：PS4 FreeBSD Kernel 页载 1992-2011 版权（2026-12-29 008-18 w2g18-b047）
+V71.4.4.4	corpus_gap	12777	CL-RM-506917	official_doc	L3	D2	w2g18-b047	supplemented	联网补证：PS5 官方 OSS 页只列六组件（2026-12-29 008-18 w2g18-b047）
+V71.4.4.5	corpus_gap	12776	CL-RM-506916	official_doc	L3	D2	w2g18-b047	supplemented	联网补证：PS4 官方 OSS 页列 FreeBSD Kernel 等多组件（2026-12-29 008-18 w2g18-b047）
+V71.4.4.5	corpus_gap	12779	CL-RM-506919	official_doc	L3	D2	w2g18-b047	supplemented	联网补证：PS4 FreeBSD Kernel 页载 1992-2011 版权（2026-12-29 008-18 w2g18-b047）
+V71.4.4.5	corpus_gap	12777	CL-RM-506917	official_doc	L3	D2	w2g18-b047	supplemented	联网补证：PS5 官方 OSS 页只列六组件（2026-12-29 008-18 w2g18-b047）
+V71.4.3.2	corpus_gap	12781	CL-RM-506921	official_doc	L3	D2	w2g18-b048	supplemented	联网补证：Vita FreeBSD 版权页 1992-2010（2026-12-29 008-18 w2g18-b048）
+V71.4.3.2	corpus_gap	12783	CL-RM-506943	official_doc	L3	D2	w2g18-b048	supplemented	联网补证：Vita NetBSD 版权页（含广告条款）（2026-12-29 008-18 w2g18-b048）
+V71.4.3.3	corpus_gap	12778	CL-RM-506918	official_doc	L3	D2	w2g18-b048	supplemented	联网补证：Vita OSS 页列 FreeBSD 与 NetBSD（2026-12-29 008-18 w2g18-b048）
+V71.4.3.3	corpus_gap	12781	CL-RM-506921	official_doc	L3	D2	w2g18-b048	supplemented	联网补证：Vita FreeBSD 版权页 1992-2010（2026-12-29 008-18 w2g18-b048）
+V71.4.3.4	corpus_gap	12778	CL-RM-506918	official_doc	L3	D2	w2g18-b048	supplemented	联网补证：Vita OSS 页（系统组件＋应用组件）（2026-12-29 008-18 w2g18-b048）
+V71.4.3.5	corpus_gap	12778	CL-RM-506918	official_doc	L3	D2	w2g18-b048	supplemented	联网补证：Vita OSS 页（分组与许可）（2026-12-29 008-18 w2g18-b048）
+V71.4.4.3	corpus_gap	12776	CL-RM-506916	official_doc	L3	D2	w2g18-b049	supplemented	联网补证：PS4 OSS 页列 FreeBSD Kernel 等多组件（2026-12-29 008-18 w2g18-b049）
+V71.4.4.3	corpus_gap	12779	CL-RM-506919	official_doc	L3	D2	w2g18-b049	supplemented	联网补证：PS4 FreeBSD Kernel 页 1992-2011 版权（2026-12-29 008-18 w2g18-b049）
+V71.4.5.1	corpus_gap	12776	CL-RM-506916	official_doc	L3	D2	w2g18-b049	supplemented	联网补证：PS4 OSS 页列 fsck/newfs、growfs 等（2026-12-29 008-18 w2g18-b049）
+V71.4.5.1	corpus_gap	12779	CL-RM-506919	official_doc	L3	D2	w2g18-b049	supplemented	联网补证：PS4 FreeBSD Kernel 页 1992-2011 版权（2026-12-29 008-18 w2g18-b049）
+V71.4.5.2	corpus_gap	12776	CL-RM-506916	official_doc	L3	D2	w2g18-b049	supplemented	联网补证：PS4 OSS 页列 BSD libc 等库（2026-12-29 008-18 w2g18-b049）
+V71.4.5.3	corpus_gap	12776	CL-RM-506916	official_doc	L3	D2	w2g18-b049	supplemented	联网补证：PS4 OSS 页列 Network FreeBSD、libusb FreeBSD 等（2026-12-29 008-18 w2g18-b049）
+V71.4.5.4	corpus_gap	12776	CL-RM-506916	official_doc	L3	D2	w2g18-b049	supplemented	联网补证：PS4 OSS 页列 fsck/newfs、growfs 等工具（2026-12-29 008-18 w2g18-b049）
+V71.4.1.2	corpus_gap	12775	CL-RM-506915	official_doc	L3	D2	w2g18-b050	supplemented	联网补证：PS3 OSS 页列 Free BSD 与 NetBSD（组件级）（2026-12-29 008-18 w2g18-b050）
+V71.4.1.2	corpus_gap	12776	CL-RM-506916	official_doc	L3	D2	w2g18-b050	supplemented	联网补证：PS4 OSS 页列 FreeBSD Kernel 等多组件（内核级）（2026-12-29 008-18 w2g18-b050）
+V71.4.1.3	corpus_gap	12780	CL-RM-506920	official_doc	L3	D2	w2g18-b050	supplemented	联网补证：PS3 Free BSD 版权页 1992-2005（2026-12-29 008-18 w2g18-b050）
+V71.4.1.3	corpus_gap	12779	CL-RM-506919	official_doc	L3	D2	w2g18-b050	supplemented	联网补证：PS4 FreeBSD Kernel 页 1992-2011（2026-12-29 008-18 w2g18-b050）
+V71.4.1.3	corpus_gap	12781	CL-RM-506921	official_doc	L3	D2	w2g18-b050	supplemented	联网补证：Vita FreeBSD 版权页 1992-2010（2026-12-29 008-18 w2g18-b050）
+V71.4.1.4	corpus_gap	12776	CL-RM-506916	official_doc	L3	D2	w2g18-b050	supplemented	联网补证：PS4 OSS 页分层组件（内核/库/工具/网络/应用）（2026-12-29 008-18 w2g18-b050）
+V71.4.1.4	corpus_gap	12777	CL-RM-506917	official_doc	L3	D2	w2g18-b050	supplemented	联网补证：PS5 OSS 页只列上层六组件（2026-12-29 008-18 w2g18-b050）
+V71.4.1.5	corpus_gap	12775	CL-RM-506915	official_doc	L3	D2	w2g18-b050	supplemented	联网补证：PS3 OSS 页列 Free BSD（组件级）（2026-12-29 008-18 w2g18-b050）
+V71.4.1.5	corpus_gap	12778	CL-RM-506918	official_doc	L3	D2	w2g18-b050	supplemented	联网补证：Vita OSS 页列 FreeBSD（组件级）（2026-12-29 008-18 w2g18-b050）
+V71.4.1.5	corpus_gap	12776	CL-RM-506916	official_doc	L3	D2	w2g18-b050	supplemented	联网补证：PS4 OSS 页列 FreeBSD Kernel（内核级）（2026-12-29 008-18 w2g18-b050）
+V71.4.2.3	corpus_gap	12775	CL-RM-506915	official_doc	L3	D2	w2g18-b051	supplemented	联网补证：PS3 OSS 页列 Free BSD 与 NetBSD（组件级）（2026-12-29 008-18 w2g18-b051）
+V71.4.2.3	corpus_gap	12780	CL-RM-506920	official_doc	L3	D2	w2g18-b051	supplemented	联网补证：PS3 Free BSD 版权页 1992-2005（2026-12-29 008-18 w2g18-b051）
+V71.4.2.4	corpus_gap	12775	CL-RM-506915	official_doc	L3	D2	w2g18-b051	supplemented	联网补证：PS3 OSS 页列 Free BSD 与 NetBSD（2026-12-29 008-18 w2g18-b051）
+V71.4.2.4	corpus_gap	12780	CL-RM-506920	official_doc	L3	D2	w2g18-b051	supplemented	联网补证：PS3 Free BSD 版权页 1992-2005（2026-12-29 008-18 w2g18-b051）
+V71.4.2.5	corpus_gap	12775	CL-RM-506915	official_doc	L3	D2	w2g18-b051	supplemented	联网补证：PS3 OSS 页列 Free BSD 与 NetBSD（2026-12-29 008-18 w2g18-b051）
+V71.4.2.5	corpus_gap	12780	CL-RM-506920	official_doc	L3	D2	w2g18-b051	supplemented	联网补证：PS3 Free BSD 版权页 1992-2005（2026-12-29 008-18 w2g18-b051）
+V71.4.5.5	corpus_gap	12776	CL-RM-506916	official_doc	L3	D2	w2g18-b051	supplemented	联网补证：PS4 OSS 页列 FreeBSD Kernel、fsck/newfs、BSD libc 等（2026-12-29 008-18 w2g18-b051）
+V71.4.5.5	corpus_gap	12779	CL-RM-506919	official_doc	L3	D2	w2g18-b051	supplemented	联网补证：PS4 FreeBSD Kernel 页 1992-2011 版权（2026-12-29 008-18 w2g18-b051）
+V71.4.6.1	corpus_gap	12775	CL-RM-506915	official_doc	L3	D2	w2g18-b052	supplemented	联网补证：PS3 OSS 页列 Free BSD 与 NetBSD（2026-12-29 008-18 w2g18-b052）
+V71.4.6.1	corpus_gap	12780	CL-RM-506920	official_doc	L3	D2	w2g18-b052	supplemented	联网补证：PS3 Free BSD 版权页 1992-2005（2026-12-29 008-18 w2g18-b052）
+V71.4.6.2	corpus_gap	12780	CL-RM-506920	official_doc	L3	D2	w2g18-b052	supplemented	联网补证：PS3 Free BSD 版权页 1992-2005（2026-12-29 008-18 w2g18-b052）
+V71.4.6.2	corpus_gap	12779	CL-RM-506919	official_doc	L3	D2	w2g18-b052	supplemented	联网补证：PS4 FreeBSD Kernel 页 1992-2011（2026-12-29 008-18 w2g18-b052）
+V71.4.6.2	corpus_gap	12781	CL-RM-506921	official_doc	L3	D2	w2g18-b052	supplemented	联网补证：Vita FreeBSD 版权页 1992-2010（2026-12-29 008-18 w2g18-b052）
+V71.4.6.4	corpus_gap	12776	CL-RM-506916	official_doc	L3	D2	w2g18-b052	supplemented	联网补证：PS4 OSS 页逐组件编排（七八十条目）（2026-12-29 008-18 w2g18-b052）
+V71.4.6.4	corpus_gap	12777	CL-RM-506917	official_doc	L3	D2	w2g18-b052	supplemented	联网补证：PS5 OSS 页六组件（体例最简）（2026-12-29 008-18 w2g18-b052）
+V71.4.6.5	corpus_gap	12775	CL-RM-506915	official_doc	L3	D2	w2g18-b052	supplemented	联网补证：PS3 OSS 页列 Free BSD 与 NetBSD（2026-12-29 008-18 w2g18-b052）
+V71.4.6.5	corpus_gap	12776	CL-RM-506916	official_doc	L3	D2	w2g18-b052	supplemented	联网补证：PS4 OSS 页列 FreeBSD Kernel 等多组件（2026-12-29 008-18 w2g18-b052）
+V71.4.6.5	corpus_gap	12777	CL-RM-506917	official_doc	L3	D2	w2g18-b052	supplemented	联网补证：PS5 OSS 页未见 FreeBSD 内核（2026-12-29 008-18 w2g18-b052）
+V71.4.7.1	corpus_gap	12775	CL-RM-506915	official_doc	L3	D2	w2g18-b053	supplemented	联网补证：PS3 OSS 页列 Free BSD 与 NetBSD（2026-12-29 008-18 w2g18-b053）
+V71.4.7.1	corpus_gap	12776	CL-RM-506916	official_doc	L3	D2	w2g18-b053	supplemented	联网补证：PS4 OSS 页列 FreeBSD Kernel 等多组件（2026-12-29 008-18 w2g18-b053）
+V71.4.7.1	corpus_gap	12777	CL-RM-506917	official_doc	L3	D2	w2g18-b053	supplemented	联网补证：PS5 OSS 页未见 FreeBSD 内核（2026-12-29 008-18 w2g18-b053）
+V71.4.7.2	corpus_gap	12775	CL-RM-506915	official_doc	L3	D2	w2g18-b053	supplemented	联网补证：PS3 OSS 页列 Free BSD 与 NetBSD（组件级）（2026-12-29 008-18 w2g18-b053）
+V71.4.7.2	corpus_gap	12776	CL-RM-506916	official_doc	L3	D2	w2g18-b053	supplemented	联网补证：PS4 OSS 页列 FreeBSD Kernel（内核级）（2026-12-29 008-18 w2g18-b053）
+V71.4.7.3	corpus_gap	12776	CL-RM-506916	official_doc	L3	D2	w2g18-b053	supplemented	联网补证：PS4 OSS 页列 FreeBSD Kernel 等多组件（2026-12-29 008-18 w2g18-b053）
+V71.4.7.3	corpus_gap	12779	CL-RM-506919	official_doc	L3	D2	w2g18-b053	supplemented	联网补证：PS4 FreeBSD Kernel 页 1992-2011 版权（2026-12-29 008-18 w2g18-b053）
+V71.4.7.4	corpus_gap	12776	CL-RM-506916	official_doc	L3	D2	w2g18-b053	supplemented	联网补证：PS4 OSS 页列 FreeBSD Kernel 等多组件（2026-12-29 008-18 w2g18-b053）
+V71.4.7.4	corpus_gap	12779	CL-RM-506919	official_doc	L3	D2	w2g18-b053	supplemented	联网补证：PS4 FreeBSD Kernel 页 1992-2011 版权（2026-12-29 008-18 w2g18-b053）
+V71.4.7.5	corpus_gap	12776	CL-RM-506916	official_doc	L3	D2	w2g18-b053	supplemented	联网补证：PS4 OSS 页列 FreeBSD Kernel 等多组件（2026-12-29 008-18 w2g18-b053）
+V71.4.7.5	corpus_gap	12779	CL-RM-506919	official_doc	L3	D2	w2g18-b053	supplemented	联网补证：PS4 FreeBSD Kernel 页 1992-2011 版权（2026-12-29 008-18 w2g18-b053）
+V71.4.7.5	corpus_gap	12777	CL-RM-506917	official_doc	L3	D2	w2g18-b053	supplemented	联网补证：PS5 OSS 页未见 FreeBSD 内核（2026-12-29 008-18 w2g18-b053）
+V71.4.6.3	corpus_gap	12786	CL-RM-507127	official_doc	L3	D2	w2g18-b054	supplemented	联网补证：Wyze OSS 披露页：AS IS 不担保准确与完整（2026-12-29 008-18 w2g18-b054）
+V71.4.6.3	corpus_gap	12775	CL-RM-506915	official_doc	L3	D2	w2g18-b054	supplemented	联网补证：PS3 OSS 页列 Free BSD 与 NetBSD（对照）（2026-12-29 008-18 w2g18-b054）

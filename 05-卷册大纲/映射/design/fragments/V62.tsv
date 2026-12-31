@@ -6,108 +6,108 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 62	1	1.1	1.1.5	合规判断时点的前移	filled	doc_mine:w2g2-b005
 62	1	1.2	1.2.1	SPDX 标识符的语法构成	filled	doc_mine:w2g2-b006
 62	1	1.2	1.2.2	许可证表达式与例外条款	filled	doc_mine:w2g2-b006
-62	1	1.2	1.2.3	标识符在源码文件头的落位	skeleton	
+62	1	1.2	1.2.3	标识符在源码文件头的落位	filled	doc_mine:w2g2-b124
 62	1	1.2	1.2.4	标识清单的规范来源	filled	doc_mine:w2g2-b007
 62	1	1.2	1.2.5	国际标准化的采纳路径	skeleton	
-62	1	1.3	1.3.1	依赖图的成分展开	skeleton	
+62	1	1.3	1.3.1	依赖图的成分展开	filled	doc_mine:w2g2-b108
 62	1	1.3	1.3.2	片段与许可信息的扫描结果	skeleton	
-62	1	1.3	1.3.3	声明式清单与推断式识别	skeleton	
-62	1	1.3	1.3.4	传递依赖的识别盲区	skeleton	
+62	1	1.3	1.3.3	声明式清单与推断式识别	filled	doc_mine:w2g2-b117
+62	1	1.3	1.3.4	传递依赖的识别盲区	filled	doc_mine:w2g2-b108
 62	1	1.3	1.3.5	识别结果的置信标注	skeleton	
-62	1	1.4	1.4.1	SBOM 最小元素的构成	skeleton	
-62	1	1.4	1.4.2	制品标识与供应链层级	skeleton	
-62	1	1.4	1.4.3	许可证字段的表达边界	skeleton	
-62	1	1.4	1.4.4	生成时点与消费场景	skeleton	
+62	1	1.4	1.4.1	SBOM 最小元素的构成	filled	doc_mine:w2g2-b109
+62	1	1.4	1.4.2	制品标识与供应链层级	filled	doc_mine:w2g2-b115
+62	1	1.4	1.4.3	许可证字段的表达边界	filled	doc_mine:w2g2-b117
+62	1	1.4	1.4.4	生成时点与消费场景	filled	doc_mine:w2g2-b115
 62	1	1.4	1.4.5	SPDX 与 CycloneDX 的格式分野	skeleton	
-62	1	1.5	1.5.1	扫描器的匹配粒度	skeleton	
-62	1	1.5	1.5.2	误报与漏报的判定成本	skeleton	
-62	1	1.5	1.5.3	片段级检测的合规后果	skeleton	
+62	1	1.5	1.5.1	扫描器的匹配粒度	filled	doc_mine:w2g2-b109
+62	1	1.5	1.5.2	误报与漏报的判定成本	filled	doc_mine:w2g2-b125
+62	1	1.5	1.5.3	片段级检测的合规后果	filled	doc_mine:w2g2-b118
 62	1	1.5	1.5.4	扫描结果的重用与归档	skeleton	
 62	1	1.5	1.5.5	工具结论与人工复核的交接	skeleton	
-62	1	1.6	1.6.1	归属性条款的文本要素	skeleton	
-62	1	1.6	1.6.2	NOTICE 文件的汇集责任	skeleton	
-62	1	1.6	1.6.3	二进制分发的声明附随	skeleton	
-62	1	1.6	1.6.4	逐文件的许可标注惯例	skeleton	
-62	1	1.6	1.6.5	声明缺失的补救路径	skeleton	
-62	1	1.7	1.7.1	条款冲突的兼容性判断	skeleton	
-62	1	1.7	1.7.2	择一适用的表达式写法	skeleton	
-62	1	1.7	1.7.3	混合树的分区治理	skeleton	
-62	1	1.7	1.7.4	例外条款的叠加效应	skeleton	
+62	1	1.6	1.6.1	归属性条款的文本要素	filled	doc_mine:w2g2-b118
+62	1	1.6	1.6.2	NOTICE 文件的汇集责任	filled	doc_mine:w2g2-b122
+62	1	1.6	1.6.3	二进制分发的声明附随	filled	doc_mine:w2g2-b122
+62	1	1.6	1.6.4	逐文件的许可标注惯例	filled	doc_mine:w2g2-b124
+62	1	1.6	1.6.5	声明缺失的补救路径	filled	doc_mine:w2g2-b125
+62	1	1.7	1.7.1	条款冲突的兼容性判断	filled	doc_mine:w2g2-b123
+62	1	1.7	1.7.2	择一适用的表达式写法	filled	doc_mine:w2g2-b110
+62	1	1.7	1.7.3	混合树的分区治理	filled	doc_mine:w2g2-b123
+62	1	1.7	1.7.4	例外条款的叠加效应	filled	doc_mine:w2g2-b110
 62	1	1.7	1.7.5	冲突无解时的隔离处置	skeleton	
 62	1	1.8	1.8.1	导入代码的许可审查口	skeleton	
 62	1	1.8	1.8.2	上游版本与源树的对应	skeleton	
 62	1	1.8	1.8.3	本地补丁的标注惯例	skeleton	
 62	1	1.8	1.8.4	厂商分支的合并前提	skeleton	
 62	1	1.8	1.8.5	移出与替换的退场机制	skeleton	
-62	1	1.9	1.9.1	责任链在分发环节的分配	skeleton	
-62	1	1.9	1.9.2	供应商保证条款的边界	skeleton	
-62	1	1.9	1.9.3	下游产品的二次分发义务	skeleton	
-62	1	1.9	1.9.4	义务在价值链中的传导	skeleton	
+62	1	1.9	1.9.1	责任链在分发环节的分配	filled	doc_mine:w2g2-b132
+62	1	1.9	1.9.2	供应商保证条款的边界	filled	doc_mine:w2g2-b133
+62	1	1.9	1.9.3	下游产品的二次分发义务	filled	doc_mine:w2g2-b133
+62	1	1.9	1.9.4	义务在价值链中的传导	filled	doc_mine:w2g2-b132
 62	1	1.9	1.9.5	责任真空的填补方式	skeleton	
-62	1	1.10	1.10.1	OpenChain 规范的合规要点	skeleton	
-62	1	1.10	1.10.2	治理标准的自证与他证	skeleton	
+62	1	1.10	1.10.1	OpenChain 规范的合规要点	filled	doc_mine:w2g2-b107
+62	1	1.10	1.10.2	治理标准的自证与他证	filled	doc_mine:w2g2-b114
 62	1	1.10	1.10.3	OpenSSF 的项目治理结构	skeleton	
 62	1	1.10	1.10.4	安全基线工作的分工	skeleton	
 62	1	1.10	1.10.5	标准文本与工程接口的位置	skeleton	
-62	1	1.11	1.11.1	合规流水线的环节划分	skeleton	
-62	1	1.11	1.11.2	策略即代码的表达限度	skeleton	
-62	1	1.11	1.11.3	门禁与放行的判定权归属	skeleton	
-62	1	1.11	1.11.4	审查记录的可审计性	skeleton	
-62	1	1.11	1.11.5	自动化结论的人工兜底	skeleton	
+62	1	1.11	1.11.1	合规流水线的环节划分	filled	doc_mine:w2g2-b120
+62	1	1.11	1.11.2	策略即代码的表达限度	filled	doc_mine:w2g2-b120
+62	1	1.11	1.11.3	门禁与放行的判定权归属	filled	doc_mine:w2g2-b121
+62	1	1.11	1.11.4	审查记录的可审计性	filled	doc_mine:w2g2-b114
+62	1	1.11	1.11.5	自动化结论的人工兜底	filled	doc_mine:w2g2-b121
 62	1	1.12	1.12.1	Ports 树的来源登记	skeleton	
 62	1	1.12	1.12.2	打包体系的许可约定	skeleton	
 62	1	1.12	1.12.3	包管理器承担的合规环节	skeleton	
 62	1	1.12	1.12.4	预编译包的供给形态	skeleton	
 62	1	1.12	1.12.5	跨平台生态的规模差异	skeleton	
-62	1	1.13	1.13.1	签名在分发链的位置	skeleton	
-62	1	1.13	1.13.2	构建产物的溯源要求	skeleton	
+62	1	1.13	1.13.1	签名在分发链的位置	filled	doc_mine:w2g2-b119
+62	1	1.13	1.13.2	构建产物的溯源要求	filled	doc_mine:w2g2-b116
 62	1	1.13	1.13.3	密钥托管的信任集中	skeleton	
 62	1	1.13	1.13.4	签名验证与失效处置	skeleton	
 62	1	1.13	1.13.5	供应链攻击的签名教训	skeleton	
-62	1	1.14	1.14.1	构建平台的隔离要求	skeleton	
-62	1	1.14	1.14.2	托管构建的信誉前提	skeleton	
-62	1	1.14	1.14.3	可复现构建的判定条件	skeleton	
-62	1	1.14	1.14.4	构建脚本的审查范围	skeleton	
-62	1	1.14	1.14.5	环境漂移的风险登记	skeleton	
-62	1	1.15	1.15.1	项目对上游缺陷的响应链	skeleton	
-62	1	1.15	1.15.2	安全公告的发布体例	skeleton	
-62	1	1.15	1.15.3	补丁回移的适用范围	skeleton	
-62	1	1.15	1.15.4	下游分发的协同义务	skeleton	
-62	1	1.15	1.15.5	支持周期的公开承诺	skeleton	
+62	1	1.14	1.14.1	构建平台的隔离要求	filled	doc_mine:w2g2-b136
+62	1	1.14	1.14.2	托管构建的信誉前提	filled	doc_mine:w2g2-b136
+62	1	1.14	1.14.3	可复现构建的判定条件	filled	doc_mine:w2g2-b119
+62	1	1.14	1.14.4	构建脚本的审查范围	filled	doc_mine:w2g2-b135
+62	1	1.14	1.14.5	环境漂移的风险登记	filled	doc_mine:w2g2-b116
+62	1	1.15	1.15.1	项目对上游缺陷的响应链	filled	doc_mine:w2g2-b135
+62	1	1.15	1.15.2	安全公告的发布体例	filled	doc_mine:w2g2-b130
+62	1	1.15	1.15.3	补丁回移的适用范围	filled	doc_mine:w2g2-b130b
+62	1	1.15	1.15.4	下游分发的协同义务	filled	doc_mine:w2g2-b134
+62	1	1.15	1.15.5	支持周期的公开承诺	filled	doc_mine:w2g2-b134
 62	2	2.1	2.1.1	测试套件与认证路径的绑定	filled	
 62	2	2.1	2.1.2	费用批评的缺口披露	skeleton	
 62	2	2.1	2.1.3	标准接口文档的授权引用	filled	
 62	2	2.1	2.1.4	接口落地的时间序列	filled	
 62	2	2.1	2.1.5	合规项目与认证申请的落差	filled	
 62	2	2.2	2.2.1	非正式委员会的设立	skeleton	
-62	2	2.2	2.2.2	任务组化的组织改组	skeleton	
-62	2	2.2	2.2.3	工程任务与研究任务的分设	skeleton	
+62	2	2.2	2.2.2	任务组化的组织改组	filled	doc_mine:w2g2-b131
+62	2	2.2	2.2.3	工程任务与研究任务的分设	filled	doc_mine:w2g2-b129
 62	2	2.2	2.2.4	跨机构资助的协调机构	skeleton	
-62	2	2.2	2.2.5	组织沿革的文献依据	skeleton	
-62	2	2.3	2.3.1	工作组机制的确立	skeleton	
-62	2	2.3	2.3.2	区域主任与指导组	skeleton	
-62	2	2.3	2.3.3	开放参与的门槛设定	skeleton	
-62	2	2.3	2.3.4	会议制度与工作节奏	skeleton	
-62	2	2.3	2.3.5	与 IAB 的职责划界	skeleton	
-62	2	2.4	2.4.1	草案到标准的层级	skeleton	
-62	2	2.4	2.4.2	运行代码与共识的组合	skeleton	
-62	2	2.4	2.4.3	实现先行的规范来源	skeleton	
-62	2	2.4	2.4.4	互操作经验的组织化	skeleton	
-62	2	2.4	2.4.5	标准设定角色的分工	skeleton	
+62	2	2.2	2.2.5	组织沿革的文献依据	filled	doc_mine:w2g2-b131
+62	2	2.3	2.3.1	工作组机制的确立	filled	doc_mine:w2g2-b112
+62	2	2.3	2.3.2	区域主任与指导组	filled	doc_mine:w2g2-b111
+62	2	2.3	2.3.3	开放参与的门槛设定	filled	doc_mine:w2g2-b127
+62	2	2.3	2.3.4	会议制度与工作节奏	filled	doc_mine:w2g2-b128
+62	2	2.3	2.3.5	与 IAB 的职责划界	filled	doc_mine:w2g2-b126
+62	2	2.4	2.4.1	草案到标准的层级	filled	doc_mine:w2g2-b107
+62	2	2.4	2.4.2	运行代码与共识的组合	filled	doc_mine:w2g2-b126
+62	2	2.4	2.4.3	实现先行的规范来源	filled	doc_mine:w2g2-b112
+62	2	2.4	2.4.4	互操作经验的组织化	filled	doc_mine:w2g2-b128
+62	2	2.4	2.4.5	标准设定角色的分工	filled	doc_mine:w2g2-b111
 62	2	2.5	2.5.1	RFC 的编号与状态体系	filled	doc_mine:w2g2-b008
 62	2	2.5	2.5.2	规范用语的约束力	filled	doc_mine:w2g2-b008
 62	2	2.5	2.5.3	文档格式与载体的沿革	filled	
-62	2	2.5	2.5.4	文稿存废的周期判定	skeleton	
-62	2	2.5	2.5.5	引用惯例的工程后果	skeleton	
+62	2	2.5	2.5.4	文稿存废的周期判定	filled	doc_mine:w2g2-b113
+62	2	2.5	2.5.5	引用惯例的工程后果	filled	doc_mine:w2g2-b129
 62	2	2.6	2.6.1	资助机构的早期推动	skeleton	
 62	2	2.6	2.6.2	合同项目的技术导向	skeleton	
 62	2	2.6	2.6.3	成果共享的制度安排	skeleton	
 62	2	2.6	2.6.4	标准化的政府协调	skeleton	
 62	2	2.6	2.6.5	资助退场后的延续	skeleton	
-62	2	2.7	2.7.1	标准约束的志愿性质	skeleton	
+62	2	2.7	2.7.1	标准约束的志愿性质	filled	doc_mine:w2g2-b113
 62	2	2.7	2.7.2	符合性声明的自愿性	skeleton	
 62	2	2.7	2.7.3	认证品牌的授权边界	skeleton	
-62	2	2.7	2.7.4	许可条款的私法属性	skeleton	
+62	2	2.7	2.7.4	许可条款的私法属性	filled	doc_mine:w2g2-b127
 62	2	2.7	2.7.5	制度混用的判定顺序	skeleton	
 62	2	2.8	2.8.1	标准文本的版本对应	filled	
 62	2	2.8	2.8.2	修订草案的评审轮次	filled	
@@ -200,7 +200,7 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 62	5	5.1	5.1.4	规范文件的效力层级	skeleton	
 62	5	5.1	5.1.5	引用格式的统一体例	skeleton	
 62	5	5.2	5.2.1	数据集的可再生能力	skeleton	
-62	5	5.2	5.2.2	许可数据的口径统一	skeleton	
+62	5	5.2	5.2.2	许可数据的口径统一	filled	doc_mine:w2g2-b107
 62	5	5.2	5.2.3	工具输出的归档形态	skeleton	
 62	5	5.2	5.2.4	数据比对的共同基准	skeleton	
 62	5	5.2	5.2.5	元数据的缺失登记	skeleton	

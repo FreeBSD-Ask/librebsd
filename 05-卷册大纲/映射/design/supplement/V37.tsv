@@ -167,3 +167,388 @@ V37.5.8.5	corpus_gap	1875	CL-RM-503120	magazine-article	primary	D1	w2g14-b208	su
 V37.5.9.1	corpus_gap	1629	CL-RM-503124	academic_work	primary	D1	w2g14-b208	supplemented	ref1629#5 The TrustedBSD MAC Framework: Extensible Kernel Access Control for FreeBSD 5.0
 V37.5.9.2	corpus_gap	1629	CL-RM-503128	academic_work	primary	D1	w2g14-b208	supplemented	ref1629#5 The TrustedBSD MAC Framework: Extensible Kernel Access Control for FreeBSD 5.0
 V37.5.9.3	corpus_gap	10537	CL-RM-503132	official_doc	primary	D1	w2g14-b208	supplemented	ref10537#3 audit(4) — FreeBSD 内核接口手册页（安全事件审计设施）
+V37.5.11.4	corpus_gap	11549	CL-RM-503179	official_doc	primary	D1	w2g14-b210-a	supplemented	ref11549#0 2011 FreeBSD 9.0R release notes
+V37.5.11.5	corpus_gap	11550	CL-RM-503184	official_doc	primary	D1	w2g14-b210-a	supplemented	ref11550#0 2011 FreeBSD 9.0R relnotes detailed
+V37.6.1.3	corpus_gap	10569	CL-RM-503187	official_doc	primary	D1	w2g14-b210-a	supplemented	ref10569#7 build(7) — FreeBSD 杂类手册页（构建系统导引）
+V37.6.2.2	corpus_gap	10569	CL-RM-503191	official_doc	primary	D1	w2g14-b210-a	supplemented	ref10569#75 build(7) — FreeBSD 杂类手册页（构建系统导引）
+V37.6.2.4	corpus_gap	60	CL-RM-503194	official_doc	primary	D1	w2g14-b210-a	supplemented	ref60#4745 FreeBSD Handbook
+V37.6.2.5	corpus_gap	60	CL-RM-503197	official_doc	primary	D1	w2g14-b210-a	supplemented	ref60#4745 FreeBSD Handbook
+V37.6.3.1	corpus_gap	10569	CL-RM-503201	official_doc	primary	D1	w2g14-b210-a	supplemented	ref10569#27 build(7) — FreeBSD 杂类手册页（构建系统导引）
+V37.4.12.3	corpus_gap	1588	CL-RM-503205	magazine-article	primary	D1	w2g14-b205	supplemented	ref1588#5 McKusick evolution freebsd governance en
+V37.4.12.4	corpus_gap	1588	CL-RM-503210	magazine-article	primary	D1	w2g14-b205	supplemented	ref1588#7 McKusick evolution freebsd governance en
+V37.4.12.5	corpus_gap	1588	CL-RM-503214	magazine-article	primary	D1	w2g14-b205	supplemented	ref1588#3 McKusick evolution freebsd governance en
+V37.4.13.1	corpus_gap	4083	CL-RM-503218	official_doc	primary	D1	w2g14-b205	supplemented	ref4083#0 entry03551 releases 5.0R announce
+V37.4.13.3	corpus_gap	4125	CL-RM-503223	official_doc	primary	D1	w2g14-b205	supplemented	ref4125#0 entry05539 en articles committers guide
+V37.4.13.4	corpus_gap	1087	CL-RM-503230	talk_interview	primary	D1	w2g14-b205	supplemented	ref1087#13 status_201110DevSummit
+V37.4.14.1	corpus_gap	1588	CL-RM-503238	magazine-article	primary	D1	w2g14-b205	supplemented	ref1588#4 McKusick evolution freebsd governance en
+V37.4.14.2	corpus_gap	619	CL-RM-503243	talk_interview	primary	D1	w2g14-b205	supplemented	ref619#13 mckusick-the_evolution_of_freebsd_governance-paper
+V37.4.14.3	corpus_gap	1588	CL-RM-503246	magazine-article	primary	D1	w2g14-b205	supplemented	ref1588#9 McKusick evolution freebsd governance en
+V37.4.14.4	corpus_gap	1588	CL-RM-503251	magazine-article	primary	D1	w2g14-b205	supplemented	ref1588#4 McKusick evolution freebsd governance en
+V37.4.14.5	corpus_gap	4083	CL-RM-503257	official_doc	primary	D1	w2g14-b205	supplemented	ref4083#0 entry03551 releases 5.0R announce
+V37.6.4.3	corpus_gap	10569	CL-RM-503276	official_doc	primary	D1	w2g14-b211	supplemented	ref10569#78 build(7) — FreeBSD 杂类手册页（构建系统导引）
+V37.6.4.4	corpus_gap	10569	CL-RM-503280	official_doc	primary	D1	w2g14-b211	supplemented	ref10569#54 build(7) — FreeBSD 杂类手册页（构建系统导引）
+V37.6.5.3	corpus_gap	10569	CL-RM-503284	official_doc	primary	D1	w2g14-b211	supplemented	ref10569#45 build(7) — FreeBSD 杂类手册页（构建系统导引）
+V37.6.5.4	corpus_gap	10569	CL-RM-503287	official_doc	primary	D1	w2g14-b211	supplemented	ref10569#18 build(7) — FreeBSD 杂类手册页（构建系统导引）
+V37.6.5.5	corpus_gap	10569	CL-RM-503291	official_doc	primary	D1	w2g14-b211	supplemented	ref10569#32 build(7) — FreeBSD 杂类手册页（构建系统导引）
+V37.6.6.2	corpus_gap	12655	CL-RM-503295	web_archive	primary	D1	w2g14-b211	supplemented	ref12655#0 Re: Replacing via cvs（freebsd-current，1998-05-19）
+V37.6.6.3	corpus_gap	4125	CL-RM-503300	official_doc	primary	D1	w2g14-b211	supplemented	ref4125#0 FreeBSD Committer's Guide
+V37.6.6.5	corpus_gap	12656	CL-RM-503306	web_archive	primary	D1	w2g14-b211	supplemented	ref12656#0 Towards a more contrib'ified system（freebsd-current，1998-10-22）
+V37.6.7.2	corpus_gap	12660	CL-RM-503310	web_archive	primary	D1	w2g14-b211	supplemented	ref12660#0 2nd Notice: 4 days to code freeze in RELENG_2_2 branch.（freebsd-stable，1997-09-26）
+V37.6.7.3	corpus_gap	12657	CL-RM-503318	web_archive	primary	D1	w2g14-b211	supplemented	ref12657#0 Minutes of the Thursday, April 13th core team meeting in Berkeley（freebsd-hackers，1995-04-19）
+V37.4.2.4	corpus_gap	1168	CL-RM-503352	academic_work	primary	D1	w2g14-b203	supplemented	ref1168#0 Locking in the Multithreaded FreeBSD Kernel
+V37.4.3.3	corpus_gap	1168	CL-RM-503356	academic_work	primary	D1	w2g14-b203	supplemented	ref1168#0 Locking in the Multithreaded FreeBSD Kernel
+V37.4.5.4	corpus_gap	10486	CL-RM-503360	official_doc	primary	D1	w2g14-b203	supplemented	ref10486#28 locking(9) — FreeBSD 内核开发者手册页（内核同步原语）
+V37.4.7.1	corpus_gap	569	CL-RM-503364	talk_interview	primary	D1	w2g14-b203	supplemented	ref569#4 FreeBSD and NUMA
+V37.4.7.5	corpus_gap	532	CL-RM-503367	talk_interview	primary	D1	w2g14-b203	supplemented	ref532#41 Introduction to Multithreading and Multiprocessing in the FreeBSD SMPng Network Stack
+V37.4.9.1	corpus_gap	12668	CL-RM-503370	web_archive	primary	D1	w2g14-b203	supplemented	ref12668#0 3.0-RELEASE is now available from ftp://ftp.freebsd.org/pub/FreeBSD（freebsd-announce，1998-10-17）
+V37.4.9.2	corpus_gap	12671	CL-RM-503374	web_archive	primary	D1	w2g14-b203	supplemented	ref12671#0 SMP infoletter #1（freebsd-smp，1999-10-27）
+V37.4.9.3	corpus_gap	12672	CL-RM-503379	web_archive	primary	D1	w2g14-b203	supplemented	ref12672#0 Neptune SMP chipsets work..（freebsd-smp，1998-02-07）
+V37.4.9.4	corpus_gap	501	CL-RM-503382	academic_work	primary	D1	w2g14-b203	supplemented	ref501#11 Improving the FreeBSD SMP implementation
+V37.4.9.5	corpus_gap	12675	CL-RM-503387	web_archive	primary	D1	w2g14-b203	supplemented	ref12675#0 HEADS UP: 3.0 enters BETA status in 12 days!（freebsd-current，1998-09-04）
+V37.4.10.1	corpus_gap	4083	CL-RM-503392	official_doc	primary	D1	w2g14-b204	supplemented	ref4083#0 FreeBSD 5.0-RELEASE Announcement
+V37.4.10.2	corpus_gap	12658	CL-RM-503396	web_archive	primary	D1	w2g14-b204	supplemented	ref12658#0 HEADS UP: Be nice to -CURRENT ( "1 week Feature Slush" )
+V37.4.10.3	corpus_gap	501	CL-RM-503402	academic_work	primary	D1	w2g14-b204	supplemented	ref501#17 Improving the FreeBSD SMP implementation
+V37.4.10.4	corpus_gap	3775	CL-RM-503407	academic_work	primary	D1	w2g14-b204	supplemented	ref3775#0 How the FreeBSD Project Works
+V37.4.10.5	corpus_gap	503	CL-RM-503413	academic_work	primary	D1	w2g14-b204	supplemented	ref503#17 Locking in the Multithreaded FreeBSD Kernel
+V37.4.11.3	corpus_gap	12680	CL-RM-503418	web_archive	primary	D1	w2g14-b204	supplemented	ref12680#0 Re: Common Access Method && SCSI drivers
+V37.4.11.4	corpus_gap	10276	CL-RM-503424	official_doc	primary	D1	w2g14-b204	supplemented	ref10276#33 cam(4) — FreeBSD Kernel Interfaces Manual
+V37.4.11.5	corpus_gap	3781	CL-RM-503430	reference_book	primary	D1	w2g14-b204	supplemented	ref3781#0 The Design and Implementation of the FreeBSD Operating System (Second Edition)
+V37.4.12.1	corpus_gap	12679	CL-RM-503436	web_archive	primary	D1	w2g14-b204	supplemented	ref12679#0 Re: Current SMP status
+V37.4.12.2	corpus_gap	503	CL-RM-503441	academic_work	primary	D1	w2g14-b204	supplemented	ref503#17 Locking in the Multithreaded FreeBSD Kernel
+V37.5.1.1	corpus_gap	3781	CL-RM-503460	reference_book	primary	D1	w2g14-b206	supplemented	ref3781#0 The Design and Implementation of the FreeBSD Operating System (Second Edition)
+V37.5.1.2	corpus_gap	3781	CL-RM-503463	reference_book	primary	D1	w2g14-b206	supplemented	ref3781#0 The Design and Implementation of the FreeBSD Operating System (Second Edition)
+V37.5.1.5	corpus_gap	201	CL-RM-503466	academic_work	secondary_authoritative	D1	w2g14-b206	supplemented	ref201#1 FreeBSD Mandatory Access Control Usage for Implementing Enterprise Security Policies
+V37.5.3.1	corpus_gap	59	CL-RM-503469	official_doc	primary	D1	w2g14-b206	supplemented	ref59#194 FreeBSD Architecture Handbook, Chapter 6: The TrustedBSD MAC Framework
+V37.5.3.2	corpus_gap	521	CL-RM-503472	academic_work	primary	D1	w2g14-b206	supplemented	ref521#5 The TrustedBSD MAC Framework: Extensible Kernel Access Control for FreeBSD 5.0
+V37.5.3.3	corpus_gap	59	CL-RM-503476	official_doc	primary	D1	w2g14-b206	supplemented	ref59#194 FreeBSD Architecture Handbook, Chapter 6: The TrustedBSD MAC Framework
+V37.5.3.4	corpus_gap	521	CL-RM-503480	academic_work	primary	D1	w2g14-b206	supplemented	ref521#11 The TrustedBSD MAC Framework: Extensible Kernel Access Control for FreeBSD 5.0
+V37.5.3.5	corpus_gap	1628	CL-RM-503483	academic_work	primary	D1	w2g14-b206	supplemented	ref1628#1 Design and Implementation of the TrustedBSD MAC Framework
+V37.5.5.1	corpus_gap	10265	CL-RM-503487	official_doc	primary	D1	w2g14-b206	supplemented	ref10265#648 FreeBSD Handbook, Chapter 17: Jails and Containers
+V37.5.5.2	corpus_gap	2689	CL-RM-503492	academic_work	primary	D1	w2g14-b206	supplemented	ref2689#75 Jails: Confining the omnipotent root
+V37.5.5.3	corpus_gap	2689	CL-RM-503531	academic_work	primary	D1	w2g14-b207	supplemented	ref2689#25 Jails: Confining the omnipotent root
+V37.5.5.4	corpus_gap	1628	CL-RM-503534	academic_work	primary	D1	w2g14-b207	supplemented	ref1628#12 Design and Implementation of the TrustedBSD MAC Framework
+V37.5.6.1	corpus_gap	10350	CL-RM-503538	official_doc	primary	D1	w2g14-b207	supplemented	ref10350#12 geli(8) — FreeBSD System Manager's Manual
+V37.5.6.2	corpus_gap	10350	CL-RM-503541	official_doc	primary	D1	w2g14-b207	supplemented	ref10350#20 geli(8) — FreeBSD System Manager's Manual
+V37.5.6.3	corpus_gap	576	CL-RM-503544	academic_work	primary	D1	w2g14-b207	supplemented	ref576#1 Booting from Encrypted Disks on FreeBSD
+V37.5.6.4	corpus_gap	10350	CL-RM-503547	official_doc	primary	D1	w2g14-b207	supplemented	ref10350#14 geli(8) — FreeBSD System Manager's Manual
+V37.5.6.5	corpus_gap	10350	CL-RM-503550	official_doc	primary	D1	w2g14-b207	supplemented	ref10350#80 geli(8) — FreeBSD System Manager's Manual
+V37.5.7.1	corpus_gap	10885	CL-RM-503553	academic_work	primary	D1	w2g14-b207	supplemented	ref10885#4 An Introduction to CHERI
+V37.5.7.2	corpus_gap	10885	CL-RM-503556	academic_work	primary	D1	w2g14-b207	supplemented	ref10885#7 An Introduction to CHERI
+V37.5.7.3	corpus_gap	4158	CL-RM-503559	web_archive	primary	D1	w2g14-b207	supplemented	ref4158#0 Capability Hardware Enhanced RISC Instructions (CHERI)
+V37.5.9.4	corpus_gap	1085	CL-RM-503563	magazine-article	primary	D1	w2g14-b209	supplemented	ref1085#32 Seven-Ways-to-Increase-Security-in-a-New-FreeBSD-Installation
+V37.5.9.5	corpus_gap	10514	CL-RM-503567	official_doc	primary	D1	w2g14-b209	supplemented	ref10514#3 capsicum(4) — FreeBSD 内核接口手册页（Capsicum 能力与沙箱框架）
+V37.5.10.1	corpus_gap	10528	CL-RM-503571	official_doc	primary	D1	w2g14-b209	supplemented	ref10528#17 libcasper(3) — FreeBSD 库函数手册页（casper 应用能力库）
+V37.5.10.2	corpus_gap	10528	CL-RM-503575	official_doc	primary	D1	w2g14-b209	supplemented	ref10528#19 libcasper(3) — FreeBSD 库函数手册页（casper 应用能力库）
+V37.5.10.3	corpus_gap	11620	CL-RM-503579	web_archive	primary	D1	w2g14-b209	supplemented	ref11620#0 D24832: libcasper: Create a minimal cap_netdb service
+V37.5.10.4	corpus_gap	10528	CL-RM-503582	official_doc	primary	D1	w2g14-b209	supplemented	ref10528#27 libcasper(3) — FreeBSD 库函数手册页（casper 应用能力库）
+V37.5.10.5	corpus_gap	10528	CL-RM-503586	official_doc	primary	D1	w2g14-b209	supplemented	ref10528#32 libcasper(3) — FreeBSD 库函数手册页（casper 应用能力库）
+V37.5.11.1	corpus_gap	12684	CL-RM-503590	official_doc	primary	D1	w2g14-b209	supplemented	ref12684#0 [FreeBSD-Announce] FreeBSD 9.0-RELEASE Available
+V37.5.11.2	corpus_gap	11552	CL-RM-503593	official_doc	primary	D1	w2g14-b209	supplemented	ref11552#0 2013 FreeBSD 9.2R release notes
+V37.5.11.3	corpus_gap	11549	CL-RM-503597	official_doc	primary	D1	w2g14-b209	supplemented	ref11549#0 2011 FreeBSD 9.0R release notes
+V37.6.3.2	corpus_gap	11344	CL-RM-503626	official_doc	primary	D1	w2g14-b210	supplemented	ref11344#7 FreeBSD quarterly status report: January–March 2012（GNU-Free C++11 Stack）
+V37.6.3.4	corpus_gap	10569	CL-RM-503630	official_doc	primary	D1	w2g14-b210	supplemented	ref10569#106 build(7) — FreeBSD 杂类手册页（构建系统导引）
+V37.6.4.1	corpus_gap	10569	CL-RM-503634	official_doc	primary	D1	w2g14-b210	supplemented	ref10569#53 build(7) — FreeBSD 杂类手册页（构建系统导引）
+V37.6.7.4	corpus_gap	4113	CL-RM-503638	official_doc	primary	D1	w2g14-b212	supplemented	ref4113#0 FreeBSD 13.2-RELEASE Announcement
+V37.6.7.5	corpus_gap	10408	CL-RM-503640	official_doc	primary	D1	w2g14-b212	supplemented	ref10408#8 FreeBSD Release Engineering
+V37.6.8.3	corpus_gap	60	CL-RM-503644	official_doc	primary	D1	w2g14-b212	supplemented	ref60#4598 FreeBSD Handbook
+V37.6.8.5	corpus_gap	705	CL-RM-503647	talk_interview	primary	D1	w2g14-b212	supplemented	ref705#70 The FreeBSD operating system: What's new in FreeBSD 12
+V37.6.9.3	corpus_gap	4113	CL-RM-503650	official_doc	primary	D1	w2g14-b212	supplemented	ref4113#0 FreeBSD 13.2-RELEASE Announcement
+V37.6.9.4	corpus_gap	198	CL-RM-503653	academic_work	secondary	D1	w2g14-b212	supplemented	ref198#21 Incremental and Decentralized Integration in FreeBSD
+V37.6.9.5	corpus_gap	10567	CL-RM-503656	official_doc	primary	D1	w2g14-b212	supplemented	ref10567#22 development(7)
+V37.6.11.2	corpus_gap	1579	CL-RM-503659	reference_book	primary	D1	w2g14-b212	supplemented	ref1579#25 A Brief History of FreeBSD
+V37.6.11.3	corpus_gap	3423	CL-RM-503662	magazine-article	primary	D1	w2g14-b212	supplemented	ref3423#13 Installing FreeBSD for i386
+V37.6.11.4	corpus_gap	1579	CL-RM-503666	reference_book	primary	D1	w2g14-b212	supplemented	ref1579#26 A Brief History of FreeBSD
+V37.14.1.1	corpus_gap	-	CL-RM-503691	mailing_list	primary	ROW_MINE	w2g14-b301	supplemented	freebsd-current.messages.2554239 TCP connections over SLIP are still a problem
+V37.7.1.1	corpus_gap	731	CL-RM-503888	talk_interview	primary	D1	w2g14-b213	supplemented	ref731#31 Introduction to FreeBSD Ports: 25 years and counting
+V37.7.1.2	corpus_gap	731	CL-RM-503890	talk_interview	primary	D1	w2g14-b213	supplemented	ref731#46 Introduction to FreeBSD Ports: 25 years and counting
+V37.7.1.3	corpus_gap	731	CL-RM-503893	talk_interview	primary	D1	w2g14-b213	supplemented	ref731#94 Introduction to FreeBSD Ports: 25 years and counting
+V37.7.1.4	corpus_gap	1782	CL-RM-503896	magazine-article	primary	D1	w2g14-b213	supplemented	ref1782#5 FreeBSD Journal, March/April 2014（pkg(8) 与 Poudriere）
+V37.7.1.5	corpus_gap	731	CL-RM-503899	talk_interview	primary	D1	w2g14-b213	supplemented	ref731#63 Introduction to FreeBSD Ports: 25 years and counting
+V37.7.2.1	corpus_gap	731	CL-RM-503902	talk_interview	primary	D1	w2g14-b213	supplemented	ref731#28 Introduction to FreeBSD Ports: 25 years and counting
+V37.7.2.2	corpus_gap	731	CL-RM-503905	talk_interview	primary	D1	w2g14-b213	supplemented	ref731#147 Introduction to FreeBSD Ports: 25 years and counting
+V37.7.2.3	corpus_gap	61	CL-RM-503908	official_doc	primary	D1	w2g14-b213	supplemented	ref61#67 FreeBSD Porter's Handbook
+V37.7.2.5	corpus_gap	731	CL-RM-503911	talk_interview	primary	D1	w2g14-b213	supplemented	ref731#37 Introduction to FreeBSD Ports: 25 years and counting
+V37.7.4.1	corpus_gap	61	CL-RM-503914	official_doc	primary	D1	w2g14-b213	supplemented	ref61#51 FreeBSD Porter's Handbook
+V37.7.4.2	corpus_gap	61	CL-RM-503917	official_doc	primary	D1	w2g14-b213	supplemented	ref61#217 FreeBSD Porter's Handbook
+V37.7.5.5	corpus_gap	10077	CL-RM-503920	official_doc	primary	D1	w2g14-b213	supplemented	ref10077#0 FreeBSD Quarterly Status Report 2013Q3
+V37.7.6.1	corpus_gap	1782	CL-RM-503923	magazine-article	primary	D1	w2g14-b213	supplemented	ref1782#5 FreeBSD Journal, March/April 2014（pkg(8) 与 Poudriere）
+V37.7.7.5	corpus_gap	1782	CL-RM-503926	magazine-article	primary	D1	w2g14-b213	supplemented	ref1782#15 FreeBSD Journal, March/April 2014（pkg(8) 与 Poudriere）
+V37.7.10.4	corpus_gap	61	CL-RM-503929	official_doc	primary	D1	w2g14-b213	supplemented	ref61#706 FreeBSD Porter's Handbook
+V37.7.10.5	corpus_gap	61	CL-RM-503933	official_doc	primary	D1	w2g14-b213	supplemented	ref61#87 FreeBSD Porter's Handbook
+V37.8.1.1	corpus_gap	60	CL-RM-503955	official_doc	primary	D1	w2g14-b214	supplemented	ref60#116 FreeBSD Handbook
+V37.8.1.2	corpus_gap	1808	CL-RM-503958	magazine-article	primary	D1	w2g14-b214	supplemented	ref1808#17 FreeBSD Journal, March/April 2021（FreeBSD 13.0 Tool Chain）
+V37.8.1.3	corpus_gap	1804	CL-RM-503961	magazine-article	primary	D1	w2g14-b214	supplemented	ref1804#1 FreeBSD Journal, January/February 2019（Writing Manual Pages）
+V37.8.1.4	corpus_gap	60	CL-RM-503964	official_doc	primary	D1	w2g14-b214	supplemented	ref60#4725 FreeBSD Handbook
+V37.8.1.5	corpus_gap	2005	CL-RM-503967	magazine-article	primary	D1	w2g14-b214	supplemented	ref2005#57 FreeBSD Journal, September/October 2016（FreeBSD Toolchain）
+V37.8.2.2	corpus_gap	2005	CL-RM-503971	magazine-article	primary	D1	w2g14-b214	supplemented	ref2005#57 FreeBSD Journal, September/October 2016（FreeBSD Toolchain）
+V37.8.2.3	corpus_gap	4437	CL-RM-503975	magazine-article	primary	D1	w2g14-b214	supplemented	ref4437#0 FreeBSD Journal, January/February 2014（Clang in 10）
+V37.8.2.4	corpus_gap	2005	CL-RM-503980	magazine-article	primary	D1	w2g14-b214	supplemented	ref2005#58 FreeBSD Journal, September/October 2016（FreeBSD Toolchain）
+V37.8.2.5	corpus_gap	1808	CL-RM-503984	magazine-article	primary	D1	w2g14-b214	supplemented	ref1808#16 FreeBSD Journal, March/April 2021（FreeBSD 13.0 Tool Chain）
+V37.8.3.1	corpus_gap	1808	CL-RM-503990	magazine-article	primary	D1	w2g14-b214	supplemented	ref1808#19 FreeBSD Journal, March/April 2021（FreeBSD 13.0 Tool Chain）
+V37.8.3.5	corpus_gap	4442	CL-RM-503996	magazine-article	primary	D1	w2g14-b214	supplemented	ref4442#2 FreeBSD Journal, November/December 2016（LLD 链接器专文）
+V37.8.4.1	corpus_gap	1808	CL-RM-504000	magazine-article	primary	D1	w2g14-b214	supplemented	ref1808#19 FreeBSD Journal, March/April 2021（FreeBSD 13.0 Tool Chain）
+V37.8.4.2	corpus_gap	4442	CL-RM-504004	magazine-article	primary	D1	w2g14-b214	supplemented	ref4442#2 FreeBSD Journal, November/December 2016（LLD 链接器专文）
+V37.8.4.3	corpus_gap	4442	CL-RM-504009	magazine-article	primary	D1	w2g14-b214	supplemented	ref4442#2 FreeBSD Journal, November/December 2016（LLD 链接器专文）
+V37.8.4.4	corpus_gap	4442	CL-RM-504014	magazine-article	primary	D1	w2g14-b214	supplemented	ref4442#2 FreeBSD Journal, November/December 2016（LLD 链接器专文）
+V37.8.4.5	corpus_gap	10385	CL-RM-504042	official_doc	primary	D1	w2g14-b215	supplemented	ref10385#85 FreeBSD 13.0-RELEASE Release Notes
+V37.8.5.1	corpus_gap	10574	CL-RM-504046	official_doc	primary	D1	w2g14-b215	supplemented	ref10574#3 make(1) — FreeBSD 用户命令手册页（程序维护工具）
+V37.8.5.2	corpus_gap	10574	CL-RM-504050	official_doc	primary	D1	w2g14-b215	supplemented	ref10574#437 make(1) — FreeBSD 用户命令手册页（程序维护工具）
+V37.8.5.3	corpus_gap	10574	CL-RM-504054	official_doc	primary	D1	w2g14-b215	supplemented	ref10574#367 make(1) — FreeBSD 用户命令手册页（程序维护工具）
+V37.8.5.4	corpus_gap	10574	CL-RM-504058	official_doc	primary	D1	w2g14-b215	supplemented	ref10574#97 make(1) — FreeBSD 用户命令手册页（程序维护工具）
+V37.8.5.5	corpus_gap	10574	CL-RM-504062	official_doc	primary	D1	w2g14-b215	supplemented	ref10574#423 make(1) — FreeBSD 用户命令手册页（程序维护工具）
+V37.8.6.2	corpus_gap	10385	CL-RM-504066	official_doc	primary	D1	w2g14-b215	supplemented	ref10385#84 FreeBSD 13.0-RELEASE Release Notes
+V37.8.6.3	corpus_gap	10339	CL-RM-504070	official_doc	primary	D1	w2g14-b215	supplemented	ref10339#310 FreeBSD 7.0-RELEASE Release Notes (2.2.5 File Systems)
+V37.8.6.4	corpus_gap	10574	CL-RM-504074	official_doc	primary	D1	w2g14-b215	supplemented	ref10574#44 make(1) — FreeBSD 用户命令手册页（程序维护工具）
+V37.8.6.5	corpus_gap	541	CL-RM-504078	academic_work	primary	D1	w2g14-b215	supplemented	ref541#1 baldwin-introduction_to_debugging_the_freebsd_kernel-paper
+V37.8.7.1	corpus_gap	11499	CL-RM-504081	official_doc	primary	D1	w2g14-b215	supplemented	ref11499#0 2018 FreeBSD 12.0R release notes
+V37.8.7.2	corpus_gap	11499	CL-RM-504085	official_doc	primary	D1	w2g14-b215	supplemented	ref11499#0 2018 FreeBSD 12.0R release notes
+V37.8.7.3	corpus_gap	11499	CL-RM-504089	official_doc	primary	D1	w2g14-b215	supplemented	ref11499#0 2018 FreeBSD 12.0R release notes
+V37.8.7.4	corpus_gap	12695	CL-RM-504093	web_archive	primary	D1	w2g14-b215	supplemented	ref12695#0 Removing build metadata, for reproducible kernel builds
+V37.8.7.5	corpus_gap	11499	CL-RM-504097	official_doc	primary	D1	w2g14-b215	supplemented	ref11499#0 2018 FreeBSD 12.0R release notes
+V37.9.1.1	corpus_gap	541	CL-RM-504121	academic_work	primary	D1	w2g14-b216	supplemented	ref541#1 Introduction to Debugging the FreeBSD Kernel
+V37.9.1.2	corpus_gap	4438	CL-RM-504123	magazine-article	primary	D1	w2g14-b216	supplemented	ref4438#0 No More Printfs: Digging into the Kernel with DTrace
+V37.9.1.3	corpus_gap	598	CL-RM-504125	talk_interview	primary	D1	w2g14-b216	supplemented	ref598#33 The History and Future of Crash Dumps in FreeBSD
+V37.9.1.4	corpus_gap	541	CL-RM-504127	academic_work	primary	D1	w2g14-b216	supplemented	ref541#17 Introduction to Debugging the FreeBSD Kernel
+V37.9.1.5	corpus_gap	541	CL-RM-504129	academic_work	primary	D1	w2g14-b216	supplemented	ref541#1 Introduction to Debugging the FreeBSD Kernel
+V37.9.2.1	corpus_gap	1136	CL-RM-504131	reference_book	secondary	D1	w2g14-b216	supplemented	ref1136#3575 Mac OS X Internals: A Systems Approach
+V37.9.2.2	corpus_gap	10339	CL-RM-504133	official_doc	primary	D1	w2g14-b216	supplemented	ref10339#310 FreeBSD 7.0-RELEASE Release Notes
+V37.9.2.3	corpus_gap	1136	CL-RM-504135	reference_book	secondary	D1	w2g14-b216	supplemented	ref1136#3575 Mac OS X Internals: A Systems Approach
+V37.9.2.4	corpus_gap	1136	CL-RM-504137	reference_book	secondary	D1	w2g14-b216	supplemented	ref1136#3582 Mac OS X Internals: A Systems Approach
+V37.9.2.5	corpus_gap	773	CL-RM-504139	academic_work	primary	D1	w2g14-b216	supplemented	ref773#3 Benchmarking Performance Overhead of DTrace on FreeBSD and eBPF on Linux
+V37.9.3.2	corpus_gap	205	CL-RM-504141	academic_work	primary	D1	w2g14-b216	supplemented	ref205#10 Dynamic Instrumentation of Production Systems
+V37.9.3.3	corpus_gap	205	CL-RM-504143	academic_work	primary	D1	w2g14-b216	supplemented	ref205#16 Dynamic Instrumentation of Production Systems
+V37.9.3.4	corpus_gap	205	CL-RM-504145	academic_work	primary	D1	w2g14-b216	supplemented	ref205#4 Dynamic Instrumentation of Production Systems
+V37.9.3.5	corpus_gap	591	CL-RM-504147	talk_interview	primary	D1	w2g14-b216	supplemented	ref591#5 The Realities of DTrace on FreeBSD
+V37.9.4.2	corpus_gap	551	CL-RM-504149	talk_interview	primary	D1	w2g14-b216	supplemented	ref551#83 PmcTools: Whole-system, low-overhead performance measurement in FreeBSD
+V37.9.4.3	corpus_gap	1782	CL-RM-504151	magazine-article	primary	D1	w2g14-b216	supplemented	ref1782#45 Understanding Application and System Performance with hwpmc(4)
+V37.9.4.4	corpus_gap	551	CL-RM-504153	talk_interview	primary	D1	w2g14-b216	supplemented	ref551#56 PmcTools: Whole-system, low-overhead performance measurement in FreeBSD
+V37.9.4.5	corpus_gap	773	CL-RM-504198	academic_work	primary	D1	w2g14-b217a	supplemented	ref773#3 Benchmarking Performance Overhead of DTrace on FreeBSD and eBPF on Linux
+V37.9.5.4	corpus_gap	1817	CL-RM-504201	magazine-article	primary	D1	w2g14-b217a	supplemented	ref1817#41 More Modern Kernel Debugging Tools
+V37.9.5.5	corpus_gap	60	CL-RM-504204	official_doc	primary	D1	w2g14-b217a	supplemented	ref60#4998 FreeBSD Handbook
+V37.9.6.2	corpus_gap	2686	CL-RM-504207	academic_work	primary	D1	w2g14-b217a	supplemented	ref2686#4 Measuring and Improving the Performance of Berkeley UNIX
+V37.9.6.3	corpus_gap	773	CL-RM-504209	academic_work	primary	D1	w2g14-b217a	supplemented	ref773#3 Benchmarking Performance Overhead of DTrace on FreeBSD and eBPF on Linux
+V37.9.6.4	corpus_gap	2686	CL-RM-504212	academic_work	primary	D1	w2g14-b217a	supplemented	ref2686#28 Measuring and Improving the Performance of Berkeley UNIX
+V37.9.6.5	corpus_gap	551	CL-RM-504214	talk_interview	primary	D1	w2g14-b217a	supplemented	ref551#116 PmcTools: Whole-system, low-overhead performance measurement in FreeBSD
+V37.9.7.1	corpus_gap	533	CL-RM-504264	academic_work	primary	D1	w2g14-b217b	supplemented	ref533#7 A Scalable Concurrent malloc(3) Implementation for FreeBSD
+V37.9.7.2	corpus_gap	533	CL-RM-504266	academic_work	primary	D1	w2g14-b217b	supplemented	ref533#3 A Scalable Concurrent malloc(3) Implementation for FreeBSD
+V37.9.7.3	corpus_gap	4085	CL-RM-504269	web_archive	primary	D1	w2g14-b217b	supplemented	ref4085#0 Scalable memory allocation using jemalloc
+V37.9.7.4	corpus_gap	533	CL-RM-504272	academic_work	primary	D1	w2g14-b217b	supplemented	ref533#21 A Scalable Concurrent malloc(3) Implementation for FreeBSD
+V37.9.7.5	corpus_gap	533	CL-RM-504275	academic_work	primary	D1	w2g14-b217b	supplemented	ref533#5 A Scalable Concurrent malloc(3) Implementation for FreeBSD
+V37.9.9.1	corpus_gap	60	CL-RM-504285	official_doc	primary	D1	w2g14-b217c	supplemented	ref60#4849 FreeBSD Handbook
+V37.9.9.2	corpus_gap	205	CL-RM-504288	academic_work	primary	D1	w2g14-b217c	supplemented	ref205#12 Dynamic Instrumentation of Production Systems
+V37.9.9.3	corpus_gap	260	CL-RM-504291	academic_work	secondary	D1	w2g14-b217c	supplemented	ref260#181 面向容器环境的 Linux 系统调用虚拟化
+V37.9.9.4	corpus_gap	60	CL-RM-504294	official_doc	primary	D1	w2g14-b217c	supplemented	ref60#4849 FreeBSD Handbook
+V37.9.9.5	corpus_gap	591	CL-RM-504296	talk_interview	primary	D1	w2g14-b217c	supplemented	ref591#196 The Realities of DTrace on FreeBSD
+V37.10.2.4	corpus_gap	1875	CL-RM-504344	magazine-article	primary	D1	w2g14-b218a	supplemented	ref1875#121 Early FreeBSD Ports（FreeBSD Journal, May/June 2023）
+V37.10.3.1	corpus_gap	10296	CL-RM-504347	official_doc	primary	D1	w2g14-b218a	supplemented	ref10296#2 FreeBSD 5.0-RELEASE Announcement
+V37.10.3.2	corpus_gap	1842	CL-RM-504350	magazine-article	primary	D1	w2g14-b218a	supplemented	ref1842#52 FreeBSD Journal, July/August 2023（访谈）
+V37.10.3.3	corpus_gap	4437	CL-RM-504352	magazine-article	primary	D1	w2g14-b218a	supplemented	ref4437#0 Clang in 10（FreeBSD Journal, January/February 2014）
+V37.10.3.4	corpus_gap	10339	CL-RM-504355	official_doc	primary	D1	w2g14-b218a	supplemented	ref10339#92 FreeBSD 7.0-RELEASE Release Notes
+V37.10.3.5	corpus_gap	11498	CL-RM-504358	official_doc	primary	D1	w2g14-b218a	supplemented	ref11498#0 FreeBSD 11.0-RELEASE Release Notes
+V37.10.5.5	corpus_gap	10189	CL-RM-504360	official_doc	primary	D1	w2g14-b218a	supplemented	ref10189#0 FreeBSD Status Report Second Quarter 2026
+V37.10.7.1	corpus_gap	1875	CL-RM-504418	magazine-article	primary	D1	w2g14-b218b	supplemented	ref1875#121 Early FreeBSD Ports / CHERI（FreeBSD Journal, May/June 2023）
+V37.10.7.2	corpus_gap	696	CL-RM-504421	talk_interview	primary	D1	w2g14-b218b	supplemented	ref696#66 Embedded FreeBSD on a five-core RISC-V processor using LLVM
+V37.10.7.3	corpus_gap	696	CL-RM-504424	talk_interview	primary	D1	w2g14-b218b	supplemented	ref696#157 Embedded FreeBSD on a five-core RISC-V processor using LLVM
+V37.10.7.4	corpus_gap	696	CL-RM-504427	talk_interview	primary	D1	w2g14-b218b	supplemented	ref696#118 Embedded FreeBSD on a five-core RISC-V processor using LLVM
+V37.10.7.5	corpus_gap	696	CL-RM-504430	talk_interview	primary	D1	w2g14-b218b	supplemented	ref696#196 Embedded FreeBSD on a five-core RISC-V processor using LLVM
+V37.10.9.5	corpus_gap	1797	CL-RM-504433	magazine-article	primary	D1	w2g14-b218b	supplemented	ref1797#88 FreeBSD Journal, September-October 2017（FreeBSD vs. Linux）
+V37.10.10.1	corpus_gap	11266	CL-RM-504436	official_doc	primary	D1	w2g14-b218b	supplemented	ref11266#109 FreeBSD 6.0-RELEASE Release Notes
+V37.10.10.2	corpus_gap	10129	CL-RM-504438	official_doc	primary	D1	w2g14-b218b	supplemented	ref10129#0 FreeBSD Quarterly Status Report（bhyve）
+V37.10.10.3	corpus_gap	753	CL-RM-504440	academic_work	primary	D1	w2g14-b218b	supplemented	ref753#117 Measuring Performance Overhead of Tracing with DTrace and eBPF
+V37.10.10.4	corpus_gap	10139	CL-RM-504443	web_archive	secondary	D1	w2g14-b218b	supplemented	ref10139#0 DragonFly BSD project ideas（pf 移植）
+V37.10.11.1	corpus_gap	503	CL-RM-504491	academic_work	primary	D1	w2g14-b218c	supplemented	ref503#1 Locking in the Multithreaded FreeBSD Kernel
+V37.10.11.3	corpus_gap	11266	CL-RM-504494	official_doc	primary	D1	w2g14-b218c	supplemented	ref11266#79 FreeBSD 6.0-RELEASE Release Notes
+V37.10.11.4	corpus_gap	503	CL-RM-504497	academic_work	primary	D1	w2g14-b218c	supplemented	ref503#11 Locking in the Multithreaded FreeBSD Kernel
+V37.10.11.5	corpus_gap	11266	CL-RM-504500	official_doc	primary	D1	w2g14-b218c	supplemented	ref11266#81 FreeBSD 6.0-RELEASE Release Notes
+V37.10.12.1	corpus_gap	1630	CL-RM-504503	academic_work	primary	D1	w2g14-b218c	supplemented	ref1630#9 The Contribution of Free Software to Software Evolution
+V37.10.12.2	corpus_gap	11266	CL-RM-504506	official_doc	primary	D1	w2g14-b218c	supplemented	ref11266#303 FreeBSD 6.0-RELEASE Release Notes
+V37.10.12.3	corpus_gap	11266	CL-RM-504509	official_doc	primary	D1	w2g14-b218c	supplemented	ref11266#123 FreeBSD 6.0-RELEASE Release Notes
+V37.10.12.5	corpus_gap	1630	CL-RM-504512	academic_work	primary	D1	w2g14-b218c	supplemented	ref1630#16 The Contribution of Free Software to Software Evolution
+V37.11.1.2	corpus_gap	1797	CL-RM-504588	magazine-article	primary	D1	w2g14-b219	supplemented	ref1797#11 FreeBSD Journal, September-October 2017（FreeBSD vs. Linux）
+V37.11.1.3	corpus_gap	1814	CL-RM-504589	magazine-article	primary	D1	w2g14-b219	supplemented	ref1814#33 FreeBSD Journal, September/October 2020（Code Review）
+V37.11.1.4	corpus_gap	1814	CL-RM-504590	magazine-article	primary	D1	w2g14-b219	supplemented	ref1814#27 FreeBSD Journal, September/October 2020（Code Review）
+V37.11.1.5	corpus_gap	1797	CL-RM-504591	magazine-article	primary	D1	w2g14-b219	supplemented	ref1797#12 FreeBSD Journal, September-October 2017（FreeBSD vs. Linux）
+V37.11.2.2	corpus_gap	109	CL-RM-504592	talk_interview	primary	D1	w2g14-b219	supplemented	ref109#51 Better documentation — Web & LibreSSL
+V37.11.2.3	corpus_gap	3403	CL-RM-504593	magazine-article	secondary	D1	w2g14-b219	supplemented	ref3403#0 AUUGN Vol.16 No.6
+V37.11.2.4	corpus_gap	1814	CL-RM-504594	magazine-article	primary	D1	w2g14-b219	supplemented	ref1814#29 FreeBSD Journal, September/October 2020（Code Review）
+V37.11.3.2	corpus_gap	10567	CL-RM-504595	official_doc	primary	D1	w2g14-b219	supplemented	ref10567#19 development(7) — FreeBSD 开发过程导引
+V37.11.3.3	corpus_gap	1814	CL-RM-504596	magazine-article	primary	D1	w2g14-b219	supplemented	ref1814#30 FreeBSD Journal, September/October 2020（Code Review）
+V37.11.3.4	corpus_gap	10567	CL-RM-504597	official_doc	primary	D1	w2g14-b219	supplemented	ref10567#24 development(7) — FreeBSD 开发过程导引
+V37.11.3.5	corpus_gap	10567	CL-RM-504598	official_doc	primary	D1	w2g14-b219	supplemented	ref10567#34 development(7) — FreeBSD 开发过程导引
+V37.11.4.2	corpus_gap	587	CL-RM-504599	talk_interview	primary	D1	w2g14-b219	supplemented	ref587#615 Continuous Integration of The FreeBSD Project
+V37.11.4.3	corpus_gap	587	CL-RM-504600	talk_interview	primary	D1	w2g14-b219	supplemented	ref587#471 Continuous Integration of The FreeBSD Project
+V37.11.4.5	corpus_gap	10567	CL-RM-504601	official_doc	primary	D1	w2g14-b219	supplemented	ref10567#16 development(7) — FreeBSD 开发过程导引
+V37.11.5.2	corpus_gap	10567	CL-RM-504602	official_doc	primary	D1	w2g14-b219	supplemented	ref10567#15 development(7) — FreeBSD 开发过程导引
+V37.11.5.3	corpus_gap	10129	CL-RM-504603	official_doc	primary	D1	w2g14-b219	supplemented	ref10129#0 FreeBSD Quarterly Status Report - Third Quarter 2015
+V37.11.5.4	corpus_gap	61	CL-RM-504604	official_doc	primary	D1	w2g14-b219	supplemented	ref61#981 FreeBSD Porter's Handbook
+V37.11.5.5	corpus_gap	60	CL-RM-504605	official_doc	primary	D1	w2g14-b219	supplemented	ref60#4693 FreeBSD Handbook
+V37.11.6.2	corpus_gap	60	CL-RM-504606	official_doc	primary	D1	w2g14-b219	supplemented	ref60#4725 FreeBSD Handbook
+V37.11.6.3	corpus_gap	4123	CL-RM-504657	news	primary	D1	w2g14-b220	supplemented	ref4123#0 FreeBSD 14.0-RELEASE Announcement
+V37.11.6.4	corpus_gap	10408	CL-RM-504659	official_doc	primary	D1	w2g14-b220	supplemented	ref10408#8 FreeBSD Release Engineering
+V37.11.6.5	corpus_gap	4125	CL-RM-504661	official_doc	primary	D1	w2g14-b220	supplemented	ref4125#0 FreeBSD Committer's Guide
+V37.11.7.1	corpus_gap	61	CL-RM-504663	official_doc	primary	D1	w2g14-b220	supplemented	ref61#65 FreeBSD Porter's Handbook
+V37.11.7.3	corpus_gap	741	CL-RM-504665	talk_interview	primary	D1	w2g14-b220	supplemented	ref741#5 Portmgr — Behind the Scenes
+V37.11.7.4	corpus_gap	741	CL-RM-504667	talk_interview	primary	D1	w2g14-b220	supplemented	ref741#11 Portmgr — Behind the Scenes
+V37.11.7.5	corpus_gap	61	CL-RM-504669	official_doc	primary	D1	w2g14-b220	supplemented	ref61#589 FreeBSD Porter's Handbook
+V37.11.8.2	corpus_gap	4125	CL-RM-504671	official_doc	primary	D1	w2g14-b220	supplemented	ref4125#0 FreeBSD Committer's Guide
+V37.11.8.3	corpus_gap	4125	CL-RM-504673	official_doc	primary	D1	w2g14-b220	supplemented	ref4125#0 FreeBSD Committer's Guide
+V37.11.8.4	corpus_gap	1794	CL-RM-504675	magazine-article	primary	D1	w2g14-b220	supplemented	ref1794#34 FreeBSD Journal, January/February 2017（翻译工具）
+V37.11.8.5	corpus_gap	60	CL-RM-504677	official_doc	primary	D1	w2g14-b220	supplemented	ref60#3 FreeBSD Handbook
+V37.11.9.1	corpus_gap	1553	CL-RM-504679	magazine-article	primary	D1	w2g14-b220	supplemented	ref1553#552 The Evolution of FreeBSD Governance
+V37.11.9.2	corpus_gap	1797	CL-RM-504681	magazine-article	primary	D1	w2g14-b220	supplemented	ref1797#68 FreeBSD Journal, September-October 2017（治理）
+V37.11.9.3	corpus_gap	1805	CL-RM-504683	magazine-article	primary	D1	w2g14-b220	supplemented	ref1805#13 FreeBSD Journal, January/February 2022
+V37.11.9.4	corpus_gap	531	CL-RM-504685	academic_work	secondary	D1	w2g14-b220	supplemented	ref531#5 The FreeBSD Project: A Replication Study of Open Source Development
+V37.11.9.5	corpus_gap	1786	CL-RM-504687	magazine-article	primary	D1	w2g14-b220	supplemented	ref1786#70 FreeBSD Journal, July/August 2014（Virtualization）
+V37.11.10.1	corpus_gap	4123	CL-RM-504689	news	primary	D1	w2g14-b220	supplemented	ref4123#0 FreeBSD 14.0-RELEASE Announcement
+V37.11.10.2	corpus_gap	10408	CL-RM-504691	official_doc	primary	D1	w2g14-b220	supplemented	ref10408#6 FreeBSD Release Engineering
+V37.11.10.4	corpus_gap	12667	CL-RM-504693	mailing_list	primary	D1	w2g14-b220	supplemented	ref12667#0 Update to the Release Engineering Team Roster（freebsd-announce，2023-11-18）
+V37.12.1.1	corpus_gap	60	CL-RM-504824	official_doc	primary	D1	w2g14-b221	supplemented	ref60#116 FreeBSD Handbook
+V37.12.1.2	corpus_gap	60	CL-RM-504826	official_doc	primary	D1	w2g14-b221	supplemented	ref60#4719 FreeBSD Handbook
+V37.12.1.3	corpus_gap	10569	CL-RM-504828	official_doc	primary	D1	w2g14-b221	supplemented	ref10569#39 build(7) — FreeBSD 杂类手册页（构建系统导引）
+V37.12.1.4	corpus_gap	4125	CL-RM-504830	official_doc	primary	D1	w2g14-b221	supplemented	ref4125#0 entry05539 en articles committers guide
+V37.12.2.1	corpus_gap	10567	CL-RM-504832	official_doc	primary	D1	w2g14-b221	supplemented	ref10567#16 development(7)
+V37.12.2.2	corpus_gap	10569	CL-RM-504834	official_doc	primary	D1	w2g14-b221	supplemented	ref10569#8 build(7) — FreeBSD 杂类手册页（构建系统导引）
+V37.12.2.3	corpus_gap	198	CL-RM-504836	academic_work	secondary	D1	w2g14-b221	supplemented	ref198#11 Incremental and Decentralized Integration in FreeBSD
+V37.12.2.4	corpus_gap	198	CL-RM-504838	academic_work	secondary	D1	w2g14-b221	supplemented	ref198#17 Incremental and Decentralized Integration in FreeBSD
+V37.12.2.5	corpus_gap	198	CL-RM-504840	academic_work	secondary	D1	w2g14-b221	supplemented	ref198#23 Incremental and Decentralized Integration in FreeBSD
+V37.12.3.1	corpus_gap	10567	CL-RM-504842	official_doc	primary	D1	w2g14-b221	supplemented	ref10567#15 development(7)
+V37.12.3.2	corpus_gap	60	CL-RM-504844	official_doc	primary	D1	w2g14-b221	supplemented	ref60#4725 FreeBSD Handbook
+V37.12.3.3	corpus_gap	1816	CL-RM-504846	magazine-article	primary	D1	w2g14-b221	supplemented	ref1816#63 FreeBSD Foundation. FreeBSD Journal, January-February 2024.
+V37.12.3.4	corpus_gap	198	CL-RM-504848	academic_work	secondary	D1	w2g14-b221	supplemented	ref198#21 Incremental and Decentralized Integration in FreeBSD
+V37.12.3.5	corpus_gap	10408	CL-RM-504850	official_doc	primary	D1	w2g14-b221	supplemented	ref10408#3 FreeBSD Release Engineering
+V37.12.4.2	corpus_gap	1064	CL-RM-504852	official_doc	primary	D1	w2g14-b221	supplemented	ref1064#9 FreeBSD and Commercial Workloads: Managed Services at NYI
+V37.12.4.3	corpus_gap	1064	CL-RM-504854	official_doc	primary	D1	w2g14-b221	supplemented	ref1064#4 FreeBSD and Commercial Workloads: Managed Services at NYI
+V37.12.4.5	corpus_gap	4260	CL-RM-504856	official_doc	primary	D1	w2g14-b221	supplemented	ref4260#0 Release Information（FreeBSD 官方发行信息页）
+V37.12.5.1	corpus_gap	1588	CL-RM-504858	magazine-article	primary	D1	w2g14-b221	supplemented	ref1588#15 McKusick evolution freebsd governance en
+V37.12.5.2	corpus_gap	1588	CL-RM-504860	magazine-article	primary	D1	w2g14-b221	supplemented	ref1588#9 McKusick evolution freebsd governance en
+V37.12.5.3	corpus_gap	1588	CL-RM-505194	magazine-article	primary	D1	w2g14-b222	supplemented	ref1588#4 McKusick evolution freebsd governance en
+V37.12.5.4	corpus_gap	1588	CL-RM-505196	magazine-article	primary	D1	w2g14-b222	supplemented	ref1588#0 McKusick evolution freebsd governance en
+V37.12.5.5	corpus_gap	1787	CL-RM-505198	magazine-article	primary	D1	w2g14-b222	supplemented	ref1787#10 FreeBSD Journal. September/October 2014 issue (Science, Systems, and FreeBSD)[J]. 2014
+V37.12.6.1	corpus_gap	4122	CL-RM-505200	official_doc	primary	D1	w2g14-b222	supplemented	ref4122#0 Platforms | The FreeBSD Project
+V37.12.6.3	corpus_gap	1787	CL-RM-505202	magazine-article	primary	D1	w2g14-b222	supplemented	ref1787#14 FreeBSD Journal. September/October 2014 issue (Science, Systems, and FreeBSD)[J]. 2014
+V37.12.6.4	corpus_gap	60	CL-RM-505204	official_doc	primary	D1	w2g14-b222	supplemented	ref60#4598 FreeBSD Handbook
+V37.12.7.1	corpus_gap	1787	CL-RM-505206	magazine-article	primary	D1	w2g14-b222	supplemented	ref1787#15 FreeBSD Journal. September/October 2014 issue (Science, Systems, and FreeBSD)[J]. 2014
+V37.12.7.2	corpus_gap	10911	CL-RM-505208	official_doc	primary	D1	w2g14-b222	supplemented	ref10911#521 FreeBSD status report, fourth quarter 2025
+V37.12.7.3	corpus_gap	745	CL-RM-505210	talk_interview	primary	D1	w2g14-b222	supplemented	ref745#51 Data Science on FreeBSD/ARM64（BSDCan 2022 讲稿）
+V37.12.7.4	corpus_gap	10911	CL-RM-505212	official_doc	primary	D1	w2g14-b222	supplemented	ref10911#529 FreeBSD status report, fourth quarter 2025
+V37.12.7.5	corpus_gap	745	CL-RM-505214	talk_interview	primary	D1	w2g14-b222	supplemented	ref745#38 Data Science on FreeBSD/ARM64（BSDCan 2022 讲稿）
+V37.12.8.1	corpus_gap	10911	CL-RM-505216	official_doc	primary	D1	w2g14-b222	supplemented	ref10911#524 FreeBSD status report, fourth quarter 2025
+V37.12.8.2	corpus_gap	745	CL-RM-505218	talk_interview	primary	D1	w2g14-b222	supplemented	ref745#35 Data Science on FreeBSD/ARM64（BSDCan 2022 讲稿）
+V37.12.8.3	corpus_gap	10911	CL-RM-505220	official_doc	primary	D1	w2g14-b222	supplemented	ref10911#533 FreeBSD status report, fourth quarter 2025
+V37.12.8.4	corpus_gap	745	CL-RM-505222	talk_interview	primary	D1	w2g14-b222	supplemented	ref745#27 Data Science on FreeBSD/ARM64（BSDCan 2022 讲稿）
+V37.12.9.1	corpus_gap	1787	CL-RM-505224	magazine-article	primary	D1	w2g14-b222	supplemented	ref1787#16 FreeBSD Journal. September/October 2014 issue (Science, Systems, and FreeBSD)[J]. 2014
+V37.12.9.2	corpus_gap	1787	CL-RM-505226	magazine-article	primary	D1	w2g14-b222	supplemented	ref1787#7 FreeBSD Journal. September/October 2014 issue (Science, Systems, and FreeBSD)[J]. 2014
+V37.12.9.3	corpus_gap	11011	CL-RM-505228	official_doc	primary	D1	w2g14-b222	supplemented	ref11011#75 FreeBSD Quarterly Status Report 2nd Quarter 2021
+V37.12.9.4	corpus_gap	745	CL-RM-505230	talk_interview	primary	D1	w2g14-b222	supplemented	ref745#5 Data Science on FreeBSD/ARM64（BSDCan 2022 讲稿）
+V37.12.9.5	corpus_gap	745	CL-RM-505341	talk_interview	primary	D1	w2g14-b223	supplemented	ref745#31 Data Science on FreeBSD/ARM64（BSDCan 2022 讲稿）
+V37.12.10.1	corpus_gap	161	CL-RM-505343	talk_interview	primary	D1	w2g14-b223	supplemented	ref161#7 asiabsdcon2018-xray（OpenBSD on medical x-ray machines）
+V37.12.10.2	corpus_gap	745	CL-RM-505345	talk_interview	primary	D1	w2g14-b223	supplemented	ref745#15 Data Science on FreeBSD/ARM64（BSDCan 2022 讲稿）
+V37.12.10.3	corpus_gap	854	CL-RM-505347	academic_work	secondary	D1	w2g14-b223	supplemented	ref854#1 Moretti distant reading（Distant Reading and Recent Intellectual History）
+V37.12.10.4	corpus_gap	745	CL-RM-505349	talk_interview	primary	D1	w2g14-b223	supplemented	ref745#35 Data Science on FreeBSD/ARM64（BSDCan 2022 讲稿）
+V37.12.10.5	corpus_gap	745	CL-RM-505351	talk_interview	primary	D1	w2g14-b223	supplemented	ref745#55 Data Science on FreeBSD/ARM64（BSDCan 2022 讲稿）
+V37.12.11.2	corpus_gap	10408	CL-RM-505353	official_doc	primary	D1	w2g14-b223	supplemented	ref10408#5 FreeBSD Release Engineering
+V37.12.11.3	corpus_gap	1586	CL-RM-505355	web_archive	secondary	D1	w2g14-b223	supplemented	ref1586#4 NetBSD history of netbsd project en
+V37.12.11.4	corpus_gap	1588	CL-RM-505357	magazine-article	primary	D1	w2g14-b223	supplemented	ref1588#2 McKusick evolution freebsd governance en
+V37.12.12.1	corpus_gap	66	CL-RM-505359	talk_interview	primary	D1	w2g14-b223	supplemented	ref66#19 X.Org & BSD - Upcoming Plans（BSDCan 2008 讲稿）
+V37.12.12.2	corpus_gap	66	CL-RM-505361	talk_interview	primary	D1	w2g14-b223	supplemented	ref66#35 X.Org & BSD - Upcoming Plans（BSDCan 2008 讲稿）
+V37.12.12.3	corpus_gap	60	CL-RM-505363	official_doc	primary	D1	w2g14-b223	supplemented	ref60#705 FreeBSD Handbook
+V37.12.12.4	corpus_gap	10911	CL-RM-505365	official_doc	primary	D1	w2g14-b223	supplemented	ref10911#399 FreeBSD status report, fourth quarter 2025
+V37.12.12.5	corpus_gap	66	CL-RM-505367	talk_interview	primary	D1	w2g14-b223	supplemented	ref66#59 X.Org & BSD - Upcoming Plans（BSDCan 2008 讲稿）
+V37.12.13.1	corpus_gap	1529	CL-RM-505369	reference_book	secondary	D1	w2g14-b223	supplemented	ref1529#6515 The UNIX-HATERS Handbook
+V37.12.13.2	corpus_gap	61	CL-RM-505371	official_doc	primary	D1	w2g14-b223	supplemented	ref61#969 FreeBSD Porter’s Handbook
+V37.12.13.3	corpus_gap	10385	CL-RM-505373	official_doc	primary	D1	w2g14-b223	supplemented	ref10385#264 FreeBSD 13.0-RELEASE Release Notes
+V37.12.13.4	corpus_gap	510	CL-RM-505375	talk_interview	primary	D1	w2g14-b223	supplemented	ref510#33 kamp-phk-timecounters-paper-2
+V37.12.13.5	corpus_gap	60	CL-RM-505377	official_doc	primary	D1	w2g14-b223	supplemented	ref60#1227 FreeBSD Handbook
+V37.1.10.4	corpus_gap	198	CL-RM-505450	academic_work	secondary	D1	w2g14-b226	supplemented	ref198#11 Incremental and Decentralized Integration in FreeBSD
+V37.1.13.3	corpus_gap	619	CL-RM-505452	talk_interview	primary	D1	w2g14-b226	supplemented	ref619#29 mckusick-the_evolution_of_freebsd_governance-paper
+V37.3.6.2	corpus_gap	11024	CL-RM-505454	academic_work	secondary	D1	w2g14-b226	supplemented	ref11024#63 The Ideal Versus the Real: Revisiting the History of Virtual Machines and Containers（ACM Comput. Surv. 2020）
+V37.6.11.5	corpus_gap	60	CL-RM-505456	official_doc	primary	D1	w2g14-b226	supplemented	ref60#4600 FreeBSD Handbook
+V37.6.12.5	corpus_gap	159	CL-RM-505458	talk_interview	primary	D1	w2g14-b226	supplemented	ref159#10 asiabsdcon2018-vmm-slides
+V37.6.13.4	corpus_gap	11435	CL-RM-505460	official_doc	primary	D1	w2g14-b226	supplemented	ref11435#101 FreeBSD Quarterly Status Report（2005-10—2005-12）
+V37.6.13.5	corpus_gap	3918	CL-RM-505462	mailing_list	primary	D1	w2g14-b226	supplemented	ref3918#0 2025 unknown Napierała E T Why I am retiring from contributing to FreeBSD
+V37.14.1.2	corpus_gap	-	CL-RM-505622	mailing_list	primary	ROW_MINE	w2g14-b224a	supplemented	freebsd-current.messages.2560113 Ethernet packet loss
+V37.14.1.3	corpus_gap	-	CL-RM-505624	mailing_list	primary	ROW_MINE	w2g14-b224a	supplemented	freebsd-hackers.messages.2519634 Re: 56kbps hardware?
+V37.14.1.4	corpus_gap	-	CL-RM-505626	mailing_list	primary	ROW_MINE	w2g14-b224a	supplemented	freebsd-hackers.messages.2523609 Bug in FreeBSD TCP Stack: False slow-start on duplicate ACKs
+V37.14.1.5	corpus_gap	-	CL-RM-505628	mailing_list	primary	ROW_MINE	w2g14-b224a	supplemented	freebsd-net.messages.1496506 Re: FreeBSD router performance 
+V37.14.2.1	corpus_gap	-	CL-RM-505693	mailing_list	primary	ROW_MINE	w2g14-b224b	supplemented	freebsd-hackers.messages.2515923 Another fix for 3C509
+V37.14.2.2	corpus_gap	-	CL-RM-505695	mailing_list	primary	ROW_MINE	w2g14-b224b	supplemented	freebsd-hackers.messages.2515519 3c509 probs...
+V37.14.2.3	corpus_gap	-	CL-RM-505697	mailing_list	primary	ROW_MINE	w2g14-b224b	supplemented	freebsd-hackers.messages.2520532 New de driver alpha testers wanted
+V37.14.2.4	corpus_gap	-	CL-RM-505699	mailing_list	primary	ROW_MINE	w2g14-b224b	supplemented	freebsd-hackers.messages.2515763 Re: Help! 3C589 driver on -current!
+V37.14.2.5	corpus_gap	-	CL-RM-505701	mailing_list	primary	ROW_MINE	w2g14-b224b	supplemented	freebsd-current.messages.2533875 3.0-19980720-SNAP & de full-duplex trouble?
+V37.14.3.1	corpus_gap	-	CL-RM-505745	mailing_list	primary	ROW_MINE	w2g14-b224c	supplemented	freebsd-hackers.messages.2516338 Re: AHC2940 + Micropolis/Seagate w/wo tagged queueing
+V37.14.3.3	corpus_gap	-	CL-RM-505747	mailing_list	primary	ROW_MINE	w2g14-b224c	supplemented	freebsd-current.messages.2574905 support for or experience of Fujitsu DynaMO drives?
+V37.14.3.5	corpus_gap	-	CL-RM-505749	mailing_list	primary	ROW_MINE	w2g14-b224c	supplemented	freebsd-current.messages.2576094 IDE vs SCSI was: flags 80ff works (like anybody doubted it)
+V37.14.4.3	corpus_gap	-	CL-RM-505751	mailing_list	primary	ROW_MINE	w2g14-b224c	supplemented	freebsd-hackers.messages.2518869 Re: Paging questions
+V37.14.4.4	corpus_gap	-	CL-RM-505753	mailing_list	primary	ROW_MINE	w2g14-b224c	supplemented	freebsd-current.messages.2535036 Re: Soft-Updates aware fsck available.
+V37.14.4.5	corpus_gap	-	CL-RM-505832	mailing_list	primary	ROW_MINE	w2g14-b224d	supplemented	freebsd-hackers.messages.2517528 Re: FreeBSD Max Users (fwd)
+V37.14.5.3	corpus_gap	-	CL-RM-505834	mailing_list	primary	ROW_MINE	w2g14-b224d	supplemented	freebsd-current.messages.2588098 booting with verbosity by default?
+V37.14.5.5	corpus_gap	-	CL-RM-505836	mailing_list	primary	ROW_MINE	w2g14-b224d	supplemented	freebsd-current.messages.2555741 -cur boot hangs since may 1
+V37.14.6.2	corpus_gap	-	CL-RM-505838	mailing_list	primary	ROW_MINE	w2g14-b224d	supplemented	freebsd-hackers.messages.2518583 IPFW Accounting problem
+V37.14.6.3	corpus_gap	-	CL-RM-505840	mailing_list	primary	ROW_MINE	w2g14-b224d	supplemented	freebsd-hackers.messages.2517486 INN Performance on 2.0R
+V37.14.6.4	corpus_gap	-	CL-RM-505977	mailing_list	primary	ROW_MINE	w2g14-b224e	supplemented	freebsd-hackers.messages.2515681 Re: SLIP (ping time over 14400)
+V37.14.6.5	corpus_gap	-	CL-RM-505979	mailing_list	primary	ROW_MINE	w2g14-b224e	supplemented	freebsd-current.messages.2591165 Very strange thing happened today
+V37.14.7.3	corpus_gap	-	CL-RM-505981	mailing_list	primary	ROW_MINE	w2g14-b224e	supplemented	freebsd-hackers.messages.2516533 Re: kern/1043: unlink(2) should not let superuser remove directories
+V37.14.7.5	corpus_gap	-	CL-RM-505983	mailing_list	primary	ROW_MINE	w2g14-b224e	supplemented	freebsd-hackers.messages.2516221 Re: _ANSI_SOURCE... who defines this puppy
+V37.15.1.1	corpus_gap	-	CL-RM-506036	mailing_list	primary	ROW_MINE	w2g14-b224f	supplemented	freebsd-hackers.messages.2516274 Re: Patches to compile Kernel and Libraries with '-O3 -fomit-frame-pointer'
+V37.15.1.3	corpus_gap	-	CL-RM-506038	mailing_list	primary	ROW_MINE	w2g14-b224f	supplemented	freebsd-hackers.messages.2517325 Re: Chasing the ghost (DDB usage tips).
+V37.15.1.4	corpus_gap	-	CL-RM-506040	mailing_list	primary	ROW_MINE	w2g14-b224f	supplemented	freebsd-hackers.messages.2515563 Re: REMAKE WORLD
+V37.15.2.1	corpus_gap	-	CL-RM-506042	mailing_list	primary	ROW_MINE	w2g14-b224f	supplemented	freebsd-hackers.messages.2515460 Patch ab for wu-archive ftp installs manpages as executables...
+V37.15.2.2	corpus_gap	-	CL-RM-506044	mailing_list	primary	ROW_MINE	w2g14-b224f	supplemented	freebsd-hackers.messages.2516410 European copyright comment translation
+V37.15.2.3	corpus_gap	-	CL-RM-506121	mailing_list	primary	ROW_MINE	w2g14-b224g	supplemented	freebsd-current.messages.2556108 Re: Crypto code - an architectural proposal.
+V37.15.2.4	corpus_gap	-	CL-RM-506123	mailing_list	primary	ROW_MINE	w2g14-b224g	supplemented	freebsd-hackers.messages.2544114 Re: SVNET Meeting? 
+V37.15.2.5	corpus_gap	-	CL-RM-506125	mailing_list	primary	ROW_MINE	w2g14-b224g	supplemented	freebsd-hackers.messages.2516097 A task for all you _really_.. um... "thorough" people out there..
+V37.15.3.1	corpus_gap	-	CL-RM-506127	mailing_list	primary	ROW_MINE	w2g14-b224g	supplemented	freebsd-hackers.messages.2516308 Re: The Mentors' Club (was Re: Gating hackers ... )
+V37.15.4.1	corpus_gap	-	CL-RM-506192	mailing_list	primary	ROW_MINE	w2g14-b224h	supplemented	freebsd-hackers.messages.2515580 AMI Pentium Excalibur VLB MB any good?
+V37.15.4.2	corpus_gap	-	CL-RM-506194	mailing_list	primary	ROW_MINE	w2g14-b224h	supplemented	freebsd-hackers.messages.2519358 Re: list of supported notebooks
+V37.15.4.3	corpus_gap	-	CL-RM-506196	mailing_list	primary	ROW_MINE	w2g14-b224h	supplemented	freebsd-hardware.messages.1340497 Re: Multiple COM ports with same IRQ 
+V37.15.4.4	corpus_gap	-	CL-RM-506198	mailing_list	primary	ROW_MINE	w2g14-b224h	supplemented	freebsd-current.messages.2534034 Re: printer didn't work after cvsup
+V37.15.4.5	corpus_gap	-	CL-RM-506200	mailing_list	primary	ROW_MINE	w2g14-b224h	supplemented	freebsd-current.messages.2534555 Commercial code and 3.0-RELEASE...
+V37.15.5.1	corpus_gap	-	CL-RM-506231	mailing_list	primary	ROW_MINE	w2g14-b224i	supplemented	freebsd-hackers.messages.2517172 Multimedia list : (was  voice comms on freebsd )
+V37.15.5.2	corpus_gap	-	CL-RM-506233	mailing_list	primary	ROW_MINE	w2g14-b224i	supplemented	freebsd-hackers.messages.2517034 Mailing list digests
+V37.15.5.3	corpus_gap	-	CL-RM-506235	mailing_list	primary	ROW_MINE	w2g14-b224i	supplemented	freebsd-hackers.messages.2518935 
+V37.15.5.4	corpus_gap	-	CL-RM-506237	mailing_list	primary	ROW_MINE	w2g14-b224i	supplemented	freebsd-hackers.messages.2556438 disk-striping
+V37.15.5.5	corpus_gap	-	CL-RM-506239	mailing_list	primary	ROW_MINE	w2g14-b224i	supplemented	freebsd-hackers.messages.2517306 Can mailing list archives be read by ftp ( via (ding) Gnus)
+V37.16.1.1	corpus_gap	-	CL-RM-506288	mailing_list	primary	ROW_MINE	w2g14-b225a	supplemented	freebsd-current.messages.2539985 Re: howto for 3.4-STABLE -> 4.0-CURRENT?
+V37.16.1.4	corpus_gap	-	CL-RM-506290	mailing_list	primary	ROW_MINE	w2g14-b225a	supplemented	freebsd-stable.messages.2578926 Re: make buildworld
+V37.16.1.5	corpus_gap	-	CL-RM-506292	mailing_list	primary	ROW_MINE	w2g14-b225a	supplemented	freebsd-current.messages.2535874 Re: Going from 2.x to 3.x using 'make world'
+V37.16.2.1	corpus_gap	-	CL-RM-506294	mailing_list	primary	ROW_MINE	w2g14-b225a	supplemented	freebsd-stable.messages.2576903 Re: Need Installation Help...
+V37.16.2.3	corpus_gap	-	CL-RM-506296	mailing_list	primary	ROW_MINE	w2g14-b225a	supplemented	freebsd-current.messages.2535900 Re: SMC EtherEZ PnP
+V37.16.2.4	corpus_gap	-	CL-RM-506847	mailing_list	primary	ROW_MINE	w2g14-b225b	supplemented	freebsd-current.messages.2537880 FYI for those with 3Com 3c905C cards
+V37.16.2.5	corpus_gap	-	CL-RM-506849	mailing_list	primary	ROW_MINE	w2g14-b225b	supplemented	freebsd-current.messages.2536852 ATA success story
+V37.16.3.2	corpus_gap	-	CL-RM-506851	mailing_list	primary	ROW_MINE	w2g14-b225b	supplemented	freebsd-questions.messages.2569476 FreeBSD ipfw vs. ipfilter
+V37.16.3.3	corpus_gap	-	CL-RM-506853	mailing_list	primary	ROW_MINE	w2g14-b225b	supplemented	freebsd-stable.messages.2575675 Problems with ipfw/natd
+V37.16.3.4	corpus_gap	-	CL-RM-506855	mailing_list	primary	ROW_MINE	w2g14-b225b	supplemented	freebsd-isp.messages.1386234 BIND named 4.9.7-T1B too many open files
+V37.16.4.1	corpus_gap	-	CL-RM-506887	mailing_list	primary	ROW_MINE	w2g14-b225c	supplemented	freebsd-current.messages.2537433 Re: Jail ?
+V37.16.4.2	corpus_gap	-	CL-RM-506889	mailing_list	primary	ROW_MINE	w2g14-b225c	supplemented	freebsd-stable.messages.2643144 Re: RFC: BSD network stack virtualization
+V37.16.4.3	corpus_gap	-	CL-RM-506891	mailing_list	primary	ROW_MINE	w2g14-b225c	supplemented	freebsd-current.messages.2539508 Re: mount_null, local nfs, and jail..
+V37.16.4.4	corpus_gap	-	CL-RM-506893	mailing_list	primary	ROW_MINE	w2g14-b225c	supplemented	freebsd-stable.messages.2576088 Quota Issues
+V37.16.4.5	corpus_gap	-	CL-RM-506895	mailing_list	primary	ROW_MINE	w2g14-b225c	supplemented	freebsd-current.messages.2599456 3c905B stops responding during ifconfig alias
+V37.16.5.1	corpus_gap	-	CL-RM-506966	mailing_list	primary	ROW_MINE	w2g14-b225d	supplemented	freebsd-questions.messages.2558694 Re: Software RAID-5 comparison: FreeBSD 3.0 vs. Solaris 2.6/x86...
+V37.16.5.2	corpus_gap	-	CL-RM-506968	mailing_list	primary	ROW_MINE	w2g14-b225d	supplemented	freebsd-current.messages.1023733 HEADS UP: New ZFS in the tree.
+V37.16.5.4	corpus_gap	-	CL-RM-506970	mailing_list	primary	ROW_MINE	w2g14-b225d	supplemented	freebsd-current.messages.2624111 growfs(8) for FreeBSD
+V37.16.5.5	corpus_gap	-	CL-RM-506972	mailing_list	primary	ROW_MINE	w2g14-b225d	supplemented	freebsd-questions.messages.2556550 HELP! Disk partition moved
+V37.16.6.1	corpus_gap	-	CL-RM-506974	mailing_list	primary	ROW_MINE	w2g14-b225d	supplemented	freebsd-current.messages.2535919 boot.flp not bootable, kernel missing ?
+V37.16.6.2	corpus_gap	-	CL-RM-507027	mailing_list	primary	ROW_MINE	w2g14-b225e	supplemented	freebsd-questions.messages.2692702 Re: Mirroring info
+V37.16.6.4	corpus_gap	-	CL-RM-507029	mailing_list	primary	ROW_MINE	w2g14-b225e	supplemented	freebsd-questions.messages.2562509 Packages spread across 2 CDs - a solution
+V37.17.1.1	corpus_gap	-	CL-RM-507031	mailing_list	primary	ROW_MINE	w2g14-b225e	supplemented	freebsd-stable.messages.2641696 Re: make search cannot find anything
+V37.17.1.3	corpus_gap	-	CL-RM-507033	mailing_list	primary	ROW_MINE	w2g14-b225e	supplemented	freebsd-ports.messages.1727035 ports/27590: dependancy chain not being followed
+V37.17.1.4	corpus_gap	-	CL-RM-507035	mailing_list	primary	ROW_MINE	w2g14-b225e	supplemented	freebsd-questions.messages.2714608 Re: FTP site problems
+V37.17.1.5	corpus_gap	-	CL-RM-507165	mailing_list	primary	ROW_MINE	w2g14-b225f	supplemented	freebsd-questions.messages.2707984 Re: How I update installed ports
+V37.17.2.1	corpus_gap	-	CL-RM-507167	mailing_list	primary	ROW_MINE	w2g14-b225f	supplemented	freebsd-questions.messages.2556825 RE: GNOME
+V37.17.2.2	corpus_gap	-	CL-RM-507169	mailing_list	primary	ROW_MINE	w2g14-b225f	supplemented	freebsd-questions.messages.2566147 Help! Can't run X on 3.2-RELEASE
+V37.17.2.3	corpus_gap	-	CL-RM-507171	mailing_list	primary	ROW_MINE	w2g14-b225f	supplemented	freebsd-questions.messages.2559262 XFree86 / non-intel chipsets / nvidia concern
+V37.17.2.4	corpus_gap	-	CL-RM-507173	mailing_list	primary	ROW_MINE	w2g14-b225f	supplemented	freebsd-questions.messages.2557601 Re: Starting the GUI in FreeBSD 2.2.6
+V37.17.3.2	corpus_gap	-	CL-RM-507404	mailing_list	primary	ROW_MINE	w2g14-b225g	supplemented	freebsd-questions.messages.2561916 Re: GNU tar
+V37.17.3.3	corpus_gap	-	CL-RM-507406	mailing_list	primary	ROW_MINE	w2g14-b225g	supplemented	freebsd-questions.messages.2560771 3.1 adduser -batch gone?
+V37.17.3.4	corpus_gap	-	CL-RM-507408	mailing_list	primary	ROW_MINE	w2g14-b225g	supplemented	freebsd-questions.messages.2564663 RE: newsyslog - how to set the rotation moment ? (fwd)
+V37.17.3.5	corpus_gap	-	CL-RM-507410	mailing_list	primary	ROW_MINE	w2g14-b225g	supplemented	freebsd-questions.messages.2556838 Re: where should system cron scripts go?
+V37.17.4.1	corpus_gap	-	CL-RM-507412	mailing_list	primary	ROW_MINE	w2g14-b225g	supplemented	freebsd-questions.messages.2560576 Re: apache
+V37.17.4.2	corpus_gap	-	CL-RM-507463	mailing_list	primary	ROW_MINE	w2g14-b225h	supplemented	freebsd-questions.messages.2558946 broken mysql322 port?
+V37.17.4.3	corpus_gap	-	CL-RM-507465	mailing_list	primary	ROW_MINE	w2g14-b225h	supplemented	freebsd-questions.messages.2697175 Setting restrictions on Apache processes
+V37.17.4.4	corpus_gap	-	CL-RM-507467	mailing_list	primary	ROW_MINE	w2g14-b225h	supplemented	freebsd-questions.messages.2573960 Help about Apache 1.3.6 + PHP
+V37.17.5.1	corpus_gap	-	CL-RM-507469	mailing_list	primary	ROW_MINE	w2g14-b225h	supplemented	freebsd-questions.messages.2556582 Re: Netgear ISDN TA/"Modem" with FreeBSD?
+V37.17.5.2	corpus_gap	-	CL-RM-507471	mailing_list	primary	ROW_MINE	w2g14-b225h	supplemented	freebsd-questions.messages.2695947 Summarising the lists (was Re: Poll tally so far:)
+V37.17.2.5	corpus_gap	-	CL-RM-507555	mailing_list	primary	ROW_MINE	w2g14-b225i	supplemented	freebsd-questions.messages.2557725 Re: [Fwd: How can i view chiense .]
+V37.17.5.3	corpus_gap	-	CL-RM-507557	mailing_list	primary	ROW_MINE	w2g14-b225i	supplemented	freebsd-questions.messages.2559260 Remote backups: problem solved (FYI)
+V37.17.5.4	corpus_gap	-	CL-RM-507559	mailing_list	primary	ROW_MINE	w2g14-b225i	supplemented	freebsd-questions.messages.2557027 [Fwd: Help!!! kernel stuff]
+V37.17.5.5	corpus_gap	-	CL-RM-507561	mailing_list	primary	ROW_MINE	w2g14-b225i	supplemented	freebsd-questions.messages.2557409 Re: ELF port of ja-pine?
