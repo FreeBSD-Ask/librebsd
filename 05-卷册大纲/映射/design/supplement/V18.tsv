@@ -198,3 +198,28 @@ V18.5.6.5	corpus_gap	10020	CL-RM-502604	mailing_list	primary	B	supplement:V18-b0
 V18.5.6.6	corpus_gap	907	CL-RM-502605	mailing_list	primary	B	supplement:V18-b060	supplemented	V18.5.6.6：前瞻叙述时点截断（ksummit 907）
 V18.3.1.2	corpus_gap	12885	CL-RM-508952;CL-RM-508953;CL-RM-508954;CL-RM-508955;CL-RM-508956	official_doc	primary	D1;D1;D1;D1;D1	supp-V18-w2g4-b132	supplemented	ref12885#15 ×2／#14 ×2／#12（D1 L3，GNU Overview of the GNU System 页；新建 ref 12885）；curl 直取 HTML 抽正文；主会话补证
 V18.3.1.3	corpus_gap	12894	CL-RM-509010;CL-RM-509011;CL-RM-509012;CL-RM-509013;CL-RM-509014	official_doc	primary	D1;D1;D1;D1;D1	supp-V18-w2g4-b133	supplemented	ref12894#13／#21／#26／#25／#4（D1 L3，CMU Linux history 早期史料汇编；新建 ref 12894）；curl 直取 HTML 抽正文；主会话补证
+V18.6.1.2	corpus_gap	349939	CL-RM-509060	mailing_list	primary	B	supp-V18-w2g4-b134	supplemented	V18.6.1.2：Chris Mason 以 TAB 主席名义在 ksummit-discuss 发出提名征集帖，称本次选举选出五名 TA（ksummit-discuss 349939）
+V18.6.1.2	corpus_gap	349939	CL-RM-509061	mailing_list	primary	B	supp-V18-w2g4-b134	supplemented	V18.6.1.2：Chris Mason 以 TAB 主席名义在 ksummit-discuss 发出提名征集帖，称本次选举选出五名 TA（ksummit-discuss 349939）
+V18.6.1.2	corpus_gap	349939	CL-RM-509062	mailing_list	primary	B	supp-V18-w2g4-b134	supplemented	V18.6.1.2：Chris Mason 以 TAB 主席名义在 ksummit-discuss 发出提名征集帖，称本次选举选出五名 TA（ksummit-discuss 349939）
+V18.6.1.2	corpus_gap	350080	CL-RM-509063	mailing_list	primary	B	supp-V18-w2g4-b134	supplemented	V18.6.1.2：选举帖按提交顺序列出十名被提名人，自 Chris Mason、Olof Johansson 至 Laurent Pinc（ksummit-discuss 350080）
+V18.6.1.2	corpus_gap	350089	CL-RM-509064	mailing_list	primary	B	supp-V18-w2g4-b134	supplemented	V18.6.1.2：结果帖称共 95 张选票，得票前五依次为 Chris Mason 67 票、Laura Abbott 62 票、Olof（ksummit-discuss 350089）
+V18.6.1.3	corpus_gap	350031	CL-RM-509065	mailing_list	primary	B	supp-V18-w2g4-b134	supplemented	V18.6.1.3：议程帖把 11 月 13 日 5:30pm TAB elections 增列为议程项，另增 11 月 15 日 2:45（ksummit-discuss 350031）
+V18.6.1.3	corpus_gap	348823	CL-RM-509066	mailing_list	primary	B	supp-V18-w2g4-b134	supplemented	V18.6.1.3：筹备启动帖称本年维护者峰会与内核峰会于 11 月 12—15 日在温哥华举行，维护者峰会为 11 月 12 日，紧接 L（ksummit-discuss 348823）
+V18.6.1.3	corpus_gap	348823	CL-RM-509067	mailing_list	primary	B	supp-V18-w2g4-b134	supplemented	V18.6.1.3：同帖称内核峰会现为与 Linux Plumbers Conference 其他 track 并行的 track 组织，向（ksummit-discuss 348823）
+V18.6.1.3	corpus_gap	349939	CL-RM-509068	mailing_list	primary	B	supp-V18-w2g4-b134	supplemented	V18.6.1.3：提名征集帖称提名截止时间为选举开始之前，提名与议程征集同在 ksummit-discuss 列表上进行，两事在同一时段并（ksummit-discuss 349939）
+V18.6.1.3	corpus_gap	350080	CL-RM-509069	mailing_list	primary	B	supp-V18-w2g4-b134	supplemented	V18.6.1.3：选举当天 Steven Rostedt 的选举帖称选举于当日下午 5:30 在会议中心举行，选举向当周全部 Linux （ksummit-discuss 350080）
+V18.6.1.4	corpus_gap	348823	CL-RM-509070	mailing_list	primary	B	supp-V18-w2g4-b134	supplemented	V18.6.1.4：筹备启动帖规定维护者峰会议题建议须发至 ksummit-discuss 列表，主题前缀为 [MAINTAINERS SU（ksummit-discuss 348823）
+V18.6.1.4	corpus_gap	348823	CL-RM-509071	mailing_list	primary	B	supp-V18-w2g4-b134	supplemented	V18.6.1.4：同帖规定内核峰会议题以 [TECH TOPIC] 标记，每议题单独一封邮件，发至 ksummit-discuss@lis（ksummit-discuss 348823）
+V18.6.1.4	corpus_gap	348823	CL-RM-509072	mailing_list	primary	B	supp-V18-w2g4-b134	supplemented	V18.6.1.4：同帖称在 9 月 21 日前提交且被采纳的议题建议者，可获 Linux Plumbers Conference 免费入场（ksummit-discuss 348823）
+V18.6.1.4	corpus_gap	348823	CL-RM-509073	mailing_list	primary	B	supp-V18-w2g4-b134	supplemented	V18.6.1.4：同帖称维护者峰会为邀请制半日活动，限 30 名受邀者及少量赞助与会者，核心名单由 Linus 依其 git 树统计提出，（ksummit-discuss 348823）
+V18.6.1.4	corpus_gap	348823	CL-RM-509074	mailing_list	primary	B	supp-V18-w2g4-b134	supplemented	V18.6.1.4：同帖称约一半内核峰会时段留作 Plumbers 周内临时安排的“unconference 式”讨论，以容纳走廊讨论与 M（ksummit-discuss 348823）
+V18.6.1.5	corpus_gap	350017	CL-RM-509075	mailing_list	primary	B	supp-V18-w2g4-b134	supplemented	V18.6.1.5：Olof Johansson 发帖称其 TAB 两年任期届满，愿竞选连任，并称章程与程序方面的工作尚未完成，希望有机会做（ksummit-discuss 350017）
+V18.6.1.5	corpus_gap	350073	CL-RM-509076	mailing_list	primary	B	supp-V18-w2g4-b134	supplemented	V18.6.1.5：H. Peter Anvin 发帖称经考虑决定本年不再竞选连任 TAB，认为此刻 TAB 需要更广泛的代表性，并呼吁投票（ksummit-discuss 350073）
+V18.6.1.5	corpus_gap	350044	CL-RM-509077	mailing_list	primary	B	supp-V18-w2g4-b134	supplemented	V18.6.1.5：James Bottomley 发帖解释不参选，称自己曾于 2006—2014 年任 TAB 主席八年，并称 TAB 成（ksummit-discuss 350044）
+V18.6.1.5	corpus_gap	350080	CL-RM-509078	mailing_list	primary	B	supp-V18-w2g4-b134	supplemented	V18.6.1.5：选举帖说明带星号者为现任成员，只有四人，因 H. Peter Anvin 决定不再竞选连任，另有五名不在改选之列的现任成（ksummit-discuss 350080）
+V18.6.1.5	corpus_gap	350089	CL-RM-509079	mailing_list	primary	B	supp-V18-w2g4-b134	supplemented	V18.6.1.5：结果帖称完整结果可应要求提供，并感谢所有候选人挺身而出、感谢所有协助选举事务者，选举随计票结束而告完成（ksummit-discuss 350089）
+V18.6.1.6	corpus_gap	350013	CL-RM-509080	mailing_list	primary	B	supp-V18-w2g4-b134	supplemented	V18.6.1.6：Chris Mason 发提醒帖称 TAB 选举临近，重申选举时间、地点与提名办法，提醒与会者留意提名截止与陈述提交时点（ksummit-discuss 350013）
+V18.6.1.6	corpus_gap	348823	CL-RM-509081	mailing_list	primary	B	supp-V18-w2g4-b134	supplemented	V18.6.1.6：筹备启动帖称维护者峰会与内核峰会于 11 月 12—15 日举行，为两事的时点核对提供日程起点，后续议程与选举均据此排定（ksummit-discuss 348823）
+V18.6.1.6	corpus_gap	349939	CL-RM-509082	mailing_list	primary	B	supp-V18-w2g4-b134	supplemented	V18.6.1.6：提名征集帖称选举于 11 月 13 日下午 5:30 在会议中心举行，与议程帖所增列的议程项时点一致，两事同在一份日程之（ksummit-discuss 349939）
+V18.6.1.6	corpus_gap	350031	CL-RM-509083	mailing_list	primary	B	supp-V18-w2g4-b134	supplemented	V18.6.1.6：议程帖把 11 月 13 日 5:30pm TAB elections 增列为议程项，与提名征集帖所载选举时点互核一致，（ksummit-discuss 350031）
+V18.6.1.6	corpus_gap	350089	CL-RM-509084	mailing_list	primary	B	supp-V18-w2g4-b134	supplemented	V18.6.1.6：结果帖称 TAB 选举已完成，共投 95 张选票，结果于 11 月 14 日公布，选举公告链自此收束，新一届成员名单随后（ksummit-discuss 350089）
