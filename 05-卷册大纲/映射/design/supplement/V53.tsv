@@ -256,8 +256,8 @@ V53.7.3.2	corpus_gap	10672	CL-RM-508379	official_doc	primary	D1	w2g3-b111	supple
 V53.5.4.2	corpus_gap	10064	CL-RM-508380	official_doc	primary	D1	w2g3-b111	supplemented	DOC_MINE ref10064#0（集会令开发进程受益匪浅）
 V53.4.1.6	corpus_gap	4421	CL-RM-508381	academic_work	primary	D1	w2g3-b111	supplemented	DOC_MINE ref4421#0（红色小家伙装点众多页面）
 V53.6.7.1	corpus_gap	3911	CL-RM-508431	official_doc	primary	D1	w2g3-b112	supplemented	DOC_MINE ref3911#0（派生自 Django 与 Speak Up!）
-V53.4.5.2	corpus_gap	1890	CL-RM-508433	official_doc	primary	D1	w2g3-b112	supplemented	DOC_MINE ref1890#4（正式发行的定位）
-V53.4.5.2	corpus_gap	1890	CL-RM-508434	official_doc	primary	D1	w2g3-b112	supplemented	DOC_MINE ref1890#3（版本表序号与日期）
+V53.4.5.2	corpus_gap	1890	CL-RM-508433	academic_work	primary	D1	w2g3-b112	supplemented	DOC_MINE ref1890#4（正式发行的定位）
+V53.4.5.2	corpus_gap	1890	CL-RM-508434	academic_work	primary	D1	w2g3-b112	supplemented	DOC_MINE ref1890#3（版本表序号与日期）
 V53.6.1.4	corpus_gap	4370	CL-RM-508435	official_doc	primary	D1	w2g3-b112	supplemented	DOC_MINE ref4370#0（核心由 9 名活跃提交者选出）
 V53.7.9.1	corpus_gap	11663	CL-RM-508437	official_doc	primary	D1	w2g3-b112	supplemented	DOC_MINE ref11663#2（志愿者软件团体）
 V53.7.9.1	corpus_gap	11663	CL-RM-508438	official_doc	primary	D1	w2g3-b112	supplemented	DOC_MINE ref11663#3（捐助用途）
@@ -285,7 +285,10 @@ V53.7.9.2	corpus_gap	11663	CL-RM-508767	official_doc	primary	D1	w2g3-b116	supple
 V53.7.9.2	corpus_gap	11663	CL-RM-508440	official_doc	primary	D1	w2g3-b116	supplemented	DOC_MINE ref11663#1（项目开发 OpenSSH 等重要软件）
 V53.7.9.3	corpus_gap	11663	CL-RM-508767	official_doc	primary	D1	w2g3-b117	supplemented	DOC_MINE ref11663#4（基金会按章程协助项目）
 V53.7.9.3	corpus_gap	10064	CL-RM-508462	official_doc	primary	D1	w2g3-b117	supplemented	DOC_MINE ref10064#0（一般性经费更受关注，也接受免费场地）
-V53.4.9.2	corpus_gap	11615	CL-RM-508833	academic_work	primary	D1	w2g3-b118	supplemented	DOC_MINE ref11615#1（1969 年 Bell Labs 退出 Multics；Thompson 用一个月为 PDP-7 写出 Unix 首版）
-V53.4.9.2	corpus_gap	11615	CL-RM-508834	academic_work	primary	D1	w2g3-b118	supplemented	DOC_MINE ref11615#2（1973 年 ACM 研讨会 Thompson 与 Ritchie 发表 Unix 论文）
+V53.4.9.2	corpus_gap	11615	CL-RM-508833	official_doc	primary	D1	w2g3-b118	supplemented	DOC_MINE ref11615#1（1969 年 Bell Labs 退出 Multics；Thompson 用一个月为 PDP-7 写出 Unix 首版）
+V53.4.9.2	corpus_gap	11615	CL-RM-508834	official_doc	primary	D1	w2g3-b118	supplemented	DOC_MINE ref11615#2（1973 年 ACM 研讨会 Thompson 与 Ritchie 发表 Unix 论文）
 V53.4.6.6	corpus_gap	10809	CL-RM-508991	official_doc	primary	D1	w2g3-b121	supplemented	DOC_MINE ref10809#25（misc@ 为最活跃列表）
 V53.4.6.6	corpus_gap	10809	CL-RM-508992	official_doc	primary	D1	w2g3-b121	supplemented	DOC_MINE ref10809#39（tech@ 为开发者技术讨论列表）
+V53.3.7.5	corpus_gap	11015	CL-RM-509015	web_archive	primary	D1	w2g3-b122	supplemented	DOC_MINE ref11015#6（自始全树代码审计）
+V53.3.7.5	corpus_gap	11015	CL-RM-509016	web_archive	primary	D1	w2g3-b122	supplemented	DOC_MINE ref11015#10（措辞清晰无歧义许可）
+V53.3.7.5	corpus_gap	11015	CL-RM-509017	web_archive	primary	D1	w2g3-b122	supplemented	DOC_MINE ref11015#12（安全正确代码与合理默认）
