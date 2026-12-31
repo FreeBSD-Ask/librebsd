@@ -289,11 +289,11 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 49	9	9.3	9.3.3	release notes 的编写分工	filled	
 49	9	9.3	9.3.4	发行公告的信息构成	filled	
 49	9	9.3	9.3.5	发布工程的惯例沉淀	filled	
-49	9	9.4	9.4.1	构建流程转向的工程后果	skeleton	
-49	9	9.4	9.4.2	包数量与覆盖的变化	skeleton	
-49	9	9.4	9.4.3	构建机资源的配置	skeleton	
-49	9	9.4	9.4.4	用户升级路径的改变	skeleton	
-49	9	9.4	9.4.5	转向对下游发行的波及	skeleton	
+49	9	9.4	9.4.1	构建流程转向的工程后果	filled	
+49	9	9.4	9.4.2	包数量与覆盖的变化	filled	
+49	9	9.4	9.4.3	构建机资源的配置	filled	
+49	9	9.4	9.4.4	用户升级路径的改变	filled	
+49	9	9.4	9.4.5	转向对下游发行的波及	filled	
 49	9	9.5	9.5.1	快照作为发布制品的用法	skeleton	
 49	9	9.5	9.5.2	快照与构建产物的绑定	skeleton	
 49	9	9.5	9.5.3	回滚能力的工程价值	skeleton	
