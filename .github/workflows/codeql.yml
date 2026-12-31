@@ -35,7 +35,7 @@ jobs:
   # 故先查 Git 索引；present=false 时 analyze_rust 跳过，不产生空 SARIF，也不消耗分析 runner。
   detect_rust:
     name: Detect Rust
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
     permissions:
       contents: read
@@ -61,7 +61,7 @@ jobs:
 
   analyze:
     name: Analyze (${{ matrix.language }})
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 60
     permissions:
       # 上报 code scanning 结果必需。
@@ -105,7 +105,7 @@ jobs:
     name: Analyze (rust)
     needs: detect_rust
     if: needs.detect_rust.outputs.present == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 60
     permissions:
       security-events: write

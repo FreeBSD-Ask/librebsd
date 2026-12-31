@@ -27,7 +27,7 @@ concurrency:
 jobs:
   build:
     name: 生成与构建
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 120
     permissions:
       contents: read
@@ -202,7 +202,7 @@ jobs:
   deploy:
     name: 部署
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 20
     permissions:
       pages: write

@@ -27,7 +27,7 @@ env:
 jobs:
   gates:
     name: 门禁套件
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 60
     steps:
       # fetch-depth 1：无门禁硬依赖历史（第二十件 T1 已固化为仓内快照，见守卫层注释）。
@@ -207,7 +207,7 @@ jobs:
   #   cargo-sbom 0.10.0）。
   rust-quality:
     name: Rust 质量作业
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     # 预算：fmt／clippy／test／release 构建＋四个 cargo 工具的源码安装；冷缓存首次运行若超预算，
     # 按日志实测值调整本行（不静默放宽）。
     timeout-minutes: 90
