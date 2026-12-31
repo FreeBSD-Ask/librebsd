@@ -71,3 +71,13 @@ V60.10.3.4	corpus_gap	12880	CL-RM-508886	official_doc	primary	D2	w2g8-b200	suppl
 V60.10.3.4	corpus_gap	12880	CL-RM-508887	official_doc	primary	D2	w2g8-b200	supplemented	OpenNTPD 可移植版页：原生接口越多越直接可用
 V60.10.3.5	corpus_gap	12877	CL-RM-508888	official_doc	primary	D2	w2g8-b200	supplemented	OpenNTPD 目标页：安全 DNS 查询与 NTP 池互通
 V60.10.3.5	corpus_gap	12878	CL-RM-508889	official_doc	primary	D2	w2g8-b200	supplemented	OpenNTPD 特性页：HTTPS 二次源校验
+V60.10.4.1	corpus_gap	12881	CL-RM-508915	official_doc	primary	D2	w2g8-b201	supplemented	OpenSMTPD 首页：SMTP 服务端协议自由实现（RFC 5321）
+V60.10.4.1	corpus_gap	12884	CL-RM-508916	official_doc	primary	D2	w2g8-b201	supplemented	OpenSMTPD 手册页索引：反映最新开发版
+V60.10.4.2	corpus_gap	12881	CL-RM-508917	official_doc	primary	D2	w2g8-b201	supplemented	OpenSMTPD 首页：若干标准扩展
+V60.10.4.2	corpus_gap	12882	CL-RM-508918	official_doc	primary	D2	w2g8-b201	supplemented	OpenSMTPD 目标页：典型用法
+V60.10.4.3	corpus_gap	12881	CL-RM-508919	official_doc	primary	D2	w2g8-b201	supplemented	OpenSMTPD 首页：普通机器交换邮件
+V60.10.4.3	corpus_gap	12884	CL-RM-508920	official_doc	primary	D2	w2g8-b201	supplemented	OpenSMTPD 手册页索引：十一份手册页
+V60.10.4.4	corpus_gap	12881	CL-RM-508921	official_doc	primary	D2	w2g8-b201	supplemented	OpenSMTPD 首页：两人主导署名
+V60.10.4.4	corpus_gap	12883	CL-RM-508922	official_doc	primary	D2	w2g8-b201	supplemented	OpenSMTPD 安全页：同一套严格安全流程
+V60.10.4.5	corpus_gap	12881	CL-RM-508923	official_doc	primary	D2	w2g8-b201	supplemented	OpenSMTPD 首页：起于对其他实现不满
+V60.10.4.5	corpus_gap	12882	CL-RM-508924	official_doc	primary	D2	w2g8-b201	supplemented	OpenSMTPD 目标页：已接受邮件不得丢失
