@@ -125,3 +125,22 @@ V60.11.3.5	corpus_gap	12905	CL-RM-509056	official_doc	primary	D2	w2g8-b204	suppl
 V60.11.3.5	corpus_gap	12905	CL-RM-509057	official_doc	primary	D2	w2g8-b204	supplemented	Alpine 3.9.0：Switch from LibreSSL to OpenSSL
 V60.11.3.5	corpus_gap	12906	CL-RM-509058	official_doc	primary	D2	w2g8-b204	supplemented	FreeBSD ports Makefile：COMMENT
 V60.11.3.5	corpus_gap	12906	CL-RM-509059	official_doc	primary	D2	w2g8-b204	supplemented	FreeBSD ports Makefile：CONFLICTS openssl
+V60.12.5.1	corpus_gap	12907	CL-RM-509085	official_doc	primary	D2	w2g8-b205	supplemented	bmake 主页：autoconf 版本 NetBSD make
+V60.12.5.1	corpus_gap	12907	CL-RM-509086	official_doc	primary	D2	w2g8-b205	supplemented	bmake 主页：派生自 NetBSD make、目标可移植
+V60.12.5.1	corpus_gap	12907	CL-RM-509087	official_doc	primary	D2	w2g8-b205	supplemented	bmake 主页：版本号即 import 日期
+V60.12.5.1	corpus_gap	12911	CL-RM-509088	official_doc	primary	D2	w2g8-b205	supplemented	pkgsrc devel/bmake：COMMENT
+V60.12.5.2	corpus_gap	12908	CL-RM-509089	official_doc	primary	D2	w2g8-b205	supplemented	NetBSD make(1) SYNOPSIS：-j max_jobs
+V60.12.5.2	corpus_gap	12909	CL-RM-509090	official_doc	primary	D2	w2g8-b205	supplemented	OpenBSD make(1) SYNOPSIS：-j max_jobs
+V60.12.5.2	corpus_gap	12908	CL-RM-509091	official_doc	primary	D2	w2g8-b205	supplemented	NetBSD make(1)：.if 测试表达式
+V60.12.5.2	corpus_gap	12909	CL-RM-509092	official_doc	primary	D2	w2g8-b205	supplemented	OpenBSD make(1)：.if 测试表达式
+V60.12.5.3	corpus_gap	12910	CL-RM-509093	official_doc	primary	D2	w2g8-b205	supplemented	pkgsrc guide：bootstrap 装 bmake
+V60.12.5.3	corpus_gap	12910	CL-RM-509094	official_doc	primary	D2	w2g8-b205	supplemented	pkgsrc guide：非 NetBSD 以 bmake 代 make
+V60.12.5.3	corpus_gap	12911	CL-RM-509095	official_doc	primary	D2	w2g8-b205	supplemented	pkgsrc devel/bmake：BOOTSTRAP_PKG= yes
+V60.12.5.4	corpus_gap	12907	CL-RM-509096	official_doc	primary	D2	w2g8-b205	supplemented	bmake 主页：多平台测试
+V60.12.5.4	corpus_gap	12907	CL-RM-509097	official_doc	primary	D2	w2g8-b205	supplemented	bmake 主页：bootstrap 不需本机 make
+V60.12.5.4	corpus_gap	12912	CL-RM-509098	official_doc	primary	D2	w2g8-b205	supplemented	FreshPorts：bmake Description 可移植版本
+V60.12.5.4	corpus_gap	12907	CL-RM-509099	official_doc	primary	D2	w2g8-b205	supplemented	bmake 主页：meta mode（Juniper）
+V60.12.5.5	corpus_gap	12907	CL-RM-509100	official_doc	primary	D2	w2g8-b205	supplemented	bmake 主页：下载地址两处
+V60.12.5.5	corpus_gap	12911	CL-RM-509101	official_doc	primary	D2	w2g8-b205	supplemented	pkgsrc devel/bmake：MASTER_SITES
+V60.12.5.5	corpus_gap	12912	CL-RM-509102	official_doc	primary	D2	w2g8-b205	supplemented	FreshPorts：DEPRECATED 2025-06-30 过期
+V60.12.5.5	corpus_gap	12913	CL-RM-509103	official_doc	primary	D2	w2g8-b205	supplemented	Debian 包页：port of the NetBSD make tool
