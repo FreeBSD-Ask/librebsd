@@ -91,3 +91,15 @@ V60.11.1.4	corpus_gap	12888	CL-RM-508983	official_doc	primary	D2	w2g8-b202	suppl
 V60.11.1.4	corpus_gap	12889	CL-RM-508984	official_doc	primary	D2	w2g8-b202	supplemented	mandoc 历史页：2009 年 4 月 6 日导入 OpenBSD
 V60.11.1.5	corpus_gap	12890	CL-RM-508985	official_doc	primary	D2	w2g8-b202	supplemented	mandoc(1) 手册页：-W level
 V60.11.1.5	corpus_gap	12890	CL-RM-508986	official_doc	primary	D2	w2g8-b202	supplemented	mandoc(1) 手册页：退出值六档
+V60.11.2.1	corpus_gap	11452	CL-RM-508993	official_doc	primary	D2	w2g8-b203	supplemented	signify(1) 手册页：创建并验证密码学签名
+V60.11.2.1	corpus_gap	11452	CL-RM-508994	official_doc	primary	D2	w2g8-b203	supplemented	signify(1) 手册页：-G／-S／-V 三操作
+V60.11.2.2	corpus_gap	11452	CL-RM-508995	official_doc	primary	D2	w2g8-b203	supplemented	signify(1) 手册页：密钥与签名同格式、首行注释
+V60.11.2.2	corpus_gap	11452	CL-RM-508996	official_doc	primary	D2	w2g8-b203	supplemented	signify(1) 手册页：次行 base64
+V60.11.2.3	corpus_gap	12891	CL-RM-508997	official_doc	primary	D2	w2g8-b203	supplemented	OpenBSD 5.5 发行说明：发行版与软件包以 signify 签名
+V60.11.2.3	corpus_gap	11917	CL-RM-508998	official_doc	primary	D2	w2g8-b203	supplemented	OpenBSD FAQ：signify 与 SHA256.sig 验证下载映像
+V60.11.2.4	corpus_gap	11452	CL-RM-508999	official_doc	primary	D2	w2g8-b203	supplemented	signify(1) 手册页 EXAMPLES：-G／-S／-V 三例
+V60.11.2.4	corpus_gap	11452	CL-RM-509000	official_doc	primary	D2	w2g8-b203	supplemented	signify(1) 手册页 EXAMPLES：-C 验证发行目录
+V60.11.2.5	corpus_gap	12892	CL-RM-509001	official_doc	primary	D2	w2g8-b203	supplemented	OpenBSD 5.5 变更记录：新增 signify(1)
+V60.11.2.5	corpus_gap	11452	CL-RM-509002	official_doc	primary	D2	w2g8-b203	supplemented	signify(1) 手册页 HISTORY：首见于 OpenBSD 5.5
+V60.11.2.5	corpus_gap	12893	CL-RM-509008	official_doc	primary	D2	w2g8-b203	supplemented	signify.c 源码头：ISC 式许可声明
+V60.11.2.5	corpus_gap	12893	CL-RM-509009	official_doc	primary	D2	w2g8-b203	supplemented	signify.c 源码头：Copyright 2013 Ted Unangst
