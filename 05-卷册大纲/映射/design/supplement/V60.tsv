@@ -144,3 +144,25 @@ V60.12.5.5	corpus_gap	12907	CL-RM-509100	official_doc	primary	D2	w2g8-b205	suppl
 V60.12.5.5	corpus_gap	12911	CL-RM-509101	official_doc	primary	D2	w2g8-b205	supplemented	pkgsrc devel/bmake：MASTER_SITES
 V60.12.5.5	corpus_gap	12912	CL-RM-509102	official_doc	primary	D2	w2g8-b205	supplemented	FreshPorts：DEPRECATED 2025-06-30 过期
 V60.12.5.5	corpus_gap	12913	CL-RM-509103	official_doc	primary	D2	w2g8-b205	supplemented	Debian 包页：port of the NetBSD make tool
+V60.12.2.4	corpus_gap	12910	CL-RM-509374	official_doc	primary	D2	w2g8-b206	supplemented	pkgsrc guide：新建包创建 Makefile／DESCR／PLIST
+V60.12.2.4	corpus_gap	12910	CL-RM-509375	official_doc	primary	D2	w2g8-b206	supplemented	pkgsrc guide：DESCR 多行描述
+V60.12.2.4	corpus_gap	12911	CL-RM-509376	official_doc	primary	D2	w2g8-b206	supplemented	pkgsrc devel/bmake：COMMENT
+V60.12.2.4	corpus_gap	12970	CL-RM-509377	official_doc	primary	D2	w2g8-b206	supplemented	pkgsrc 首页：框架逾 26,000 包
+V60.12.2.5	corpus_gap	12910	CL-RM-509378	official_doc	primary	D2	w2g8-b206	supplemented	pkgsrc guide：DISTFILES 默认值
+V60.12.2.5	corpus_gap	12970	CL-RM-509379	official_doc	primary	D2	w2g8-b206	supplemented	pkgsrc 首页：NetBSD 与 SmartOS 默认包管理器
+V60.12.2.5	corpus_gap	12911	CL-RM-509380	official_doc	primary	D2	w2g8-b206	supplemented	pkgsrc devel/bmake：MASTER_SITES
+V60.12.2.5	corpus_gap	12911	CL-RM-509381	official_doc	primary	D2	w2g8-b206	supplemented	pkgsrc devel/bmake：PKGNAME bmake-20240909
+V60.12.2.5	corpus_gap	12907	CL-RM-509382	official_doc	primary	D2	w2g8-b206	supplemented	bmake 主页：最新 bmake-20251111
+V60.12.6.2	corpus_gap	12971	CL-RM-509383	official_doc	primary	D2	w2g8-b206	supplemented	kgdb(1)：基于 gdb 调试内核核心文件
+V60.12.6.2	corpus_gap	12971	CL-RM-509384	official_doc	primary	D2	w2g8-b206	supplemented	kgdb(1)：-r device 远程调试会话
+V60.12.6.2	corpus_gap	12972	CL-RM-509385	official_doc	primary	D2	w2g8-b206	supplemented	kerneldebug：gdb(4) 远程调试串行协议
+V60.12.6.2	corpus_gap	12972	CL-RM-509386	official_doc	primary	D2	w2g8-b206	supplemented	kerneldebug：target remote /dev/cuau0
+V60.12.6.2	corpus_gap	12973	CL-RM-509387	official_doc	primary	D2	w2g8-b206	supplemented	ddb(4)：类 gdb 语法内核调试器
+V60.12.6.3	corpus_gap	12974	CL-RM-509388	official_doc	primary	D2	w2g8-b206	supplemented	pmcstat(8)：hwpmc 性能计数器
+V60.12.6.3	corpus_gap	12975	CL-RM-509389	official_doc	primary	D2	w2g8-b206	supplemented	dtrace(1)：动态跟踪框架
+V60.12.6.3	corpus_gap	12976	CL-RM-509390	official_doc	primary	D2	w2g8-b206	supplemented	gprof(1)：执行剖析
+V60.12.6.3	corpus_gap	12977	CL-RM-509391	official_doc	primary	D2	w2g8-b206	supplemented	ktrace(1)：内核跟踪日志
+V60.12.6.4	corpus_gap	12978	CL-RM-509392	official_doc	primary	D2	w2g8-b206	supplemented	src.conf(5)：WITHOUT_DEBUG_FILES
+V60.12.6.4	corpus_gap	12978	CL-RM-509393	official_doc	primary	D2	w2g8-b206	supplemented	src.conf(5)：WITHOUT_SPLIT_KERNEL_DEBUG
+V60.12.6.4	corpus_gap	12910	CL-RM-509394	official_doc	primary	D2	w2g8-b206	supplemented	pkgsrc guide：INSTALL_UNSTRIPPED
+V60.12.6.4	corpus_gap	12972	CL-RM-509395	official_doc	primary	D2	w2g8-b206	supplemented	kerneldebug：主机带符号 kernel、目标可 stripped
