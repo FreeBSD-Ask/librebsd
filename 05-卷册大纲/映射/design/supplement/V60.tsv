@@ -187,3 +187,19 @@ V60.12.7.4	corpus_gap	12928	CL-RM-509867	official_doc	primary	D2	w2g8-b207	suppl
 V60.12.7.4	corpus_gap	12928	CL-RM-509868	official_doc	primary	D2	w2g8-b207	supplemented	FreeBSD 14.0 relnotes：portsnap(8) 移除
 V60.12.7.4	corpus_gap	12928	CL-RM-509869	official_doc	primary	D2	w2g8-b207	supplemented	FreeBSD 14.0 relnotes：telnetd(8) 移除
 V60.12.7.4	corpus_gap	12922	CL-RM-509870	official_doc	primary	D2	w2g8-b207	supplemented	OpenBSD Innovations：mandoc 2009-04-06 引入
+V60.12.7.5	corpus_gap	12910	CL-RM-510201	official_doc	primary	D2	w2g8-b208	supplemented	pkgsrc guide：bootstrap 装 bmake
+V60.12.7.5	corpus_gap	12910	CL-RM-510202	official_doc	primary	D2	w2g8-b208	supplemented	pkgsrc guide：非 NetBSD 以 bmake 代 make
+V60.12.7.5	corpus_gap	12922	CL-RM-510203	official_doc	primary	D2	w2g8-b208	supplemented	OpenBSD Innovations：mandoc 2009-04-06 引入
+V60.12.7.5	corpus_gap	12928	CL-RM-510204	official_doc	primary	D2	w2g8-b208	supplemented	FreeBSD 14.0 relnotes：minigzip(1) 移除
+V60.13.1.1	corpus_gap	13119	CL-RM-510205	official_doc	primary	D2	w2g8-b208	supplemented	Oracle BDB：嵌入式 key-value 数据库库家族
+V60.13.1.1	corpus_gap	13121	CL-RM-510206	official_doc	primary	D2	w2g8-b208	supplemented	FreeBSD dbopen(3)：库接口三格式
+V60.13.1.1	corpus_gap	13122	CL-RM-510207	official_doc	primary	D2	w2g8-b208	supplemented	NetBSD dbopen(3)：Seltzer 与 Olson USENIX 1992 论文
+V60.13.1.3	corpus_gap	13119	CL-RM-510208	official_doc	primary	D2	w2g8-b208	supplemented	Oracle BDB：simple function-call APIs
+V60.13.1.3	corpus_gap	13121	CL-RM-510209	official_doc	primary	D2	w2g8-b208	supplemented	FreeBSD dbopen(3)：库接口
+V60.13.1.3	corpus_gap	13122	CL-RM-510210	official_doc	primary	D2	w2g8-b208	supplemented	NetBSD dbopen(3)：库接口
+V60.13.1.5	corpus_gap	13120	CL-RM-510211	official_doc	primary	D2	w2g8-b208	supplemented	Oracle BDB 12c 文档集：Getting Started Guides 首类
+V60.13.1.5	corpus_gap	13120	CL-RM-510212	official_doc	primary	D2	w2g8-b208	supplemented	Oracle BDB 12c 文档集：Reference Guide 按概念组织
+V60.13.1.5	corpus_gap	13119	CL-RM-510213	official_doc	primary	D2	w2g8-b208	supplemented	Oracle BDB：Version 18.1（2018-06-14）
+V60.13.2.1	corpus_gap	13123	CL-RM-510214	official_doc	primary	D2	w2g8-b208	supplemented	PostgreSQL 历史：Stonebraker 教授主持、1986 始
+V60.13.2.1	corpus_gap	13123	CL-RM-510215	official_doc	primary	D2	w2g8-b208	supplemented	PostgreSQL 历史：源于伯克利 POSTGRES 包
+V60.13.2.1	corpus_gap	13123	CL-RM-510216	official_doc	primary	D2	w2g8-b208	supplemented	PostgreSQL 历史：Version 1 1989-06
