@@ -235,3 +235,23 @@ V60.3.5.2	corpus_gap	13163	CL-RM-510447	official_doc	primary	D2	w2g8-b220	supple
 V60.3.5.3	corpus_gap	13163	CL-RM-510448	official_doc	primary	D2	w2g8-b220	supplemented	tcsh(1)：此前未文档化的 # 事件说明符
 V60.3.5.3	corpus_gap	13163	CL-RM-510449	official_doc	primary	D2	w2g8-b220	supplemented	tcsh(1)：# 当前事件与 10 层递归
 V60.3.5.3	corpus_gap	13163	CL-RM-510450	official_doc	primary	D2	w2g8-b220	supplemented	tcsh(1)：(u) 标未文档化特性
+V60.13.5.4	corpus_gap	13184	CL-RM-510571	news	primary	D2	w2g8-b212	supplemented	13.5.4｜Oracle 收购 Sleepycat 的新闻稿：Berkeley DB 入 Oracle 嵌入式数据库产品线。
+V60.13.5.4	corpus_gap	13185	CL-RM-510572	official_doc	primary	D2	w2g8-b212	supplemented	13.5.4｜AOL 8-K：Netscape 被 America Online 收购完成（1999-03-17）。
+V60.13.5.4	corpus_gap	13186	CL-RM-510573	official_doc	primary	D2	w2g8-b212	supplemented	13.5.4｜Sun 8-K 附件：宣布收购 MySQL 的协议（2008-01-16）。
+V60.13.5.4	corpus_gap	13187	CL-RM-510574	official_doc	primary	D2	w2g8-b212	supplemented	13.5.4｜Oracle 8-K 附件：完成对 Sun 的收购（2010-01-27）。
+V60.13.6.1	corpus_gap	13120	CL-RM-510575	official_doc	primary	D2	w2g8-b212	supplemented	13.6.1｜文档集首页：事务型集合一条只有 Tutorial，无语言分册。
+V60.13.6.1	corpus_gap	13188	CL-RM-510576	official_doc	primary	D2	w2g8-b212	supplemented	13.6.1｜Collections Tutorial 附录 A：事务型集合的事务用法。
+V60.13.6.1	corpus_gap	13189	CL-RM-510577	official_doc	primary	D2	w2g8-b212	supplemented	13.6.1｜事务处理入门指南（C）第 1 章开篇之旨。
+V60.13.6.1	corpus_gap	13189	CL-RM-510578	official_doc	primary	D2	w2g8-b212	supplemented	13.6.1｜事务处理入门指南（C）：ACID 四项保证。
+V60.13.6.2	corpus_gap	13120	CL-RM-510579	official_doc	primary	D2	w2g8-b212	supplemented	13.6.2｜文档集首页：复制单列为入门指南之一。
+V60.13.6.2	corpus_gap	13190	CL-RM-510580	official_doc	primary	D2	w2g8-b212	supplemented	13.6.2｜复制入门指南（C）：单主多副复制策略。
+V60.13.6.2	corpus_gap	13190	CL-RM-510581	official_doc	primary	D2	w2g8-b212	supplemented	13.6.2｜复制入门指南（C）第 1 章开篇之旨。
+V60.13.6.2	corpus_gap	13190	CL-RM-510582	official_doc	primary	D2	w2g8-b212	supplemented	13.6.2｜复制入门指南（C）：前置读物为事务处理入门指南。
+V60.13.6.3	corpus_gap	13119	CL-RM-510583	official_doc	primary	D2	w2g8-b212	supplemented	13.6.3｜Oracle 产品页：嵌入式 key-value 数据库库家族。
+V60.13.6.3	corpus_gap	13184	CL-RM-510584	news	primary	D2	w2g8-b212	supplemented	13.6.3｜Oracle 收购新闻稿：使用面之述（部署逾 2 亿、嵌入产品之列）。
+V60.13.6.3	corpus_gap	13192	CL-RM-510585	reference_book	primary	D2	w2g8-b212	supplemented	13.6.3｜FreshPorts db18：打包清单之数（37 运行／39 构建）。
+V60.13.6.3	corpus_gap	13193	CL-RM-510586	reference_book	primary	D2	w2g8-b212	supplemented	13.6.3｜FreshPorts db5：打包清单之数（60 运行／62 构建）。
+V60.13.6.4	corpus_gap	13191	CL-RM-510587	official_doc	primary	D2	w2g8-b212	supplemented	13.6.4｜ports 框架 bdb.mk：可选版本限 5 与 18，默认 5。
+V60.13.6.4	corpus_gap	13191	CL-RM-510588	official_doc	primary	D2	w2g8-b212	supplemented	13.6.4｜ports 框架 bdb.mk：BerkeleyDB 6 因 AGPL 不入默认版本集。
+V60.13.6.4	corpus_gap	13193	CL-RM-510589	reference_book	primary	D2	w2g8-b212	supplemented	13.6.4｜FreshPorts db5：废弃之由（EOL upstream, potential security issues）与到期日。
+V60.13.6.4	corpus_gap	13194	CL-RM-510590	reference_book	primary	D2	w2g8-b212	supplemented	13.6.4｜FreshPorts db4：旧版已于 2014-08-31 过期。
