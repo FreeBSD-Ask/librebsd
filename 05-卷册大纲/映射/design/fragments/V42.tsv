@@ -41,12 +41,12 @@ vol	chapter	sec_no	sub_no	title	status	evidence
 42	2	2.1	2.1.4	架构独立理念的制度化	filled	
 42	2	2.1	2.1.5	可移植目标的官方自述	skeleton	
 42	2	2.1	2.1.6	分层清理的持续工程	filled	
-42	2	2.2	2.2.1	portmaster 制度的职责条款	skeleton	
+42	2	2.2	2.2.1	portmaster 制度的职责条款	filled	
 42	2	2.2	2.2.2	m68k 系 port 的维护者名单	skeleton	
 42	2	2.2	2.2.3	SPARC 系 port 的维护分工	filled	
-42	2	2.2	2.2.4	1990s 世代移植者的构成	skeleton	
-42	2	2.2	2.2.5	缺主 port 的支持状态声明	skeleton	
-42	2	2.2	2.2.6	维护人制度与移植世代	skeleton	
+42	2	2.2	2.2.4	1990s 世代移植者的构成	filled	
+42	2	2.2	2.2.5	缺主 port 的支持状态声明	filled	
+42	2	2.2	2.2.6	维护人制度与移植世代	filled	
 42	2	2.3	2.3.1	Tier I 名单中的 ARM 与 MIPS	skeleton	
 42	2	2.3	2.3.2	evbarm 与 evbmips 的支持条款	skeleton	
 42	2	2.3	2.3.3	现代平台世代的 port 导入	skeleton	
