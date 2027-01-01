@@ -1,1 +1,9 @@
 subsection_id	kind	ref_id	claim_id	source_type	tier	block_type	batch	status	note
+V45.10.3.1	corpus_gap	13153	CL-RM-510338	official_doc	primary	D2	w2g1-b228	supplemented	pkg_add(1) 3.5：pkg_add 装以 pkg_create 生成的包
+V45.10.3.1	corpus_gap	13153	CL-RM-510339	official_doc	primary	D2	w2g1-b228	supplemented	pkg_add(1) 3.5：系统发行集不是包
+V45.10.3.2	corpus_gap	13153	CL-RM-510340	official_doc	primary	D2	w2g1-b228	supplemented	pkg_add(1) 3.5：依赖解析三步次序
+V45.10.6.1	corpus_gap	13153	CL-RM-510341	official_doc	primary	D2	w2g1-b228	supplemented	pkg_add(1) 3.5：执行包内脚本的警告
+V45.10.4.1	corpus_gap	13154	CL-RM-510342	official_doc	primary	D2	w2g1-b228	supplemented	pkg_add(1) current：默认拒未签名包
+V45.10.2.1	corpus_gap	13154	CL-RM-510343	official_doc	primary	D2	w2g1-b228	supplemented	pkg_add(1) current：stems 无版本号包名
+V45.10.2.2	corpus_gap	13154	CL-RM-510344	official_doc	primary	D2	w2g1-b228	supplemented	pkg_add(1) current：TRUSTED_PKG_PATH 先于 PKG_PATH
+V45.10.8.2	corpus_gap	13154	CL-RM-510345	official_doc	primary	D2	w2g1-b228	supplemented	pkg_add(1) current：两变量皆未定义时 installpath 为默认
