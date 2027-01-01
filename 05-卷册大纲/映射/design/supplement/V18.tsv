@@ -223,3 +223,28 @@ V18.6.1.6	corpus_gap	348823	CL-RM-509081	mailing_list	primary	B	supp-V18-w2g4-b1
 V18.6.1.6	corpus_gap	349939	CL-RM-509082	mailing_list	primary	B	supp-V18-w2g4-b134	supplemented	V18.6.1.6：提名征集帖称选举于 11 月 13 日下午 5:30 在会议中心举行，与议程帖所增列的议程项时点一致，两事同在一份日程之（ksummit-discuss 349939）
 V18.6.1.6	corpus_gap	350031	CL-RM-509083	mailing_list	primary	B	supp-V18-w2g4-b134	supplemented	V18.6.1.6：议程帖把 11 月 13 日 5:30pm TAB elections 增列为议程项，与提名征集帖所载选举时点互核一致，（ksummit-discuss 350031）
 V18.6.1.6	corpus_gap	350089	CL-RM-509084	mailing_list	primary	B	supp-V18-w2g4-b134	supplemented	V18.6.1.6：结果帖称 TAB 选举已完成，共投 95 张选票，结果于 11 月 14 日公布，选举公告链自此收束，新一届成员名单随后（ksummit-discuss 350089）
+V18.6.2.1	corpus_gap	350176	CL-RM-509249	mailing_list	primary	B	supp-V18-w2g4-b135	supplemented	V18.6.2.1：筹备启动帖称 2019 年维护者峰会与内核峰会在葡萄牙里斯本 Corinthia 酒店举行，日期为 9 月 9—12 日（ksummit-discuss 350176）
+V18.6.2.1	corpus_gap	350177	CL-RM-509250	mailing_list	primary	B	supp-V18-w2g4-b135	supplemented	V18.6.2.1：Ted Ts'o 发帖称第一轮维护者峰会邀请已发出，30 个名额中发出 15 个，名单出自 Linus 依 git 统计（ksummit-discuss 350177）
+V18.6.2.1	corpus_gap	350188	CL-RM-509251	mailing_list	primary	B	supp-V18-w2g4-b135	supplemented	V18.6.2.1：Shuah Khan 向维护者峰会提交议题提案，提议探讨社区的沟通风格，以了解成员之间的沟通是否有效，并拟邀蒙特利尔理工（ksummit-discuss 350188）
+V18.6.2.1	corpus_gap	350189	CL-RM-509252	mailing_list	primary	B	supp-V18-w2g4-b135	supplemented	V18.6.2.1：Shuah Khan 的议题提案称截至发帖时 Syzbot 缺陷已修 1276 个、审核中 86 个、待修 62 个，仍（ksummit-discuss 350189）
+V18.6.2.1	corpus_gap	350178	CL-RM-509253	mailing_list	primary	B	supp-V18-w2g4-b135	supplemented	V18.6.2.1：议题提案介绍内核 SMB 服务器 CIFSD 的架构与主要设计目标，包括各组件、职责与通信协议，并称该项目仍在早期阶段、（ksummit-discuss 350178）
+V18.6.2.2	corpus_gap	350105	CL-RM-509254	mailing_list	primary	B	supp-V18-w2g4-b135	supplemented	V18.6.2.2：Dan Williams 的 RFC 系列帖称，Subsystem Profile 是维护者可提供的文档，用以设定贡献者（ksummit-discuss 350105）
+V18.6.2.2	corpus_gap	350106	CL-RM-509255	mailing_list	primary	B	supp-V18-w2g4-b135	supplemented	V18.6.2.2：RFC 第 1 帖称 P: 标签将用于指示 MAINTAINERS 条目对应的 Subsystem Profile 位置（ksummit-discuss 350106）
+V18.6.2.2	corpus_gap	350107	CL-RM-509256	mailing_list	primary	B	supp-V18-w2g4-b135	supplemented	V18.6.2.2：RFC 第 2 帖称档案以简短回答覆盖贡献者常问、或维护者考虑成文化的政策问题，并列出政策清单（ksummit-discuss 350107）
+V18.6.2.2	corpus_gap	350108	CL-RM-509257	mailing_list	primary	B	supp-V18-w2g4-b135	supplemented	V18.6.2.2：RFC 第 3 帖记录 libnvdimm 子系统的基本政策，并提供第一份 Subsystem Profile 范例，供（ksummit-discuss 350108）
+V18.6.2.2	corpus_gap	350113	CL-RM-509258	mailing_list	primary	B	supp-V18-w2g4-b135	supplemented	V18.6.2.2：Mauro Carvalho Chehab 回帖称按 LPC 的讨论，请在该系列最终版加一帖，让 get_maintai（ksummit-discuss 350113）
+V18.6.2.3	corpus_gap	350176	CL-RM-509259	mailing_list	primary	B	supp-V18-w2g4-b135	supplemented	V18.6.2.3：筹备启动帖称内核峰会作为与 Linux Plumbers Conference 其他 track 并行的 track 组（ksummit-discuss 350176）
+V18.6.2.3	corpus_gap	350105	CL-RM-509260	mailing_list	primary	B	supp-V18-w2g4-b135	supplemented	V18.6.2.3：RFC 0/3 帖称 Subsystem Profile 与维护者手册的目的，是为新老维护者提供案头参考，并称该文档不设（ksummit-discuss 350105）
+V18.6.2.3	corpus_gap	350177	CL-RM-509261	mailing_list	primary	B	supp-V18-w2g4-b135	supplemented	V18.6.2.3：帖称第二轮邀请将出自提名与建议生成的名单，办法见维护者峰会与内核峰会 track 的 CFP，5 月 31 日前提交且被（ksummit-discuss 350177）
+V18.6.2.3	corpus_gap	350111	CL-RM-509262	mailing_list	primary	B	supp-V18-w2g4-b135	supplemented	V18.6.2.3：Mauro Carvalho Chehab 回帖称待自己尝试为媒体子系统撰写档案时再做更细的评审，并指出媒体子系统的 s（ksummit-discuss 350111）
+V18.6.2.3	corpus_gap	350117	CL-RM-509263	mailing_list	primary	B	supp-V18-w2g4-b135	supplemented	V18.6.2.3：Jani Nikula 回帖称所需文档都同意要，但主张按读者对象分开：贡献者文档与维护者文档分立，Documentati（ksummit-discuss 350117）
+V18.6.2.4	corpus_gap	350107	CL-RM-509264	mailing_list	primary	B	supp-V18-w2g4-b135	supplemented	V18.6.2.4：RFC 第 2 帖列出档案的维护政策清单，自 Overview、Core、Leaf、Patches or Pull re（ksummit-discuss 350107）
+V18.6.2.4	corpus_gap	350110	CL-RM-509265	mailing_list	primary	B	supp-V18-w2g4-b135	supplemented	V18.6.2.4：Julia Lawall 回帖提议把补丁主题行写法列入判据：如何从受影响文件的名字变换出合适的主题行（ksummit-discuss 350110）
+V18.6.2.4	corpus_gap	350114	CL-RM-509266	mailing_list	primary	B	supp-V18-w2g4-b135	supplemented	V18.6.2.4：Geert Uytterhoeven 回帖指出原文的 except 应为 accept，并订正另一处措辞，属对档案判据表（ksummit-discuss 350114）
+V18.6.2.4	corpus_gap	350125	CL-RM-509267	mailing_list	primary	B	supp-V18-w2g4-b135	supplemented	V18.6.2.4：Tim Bird 回帖称档案中有些信息是维护者与贡献者之间的约定，双方都应被提醒，主张放在同一份文档中以免两处维护、失于（ksummit-discuss 350125）
+V18.6.2.4	corpus_gap	350111	CL-RM-509268	mailing_list	primary	B	supp-V18-w2g4-b135	supplemented	V18.6.2.4：Mauro Carvalho Chehab 回帖称有些子系统有 co-maintainer，各共同维护者对子系统同等负责（ksummit-discuss 350111）
+V18.6.2.5	corpus_gap	350109	CL-RM-509269	mailing_list	primary	B	supp-V18-w2g4-b135	supplemented	V18.6.2.5：Mauro Carvalho Chehab 回帖称已有 W: 字段指向维护该子系统的公司，P: 标签的信息属重复、可删，（ksummit-discuss 350109）
+V18.6.2.5	corpus_gap	350115	CL-RM-509270	mailing_list	primary	B	supp-V18-w2g4-b135	supplemented	V18.6.2.5：Geert Uytterhoeven 回帖回应主题行一问：自动化可能很难，他常用 git log --oneline 的（ksummit-discuss 350115）
+V18.6.2.5	corpus_gap	350116	CL-RM-509271	mailing_list	primary	B	supp-V18-w2g4-b135	supplemented	V18.6.2.5：Geert Uytterhoeven 回帖问范例中的维护者是否要加电子邮箱，并指出只有第一位列在 MAINTAINERS（ksummit-discuss 350116）
+V18.6.2.5	corpus_gap	350122	CL-RM-509272	mailing_list	primary	B	supp-V18-w2g4-b135	supplemented	V18.6.2.5：Mauro Carvalho Chehab 的回复给出媒体子系统的 style-cleanup 政策：独立的风格清理受欢（ksummit-discuss 350122）
+V18.6.2.5	corpus_gap	350126	CL-RM-509273	mailing_list	primary	B	supp-V18-w2g4-b135	supplemented	V18.6.2.5：Mauro Carvalho Chehab 回帖回应评审者称谓一问，建议把 Trusted Reviewers 改称 m（ksummit-discuss 350126）
