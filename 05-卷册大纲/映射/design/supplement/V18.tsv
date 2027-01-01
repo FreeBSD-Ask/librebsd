@@ -248,3 +248,28 @@ V18.6.2.5	corpus_gap	350115	CL-RM-509270	mailing_list	primary	B	supp-V18-w2g4-b1
 V18.6.2.5	corpus_gap	350116	CL-RM-509271	mailing_list	primary	B	supp-V18-w2g4-b135	supplemented	V18.6.2.5：Geert Uytterhoeven 回帖问范例中的维护者是否要加电子邮箱，并指出只有第一位列在 MAINTAINERS（ksummit-discuss 350116）
 V18.6.2.5	corpus_gap	350122	CL-RM-509272	mailing_list	primary	B	supp-V18-w2g4-b135	supplemented	V18.6.2.5：Mauro Carvalho Chehab 的回复给出媒体子系统的 style-cleanup 政策：独立的风格清理受欢（ksummit-discuss 350122）
 V18.6.2.5	corpus_gap	350126	CL-RM-509273	mailing_list	primary	B	supp-V18-w2g4-b135	supplemented	V18.6.2.5：Mauro Carvalho Chehab 回帖回应评审者称谓一问，建议把 Trusted Reviewers 改称 m（ksummit-discuss 350126）
+V18.6.3.2	corpus_gap	350189	CL-RM-509871	mailing_list	primary	B	supp-V18-w2g4-b136	supplemented	V18.6.3.2：Shuah Khan 的维护者峰会提案提议讨论持续跟进 Syzbot 缺陷的办法，帖称已修 1276、审核中 86、待修（ksummit-discuss 350189）
+V18.6.3.2	corpus_gap	350194	CL-RM-509872	mailing_list	primary	B	supp-V18-w2g4-b136	supplemented	V18.6.3.2：Laura Abbott 回帖称对该议题感兴趣，且不只 Syzbot，还包括 Fedora 缺陷与 kernel.org（ksummit-discuss 350194）
+V18.6.3.2	corpus_gap	350202	CL-RM-509873	mailing_list	primary	B	supp-V18-w2g4-b136	supplemented	V18.6.3.2：Kees Cook 回帖称许多缺陷讨论了很久、多数人同意该做什么，但最终没有落地，并称看板缺乏客观的优先级判断，严重性与（ksummit-discuss 350202）
+V18.6.3.2	corpus_gap	350207	CL-RM-509874	mailing_list	primary	B	supp-V18-w2g4-b136	supplemented	V18.6.3.2：Sasha Levin 回帖提议标准化缺陷报告机器人：设 bugs@kernel.org 邮件列表，各机器人以统一格式报（ksummit-discuss 350207）
+V18.6.3.2	corpus_gap	350224	CL-RM-509875	mailing_list	primary	B	supp-V18-w2g4-b136	supplemented	V18.6.3.2：Linus Torvalds 回帖称不赞成只用邮件列表处理缺陷，但缺陷处理根本需要两项功能：缺陷报告的自动老化，以及定向（ksummit-discuss 350224）
+V18.6.3.3	corpus_gap	350176	CL-RM-509876	mailing_list	primary	B	supp-V18-w2g4-b136	supplemented	V18.6.3.3：筹备启动帖称维护者峰会为邀请制半日活动，主要聚焦 Linux 内核开发的流程议题，限 30 名受邀者及少量赞助与会者，规（ksummit-discuss 350176）
+V18.6.3.3	corpus_gap	350188	CL-RM-509877	mailing_list	primary	B	supp-V18-w2g4-b136	supplemented	V18.6.3.3：Shuah Khan 以 [MAINTAINERS SUMMIT] 前缀提交议题提案，提议探讨社区的沟通风格与沟通有效性（ksummit-discuss 350188）
+V18.6.3.3	corpus_gap	350178	CL-RM-509878	mailing_list	primary	B	supp-V18-w2g4-b136	supplemented	V18.6.3.3：一封 [TECH TOPIC] 提案介绍内核 SMB 服务器 CIFSD 的架构与主要设计目标，包括各组件、职责与通信协（ksummit-discuss 350178）
+V18.6.3.3	corpus_gap	350203	CL-RM-509879	mailing_list	primary	B	supp-V18-w2g4-b136	supplemented	V18.6.3.3：Shuah Khan 提交 [MAINTAINERS SUMMIT] 提案（Squashing bugs!），提议讨论控（ksummit-discuss 350203）
+V18.6.3.3	corpus_gap	350177	CL-RM-509880	mailing_list	primary	B	supp-V18-w2g4-b136	supplemented	V18.6.3.3：邀请帖称第二轮邀请将出自提名与建议生成的名单，办法见维护者峰会与内核峰会 track 的 CFP，5 月 31 日前提交（ksummit-discuss 350177）
+V18.6.3.4	corpus_gap	350176	CL-RM-509881	mailing_list	primary	B	supp-V18-w2g4-b136	supplemented	V18.6.3.4：筹备启动帖规定维护者峰会议题建议须发至 ksummit-discuss 列表，主题前缀为 [MAINTAINERS SU（ksummit-discuss 350176）
+V18.6.3.4	corpus_gap	350177	CL-RM-509882	mailing_list	primary	B	supp-V18-w2g4-b136	supplemented	V18.6.3.4：邀请帖称第一轮维护者峰会邀请已发出，30 个名额中发出 15 个，名单出自 Linus 依 git 统计生成的名单，第二（ksummit-discuss 350177）
+V18.6.3.4	corpus_gap	350188	CL-RM-509883	mailing_list	primary	B	supp-V18-w2g4-b136	supplemented	V18.6.3.4：Shuah Khan 提案称希望通过调查了解社区是否在谈代码时也在用代码的方式说话，若能得到洞见，或许能更高效，并拟邀 （ksummit-discuss 350188）
+V18.6.3.4	corpus_gap	350194	CL-RM-509884	mailing_list	primary	B	supp-V18-w2g4-b136	supplemented	V18.6.3.4：Laura Abbott 回帖称 Fedora 的缺陷持续流入，三名官方维护者尽力审查，但有时仍会漏掉，kernel.o（ksummit-discuss 350194）
+V18.6.3.4	corpus_gap	350207	CL-RM-509885	mailing_list	primary	B	supp-V18-w2g4-b136	supplemented	V18.6.3.4：Sasha Levin 回帖称希望得到一个可以真正试行一年的具体方案，不必完美，只要能试验并在此基础上改进，并称此事已被（ksummit-discuss 350207）
+V18.6.3.5	corpus_gap	350198	CL-RM-509886	mailing_list	primary	B	supp-V18-w2g4-b136	supplemented	V18.6.3.5：Shuah Khan 回帖称希望把全部缺陷都纳入讨论，Syzbot 只是她发起讨论的起点，议题的边界由此从 Syzbot（ksummit-discuss 350198）
+V18.6.3.5	corpus_gap	350213	CL-RM-509887	mailing_list	primary	B	supp-V18-w2g4-b136	supplemented	V18.6.3.5：Leon Romanovsky 回帖称单一位置查看、报告与管理全部缺陷（可按子系统或全内核）并设置优先级即可，并建议至少（ksummit-discuss 350213）
+V18.6.3.5	corpus_gap	350215	CL-RM-509888	mailing_list	primary	B	supp-V18-w2g4-b136	supplemented	V18.6.3.5：Jan Kara 回帖称内存管理子系统中非特权用户可触发的内核 oops 会比某个老旧驱动中由 init 命名空间 ro（ksummit-discuss 350215）
+V18.6.3.5	corpus_gap	350220	CL-RM-509889	mailing_list	primary	B	supp-V18-w2g4-b136	supplemented	V18.6.3.5：Konstantin Ryabitsev 回帖建议用 git-bug 之类的项目代替邮件列表管理自动生成的缺陷报告，理由（ksummit-discuss 350220）
+V18.6.3.5	corpus_gap	350224	CL-RM-509890	mailing_list	primary	B	supp-V18-w2g4-b136	supplemented	V18.6.3.5：Linus Torvalds 回帖称 syzbot 的通知曾经过于笨重而无用，如今已从不可读的数据变成相当有信息量，人们（ksummit-discuss 350224）
+V18.6.3.6	corpus_gap	350189	CL-RM-509891	mailing_list	primary	B	supp-V18-w2g4-b136	supplemented	V18.6.3.6：Shuah Khan 提案帖给出 Syzbot 缺陷的统计数字：已修 1276 个、审核中 86 个、待修 62 个、未（ksummit-discuss 350189）
+V18.6.3.6	corpus_gap	350202	CL-RM-509892	mailing_list	primary	B	supp-V18-w2g4-b136	supplemented	V18.6.3.6：Kees Cook 回帖称缺陷看板缺乏客观的优先级判断：出现频率并不反映严重性与可达性，严重性如栈破坏、释放后使用远比崩（ksummit-discuss 350202）
+V18.6.3.6	corpus_gap	350215	CL-RM-509893	mailing_list	primary	B	supp-V18-w2g4-b136	supplemented	V18.6.3.6：Jan Kara 回帖称公司内核开发者并非只关注新东西，发行版有做缺陷修复的人，但注意力自然集中在客户更可能遇到的缺陷上（ksummit-discuss 350215）
+V18.6.3.6	corpus_gap	350224	CL-RM-509894	mailing_list	primary	B	supp-V18-w2g4-b136	supplemented	V18.6.3.6：Linus Torvalds 回帖称 syzbot 在自动老化方面做得不好，任何让缺陷开放 300 天以上的系统都有问题（ksummit-discuss 350224）
+V18.6.3.6	corpus_gap	350228	CL-RM-509895	mailing_list	primary	B	supp-V18-w2g4-b136	supplemented	V18.6.3.6：Linus Torvalds 回帖称旧的、在现代内核上不再复现的 syzbot 缺陷应直接关闭，无需任何人浪费时间，这类（ksummit-discuss 350228）
