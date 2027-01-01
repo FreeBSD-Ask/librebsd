@@ -294,3 +294,7 @@ V53.3.7.5	corpus_gap	11015	CL-RM-509016	web_archive	primary	D1	w2g3-b122	supplem
 V53.3.7.5	corpus_gap	11015	CL-RM-509017	web_archive	primary	D1	w2g3-b122	supplemented	DOC_MINE ref11015#12（安全正确代码与合理默认）
 V53.3.7.1	corpus_gap	12563	CL-RM-508065	official_doc	primary	D1	w2g3-b123	supplemented	DOC_MINE ref12563#0（目标四项并列）
 V53.3.7.1	corpus_gap	12724	CL-RM-506806	official_doc	primary	D1	w2g3-b123	supplemented	DOC_MINE ref12724#0（跟进并实现标准）
+V53.3.7.3	corpus_gap	4	CL-RM-509796	academic_work	primary	D1	w2g3-b124	supplemented	DOC_MINE ref4#821（MIT 正确性条文）
+V53.3.7.3	corpus_gap	4	CL-RM-509797	academic_work	primary	D1	w2g3-b124	supplemented	DOC_MINE ref4#821（须把下列特性都做对）
+V53.3.7.4	corpus_gap	4	CL-RM-509798	academic_work	primary	D1	w2g3-b124	supplemented	DOC_MINE ref4#823（worse-is-better 正确性条文）
+V53.3.7.4	corpus_gap	4	CL-RM-509799	academic_work	primary	D1	w2g3-b124	supplemented	DOC_MINE ref4#823（简洁为设计中最重要）
