@@ -323,3 +323,28 @@ V18.6.5.4	corpus_gap	4637	CL-RM-510416	mailing_list	primary	B	supp-V18-w2g4-b140
 V18.6.5.4	corpus_gap	3499	CL-RM-510417	mailing_list	primary	B	supp-V18-w2g4-b140	supplemented	V18.6.5.4：2022 年 9 月 29 日 Konstantin Ryabitsev 回帖称，LF IT 正有人把 bugzilla（ksummit 3499）
 V18.6.5.4	corpus_gap	2639	CL-RM-510418	mailing_list	primary	B	supp-V18-w2g4-b140	supplemented	V18.6.5.4：同日 Konstantin Ryabitsev 回帖称，隐藏或删除 bugzilla.kernel.org 的垃圾每天花（ksummit 2639）
 V18.6.5.4	corpus_gap	10116	CL-RM-510419	mailing_list	primary	B	supp-V18-w2g4-b140	supplemented	V18.6.5.4：2022 年 10 月 3 日 Steven Rostedt 在帖链中称，其邮件文件夹存最近 10 周共 78,109 （ksummit 10116）
+V18.6.5.5	corpus_gap	10063	CL-RM-510453	mailing_list	primary	B	supp-V18-w2g4-b141	supplemented	V18.6.5.5：2022 年 6 月 23 日 Mauro Carvalho Chehab 回帖称，现有 Python 扩展每次均调用 （ksummit 10063）
+V18.6.5.5	corpus_gap	9342	CL-RM-510454	mailing_list	primary	B	supp-V18-w2g4-b141	supplemented	V18.6.5.5：2022 年 6 月 25 日 Mauro Carvalho Chehab 回帖称，把 700 million 次线性查（ksummit 9342）
+V18.6.5.5	corpus_gap	4538	CL-RM-510455	mailing_list	primary	B	supp-V18-w2g4-b141	supplemented	V18.6.5.5：2022 年 6 月 25 日 Jonathan Corbet 回帖限定，20% 提速来自部分列表查找的原型改动，符号查（ksummit 4538）
+V18.6.5.5	corpus_gap	6955	CL-RM-510456	mailing_list	primary	B	supp-V18-w2g4-b141	supplemented	V18.6.5.5：2022 年 6 月 27 日 Liam Howlett 回帖引 Mauro 实测：i5-10210U 笔记本上三项检查（ksummit 6955）
+V18.6.5.5	corpus_gap	9663	CL-RM-510457	mailing_list	primary	B	supp-V18-w2g4-b141	supplemented	V18.6.5.5：2022 年 7 月 2 日 Stephen Rothwell 更正 Debian Bullseye 的版本号：pyth（ksummit 9663）
+V18.6.5.6	corpus_gap	6279	CL-RM-510458	mailing_list	primary	B	supp-V18-w2g4-b141	supplemented	V18.6.5.6：Jonathan Corbet 公告 2022 年 Linux 基金会 TAB 选举于 9 月 12 日至 14 日在 （ksummit 6279）
+V18.6.5.6	corpus_gap	7076	CL-RM-510459	mailing_list	primary	B	supp-V18-w2g4-b141	supplemented	V18.6.5.6：Chris Mason 回帖致谢选举主持者与 Laura Abbott 的线上化工作，称线上流程运转良好，不再需要随身携（ksummit 7076）
+V18.6.5.6	corpus_gap	9980	CL-RM-510460	mailing_list	primary	B	supp-V18-w2g4-b141	supplemented	V18.6.5.6：Vlastimil Babka 回帖称会议期间错过 CIVS 关键邮件、未能激活投票，建议把投票移到 LPC 前一周（ksummit 9980）
+V18.6.5.6	corpus_gap	9287	CL-RM-510461	mailing_list	primary	B	supp-V18-w2g4-b141	supplemented	V18.6.5.6：Jonathan Corbet 回帖称现行章程把投票与内核峰会挂钩，线上化后解释为在 LPC 期间举行，并称改期需修改章（ksummit 9287）
+V18.6.5.6	corpus_gap	4916	CL-RM-510462	mailing_list	primary	B	supp-V18-w2g4-b141	supplemented	V18.6.5.6：Tim Bird 回帖赞同把投票与活动解耦，称现场投票曾使在场候选人占优，并建议提名截止相对投票提前（ksummit 4916）
+V18.6.6.1	corpus_gap	1198	CL-RM-510463	mailing_list	primary	B	supp-V18-w2g4-b141	supplemented	V18.6.6.1：Kent Overstreet 称借用检查器的设计根源是 Rice 定理，并主张只给 C 添加安全特性而不重写代码的路线（ksummit 1198）
+V18.6.6.1	corpus_gap	2069	CL-RM-510464	mailing_list	primary	B	supp-V18-w2g4-b141	supplemented	V18.6.6.1：Ventura Jack 追问 Rust 的运行时检查（如 panic 处）如何与 Rice 定理相容，并提到 rust（ksummit 2069）
+V18.6.6.1	corpus_gap	8486	CL-RM-510465	mailing_list	primary	B	supp-V18-w2g4-b141	supplemented	V18.6.6.1：Kent Overstreet 回应称 Rust 无法完成全部定理证明，编译器证明不了的部分需运行时检查，安全代码消除未（ksummit 8486）
+V18.6.6.1	corpus_gap	2033	CL-RM-510466	mailing_list	primary	B	supp-V18-w2g4-b141	supplemented	V18.6.6.1：Linus Torvalds 称别名模型问题中有些事不可判定，理论与实践皆然，并批评认为别名问题必有可行模型的想法（ksummit 2033）
+V18.6.6.1	corpus_gap	4192	CL-RM-510467	mailing_list	primary	B	supp-V18-w2g4-b141	supplemented	V18.6.6.1：Ventura Jack 称 unsafe Rust 的别名规则比 C 严格得多，不适应 C 别名规则者最好避开 uns（ksummit 4192）
+V18.6.6.2	corpus_gap	1459	CL-RM-510468	mailing_list	primary	B	supp-V18-w2g4-b141	supplemented	V18.6.6.2：Alexey Dobriyan 称 C 的类型系统薄弱迫使开发者使用更弱的预处理器语言，主张应使用能力更强的语言（ksummit 1459）
+V18.6.6.2	corpus_gap	5702	CL-RM-510469	mailing_list	primary	B	supp-V18-w2g4-b141	supplemented	V18.6.6.2：Bart Van Assche 引述 Kent Overstreet 的银弹与正确路径之说，并列出 DMA 配置、权限提（ksummit 5702）
+V18.6.6.2	corpus_gap	7657	CL-RM-510470	mailing_list	primary	B	supp-V18-w2g4-b141	supplemented	V18.6.6.2：Martin Uecker 称 C 也可以有泛型类型，给出 Option<T> 与带边界检查的向量两个例子，反驳 C 无（ksummit 7657）
+V18.6.6.2	corpus_gap	1512	CL-RM-510471	mailing_list	primary	B	supp-V18-w2g4-b141	supplemented	V18.6.6.2：Linus Torvalds 反驳以类型与语法抽象描述内存模型，称语义应以行为而非语法和类型定义（ksummit 1512）
+V18.6.6.2	corpus_gap	2289	CL-RM-510472	mailing_list	primary	B	supp-V18-w2g4-b141	supplemented	V18.6.6.2：Martin Uecker 称 C 与 Rust 在未定义行为问题上处境相同，差别只在 Rust 让开发者更难意外触发 （ksummit 2289）
+V18.6.6.3	corpus_gap	1138	CL-RM-510473	mailing_list	primary	B	supp-V18-w2g4-b141	supplemented	V18.6.6.3：Theodore Ts'o 发出 2025 年维护者峰会征文公告，称峰会 12 月 10 日在东京举行、仅限受邀、限 3（ksummit 1138）
+V18.6.6.3	corpus_gap	4737	CL-RM-510474	mailing_list	primary	B	supp-V18-w2g4-b141	supplemented	V18.6.6.3：Jiri Kosina 提议以 [MAINTAINERS SUMMIT] 征文讨论 AI 辅助代码的补丁标注，主张注明 （ksummit 4737）
+V18.6.6.3	corpus_gap	8292	CL-RM-510475	mailing_list	primary	B	supp-V18-w2g4-b141	supplemented	V18.6.6.3：Lorenzo Stoakes 提议在维护者峰会讨论 AI 与 LLM 在核开发流程中的规则及 opt-in 或 opt（ksummit 8292）
+V18.6.6.3	corpus_gap	1160	CL-RM-510476	mailing_list	primary	B	supp-V18-w2g4-b141	supplemented	V18.6.6.3：Jiri Kosina 称 -stable 合入邮件过多，提议讨论改为 opt-in 或 opt-out 以便个人与子系（ksummit 1160）
+V18.6.6.3	corpus_gap	9151	CL-RM-510477	mailing_list	primary	B	supp-V18-w2g4-b141	supplemented	V18.6.6.3：Jonathan Corbet 以 [TECH TOPIC] 投稿讨论内核文档的进展与未来方向（ksummit 9151）
