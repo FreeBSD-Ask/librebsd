@@ -11,7 +11,7 @@ V09	120	120	94	TR-SUBMITTED	8	1	—	待 ykla 验收（120 题）	—	定稿 120�
 V10	280	280	0	TR-SUBMITTED	6	1	—	待 ykla 验收（280 题）	—	定稿 280（filled 279／closed 1）／skeleton 0
 V11	204	204	0	TR-SUBMITTED	4	1	—	待 ykla 验收（204 题）	—	定稿 204（filled 204／closed 0）／skeleton 0
 V12	234	234	0	TR-SUBMITTED	5	1	—	待 ykla 验收（234 题）	—	定稿 234（filled 234／closed 0）／skeleton 0
-V13	240	258	0	TR-SUBMITTED	5	1	—	待 ykla 验收（240 题）	—	定稿 240（filled 240／closed 0）／skeleton 18
+V13	258	258	2	TR-DRAFTING	5	0	—	V13 补遗 18（c4 4.9／4.10／4.11）＋回炉 10（c3 3.3.3；c4 4.6／4.8）；5 槽在途（2027-01-02）	—	定稿 258（filled 258／closed 0）／skeleton 0；2027-01-02 正序开线：filled_scope 240→258 订正；补遗 18＋回炉 10；todo V13-c3-b002 1／V13-c4-b003 27；协议 _tmp_008_21_v13_agent_protocol.md
 V14	306	306	0	TR-SUBMITTED	6	1	—	待 ykla 验收（306 题；自动模板拟题待人工精修）	—	定稿 306（filled 306／closed 0）／skeleton 0；整卷由自动模板生成，需回炉精修
 V15	114	114	106	TR-SUBMITTED	4	1	—	待 ykla 验收（114 题；自动模板拟题待人工精修）	—	定稿 114（filled 114／closed 0）／skeleton 0；整卷自动模板生成，需回炉精修
 V16	240	240	0	TR-SUBMITTED	6	1	—	待 ykla 验收（240 题；自动模板拟题待人工精修）	—	定稿 240（filled 240／closed 0）／skeleton 0；整卷自动模板生成，需回炉精修
@@ -72,5 +72,5 @@ V70	57	171	55	TR-SUBMITTED	5	1	—	待 ykla 验收（57 题）	—	定稿 57（f
 V71	152	225	0	TR-SUBMITTED	5	1	—	待 ykla 验收（152 题）	—	定稿 152（filled 152／closed 0）／skeleton 73
 V72	67	262	47	TR-SUBMITTED	6	1	—	待 ykla 验收（67 题：c1—c6）	—	定稿 67（filled 67／closed 0）／skeleton 195
 V73	196	196	0	TR-SUBMITTED	8	1	—	待 ykla 验收（196 题）	—	定稿 196（filled 196／closed 0）／skeleton 0；2026-12-31 实测订正（原记 161）；c4 补遗 11 题（b006）＋c5 补遗 12 题（b007）合并，全卷 196／196
-V74	183	183	15	TR-DRAFTING	11	0	—	回炉余 38 行（b008：c3 38；子代理在途）	—	定稿 183（filled 183／closed 0）／skeleton 0；2026-12-31 实测订正（原记 91）；c5 补遗 20 题合并（b007），全卷 183／183；回炉已并 c2 18／c4 10／c5 14／c6 8／c1 28，余 c3 38（2027-01-01）
-V75	401	579	0	TR-DRAFTING	25	0	c12、c11、c10、c9（86 题）	回炉余 130 行（b018：c3 52／c7 38／c11 40；子代理在途）	—	定稿 401（filled 401／closed 0）／skeleton 178；2026-12-31 实测订正（原记 351）；补遗 50 题（b013—b017）＋回炉 165 行（b018：c4 18／c5 16／c6 23／c8 23／c9 6／c10 13／c12 23／c2 37／c1 35）已并；回炉余 130 行（2027-01-01）
+V74	183	183	15	TR-SUBMITTED	11	1	—	待 ykla 验收（183 题）	—	定稿 183（filled 183／closed 0）／skeleton 0；2026-12-31 实测订正（原记 91）；c5 补遗 20 题合并（b007），全卷 183／183；回炉 b008 全并（c1 28／c2 18／c3 38／c4 10／c5 14／c6 8），gate=0／flag=0／face=0／C8b=0；疑义 67 条＋转办单 V74（责任组 008-6，2027-01-02）
+V75	401	579	0	TR-DRAFTING	27	0	c12、c11、c10、c9（86 题）	回炉余 40 行（b018：c11 40；子代理在途）	—	定稿 401（filled 401／closed 0）／skeleton 178；2026-12-31 实测订正（原记 351）；补遗 50 题（b013—b017）＋回炉已并（b018：c4 18／c5 16／c6 23／c8 23／c9 6／c10 13／c12 23／c2 37／c1 35／c3 52／c7 38）；回炉余 c11 40 行（2027-01-02）
