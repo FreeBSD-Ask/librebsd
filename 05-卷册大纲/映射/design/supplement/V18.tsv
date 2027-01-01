@@ -273,3 +273,28 @@ V18.6.3.6	corpus_gap	350202	CL-RM-509892	mailing_list	primary	B	supp-V18-w2g4-b1
 V18.6.3.6	corpus_gap	350215	CL-RM-509893	mailing_list	primary	B	supp-V18-w2g4-b136	supplemented	V18.6.3.6：Jan Kara 回帖称公司内核开发者并非只关注新东西，发行版有做缺陷修复的人，但注意力自然集中在客户更可能遇到的缺陷上（ksummit-discuss 350215）
 V18.6.3.6	corpus_gap	350224	CL-RM-509894	mailing_list	primary	B	supp-V18-w2g4-b136	supplemented	V18.6.3.6：Linus Torvalds 回帖称 syzbot 在自动老化方面做得不好，任何让缺陷开放 300 天以上的系统都有问题（ksummit-discuss 350224）
 V18.6.3.6	corpus_gap	350228	CL-RM-509895	mailing_list	primary	B	supp-V18-w2g4-b136	supplemented	V18.6.3.6：Linus Torvalds 回帖称旧的、在现代内核上不再复现的 syzbot 缺陷应直接关闭，无需任何人浪费时间，这类（ksummit-discuss 350228）
+V18.6.4.1	corpus_gap	9362780	CL-RM-510231	mailing_list	primary	B	supp-V18-w2g4-b137	supplemented	V18.6.4.1：James Bottomley 在 tech-board-discuss 发出 OSDL 技术咨询委员会（TAB）提名征（tech-board-discuss 9362780）
+V18.6.4.1	corpus_gap	9362780	CL-RM-510232	mailing_list	primary	B	supp-V18-w2g4-b137	supplemented	V18.6.4.1：同帖称 TAB 有五个席位待选，提名征集由此开启，公告并说明 TAB 自提五名候选人（Matt Mackall、Jame（tech-board-discuss 9362780）
+V18.6.4.1	corpus_gap	9362780	CL-RM-510233	mailing_list	primary	B	supp-V18-w2g4-b137	supplemented	V18.6.4.1：同帖称如有其他候选人，选举将于 7 月 17—19 日的内核峰会上举行；换言之，若无他人参选，五名自提候选人即自动当选，（tech-board-discuss 9362780）
+V18.6.4.1	corpus_gap	9362780	CL-RM-510234	mailing_list	primary	B	supp-V18-w2g4-b137	supplemented	V18.6.4.1：同帖称参选只需向 tech-board-discuss 列表发一封邮件声明参选，并可附一份可选声明，由主持者在内核峰会上（tech-board-discuss 9362780）
+V18.6.4.1	corpus_gap	9362772	CL-RM-510235	mailing_list	primary	B	supp-V18-w2g4-b137	supplemented	V18.6.4.1：Matthew Wilcox 公布选举结果：约 20 人出席 OSDL TAB SIG，投票以举手表决进行，候选人在场；（tech-board-discuss 9362772）
+V18.6.4.2	corpus_gap	9362687	CL-RM-510236	mailing_list	primary	B	supp-V18-w2g4-b137	supplemented	V18.6.4.2：James Bottomley 的选举公告称只有受邀出席内核峰会的人可现场投票；不能出席者可将提名邮件在投票前宣读；公告（tech-board-discuss 9362687）
+V18.6.4.2	corpus_gap	9362948	CL-RM-510237	mailing_list	primary	B	supp-V18-w2g4-b137	supplemented	V18.6.4.2：James Morris 回帖问：赞助方代表与 KS 委员会成员是否有投票权？此问把公告中「受邀出席内核峰会者可投票」一（tech-board-discuss 9362948）
+V18.6.4.2	corpus_gap	9363222	CL-RM-510238	mailing_list	primary	B	supp-V18-w2g4-b137	supplemented	V18.6.4.2：James Bottomley 回帖答 James Morris 之问：到场者皆有投票资格；换言之，投票资格以到场为准，（tech-board-discuss 9363222）
+V18.6.4.2	corpus_gap	9362676	CL-RM-510239	mailing_list	primary	B	supp-V18-w2g4-b137	supplemented	V18.6.4.2：Matt Mackall 回帖引 SPI 的资格条款（任何贡献会员可投票，由会员委员会认定）作为对照，并称该办法繁重：T（tech-board-discuss 9362676）
+V18.6.4.2	corpus_gap	9363068	CL-RM-510240	mailing_list	primary	B	supp-V18-w2g4-b137	supplemented	V18.6.4.2：James Morris 回帖称：以解决任人唯亲为目标，却只让被委员会选中或付费的人投票，候选人只代表自己，绝大多数社区（tech-board-discuss 9363068）
+V18.6.4.3	corpus_gap	350961	CL-RM-510241	mailing_list	primary	B	supp-V18-w2g4-b137	supplemented	V18.6.4.3：Dan Williams 发出 CodingStyle: Inclusive Terminology 补丁首版，称近期事（ksummit-discuss 350961）
+V18.6.4.3	corpus_gap	351049	CL-RM-510242	mailing_list	primary	B	supp-V18-w2g4-b137	supplemented	V18.6.4.3：Dan Williams 发出 Inclusive Terminology 补丁第二版，称更新风格指南以推荐 maste（ksummit-discuss 351049）
+V18.6.4.3	corpus_gap	351049	CL-RM-510243	mailing_list	primary	B	supp-V18-w2g4-b137	supplemented	V18.6.4.3：第二版变更说明称删去 inclusive-terminology.rst：论点在 lore 存档中可查，未来辩论可回查，（ksummit-discuss 351049）
+V18.6.4.3	corpus_gap	351063	CL-RM-510244	mailing_list	primary	B	supp-V18-w2g4-b137	supplemented	V18.6.4.3：Dan Williams 发出 Inclusive Terminology 补丁第三版，变更说明称重新格式化替代词列表、（ksummit-discuss 351063）
+V18.6.4.3	corpus_gap	351050	CL-RM-510245	mailing_list	primary	B	supp-V18-w2g4-b137	supplemented	V18.6.4.3：Dan Williams 回帖订正第二版中 Chris Mason 的署名地址笔误（复制粘贴所致，应为 .com），并逐（ksummit-discuss 351050）
+V18.6.4.4	corpus_gap	350961	CL-RM-510246	mailing_list	primary	B	supp-V18-w2g4-b137	supplemented	V18.6.4.4：补丁首版给出替代词：slave 的替代为 secondary、subordinate、replica、responder（ksummit-discuss 350961）
+V18.6.4.4	corpus_gap	351049	CL-RM-510247	mailing_list	primary	B	supp-V18-w2g4-b137	supplemented	V18.6.4.4：补丁第二版把 master/slave 与 blacklist/whitelist 的替代词成对列出：main/{sec（ksummit-discuss 351049）
+V18.6.4.4	corpus_gap	351049	CL-RM-510248	mailing_list	primary	B	supp-V18-w2g4-b137	supplemented	V18.6.4.4：第二版称例外情形是维持用户态 ABI/API，或更新既有（2020 年）硬件或协议规范强制用词的代码；新规范应尽量把规范（ksummit-discuss 351049）
+V18.6.4.4	corpus_gap	351049	CL-RM-510249	mailing_list	primary	B	supp-V18-w2g4-b137	supplemented	V18.6.4.4：第二版变更说明称加入 target 作为替代词（Andy 提议），并说明推荐词据此调整；替代词的增补在版本间逐条留痕，是（ksummit-discuss 351049）
+V18.6.4.4	corpus_gap	351049	CL-RM-510250	mailing_list	primary	B	supp-V18-w2g4-b137	supplemented	V18.6.4.4：第二版变更说明称加入 device 作为替代词（Mark 提议），推荐词据此调整；替代词的增补与修订逐条记录在变更说明中（ksummit-discuss 351049）
+V18.6.4.5	corpus_gap	9362687	CL-RM-510251	mailing_list	primary	B	supp-V18-w2g4-b137	supplemented	V18.6.4.5：2007 年选举公告称提名截止到选举举行的 BOF 为止，并提醒不能出席者尽早提交，因为网络与邮件列表都可能出问题（tech-board-discuss 9362687）
+V18.6.4.5	corpus_gap	9363237	CL-RM-510252	mailing_list	primary	B	supp-V18-w2g4-b137	supplemented	V18.6.4.5：James Bottomley 回帖称，设立选举机制是因为要摆脱 OSDL 过去的任人唯亲（cronyism），现行办法（tech-board-discuss 9363237）
+V18.6.4.5	corpus_gap	9363237	CL-RM-510253	mailing_list	primary	B	supp-V18-w2g4-b137	supplemented	V18.6.4.5：同帖称选举方案已是能找到的最好办法，若有人提出替代建议，欢迎提出；这段话是资格条款成因的当事人说明：选举办法的设计源于对（tech-board-discuss 9363237）
+V18.6.4.5	corpus_gap	9362597	CL-RM-510254	mailing_list	primary	B	supp-V18-w2g4-b137	supplemented	V18.6.4.5：James Bottomley 回帖称希望流程简单透明：选在内核峰会投票，因为多数与会者满足对 Linux 有显著贡献的（tech-board-discuss 9362597）
+V18.6.4.5	corpus_gap	9362753	CL-RM-510255	mailing_list	primary	B	supp-V18-w2g4-b137	supplemented	V18.6.4.5：James Bottomley 回帖称并不宣称现行制度完美，但列表上无人提出更好的方案，正说明问题之难；若有人提出提案请（tech-board-discuss 9362753）
