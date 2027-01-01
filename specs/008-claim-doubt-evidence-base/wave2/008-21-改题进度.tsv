@@ -11,7 +11,7 @@ V09	120	120	94	TR-SUBMITTED	8	1	—	待 ykla 验收（120 题）	—	定稿 120�
 V10	280	280	0	TR-SUBMITTED	6	1	—	待 ykla 验收（280 题）	—	定稿 280（filled 279／closed 1）／skeleton 0
 V11	204	204	0	TR-SUBMITTED	4	1	—	待 ykla 验收（204 题）	—	定稿 204（filled 204／closed 0）／skeleton 0
 V12	234	234	0	TR-SUBMITTED	5	1	—	待 ykla 验收（234 题）	—	定稿 234（filled 234／closed 0）／skeleton 0
-V13	258	258	2	TR-DRAFTING	5	0	—	V13 补遗 18（c4 4.9／4.10／4.11）＋回炉 10（c3 3.3.3；c4 4.6／4.8）；5 槽在途（2027-01-02）	—	定稿 258（filled 258／closed 0）／skeleton 0；2027-01-02 正序开线：filled_scope 240→258 订正；补遗 18＋回炉 10；todo V13-c3-b002 1／V13-c4-b003 27；协议 _tmp_008_21_v13_agent_protocol.md
+V13	258	258	2	TR-SUBMITTED	7	1	—	待 ykla 验收（258 题）	—	定稿 258（filled 258／closed 0）／skeleton 0；2027-01-02 正序开线：filled_scope 240→258 订正；补遗 18（c4 4.9／4.10／4.11）＋回炉 10（c3 3.3.3；c4 4.6／4.8）；2 批（c3 b002 1／c4 b003 27）合并，全卷 258／258，KEEP 11／REPLACE 247，gate=0／flag=0／face=1（柱面 实词）／C8b=0；疑义 28 条＋转办单 V13（责任组 008-8）
 V14	306	306	0	TR-SUBMITTED	6	1	—	待 ykla 验收（306 题；自动模板拟题待人工精修）	—	定稿 306（filled 306／closed 0）／skeleton 0；整卷由自动模板生成，需回炉精修
 V15	114	114	106	TR-SUBMITTED	4	1	—	待 ykla 验收（114 题；自动模板拟题待人工精修）	—	定稿 114（filled 114／closed 0）／skeleton 0；整卷自动模板生成，需回炉精修
 V16	240	240	0	TR-SUBMITTED	6	1	—	待 ykla 验收（240 题；自动模板拟题待人工精修）	—	定稿 240（filled 240／closed 0）／skeleton 0；整卷自动模板生成，需回炉精修
