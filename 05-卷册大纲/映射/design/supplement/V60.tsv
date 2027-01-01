@@ -220,3 +220,18 @@ V60.13.2.5	corpus_gap	13123	CL-RM-510334	official_doc	primary	D2	w2g8-b209	suppl
 V60.13.3.1	corpus_gap	13123	CL-RM-510335	official_doc	primary	D2	w2g8-b209	supplemented	PostgreSQL 历史：1994 加入 SQL 解释器
 V60.13.3.1	corpus_gap	13123	CL-RM-510336	official_doc	primary	D2	w2g8-b209	supplemented	PostgreSQL 历史：1996 改名与版本号 6.0 起
 V60.13.3.1	corpus_gap	13123	CL-RM-510337	official_doc	primary	D2	w2g8-b209	supplemented	PostgreSQL 历史：Postgres95 与 PostgreSQL 重心之变
+V60.3.4.3	corpus_gap	13163	CL-RM-510436	official_doc	primary	D2	w2g8-b220	supplemented	tcsh(1)：后台作业读终端即停与 stty tostop
+V60.3.4.3	corpus_gap	13163	CL-RM-510437	official_doc	primary	D2	w2g8-b220	supplemented	tcsh(1)：^Z 挂起信号
+V60.3.4.3	corpus_gap	13163	CL-RM-510438	official_doc	primary	D2	w2g8-b220	supplemented	tcsh(1)：%1 命名即带到前台
+V60.3.4.4	corpus_gap	13163	CL-RM-510439	official_doc	primary	D2	w2g8-b220	supplemented	tcsh(1)：读行→分词→入历史→解析→执行
+V60.3.4.4	corpus_gap	13163	CL-RM-510440	official_doc	primary	D2	w2g8-b220	supplemented	tcsh(1)：解析后首词查别名
+V60.3.4.4	corpus_gap	13163	CL-RM-510441	official_doc	primary	D2	w2g8-b220	supplemented	tcsh(1)：命令输入即入历史表
+V60.3.4.5	corpus_gap	13163	CL-RM-510442	official_doc	primary	D2	w2g8-b220	supplemented	tcsh(1)：stty new 选项与 tty 驱动
+V60.3.4.5	corpus_gap	13163	CL-RM-510443	official_doc	primary	D2	w2g8-b220	supplemented	tcsh(1)：shell 维护作业表
+V60.3.4.5	corpus_gap	13163	CL-RM-510444	official_doc	primary	D2	w2g8-b220	supplemented	tcsh(1)：shell 学得进程状态变化
+V60.3.5.2	corpus_gap	13163	CL-RM-510445	official_doc	primary	D2	w2g8-b220	supplemented	tcsh(1)：(+)／(u) 标注体例
+V60.3.5.2	corpus_gap	13163	CL-RM-510446	official_doc	primary	D2	w2g8-b220	supplemented	tcsh(1)：手册述 tcsh 为单一实体
+V60.3.5.2	corpus_gap	13163	CL-RM-510447	official_doc	primary	D2	w2g8-b220	supplemented	tcsh(1)：增强历史机制时间戳
+V60.3.5.3	corpus_gap	13163	CL-RM-510448	official_doc	primary	D2	w2g8-b220	supplemented	tcsh(1)：此前未文档化的 # 事件说明符
+V60.3.5.3	corpus_gap	13163	CL-RM-510449	official_doc	primary	D2	w2g8-b220	supplemented	tcsh(1)：# 当前事件与 10 层递归
+V60.3.5.3	corpus_gap	13163	CL-RM-510450	official_doc	primary	D2	w2g8-b220	supplemented	tcsh(1)：(u) 标未文档化特性
