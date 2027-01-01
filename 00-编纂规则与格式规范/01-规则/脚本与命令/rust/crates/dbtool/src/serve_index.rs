@@ -12,6 +12,7 @@
 //! 6. 只读：仅 GET/HEAD，其余 501。
 //! 7. 幂等：端口被占用即静默退出（退出码 0）。
 //! 8. PID 文件与错误日志落在 `%LOCALAPPDATA%\senseindex\`。
+#![expect(clippy::print_stdout, clippy::print_stderr, reason = "CLI 工具正常输出")]
 
 use anyhow::{Context, Result};
 use flate2::Compression;

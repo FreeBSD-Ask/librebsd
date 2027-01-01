@@ -15,6 +15,7 @@
 //! `assets/doc.js`；`assets/theme-preset.js` 恒扫。
 //!
 //! 退出码：0＝零违规；1＝有违规（列明细）或清单件缺失；2＝自身异常。
+#![expect(clippy::print_stdout, reason = "CLI 工具正常输出")]
 
 use anyhow::{Context, Result, bail};
 use regex::Regex;

@@ -10,6 +10,7 @@
 //!
 //! `--diff [rev]` 只判相对 rev（默认 HEAD）的新增行；`--all` 全量只报不判。
 //! 退出码：0 通过；1 有 FAIL；2 依赖或环境错误。
+#![expect(clippy::print_stdout, clippy::print_stderr, reason = "CLI 工具正常输出")]
 
 use anyhow::{Context, Result};
 use regex::Regex;

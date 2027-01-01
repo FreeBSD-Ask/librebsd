@@ -6,6 +6,7 @@
 //! 用法：`dbtool audit-outline-landing [--root <大纲根>] [--map <映射层>] [--json] [--selftest] [--check]`。
 //! 退出码 0＝无 FAIL（可能有 SKIP）；1＝至少一条 FAIL；2＝致命错误（根或派生件缺失）。
 //! `依赖：regex、serde_json、sha2、walkdir（均已在工作区依赖内）；无` unsafe。
+#![expect(clippy::print_stdout, reason = "CLI 工具正常输出")]
 
 use anyhow::Result;
 use regex::Regex;

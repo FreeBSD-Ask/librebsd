@@ -10,6 +10,7 @@
 //! `zola.toml`、`build.sh`、`themes/<theme.toml name>/` 主题运行期文件、`static/`。
 //!
 //! 站点身份、主题选项与站内文案全部来自站点配置，不在本生成器里硬编码。
+#![expect(clippy::print_stdout, clippy::print_stderr, reason = "CLI 工具正常输出")]
 
 use anyhow::{Context, Result};
 use regex::Regex;

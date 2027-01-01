@@ -8,6 +8,7 @@
 //! T1 默认载体＝仓内快照 `08-核查报告与多轮复核/重构2026/data/outline-t1-20261011.txt`
 //! （2026-10-11 时点 67 卷 483 章）；`--early GIT:<commit>:<path>` 仍保留。
 //! 退出码：0＝PASS；1＝FAIL／载体缺失。
+#![expect(clippy::print_stdout, clippy::print_stderr, reason = "CLI 工具正常输出")]
 
 use anyhow::{Context, Result, bail};
 use regex::Regex;

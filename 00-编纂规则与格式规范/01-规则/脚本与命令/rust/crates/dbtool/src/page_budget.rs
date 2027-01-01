@@ -10,6 +10,7 @@
 //!
 //! 退出码：0＝全项通过；1＝任一判据越界；2＝输入缺失或小节数为 0。
 //! `--selftest` 造正负夹具（合规页须 PASS、超限页须 FAIL 且命中对应判据）。
+#![expect(clippy::print_stdout, clippy::print_stderr, reason = "CLI 工具正常输出")]
 
 use anyhow::{Context, Result, bail};
 use flate2::Compression;

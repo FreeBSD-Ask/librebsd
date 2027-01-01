@@ -9,6 +9,7 @@
 //! （SRI）⑥写回 UTF-8 无 BOM、LF ⑦输出 SHA-256 摘要。`--check` 三项检测照旧。
 //!
 //! 退出码：0 一致／装配成功；1 漂移或校验失败；2 用法错误；3 装配后 assemble 复核失败（TD-018／ADR-0012）。
+#![expect(clippy::print_stdout, reason = "CLI 工具正常输出")]
 
 use anyhow::Result;
 use regex::Regex;

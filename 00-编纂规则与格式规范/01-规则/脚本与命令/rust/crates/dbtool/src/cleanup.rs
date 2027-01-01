@@ -13,6 +13,7 @@
 //! 默认仅识别并生成清单（script/_`cleanup_logs`/）；`--sample-only` 打印抽样；
 //! `--execute` 执行。`--selftest` 用临时库夹具断言 9 项判据。`references` 为 `DuckDB`
 //! 保留字，SQL 一律双引号。
+#![expect(clippy::print_stdout, reason = "CLI 工具正常输出")]
 
 use anyhow::{Context, Result, bail};
 use serde_json::json;

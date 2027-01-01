@@ -7,6 +7,7 @@
 //!
 //! 判据：P1 章内孤儿 END；P2 章内未配 BEGIN；P3 跨章表现为 P1＋P2；P4 未闭合注释。
 //! 退出码：0／1（`--check` 命中）／2（根目录缺失）。
+#![expect(clippy::print_stdout, clippy::print_stderr, reason = "CLI 工具正常输出")]
 
 use anyhow::Result;
 use regex::Regex;

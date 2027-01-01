@@ -9,6 +9,7 @@
 //!   D6  树内状态与例外台账双向一致。
 //!
 //! DB 访问走 `DuckDB` CLI（read-only），不 import duckdb。退出码：0 全绿；1 有 FAIL；2 依赖缺失/路径不可解析。
+#![expect(clippy::print_stdout, reason = "CLI 工具正常输出")]
 
 use anyhow::{Context, Result, bail};
 use regex::Regex;

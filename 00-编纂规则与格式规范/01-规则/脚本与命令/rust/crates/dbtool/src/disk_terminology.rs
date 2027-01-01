@@ -13,6 +13,7 @@
 //! `--list` 打印口径；`--selftest` 判据非空（在效面缺陷须 FAIL、仅豁免件须不计 FAIL）。
 //! `--fix`（2026-12-15，ykla 批准）：把**在效面**的「基础系统」逐处替换为「基本系统」，
 //! 写前打印逐件清单，写后回读断言无残留；非 UTF-8 件跳过并报错。豁免件不动。
+#![expect(clippy::print_stdout, clippy::print_stderr, reason = "CLI 工具正常输出")]
 
 use anyhow::{Context, Result, bail};
 use regex::Regex;

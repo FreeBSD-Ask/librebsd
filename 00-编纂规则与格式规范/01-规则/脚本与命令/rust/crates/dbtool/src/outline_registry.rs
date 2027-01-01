@@ -6,6 +6,7 @@
 //! 漂移按「同父同题 → 同层同题 → 模糊改题（difflib 比值 ≥ 0.86）→ 新增」复用旧 ID，
 //! 退役节点保留原 ID 并置 status=retired。模糊比值以纯 Rust 精确复刻 Python
 //! `difflib.SequenceMatcher(None,a,b).ratio()`（R/O 最长匹配递归，无 autojunk 影响面）。
+#![expect(clippy::print_stdout, clippy::print_stderr, reason = "CLI 工具正常输出")]
 
 use anyhow::Result;
 use regex::Regex;

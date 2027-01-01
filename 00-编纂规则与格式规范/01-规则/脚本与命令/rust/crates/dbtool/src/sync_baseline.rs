@@ -12,6 +12,7 @@
 //!
 //! `--check` 检测（默认）；`--sync` 仅重写标记块内基准行与 BEGIN 日期戳；
 //! `--list` 打印权威基准；`--selftest` 负向夹具；`--verbose` 列出全部豁免命中。
+#![expect(clippy::print_stdout, clippy::print_stderr, reason = "CLI 工具正常输出")]
 
 use anyhow::Result;
 use chrono::Local;

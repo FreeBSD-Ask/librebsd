@@ -8,6 +8,7 @@
 //! `storage_version`、同分组／明细／分布／汇总段落与列宽、同退出码（版本不一致 2）。
 //! 差异：版本探测改读 `DuckDB` CLI 版本（Python 版读 duckdb 模块版本），二者在
 //! 基线一致时同值。
+#![expect(clippy::print_stdout, reason = "CLI 工具正常输出")]
 
 use anyhow::Result;
 use std::path::{Path, PathBuf};

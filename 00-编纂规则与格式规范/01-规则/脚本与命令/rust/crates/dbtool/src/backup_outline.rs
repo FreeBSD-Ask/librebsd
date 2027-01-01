@@ -1,3 +1,4 @@
+#![expect(clippy::print_stdout, reason = "CLI 工具正常输出")]
 use anyhow::{Result, bail};
 use chrono::{Local, NaiveDateTime};
 use serde_json::{Value, json};

@@ -12,6 +12,7 @@
 //! 用法：`dbtool audit-memory --dir <记忆库目录> [--archive <归档目录>] [--hot-hours N]
 //!   [--max-desc N] [--json] [--selftest] [--list]`。
 //! 退出码：0＝无 FAIL；1＝有 FAIL；2＝用法错误。只读工具（ADR-0033 §12）。
+#![expect(clippy::print_stdout, clippy::print_stderr, reason = "CLI 工具正常输出")]
 
 use anyhow::Result;
 use serde_json::{Value, json};

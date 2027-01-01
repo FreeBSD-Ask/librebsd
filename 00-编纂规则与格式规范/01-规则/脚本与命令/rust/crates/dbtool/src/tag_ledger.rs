@@ -12,6 +12,7 @@
 //!
 //! 用法：`--check`（默认动作）／`--dump`（只增不改）／`--list`（摘要）／`--selftest`。
 //! 退出码：0 无 FAIL／1 有 FAIL／2 致命（git 不可用、台账缺失、参数互斥）。
+#![expect(clippy::print_stdout, reason = "CLI 工具正常输出")]
 
 use anyhow::Result;
 use regex::Regex;
