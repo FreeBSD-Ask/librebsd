@@ -46,17 +46,17 @@ V42.2.2.3	corpus_gap	8.4 判读：V42 料域 15 件 166 块无该题同类块（
 V42.2.2.4	corpus_gap	8.4 判读：V42 料域 15 件 166 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:port-alpha.messages.8322	CL-RM-067998	2026-11-08	git
 V42.2.2.5	corpus_gap	8.4 判读：V42 料域 15 件 166 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:port-sun2.messages.456348	CL-RM-010116	2026-11-08	git
 V42.2.2.6	corpus_gap	8.4 判读：V42 料域 15 件 166 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:port-acorn32.messages.5896	CL-RM-010274	2026-11-08	git
-V42.2.3.1	corpus_gap	8.4 判读：V42 料域 15 件 166 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-08	git
-V42.2.3.2	corpus_gap	8.4 判读：V42 料域 15 件 166 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-08	git
+V42.2.3.1	corpus_gap	8.4 判读：V42 料域 15 件 166 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:netbsd-announce.messages.107957	CL-RM-510220	2026-11-08	git
+V42.2.3.2	corpus_gap	8.4 判读：V42 料域 15 件 166 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:netbsd-announce.messages.107957	CL-RM-510221	2026-11-08	git
 V42.2.3.3	corpus_gap	8.4 判读：V42 料域 15 件 166 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:port-acorn26.messages.5802	CL-RM-010210	2026-11-08	git
-V42.2.3.4	corpus_gap	8.4 判读：V42 料域 15 件 166 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-08	git
-V42.2.3.5	corpus_gap	8.4 判读：V42 料域 15 件 166 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-08	git
-V42.2.3.6	corpus_gap	8.4 判读：V42 料域 15 件 166 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-08	git
-V42.2.4.1	corpus_gap	8.4 判读：V42 料域 15 件 166 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-08	git
-V42.2.4.2	corpus_gap	8.4 判读：V42 料域 15 件 166 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-08	git
+V42.2.3.4	corpus_gap	8.4 判读：V42 料域 15 件 166 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:netbsd-announce.messages.107957	CL-RM-510217;CL-RM-510218;CL-RM-065999	2026-11-08	git
+V42.2.3.5	corpus_gap	8.4 判读：V42 料域 15 件 166 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:netbsd-ports.messages.42093	CL-RM-010988;CL-RM-021017;CL-RM-010781;CL-RM-065546;CL-RM-065547;CL-RM-066585;CL-RM-244335	2026-11-08	git
+V42.2.3.6	corpus_gap	8.4 判读：V42 料域 15 件 166 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:port-arm.messages.442367	CL-RM-066362	2026-11-08	git
+V42.2.4.1	corpus_gap	8.4 判读：V42 料域 15 件 166 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:port-sparc64.messages.453240	CL-RM-011278;CL-RM-010224	2026-11-08	git
+V42.2.4.2	corpus_gap	8.4 判读：V42 料域 15 件 166 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:netbsd-announce.messages.107957	CL-RM-510222;CL-RM-119048;CL-RM-215919;CL-RM-067026	2026-11-08	git
 V42.2.4.3	corpus_gap	8.4 判读：V42 料域 15 件 166 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	doc_mine	ref:2788#47	CL-RM-499982	2026-11-08	git
-V42.2.4.4	corpus_gap	8.4 判读：V42 料域 15 件 166 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-08	git
-V42.2.4.5	corpus_gap	8.4 判读：V42 料域 15 件 166 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-08	git
+V42.2.4.4	corpus_gap	8.4 判读：V42 料域 15 件 166 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:port-sparc.messages.23897	CL-RM-011357;CL-RM-216294;CL-RM-233699	2026-11-08	git
+V42.2.4.5	corpus_gap	8.4 判读：V42 料域 15 件 166 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:netbsd-ports.messages.41985	CL-RM-510219	2026-11-08	git
 V42.2.4.6	corpus_gap	8.4 判读：V42 料域 15 件 166 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:port-sparc64.messages.454066	CL-RM-011282;CL-RM-011283	2026-11-08	git
 V42.2.5.1	corpus_gap	8.4 判读：V42 料域 15 件 166 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	supplemented	row_mine	ROW_MINE:tech-pkg.messages.271917	CL-RM-016587	2026-11-08	git
 V42.2.5.2	corpus_gap	8.4 判读：V42 料域 15 件 166 块无该题同类块（域内块归他题或他卷）	按 3A.6 建空骨架，不写正文；内容批前联网补证	open	none			2026-11-08	git
