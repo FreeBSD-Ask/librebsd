@@ -373,3 +373,28 @@ V18.6.7.2	corpus_gap	351115	CL-RM-510723	mailing_list	primary	B	supp-V18-w2g4-b1
 V18.6.7.2	corpus_gap	351116	CL-RM-510724	mailing_list	primary	B	supp-V18-w2g4-b142	supplemented	V18.6.7.2：Tim Bird 认为 Arnd 所提更像说明某物为何仍在的文档，调查仍在使用者可为维护或移除决定提供依据，但邮件不如源（ksummit-discuss 351116）
 V18.6.7.2	corpus_gap	351117	CL-RM-510725	mailing_list	primary	B	supp-V18-w2g4-b142	supplemented	V18.6.7.2：Josh Triplett 澄清提案不是列想要移除的特性，而是记录可能被认为应移除、文档却说明为何未移除的特性，并比作 （ksummit-discuss 351117）
 V18.6.7.2	corpus_gap	351130	CL-RM-510726	mailing_list	primary	B	supp-V18-w2g4-b142	supplemented	V18.6.7.2：Michael Ellerman 认为提案有用，Documentation/ 是显然位置，硬件特性宜记制造与购买背景，粒（ksummit-discuss 351130）
+V18.6.7.3	corpus_gap	351114	CL-RM-510865	mailing_list	primary	B	supp-V18-w2g4-b143	supplemented	V18.6.7.3：Arnd Bergmann 提交 TECH TOPIC 帖，提议新增一份 Documentation 文档登记可归为 o（ksummit-discuss 351114）
+V18.6.7.3	corpus_gap	351115	CL-RM-510866	mailing_list	primary	B	supp-V18-w2g4-b143	supplemented	V18.6.7.3：Josh Triplett 回帖称 feature-removal-schedule.txt 曾承担同类用途且已被移除，（ksummit-discuss 351115）
+V18.6.7.3	corpus_gap	351116	CL-RM-510867	mailing_list	primary	B	supp-V18-w2g4-b143	supplemented	V18.6.7.3：Tim Bird 回帖称 Arnd 所提更像一份说明某特性为何仍在的文档，谁在用、为何用的信息可供日后维护与移除决策参考（ksummit-discuss 351116）
+V18.6.7.3	corpus_gap	351124	CL-RM-510868	mailing_list	primary	B	supp-V18-w2g4-b143	supplemented	V18.6.7.3：Olof Johansson 回帖指出设备最后一位用户寄给 Pavel 后永久受支持，与一整群人在旧设备上使用主线、由 （ksummit-discuss 351124）
+V18.6.7.3	corpus_gap	351130	CL-RM-510869	mailing_list	primary	B	supp-V18-w2g4-b143	supplemented	V18.6.7.3：Michael Ellerman 回帖支持提案，建议为具体硬件补充最后制造时间、制造者与当年购得方式等信息，并同意信息放（ksummit-discuss 351130）
+V18.6.7.4	corpus_gap	351146	CL-RM-510870	mailing_list	primary	B	supp-V18-w2g4-b143	supplemented	V18.6.7.4：Vlastimil Babka 在 ksummit-discuss 提出折叠修复会丢失署名与元数据，建议约定格式写入 m（ksummit-discuss 351146）
+V18.6.7.4	corpus_gap	351150	CL-RM-510871	mailing_list	primary	B	supp-V18-w2g4-b143	supplemented	V18.6.7.4：Dan Carpenter 提议为发现补丁缺陷的人设 Fixes-from: Name email 标签，并认为不应为风（ksummit-discuss 351150）
+V18.6.7.4	corpus_gap	351153	CL-RM-510872	mailing_list	primary	B	supp-V18-w2g4-b143	supplemented	V18.6.7.4：James Bottomley 把争论拆为是否执着干净提交历史与如何让邮件往来同等重要两问，认为增加标签承认补丁演化是错（ksummit-discuss 351153）
+V18.6.7.4	corpus_gap	351163	CL-RM-510873	mailing_list	primary	B	supp-V18-w2g4-b143	supplemented	V18.6.7.4：Theodore Y. Ts'o 反对固定僵硬的署名规则，主张由维护者裁量，认为执着计算署名不健康且规则会诱人钻空子（ksummit-discuss 351163）
+V18.6.7.4	corpus_gap	351164	CL-RM-510874	mailing_list	primary	B	supp-V18-w2g4-b143	supplemented	V18.6.7.4：Kees Cook 主张记录被折叠修复的贡献者，提出类似 Adjusted-by 的标签，并指出仅有 Link 标签可检（ksummit-discuss 351164）
+V18.6.7.5	corpus_gap	351114	CL-RM-510875	mailing_list	primary	B	supp-V18-w2g4-b143	supplemented	V18.6.7.5：Arnd Bergmann 提交代码退役规划技术议题，提议增设 Documentation 文件追踪过时特性并列七项属性（ksummit-discuss 351114）
+V18.6.7.5	corpus_gap	351115	CL-RM-510876	mailing_list	primary	B	supp-V18-w2g4-b143	supplemented	V18.6.7.5：Josh Triplett 指出 feature-removal-schedule.txt 是先例且其本身已被提交 9c（ksummit-discuss 351115）
+V18.6.7.5	corpus_gap	351116	CL-RM-510877	mailing_list	primary	B	supp-V18-w2g4-b143	supplemented	V18.6.7.5：Tim Bird 认为 Arnd 提议的更像说明功能为何仍在的文档，邮件比内核源码文件更难找，而 feature-rem（ksummit-discuss 351116）
+V18.6.7.5	corpus_gap	351124	CL-RM-510878	mailing_list	primary	B	supp-V18-w2g4-b143	supplemented	V18.6.7.5：Olof Johansson 区分最后一位用户寄来设备而永久受支持，与一群人仍在内核主线使用旧设备两种情形（ksummit-discuss 351124）
+V18.6.7.5	corpus_gap	351130	CL-RM-510879	mailing_list	primary	B	supp-V18-w2g4-b143	supplemented	V18.6.7.5：Michael Ellerman 答 Yes!，认为 Documentation/ 是显而易见的位置、也可放 wiki.（ksummit-discuss 351130）
+V18.6.7.6	corpus_gap	351110	CL-RM-510880	mailing_list	primary	B	supp-V18-w2g4-b143	supplemented	V18.6.7.6：Laura Abbott 以 TAB 名义在 ksummit-discuss 发布 2020 年 TAB 选举投票程序公（ksummit-discuss 351110）
+V18.6.7.6	corpus_gap	351112	CL-RM-510881	mailing_list	primary	B	supp-V18-w2g4-b143	supplemented	V18.6.7.6：Tim Bird 回帖全文引录 7 月 27 日的投票程序公告，并在引录后表态支持这一新程序（ksummit-discuss 351112）
+V18.6.7.6	corpus_gap	351113	CL-RM-510882	mailing_list	primary	B	supp-V18-w2g4-b143	supplemented	V18.6.7.6：Daniel Vetter 回帖引录 Tim Bird 的回帖，公告原文在引用前缀下叠成两层，并附上对贡献者与维护者痛点（ksummit-discuss 351113）
+V18.6.7.6	corpus_gap	351119	CL-RM-510883	mailing_list	primary	B	supp-V18-w2g4-b143	supplemented	V18.6.7.6：Pavel Machek 回帖只引录退役提案的开头段与七项属性中的一项（最后已知可用的内核版本），并附上自己为旧硬件收集（ksummit-discuss 351119）
+V18.6.7.6	corpus_gap	351121	CL-RM-510884	mailing_list	primary	B	supp-V18-w2g4-b143	supplemented	V18.6.7.6：Pavel Machek 再回一帖，引录 Geert Uytterhoeven 的回帖，公告原文叠到三层引用前缀，答称还（ksummit-discuss 351121）
+V18.6.8.1	corpus_gap	8568	CL-RM-510885	mailing_list	primary	B	supp-V18-w2g4-b143	supplemented	V18.6.8.1：Miguel Ojeda 发布 2025 年 LF TAB 选举征集公告，称 TAB 有十名成员、任期两年、每年改选一半（ksummit 8568）
+V18.6.8.1	corpus_gap	4267	CL-RM-510886	mailing_list	primary	B	supp-V18-w2g4-b143	supplemented	V18.6.8.1：Miguel Ojeda 发布选举更新帖，写明本次改选五个席位、提名截止为 12 月 13 日 17:00 JST，并通（ksummit 4267）
+V18.6.8.1	corpus_gap	3346	CL-RM-510887	mailing_list	primary	B	supp-V18-w2g4-b143	supplemented	V18.6.8.1：Miguel Ojeda 发出最后提醒，称五个空缺席位的候选名单当时为七人，提名当日截止、投票随后开始（ksummit 3346）
+V18.6.8.1	corpus_gap	4919	CL-RM-510888	mailing_list	primary	B	supp-V18-w2g4-b143	supplemented	V18.6.8.1：Miguel Ojeda 宣布投票开始，称最终共有九项提名并列出九名候选人，投票开放至 12 月 20 日（ksummit 4919）
+V18.6.8.1	corpus_gap	2957	CL-RM-510889	mailing_list	primary	B	supp-V18-w2g4-b143	supplemented	V18.6.8.1：Miguel Ojeda 公布结果：登记选民 1054 人、265 人投票，前五名 Greg Kroah-Hartman（ksummit 2957）
