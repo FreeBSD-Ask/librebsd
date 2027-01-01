@@ -298,3 +298,28 @@ V18.6.4.5	corpus_gap	9363237	CL-RM-510252	mailing_list	primary	B	supp-V18-w2g4-b
 V18.6.4.5	corpus_gap	9363237	CL-RM-510253	mailing_list	primary	B	supp-V18-w2g4-b137	supplemented	V18.6.4.5：同帖称选举方案已是能找到的最好办法，若有人提出替代建议，欢迎提出；这段话是资格条款成因的当事人说明：选举办法的设计源于对（tech-board-discuss 9363237）
 V18.6.4.5	corpus_gap	9362597	CL-RM-510254	mailing_list	primary	B	supp-V18-w2g4-b137	supplemented	V18.6.4.5：James Bottomley 回帖称希望流程简单透明：选在内核峰会投票，因为多数与会者满足对 Linux 有显著贡献的（tech-board-discuss 9362597）
 V18.6.4.5	corpus_gap	9362753	CL-RM-510255	mailing_list	primary	B	supp-V18-w2g4-b137	supplemented	V18.6.4.5：James Bottomley 回帖称并不宣称现行制度完美，但列表上无人提出更好的方案，正说明问题之难；若有人提出提案请（tech-board-discuss 9362753）
+V18.6.4.6	corpus_gap	9363392	CL-RM-510395	mailing_list	primary	B	supp-V18-w2g4-b140	supplemented	V18.6.4.6：Dave Jones 回复选举公告，帖首逐字引录公告全文，并追问投票前是否存在提名陈述（tech-board-discuss 9363392）
+V18.6.4.6	corpus_gap	9362919	CL-RM-510396	mailing_list	primary	B	supp-V18-w2g4-b140	supplemented	V18.6.4.6：Chris Wright 答 Dave Jones：上一年每位提名人在投票前、投票会现场作陈述（tech-board-discuss 9362919）
+V18.6.4.6	corpus_gap	9363136	CL-RM-510397	mailing_list	primary	B	supp-V18-w2g4-b140	supplemented	V18.6.4.6：Jonathan Corbet 自提名 TAB，帖首逐字引公告的资格句与收件地址后声明参选（tech-board-discuss 9363136）
+V18.6.4.6	corpus_gap	9362648	CL-RM-510398	mailing_list	primary	B	supp-V18-w2g4-b140	supplemented	V18.6.4.6：James Bottomley 答 Corbet：陈述在峰会 BOF 当日作，提前发到列表亦受欢迎（tech-board-discuss 9362648）
+V18.6.4.6	corpus_gap	9363431	CL-RM-510399	mailing_list	primary	B	supp-V18-w2g4-b140	supplemented	V18.6.4.6：James Morris 自提名 TAB（帖题标 fwd），声明后列内核开发背景六项与个人陈述（tech-board-discuss 9363431）
+V18.6.5.1	corpus_gap	3946	CL-RM-510400	mailing_list	primary	B	supp-V18-w2g4-b140	supplemented	V18.6.5.1：Corbet 称正在 profiling 内核文档构建，猜测近 7 亿次 C 域符号列表迭代器调用与变慢有关（ksummit 3946）
+V18.6.5.1	corpus_gap	501	CL-RM-510401	mailing_list	primary	B	supp-V18-w2g4-b140	supplemented	V18.6.5.1：Mauro 称 Python 版 kernel-doc 比现行版约大 23%，认为改写为 Python 对复杂度影响有限（ksummit 501）
+V18.6.5.1	corpus_gap	4821	CL-RM-510402	mailing_list	primary	B	supp-V18-w2g4-b140	supplemented	V18.6.5.1：Corbet 报告 Sphinx 5.0.2 下字典查找使 htmldocs 构建约快 20%，叠加 automarku（ksummit 4821）
+V18.6.5.1	corpus_gap	3876	CL-RM-510403	mailing_list	primary	B	supp-V18-w2g4-b140	supplemented	V18.6.5.1：Mauro 称三条文档检查命令在 i5-10210U 笔记本上约耗时 8 秒，可拦下约 100 条 htmldocs 告（ksummit 3876）
+V18.6.5.1	corpus_gap	9942	CL-RM-510404	mailing_list	primary	B	supp-V18-w2g4-b140	supplemented	V18.6.5.1：Mauro 列出 next-20220627 的 32 条交叉引用告警、4 个重复 ABI 符号、60 条 kernel（ksummit 9942）
+V18.6.5.2	corpus_gap	9342	CL-RM-510405	mailing_list	primary	B	supp-V18-w2g4-b140	supplemented	V18.6.5.2：Mauro 回应提速试验，称线性查找改字典查找的收益取决于仓库已定义的符号数量，20% 提速值得欢迎但幅度随符号数浮动（ksummit 9342）
+V18.6.5.2	corpus_gap	3632	CL-RM-510406	mailing_list	primary	B	supp-V18-w2g4-b140	supplemented	V18.6.5.2：Linus 称文档构建的问题不在性能，而在噪声与工具；即使构建只需五秒他也不会去构建，因为对他没有用处（ksummit 3632）
+V18.6.5.2	corpus_gap	486	CL-RM-510407	mailing_list	primary	B	supp-V18-w2g4-b140	supplemented	V18.6.5.2：Mauro 称其笔记本上 get_abi.pl 列出 2815 个未文档化或描述不当的 sysfs ABI 符号，并称新（ksummit 486）
+V18.6.5.2	corpus_gap	139	CL-RM-510408	mailing_list	primary	B	supp-V18-w2g4-b140	supplemented	V18.6.5.2：Mark Brown 转引 Mauro 帖：三条文档检查命令在 i5-10210U 笔记本上约 8 秒，可避免约 100（ksummit 139）
+V18.6.5.2	corpus_gap	1986	CL-RM-510409	mailing_list	primary	B	supp-V18-w2g4-b140	supplemented	V18.6.5.2：Linus 称装错 sphinx 会让文档构建难以理解，Fedora 上名为 sphinx 的包实为搜索引擎，另有 CM（ksummit 1986）
+V18.6.5.3	corpus_gap	6279	CL-RM-510410	mailing_list	primary	B	supp-V18-w2g4-b140	supplemented	V18.6.5.3：Jonathan Corbet 公告 2022 年 Linux 基金会 TAB 选举于 9 月 12 日至 14 日在 （ksummit 6279）
+V18.6.5.3	corpus_gap	4700	CL-RM-510411	mailing_list	primary	B	supp-V18-w2g4-b140	supplemented	V18.6.5.3：Corbet 更新帖称自动选票通知上周已发出，未收到者可直接联系，并称有相当数量的通知被退回（ksummit 4700）
+V18.6.5.3	corpus_gap	2531	CL-RM-510412	mailing_list	primary	B	supp-V18-w2g4-b140	supplemented	V18.6.5.3：Corbet 提醒帖称 2022 年 TAB 选举将于 9 月 12 日至 14 日举行，提名截止 9 月 12 日、仅（ksummit 2531）
+V18.6.5.3	corpus_gap	4792	CL-RM-510413	mailing_list	primary	B	supp-V18-w2g4-b140	supplemented	V18.6.5.3：Corbet 最后提醒帖称 2022 年 TAB 选举次日（周一）上午开始，仍可提名与申请选票（ksummit 4792）
+V18.6.5.3	corpus_gap	2221	CL-RM-510414	mailing_list	primary	B	supp-V18-w2g4-b140	supplemented	V18.6.5.3：Corbet 公布 2022 年 TAB 选举结果：合格选民 960 人、投票 267 人，前五名 Kees Cook （ksummit 2221）
+V18.6.5.4	corpus_gap	4700	CL-RM-510415	mailing_list	primary	B	supp-V18-w2g4-b140	supplemented	V18.6.5.4：2022 年 8 月 31 日 Corbet 在 TAB 选举更新帖中称，部分雇用内核开发者的公司以垃圾邮件管理拦截 C（ksummit 4700）
+V18.6.5.4	corpus_gap	4637	CL-RM-510416	mailing_list	primary	B	supp-V18-w2g4-b140	supplemented	V18.6.5.4：2022 年 9 月 10 日 Theodore Ts'o 在 ksummit 列表发出维护者峰会的计划议程帖，称议程可（ksummit 4637）
+V18.6.5.4	corpus_gap	3499	CL-RM-510417	mailing_list	primary	B	supp-V18-w2g4-b140	supplemented	V18.6.5.4：2022 年 9 月 29 日 Konstantin Ryabitsev 回帖称，LF IT 正有人把 bugzilla（ksummit 3499）
+V18.6.5.4	corpus_gap	2639	CL-RM-510418	mailing_list	primary	B	supp-V18-w2g4-b140	supplemented	V18.6.5.4：同日 Konstantin Ryabitsev 回帖称，隐藏或删除 bugzilla.kernel.org 的垃圾每天花（ksummit 2639）
+V18.6.5.4	corpus_gap	10116	CL-RM-510419	mailing_list	primary	B	supp-V18-w2g4-b140	supplemented	V18.6.5.4：2022 年 10 月 3 日 Steven Rostedt 在帖链中称，其邮件文件夹存最近 10 周共 78,109 （ksummit 10116）
