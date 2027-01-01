@@ -23,7 +23,7 @@ const CMD_REL: &str = "00-编纂规则与格式规范/01-规则/脚本与命令"
 const TESTS_REL: &str = "05-卷册大纲/目录/tests";
 const ALL_STAGES: [&str; 6] = ["G0", "G1", "G2", "G3", "G4", "G5"];
 
-#[allow(dead_code)]
+#[expect(dead_code)]
 struct Entry {
     no: &'static str,
     script: &'static str,
@@ -760,8 +760,7 @@ fn py_compile_check(path: &Path) -> Option<String> {
         .unwrap_or("");
     let name = path
         .file_name()
-        .map(|x| x.to_string_lossy().into_owned())
-        .unwrap_or_default();
+        .map_or_default(|x| x.to_string_lossy().into_owned());
     Some(format!(
         "{}：{}",
         name,
@@ -779,8 +778,7 @@ struct Row {
 fn basename(script: &str) -> String {
     Path::new(script)
         .file_name()
-        .map(|x| x.to_string_lossy().into_owned())
-        .unwrap_or_default()
+        .map_or_default(|x| x.to_string_lossy().into_owned())
 }
 
 fn stage_of(name: &str) -> Option<&'static str> {
@@ -819,7 +817,7 @@ fn run_checks(
     let mut bad: Vec<String> = Vec::new();
     for e in registry {
         let p = root.join(e.script);
-        if p.extension().map(|x| x != "py").unwrap_or(true) || !p.exists() {
+        if p.extension().is_none_or(|x| x != "py") || !p.exists() {
             continue;
         }
         if let Some(msg) = py_compile_check(&p) {
@@ -1016,8 +1014,7 @@ fn run_checks(
             .iter()
             .filter(|n| {
                 stage_of(n)
-                    .map(|v| v.split(',').any(|s| s == st))
-                    .unwrap_or(false)
+                    .is_some_and(|v| v.split(',').any(|s| s == st))
             })
             .count();
         coverage.push(format!("{st}:{count}"));
@@ -1075,8 +1072,7 @@ fn report(rows: &[Row], title: &str) -> usize {
 fn temp_dir(tag: &str) -> PathBuf {
     let nanos = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
-        .map(|d| d.as_nanos())
-        .unwrap_or(0);
+        .map_or(0, |d| d.as_nanos());
     std::env::temp_dir().join(format!("{tag}_{}_{}", std::process::id(), nanos))
 }
 
@@ -1118,7 +1114,7 @@ fn selftest(root: &Path) -> Result<u8> {
         Ok(0)
     } else {
         let mut sorted = got.clone();
-        sorted.sort();
+        sorted.sort_unstable();
         eprintln!(
             "  ❌ 判据可能为空：未同时命中 R1/R3/R8（实际 {}）",
             if sorted.is_empty() {
@@ -1180,11 +1176,7 @@ pub fn run_cli(root: &Path, argv: &[String]) -> Result<ExitCode> {
     }
     let rows = run_checks(root, &cmd, &tests, REGISTRY, true);
     Ok(ExitCode::from(
-        if report(&rows, "门禁体系元门禁（第十六件）") > 0 {
-            1
-        } else {
-            0
-        },
+        u8::from(report(&rows, "门禁体系元门禁（第十六件）") > 0),
     ))
 }
 

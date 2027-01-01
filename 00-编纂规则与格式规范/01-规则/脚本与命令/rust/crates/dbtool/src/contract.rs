@@ -11,6 +11,7 @@ use crate::duck::query_rows;
 use crate::paths::contracts_dir;
 use crate::registry::{db_name, scan_dbs};
 
+#[must_use]
 pub fn stem_for(name: &str, rel: &str, duplicated: bool) -> String {
     if !duplicated {
         return name.to_string();
@@ -21,6 +22,7 @@ pub fn stem_for(name: &str, rel: &str, duplicated: bool) -> String {
     format!("{name}__{}", &hex[..8])
 }
 
+#[must_use]
 pub fn stem_counts(root: &Path) -> BTreeMap<String, usize> {
     let mut counts = BTreeMap::new();
     for db in scan_dbs(root) {
@@ -36,7 +38,7 @@ pub fn run(root: &Path, db_filter: Option<&str>, all: bool, write: bool) -> Resu
     let counts = stem_counts(root);
     let dbs: Vec<std::path::PathBuf> = scan_dbs(root)
         .into_iter()
-        .filter(|db| db_filter.map(|only| db_name(db) == only).unwrap_or(true))
+        .filter(|db| db_filter.is_none_or(|only| db_name(db) == only))
         .collect();
     let dir = contracts_dir(root);
     if write {
@@ -100,8 +102,7 @@ pub fn run(root: &Path, db_filter: Option<&str>, all: bool, write: bool) -> Resu
             }
             let generated = SystemTime::now()
                 .duration_since(UNIX_EPOCH)
-                .map(|d| d.as_secs())
-                .unwrap_or(0);
+                .map_or(0, |d| d.as_secs());
             let doc = json!({
                 "db": name,
                 "path": rel,
@@ -114,12 +115,11 @@ pub fn run(root: &Path, db_filter: Option<&str>, all: bool, write: bool) -> Resu
                 let unchanged = fs::read_to_string(&path)
                     .ok()
                     .and_then(|old| serde_json::from_str::<Value>(&old).ok())
-                    .map(|old| {
+                    .is_some_and(|old| {
                         old.get("tables") == doc.get("tables")
                             && old.get("path") == doc.get("path")
                             && old.get("db") == doc.get("db")
-                    })
-                    .unwrap_or(false);
+                    });
                 if !unchanged {
                     fs::write(&path, serde_json::to_string_pretty(&doc)? + "\n")?;
                     changed = true;
@@ -138,7 +138,7 @@ pub fn run(root: &Path, db_filter: Option<&str>, all: bool, write: bool) -> Resu
                 written += 1;
             }
         } else {
-            println!("[DRY] {}（{} 表）；加 --write 写契约", name, tables);
+            println!("[DRY] {name}（{tables} 表）；加 --write 写契约");
         }
     }
     if write {

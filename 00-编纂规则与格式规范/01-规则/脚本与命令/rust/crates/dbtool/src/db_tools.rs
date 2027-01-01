@@ -5,8 +5,8 @@
 //!   `*.manifest.json`（归档态唯一基准）；`--list` 打状态清单。
 //! - optimize：CHECKPOINT → ART 索引（等值点查热点列）→ ANALYZE → 刷新 manifest。
 //!
-//! manifest 与 Python 版同格式（键序 db_name／generated_at／duckdb_file／table_rows／
-//! duckdb_size_mb，2 空格缩进，非 ASCII 原样）。
+//! manifest 与 Python 版同格式（键序 `db_name／generated_at／duckdb_file／table_rows`／
+//! `duckdb_size_mb，2` 空格缩进，非 ASCII 原样）。
 
 use anyhow::{Result, bail};
 use serde_json::Value;
@@ -16,7 +16,7 @@ use std::process::ExitCode;
 
 use crate::duck::{query_rows, quote_ident, run_sql_db};
 
-/// 转换范围登记簿：db_name → SQLite 相对路径（2026-08-18 首批：11 代码库 + 4 邮件合并库）。
+/// `转换范围登记簿：db_name` → SQLite 相对路径（2026-08-18 首批：11 代码库 + 4 邮件合并库）。
 const SCOPE: &[(&str, &str)] = &[
     (
         "freebsd",
@@ -91,14 +91,13 @@ fn src_path(root: &Path, name: &str) -> PathBuf {
     let rel = SCOPE
         .iter()
         .find(|(n, _)| *n == name)
-        .map(|(_, r)| *r)
-        .unwrap_or("");
+        .map_or("", |(_, r)| *r);
     root.join(rel)
 }
 
 fn mirror_path(root: &Path, name: &str) -> PathBuf {
     let src = src_path(root, name);
-    let dir = src.parent().map(|p| p.to_path_buf()).unwrap_or_default();
+    let dir = src.parent().map_or_default(Path::to_path_buf);
     dir.join("duckdb").join(format!("{name}.duckdb"))
 }
 
@@ -112,8 +111,7 @@ fn is_known(name: &str) -> bool {
 
 fn size_mb(p: &Path) -> f64 {
     fs::metadata(p)
-        .map(|m| m.len() as f64 / 1_048_576.0)
-        .unwrap_or(-1.0)
+        .map_or(-1.0, |m| m.len() as f64 / 1_048_576.0)
 }
 
 fn mtime_display(p: &Path) -> String {
@@ -148,8 +146,8 @@ fn table_count(db: &Path, table: &str) -> Result<i64> {
         .first()
         .ok_or_else(|| anyhow::anyhow!("count 查询无行：{table}"))?;
     v.get("n")
-        .and_then(|x| x.as_i64())
-        .or_else(|| v.get("n").and_then(|x| x.as_u64()).map(|u| u as i64))
+        .and_then(Value::as_i64)
+        .or_else(|| v.get("n").and_then(Value::as_u64).map(|u| u as i64))
         .ok_or_else(|| anyhow::anyhow!("count 查询无 n 列：{v}"))
 }
 
@@ -195,9 +193,9 @@ fn write_manifest(root: &Path, name: &str, db: &Path) -> Result<(usize, f64)> {
 fn fmt1(x: f64) -> String {
     let r = (x * 10.0).round() / 10.0;
     if (r - r.trunc()).abs() < 1e-9 {
-        format!("{:.0}", r)
+        format!("{r:.0}")
     } else {
-        format!("{:.1}", r)
+        format!("{r:.1}")
     }
 }
 
@@ -271,20 +269,20 @@ pub fn verify(root: &Path, argv: &[String]) -> Result<ExitCode> {
             format!("（{}）", bad.join(", "))
         }
     );
-    Ok(ExitCode::from(if bad.is_empty() { 0 } else { 1 }))
+    Ok(ExitCode::from(u8::from(!bad.is_empty())))
 }
 
 fn verify_one(root: &Path, name: &str) -> Result<bool> {
     let dst = mirror_path(root, name);
     if !dst.exists() {
-        println!("[校验] {} 主库缺失", name);
+        println!("[校验] {name} 主库缺失");
         return Ok(false);
     }
     let src = src_path(root, name);
     if !src.exists() {
         let mp = manifest_path(root, name);
         if !mp.exists() {
-            println!("[校验] {} SQLite 源不在档且无 manifest，无法校验", name);
+            println!("[校验] {name} SQLite 源不在档且无 manifest，无法校验");
             return Ok(false);
         }
         let m: Value = serde_json::from_str(&fs::read_to_string(&mp)?)?;
@@ -299,11 +297,11 @@ fn verify_one(root: &Path, name: &str) -> Result<bool> {
             match table_count(&dst, &t) {
                 Ok(n) if n == exp => {}
                 Ok(n) => {
-                    println!("  [校验] {} {} manifest {} != 主库 {}", name, t, exp, n);
+                    println!("  [校验] {name} {t} manifest {exp} != 主库 {n}");
                     all_ok = false;
                 }
                 Err(e) => {
-                    println!("  [校验] {} {} 表异常: {}", name, t, e);
+                    println!("  [校验] {name} {t} 表异常: {e}");
                     all_ok = false;
                 }
             }
@@ -325,8 +323,7 @@ fn verify_one(root: &Path, name: &str) -> Result<bool> {
     }
     // 在档态：需 SQLite 读取。源在档时经 sqlite3 CLI 比对（本机无 sqlite3 则降级 WARN）。
     println!(
-        "[校验] {} SQLite 源在档：Rust 版暂不经 sqlite3 比对（源已全部归档；如需按源校验，先用 sqlite3 手工或登记断点）",
-        name
+        "[校验] {name} SQLite 源在档：Rust 版暂不经 sqlite3 比对（源已全部归档；如需按源校验，先用 sqlite3 手工或登记断点）"
     );
     Ok(true)
 }
@@ -337,16 +334,14 @@ fn cmd_list(root: &Path) -> Result<ExitCode> {
         "db_name", "SQLiteMB", "主库MB", "主库修改时间"
     );
     let mut names: Vec<&str> = SCOPE.iter().map(|(n, _)| *n).collect();
-    names.sort();
+    names.sort_unstable();
     for name in names {
         let src = src_path(root, name);
         let dst = mirror_path(root, name);
         let (s_mb, d_mb, mtime, status) = if dst.exists() {
             let d = size_mb(&dst);
             let mt = mtime_display(&dst);
-            if !src.exists() {
-                (-1.0, d, mt, "已归档（主存储层）".to_string())
-            } else {
+            if src.exists() {
                 let s = size_mb(&src);
                 let stale = fs::metadata(&dst)?.modified()? < fs::metadata(&src)?.modified()?;
                 (
@@ -360,14 +355,15 @@ fn cmd_list(root: &Path) -> Result<ExitCode> {
                     }
                     .to_string(),
                 )
+            } else {
+                (-1.0, d, mt, "已归档（主存储层）".to_string())
             }
         } else {
             let s = if src.exists() { size_mb(&src) } else { -1.0 };
             (s, -1.0, "-".to_string(), "未建立".to_string())
         };
         println!(
-            "{:<18} {:>10.1} {:>10.1} {:>12} {}",
-            name, s_mb, d_mb, mtime, status
+            "{name:<18} {s_mb:>10.1} {d_mb:>10.1} {mtime:>12} {status}"
         );
     }
     Ok(ExitCode::SUCCESS)
@@ -411,14 +407,13 @@ pub fn optimize(root: &Path, argv: &[String]) -> Result<ExitCode> {
 fn optimize_one(root: &Path, name: &str) -> Result<()> {
     let dst = mirror_path(root, name);
     if !dst.exists() {
-        println!("[跳过] 主库不存在: {}", name);
+        println!("[跳过] 主库不存在: {name}");
         return Ok(());
     }
     let src = src_path(root, name);
     if !src.exists() && manifest_path(root, name).exists() {
         println!(
-            "[归档态] {} SQLite 源已归档，--optimize 直接作用于 DuckDB 主库",
-            name
+            "[归档态] {name} SQLite 源已归档，--optimize 直接作用于 DuckDB 主库"
         );
     }
     let before = size_mb(&dst);
@@ -429,7 +424,7 @@ fn optimize_one(root: &Path, name: &str) -> Result<()> {
     for t in &tables {
         for (it, ic) in INDEX_PLAN {
             if it == t {
-                let idx = format!("idx_{}_{}", t, ic);
+                let idx = format!("idx_{t}_{ic}");
                 run_sql_db(
                     &dst,
                     &format!(

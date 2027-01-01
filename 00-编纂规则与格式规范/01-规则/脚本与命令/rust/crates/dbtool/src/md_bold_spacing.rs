@@ -91,7 +91,7 @@ pub fn run(repo: &Path, argv: &[String]) -> Result<ExitCode> {
     } else {
         print_report(&scan, &root, ok);
     }
-    Ok(ExitCode::from(if ok { 0 } else { 1 }))
+    Ok(ExitCode::from(u8::from(!ok)))
 }
 
 fn parse(argv: &[String]) -> Result<Args> {
@@ -618,8 +618,7 @@ pub(crate) fn selftest() -> Result<ExitCode> {
         kinds
             .iter()
             .find(|(name, _)| *name == k)
-            .map(|(_, n)| *n)
-            .unwrap_or(0)
+            .map_or(0, |(_, n)| *n)
     };
     if first.files != 3
         || first.bad_files != 1

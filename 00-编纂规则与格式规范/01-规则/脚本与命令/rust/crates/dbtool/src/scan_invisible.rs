@@ -1,4 +1,4 @@
-//! `dbtool scan-invisible` —— 扫描 git 跟踪的 `.md` 不可见字符（替代 scan_md_invisible.py）。
+//! `dbtool scan-invisible` —— 扫描 git 跟踪的 `.md` 不可见字符（替代 `scan_md_invisible.py`）。
 //!
 //! 判据与 Python 版逐项一致：
 //!   * 目标码位＝ Unicode `Zs` 类（除 U+0020 半角空格）＋ `Cf` 类格式控制符
@@ -510,8 +510,7 @@ fn is_target(cp: u32) -> bool {
 fn name_of(cp: u32) -> &'static str {
     NAMES
         .binary_search_by_key(&cp, |(c, _)| *c)
-        .map(|i| NAMES[i].1)
-        .unwrap_or("UNKNOWN")
+        .map_or("UNKNOWN", |i| NAMES[i].1)
 }
 
 fn is_cjk(c: char) -> bool {
@@ -585,8 +584,7 @@ fn cp_display(cp: u32) -> String {
         "-".to_string()
     } else {
         char::from_u32(cp)
-            .map(|c| c.to_string())
-            .unwrap_or_default()
+            .map_or_default(|c| c.to_string())
     }
 }
 
@@ -748,7 +746,7 @@ fn py_list_repr_raw(body: &[String]) -> String {
     format!("[{}]", body.join(", "))
 }
 
-/// 近似 Python `UnicodeDecodeError.__str__`；多样字节序列的措辞可能与 CPython 略异。
+/// 近似 Python `UnicodeDecodeError.__str__`；多样字节序列的措辞可能与 `CPython` 略异。
 fn utf8_error_msg(e: &std::str::Utf8Error, raw: &[u8]) -> String {
     let pos = e.valid_up_to();
     let byte = raw.get(pos).copied().unwrap_or(0);
@@ -786,15 +784,14 @@ pub(crate) fn selftest() -> Result<ExitCode> {
         "clean.md", "cf.md", "zs.md", "ffd.md", "bom.md", "table.md", "raw.md",
     ]
     .iter()
-    .map(|s| s.to_string())
+    .map(ToString::to_string)
     .collect();
     let rep = scan(&dir, &rels)?;
     let count = |cp: u32| {
         rep.per_cp
             .iter()
             .find(|s| s.cp == cp)
-            .map(|s| s.count)
-            .unwrap_or(0)
+            .map_or(0, |s| s.count)
     };
     let ok = rep.files == 7
         && rep.decode_err.len() == 1

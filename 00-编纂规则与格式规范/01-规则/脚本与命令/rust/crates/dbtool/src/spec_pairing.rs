@@ -48,8 +48,7 @@ fn index_row_re() -> &'static Regex {
 
 fn read_text(path: &Path) -> String {
     fs::read_to_string(path)
-        .map(|s| s.strip_prefix('\u{feff}').unwrap_or(&s).to_string())
-        .unwrap_or_default()
+        .map_or_default(|s| s.strip_prefix('\u{feff}').unwrap_or(&s).to_string())
 }
 
 fn frontmatter(text: &str) -> HashMap<String, String> {
@@ -94,18 +93,16 @@ fn spec_dirs(root: &Path) -> Vec<PathBuf> {
         return Vec::new();
     }
     let mut dirs: Vec<PathBuf> = fs::read_dir(&base)
-        .map(|rd| {
+        .map_or_default(|rd| {
             rd.flatten()
-                .filter(|e| e.file_type().map(|t| t.is_dir()).unwrap_or(false))
+                .filter(|e| e.file_type().is_ok_and(|t| t.is_dir()))
                 .map(|e| e.path())
                 .filter(|p| {
                     p.file_name()
-                        .map(|n| spec_re().is_match(&n.to_string_lossy()))
-                        .unwrap_or(false)
+                        .is_some_and(|n| spec_re().is_match(&n.to_string_lossy()))
                 })
                 .collect()
-        })
-        .unwrap_or_default();
+        });
     dirs.sort();
     dirs
 }
@@ -132,7 +129,7 @@ fn index_numbers(root: &Path) -> HashSet<usize> {
 
 fn join_nums(nums: &[usize]) -> String {
     nums.iter()
-        .map(|n| format!("{:03}", n))
+        .map(|n| format!("{n:03}"))
         .collect::<Vec<_>>()
         .join("、")
 }
@@ -154,16 +151,16 @@ fn validate(root: &Path) -> Vec<(&'static str, String)> {
     let nums: Vec<usize> = dirs.iter().map(|d| num_of(d)).collect();
     let uniq: HashSet<usize> = nums.iter().copied().collect();
     if uniq.len() != nums.len() {
-        problems.push(("N1", format!("编号重复：{:?}", nums)));
+        problems.push(("N1", format!("编号重复：{nums:?}")));
     }
     let expected: Vec<usize> = (1..=nums.len()).collect();
     let mut sorted_nums = nums.clone();
-    sorted_nums.sort();
+    sorted_nums.sort_unstable();
     if sorted_nums != expected {
         let missing: Vec<usize> = (1..=nums.len()).filter(|n| !uniq.contains(n)).collect();
         let extra: Vec<usize> = nums.iter().copied().filter(|n| *n > nums.len()).collect();
         let mut extra_sorted = extra;
-        extra_sorted.sort();
+        extra_sorted.sort_unstable();
         let mut detail = Vec::new();
         if !missing.is_empty() {
             detail.push(format!("缺号 {}", join_nums(&missing)));
@@ -177,8 +174,7 @@ fn validate(root: &Path) -> Vec<(&'static str, String)> {
     for d in &dirs {
         let name = d
             .file_name()
-            .map(|n| n.to_string_lossy().into_owned())
-            .unwrap_or_default();
+            .map_or_default(|n| n.to_string_lossy().into_owned());
         let n = num_of(d);
         let missing: Vec<&str> = FOUR
             .iter()
@@ -206,28 +202,27 @@ fn validate(root: &Path) -> Vec<(&'static str, String)> {
             problems.push(("N3", format!("{name} 缺 recommendation: 字段")));
         } else {
             let rec_path = root.join(&rec);
-            if !rec_path.is_file() {
-                problems.push(("N3", format!("{name} recommendation 指向不存在：{rec}")));
-            } else {
+            if rec_path.is_file() {
                 let rn = rec_path
                     .file_name()
-                    .map(|x| x.to_string_lossy().into_owned())
-                    .unwrap_or_default();
-                if !rn.starts_with(&format!("{:03}-", n)) {
-                    problems.push((
-                        "N3",
-                        format!("{name} recommendation 文件名非 {:03}- 开头：{rn}", n),
-                    ));
-                } else {
+                    .map_or_default(|x| x.to_string_lossy().into_owned());
+                if rn.starts_with(&format!("{n:03}-")) {
                     let rec_text = read_text(&rec_path);
                     if !rec_text.contains(&name) && !rec_text.contains(&format!("specs/{name}")) {
                         problems.push(("N3", format!("{name} 建议书未回指 spec 包目录名")));
                     }
+                } else {
+                    problems.push((
+                        "N3",
+                        format!("{name} recommendation 文件名非 {n:03}- 开头：{rn}"),
+                    ));
                 }
+            } else {
+                problems.push(("N3", format!("{name} recommendation 指向不存在：{rec}")));
             }
         }
         for key in REQUIRED_FM {
-            if fm.get(key).map(|v| v.trim().is_empty()).unwrap_or(true) {
+            if fm.get(key).is_none_or(|v| v.trim().is_empty()) {
                 problems.push(("N4", format!("{name} 缺 frontmatter 字段 {key}")));
             }
         }
@@ -251,9 +246,9 @@ fn validate(root: &Path) -> Vec<(&'static str, String)> {
         let missing: Vec<usize> = disk.difference(&indexed).copied().collect();
         let orphan: Vec<usize> = indexed.difference(&disk).copied().collect();
         let mut missing_sorted = missing;
-        missing_sorted.sort();
+        missing_sorted.sort_unstable();
         let mut orphan_sorted = orphan;
-        orphan_sorted.sort();
+        orphan_sorted.sort_unstable();
         let mut detail = Vec::new();
         if !missing_sorted.is_empty() {
             detail.push(format!("目录未入索引 {}", join_nums(&missing_sorted)));
@@ -273,8 +268,7 @@ fn validate(root: &Path) -> Vec<(&'static str, String)> {
             }
             let name = d
                 .file_name()
-                .map(|n| n.to_string_lossy().into_owned())
-                .unwrap_or_default();
+                .map_or_default(|n| n.to_string_lossy().into_owned());
             if !spec_re().is_match(&name) {
                 problems.push(("N6", format!("游离目录：specs/{name}")));
             }
@@ -284,20 +278,18 @@ fn validate(root: &Path) -> Vec<(&'static str, String)> {
     let rec_dir = root.join("01-项目管理").join("01-编纂规划与报告归档");
     if rec_dir.is_dir() {
         let mut files: Vec<PathBuf> = fs::read_dir(&rec_dir)
-            .map(|rd| {
+            .map_or_default(|rd| {
                 rd.flatten()
-                    .filter(|e| e.file_type().map(|t| t.is_file()).unwrap_or(false))
+                    .filter(|e| e.file_type().is_ok_and(|t| t.is_file()))
                     .map(|e| e.path())
-                    .filter(|p| p.extension().map(|x| x == "md").unwrap_or(false))
+                    .filter(|p| p.extension().is_some_and(|x| x == "md"))
                     .collect()
-            })
-            .unwrap_or_default();
+            });
         files.sort();
         for f in files {
             let name = f
                 .file_name()
-                .map(|n| n.to_string_lossy().into_owned())
-                .unwrap_or_default();
+                .map_or_default(|n| n.to_string_lossy().into_owned());
             let Some(c) = rec_re().captures(&name) else {
                 continue;
             };
@@ -307,8 +299,7 @@ fn validate(root: &Path) -> Vec<(&'static str, String)> {
             }
             if !dirs.iter().any(|d| {
                 d.file_name()
-                    .map(|x| x.to_string_lossy().starts_with(&format!("{:03}-", n)))
-                    .unwrap_or(false)
+                    .is_some_and(|x| x.to_string_lossy().starts_with(&format!("{n:03}-")))
             }) {
                 problems.push(("N7", format!("建议书／任务书无同号 spec：{name}")));
             }
@@ -338,8 +329,7 @@ fn run_list(root: &Path) -> u8 {
     for d in spec_dirs(root) {
         let name = d
             .file_name()
-            .map(|n| n.to_string_lossy().into_owned())
-            .unwrap_or_default();
+            .map_or_default(|n| n.to_string_lossy().into_owned());
         let n = num_of(&d);
         let four = if FOUR.iter().all(|f| d.join(f).is_file()) {
             "齐"
@@ -371,7 +361,7 @@ fn make_pkg(
     rec: Option<&str>,
     with_fm: bool,
 ) -> Result<PathBuf> {
-    let d = root.join("specs").join(format!("{:03}-{slug}", n));
+    let d = root.join("specs").join(format!("{n:03}-{slug}"));
     fs::create_dir_all(&d)?;
     let mut fm = String::new();
     if with_fm {
@@ -444,7 +434,7 @@ fn codes(root: &Path) -> Vec<&'static str> {
 
 fn py_sorted_codes(codes: &[&str]) -> String {
     let mut c = codes.to_vec();
-    c.sort();
+    c.sort_unstable();
     format!(
         "[{}]",
         c.iter()
@@ -457,8 +447,7 @@ fn py_sorted_codes(codes: &[&str]) -> String {
 fn temp_dir(tag: &str) -> PathBuf {
     let nanos = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
-        .map(|d| d.as_nanos())
-        .unwrap_or(0);
+        .map_or(0, |d| d.as_nanos());
     std::env::temp_dir().join(format!("{tag}_{}_{}", std::process::id(), nanos))
 }
 
@@ -598,7 +587,7 @@ fn selftest() -> Result<u8> {
         passed,
         total
     );
-    Ok(if passed == total { 0 } else { 1 })
+    Ok(u8::from(passed != total))
 }
 
 pub fn run(root: &Path, argv: &[String]) -> Result<ExitCode> {

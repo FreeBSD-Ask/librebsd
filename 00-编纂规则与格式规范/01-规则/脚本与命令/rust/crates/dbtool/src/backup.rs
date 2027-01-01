@@ -179,7 +179,7 @@ fn now_stamp() -> String {
 /// 只靠 PID＋纳秒不够：`--all` 以多线程并行备份时，同一时钟刻度内多个工作线程会算出同名，
 /// 两个库导进同一目录即报 `schema_meta.parquet: 文件存在`，随后 tar 因目录被另一线程删除而
 /// `could not chdir`（2026-12-15 定位的反复失败根因）。此处加进程内原子序号，并以
-/// `create_dir` 的 AlreadyExists 作为唯一性判据，撞名则重试。
+/// `create_dir` 的 `AlreadyExists` 作为唯一性判据，撞名则重试。
 pub(crate) fn tmp_dir(prefix: &str) -> PathBuf {
     use std::sync::atomic::{AtomicU64, Ordering};
     static SEQ: AtomicU64 = AtomicU64::new(0);
@@ -188,8 +188,7 @@ pub(crate) fn tmp_dir(prefix: &str) -> PathBuf {
     loop {
         let nanos = SystemTime::now()
             .duration_since(UNIX_EPOCH)
-            .map(|d| d.as_nanos())
-            .unwrap_or(0);
+            .map_or(0, |d| d.as_nanos());
         let seq = SEQ.fetch_add(1, Ordering::Relaxed);
         let p = base.join(format!("{prefix}_{pid}_{nanos}_{seq}"));
         match fs::create_dir(&p) {
@@ -219,9 +218,9 @@ pub(crate) fn sha256_of(path: &Path) -> Result<String> {
 fn parquet_files(dir: &Path) -> Vec<PathBuf> {
     WalkDir::new(dir)
         .into_iter()
-        .filter_map(|e| e.ok())
+        .filter_map(std::result::Result::ok)
         .filter(|e| e.file_type().is_file())
-        .map(|e| e.into_path())
+        .map(walkdir::DirEntry::into_path)
         .filter(|p| p.extension().and_then(|s| s.to_str()) == Some("parquet"))
         .collect()
 }
@@ -245,7 +244,7 @@ pub(crate) fn table_count(db: &Path) -> Result<i64> {
 }
 
 fn run_checked(cmd: &mut Command, what: &str) -> Result<()> {
-    let out = cmd.output().with_context(|| format!("无法执行 {}", what))?;
+    let out = cmd.output().with_context(|| format!("无法执行 {what}"))?;
     if !out.status.success() {
         bail!(
             "{} 失败：{}",
@@ -282,7 +281,7 @@ pub(crate) fn export_db(db: &Path, out_dir: &Path) -> Result<()> {
     }
 }
 
-/// 自引用外键库（如 historical_claims.claim.parent_claim_id）的逻辑回退导出：
+/// 自引用外键库（如 `historical_claims.claim.parent_claim_id）的逻辑回退导出`：
 /// 逐表 `COPY … TO parquet` ＋ 由 `DESCRIBE` 生成 schema.sql／load.sql（保留列类型、NOT NULL、主键，不含 FK/CHECK）。
 fn export_db_logical(db: &Path, out_dir: &Path) -> Result<()> {
     fs::create_dir_all(out_dir)?;
@@ -563,7 +562,7 @@ fn backup_one(root: &Path, name: &str, rel: &str, log_path: &Path) -> Result<Opt
     let tmp = tmp_dir("duckdb_bak");
     fs::create_dir_all(&tmp)?;
     let gz = db_dir.join(format!("{stamp}.duckdb.gz"));
-    let src_size = fs::metadata(&src).map(|m| m.len()).unwrap_or(0);
+    let src_size = fs::metadata(&src).map_or(0, |m| m.len());
     let sha = sha256_of(&src).unwrap_or_default();
 
     let outcome = (|| -> Result<Value> {
@@ -590,7 +589,7 @@ fn backup_one(root: &Path, name: &str, rel: &str, log_path: &Path) -> Result<Opt
             name,
             stamp,
             src_size as f64 / 1048576.0,
-            fs::metadata(&gz).map(|m| m.len()).unwrap_or(0) as f64 / 1048576.0,
+            fs::metadata(&gz).map_or(0, |m| m.len()) as f64 / 1048576.0,
             integrity
         );
         Ok(json!({
@@ -599,7 +598,7 @@ fn backup_one(root: &Path, name: &str, rel: &str, log_path: &Path) -> Result<Opt
             "backup_file": format!("{stamp}.duckdb.gz"),
             "timestamp": stamp,
             "size_bytes": src_size,
-            "compressed_size_bytes": fs::metadata(&gz).map(|m| m.len()).unwrap_or(0),
+            "compressed_size_bytes": fs::metadata(&gz).map_or(0, |m| m.len()),
             "table_count": tables,
             "sha256": sha,
             "archive_format": "parquet-tar-gz",

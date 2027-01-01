@@ -161,8 +161,7 @@ fn atomic_write(path: &Path, value: &Value) -> Result<()> {
     let parent = path.parent().unwrap_or(Path::new("."));
     let nanos = SystemTime::now()
         .duration_since(UNIX_EPOCH)
-        .map(|d| d.as_nanos())
-        .unwrap_or(0);
+        .map_or(0, |d| d.as_nanos());
     let tmp = parent.join(format!(".wl_tmp_{}_{}", std::process::id(), nanos));
     fs::write(&tmp, serde_json::to_string_pretty(value)? + "\n")?;
     fs::rename(&tmp, path).with_context(|| format!("原子替换失败：{}", path.display()))?;
@@ -352,7 +351,7 @@ fn cmd_acquire(base: &Path, args: AcquireArgs<'_>) -> Result<i32> {
 
     let db_file = resolve_db(base, db, db_path)?;
     let live_max = max_claim_id.or(probe_max(base, db, db_path)?);
-    let session = session.map(str::to_string).unwrap_or_else(default_session);
+    let session = session.map_or_else(default_session, str::to_string);
     let mut payload = json!({
         "schema": SCHEMA,
         "db": db,
@@ -382,11 +381,11 @@ fn cmd_acquire(base: &Path, args: AcquireArgs<'_>) -> Result<i32> {
     }
 
     if live_max.is_none() {
-        if !existing {
+        if existing {
+            atomic_write(&lp, &payload)?;
+        } else {
             let mut f = OpenOptions::new().write(true).create_new(true).open(&lp)?;
             f.write_all((serde_json::to_string_pretty(&payload)? + "\n").as_bytes())?;
-        } else {
-            atomic_write(&lp, &payload)?;
         }
         println!(
             "{}",
@@ -407,7 +406,7 @@ fn cmd_acquire(base: &Path, args: AcquireArgs<'_>) -> Result<i32> {
     } else {
         match OpenOptions::new().write(true).create_new(true).open(&lp) {
             Ok(mut f) => {
-                f.write_all((serde_json::to_string_pretty(&payload)? + "\n").as_bytes())?
+                f.write_all((serde_json::to_string_pretty(&payload)? + "\n").as_bytes())?;
             }
             Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => {
                 println!(
@@ -474,7 +473,7 @@ fn cmd_release(base: &Path, args: ReleaseArgs<'_>) -> Result<i32> {
         return Ok(1);
     }
     let mut payload = read_json(&lp)?;
-    let session = session.map(str::to_string).unwrap_or_else(default_session);
+    let session = session.map_or_else(default_session, str::to_string);
     if payload.get("session").and_then(Value::as_str) != Some(session.as_str()) && !force {
         println!(
             "{}",
@@ -573,10 +572,9 @@ fn cmd_selftest() -> Result<i32> {
     let base = std::env::temp_dir().join(format!(
         "wl_selftest_{}_{}",
         std::process::id(),
-        std::time::SystemTime::now()
-            .duration_since(std::time::UNIX_EPOCH)
-            .map(|d| d.as_nanos())
-            .unwrap_or(0)
+        SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .map_or(0, |d| d.as_nanos())
     ));
     fs::create_dir(&base)?;
     fs::create_dir_all(base.join("04-现代研究文献"))?;
@@ -756,7 +754,7 @@ mod tests {
     #[test]
     fn lock_path_scope_db_is_global() {
         // 只构造路径、不做 IO：用构建目录下的确定路径即可，无需系统临时目录。
-        let base = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        let base = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
             .join("target")
             .join("wl_lock_path_test");
         let p = lock_path(&base, "historical_claims", "b081", "db").unwrap();

@@ -151,7 +151,7 @@ fn py_list(items: &[String]) -> String {
 fn py_int_triples(items: &[Key3]) -> String {
     let parts: Vec<String> = items
         .iter()
-        .map(|(a, b, c)| format!("({}, {}, {})", a, b, c))
+        .map(|(a, b, c)| format!("({a}, {b}, {c})"))
         .collect();
     format!("[{}]", parts.join(", "))
 }
@@ -329,7 +329,7 @@ fn design_sub_keys(mapdir: &Path) -> (VolMap, Vec<String>) {
             continue;
         };
         if !rows.is_empty() {
-            let have: BTreeSet<&str> = rows[0].keys().map(|s| s.as_str()).collect();
+            let have: BTreeSet<&str> = rows[0].keys().map(String::as_str).collect();
             let mut miss: Vec<String> = DESIGN_COLS
                 .iter()
                 .filter(|c| !have.contains(**c))
@@ -342,7 +342,7 @@ fn design_sub_keys(mapdir: &Path) -> (VolMap, Vec<String>) {
             }
         }
         for r in &rows {
-            let sid = r.get("subsection_id").map(|s| s.trim()).unwrap_or("");
+            let sid = r.get("subsection_id").map_or("", |s| s.trim());
             if let Some(m3) = sid_re().captures(sid) {
                 let a: u32 = m3.get(1).unwrap().as_str().parse().unwrap_or(0);
                 let b: u32 = m3.get(2).unwrap().as_str().parse().unwrap_or(0);
@@ -350,7 +350,7 @@ fn design_sub_keys(mapdir: &Path) -> (VolMap, Vec<String>) {
                 by_vol.entry(vn).or_default().insert((a, b, c));
             } else {
                 let short: String = sid.chars().take(30).collect();
-                bad.push(format!("V{:03} subsection_id 形制非法：{}", vn, short));
+                bad.push(format!("V{vn:03} subsection_id 形制非法：{short}"));
             }
         }
     }
@@ -495,10 +495,10 @@ fn run_gate(root: &Path, mapdir: &Path) -> Result<Vec<Row>> {
     // L 落盘批准标记
     let mut l_bad: Vec<String> = Vec::new();
     for vn in &all_vols {
-        let has_d = dkeys.get(vn).map(|s| !s.is_empty()).unwrap_or(false);
-        let has_t = tkeys.get(vn).map(|s| !s.is_empty()).unwrap_or(false);
+        let has_d = dkeys.get(vn).is_some_and(|s| !s.is_empty());
+        let has_t = tkeys.get(vn).is_some_and(|s| !s.is_empty());
         if has_d && has_t && !lands.contains(vn) {
-            l_bad.push(format!("V{:03}", vn));
+            l_bad.push(format!("V{vn:03}"));
         }
     }
     add(
@@ -566,16 +566,15 @@ fn selftest() -> u8 {
         std::process::id(),
         std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
-            .map(|d| d.as_nanos())
-            .unwrap_or(0)
+            .map_or(0, |d| d.as_nanos())
     ));
     let mut ok: Vec<String> = Vec::new();
     let mut bad: Vec<String> = Vec::new();
     let mut check = |name: &str, cond: bool, detail: String| {
         if cond {
-            ok.push(format!("{} {}", name, detail));
+            ok.push(format!("{name} {detail}"));
         } else {
-            bad.push(format!("{} {}", name, detail));
+            bad.push(format!("{name} {detail}"));
         }
     };
 
@@ -591,7 +590,7 @@ fn selftest() -> u8 {
     // 负向 1：outline 幽灵小节行
     let op = root.join("目录").join("data").join("outline.txt");
     let orig = fs::read_to_string(&op).expect("read outline");
-    mk(&op, &format!("{}  - 1.1.3 幽灵\n", orig));
+    mk(&op, &format!("{orig}  - 1.1.3 幽灵\n"));
     check(
         "负向 D1 幽灵行",
         run_gate(&root, &mapdir).expect("run_gate")[0].1 == "FAIL",
@@ -644,14 +643,14 @@ fn selftest() -> u8 {
     fs::rename(&ltmp, &lk).expect("restore land");
 
     for x in &ok {
-        println!("  [PASS] {}", x);
+        println!("  [PASS] {x}");
     }
     for x in &bad {
-        println!("  [FAIL] {}", x);
+        println!("  [FAIL] {x}");
     }
     println!("自检 {} 项，失败 {} 项", ok.len() + bad.len(), bad.len());
     let _ = fs::remove_dir_all(&base);
-    if bad.is_empty() { 0 } else { 1 }
+    u8::from(!bad.is_empty())
 }
 
 pub fn run(root: &Path, argv: &[String]) -> Result<ExitCode> {
@@ -678,17 +677,13 @@ pub fn run(root: &Path, argv: &[String]) -> Result<ExitCode> {
     if selftest_flag {
         return Ok(ExitCode::from(selftest()));
     }
-    let root_dir = root_arg
-        .map(PathBuf::from)
-        .unwrap_or_else(|| root.join(DEFAULT_ROOT));
-    let mapdir = map_arg
-        .map(PathBuf::from)
-        .unwrap_or_else(|| root_dir.join("映射"));
+    let root_dir = root_arg.map_or_else(|| root.join(DEFAULT_ROOT), PathBuf::from);
+    let mapdir = map_arg.map_or_else(|| root_dir.join("映射"), PathBuf::from);
     println!("小节设计台账一致性门禁（第三十八件）");
     let res = run_gate(&root_dir, &mapdir)?;
     let mut n_fail = 0;
     for (no, st, detail) in &res {
-        println!("  {} {} {}", st, no, detail);
+        println!("  {st} {no} {detail}");
         if st == "FAIL" {
             n_fail += 1;
         }
@@ -699,7 +694,7 @@ pub fn run(root: &Path, argv: &[String]) -> Result<ExitCode> {
         res.len() - n_fail,
         n_fail
     );
-    Ok(ExitCode::from(if n_fail > 0 { 1 } else { 0 }))
+    Ok(ExitCode::from(u8::from(n_fail > 0)))
 }
 
 #[cfg(test)]

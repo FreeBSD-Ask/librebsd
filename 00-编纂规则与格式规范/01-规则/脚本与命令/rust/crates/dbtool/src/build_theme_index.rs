@@ -1,4 +1,4 @@
-//! `dbtool build-theme-index` —— 大纲主题词索引生成器（簇B；替代 build_theme_index.py，G3）。
+//! `dbtool build-theme-index` —— 大纲主题词索引生成器（簇B；替代 `build_theme_index.py，G3`）。
 //!
 //! 扫描 `05-卷册大纲/` 四层树，按受控词表 `主题词表.json` 取词，生成 `chapter_keywords.json`
 //! （theme-index/4）与 `theme_index.json`（theme-reverse/2）。写盘复用 `wo007_idempotency`。
@@ -93,8 +93,8 @@ pub(crate) fn sha1_hex(data: &[u8]) -> String {
         h[4] = h[4].wrapping_add(e);
     }
     let mut s = String::with_capacity(40);
-    for x in h.iter() {
-        s.push_str(&format!("{:08x}", x));
+    for x in &h {
+        s.push_str(&format!("{x:08x}"));
     }
     s
 }
@@ -103,7 +103,7 @@ pub(crate) fn sha256_hex(data: &[u8]) -> String {
     let d = Sha256::digest(data);
     let mut s = String::with_capacity(64);
     for b in d {
-        s.push_str(&format!("{:02x}", b));
+        s.push_str(&format!("{b:02x}"));
     }
     s
 }
@@ -153,7 +153,7 @@ fn ser(v: &JVal, level: usize, indent: usize, out: &mut String) {
         JVal::Null => out.push_str("null"),
         JVal::Bool(b) => out.push_str(if *b { "true" } else { "false" }),
         JVal::Int(i) => out.push_str(&i.to_string()),
-        JVal::Float(f) => out.push_str(&format!("{}", f)),
+        JVal::Float(f) => out.push_str(&format!("{f}")),
         JVal::Str(s) => out.push_str(&py_str(s)),
         JVal::Arr(a) => {
             if a.is_empty() {
@@ -247,15 +247,15 @@ pub(crate) fn load_vocab(path: &Path) -> Result<(JVal, String), Fatal> {
     if !path.is_file() {
         return Err(Fatal(format!("词表不存在：{}", path.display())));
     }
-    let raw = std::fs::read(path).map_err(|e| Fatal(format!("读词表失败：{}", e)))?;
+    let raw = std::fs::read(path).map_err(|e| Fatal(format!("读词表失败：{e}")))?;
     let text = String::from_utf8_lossy(&raw);
-    let doc = crate::embed::parse_json(&text).map_err(|e| Fatal(format!("词表解析失败：{}", e)))?;
+    let doc = crate::embed::parse_json(&text).map_err(|e| Fatal(format!("词表解析失败：{e}")))?;
     let schema = as_obj(&doc)
         .and_then(|o| obj_get(o, "schema"))
         .and_then(as_str)
         .unwrap_or("");
     if schema != "theme-vocab/1" {
-        return Err(Fatal(format!("词表 schema 不符：{:?}", schema)));
+        return Err(Fatal(format!("词表 schema 不符：{schema:?}")));
     }
     Ok((doc, sha256_hex(&raw)))
 }
@@ -321,7 +321,7 @@ fn scan_tree(root: &Path) -> Result<Volumes, Fatal> {
         return Err(Fatal(format!("大纲树不存在：{}", root.display())));
     }
     let mut vnames: Vec<String> = std::fs::read_dir(root)
-        .map_err(|e| Fatal(format!("读树失败：{}", e)))?
+        .map_err(|e| Fatal(format!("读树失败：{e}")))?
         .flatten()
         .map(|e| e.file_name().to_string_lossy().into_owned())
         .filter(|n| root.join(n).is_dir() && vol_re().is_match(n))
@@ -332,7 +332,7 @@ fn scan_tree(root: &Path) -> Result<Volumes, Fatal> {
         let vnum: i64 = vol_re().captures(&vname).unwrap()[1].parse().unwrap();
         let vdir = root.join(&vname);
         let mut chdirs: Vec<String> = std::fs::read_dir(&vdir)
-            .map_err(|e| Fatal(format!("读卷失败：{}", e)))?
+            .map_err(|e| Fatal(format!("读卷失败：{e}")))?
             .flatten()
             .map(|e| e.file_name().to_string_lossy().into_owned())
             .filter(|d| vdir.join(d).is_dir() && ch_re().is_match(d))
@@ -342,10 +342,10 @@ fn scan_tree(root: &Path) -> Result<Volumes, Fatal> {
         for (ci, cname) in chdirs.iter().enumerate() {
             let m = ch_re().captures(cname).unwrap();
             let chnum: i64 = m[1].parse().unwrap();
-            let slug = m.get(2).map(|x| x.as_str()).unwrap_or("").to_string();
+            let slug = m.get(2).map_or("", |x| x.as_str()).to_string();
             let cdir = vdir.join(cname);
             let mut secdirs: Vec<String> = std::fs::read_dir(&cdir)
-                .map_err(|e| Fatal(format!("读章失败：{}", e)))?
+                .map_err(|e| Fatal(format!("读章失败：{e}")))?
                 .flatten()
                 .map(|e| e.file_name().to_string_lossy().into_owned())
                 .filter(|d| cdir.join(d).is_dir() && sec_re().is_match(d))
@@ -363,9 +363,9 @@ fn scan_tree(root: &Path) -> Result<Volumes, Fatal> {
                 let s2: i64 = sm[2].parse().unwrap();
                 let sslug = sm[3].to_string();
                 let sdir = cdir.join(sname);
-                let sec_key = format!("V{:02}-C{:03}-{}.{}", vnum, chnum, s1, s2);
+                let sec_key = format!("V{vnum:02}-C{chnum:03}-{s1}.{s2}");
                 let mut subfiles: Vec<String> = std::fs::read_dir(&sdir)
-                    .map_err(|e| Fatal(format!("读节失败：{}", e)))?
+                    .map_err(|e| Fatal(format!("读节失败：{e}")))?
                     .flatten()
                     .map(|e| e.file_name().to_string_lossy().into_owned())
                     .filter(|f| sub_re().is_match(f))
@@ -377,10 +377,10 @@ fn scan_tree(root: &Path) -> Result<Volumes, Fatal> {
                     let fg3 = fm[3].to_string();
                     let fg4 = fm[4].to_string();
                     let path = sdir.join(f);
-                    let rel = format!("{}/{}/{}/{}", vname, cname, sname, f);
-                    let fullpath = format!("{}/{}/{}/{}/{}", TREE, vname, cname, sname, f);
+                    let rel = format!("{vname}/{cname}/{sname}/{f}");
+                    let fullpath = format!("{TREE}/{vname}/{cname}/{sname}/{f}");
                     subs.push(Sub {
-                        key: format!("{}.{}", sec_key, fg3),
+                        key: format!("{sec_key}.{fg3}"),
                         slug: fg4.clone(),
                         rel,
                         path: fullpath,
@@ -395,7 +395,7 @@ fn scan_tree(root: &Path) -> Result<Volumes, Fatal> {
                 });
             }
             chapters.push(Ch {
-                key: format!("V{:02}-C{:03}", vnum, chnum),
+                key: format!("V{vnum:02}-C{chnum:03}"),
                 slug: slug.clone(),
                 first: ci == 0,
                 last: ci == chdirs.len() - 1,
@@ -474,7 +474,7 @@ fn domain_of(cid: &str, by_id: &HashMap<String, JVal>) -> Option<String> {
     } else {
         obj_get(o, "broader")
             .and_then(as_str)
-            .map(|s| s.to_string())
+            .map(ToString::to_string)
     }
 }
 fn label_of(cid: &str, by_id: &HashMap<String, JVal>) -> String {
@@ -482,9 +482,7 @@ fn label_of(cid: &str, by_id: &HashMap<String, JVal>) -> String {
         .get(cid)
         .and_then(as_obj)
         .and_then(|o| obj_get(o, "prefLabel"))
-        .and_then(as_str)
-        .map(|s| s.to_string())
-        .unwrap_or_else(|| cid.to_string())
+        .and_then(as_str).map_or_else(|| cid.to_string(), ToString::to_string)
 }
 
 fn pick_themes(
@@ -659,8 +657,7 @@ fn doc_counts(
     let text = std::fs::read_to_string(path).unwrap_or_default();
     let yao = yd_re()
         .captures(&text)
-        .map(|c| c[1].to_string())
-        .unwrap_or_default();
+        .map_or_default(|c| c[1].to_string());
     let t = cap(scan_text(title, trie, latin), 3);
     let y = cap(scan_text(&yao, trie, latin), 3);
     let b = cap(scan_text(&text, trie, latin), MAX_BODY_COUNT);
@@ -683,13 +680,13 @@ fn cap(counts: HashMap<String, i64>, limit: i64) -> HashMap<String, i64> {
 fn ch_key(cid: &str) -> Result<(i64, i64, i64, i64, i64), Fatal> {
     let m = ch_key_re()
         .captures(cid)
-        .ok_or_else(|| Fatal(format!("非法章键：{}", cid)))?;
+        .ok_or_else(|| Fatal(format!("非法章键：{cid}")))?;
     Ok((m[1].parse().unwrap(), m[2].parse().unwrap(), 0, 0, 0))
 }
 fn sec_key(sid: &str) -> Result<(i64, i64, i64, i64, i64), Fatal> {
     let m = sec_key_re()
         .captures(sid)
-        .ok_or_else(|| Fatal(format!("非法节键：{}", sid)))?;
+        .ok_or_else(|| Fatal(format!("非法节键：{sid}")))?;
     Ok((
         m[1].parse().unwrap(),
         m[2].parse().unwrap(),
@@ -701,7 +698,7 @@ fn sec_key(sid: &str) -> Result<(i64, i64, i64, i64, i64), Fatal> {
 fn sub_key(sid: &str) -> Result<(i64, i64, i64, i64, i64), Fatal> {
     let m = sub_key_re()
         .captures(sid)
-        .ok_or_else(|| Fatal(format!("非法小节键：{}", sid)))?;
+        .ok_or_else(|| Fatal(format!("非法小节键：{sid}")))?;
     Ok((
         m[1].parse().unwrap(),
         m[2].parse().unwrap(),
@@ -725,14 +722,13 @@ fn build_matcher(vocab: &JVal) -> (Node, HashMap<String, Vec<String>>, HashMap<S
     let banned: HashSet<String> = as_obj(vocab)
         .and_then(|o| obj_get(o, "banned"))
         .and_then(as_arr)
-        .map(|a| {
+        .map_or_default(|a| {
             a.iter()
                 .filter_map(as_str)
                 .map(|w| w.trim().to_lowercase())
                 .filter(|w| !w.is_empty())
                 .collect()
-        })
-        .unwrap_or_default();
+        });
     let _ = &banned;
     if let Some(concepts) = as_obj(vocab)
         .and_then(|o| obj_get(o, "concepts"))
@@ -899,28 +895,26 @@ fn build_docs(
     let banned: HashSet<String> = as_obj(vocab)
         .and_then(|o| obj_get(o, "banned"))
         .and_then(as_arr)
-        .map(|a| {
+        .map_or_default(|a| {
             a.iter()
                 .filter_map(as_str)
                 .map(|w| w.trim().to_lowercase())
                 .filter(|w| !w.is_empty())
                 .collect()
-        })
-        .unwrap_or_default();
+        });
     let vocab_labels: HashSet<String> = as_obj(vocab)
         .and_then(|o| obj_get(o, "concepts"))
         .and_then(as_arr)
-        .map(|a| {
+        .map_or_default(|a| {
             a.iter()
                 .filter_map(|c| {
                     as_obj(c)
                         .and_then(|o| obj_get(o, "prefLabel"))
                         .and_then(as_str)
-                        .map(|s| s.to_string())
+                        .map(ToString::to_string)
                 })
                 .collect()
-        })
-        .unwrap_or_default();
+        });
 
     // ---- Pass 0：子文档权重与小节选词
     let mut sub_docs: Vec<SubDoc> = Vec::new();
@@ -1058,7 +1052,7 @@ fn build_docs(
                     }
                     for t in extract_tech(
                         &x.title,
-                        sub_pick.get(&x.key).map(|v| v.as_slice()).unwrap_or(&[]),
+                        sub_pick.get(&x.key).map(Vec::as_slice).unwrap_or(&[]),
                         &by_id,
                     ) {
                         *tech_n.entry(t).or_insert(0) += 1;
@@ -1151,8 +1145,7 @@ fn build_docs(
                 if (row.themes.len() as i64) < need {
                     let ch_themes = chapters_out
                         .get(&c.key)
-                        .map(|ch| ch.themes.clone())
-                        .unwrap_or_default();
+                        .map_or_default(|ch| ch.themes.clone());
                     for cid in ch_themes {
                         if row.themes.contains(&cid) {
                             continue;
@@ -1208,8 +1201,7 @@ fn build_docs(
                 if doms.is_empty() {
                     doms = chapters_out
                         .get(&c.key)
-                        .map(|ch| ch.domains.iter().take(3).cloned().collect())
-                        .unwrap_or_default();
+                        .map_or_default(|ch| ch.domains.iter().take(3).cloned().collect());
                 }
                 if (row.themes.len() as i64) < need {
                     for d in &doms {
@@ -1238,8 +1230,7 @@ fn build_docs(
                     let before = row.themes.len();
                     let ch_themes = chapters_out
                         .get(&c.key)
-                        .map(|ch| ch.themes.clone())
-                        .unwrap_or_default();
+                        .map_or_default(|ch| ch.themes.clone());
                     for cid in ch_themes {
                         if !row.themes.contains(&cid) {
                             row.themes.push(cid.clone());
@@ -1369,8 +1360,7 @@ fn build_docs(
                 let tech: JVal = o
                     .iter()
                     .find(|(k, _)| k == "techTerms")
-                    .map(|(_, v)| v.clone())
-                    .unwrap_or(JVal::Arr(vec![]));
+                    .map_or(JVal::Arr(vec![]), |(_, v)| v.clone());
                 items.push((
                     cid.clone(),
                     JVal::Obj(vec![
@@ -1378,22 +1368,19 @@ fn build_docs(
                             "label".into(),
                             o.iter()
                                 .find(|(k, _)| k == "prefLabel")
-                                .map(|(_, v)| v.clone())
-                                .unwrap_or(JVal::Null),
+                                .map_or(JVal::Null, |(_, v)| v.clone()),
                         ),
                         (
                             "level".into(),
                             o.iter()
                                 .find(|(k, _)| k == "level")
-                                .map(|(_, v)| v.clone())
-                                .unwrap_or(JVal::Null),
+                                .map_or(JVal::Null, |(_, v)| v.clone()),
                         ),
                         (
                             "broader".into(),
                             o.iter()
                                 .find(|(k, _)| k == "broader")
-                                .map(|(_, v)| v.clone())
-                                .unwrap_or(JVal::Null),
+                                .map_or(JVal::Null, |(_, v)| v.clone()),
                         ),
                         ("tech".into(), tech),
                     ]),
@@ -1419,7 +1406,7 @@ fn build_docs(
                 ("vocab_sha256".into(), JVal::Str(vocab_sha.to_string())),
                 ("content_sha256".into(), JVal::Str(content_hash.to_string())),
                 ("extract".into(), JVal::Str("title+body".into())),
-                ("generated_at".into(), JVal::Str("".into())),
+                ("generated_at".into(), JVal::Str(String::new())),
             ]),
         ),
         ("themes".into(), themes_jval),
@@ -1609,7 +1596,7 @@ fn reverse_index(
     }
     if let Some(delta) = obj_get(&kw_obj, "subsection_delta").and_then(as_obj) {
         for (sid, row) in delta {
-            let sec = sid.rsplit_once('.').map(|x| x.0).unwrap_or("").to_string();
+            let sec = sid.rsplit_once('.').map_or("", |x| x.0).to_string();
             let chapter = obj_get(&kw_obj, "sections")
                 .and_then(as_obj)
                 .and_then(|o| obj_get(o, &sec))
@@ -1678,12 +1665,12 @@ fn reverse_index(
             JVal::Obj(vec![
                 ("schema".into(), JVal::Str(SCHEMA_REV.into())),
                 ("source".into(), JVal::Str(KW.into())),
-                ("source_sha256".into(), JVal::Str("".into())),
+                ("source_sha256".into(), JVal::Str(String::new())),
                 (
                     "subsection_policy".into(),
                     JVal::Str("sections+delta".into()),
                 ),
-                ("generated_at".into(), JVal::Str("".into())),
+                ("generated_at".into(), JVal::Str(String::new())),
             ]),
         ),
         ("themes".into(), JVal::Obj(items)),
@@ -1738,20 +1725,19 @@ pub(crate) fn load_disk(dir: &Path, name: &str) -> Result<Option<JVal>, Fatal> {
         return Ok(None);
     }
     let text =
-        std::fs::read_to_string(&p).map_err(|e| Fatal(format!("磁盘 {} 无法解析：{}", name, e)))?;
+        std::fs::read_to_string(&p).map_err(|e| Fatal(format!("磁盘 {name} 无法解析：{e}")))?;
     let doc = crate::embed::parse_json(&text)
-        .map_err(|e| Fatal(format!("磁盘 {} 无法解析：{}", name, e)))?;
+        .map_err(|e| Fatal(format!("磁盘 {name} 无法解析：{e}")))?;
     Ok(Some(doc))
 }
 pub(crate) fn arr_strings(o: &[(String, JVal)], k: &str) -> Vec<String> {
     obj_get(o, k)
         .and_then(as_arr)
-        .map(|a| {
+        .map_or_default(|a| {
             a.iter()
-                .filter_map(|c| as_str(c).map(|s| s.to_string()))
+                .filter_map(|c| as_str(c).map(ToString::to_string))
                 .collect()
         })
-        .unwrap_or_default()
 }
 
 pub(crate) fn check_all(out_dir: &Path, deep: bool) -> Result<Vec<String>, Fatal> {
@@ -1800,8 +1786,7 @@ pub(crate) fn check_all(out_dir: &Path, deep: bool) -> Result<Vec<String>, Fatal
     }
     let disk_ch: HashSet<String> = obj_get(&kw_obj, "chapters")
         .and_then(as_obj)
-        .map(|o| o.iter().map(|(k, _)| k.clone()).collect())
-        .unwrap_or_default();
+        .map_or_default(|o| o.iter().map(|(k, _)| k.clone()).collect());
     let tree_ch: HashSet<String> = volumes
         .0
         .iter()
@@ -1817,8 +1802,7 @@ pub(crate) fn check_all(out_dir: &Path, deep: bool) -> Result<Vec<String>, Fatal
     }
     let disk_sec: HashSet<String> = obj_get(&kw_obj, "sections")
         .and_then(as_obj)
-        .map(|o| o.iter().map(|(k, _)| k.clone()).collect())
-        .unwrap_or_default();
+        .map_or_default(|o| o.iter().map(|(k, _)| k.clone()).collect());
     let tree_sec: HashSet<String> = volumes
         .0
         .iter()
@@ -1893,8 +1877,7 @@ pub(crate) fn check_all(out_dir: &Path, deep: bool) -> Result<Vec<String>, Fatal
     }
     let rev_keys: HashSet<String> = obj_get(&rev_obj, "themes")
         .and_then(as_obj)
-        .map(|o| o.iter().map(|(k, _)| k.clone()).collect())
-        .unwrap_or_default();
+        .map_or_default(|o| o.iter().map(|(k, _)| k.clone()).collect());
     if rev_keys != used {
         problems.push("反查主题集与 keywords 使用集不符".into());
     }
@@ -1924,10 +1907,10 @@ pub(crate) fn check_all(out_dir: &Path, deep: bool) -> Result<Vec<String>, Fatal
             let secs: HashSet<String> = arr_strings(&ro, "sections").into_iter().collect();
             let dsub: HashSet<String> = arr_strings(&ro, "delta_subsections").into_iter().collect();
             if secs != *sec_by_theme.get(cid).unwrap_or(&HashSet::new()) {
-                problems.push(format!("反查节集不符：{}", cid));
+                problems.push(format!("反查节集不符：{cid}"));
             }
             if dsub != *delta_by_theme.get(cid).unwrap_or(&HashSet::new()) {
-                problems.push(format!("反查差分小节集不符：{}", cid));
+                problems.push(format!("反查差分小节集不符：{cid}"));
             }
         }
     }
@@ -2025,19 +2008,13 @@ pub(crate) fn write_all(out_dir: &Path) -> Result<Vec<String>, Fatal> {
 }
 
 pub(crate) fn list_stats(out_dir: &Path) -> Result<i32, Fatal> {
-    let kw = match load_disk(out_dir, KW)? {
-        Some(x) => x,
-        None => {
-            println!("缺派生件：先跑 --write");
-            return Ok(1);
-        }
+    let kw = if let Some(x) = load_disk(out_dir, KW)? { x } else {
+        println!("缺派生件：先跑 --write");
+        return Ok(1);
     };
-    let rev = match load_disk(out_dir, REV)? {
-        Some(x) => x,
-        None => {
-            println!("缺派生件：先跑 --write");
-            return Ok(1);
-        }
+    let rev = if let Some(x) = load_disk(out_dir, REV)? { x } else {
+        println!("缺派生件：先跑 --write");
+        return Ok(1);
     };
     let _ = rev;
     let kw_obj = as_obj(&kw).cloned().unwrap_or_default();
@@ -2157,8 +2134,7 @@ pub(crate) fn list_stats(out_dir: &Path) -> Result<i32, Fatal> {
                 "{} {:.2} MB",
                 name,
                 p.metadata()
-                    .map(|m| m.len() as f64 / 1048576.0)
-                    .unwrap_or(0.0)
+                    .map_or(0.0, |m| m.len() as f64 / 1048576.0)
             );
         }
     }
@@ -2204,7 +2180,7 @@ pub(crate) fn run_selftest(root: &Path) -> i32 {
         let volumes = scan_tree(&tmp).map_err(|e| e.0)?;
         let stats = tree_stats(&volumes);
         if stats != (1, 3, 3, 4) {
-            return Err(format!("tree_stats={:?}", stats));
+            return Err(format!("tree_stats={stats:?}"));
         }
         if volumes.0.first().map(|x| x.name.clone()) != Some(v.to_string()) {
             return Err("卷名".into());
@@ -2240,7 +2216,7 @@ pub(crate) fn run_selftest(root: &Path) -> i32 {
         }
         let n21 = arr_strings(sec_21, "themes").len() + arr_strings(sec_21, "auto").len();
         if !(3..=6).contains(&n21) {
-            return Err(format!("2.1 n={}", n21));
+            return Err(format!("2.1 n={n21}"));
         }
         let rev_themes = obj_get(as_obj(&rev).ok_or("rev 非对象")?, "themes")
             .and_then(as_obj)
@@ -2277,12 +2253,12 @@ pub(crate) fn run_selftest(root: &Path) -> i32 {
     })();
     let _ = std::fs::remove_dir_all(&tmp);
     match rt {
-        Ok(_) => {
+        Ok(()) => {
             println!("selftest: PASS（结构／元节／词数／反查／题面漂移均命中）");
             0
         }
         Err(e) => {
-            println!("selftest: FAIL {}", e);
+            println!("selftest: FAIL {e}");
             1
         }
     }
@@ -2318,15 +2294,15 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
         match write_all(&out_dir) {
             Ok(_) => match check_all(&out_dir, false) {
                 Ok(problems) => {
-                    if !problems.is_empty() {
+                    if problems.is_empty() {
+                        println!("写后复核 PASS");
+                        0
+                    } else {
                         println!("写后复核 FAIL {} 项：", problems.len());
                         for p in problems.iter().take(20) {
                             println!("  {p}");
                         }
                         1
-                    } else {
-                        println!("写后复核 PASS");
-                        0
                     }
                 }
                 Err(Fatal(m)) => {
@@ -2350,18 +2326,18 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
     } else {
         match check_all(&out_dir, deep) {
             Ok(problems) => {
-                if !problems.is_empty() {
-                    println!("主题词索引校验 FAIL {} 项：", problems.len());
-                    for p in problems.iter().take(40) {
-                        println!("  {p}");
-                    }
-                    1
-                } else {
+                if problems.is_empty() {
                     println!(
                         "主题词索引校验 PASS（schema {SCHEMA_KW}／{SCHEMA_REV}{}）",
                         if deep { "，deep" } else { "" }
                     );
                     0
+                } else {
+                    println!("主题词索引校验 FAIL {} 项：", problems.len());
+                    for p in problems.iter().take(40) {
+                        println!("  {p}");
+                    }
+                    1
                 }
             }
             Err(Fatal(m)) => {

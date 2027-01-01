@@ -208,7 +208,7 @@ fn build_maps(d: &str) -> Maps {
         .collect();
     for (i, (pos, vid)) in heads.iter().enumerate() {
         let s = *pos;
-        let e = heads.get(i + 1).map(|(p, _)| *p).unwrap_or(d.len());
+        let e = heads.get(i + 1).map_or(d.len(), |(p, _)| *p);
         let seg = &d[s..e];
         let chs: HashSet<i64> = ch_re()
             .captures_iter(seg)
@@ -216,8 +216,7 @@ fn build_maps(d: &str) -> Maps {
             .collect();
         vol_ch.insert(*vid, chs.clone());
         let chap_re = Regex::new(&format!(
-            r#"<h3 class="chapter" id="vol-{}-ch-(\d+)">"#,
-            vid
+            r#"<h3 class="chapter" id="vol-{vid}-ch-(\d+)">"#
         ))
         .unwrap();
         let chap_heads: Vec<(usize, i64)> = chap_re
@@ -229,13 +228,13 @@ fn build_maps(d: &str) -> Maps {
             })
             .collect();
         for (j, (cpos, cno)) in chap_heads.iter().enumerate() {
-            let ce = chap_heads.get(j + 1).map(|(p, _)| *p).unwrap_or(seg.len());
+            let ce = chap_heads.get(j + 1).map_or(seg.len(), |(p, _)| *p);
             let cpos_ch = seg[..*cpos].chars().count();
             let ce_ch = seg[..ce].chars().count();
             let area = char_slice(seg, cpos_ch, ce_ch);
             let mut secs = HashSet::new();
             for c in sn_re().captures_iter(&area) {
-                let y = c.get(1).map(|m| m.as_str()).unwrap_or("");
+                let y = c.get(1).map_or("", |m| m.as_str());
                 if y.matches('.').count() == 1
                     && let Some(part) = y.split('.').nth(1)
                     && let Ok(n) = part.parse()
@@ -267,13 +266,13 @@ fn check(v: Option<i64>, c: Option<i64>, sec: Option<i64>, m: &Maps) -> Option<S
         if c > max {
             return Some(format!("章越界（该卷仅 {max} 章）"));
         }
-        if !m.vol_ch.get(&v).map(|s| s.contains(&c)).unwrap_or(false) {
+        if !m.vol_ch.get(&v).is_some_and(|s| s.contains(&c)) {
             return Some("章号缺失".to_string());
         }
         if let Some(sec) = sec {
             let set = m.vol_sec.get(&(v, c));
-            if !set.map(|s| s.contains(&sec)).unwrap_or(false) {
-                let n = set.map(|s| s.len()).unwrap_or(0);
+            if !set.is_some_and(|s| s.contains(&sec)) {
+                let n = set.map_or(0, HashSet::len);
                 return Some(format!("节号缺失（该章仅 {n} 节）"));
             }
         }
@@ -305,21 +304,21 @@ fn run_gate(d: &str, selftest: bool) -> i32 {
     let mut div_ok = 0i64;
 
     for sm in src_re().captures_iter(d) {
-        let raw = sm.get(1).map(|m| m.as_str()).unwrap_or("");
+        let raw = sm.get(1).map_or("", |m| m.as_str());
         let t = strip_tags(raw);
         let tchars: Vec<char> = t.chars().collect();
         for caps in pat().captures_iter(&t) {
             let Some(whole) = caps.get(0) else { continue };
             let (form, vch) = if caps.name("a").is_some() {
-                ("A", caps.name("a").map(|m| m.as_str()).unwrap_or(""))
+                ("A", caps.name("a").map_or("", |m| m.as_str()))
             } else if caps.name("b1").is_some() {
-                ("B1", caps.name("b1").map(|m| m.as_str()).unwrap_or(""))
+                ("B1", caps.name("b1").map_or("", |m| m.as_str()))
             } else if caps.name("b2").is_some() {
-                ("B2", caps.name("b2").map(|m| m.as_str()).unwrap_or(""))
+                ("B2", caps.name("b2").map_or("", |m| m.as_str()))
             } else if caps.name("c").is_some() {
-                ("B3", caps.name("c").map(|m| m.as_str()).unwrap_or(""))
+                ("B3", caps.name("c").map_or("", |m| m.as_str()))
             } else {
-                ("B3", caps.name("e").map(|m| m.as_str()).unwrap_or(""))
+                ("B3", caps.name("e").map_or("", |m| m.as_str()))
             };
             // 手工复刻 Python 负面环视：卷起首形制前一字符不得属 NOTBARE。
             if form != "A" && !whole.as_str().starts_with('第') {
@@ -478,9 +477,9 @@ fn run_gate(d: &str, selftest: bool) -> i32 {
             "自检结论： {}",
             if ok_exempt && ok_pos { "PASS" } else { "FAIL" }
         );
-        return if ok_exempt && ok_pos { 0 } else { 1 };
+        return i32::from(!(ok_exempt && ok_pos));
     }
-    if bad_div.is_empty() { 0 } else { 1 }
+    i32::from(!bad_div.is_empty())
 }
 
 fn selftest_fixture() -> &'static str {

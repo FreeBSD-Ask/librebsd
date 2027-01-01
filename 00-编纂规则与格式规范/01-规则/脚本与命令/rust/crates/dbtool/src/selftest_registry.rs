@@ -6,6 +6,7 @@
 //! （`ExitCode` 无稳定内省接口，不在此强读）。
 
 /// 逐个执行自检并返回 (名称, 是否通过)。
+#[must_use]
 pub fn all() -> Vec<(&'static str, bool)> {
     vec![
         ("serve_index", crate::serve_index::selftest() == 0),
@@ -19,8 +20,7 @@ pub fn all() -> Vec<(&'static str, bool)> {
         (
             "page_budget",
             crate::page_budget::selftest()
-                .map(|c| c == 0)
-                .unwrap_or(false),
+                .is_ok_and(|c| c == 0),
         ),
         ("wo007_idempotency", crate::wo007_idempotency::selftest().0),
         ("audit_memory", crate::audit_memory::selftest() == 0),

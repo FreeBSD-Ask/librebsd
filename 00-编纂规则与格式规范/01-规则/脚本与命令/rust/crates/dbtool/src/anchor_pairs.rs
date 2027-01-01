@@ -3,13 +3,13 @@
 //!
 //! 对象：`05-卷册大纲/` 树内 `.md` 的 HTML 注释锚（多行感知）。家族模式：
 //!   * block     open/close 成对（可跨文件），全树 open==close；
-//!   * begin_end BEGIN/END，全树 begin==end；单标记豁免；
+//!   * `begin_end` BEGIN/END，全树 begin==end；单标记豁免；
 //!   * single    仅 open，不判平。
 //!
 //! T4 未闭合注释全局 FAIL；文件级一律 INFO。
 //!
 //! 退出码：`--check` 仅在 T4／G1／G2 命中时 1；否则 0；根缺失 2。
-//! `--selftest` 16 例（family_of 七形态、T4 三态、global_verdicts 六判据）。
+//! `--selftest` 16 `例（family_of` 七形态、T4 `三态、global_verdicts` 六判据）。
 
 use anyhow::Result;
 use regex::Regex;
@@ -85,7 +85,7 @@ fn collect_md(root: &Path) -> Vec<(String, PathBuf)> {
         let mut files = Vec::new();
         for e in rd.flatten() {
             let name = e.file_name().to_string_lossy().into_owned();
-            if e.file_type().map(|t| t.is_dir()).unwrap_or(false) {
+            if e.file_type().is_ok_and(|t| t.is_dir()) {
                 dirs.push(name);
             } else {
                 files.push(name);
@@ -138,12 +138,11 @@ struct Row {
 
 fn mode_of(fam: &str, kinds: &BTreeMap<String, HashSet<&'static str>>) -> &'static str {
     let ks = kinds.get(fam);
-    if ks.map(|s| s.contains("close")).unwrap_or(false) {
+    if ks.is_some_and(|s| s.contains("close")) {
         return "block";
     }
     if ks
-        .map(|s| s.contains("begin") || s.contains("end"))
-        .unwrap_or(false)
+        .is_some_and(|s| s.contains("begin") || s.contains("end"))
     {
         return "begin_end";
     }
@@ -182,7 +181,7 @@ fn scan(root: &Path) -> ScanOut {
         n_files += 1;
         let text = read_text(path);
         for m in comment_re().captures_iter(&text) {
-            if let Some((fam, kind)) = family_of(m.get(1).map(|x| x.as_str()).unwrap_or("")) {
+            if let Some((fam, kind)) = family_of(m.get(1).map_or("", |x| x.as_str())) {
                 kinds.entry(fam.clone()).or_default().insert(kind);
                 *totals.entry((fam, kind)).or_insert(0) += 1;
             }
@@ -254,7 +253,7 @@ fn run_gate(root: &Path, check: bool, json_path: Option<&str>, csv_path: Option<
         out.rows.len()
     );
     let mut tt: Vec<(&'static str, i64)> = out.type_totals.iter().map(|(k, v)| (*k, *v)).collect();
-    tt.sort();
+    tt.sort_unstable();
     let tt_s = if tt.is_empty() {
         "无".to_string()
     } else {
@@ -361,7 +360,7 @@ fn run_gate(root: &Path, check: bool, json_path: Option<&str>, csv_path: Option<
         });
         if let Ok(text) = serde_json::to_string_pretty(&val) {
             let _ = fs::write(jp, text + "\n");
-            println!("  明细 JSON：{}", jp);
+            println!("  明细 JSON：{jp}");
         }
     }
     let fails = out.gfails.len() + usize::from(out.t4 > 0);
@@ -369,9 +368,9 @@ fn run_gate(root: &Path, check: bool, json_path: Option<&str>, csv_path: Option<
     if fails == 0 {
         println!("  结论：PASS（全树差值归零）");
     } else {
-        println!("  结论：FAIL（{} 项全局判据）", fails);
+        println!("  结论：FAIL（{fails} 项全局判据）");
     }
-    if check && fails > 0 { 1 } else { 0 }
+    u8::from(check && fails > 0)
 }
 
 pub(crate) fn selftest() -> u8 {
@@ -383,10 +382,10 @@ pub(crate) fn selftest() -> u8 {
             (Some(f), Some((gf, gk))) => gf == f && *gk == want_kind,
             _ => false,
         };
-        if !ok {
-            format!("{name}: family_of 期望 {want_fam:?}/{want_kind} 实得 {got:?}")
-        } else {
+        if ok {
             String::new()
+        } else {
+            format!("{name}: family_of 期望 {want_fam:?}/{want_kind} 实得 {got:?}")
         }
     };
     let mut push = |s: String| {
@@ -424,13 +423,13 @@ pub(crate) fn selftest() -> u8 {
     push(fam_case("empty", "", None, "other"));
 
     let t4_case = |name: &str, text: &str, want: bool| {
-        if has_unclosed(text) != want {
+        if has_unclosed(text) == want {
+            String::new()
+        } else {
             format!(
                 "{name}: has_unclosed 期望 {want} 实得 {}",
                 has_unclosed(text)
             )
-        } else {
-            String::new()
         }
     };
     push(t4_case("closed-only", "<!-- A -->\n正文\n", false));
@@ -455,13 +454,13 @@ pub(crate) fn selftest() -> u8 {
         }
         let got = global_verdicts(&km, &tm);
         let mut codes: Vec<&str> = got.iter().map(|x| x.0).collect();
-        codes.sort();
+        codes.sort_unstable();
         let mut w: Vec<&str> = want.to_vec();
-        w.sort();
-        if codes != w {
-            format!("{name}: global_verdicts 期望 {w:?} 实得 {got:?}")
-        } else {
+        w.sort_unstable();
+        if codes == w {
             String::new()
+        } else {
+            format!("{name}: global_verdicts 期望 {w:?} 实得 {got:?}")
         }
     };
     push(g_case(

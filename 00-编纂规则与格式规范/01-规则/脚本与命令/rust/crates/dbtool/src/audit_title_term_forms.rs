@@ -331,22 +331,19 @@ fn find_bounded(text: &str, name: &str) -> Option<usize> {
         let before_ok = text[..pos]
             .chars()
             .next_back()
-            .map(|c| !ascii_alpha(c))
-            .unwrap_or(true);
+            .is_none_or(|c| !ascii_alpha(c));
         let end = pos + name.len();
         let after_ok = text[end..]
             .chars()
             .next()
-            .map(|c| !ascii_alpha(c))
-            .unwrap_or(true);
+            .is_none_or(|c| !ascii_alpha(c));
         if before_ok && after_ok {
             return Some(pos);
         }
         let step = text[pos..]
             .chars()
             .next()
-            .map(|c| c.len_utf8())
-            .unwrap_or(1);
+            .map_or(1, char::len_utf8);
         start = pos + step;
     }
     None
@@ -433,8 +430,7 @@ fn check_cell(text: &str, variants: &[(&'static str, String)]) -> Vec<Hit> {
         if !tok
             .chars()
             .next()
-            .map(|c| c.is_ascii_uppercase())
-            .unwrap_or(false)
+            .is_some_and(|c| c.is_ascii_uppercase())
         {
             continue;
         }
@@ -664,13 +660,12 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
     };
     let td = root.join("05-卷册大纲").join("映射").join("title-design");
     let has_files = fs::read_dir(&td)
-        .map(|rd| {
+        .is_ok_and(|rd| {
             rd.flatten().any(|e| {
                 let n = e.file_name().to_string_lossy().into_owned();
                 n.starts_with('V') && n.ends_with(".tsv") && e.path().is_file()
             })
-        })
-        .unwrap_or(false);
+        });
     if !has_files {
         print!("[EXIT2] 依赖缺失：判据非空纪律：台账目录为空{NL}");
         return Ok(ExitCode::from(2));
@@ -678,7 +673,12 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
 
     let blocks: Vec<&Row> = rows.iter().filter(|r| r.kind == "block").collect();
     let discs: Vec<&Row> = rows.iter().filter(|r| r.kind == "disc").collect();
-    if !blocks.is_empty() {
+    if blocks.is_empty() {
+        print!(
+            "[PASS] 官方名形态一致＋R35/R36 新判据零机拦（白名单 {} 项，全库题名＋论题扫描）{NL}",
+            OFFICIAL.len()
+        );
+    } else {
         let mut by_judge: std::collections::BTreeMap<&str, usize> =
             std::collections::BTreeMap::new();
         for r in &blocks {
@@ -696,11 +696,6 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
         for r in blocks.iter().take(10) {
             print!("  {} {} {} {}{NL}", r.hit_id, r.col_kind, r.judge, r.note);
         }
-    } else {
-        print!(
-            "[PASS] 官方名形态一致＋R35/R36 新判据零机拦（白名单 {} 项，全库题名＋论题扫描）{NL}",
-            OFFICIAL.len()
-        );
     }
     if !discs.is_empty() {
         print!("[披露] 拿不准形态 {} 处（不拦，人工判）：{NL}", discs.len());
@@ -708,5 +703,5 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
             print!("  {} {} {} {}{NL}", r.hit_id, r.col_kind, r.judge, r.note);
         }
     }
-    Ok(ExitCode::from(if blocks.is_empty() { 0 } else { 1 }))
+    Ok(ExitCode::from(u8::from(!blocks.is_empty())))
 }

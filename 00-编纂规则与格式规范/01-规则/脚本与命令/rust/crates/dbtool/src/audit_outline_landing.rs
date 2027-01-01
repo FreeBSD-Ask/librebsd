@@ -1,11 +1,11 @@
-//! `dbtool audit-outline-landing` —— 大纲落地一致性门禁 L1–L19（第三十七件；替代 audit_outline_landing.py）。
+//! `dbtool audit-outline-landing` —— 大纲落地一致性门禁 L1–L19（第三十七件；替代 `audit_outline_landing.py`）。
 //!
 //! 对 `05-卷册大纲/` 落地树做 L1–L19 全量一致性审计：目录真值／映射台账／磁盘落点／派生件四者是否自洽。
 //! 依赖映射台账（mapping.tsv／layout.tsv）的判据在映射基础设施未建时标 SKIP（不计 FAIL）。
 //!
 //! 用法：`dbtool audit-outline-landing [--root <大纲根>] [--map <映射层>] [--json] [--selftest] [--check]`。
 //! 退出码 0＝无 FAIL（可能有 SKIP）；1＝至少一条 FAIL；2＝致命错误（根或派生件缺失）。
-//! 依赖：regex、serde_json、sha2、walkdir（均已在工作区依赖内）；无 unsafe。
+//! `依赖：regex、serde_json、sha2、walkdir（均已在工作区依赖内）；无` unsafe。
 
 use anyhow::Result;
 use regex::Regex;
@@ -108,7 +108,7 @@ fn read_tsv(path: &Path) -> Option<Vec<Tsv>> {
     let text = read_bom_strip(path);
     let mut it = text.split('\n');
     let head = it.next().unwrap_or("").trim_end_matches('\r');
-    let header: Vec<String> = head.split('\t').map(|c| c.to_string()).collect();
+    let header: Vec<String> = head.split('\t').map(ToString::to_string).collect();
     let mut rows = Vec::new();
     for line in it {
         let line = line.trim_end_matches('\r');
@@ -144,15 +144,14 @@ fn need_cols(path: &Path, need: &[&str], name: &str) -> std::result::Result<(), 
     let miss: Vec<String> = need
         .iter()
         .filter(|n| !cols.contains(**n))
-        .map(|n| n.to_string())
+        .map(ToString::to_string)
         .collect();
     if !miss.is_empty() {
         let mut miss_sorted = miss.clone();
         miss_sorted.sort();
         let cols_sorted: Vec<String> = cols.into_iter().collect();
         println!(
-            "FATAL {} 缺列：{:?}（实有 {:?}）",
-            name, miss_sorted, cols_sorted
+            "FATAL {name} 缺列：{miss_sorted:?}（实有 {cols_sorted:?}）"
         );
         return Err(());
     }
@@ -266,7 +265,7 @@ fn listdir_sorted(p: &Path) -> Vec<String> {
         .into_iter()
         .flatten()
         .flatten()
-        .filter_map(|e| e.file_name().to_str().map(|s| s.to_string()))
+        .filter_map(|e| e.file_name().to_str().map(ToString::to_string))
         .collect();
     v.sort();
     v
@@ -378,7 +377,7 @@ fn is_tool_cache(name: &str) -> bool {
 fn count_active(targets: &[Tsv]) -> (i64, i64, i64, i64, Vec<Tsv>) {
     let active: Vec<Tsv> = targets
         .iter()
-        .filter(|r| r.get("status").map(|s| s == "ACTIVE").unwrap_or(false))
+        .filter(|r| r.get("status").is_some_and(|s| s == "ACTIVE"))
         .cloned()
         .collect();
     let mut nv = 0;
@@ -386,7 +385,7 @@ fn count_active(targets: &[Tsv]) -> (i64, i64, i64, i64, Vec<Tsv>) {
     let mut ns = 0;
     let mut nss = 0;
     for r in &active {
-        match r.get("level").map(|s| s.as_str()) {
+        match r.get("level").map(String::as_str) {
             Some("vol") => nv += 1,
             Some("ch") => nc += 1,
             Some("sec") => ns += 1,
@@ -519,15 +518,12 @@ fn run_gate(root: &Path, mapdir: &Path) -> GR {
     }
     let mapdir = mapdir.to_path_buf();
     let targets_raw = read_tsv(&mapdir.join("targets.tsv"));
-    let targets = match targets_raw {
-        Some(t) => t,
-        None => {
-            println!(
-                "FATAL 缺 {}/targets.tsv（目标注册表；先跑 outline_registry.py --write）",
-                mapdir.display()
-            );
-            return Err(FatalErr);
-        }
+    let targets = if let Some(t) = targets_raw { t } else {
+        println!(
+            "FATAL 缺 {}/targets.tsv（目标注册表；先跑 outline_registry.py --write）",
+            mapdir.display()
+        );
+        return Err(FatalErr);
     };
     let mut mapping = read_tsv(&mapdir.join("mapping.tsv"));
     let layout = read_tsv(&mapdir.join("layout.tsv"));
@@ -562,7 +558,7 @@ fn run_gate(root: &Path, mapdir: &Path) -> GR {
 
     let tree = scan_tree(root);
     let mut targets_norm = targets.clone();
-    for r in targets_norm.iter_mut() {
+    for r in &mut targets_norm {
         let s = r
             .get("status")
             .cloned()
@@ -613,16 +609,11 @@ fn run_gate(root: &Path, mapdir: &Path) -> GR {
         .clone()
         .unwrap_or_default()
         .into_iter()
-        .filter(|r| r.get("status").map(|s| s == "CONFIRMED").unwrap_or(false))
+        .filter(|r| r.get("status").is_some_and(|s| s == "CONFIRMED"))
         .collect();
 
     // L2
-    if !has_map {
-        res.push(skip(
-            "L2",
-            "映射基础设施未建（mapping.tsv／layout.tsv 不存在）",
-        ));
-    } else {
+    if has_map {
         let mut miss = 0;
         for r in &confirmed {
             let rel = lay
@@ -638,6 +629,11 @@ fn run_gate(root: &Path, mapdir: &Path) -> GR {
             verdict: if miss == 0 { "PASS" } else { "FAIL" },
             detail: format!("confirmed={} missing={}", confirmed.len(), miss),
         });
+    } else {
+        res.push(skip(
+            "L2",
+            "映射基础设施未建（mapping.tsv／layout.tsv 不存在）",
+        ));
     }
 
     // design 台账
@@ -701,9 +697,7 @@ fn run_gate(root: &Path, mapdir: &Path) -> GR {
         .collect();
 
     // L3
-    if !has_map {
-        res.push(skip("L3", "映射基础设施未建"));
-    } else {
+    if has_map {
         let mapped: BTreeSet<String> = confirmed
             .iter()
             .filter_map(|r| {
@@ -726,6 +720,8 @@ fn run_gate(root: &Path, mapdir: &Path) -> GR {
                 extra
             ),
         });
+    } else {
+        res.push(skip("L3", "映射基础设施未建"));
     }
 
     // L4
@@ -765,8 +761,7 @@ fn run_gate(root: &Path, mapdir: &Path) -> GR {
             || h1[want.len()..]
                 .chars()
                 .next()
-                .map(|c| c.is_ascii_digit())
-                .unwrap_or(false)
+                .is_some_and(|c| c.is_ascii_digit())
         {
             h1bad += 1;
         }
@@ -817,18 +812,14 @@ fn run_gate(root: &Path, mapdir: &Path) -> GR {
             if old_ref_has(&text, re)
                 && !src_by_dest
                     .get(&rel)
-                    .map(|s| unresolved.contains(s))
-                    .unwrap_or(false)
+                    .is_some_and(|s| unresolved.contains(s))
             {
                 hits.push(rel);
             }
         }
         hits
     };
-    if !has_map {
-        res.push(skip("L5", "映射基础设施未建"));
-        res.push(skip("L16", "映射基础设施未建"));
-    } else {
+    if has_map {
         let h5 = oldref_hits(old3_re());
         res.push(Check {
             no: "L5".into(),
@@ -841,12 +832,13 @@ fn run_gate(root: &Path, mapdir: &Path) -> GR {
             verdict: if h16.is_empty() { "PASS" } else { "FAIL" },
             detail: format!("ledger={} unlisted old2={}", unresolved.len(), h16.len()),
         });
+    } else {
+        res.push(skip("L5", "映射基础设施未建"));
+        res.push(skip("L16", "映射基础设施未建"));
     }
 
     // L6
-    if !has_map {
-        res.push(skip("L6", "映射基础设施未建"));
-    } else {
+    if has_map {
         let mut seen: BTreeMap<String, Vec<String>> = BTreeMap::new();
         for p in &dest_md {
             let h = sha256_hex(&read_raw(p));
@@ -856,14 +848,14 @@ fn run_gate(root: &Path, mapdir: &Path) -> GR {
         res.push(Check {
             no: "L6".into(),
             verdict: if dups == 0 { "PASS" } else { "FAIL" },
-            detail: format!("duplicate hash groups={}", dups),
+            detail: format!("duplicate hash groups={dups}"),
         });
+    } else {
+        res.push(skip("L6", "映射基础设施未建"));
     }
 
     // L7
-    if !has_map {
-        res.push(skip("L7", "映射基础设施未建"));
-    } else {
+    if has_map {
         let sp = root.join("SUMMARY.md");
         let summary = if sp.is_file() {
             read_lossy(&sp)
@@ -909,13 +901,15 @@ fn run_gate(root: &Path, mapdir: &Path) -> GR {
                 emptydest
             ),
         });
+    } else {
+        res.push(skip("L7", "映射基础设施未建"));
     }
 
     // L8
     let kwp = root.join("chapter_keywords.json");
     let mut sec_keys: BTreeSet<String> = BTreeSet::new();
     for r in &active {
-        if r.get("level").map(|s| s == "sec").unwrap_or(false) {
+        if r.get("level").is_some_and(|s| s == "sec") {
             let vol = r.get("vol_no").and_then(|s| s.parse::<i64>().ok());
             let ch = r.get("ch_no").and_then(|s| s.parse::<i64>().ok());
             let secno = r
@@ -925,34 +919,23 @@ fn run_gate(root: &Path, mapdir: &Path) -> GR {
                 .trim()
                 .to_string();
             if let (Some(vol), Some(ch)) = (vol, ch) {
-                sec_keys.insert(format!("V{:02}-C{:03}-{}", vol, ch, secno));
+                sec_keys.insert(format!("V{vol:02}-C{ch:03}-{secno}"));
             }
         }
     }
-    if !kwp.is_file() {
-        if nv == 0 && nc == 0 && ns == 0 {
-            res.push(skip("L8", "空树且缺 chapter_keywords.json"));
-        } else {
-            res.push(Check {
-                no: "L8".into(),
-                verdict: "FAIL",
-                detail: "缺 chapter_keywords.json".into(),
-            });
-        }
-    } else {
+    if kwp.is_file() {
         match serde_json::from_str::<Value>(&read_lossy(&kwp)) {
             Ok(doc) => {
                 let meta = doc.get("meta").cloned().unwrap_or(Value::Null);
                 let kset: BTreeSet<String> = doc
                     .get("sections")
                     .and_then(|v| v.as_object())
-                    .map(|o| o.keys().cloned().collect())
-                    .unwrap_or_default();
+                    .map_or_default(|o| o.keys().cloned().collect());
                 let nsec = kset.len();
                 let schema = meta.get("schema").and_then(|v| v.as_str()).unwrap_or("");
-                let mv = meta.get("volumes").and_then(|v| v.as_i64());
-                let mc = meta.get("chapters").and_then(|v| v.as_i64());
-                let ms = meta.get("sections").and_then(|v| v.as_i64());
+                let mv = meta.get("volumes").and_then(Value::as_i64);
+                let mc = meta.get("chapters").and_then(Value::as_i64);
+                let ms = meta.get("sections").and_then(Value::as_i64);
                 let ok8 = schema == "theme-index/4"
                     && (mv, mc, ms) == (Some(nv), Some(nc), Some(ns))
                     && kset == sec_keys;
@@ -976,9 +959,17 @@ fn run_gate(root: &Path, mapdir: &Path) -> GR {
             Err(e) => res.push(Check {
                 no: "L8".into(),
                 verdict: "FAIL",
-                detail: format!("解析失败：{}", e),
+                detail: format!("解析失败：{e}"),
             }),
         }
+    } else if nv == 0 && nc == 0 && ns == 0 {
+        res.push(skip("L8", "空树且缺 chapter_keywords.json"));
+    } else {
+        res.push(Check {
+            no: "L8".into(),
+            verdict: "FAIL",
+            detail: "缺 chapter_keywords.json".into(),
+        });
     }
 
     // L9
@@ -992,7 +983,7 @@ fn run_gate(root: &Path, mapdir: &Path) -> GR {
     res.push(Check {
         no: "L9".into(),
         verdict: if encbad == 0 { "PASS" } else { "FAIL" },
-        detail: format!("encoding bad={}", encbad),
+        detail: format!("encoding bad={encbad}"),
     });
 
     // L10
@@ -1013,9 +1004,7 @@ fn run_gate(root: &Path, mapdir: &Path) -> GR {
     });
 
     // L11
-    if !has_map {
-        res.push(skip("L11", "映射基础设施未建"));
-    } else {
+    if has_map {
         let mut drift = 0;
         for r in layout.clone().unwrap_or_default() {
             let rel = r.get("dest_relpath").cloned().unwrap_or_default();
@@ -1028,29 +1017,28 @@ fn run_gate(root: &Path, mapdir: &Path) -> GR {
             verdict: if drift == 0 { "PASS" } else { "FAIL" },
             detail: format!(
                 "layout={} drift={}",
-                layout.as_ref().map(|l| l.len()).unwrap_or(0),
+                layout.as_ref().map_or(0, Vec::len),
                 drift
             ),
         });
+    } else {
+        res.push(skip("L11", "映射基础设施未建"));
     }
 
     // L12
-    if !has_map {
-        res.push(skip("L12", "映射基础设施未建"));
-    } else {
+    if has_map {
         let lost_ledger: BTreeSet<String> = read_tsv(&mapdir.join("target-lost.tsv"))
-            .map(|rows| {
+            .map_or_default(|rows| {
                 rows.into_iter()
                     .filter_map(|r| r.get("source_id").cloned())
                     .collect()
-            })
-            .unwrap_or_default();
+            });
         let lost = mapping
             .clone()
             .unwrap_or_default()
             .into_iter()
             .filter(|r| {
-                r.get("status").map(|s| s == "TARGET_LOST").unwrap_or(false)
+                r.get("status").is_some_and(|s| s == "TARGET_LOST")
                     && !lost_ledger.contains(&r.get("source_id").cloned().unwrap_or_default())
             })
             .count();
@@ -1059,12 +1047,12 @@ fn run_gate(root: &Path, mapdir: &Path) -> GR {
             verdict: if lost == 0 { "PASS" } else { "FAIL" },
             detail: format!("unlisted target_lost={} ledger={}", lost, lost_ledger.len()),
         });
+    } else {
+        res.push(skip("L12", "映射基础设施未建"));
     }
 
     // L13
-    if !has_map {
-        res.push(skip("L13", "映射基础设施未建"));
-    } else {
+    if has_map {
         // 复刻 Python `{r.get("source_id") for r in rows}`：缺 source_id 列时集合含一个 None
         // （len 计 1，但真 sid 永不命中），故以 over_has_none 单列。
         let over_rows = read_tsv(&mapdir.join("path-overlong.tsv")).unwrap_or_default();
@@ -1115,17 +1103,18 @@ fn run_gate(root: &Path, mapdir: &Path) -> GR {
                 "FAIL"
             },
             detail: format!(
-                "over260={} ledger={} badpath={}",
-                over, over_ledger_len, badname
+                "over260={over} ledger={over_ledger_len} badpath={badname}"
             ),
         });
+    } else {
+        res.push(skip("L13", "映射基础设施未建"));
     }
 
     // L14
     let mut keys: Vec<String> = Vec::new();
     let mut badnum = 0;
     for r in &active {
-        if r.get("level").map(|s| s == "sec").unwrap_or(false) {
+        if r.get("level").is_some_and(|s| s == "sec") {
             let vol = r.get("vol_no").and_then(|s| s.parse::<i64>().ok());
             let ch = r.get("ch_no").and_then(|s| s.parse::<i64>().ok());
             let secno = r
@@ -1136,7 +1125,7 @@ fn run_gate(root: &Path, mapdir: &Path) -> GR {
                 .to_string();
             match (vol, ch) {
                 (Some(vol), Some(ch)) if !secno.is_empty() => {
-                    keys.push(format!("V{:02}-C{:03}-{}", vol, ch, secno))
+                    keys.push(format!("V{vol:02}-C{ch:03}-{secno}"));
                 }
                 _ => badnum += 1,
             }
@@ -1163,16 +1152,13 @@ fn run_gate(root: &Path, mapdir: &Path) -> GR {
     });
 
     // L15
-    if !has_map {
-        res.push(skip("L15", "映射基础设施未建"));
-    } else {
+    if has_map {
         let remap_ledger: BTreeMap<String, Tsv> = read_tsv(&mapdir.join("remap.tsv"))
-            .map(|rows| {
+            .map_or_default(|rows| {
                 rows.into_iter()
                     .filter_map(|r| r.get("source_id").cloned().map(|k| (k, r)))
                     .collect()
-            })
-            .unwrap_or_default();
+            });
         let by_id: BTreeMap<String, Tsv> = targets_norm
             .iter()
             .filter_map(|r| r.get("node_id").cloned().map(|k| (k, r.clone())))
@@ -1183,15 +1169,14 @@ fn run_gate(root: &Path, mapdir: &Path) -> GR {
             let ids: Vec<String> = sep_re
                 .split(row.get("successor_ids").cloned().unwrap_or_default().trim())
                 .filter(|x| !x.is_empty())
-                .map(|x| x.to_string())
+                .map(ToString::to_string)
                 .collect();
             let bad = ids.is_empty()
                 || ids.iter().any(|x| {
                     by_id
                         .get(x)
                         .and_then(|r2| r2.get("status"))
-                        .map(|s| s != "ACTIVE")
-                        .unwrap_or(true)
+                        .is_none_or(|s| s != "ACTIVE")
                 });
             if bad {
                 bad_succ += 1;
@@ -1202,7 +1187,7 @@ fn run_gate(root: &Path, mapdir: &Path) -> GR {
             .unwrap_or_default()
             .into_iter()
             .filter(|r| {
-                r.get("status").map(|s| s == "REMAP").unwrap_or(false)
+                r.get("status").is_some_and(|s| s == "REMAP")
                     && !remap_ledger.contains_key(&r.get("source_id").cloned().unwrap_or_default())
             })
             .count();
@@ -1220,6 +1205,8 @@ fn run_gate(root: &Path, mapdir: &Path) -> GR {
                 bad_succ
             ),
         });
+    } else {
+        res.push(skip("L15", "映射基础设施未建"));
     }
 
     // L17
@@ -1270,7 +1257,7 @@ fn run_gate(root: &Path, mapdir: &Path) -> GR {
     }
     overname.sort_by_key(|x| std::cmp::Reverse(x.0));
     let l18_detail = if overname.is_empty() {
-        format!("md={} over255=0", n_md)
+        format!("md={n_md} over255=0")
     } else {
         format!(
             "md={} over255={} 首例={}B {}",
@@ -1316,9 +1303,9 @@ fn run_gate(root: &Path, mapdir: &Path) -> GR {
             }
         }
         let skeys = summary_sub_keys(&summary_p);
-        let o_no_t: Vec<_> = okeys.difference(&tkeys).cloned().collect();
-        let t_no_o: Vec<_> = tkeys.difference(&okeys).cloned().collect();
-        let s_sym: BTreeSet<_> = skeys.symmetric_difference(&okeys).cloned().collect();
+        let o_no_t: Vec<_> = okeys.difference(&tkeys).copied().collect();
+        let t_no_o: Vec<_> = tkeys.difference(&okeys).copied().collect();
+        let s_sym: BTreeSet<_> = skeys.symmetric_difference(&okeys).copied().collect();
         let s_diff: Vec<_> = s_sym.into_iter().collect();
         let ok19 = okeys == tkeys && tkeys == skeys;
         let first = o_no_t.first().or(t_no_o.first()).or(s_diff.first());
@@ -1338,7 +1325,7 @@ fn run_gate(root: &Path, mapdir: &Path) -> GR {
                 o_no_t.len(),
                 t_no_o.len(),
                 s_diff.len(),
-                first.map(|x| format!("({:?},)", x)).unwrap_or_default()
+                first.map_or_default(|x| format!("({x:?},)"))
             )
         };
         res.push(Check {
@@ -1371,7 +1358,7 @@ fn skip(no: &str, reason: &str) -> Check {
 fn sha256_hex(b: &[u8]) -> String {
     let mut h = Sha256::new();
     h.update(b);
-    h.finalize().iter().map(|x| format!("{:02x}", x)).collect()
+    h.finalize().iter().map(|x| format!("{x:02x}")).collect()
 }
 
 fn relpath(p: &Path, root: &Path) -> String {
@@ -1443,7 +1430,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
                 };
                 println!("{}", serde_json::to_string_pretty(&out).unwrap_or_default());
             }
-            Ok(ExitCode::from(if fails > 0 { 1 } else { 0 }))
+            Ok(ExitCode::from(u8::from(fails > 0)))
         }
     }
 }
@@ -1515,7 +1502,7 @@ fn build_fixture(base: &Path) -> PathBuf {
             "active".into(),
             "2026-10-23".into(),
             "2026-10-23".into(),
-            "".into(),
+            String::new(),
         ]
     })
     .collect();
@@ -1570,7 +1557,7 @@ fn build_fixture(base: &Path) -> PathBuf {
         &lrows,
     );
     let summary = "# Summary\n\n- 第01卷-合成甲\n    - 第1章-甲一\n        - 1.1-甲一节\n                            - 1.1.1-甲一一.md\n    - 第2章-甲二\n        - 2.1-甲二节\n                            - 2.1.1-甲二一.md\n- 第02卷-合成乙\n    - 第1章-乙一\n        - 1.1-乙一节\n                            - 1.1.1-乙一一.md\n        - 1.2-乙一二节";
-    mk(&root.join("SUMMARY.md"), &format!("{}\n", summary));
+    mk(&root.join("SUMMARY.md"), &format!("{summary}\n"));
     mk(
         &root.join("目录/data/outline.txt"),
         "# 第一卷  合成甲\n> 本卷所书皆为形式主义化的重构。\n## 第 1 章 甲一\n- 1.1 甲一节\n  - 1.1.1 甲一一\n## 第 2 章 甲二\n- 2.1 甲二节\n  - 2.1.1 甲二一\n# 第二卷  合成乙\n## 第 1 章 乙一\n- 1.1 乙一节\n  - 1.1.1 乙一一\n",
@@ -1590,8 +1577,7 @@ fn build_fixture(base: &Path) -> PathBuf {
 fn selftest_impl() -> i32 {
     let nanos = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
-        .map(|d| d.as_nanos())
-        .unwrap_or(0);
+        .map_or(0, |d| d.as_nanos());
     let base = std::env::temp_dir().join(format!("landing_gate_{}_{}", std::process::id(), nanos));
     let _ = std::fs::create_dir_all(&base);
     let mut ok: Vec<String> = Vec::new();
@@ -1630,7 +1616,7 @@ fn selftest_impl() -> i32 {
     mk(&gk, "");
     chk!(
         "负向 L17 并存",
-        g().get("L17").map(|v| v.0 == "FAIL").unwrap_or(false),
+        g().get("L17").is_some_and(|v| v.0 == "FAIL"),
         ""
     );
     let _ = std::fs::remove_file(&gk);
@@ -1643,7 +1629,7 @@ fn selftest_impl() -> i32 {
     mk(&p18, "# 9.9.9 长名\n");
     chk!(
         "负向 L18 超 255 字节",
-        g().get("L18").map(|v| v.0 == "FAIL").unwrap_or(false),
+        g().get("L18").is_some_and(|v| v.0 == "FAIL"),
         ""
     );
     let _ = std::fs::remove_file(&p18);
@@ -1651,10 +1637,10 @@ fn selftest_impl() -> i32 {
     // L19 幽灵小节行
     let op = root.join("目录/data/outline.txt");
     let orig = read_lossy(&op);
-    mk(&op, &format!("{}  - 1.1.2 幽灵小节\n", orig));
+    mk(&op, &format!("{orig}  - 1.1.2 幽灵小节\n"));
     chk!(
         "负向 L19 幽灵行",
-        g().get("L19").map(|v| v.0 == "FAIL").unwrap_or(false),
+        g().get("L19").is_some_and(|v| v.0 == "FAIL"),
         ""
     );
     mk(&op, &orig);
@@ -1664,7 +1650,7 @@ fn selftest_impl() -> i32 {
     let _ = std::fs::rename(&miss, miss.with_extension("md.tmp"));
     chk!(
         "负向 L19 缺 .md",
-        g().get("L19").map(|v| v.0 == "FAIL").unwrap_or(false),
+        g().get("L19").is_some_and(|v| v.0 == "FAIL"),
         ""
     );
     let _ = std::fs::rename(miss.with_extension("md.tmp"), &miss);
@@ -1674,7 +1660,7 @@ fn selftest_impl() -> i32 {
     mk(&p4, "# 9.9.9 错号\n");
     chk!(
         "负向 L4 H1 不符",
-        g().get("L4").map(|v| v.0 == "FAIL").unwrap_or(false),
+        g().get("L4").is_some_and(|v| v.0 == "FAIL"),
         ""
     );
     mk(&p4, "# 2.1.1 甲二一\n");
@@ -1684,7 +1670,7 @@ fn selftest_impl() -> i32 {
     let _ = std::fs::write(&p9, "# 1.1.1 乙一一\r\n");
     chk!(
         "负向 L9 CRLF",
-        g().get("L9").map(|v| v.0 == "FAIL").unwrap_or(false),
+        g().get("L9").is_some_and(|v| v.0 == "FAIL"),
         ""
     );
     mk(&p9, "# 1.1.1 乙一一\n");
@@ -1696,7 +1682,7 @@ fn selftest_impl() -> i32 {
     );
     chk!(
         "负向 L1 计数不符",
-        g().get("L1").map(|v| v.0 == "FAIL").unwrap_or(false),
+        g().get("L1").is_some_and(|v| v.0 == "FAIL"),
         ""
     );
     let _ = std::fs::remove_dir_all(root.join("第02卷-合成乙/第1章-乙一/1.3-多余节"));
@@ -1706,7 +1692,7 @@ fn selftest_impl() -> i32 {
     mk(&extra, "# 1.1.2 多出\n");
     chk!(
         "负向 L3 多余落点",
-        g().get("L3").map(|v| v.0 == "FAIL").unwrap_or(false),
+        g().get("L3").is_some_and(|v| v.0 == "FAIL"),
         ""
     );
     let _ = std::fs::remove_file(&extra);
@@ -1748,7 +1734,7 @@ fn selftest_impl() -> i32 {
     write_tsv(&mpath, &["source_id", "source_relpath", "status"], &gm);
     chk!(
         "负向 L2 落点缺失",
-        g().get("L2").map(|v| v.0 == "FAIL").unwrap_or(false),
+        g().get("L2").is_some_and(|v| v.0 == "FAIL"),
         ""
     );
     write_tsv(
@@ -1768,13 +1754,13 @@ fn selftest_impl() -> i32 {
     mk(&p5, "# 1.1.1 甲一一\n\n参见 005.2.1 旧节。\n");
     chk!(
         "负向 L5 旧三段号",
-        g().get("L5").map(|v| v.0 == "FAIL").unwrap_or(false),
+        g().get("L5").is_some_and(|v| v.0 == "FAIL"),
         ""
     );
     mk(&p5, "# 1.1.1 甲一一\n\n日期 2024.1.20 不应命中。\n");
     chk!(
         "负向 L5 日期不误判",
-        g().get("L5").map(|v| v.0 == "PASS").unwrap_or(false),
+        g().get("L5").is_some_and(|v| v.0 == "PASS"),
         ""
     );
 
@@ -1782,7 +1768,7 @@ fn selftest_impl() -> i32 {
     mk(&p5, "# 1.1.1 甲一一\n\n参见 003.8 旧节。\n");
     chk!(
         "负向 L16 旧二段号",
-        g().get("L16").map(|v| v.0 == "FAIL").unwrap_or(false),
+        g().get("L16").is_some_and(|v| v.0 == "FAIL"),
         ""
     );
     mk(&p5, "# 1.1.1 甲一一\n");
@@ -1792,7 +1778,7 @@ fn selftest_impl() -> i32 {
     mk(&p6, "# 1.1.1 甲一一\n");
     chk!(
         "负向 L6 重复内容",
-        g().get("L6").map(|v| v.0 == "FAIL").unwrap_or(false),
+        g().get("L6").is_some_and(|v| v.0 == "FAIL"),
         ""
     );
     mk(&p6, "# 2.1.1 甲二一\n");
@@ -1817,7 +1803,7 @@ fn selftest_impl() -> i32 {
     write_tsv(&mpath, &["source_id", "source_relpath", "status"], &gm2);
     chk!(
         "负向 L12 缺挂账",
-        g().get("L12").map(|v| v.0 == "FAIL").unwrap_or(false),
+        g().get("L12").is_some_and(|v| v.0 == "FAIL"),
         ""
     );
     write_tsv(
@@ -1834,7 +1820,7 @@ fn selftest_impl() -> i32 {
     );
     chk!(
         "负向 L15 后继无效",
-        g().get("L15").map(|v| v.0 == "FAIL").unwrap_or(false),
+        g().get("L15").is_some_and(|v| v.0 == "FAIL"),
         ""
     );
     let _ = std::fs::remove_file(mp.join("remap.tsv"));
@@ -1843,7 +1829,7 @@ fn selftest_impl() -> i32 {
     mk(&root.join("chapter_keywords.json"), &format!("{}\n", serde_json::to_string_pretty(&serde_json::json!({"meta":{"schema":"theme-index/3","volumes":2,"chapters":3,"sections":4},"chapters":{},"sections":{}})).unwrap()));
     chk!(
         "负向 L8 schema 不符",
-        g().get("L8").map(|v| v.0 == "FAIL").unwrap_or(false),
+        g().get("L8").is_some_and(|v| v.0 == "FAIL"),
         ""
     );
 
@@ -1852,7 +1838,7 @@ fn selftest_impl() -> i32 {
     mk(&p4b, "# 1.1.10 冒充\n");
     chk!(
         "负向 L4 数字边界",
-        g().get("L4").map(|v| v.0 == "FAIL").unwrap_or(false),
+        g().get("L4").is_some_and(|v| v.0 == "FAIL"),
         ""
     );
     mk(&p4b, "# 1.1.1 甲一一\n");
@@ -1860,7 +1846,7 @@ fn selftest_impl() -> i32 {
     mk(&p4b, "");
     chk!(
         "负向 L4 空落点",
-        g().get("L4").map(|v| v.0 == "FAIL").unwrap_or(false),
+        g().get("L4").is_some_and(|v| v.0 == "FAIL"),
         ""
     );
     mk(&p4b, "# 1.1.1 甲一一\n");
@@ -1869,7 +1855,7 @@ fn selftest_impl() -> i32 {
     let rows7 = read_tsv(&lay_path).unwrap_or_default();
     let r7v: Vec<Vec<String>> = rows7
         .iter()
-        .filter(|r| r.get("source_id").map(|s| s != "S-900002").unwrap_or(true))
+        .filter(|r| r.get("source_id").is_none_or(|s| s != "S-900002"))
         .map(|r| {
             vec![
                 r.get("source_id").cloned().unwrap_or_default(),
@@ -1880,7 +1866,7 @@ fn selftest_impl() -> i32 {
     write_tsv(&lay_path, &["source_id", "dest_relpath"], &r7v);
     chk!(
         "负向 L7 缺行 FAIL 且不崩",
-        g().get("L7").map(|v| v.0 == "FAIL").unwrap_or(false),
+        g().get("L7").is_some_and(|v| v.0 == "FAIL"),
         ""
     );
     let r7all: Vec<Vec<String>> = rows7
@@ -1900,7 +1886,7 @@ fn selftest_impl() -> i32 {
     mk(&sp, "");
     chk!(
         "负向 L7 SUMMARY 空",
-        g().get("L7").map(|v| v.0 == "FAIL").unwrap_or(false),
+        g().get("L7").is_some_and(|v| v.0 == "FAIL"),
         ""
     );
     mk(&sp, &good_summary);
@@ -1912,7 +1898,7 @@ fn selftest_impl() -> i32 {
     mk(&sp, &cut);
     chk!(
         "负向 L7 缺节条目",
-        g().get("L7").map(|v| v.0 == "FAIL").unwrap_or(false),
+        g().get("L7").is_some_and(|v| v.0 == "FAIL"),
         ""
     );
     mk(&sp, &good_summary);
@@ -1924,7 +1910,7 @@ fn selftest_impl() -> i32 {
         .map(|r| {
             let sid = r.get("source_id").cloned().unwrap_or_default();
             if sid == "S-900001" {
-                vec![sid, "".into()]
+                vec![sid, String::new()]
             } else {
                 vec![sid, r.get("dest_relpath").cloned().unwrap_or_default()]
             }
@@ -1934,12 +1920,12 @@ fn selftest_impl() -> i32 {
     let re = g();
     chk!(
         "负向 L2 空 dest",
-        re.get("L2").map(|v| v.0 == "FAIL").unwrap_or(false),
+        re.get("L2").is_some_and(|v| v.0 == "FAIL"),
         ""
     );
     chk!(
         "负向 L11 空 dest",
-        re.get("L11").map(|v| v.0 == "FAIL").unwrap_or(false),
+        re.get("L11").is_some_and(|v| v.0 == "FAIL"),
         ""
     );
     let rl_all: Vec<Vec<String>> = rows_e
@@ -1962,7 +1948,7 @@ fn selftest_impl() -> i32 {
     write_tsv(&lay_path, &["source_id", "dest_relpath"], &rl_drift);
     chk!(
         "负向 L11 漂移",
-        g().get("L11").map(|v| v.0 == "FAIL").unwrap_or(false),
+        g().get("L11").is_some_and(|v| v.0 == "FAIL"),
         ""
     );
     write_tsv(&lay_path, &["source_id", "dest_relpath"], &rl_all);
@@ -1971,7 +1957,7 @@ fn selftest_impl() -> i32 {
     mk(&root.join("第01卷-合成甲/00-总览.md"), "# 卷头\n");
     chk!(
         "正向 L10 卷头 00-总览.md 放行",
-        g().get("L10").map(|v| v.0 == "PASS").unwrap_or(false),
+        g().get("L10").is_some_and(|v| v.0 == "PASS"),
         ""
     );
     // 工具缓存（.mimosa）不属大纲内容，不得判 stray。
@@ -1980,14 +1966,14 @@ fn selftest_impl() -> i32 {
     mk(&tool_dir.join("sess.json"), "{}\n");
     chk!(
         "正向 L10 工具缓存 .mimosa 放行",
-        g().get("L10").map(|v| v.0 == "PASS").unwrap_or(false),
+        g().get("L10").is_some_and(|v| v.0 == "PASS"),
         ""
     );
     let _ = std::fs::remove_dir_all(root.join("第01卷-合成甲/.mimosa"));
     mk(&root.join("第01卷-合成甲/stray.txt"), "x\n");
     chk!(
         "负向 L10 卷层散件",
-        g().get("L10").map(|v| v.0 == "FAIL").unwrap_or(false),
+        g().get("L10").is_some_and(|v| v.0 == "FAIL"),
         ""
     );
     let _ = std::fs::remove_file(root.join("第01卷-合成甲/stray.txt"));
@@ -2002,7 +1988,7 @@ fn selftest_impl() -> i32 {
     write_tsv(&lay_path, &["source_id", "dest_relpath"], &rl_bad);
     chk!(
         "负向 L13 非法字符",
-        g().get("L13").map(|v| v.0 == "FAIL").unwrap_or(false),
+        g().get("L13").is_some_and(|v| v.0 == "FAIL"),
         ""
     );
     let longdest = format!(
@@ -2014,7 +2000,7 @@ fn selftest_impl() -> i32 {
     write_tsv(&lay_path, &["source_id", "dest_relpath"], &rl_long);
     chk!(
         "负向 L13 超长路径",
-        g().get("L13").map(|v| v.0 == "FAIL").unwrap_or(false),
+        g().get("L13").is_some_and(|v| v.0 == "FAIL"),
         ""
     );
     write_tsv(&lay_path, &["source_id", "dest_relpath"], &rl_all);
@@ -2026,7 +2012,7 @@ fn selftest_impl() -> i32 {
     write_tsv(&lay_path, &["source_id", "dest_relpath"], &rl_long);
     chk!(
         "正向 L13 已挂账豁免",
-        g().get("L13").map(|v| v.0 == "PASS").unwrap_or(false),
+        g().get("L13").is_some_and(|v| v.0 == "PASS"),
         ""
     );
     write_tsv(&lay_path, &["source_id", "dest_relpath"], &rl_all);
@@ -2037,9 +2023,8 @@ fn selftest_impl() -> i32 {
     let trows = read_tsv(&tp).unwrap_or_default();
     let tcols: Vec<String> = trows
         .first()
-        .map(|r| r.keys().cloned().collect())
-        .unwrap_or_default();
-    let tc_ref: Vec<&str> = tcols.iter().map(|s| s.as_str()).collect();
+        .map_or_default(|r| r.keys().cloned().collect());
+    let tc_ref: Vec<&str> = tcols.iter().map(String::as_str).collect();
     let trow_all: Vec<Vec<String>> = trows
         .iter()
         .map(|r| {
@@ -2064,14 +2049,14 @@ fn selftest_impl() -> i32 {
     write_tsv(&tp, &tc_ref, &t14);
     chk!(
         "负向 L14 复合键重复",
-        g().get("L14").map(|v| v.0 == "FAIL").unwrap_or(false),
+        g().get("L14").is_some_and(|v| v.0 == "FAIL"),
         ""
     );
     let mut bad_row = trows.clone();
     let mut t14b = trow_all.clone();
     if bad_row.len() > 5 {
         bad_row[5].insert("node_id".into(), "S-000098".into());
-        bad_row[5].insert("vol_no".into(), "".into());
+        bad_row[5].insert("vol_no".into(), String::new());
         let dr: Vec<String> = tcols
             .iter()
             .map(|c| bad_row[5].get(c).cloned().unwrap_or_default())
@@ -2081,7 +2066,7 @@ fn selftest_impl() -> i32 {
     write_tsv(&tp, &tc_ref, &t14b);
     chk!(
         "负向 L14 坏行",
-        g().get("L14").map(|v| v.0 == "FAIL").unwrap_or(false),
+        g().get("L14").is_some_and(|v| v.0 == "FAIL"),
         ""
     );
     write_tsv(&tp, &tc_ref, &trow_all);
@@ -2089,9 +2074,8 @@ fn selftest_impl() -> i32 {
     // L15 REMAP 未挂账 / 后继空
     let mcols: Vec<String> = mrows2
         .first()
-        .map(|r| r.keys().cloned().collect())
-        .unwrap_or_default();
-    let mc_ref: Vec<&str> = mcols.iter().map(|s| s.as_str()).collect();
+        .map_or_default(|r| r.keys().cloned().collect());
+    let mc_ref: Vec<&str> = mcols.iter().map(String::as_str).collect();
     let mrow_all: Vec<Vec<String>> = mrows2
         .iter()
         .map(|r| {
@@ -2115,17 +2099,17 @@ fn selftest_impl() -> i32 {
     write_tsv(&mpath, &mc_ref, &m15);
     chk!(
         "负向 L15 REMAP 未挂账",
-        g().get("L15").map(|v| v.0 == "FAIL").unwrap_or(false),
+        g().get("L15").is_some_and(|v| v.0 == "FAIL"),
         ""
     );
     write_tsv(
         &mp.join("remap.tsv"),
         &["source_id", "successor_ids"],
-        &[vec!["S-900040".into(), "".into()]],
+        &[vec!["S-900040".into(), String::new()]],
     );
     chk!(
         "负向 L15 后继为空",
-        g().get("L15").map(|v| v.0 == "FAIL").unwrap_or(false),
+        g().get("L15").is_some_and(|v| v.0 == "FAIL"),
         ""
     );
     let _ = std::fs::remove_file(mp.join("remap.tsv"));
@@ -2135,7 +2119,7 @@ fn selftest_impl() -> i32 {
     mk(&root.join("chapter_keywords.json"), &format!("{}\n", serde_json::to_string_pretty(&serde_json::json!({"meta":{"schema":"theme-index/4","volumes":2,"chapters":3,"sections":4},"chapters":{},"sections":{"V01-C001-1.1":{},"V01-C002-2.1":{},"V02-C001-1.1":{},"V02-C001-9.9":{}}})).unwrap()));
     chk!(
         "负向 L8 键集不符",
-        g().get("L8").map(|v| v.0 == "FAIL").unwrap_or(false),
+        g().get("L8").is_some_and(|v| v.0 == "FAIL"),
         ""
     );
     mk(&root.join("chapter_keywords.json"), &format!("{}\n", serde_json::to_string_pretty(&serde_json::json!({"meta":{"schema":"theme-index/4","volumes":2,"chapters":3,"sections":4},"chapters":{},"sections":{"V01-C001-1.1":{},"V01-C002-2.1":{},"V02-C001-1.1":{},"V02-C001-1.2":{}}})).unwrap()));
@@ -2148,7 +2132,7 @@ fn selftest_impl() -> i32 {
     );
     chk!(
         "负向 L9 BOM",
-        g().get("L9").map(|v| v.0 == "FAIL").unwrap_or(false),
+        g().get("L9").is_some_and(|v| v.0 == "FAIL"),
         ""
     );
     mk(&p9b, "# 1.1.1 甲一一\n");
@@ -2158,7 +2142,7 @@ fn selftest_impl() -> i32 {
     let _ = std::fs::remove_file(&gk2);
     chk!(
         "负向 L17 空节缺 gitkeep",
-        g().get("L17").map(|v| v.0 == "FAIL").unwrap_or(false),
+        g().get("L17").is_some_and(|v| v.0 == "FAIL"),
         ""
     );
     mk(&gk2, "");
@@ -2167,7 +2151,7 @@ fn selftest_impl() -> i32 {
     mk(&p9b, "# 1.1.1 甲一一\n\n日期 2024.1.20。\n");
     chk!(
         "正向 L16 日期不误判",
-        g().get("L16").map(|v| v.0 == "PASS").unwrap_or(false),
+        g().get("L16").is_some_and(|v| v.0 == "PASS"),
         ""
     );
     mk(&p9b, "# 1.1.1 甲一一\n");
@@ -2176,7 +2160,7 @@ fn selftest_impl() -> i32 {
     mk(&p9b, "# 1.1.1 甲一一\n\n```\n旧号 005.2.1 在代码里\n```\n");
     chk!(
         "正向 L5 代码块豁免",
-        g().get("L5").map(|v| v.0 == "PASS").unwrap_or(false),
+        g().get("L5").is_some_and(|v| v.0 == "PASS"),
         ""
     );
     mk(&p9b, "# 1.1.1 甲一一\n");
@@ -2184,10 +2168,9 @@ fn selftest_impl() -> i32 {
     // 表头契约缺 status 致命
     let mcols3: Vec<String> = mrows2
         .first()
-        .map(|r| r.keys().cloned().collect())
-        .unwrap_or_default();
+        .map_or_default(|r| r.keys().cloned().collect());
     let m2_head: Vec<String> = mcols3.iter().filter(|c| *c != "status").cloned().collect();
-    let m2_ref: Vec<&str> = m2_head.iter().map(|s| s.as_str()).collect();
+    let m2_ref: Vec<&str> = m2_head.iter().map(String::as_str).collect();
     let m2_rows: Vec<Vec<String>> = mrows2
         .iter()
         .map(|r| {
@@ -2211,9 +2194,8 @@ fn selftest_impl() -> i32 {
     let src_rows = read_tsv(&mp.join("targets.tsv")).unwrap_or_default();
     let cols: Vec<String> = src_rows
         .first()
-        .map(|r| r.keys().cloned().collect())
-        .unwrap_or_default();
-    let col_ref: Vec<&str> = cols.iter().map(|s| s.as_str()).collect();
+        .map_or_default(|r| r.keys().cloned().collect());
+    let col_ref: Vec<&str> = cols.iter().map(String::as_str).collect();
     let src_all: Vec<Vec<String>> = src_rows
         .iter()
         .map(|r| {
@@ -2236,7 +2218,7 @@ fn selftest_impl() -> i32 {
         .filter(|c| c.verdict == "FAIL" && NEEDS_MAPPING.contains(&c.no.as_str()))
         .map(|c| c.no.clone())
         .collect();
-    let need_set: BTreeSet<String> = NEEDS_MAPPING.iter().map(|s| s.to_string()).collect();
+    let need_set: BTreeSet<String> = NEEDS_MAPPING.iter().map(ToString::to_string).collect();
     chk!(
         "缺 mapping → 依赖判据 SKIP",
         need_set.is_subset(&skips),
@@ -2258,12 +2240,12 @@ fn selftest_impl() -> i32 {
     println!("audit_outline_landing --selftest");
     println!("{}", "=".repeat(72));
     for s in &ok {
-        println!("  [PASS] {}", s);
+        println!("  [PASS] {s}");
     }
     for s in &bad {
-        println!("  [FAIL] {}", s);
+        println!("  [FAIL] {s}");
     }
     println!("{}", "-".repeat(72));
     println!("自检 {} 项，失败 {} 项", ok.len() + bad.len(), bad.len());
-    if bad.is_empty() { 0 } else { 1 }
+    i32::from(!bad.is_empty())
 }

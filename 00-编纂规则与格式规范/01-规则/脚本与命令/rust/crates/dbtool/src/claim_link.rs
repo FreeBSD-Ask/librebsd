@@ -1,12 +1,12 @@
 //! `dbtool claim-link` —— `claim_evidence` 链接表的统一写入口与修库工具。
 //!
 //! 背景：008-1—11 各线历史上各自用「事务外取 max(id)+1」写入本表，留下三类长期
-//! 缺陷：① `id` 为 NULL；② 两条不同 (claim_id,evidence_id,role) 拿到同一 `id`；
+//! 缺陷：① `id` 为 NULL；② 两条不同 (`claim_id,evidence_id,role`) 拿到同一 `id`；
 //! ③ claim／evidence 已落而链接未落（静默漏写）。本模块把三类缺陷的探测与修复
 //! 收敛到一个 Rust 入口，并作为链接表的唯一写者，取代各线自带的 Python 写库脚本。
 //!
 //! 判据（与 `流程规则/07-数据库与数据层.md` 写库门禁一致）：
-//! - 三元组 (claim_id, evidence_id, role) 必须唯一（19 号 PK 语义）；
+//! - 三元组 (`claim_id`, `evidence_id`, role) 必须唯一（19 号 PK 语义）；
 //! - `id` 必须非 NULL 且全表唯一；
 //! - 每条链两端必须存在（两侧均无孤儿）。
 //!
@@ -78,6 +78,7 @@ pub struct Defects {
 }
 
 impl Defects {
+    #[must_use]
     pub fn clean(&self) -> bool {
         self.null_id == 0
             && self.dup_id_groups == 0
@@ -167,7 +168,7 @@ fn cmd_audit(db: &Path, json: bool) -> Result<u8> {
         println!("  孤儿 evidence={}", d.orphan_evidence);
         println!("  裁决: {}", if d.clean() { "PASS" } else { "FAIL" });
     }
-    Ok(if d.clean() { 0 } else { 1 })
+    Ok(u8::from(!d.clean()))
 }
 
 fn cmd_fill_id(db: &Path, write: bool) -> Result<u8> {

@@ -88,7 +88,7 @@ impl Parser {
             Some('{') => self.parse_object(),
             Some('[') => self.parse_array(),
             Some('"') => Ok(JVal::Str(self.parse_string()?)),
-            Some('t') | Some('f') => self.parse_bool(),
+            Some('t' | 'f') => self.parse_bool(),
             Some('n') => self.parse_null(),
             Some(c) if c == '-' || c.is_ascii_digit() => self.parse_number(),
             _ => Err(format!(
@@ -252,10 +252,10 @@ impl Parser {
                 }
             }
         }
-        if matches!(self.peek(), Some('e') | Some('E')) {
+        if matches!(self.peek(), Some('e' | 'E')) {
             is_float = true;
             self.bump();
-            if matches!(self.peek(), Some('+') | Some('-')) {
+            if matches!(self.peek(), Some('+' | '-')) {
                 self.bump();
             }
             while let Some(c) = self.peek() {
@@ -297,7 +297,7 @@ fn jval_eq(a: &JVal, b: &JVal) -> bool {
     match (a, b) {
         (JVal::Null, JVal::Null) => true,
         (JVal::Bool(x), JVal::Bool(y)) => x == y,
-        (JVal::Bool(x), JVal::Int(y)) | (JVal::Int(y), JVal::Bool(x)) => (*x as i64) == *y,
+        (JVal::Bool(x), JVal::Int(y)) | (JVal::Int(y), JVal::Bool(x)) => i64::from(*x) == *y,
         (JVal::Int(x), JVal::Int(y)) => x == y,
         (JVal::Float(x), JVal::Float(y)) => x == y,
         (JVal::Int(x), JVal::Float(y)) | (JVal::Float(y), JVal::Int(x)) => (*x as f64) == *y,
@@ -384,9 +384,9 @@ fn ser_val(v: &JVal, out: &mut String) {
 /// Python `str(float)`：整数值带 ".0"，否则最短往返表示。
 fn py_float(f: f64) -> String {
     if f.is_finite() && f.fract() == 0.0 && f.abs() < 1e16 {
-        format!("{:.1}", f)
+        format!("{f:.1}")
     } else {
-        format!("{}", f)
+        format!("{f}")
     }
 }
 
@@ -398,9 +398,9 @@ const B64: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz012
 pub(crate) fn base64_encode(data: &[u8]) -> String {
     let mut out = String::with_capacity(data.len().div_ceil(3) * 4);
     for chunk in data.chunks(3) {
-        let b0 = chunk[0] as u32;
-        let b1 = *chunk.get(1).unwrap_or(&0) as u32;
-        let b2 = *chunk.get(2).unwrap_or(&0) as u32;
+        let b0 = u32::from(chunk[0]);
+        let b1 = u32::from(*chunk.get(1).unwrap_or(&0));
+        let b2 = u32::from(*chunk.get(2).unwrap_or(&0));
         let n = (b0 << 16) | (b1 << 8) | b2;
         out.push(B64[((n >> 18) & 63) as usize] as char);
         out.push(B64[((n >> 12) & 63) as usize] as char);
@@ -420,9 +420,9 @@ pub(crate) fn base64_encode(data: &[u8]) -> String {
 
 fn base64_val(c: u8) -> Option<u32> {
     match c {
-        b'A'..=b'Z' => Some((c - b'A') as u32),
-        b'a'..=b'z' => Some((c - b'a' + 26) as u32),
-        b'0'..=b'9' => Some((c - b'0' + 52) as u32),
+        b'A'..=b'Z' => Some(u32::from(c - b'A')),
+        b'a'..=b'z' => Some(u32::from(c - b'a' + 26)),
+        b'0'..=b'9' => Some(u32::from(c - b'0' + 52)),
         b'+' => Some(62),
         b'/' => Some(63),
         _ => None,
@@ -448,9 +448,9 @@ pub(crate) fn base64_decode(s: &str) -> Result<Vec<u8>, String> {
     Ok(out)
 }
 
-/// gzip（stored 块）→ base64 → BLOB_COLS 列折行。
+/// gzip（stored 块）→ base64 → `BLOB_COLS` 列折行。
 /// 注：Python 用 zlib 等级 9；此处 workspace 无 zlib 绑定（Cargo.toml 冻结），
-/// 采用合法的 stored-block gzip，字节形态不同但任意解码器（含浏览器 DecompressionStream）
+/// 采用合法的 stored-block gzip，字节形态不同但任意解码器（含浏览器 `DecompressionStream`）
 /// 均可解，模块功能契约（可解码、幂等）不变。故不追求与 zlib 字节级一致。
 pub(crate) fn encode_blob(serialized: &str) -> String {
     let gz = gzip_stored(serialized.as_bytes());
@@ -487,7 +487,7 @@ fn gzip_stored(data: &[u8]) -> Vec<u8> {
             let end = (off + 65535).min(data.len());
             let chunk = &data[off..end];
             let last = end == data.len();
-            out.push(if last { 0x01 } else { 0x00 });
+            out.push(u8::from(last));
             out.extend_from_slice(&(chunk.len() as u16).to_le_bytes());
             out.extend_from_slice(&(!(chunk.len() as u16)).to_le_bytes());
             out.extend_from_slice(chunk);
@@ -521,7 +521,7 @@ fn decode_blob(blob_body: &str) -> Result<JVal, String> {
 fn crc32(data: &[u8]) -> u32 {
     let mut crc: u32 = 0xFFFF_FFFF;
     for &b in data {
-        crc ^= b as u32;
+        crc ^= u32::from(b);
         for _ in 0..8 {
             let mask = (crc & 1).wrapping_neg();
             crc = (crc >> 1) ^ (0xEDB8_8320 & mask);
@@ -554,7 +554,7 @@ impl<'a> BitReader<'a> {
             if self.pos >= self.data.len() {
                 return None;
             }
-            self.bitbuf = self.data[self.pos] as u32;
+            self.bitbuf = u32::from(self.data[self.pos]);
             self.pos += 1;
             self.bitcnt = 8;
         }
@@ -657,12 +657,12 @@ fn inflate_block(br: &mut BitReader, out: &mut Vec<u8>, lit: &Huff, dist: &Huff)
             if dsym >= LENGTH_BASE.len() {
                 return None;
             }
-            let len = LENGTH_BASE[dsym] as usize + br.getbits(LENGTH_EXTRA[dsym] as u32)? as usize;
+            let len = LENGTH_BASE[dsym] as usize + br.getbits(u32::from(LENGTH_EXTRA[dsym]))? as usize;
             let dsym2 = decode_sym(br, dist)? as usize;
             if dsym2 >= DIST_BASE.len() {
                 return None;
             }
-            let distv = DIST_BASE[dsym2] as usize + br.getbits(DIST_EXTRA[dsym2] as u32)? as usize;
+            let distv = DIST_BASE[dsym2] as usize + br.getbits(u32::from(DIST_EXTRA[dsym2]))? as usize;
             if distv > out.len() {
                 return None;
             }
@@ -856,24 +856,22 @@ fn meta_desc_re() -> &'static Regex {
 fn jsonld_re() -> &'static Regex {
     static RE: OnceLock<Regex> = OnceLock::new();
     RE.get_or_init(|| {
-        Regex::new(r#"(?s)(<script[^>]*application/ld\+json[^>]*>)(.*?)(</script>)"#)
+        Regex::new(r"(?s)(<script[^>]*application/ld\+json[^>]*>)(.*?)(</script>)")
             .expect("jsonld_re")
     })
 }
 
 fn jsonld_metric_re(name: &str) -> Regex {
     Regex::new(&format!(
-        r#""name"\s*:\s*"{}"\s*,\s*"value"\s*:\s*(\d+)"#,
-        name
+        r#""name"\s*:\s*"{name}"\s*,\s*"value"\s*:\s*(\d+)"#
     ))
     .expect("jsonld_metric_re")
 }
 
-/// 与 `jsonld_metric_re` 同源，但捕获“前缀”以便替换（等价 Python _fix_jsonld 的分组）。
+/// 与 `jsonld_metric_re` 同源，但捕获“前缀”以便替换（等价 Python _`fix_jsonld` 的分组）。
 fn jsonld_metric_sync_re(name: &str) -> Regex {
     Regex::new(&format!(
-        r#"("name"\s*:\s*"{}"\s*,\s*"value"\s*:\s*)\d+"#,
-        name
+        r#"("name"\s*:\s*"{name}"\s*,\s*"value"\s*:\s*)\d+"#
     ))
     .expect("jsonld_metric_sync_re")
 }
@@ -890,7 +888,7 @@ fn sync_meta_triple(html: &str) -> String {
     let mv = m.get(1).map_or("", |x| x.as_str());
     let nv = n.get(1).map_or("", |x| x.as_str());
     let sv = s.get(1).map_or("", |x| x.as_str());
-    let triple = format!("{} 卷 {} 章 {} 节", mv, nv, sv);
+    let triple = format!("{mv} 卷 {nv} 章 {sv} 节");
 
     let html = og_desc_re().replace(html, |c: &regex::Captures| {
         format!("{}{}{}", &c[1], triple, &c[2])
@@ -940,10 +938,10 @@ fn sync_integrity(tag_attrs: &str, blob_body: &str) -> String {
     let want = integrity_of(blob_body);
     if tag_attrs.contains("data-integrity=\"") {
         let re = Regex::new(r#"data-integrity="[^"]*""#).expect("integrity_attr_re");
-        re.replace(tag_attrs, format!("data-integrity=\"{}\"", want).as_str())
+        re.replace(tag_attrs, format!("data-integrity=\"{want}\"").as_str())
             .into_owned()
     } else {
-        format!("{} data-integrity=\"{}\"", tag_attrs, want)
+        format!("{tag_attrs} data-integrity=\"{want}\"")
     }
 }
 
@@ -964,7 +962,7 @@ pub(crate) fn load_catalog_at(catalog: &Path) -> Result<JVal, (String, u8)> {
         return Err((format!("错误：catalog 不存在：{}", catalog.display()), 1));
     }
     let text = read_text(catalog).map_err(|e| (e, 1))?;
-    let data = parse_json(&text).map_err(|e| (format!("错误：catalog 非法 JSON：{}", e), 1))?;
+    let data = parse_json(&text).map_err(|e| (format!("错误：catalog 非法 JSON：{e}"), 1))?;
     let persons = obj_get(
         match &data {
             JVal::Obj(o) => o,
@@ -1002,7 +1000,7 @@ fn parse_args(args: &[String]) -> ArgParse {
             "-h" | "--help" => return ArgParse::Help,
             "--check" => return ArgParse::Check,
             other if other.starts_with('-') && other != "-" => {
-                return ArgParse::Err(format!("unrecognized arguments: {}", other));
+                return ArgParse::Err(format!("unrecognized arguments: {other}"));
             }
             _ => {}
         }
@@ -1048,7 +1046,7 @@ fn cmd_check(paths: &Paths) -> u8 {
     let parts = match load_index(paths) {
         Ok(p) => p,
         Err((msg, code)) => {
-            flush("", &format!("{}\n", msg));
+            flush("", &format!("{msg}\n"));
             return code;
         }
     };
@@ -1059,7 +1057,7 @@ fn cmd_check(paths: &Paths) -> u8 {
     let embedded = match decode_blob(&body) {
         Ok(e) => e,
         Err(e) => {
-            flush("", &format!("错误：数据块解码失败：{}\n", e));
+            flush("", &format!("错误：数据块解码失败：{e}\n"));
             return 1;
         }
     };
@@ -1091,8 +1089,7 @@ fn cmd_check(paths: &Paths) -> u8 {
                         _ => "?".to_string(),
                     };
                     out.push_str(&format!(
-                        "  漂移字段：{}（内嵌 {} vs catalog {}）\n",
-                        k, elen, clen
+                        "  漂移字段：{k}（内嵌 {elen} vs catalog {clen}）\n"
                     ));
                     break;
                 }
@@ -1111,7 +1108,7 @@ fn cmd_check(paths: &Paths) -> u8 {
 
     let head = &g1[..g1.len().saturating_sub(2)];
     let want = integrity_of(&body);
-    let sri_ok = head.contains(&format!("data-integrity=\"{}\"", want));
+    let sri_ok = head.contains(&format!("data-integrity=\"{want}\""));
     if sri_ok {
         out.push_str("数据块 data-integrity 自洽：✅ 一致\n");
     } else {
@@ -1119,7 +1116,7 @@ fn cmd_check(paths: &Paths) -> u8 {
     }
 
     flush(&out, "");
-    if same && meta_ok && sri_ok { 0 } else { 1 }
+    u8::from(!(same && meta_ok && sri_ok))
 }
 
 fn run_assembly_check(paths: &Paths) -> bool {
@@ -1130,7 +1127,7 @@ fn run_assembly_check(paths: &Paths) -> bool {
             true
         }
         code => {
-            println!("[assembly] FAIL（assemble-index --check exit {}）", code);
+            println!("[assembly] FAIL（assemble-index --check exit {code}）");
             false
         }
     }
@@ -1140,7 +1137,7 @@ fn cmd_embed(paths: &Paths) -> u8 {
     let parts = match load_index(paths) {
         Ok(p) => p,
         Err((msg, code)) => {
-            flush("", &format!("{}\n", msg));
+            flush("", &format!("{msg}\n"));
             return code;
         }
     };
@@ -1172,7 +1169,7 @@ fn cmd_embed(paths: &Paths) -> u8 {
         out.push_str("embed：无变更（catalog 与内嵌数据块已一致，幂等）\n");
     } else {
         if let Err(e) = write_text(&paths.index, &new_html) {
-            flush("", &format!("{}\n", e));
+            flush("", &format!("{e}\n"));
             return 1;
         }
         out.push_str(&format!(
@@ -1182,7 +1179,7 @@ fn cmd_embed(paths: &Paths) -> u8 {
         ));
     }
     let digest = Sha256::digest(serialized.as_bytes());
-    let hex: String = digest.iter().map(|b| format!("{:02x}", b)).collect();
+    let hex: String = digest.iter().map(|b| format!("{b:02x}")).collect();
     out.push_str(&format!("SHA-256（序列化 DATA）：{}…\n", &hex[..16]));
     flush(&out, "");
 

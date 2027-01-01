@@ -1,6 +1,6 @@
-//! 大纲 claims 清单回映检查器（F 线烟测修复件；替代 oaa_remap_claims.py）。
+//! 大纲 claims 清单回映检查器（F 线烟测修复件；替代 `oaa_remap_claims.py`）。
 //!
-//! 只读比对 beacon/claims_F*.txt 与现行大纲树，给出每条原路径的候选或 UNMATCHED，
+//! 只读比对 `beacon/claims_F`*.txt 与现行大纲树，给出每条原路径的候选或 UNMATCHED，
 //! **绝不改 claims 文件、绝不猜测多候选**；`--write [--apply]` 为写模式（默认 dry-run）：
 //! 任一条 AMBIGUOUS／UNMATCHED 即拒绝写盘（exit 2，零写入）；写前零副本打印 SHA-256，
 //! 写后断言行数不变且每条路径在盘存在，二跑幂等。检查侧 exit 0 仅当存在率或唯一回映率 100%。
@@ -21,9 +21,7 @@ fn rel_for_display(repo: &Path, path: &Path) -> String {
     let abs = if path.is_absolute() {
         path.to_path_buf()
     } else {
-        std::env::current_dir()
-            .map(|c| c.join(path))
-            .unwrap_or_else(|_| path.to_path_buf())
+        std::env::current_dir().map_or_else(|_| path.to_path_buf(), |c| c.join(path))
     };
     match abs.strip_prefix(repo) {
         Ok(r) => r.to_string_lossy().replace('\\', "/"),
@@ -71,8 +69,7 @@ type VolIndex = HashMap<(i32, String), Vec<String>>;
 
 fn sorted_entries(dir: &Path) -> Vec<PathBuf> {
     let mut v: Vec<PathBuf> = fs::read_dir(dir)
-        .map(|rd| rd.filter_map(|e| e.ok()).map(|e| e.path()).collect())
-        .unwrap_or_default();
+        .map_or_default(|rd| rd.filter_map(std::result::Result::ok).map(|e| e.path()).collect());
     v.sort();
     v
 }
@@ -232,13 +229,12 @@ fn rewrite(repo: &Path, claims_file: &Path, root_name: &str, apply: bool, stamp:
     }
     let old_lines = raw_lines_of(claims_file);
     let old_sha = fs::read(claims_file)
-        .map(|b| {
+        .map_or_default(|b| {
             Sha256::digest(&b)
                 .iter()
                 .map(|x| format!("{x:02x}"))
                 .collect::<String>()
-        })
-        .unwrap_or_default();
+        });
     println!("[sha-before] {old_sha}（零副本；留痕与回滚由 Git 承担，2026-10-23 旁路备份封禁令）");
     if let Err(e) = fs::write(claims_file, &body) {
         eprintln!("[check] 写入失败：{e}（零写入）");
@@ -283,14 +279,14 @@ fn rewrite(repo: &Path, claims_file: &Path, root_name: &str, apply: bool, stamp:
         "[idempotent] 二跑：已存在 {} | 回映 {} | 改动 {}（应 0）",
         st2.exist, st2.unique, st2.unique
     );
-    if st2.unique == 0 { 0 } else { 1 }
+    i32::from(st2.unique != 0)
 }
 
 fn raw_lines_of(path: &Path) -> Vec<String> {
     fs::read_to_string(path)
         .unwrap_or_default()
         .split('\n')
-        .map(|s| s.to_string())
+        .map(ToString::to_string)
         .collect()
 }
 
@@ -369,7 +365,7 @@ fn check(repo: &Path, claims_file: &Path, root_name: &str) -> (i32, Vec<String>)
         uniq_rate * 100.0
     ));
     lines.push(format!("判定：{}", if ok { "PASS" } else { "FAIL" }));
-    (if ok { 0 } else { 1 }, lines)
+    (i32::from(!ok), lines)
 }
 
 fn cmd_selftest() -> i32 {
@@ -462,11 +458,11 @@ fn cmd_selftest() -> i32 {
     ok &= trio;
     println!("[selftest] 合计 {}", if ok { "PASS" } else { "FAIL" });
     let _ = fs::remove_dir_all(&base);
-    if ok { 0 } else { 1 }
+    i32::from(!ok)
 }
 
 fn run_session(repo: &Path, args: &[&str]) -> i32 {
-    let owned: Vec<String> = args.iter().map(|s| s.to_string()).collect();
+    let owned: Vec<String> = args.iter().map(ToString::to_string).collect();
     match parse_args(&owned) {
         Ok(o) => exec(repo, &o),
         Err(ParseFail::Code(c)) => c,

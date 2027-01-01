@@ -47,32 +47,29 @@ fn audit(html: &str) -> Vec<String> {
             let m = c.get(0).expect("whole match");
             let ch: usize = c
                 .get(1)
-                .map(|x| x.as_str())
-                .unwrap_or("0")
+                .map_or("0", |x| x.as_str())
                 .parse()
                 .unwrap_or(0);
             (m.start(), ch)
         })
         .collect();
     for (idx, (pos, ch)) in anchors.iter().enumerate() {
-        let end = anchors.get(idx + 1).map(|(p, _)| *p).unwrap_or(html.len());
+        let end = anchors.get(idx + 1).map_or(html.len(), |(p, _)| *p);
         let seg = &html[*pos..end];
         let secs: Vec<(usize, usize, String)> = sec_re()
             .captures_iter(seg)
             .map(|c| {
                 let ci: usize = c
                     .get(1)
-                    .map(|x| x.as_str())
-                    .unwrap_or("0")
+                    .map_or("0", |x| x.as_str())
                     .parse()
                     .unwrap_or(0);
                 let mi: usize = c
                     .get(2)
-                    .map(|x| x.as_str())
-                    .unwrap_or("0")
+                    .map_or("0", |x| x.as_str())
                     .parse()
                     .unwrap_or(0);
-                let t = c.get(3).map(|x| x.as_str()).unwrap_or("").to_string();
+                let t = c.get(3).map_or("", |x| x.as_str()).to_string();
                 (ci, mi, t)
             })
             .collect();
@@ -149,7 +146,7 @@ fn run_gate(root: &Path, file: Option<&str>) -> Result<ExitCode> {
     for x in &issues {
         println!(" - {x}");
     }
-    Ok(ExitCode::from(if issues.is_empty() { 0 } else { 1 }))
+    Ok(ExitCode::from(u8::from(!issues.is_empty())))
 }
 
 fn selftest() -> Result<ExitCode> {

@@ -1,4 +1,4 @@
-//! `dbtool audit-engineering-practice` —— 第二十九件门禁：工程实践基线（替代 audit_engineering_practice.py）。
+//! `dbtool audit-engineering-practice` —— 第二十九件门禁：工程实践基线（替代 `audit_engineering_practice.py`）。
 //!
 //! 对象：ADR 必填字段与编号、技术债表、模板接线、规则登记与门禁接线、流程规则分册索引（E7/E7b）、
 //! 意图确证接线（E8）、角色卡与技能模板（E11）、标准化文献先行阅读（E13）、缺口文件自反性声明（E14）。
@@ -8,7 +8,7 @@
 //!   dbtool audit-engineering-practice --selftest  # 判据非空自检（正样本 + 26 项负向夹具）
 //!   dbtool audit-engineering-practice --list      # 打印检查对象
 //!
-//! 依赖：regex、serde_json、chrono（均已在工作区依赖内）；无 unsafe。
+//! `依赖：regex、serde_json、chrono（均已在工作区依赖内）；无` unsafe。
 
 use anyhow::Result;
 use regex::Regex;
@@ -151,8 +151,7 @@ fn adr_files(adr_dir: &Path) -> Vec<PathBuf> {
         .filter(|p| {
             p.file_name()
                 .and_then(|n| n.to_str())
-                .map(|n| n.starts_with("ADR-") && n.ends_with(".md"))
-                .unwrap_or(false)
+                .is_some_and(|n| n.starts_with("ADR-") && n.ends_with(".md"))
         })
         .collect();
     v.sort();
@@ -235,8 +234,7 @@ fn flow_part_files(flow_dir: &Path) -> Vec<PathBuf> {
         .filter(|p| {
             p.file_name()
                 .and_then(|n| n.to_str())
-                .map(|n| re.is_match(n) && !n.starts_with("00-"))
-                .unwrap_or(false)
+                .is_some_and(|n| re.is_match(n) && !n.starts_with("00-"))
         })
         .collect();
     v.sort();
@@ -258,8 +256,7 @@ fn flow_h2_map(flow_dir: &Path) -> BTreeMap<String, Vec<String>> {
             .captures_iter(&read(&f))
             .map(|c| {
                 c.get(1)
-                    .map(|m| m.as_str().trim().to_string())
-                    .unwrap_or_default()
+                    .map_or_default(|m| m.as_str().trim().to_string())
             })
             .collect();
         out.insert(name, hs);
@@ -324,11 +321,9 @@ fn flow_index_check(text: &str, flow_dir: &Path) -> (bool, String) {
         .map(|c| {
             (
                 c.get(1)
-                    .map(|m| m.as_str().trim().to_string())
-                    .unwrap_or_default(),
+                    .map_or_default(|m| m.as_str().trim().to_string()),
                 c.get(2)
-                    .map(|m| m.as_str().trim().to_string())
-                    .unwrap_or_default(),
+                    .map_or_default(|m| m.as_str().trim().to_string()),
             )
         })
         .collect();
@@ -344,9 +339,9 @@ fn flow_index_check(text: &str, flow_dir: &Path) -> (bool, String) {
     for (target, title) in &rows {
         let name = target.rsplit('/').next().unwrap_or(target).to_string();
         if !h2map.contains_key(&name) {
-            bad.push(format!("{}（分册不存在）", target));
+            bad.push(format!("{target}（分册不存在）"));
         } else if !h2map[&name].iter().any(|h| h == title) {
-            bad.push(format!("{} 无 H2“{}”", name, title));
+            bad.push(format!("{name} 无 H2“{title}”"));
         } else {
             covered.entry(name).or_default().insert(title.clone());
         }
@@ -389,7 +384,7 @@ fn flow_index_check(text: &str, flow_dir: &Path) -> (bool, String) {
         format!(
             "分册 {} 件／H2 {} 条与索引 {} 行一致",
             h2map.len(),
-            h2map.values().map(|v| v.len()).sum::<usize>(),
+            h2map.values().map(Vec::len).sum::<usize>(),
             rows.len()
         ),
     )
@@ -422,11 +417,9 @@ fn flow_index00_check(flow_dir: &Path) -> (bool, String) {
         .map(|c| {
             (
                 c.get(1)
-                    .map(|m| m.as_str().trim().to_string())
-                    .unwrap_or_default(),
+                    .map_or_default(|m| m.as_str().trim().to_string()),
                 c.get(2)
-                    .map(|m| m.as_str().trim().to_string())
-                    .unwrap_or_default(),
+                    .map_or_default(|m| m.as_str().trim().to_string()),
             )
         })
         .collect();
@@ -454,9 +447,9 @@ fn flow_index00_check(flow_dir: &Path) -> (bool, String) {
         let mut cseen: BTreeSet<String> = BTreeSet::new();
         for t in titles {
             if cseen.contains(&t) {
-                bad.push(format!("{} 行内重复“{}”", name, t));
+                bad.push(format!("{name} 行内重复“{t}”"));
             } else if !h2map.get(&name).is_some_and(|hs| hs.contains(&t)) {
-                bad.push(format!("{} 无 H2“{}”", name, t));
+                bad.push(format!("{name} 无 H2“{t}”"));
             }
             cseen.insert(t);
         }
@@ -492,8 +485,7 @@ fn flow_index00_check(flow_dir: &Path) -> (bool, String) {
     for c in bullet_re.captures_iter(block) {
         let t = c
             .get(1)
-            .map(|m| m.as_str().replace(END, "").trim().to_string())
-            .unwrap_or_default();
+            .map_or_default(|m| m.as_str().replace(END, "").trim().to_string());
         if !t.is_empty() {
             bullets.push(t);
         }
@@ -571,7 +563,7 @@ fn counter_sub(
     out
 }
 
-/// Counter.elements() 展开并排序（BTreeMap 按键有序，展开即有序）。
+/// `Counter.elements()` 展开并排序（BTreeMap 按键有序，展开即有序）。
 fn counter_elements(c: &BTreeMap<String, usize>) -> Vec<String> {
     let mut v = Vec::new();
     for (k, n) in c {
@@ -642,20 +634,20 @@ fn run_checks(root: &Path) -> (Vec<Check>, Option<String>) {
             .unwrap_or("")
             .to_string();
         match adr_num(&name) {
-            None => e2_bad.push(format!("{} 编号不匹配 ADR-NNNN-", name)),
+            None => e2_bad.push(format!("{name} 编号不匹配 ADR-NNNN-")),
             Some(num) => {
                 numbers.entry(num).or_default().push(name.clone());
                 let text = read(adr);
                 if !has_field(&text, "状态") {
-                    e2_bad.push(format!("{} 缺状态", name));
+                    e2_bad.push(format!("{name} 缺状态"));
                 }
                 if !has_field(&text, "日期") {
-                    e2_bad.push(format!("{} 缺日期", name));
+                    e2_bad.push(format!("{name} 缺日期"));
                 }
                 if !index_text.contains(&name)
                     && !index_text.contains(adr.file_stem().and_then(|s| s.to_str()).unwrap_or(""))
                 {
-                    e2_bad.push(format!("{} 未入 index.md", name));
+                    e2_bad.push(format!("{name} 未入 index.md"));
                 }
             }
         }
@@ -704,8 +696,8 @@ fn run_checks(root: &Path) -> (Vec<Check>, Option<String>) {
                 ));
                 continue;
             }
-            if cells.iter().any(|v| v.is_empty()) {
-                e3_bad.push(format!("第 {} 行有空单元格", i));
+            if cells.iter().any(String::is_empty) {
+                e3_bad.push(format!("第 {i} 行有空单元格"));
             }
             if BAD_OWNERS.contains(&cells[4].as_str()) {
                 e3_bad.push(format!("第 {} 行承担者无效：{}", i, cells[4]));
@@ -714,7 +706,7 @@ fn run_checks(root: &Path) -> (Vec<Check>, Option<String>) {
                 e3_bad.push(format!("第 {} 行状态非法：{}", i, cells[7]));
             }
             if cells.join("").contains("后续补") {
-                e3_bad.push(format!("第 {} 行含“后续补”", i));
+                e3_bad.push(format!("第 {i} 行含“后续补”"));
             }
         }
     }
@@ -746,15 +738,14 @@ fn run_checks(root: &Path) -> (Vec<Check>, Option<String>) {
             .filter(|f| {
                 f.file_name()
                     .and_then(|n| n.to_str())
-                    .map(|n| n.starts_with("模板") && n.ends_with(".md"))
-                    .unwrap_or(false)
+                    .is_some_and(|n| n.starts_with("模板") && n.ends_with(".md"))
             })
             .collect();
         tpls.sort();
         for tpl in tpls {
             let n = tpl.file_name().and_then(|n| n.to_str()).unwrap_or("");
             if !rule_text.contains(n) && !tpl_readme.contains(n) {
-                e4_bad.push(format!("{} 未被规则或模板说明引用", n));
+                e4_bad.push(format!("{n} 未被规则或模板说明引用"));
             }
         }
     }
@@ -765,7 +756,7 @@ fn run_checks(root: &Path) -> (Vec<Check>, Option<String>) {
         .collect::<Vec<_>>()
     {
         if !p.templates.join(&name).exists() {
-            e4_bad.push(format!("规则引用的模板不存在：{}", name));
+            e4_bad.push(format!("规则引用的模板不存在：{name}"));
         }
     }
     rows.push(Check {
@@ -794,10 +785,10 @@ fn run_checks(root: &Path) -> (Vec<Check>, Option<String>) {
         e5_bad.push("流程规则.md 缺 G0–G5 节".to_string());
     }
     if !read(&p.cmd_readme).contains(SCRIPT_REF) {
-        e5_bad.push(format!("脚本与命令/README.md 未登记 {}", SCRIPT_REF));
+        e5_bad.push(format!("脚本与命令/README.md 未登记 {SCRIPT_REF}"));
     }
     if !read(&p.registry).contains(SCRIPT_REF) {
-        e5_bad.push(format!("gate_registry.rs 未登记 {}", SCRIPT_REF));
+        e5_bad.push(format!("gate_registry.rs 未登记 {SCRIPT_REF}"));
     }
     rows.push(Check {
         code: "E5".into(),
@@ -860,9 +851,7 @@ fn run_checks(root: &Path) -> (Vec<Check>, Option<String>) {
 
     // E8 意图确证接线
     let mut e8_bad: Vec<String> = Vec::new();
-    if !p.doctrine.exists() {
-        e8_bad.push("缺 13-软件工程/08-intent-first.md".to_string());
-    } else {
+    if p.doctrine.exists() {
         let doctrine_text = read(&p.doctrine);
         let mut lack: Vec<&str> = Vec::new();
         for k in INTENT_KEYS {
@@ -880,6 +869,8 @@ fn run_checks(root: &Path) -> (Vec<Check>, Option<String>) {
                 lack.join("、")
             ));
         }
+    } else {
+        e8_bad.push("缺 13-软件工程/08-intent-first.md".to_string());
     }
     let dr_text = read(&p.doctrine_readme);
     let dr_lines: Vec<&str> = dr_text.lines().collect();
@@ -960,7 +951,7 @@ fn run_checks(root: &Path) -> (Vec<Check>, Option<String>) {
     let adir = tdir.join("agents");
     let sdir = tdir.join("skills");
     for (name, fields) in agents_cards {
-        let f = adir.join(format!("{}.md", name));
+        let f = adir.join(format!("{name}.md"));
         if !f.exists() {
             e11_bad.push(format!(
                 "角色卡缺失：{}",
@@ -971,7 +962,7 @@ fn run_checks(root: &Path) -> (Vec<Check>, Option<String>) {
         let txt = read(&f);
         let miss: Vec<&str> = fields
             .iter()
-            .filter(|x| !txt.contains(&format!("## {}", x)))
+            .filter(|x| !txt.contains(&format!("## {x}")))
             .copied()
             .collect();
         if !miss.is_empty() {
@@ -979,7 +970,7 @@ fn run_checks(root: &Path) -> (Vec<Check>, Option<String>) {
         }
     }
     for (name, fields) in skills {
-        let f = sdir.join(format!("{}.md", name));
+        let f = sdir.join(format!("{name}.md"));
         if !f.exists() {
             e11_bad.push(format!(
                 "技能缺失：{}",
@@ -990,7 +981,7 @@ fn run_checks(root: &Path) -> (Vec<Check>, Option<String>) {
         let txt = read(&f);
         let miss: Vec<&str> = fields
             .iter()
-            .filter(|x| !txt.contains(&format!("## {}", x)))
+            .filter(|x| !txt.contains(&format!("## {x}")))
             .copied()
             .collect();
         if !miss.is_empty() {
@@ -998,16 +989,14 @@ fn run_checks(root: &Path) -> (Vec<Check>, Option<String>) {
         }
     }
     let pj = tdir.join("qoder-plugin").join("plugin.json");
-    if !pj.exists() {
-        e11_bad.push("plugin.json 缺失".to_string());
-    } else {
+    if pj.exists() {
         match serde_json::from_str::<Value>(&read(&pj)) {
             Ok(data) => {
                 for (kind, n) in [("agents", 4usize), ("skills", 4usize)] {
                     let lst = data.get(kind).and_then(|v| v.as_array());
-                    let cnt = lst.map(|l| l.len()).unwrap_or(0);
+                    let cnt = lst.map_or(0, Vec::len);
                     if cnt != n {
-                        e11_bad.push(format!("plugin.json {} 应 {} 条，实 {}", kind, n, cnt));
+                        e11_bad.push(format!("plugin.json {kind} 应 {n} 条，实 {cnt}"));
                     }
                     if let Some(items) = lst {
                         for it in items {
@@ -1025,8 +1014,10 @@ fn run_checks(root: &Path) -> (Vec<Check>, Option<String>) {
                     }
                 }
             }
-            Err(e) => e11_bad.push(format!("plugin.json 解析失败：{}", e)),
+            Err(e) => e11_bad.push(format!("plugin.json 解析失败：{e}")),
         }
+    } else {
+        e11_bad.push("plugin.json 缺失".to_string());
     }
     let readme13 = read(
         &p.doctrine
@@ -1051,9 +1042,7 @@ fn run_checks(root: &Path) -> (Vec<Check>, Option<String>) {
 
     // E13 标准化文献先行阅读接线
     let mut e13_bad: Vec<String> = Vec::new();
-    if !p.doctrine10.exists() {
-        e13_bad.push("缺 13-软件工程/10-standards-first.md".to_string());
-    } else {
+    if p.doctrine10.exists() {
         let d10 = read(&p.doctrine10);
         let lack: Vec<&str> = STD_KEYS
             .iter()
@@ -1066,6 +1055,8 @@ fn run_checks(root: &Path) -> (Vec<Check>, Option<String>) {
                 lack.join("、")
             ));
         }
+    } else {
+        e13_bad.push("缺 13-软件工程/10-standards-first.md".to_string());
     }
     let dr13_text = read(&p.doctrine_readme);
     let dr13: Vec<&str> = dr13_text.lines().collect();
@@ -1110,10 +1101,10 @@ fn run_checks(root: &Path) -> (Vec<Check>, Option<String>) {
     let mut gap_files: Vec<(PathBuf, String)> = Vec::new();
     for rel in fixed_gap {
         let f = root.join(rel);
-        if !f.exists() {
-            e14_bad.push(format!("缺缺口文件：{}", rel));
-        } else {
+        if f.exists() {
             gap_files.push((f, rel.to_string()));
+        } else {
+            e14_bad.push(format!("缺缺口文件：{rel}"));
         }
     }
     let hist_dir = root.join("00-编纂规则与格式规范").join("04-史学方法论");
@@ -1125,8 +1116,7 @@ fn run_checks(root: &Path) -> (Vec<Check>, Option<String>) {
         .filter(|f| {
             f.file_name()
                 .and_then(|n| n.to_str())
-                .map(|n| n.ends_with(".md"))
-                .unwrap_or(false)
+                .is_some_and(|n| n.ends_with(".md"))
         })
         .collect();
     hist.sort();
@@ -1136,7 +1126,7 @@ fn run_checks(root: &Path) -> (Vec<Check>, Option<String>) {
             .and_then(|n| n.to_str())
             .unwrap_or("")
             .to_string();
-        gap_files.push((f, format!("00-编纂规则与格式规范/04-史学方法论/{}", n)));
+        gap_files.push((f, format!("00-编纂规则与格式规范/04-史学方法论/{n}")));
     }
     let cross_dir = root.join("10-交叉索引");
     let mut subdirs: Vec<PathBuf> = std::fs::read_dir(&cross_dir)
@@ -1155,7 +1145,7 @@ fn run_checks(root: &Path) -> (Vec<Check>, Option<String>) {
                 .and_then(|n| n.to_str())
                 .unwrap_or("")
                 .to_string();
-            gap_files.push((idx, format!("10-交叉索引/{}/index.md", n)));
+            gap_files.push((idx, format!("10-交叉索引/{n}/index.md")));
         }
     }
     if gap_files.is_empty() {
@@ -1163,7 +1153,7 @@ fn run_checks(root: &Path) -> (Vec<Check>, Option<String>) {
     }
     for (f, rel) in &gap_files {
         if !read(f).contains("自反") {
-            e14_bad.push(format!("缺自反性声明：{}", rel));
+            e14_bad.push(format!("缺自反性声明：{rel}"));
         }
     }
     rows.push(Check {
@@ -1211,9 +1201,9 @@ fn flow_part_texts(flow_dir: &Path) -> Vec<(String, String)> {
 
 fn report(rows: &[Check], title: &str) -> usize {
     let bar = "=".repeat(72);
-    println!("{}", bar);
-    println!("{}", title);
-    println!("{}", bar);
+    println!("{bar}");
+    println!("{title}");
+    println!("{bar}");
     let mut fails = 0;
     for c in rows {
         let status = if c.ok { "PASS" } else { "FAIL" };
@@ -1241,14 +1231,13 @@ fn write_fixture(root: &Path) {
     let _ = std::fs::create_dir_all(p.registry.parent().unwrap_or(Path::new(".")));
     let adr_body = ADR_FIELDS
         .iter()
-        .map(|f| format!("- {}：x", f))
+        .map(|f| format!("- {f}：x"))
         .collect::<Vec<_>>()
         .join("\n");
     write(
         &p.adr_dir.join("ADR-0001-test.md"),
         &format!(
-            "# ADR-0001：测试\n\n- **状态**：已接受\n- **日期**：2026-10-22\n- **复审日期**：2027-01-22\n\n{}\n",
-            adr_body
+            "# ADR-0001：测试\n\n- **状态**：已接受\n- **日期**：2026-10-22\n- **复审日期**：2027-01-22\n\n{adr_body}\n"
         ),
     );
     write(&p.index, "# 索引\n\n| ADR-0001-test.md | x |\n");
@@ -1261,7 +1250,7 @@ fn write_fixture(root: &Path) {
         "模板H-技术债登记.md",
         "模板J-工程实践复审.md",
     ] {
-        write(&p.templates.join(name), &format!("# {}\n", name));
+        write(&p.templates.join(name), &format!("# {name}\n"));
     }
     write(
         &p.templ_i,
@@ -1306,8 +1295,8 @@ fn write_fixture(root: &Path) {
         &p.flow_dir.join("00-索引.md"),
         "# 流程规则·总索引\n\n| 分册 | 原小节 |\n| ---- | ------ |\n| [01-测试分册.md](01-测试分册.md) | 工程实践生命周期与阶段门禁（G0–G5）<br>意图确证（知难行易；全任务适用；2026-10-29 立） |\n\n<!-- FLOW_INDEX_BEGIN -->\n\n- 工程实践生命周期与阶段门禁（G0–G5）\n- 意图确证（知难行易；全任务适用；2026-10-29 立）<!-- FLOW_INDEX_END -->\n",
     );
-    write(&p.cmd_readme, &format!("{}\n", SCRIPT_REF));
-    write(&p.registry, &format!("{}\n", SCRIPT_REF));
+    write(&p.cmd_readme, &format!("{SCRIPT_REF}\n"));
+    write(&p.registry, &format!("{SCRIPT_REF}\n"));
     let t13 = p
         .doctrine
         .parent()
@@ -1323,7 +1312,7 @@ fn write_fixture(root: &Path) {
         "volume-merger",
     ] {
         write(
-            &t13.join("agents").join(format!("{}.md", n)),
+            &t13.join("agents").join(format!("{n}.md")),
             &format!("# {n}\n\n## 职责\nx\n## 输入\nx\n## 输出\nx\n## 禁止\nx\n## 交接\nx\n"),
         );
     }
@@ -1334,7 +1323,7 @@ fn write_fixture(root: &Path) {
         "volume-parallel",
     ] {
         write(
-            &t13.join("skills").join(format!("{}.md", n)),
+            &t13.join("skills").join(format!("{n}.md")),
             &format!("# {n}\n\n## 触发\nx\n## 步骤\nx\n## 产物\nx\n## 判据\nx\n## 失效\nx\n"),
         );
     }
@@ -1376,8 +1365,7 @@ type SelftestCase = (&'static str, Box<dyn FnOnce(&Path)>);
 fn run_selftest() -> i32 {
     let nanos = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
-        .map(|d| d.as_nanos())
-        .unwrap_or(0);
+        .map_or(0, |d| d.as_nanos());
     let tmp = std::env::temp_dir().join(format!("engprac_{}_{}", std::process::id(), nanos));
     let _ = std::fs::create_dir_all(&tmp);
     let mut failures: Vec<String> = Vec::new();
@@ -1385,7 +1373,7 @@ fn run_selftest() -> i32 {
     write_fixture(&tmp);
     let got = failed_codes(&tmp);
     if !got.is_empty() {
-        failures.push(format!("正样本应 0 FAIL，实际 {:?}", got));
+        failures.push(format!("正样本应 0 FAIL，实际 {got:?}"));
     }
 
     let cases: Vec<SelftestCase> = vec![
@@ -1395,7 +1383,7 @@ fn run_selftest() -> i32 {
                 write(
                     &r.join("01-项目管理/02-工程决策与技术债/ADR/ADR-0001-test.md"),
                     "# ADR\n- **状态**：已接受\n- **日期**：2026-10-22\n",
-                )
+                );
             }),
         ),
         (
@@ -1404,7 +1392,7 @@ fn run_selftest() -> i32 {
                 write(
                     &r.join("01-项目管理/02-工程决策与技术债/index.md"),
                     "# 索引\n\n无\n",
-                )
+                );
             }),
         ),
         (
@@ -1413,7 +1401,7 @@ fn run_selftest() -> i32 {
                 write(
                     &r.join("01-项目管理/02-工程决策与技术债/技术债登记.md"),
                     "# 技术债\n\n| ID | 描述 | 来源 | 影响 | 承担者 | 偿还条件 | 复审日期或触发 | 状态 |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| TD-001 | x | x | x |  | x | x | 未偿还 |\n",
-                )
+                );
             }),
         ),
         (
@@ -1434,7 +1422,7 @@ fn run_selftest() -> i32 {
                 write(
                     &r.join("00-编纂规则与格式规范/01-规则/工程实践规则.md"),
                     "# 工程实践规则\n\n模板G-架构决策记录.md\n",
-                )
+                );
             }),
         ),
         (
@@ -1443,7 +1431,7 @@ fn run_selftest() -> i32 {
                 write(
                     &r.join("00-编纂规则与格式规范/01-规则/流程规则.md"),
                     "# 流程规则（转发索引存根）\n\n<!-- FLOW_INDEX_BEGIN -->\n\n| 分册 | 原小节 |\n| ---- | ------ |\n| [流程规则/01-测试分册.md](流程规则/01-测试分册.md) | 别的标题 |\n\n<!-- FLOW_INDEX_END -->\n",
-                )
+                );
             }),
         ),
         (
@@ -1452,7 +1440,7 @@ fn run_selftest() -> i32 {
                 write(
                     &r.join("00-编纂规则与格式规范/01-规则/流程规则/01-测试分册.md"),
                     "# 测试分册\n\n## 工程实践生命周期与阶段门禁（G0–G5）\n\n## 新增未登记小节\n",
-                )
+                );
             }),
         ),
         (
@@ -1461,7 +1449,7 @@ fn run_selftest() -> i32 {
                 write(
                     &r.join("00-编纂规则与格式规范/01-规则/流程规则/00-索引.md"),
                     "# 流程规则·总索引\n\n| 分册 | 原小节 |\n| ---- | ------ |\n| [01-测试分册.md](01-测试分册.md) | 工程实践生命周期与阶段门禁（G0–G5）<br>意图确证（知难行易；全任务适用；2026-10-29 立） |\n| [01-测试分册.md](01-测试分册.md) | 意图确证（知难行易；全任务适用；2026-10-29 立） |\n\n<!-- FLOW_INDEX_BEGIN -->\n\n- 工程实践生命周期与阶段门禁（G0–G5）\n- 意图确证（知难行易；全任务适用；2026-10-29 立）<!-- FLOW_INDEX_END -->\n",
-                )
+                );
             }),
         ),
         (
@@ -1470,7 +1458,7 @@ fn run_selftest() -> i32 {
                 write(
                     &r.join("00-编纂规则与格式规范/01-规则/流程规则/00-索引.md"),
                     "# 流程规则·总索引\n\n| 分册 | 原小节 |\n| ---- | ------ |\n| [01-测试分册.md](01-测试分册.md) | 别的标题<br>意图确证（知难行易；全任务适用；2026-10-29 立） |\n\n<!-- FLOW_INDEX_BEGIN -->\n\n- 工程实践生命周期与阶段门禁（G0–G5）\n- 意图确证（知难行易；全任务适用；2026-10-29 立）<!-- FLOW_INDEX_END -->\n",
-                )
+                );
             }),
         ),
         (
@@ -1479,7 +1467,7 @@ fn run_selftest() -> i32 {
                 write(
                     &r.join("00-编纂规则与格式规范/01-规则/流程规则/00-索引.md"),
                     "# 流程规则·总索引\n\n| 分册 | 原小节 |\n| ---- | ------ |\n| [01-测试分册.md](01-测试分册.md) | 意图确证（知难行易；全任务适用；2026-10-29 立） |\n\n<!-- FLOW_INDEX_BEGIN -->\n\n- 工程实践生命周期与阶段门禁（G0–G5）\n- 意图确证（知难行易；全任务适用；2026-10-29 立）<!-- FLOW_INDEX_END -->\n",
-                )
+                );
             }),
         ),
         (
@@ -1488,7 +1476,7 @@ fn run_selftest() -> i32 {
                 write(
                     &r.join("00-编纂规则与格式规范/01-规则/流程规则/00-索引.md"),
                     "# 流程规则·总索引\n\n| 分册 | 原小节 |\n| ---- | ------ |\n| [01-测试分册.md](01-测试分册.md) | 工程实践生命周期与阶段门禁（G0–G5）<br>意图确证（知难行易；全任务适用；2026-10-29 立） |\n\n<!-- FLOW_INDEX_BEGIN -->\n\n- 工程实践生命周期与阶段门禁（G0–G5）<!-- FLOW_INDEX_END -->\n",
-                )
+                );
             }),
         ),
         (
@@ -1497,7 +1485,7 @@ fn run_selftest() -> i32 {
                 write(
                     &r.join("00-编纂规则与格式规范/01-规则/流程规则/00-索引.md"),
                     "# 流程规则·总索引\n\n| 分册 | 原小节 |\n| ---- | ------ |\n| [01-测试分册.md](01-测试分册.md) | 工程实践生命周期与阶段门禁（G0–G5）<br>意图确证（知难行易；全任务适用；2026-10-29 立） |\n\n<!-- FLOW_INDEX_BEGIN -->\n\n- 工程实践生命周期与阶段门禁（G0–G5）\n- 工程实践生命周期与阶段门禁（G0–G5）\n- 意图确证（知难行易；全任务适用；2026-10-29 立）<!-- FLOW_INDEX_END -->\n",
-                )
+                );
             }),
         ),
         (
@@ -1519,7 +1507,7 @@ fn run_selftest() -> i32 {
                 write(
                     &r.join("00-编纂规则与格式规范/01-规则/流程规则/01-测试分册.md"),
                     "# 测试分册\n\n## 工程实践生命周期与阶段门禁（G0–G5）\n\n## 意图确证（知难行易；全任务适用；2026-10-29 立）\n\n全任务适用（不限工程类批次）；档 A：全量六字段。\n\n| 阶段 | 名称 | 活动 | 退出判据 |\n| ---- | ---- | ---- | ---- |\n| G0 | 立项与范围 | 写意图确证 | 意图确证单已写 |\n",
-                )
+                );
             }),
         ),
         (
@@ -1528,13 +1516,13 @@ fn run_selftest() -> i32 {
                 write(
                     &r.join("00-编纂规则与格式规范/01-规则/流程规则/01-测试分册.md"),
                     "# 测试分册\n\n## 工程实践生命周期与阶段门禁（G0–G5）\n\n## 意图确证（知难行易；全任务适用；2026-10-29 立）\n\n全任务适用（不限工程类批次）；档 A：全量六字段；档 B：轻量三要素。\n\n| 阶段 | 名称 | 活动 | 退出判据 |\n| ---- | ---- | ---- | ---- |\n| G0 | 立项与范围 | 定范围 | 范围有书面结论 |\n",
-                )
+                );
             }),
         ),
         (
             "E8",
             Box::new(|r: &Path| {
-                write(&r.join("00-编纂规则与格式规范/02-操作手册/14-工程实践模板/模板I-批次提交核对清单.md"), "# 模板I\n")
+                write(&r.join("00-编纂规则与格式规范/02-操作手册/14-工程实践模板/模板I-批次提交核对清单.md"), "# 模板I\n");
             }),
         ),
         (
@@ -1543,7 +1531,7 @@ fn run_selftest() -> i32 {
                 write(
                     &r.join("13-软件工程/08-intent-first.md"),
                     "# 知难行易：意图确证先于手段\n\n档 A：用户原话、非目标、验收判据、手段自由度、未知\n",
-                )
+                );
             }),
         ),
         (
@@ -1552,7 +1540,7 @@ fn run_selftest() -> i32 {
                 write(
                     &r.join("13-软件工程/README.md"),
                     "# 13-软件工程\n\n08-intent-first.md\n",
-                )
+                );
             }),
         ),
         (
@@ -1567,7 +1555,7 @@ fn run_selftest() -> i32 {
                 write(
                     &r.join("00-编纂规则与格式规范/01-规则/工程实践规则.md"),
                     "# 工程实践规则\n\n- **复审日期**：2027-01-22\n\n模板G-架构决策记录.md 模板H-技术债登记.md 模板I-批次提交核对清单.md 模板J-工程实践复审.md\n意图确证 见 08-intent-first.md\n",
-                )
+                );
             }),
         ),
         (
@@ -1576,13 +1564,13 @@ fn run_selftest() -> i32 {
                 write(
                     &r.join("AGENTS.md"),
                     "工程实践规则.md\n任何任务开工前先写意图确证（所有任务）\n",
-                )
+                );
             }),
         ),
         (
             "E13",
             Box::new(|r: &Path| {
-                write(&r.join("00-编纂规则与格式规范/02-操作手册/14-工程实践模板/模板I-批次提交核对清单.md"), "# 模板I\n- [ ] 意图确证单已写\n")
+                write(&r.join("00-编纂规则与格式规范/02-操作手册/14-工程实践模板/模板I-批次提交核对清单.md"), "# 模板I\n- [ ] 意图确证单已写\n");
             }),
         ),
         (
@@ -1591,7 +1579,7 @@ fn run_selftest() -> i32 {
                 write(
                     &r.join("13-软件工程/README.md"),
                     "# 13-软件工程\n\n| 文件 | 内文 | 必读 |\n| ---- | ---- | ---- |\n| `08-intent-first.md` | x | 是 |\n\ntemplates/agents 与 templates/skills：角色卡与技能模板见 templates/qoder-plugin/README.md。\n",
-                )
+                );
             }),
         ),
         (
@@ -1600,7 +1588,7 @@ fn run_selftest() -> i32 {
                 write(
                     &r.join("00-编纂规则与格式规范/04-史学方法论/index.md"),
                     "# 史学方法论\n\n外部方法论参照清单。\n",
-                )
+                );
             }),
         ),
     ];
@@ -1611,7 +1599,7 @@ fn run_selftest() -> i32 {
         mutate(&tmp);
         let got = failed_codes(&tmp);
         if !got.iter().any(|c| c == code) {
-            failures.push(format!("{} 负向夹具未被命中（实际 {:?}）", code, got));
+            failures.push(format!("{code} 负向夹具未被命中（实际 {got:?}）"));
         }
     }
 
@@ -1620,13 +1608,12 @@ fn run_selftest() -> i32 {
     if !failures.is_empty() {
         println!("  ❌ 判据非空自检失败：");
         for f in &failures {
-            println!("     - {}", f);
+            println!("     - {f}");
         }
         return 1;
     }
     println!(
-        "  ✅ 判据非空自检通过：正样本 0 FAIL；E1–E8/E7b/E11/E13 {} 项负向夹具均命中",
-        n_cases
+        "  ✅ 判据非空自检通过：正样本 0 FAIL；E1–E8/E7b/E11/E13 {n_cases} 项负向夹具均命中"
     );
     0
 }
@@ -1688,13 +1675,12 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
             let today = chrono::Local::now().date_naive();
             if (today - d).num_days() > 0 {
                 println!(
-                    "  [WARN] E6 复审日期已过：{}（不判 FAIL，但应在下批前复审）",
-                    rd
+                    "  [WARN] E6 复审日期已过：{rd}（不判 FAIL，但应在下批前复审）"
                 );
             }
         } else {
-            println!("  [WARN] E6 复审日期格式无法解析：{}", rd);
+            println!("  [WARN] E6 复审日期格式无法解析：{rd}");
         }
     }
-    Ok(ExitCode::from(if fails == 0 { 0 } else { 1 }))
+    Ok(ExitCode::from(u8::from(fails != 0)))
 }

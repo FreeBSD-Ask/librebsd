@@ -1,4 +1,4 @@
-//! 第三十件：OAA 批次收口对账门禁（替代 audit_oaa_batch.py）。
+//! 第三十件：OAA 批次收口对账门禁（替代 `audit_oaa_batch.py`）。
 //!
 //! 对象＝OAA F1–F4 任一批收口前的三面对账（分片目录、判读目录、可选台账）。
 //! 判据 S1–S7：目录存在且批次内非空／同名判读件／行数相等／key 集合相等（显式字段严格，
@@ -292,8 +292,8 @@ fn read_shard(path: &Path) -> (Vec<Rec>, usize, Option<String>) {
 
 fn data_files(dir: &Path) -> Vec<PathBuf> {
     let mut v: Vec<PathBuf> = fs::read_dir(dir)
-        .map(|rd| {
-            rd.filter_map(|e| e.ok())
+        .map_or_default(|rd| {
+            rd.filter_map(std::result::Result::ok)
                 .map(|e| e.path())
                 .filter(|p| {
                     p.is_file()
@@ -301,12 +301,10 @@ fn data_files(dir: &Path) -> Vec<PathBuf> {
                         && !p
                             .file_name()
                             .and_then(|n| n.to_str())
-                            .map(|n| n.starts_with('.'))
-                            .unwrap_or(false)
+                            .is_some_and(|n| n.starts_with('.'))
                 })
                 .collect()
-        })
-        .unwrap_or_default();
+        });
     v.sort();
     v
 }
@@ -383,7 +381,7 @@ fn candidate_key_fields(
     let common: Vec<String> = KEY_PRIORITY
         .iter()
         .filter(|c| a_fields.iter().any(|f| f == *c) && b_fields.iter().any(|f| f == *c))
-        .map(|c| c.to_string())
+        .map(ToString::to_string)
         .collect();
     if common.len() == 1 {
         let note = format!("唯一共同候选“{}”", common[0]);
@@ -513,7 +511,7 @@ struct Row {
     detail: String,
 }
 
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn audit(
     shards_dir: &Path,
     judgements_dir: &Path,
@@ -755,28 +753,25 @@ fn audit(
                 chosen = Some(f.clone());
             }
         }
-        match chosen {
-            Some(ch) => {
-                key_used = Some(ch.clone());
-                key_note = if cands.len() > 1 {
-                    format!("多候选 {} 中“{ch}”两侧集合相等，自动采用", cands.join("、"))
-                } else {
-                    cand_note
-                };
-            }
-            None => {
-                key_used = Some(cands[0].clone());
-                s4_bad.push(format!(
-                    "候选字段无一使两侧集合相等：{}",
-                    diffs
-                        .iter()
-                        .map(|(f, _ok, lk, ex, ns, nj)| format!(
-                            "{f} 缺 {lk}／多 {ex}（空值 {ns}／{nj}）"
-                        ))
-                        .collect::<Vec<_>>()
-                        .join("；")
-                ));
-            }
+        if let Some(ch) = chosen {
+            key_used = Some(ch.clone());
+            key_note = if cands.len() > 1 {
+                format!("多候选 {} 中“{ch}”两侧集合相等，自动采用", cands.join("、"))
+            } else {
+                cand_note
+            };
+        } else {
+            key_used = Some(cands[0].clone());
+            s4_bad.push(format!(
+                "候选字段无一使两侧集合相等：{}",
+                diffs
+                    .iter()
+                    .map(|(f, _ok, lk, ex, ns, nj)| format!(
+                        "{f} 缺 {lk}／多 {ex}（空值 {ns}／{nj}）"
+                    ))
+                    .collect::<Vec<_>>()
+                    .join("；")
+            ));
         }
     }
     rows.push(Row {
@@ -923,14 +918,7 @@ fn audit(
     }
 
     // S7
-    if !reject_synthetic {
-        rows.push(Row {
-            code: "S7",
-            name: "拒绝合成件（pilot-synthetic／pilot 文件名）",
-            ok: true,
-            detail: "未启用 --reject-synthetic，跳过（生产收口建议开启）".into(),
-        });
-    } else {
+    if reject_synthetic {
         let mut s7_bad: Vec<String> = Vec::new();
         for p in shard_files.iter().chain(judg_files.iter()) {
             let name = p.file_name().and_then(|n| n.to_str()).unwrap_or("");
@@ -963,6 +951,13 @@ fn audit(
             } else {
                 s7_bad.join("；")
             },
+        });
+    } else {
+        rows.push(Row {
+            code: "S7",
+            name: "拒绝合成件（pilot-synthetic／pilot 文件名）",
+            ok: true,
+            detail: "未启用 --reject-synthetic，跳过（生产收口建议开启）".into(),
         });
     }
     (rows, stats)
@@ -1032,17 +1027,14 @@ fn ledger_index(dir: &Path) -> LedgerIndex {
             errors.push(format!("{name}:{lineno} {msg}"));
         }
         for rec in records {
-            let key = match rec.get("key") {
-                Some(Value::String(s)) => s.clone(),
-                _ => {
-                    errors.push(format!("{name} 有记录缺 key 字段"));
-                    continue;
-                }
+            let key = if let Some(Value::String(s)) = rec.get("key") { s.clone() } else {
+                errors.push(format!("{name} 有记录缺 key 字段"));
+                continue;
             };
             index.entry(key).or_default().push(LedgerEntry {
                 name: name.to_string(),
-                verdict: rec.get("判定").map(val_disp).unwrap_or_default(),
-                batch: rec.get("批次").map(val_disp).unwrap_or_default(),
+                verdict: rec.get("判定").map_or_default(val_disp),
+                batch: rec.get("批次").map_or_default(val_disp),
             });
         }
     }
@@ -1076,7 +1068,7 @@ fn outline_md_files(dir: &Path) -> Vec<PathBuf> {
     let mut stack = vec![dir.to_path_buf()];
     while let Some(d) = stack.pop() {
         if let Ok(rd) = fs::read_dir(&d) {
-            for e in rd.filter_map(|e| e.ok()) {
+            for e in rd.filter_map(std::result::Result::ok) {
                 let p = e.path();
                 if p.is_dir() {
                     stack.push(p);
@@ -1111,8 +1103,7 @@ fn anchors_from_outline(directory: &Path) -> (AnchorSet, Vec<String>) {
         let txt = fs::read_to_string(&path).unwrap_or_default();
         let rel = path
             .strip_prefix(parent)
-            .map(|r| r.to_string_lossy().replace('\\', "/"))
-            .unwrap_or_default();
+            .map_or_default(|r| r.to_string_lossy().replace('\\', "/"));
         for m in rm_pat.captures_iter(&txt) {
             let k = anchor_key(&m[1], &m[3], &rel);
             *occ.entry(k).or_insert(0) += 1;
@@ -1280,8 +1271,7 @@ fn anchors_from_git(rev: &str, repo_root: &Path) -> (AnchorSet, Vec<String>) {
             } else {
                 let mid = mtch
                     .split_once("MAIL_INSIGHT:")
-                    .map(|x| x.1.trim().trim_end_matches('-').trim())
-                    .unwrap_or("");
+                    .map_or("", |x| x.1.trim().trim_end_matches('-').trim());
                 if mid.is_empty() {
                     continue;
                 }
@@ -1360,7 +1350,7 @@ fn classify_key(
     let (db, _pk, rel) = (parts[0], parts[1], parts[2]);
     let mut group = String::new();
     for g in CLAIM_GROUPS {
-        if claims.get(g).map(|s| s.contains(rel)).unwrap_or(false) {
+        if claims.get(g).is_some_and(|s| s.contains(rel)) {
             group = g.to_string();
             break;
         }
@@ -1380,10 +1370,10 @@ fn classify_key(
         );
     }
     if group.is_empty() {
-        let tail = if !per_host.contains_key(rel) {
-            "该路径不在快照大纲树内"
-        } else {
+        let tail = if per_host.contains_key(rel) {
             "该路径在快照树内但未被认领"
+        } else {
+            "该路径不在快照大纲树内"
         };
         return (
             "baseline-unassigned",
@@ -1407,7 +1397,7 @@ fn classify_key(
     )
 }
 
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn cmd_reconcile(
     ledger_dir: &Path,
     beacon_dir: &Path,
@@ -1446,15 +1436,11 @@ fn cmd_reconcile(
         println!("  依赖缺失：浮标不存在 {}", beacon_json.display());
         return 2;
     }
-    let beacon: Value = match fs::read_to_string(&beacon_json)
+    let beacon: Value = if let Some(v) = fs::read_to_string(&beacon_json)
         .ok()
-        .and_then(|t| serde_json::from_str(&t).ok())
-    {
-        Some(v) => v,
-        None => {
-            println!("  依赖缺失：浮标读取失败");
-            return 2;
-        }
+        .and_then(|t| serde_json::from_str(&t).ok()) { v } else {
+        println!("  依赖缺失：浮标读取失败");
+        return 2;
     };
     let progress = beacon
         .get("progress")
@@ -1465,7 +1451,7 @@ fn cmd_reconcile(
         let n = progress
             .get(g)
             .and_then(|v| v.get("done"))
-            .and_then(|v| v.as_i64())
+            .and_then(Value::as_i64)
             .unwrap_or(0);
         report_by_group.insert(g, n);
     }
@@ -1502,7 +1488,7 @@ fn cmd_reconcile(
         "  认领清单宿主：{}｜未归组 {}",
         CLAIM_GROUPS
             .iter()
-            .map(|g| format!("{g} {}", claims.get(*g).map(|s| s.len()).unwrap_or(0)))
+            .map(|g| format!("{g} {}", claims.get(*g).map_or(0, HashSet::len)))
             .collect::<Vec<_>>()
             .join("｜"),
         unclaimed.len()
@@ -1552,8 +1538,8 @@ fn cmd_reconcile(
         let n_ok = prev
             .iter()
             .filter(|(r, v)| {
-                mine.get(*r).map(|x| x.0 as i64).unwrap_or(-1)
-                    == v.get("n").and_then(|x| x.as_i64()).unwrap_or(-2)
+                mine.get(*r).map_or(-1, |x| x.0 as i64)
+                    == v.get("n").and_then(Value::as_i64).unwrap_or(-2)
             })
             .count();
         let h_ok = prev
@@ -1591,7 +1577,7 @@ fn cmd_reconcile(
         counted.insert(key.clone());
         let rel = key.splitn(3, '|').nth(2).unwrap_or("");
         for g in CLAIM_GROUPS {
-            if claims.get(g).map(|s| s.contains(rel)).unwrap_or(false) {
+            if claims.get(g).is_some_and(|s| s.contains(rel)) {
                 *occ_done.get_mut(g).unwrap() += *n as i64;
                 break;
             }
@@ -1735,23 +1721,23 @@ fn cmd_reconcile(
         dup
     );
     for (key, n) in &dup_keys {
-        println!("  重复计明细：{} 在宿主内出现 {} 次", key, n);
+        println!("  重复计明细：{key} 在宿主内出现 {n} 次");
     }
 
-    if rows.len() as i64 - dup != net {
-        fails.push(format!(
-            "结算不闭合：未计入 {} − 重复计 {} ≠ 净差 {}",
-            rows.len(),
-            dup,
-            net
-        ));
-    } else {
+    if rows.len() as i64 - dup == net {
         println!(
             "  结算闭合：未计入 {} − 重复计 {} ＝ 净差 {} ✅",
             rows.len(),
             dup,
             net
         );
+    } else {
+        fails.push(format!(
+            "结算不闭合：未计入 {} − 重复计 {} ≠ 净差 {}",
+            rows.len(),
+            dup,
+            net
+        ));
     }
     if !fails.is_empty() {
         println!("{}", "-".repeat(72));
@@ -1764,16 +1750,14 @@ fn cmd_reconcile(
         println!(
             "  ⚠ other {} 条须人工裁（逐条见 {}）",
             other,
-            csv_path
-                .map(|p| p.display().to_string())
-                .unwrap_or_else(|| "未给 --csv，故未落盘".to_string())
+            csv_path.map_or_else(|| "未给 --csv，故未落盘".to_string(), |p| p.display().to_string())
         );
         if fail_on_other {
-            fails.push(format!("other {} 条（--fail-on-other）", other));
+            fails.push(format!("other {other} 条（--fail-on-other）"));
         }
     }
     println!("{}", "=".repeat(72));
-    if fails.is_empty() { 0 } else { 1 }
+    i32::from(!fails.is_empty())
 }
 
 fn csv_field(s: &str) -> String {
@@ -1884,7 +1868,7 @@ fn mutate_dup_key(_shards: &Path, judg: &Path) {
     let (recs, n, _e) = read_jsonl(&p);
     let keys: HashSet<String> = recs
         .iter()
-        .map(|r| r.get("key").map(val_disp).unwrap_or_default())
+        .map(|r| r.get("key").map_or_default(val_disp))
         .collect();
     assert!(
         n == 2 && keys.len() == 1,
@@ -1920,7 +1904,7 @@ fn mutate_key_ambiguous(shards: &Path, judg: &Path) {
         let sp = shards.join(name);
         rewrite_recs(&sp, |r| {
             let mut v = r.vals.clone();
-            let pk = r.get("pk").and_then(|x| x.as_i64()).unwrap_or(0);
+            let pk = r.get("pk").and_then(Value::as_i64).unwrap_or(0);
             v.push(("id".into(), Value::from(1000 + pk)));
             v
         });
@@ -1954,7 +1938,7 @@ fn mutate_key_all_mismatch(shards: &Path, judg: &Path) {
         let sp = shards.join(name);
         rewrite_recs(&sp, |r| {
             let mut v = r.vals.clone();
-            let pk = r.get("pk").and_then(|x| x.as_i64()).unwrap_or(0);
+            let pk = r.get("pk").and_then(Value::as_i64).unwrap_or(0);
             v.push(("id".into(), Value::from(1000 + pk)));
             v
         });
@@ -1967,7 +1951,7 @@ fn mutate_key_all_mismatch(shards: &Path, judg: &Path) {
                 .and_then(|x| x.parse().ok())
                 .unwrap_or(0);
             let mut vals: Vec<(String, Value)> = Vec::new();
-            for (k, val) in r.vals.iter() {
+            for (k, val) in &r.vals {
                 if k == "key" {
                     vals.push((
                         k.clone(),
@@ -2083,7 +2067,7 @@ fn readback_positive(shards: &Path, judg: &Path) {
     let s_keys: BTreeSet<String> = sfiles
         .iter()
         .flat_map(|p| read_shard(p).0)
-        .map(|r| r.get("pk").map(val_disp).unwrap_or_default())
+        .map(|r| r.get("pk").map_or_default(val_disp))
         .collect();
     let j_keys: BTreeSet<String> = jfiles
         .iter()
@@ -2173,7 +2157,7 @@ fn py_list(items: &[String]) -> String {
     )
 }
 
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn expect(
     title: &str,
     case_dir: &Path,
@@ -2235,7 +2219,7 @@ fn expect(
             failures.push(format!("{title} 应全 PASS，实际 FAIL {}", py_list(&fails)));
         }
     } else {
-        let want: BTreeSet<String> = want_fail.iter().map(|s| s.to_string()).collect();
+        let want: BTreeSet<String> = want_fail.iter().map(ToString::to_string).collect();
         let have: BTreeSet<String> = fails.iter().cloned().collect();
         let missing: Vec<String> = want.difference(&have).cloned().collect();
         if !missing.is_empty() {
@@ -2336,7 +2320,7 @@ fn expect_reconcile(title: &str, case_dir: &Path, failures: &mut Vec<String>) {
     let (ledger, beacon, anchors) = write_reconcile_fixture(case_dir);
     let csv_path = case_dir.join("diff.csv");
     let (code, out) = run_reconcile(&ledger, &beacon, &anchors, &csv_path, &[]);
-    println!("· {:<22} 退出码 {}", title, code);
+    println!("· {title:<22} 退出码 {code}");
     if code != 0 {
         let tail: String = out
             .trim()
@@ -2373,9 +2357,9 @@ fn expect_reconcile(title: &str, case_dir: &Path, failures: &mut Vec<String>) {
     let rows: Vec<Vec<String>> = fs::read_to_string(&csv_path)
         .unwrap_or_default()
         .lines()
-        .map(|l| l.split(',').map(|s| s.to_string()).collect())
+        .map(|l| l.split(',').map(ToString::to_string).collect())
         .collect();
-    let hdr: Vec<String> = CSV_HEADER.iter().map(|s| s.to_string()).collect();
+    let hdr: Vec<String> = CSV_HEADER.iter().map(ToString::to_string).collect();
     if rows.first() != Some(&hdr) {
         failures.push(format!("{title} CSV 表头不符"));
     }
@@ -2747,7 +2731,7 @@ fn main_flow(root: &Path, o: &Opts) -> i32 {
         eprintln!("  依赖缺失：目录不存在（退出码 2）");
         return 2;
     }
-    if fails > 0 { 1 } else { 0 }
+    i32::from(fails > 0)
 }
 
 pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {

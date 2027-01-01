@@ -54,14 +54,14 @@ fn path_as_uri(p: &Path) -> String {
         } else {
             let mut buf = [0u8; 4];
             for b in ch.encode_utf8(&mut buf).as_bytes() {
-                encoded.push_str(&format!("%{:02X}", b));
+                encoded.push_str(&format!("%{b:02X}"));
             }
         }
     }
     encoded
 }
 
-/// playwright 入口解析（复刻 Python resolve_playwright_entry 的候选顺序）。
+/// playwright 入口解析（复刻 Python `resolve_playwright_entry` 的候选顺序）。
 fn resolve_playwright_entry(root: &Path) -> Option<PathBuf> {
     let tests_nm = root
         .join("05-卷册大纲")
@@ -77,7 +77,7 @@ fn resolve_playwright_entry(root: &Path) -> Option<PathBuf> {
     candidates.into_iter().find(|c| c.exists())
 }
 
-/// RUNNER_JS：与 Python 源逐字节一致（`__PW__` 占位由调用方替换）。
+/// `RUNNER_JS：与` Python 源逐字节一致（`__PW__` 占位由调用方替换）。
 const RUNNER_JS: &str = r#"
 import { chromium } from '__PW__';
 import { readFileSync } from 'node:fs';
@@ -180,7 +180,7 @@ await browser.close();
 console.log('A11Y_JSON::' + JSON.stringify(out));
 "#;
 
-/// 生成临时 mjs 路径并写入 RUNNER_JS（复刻 Python tempfile.TemporaryDirectory + write_text）。
+/// 生成临时 mjs 路径并写入 `RUNNER_JS（复刻` Python tempfile.TemporaryDirectory + `write_text`）。
 fn write_runner_js(pw_uri: &str) -> Result<PathBuf> {
     let td = unique_temp("a11y_");
     let _ = std::fs::create_dir_all(&td);
@@ -194,13 +194,12 @@ fn write_runner_js(pw_uri: &str) -> Result<PathBuf> {
 fn unique_temp(tag: &str) -> PathBuf {
     let nanos = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
-        .map(|d| d.as_nanos())
-        .unwrap_or(0);
+        .map_or(0, |d| d.as_nanos());
     std::env::temp_dir().join(format!("{tag}_{}_{}", std::process::id(), nanos))
 }
 
 /// 跑一次 JS 扫描器；返回解析后的 JSON（或 None + 输出尾部）。
-/// 复刻 run_scan：拼 stdout+stderr，找 A11Y_JSON:: 行；成功取 out[-400:]，失败 out[-800:]。
+/// 复刻 `run_scan：拼` stdout+stderr，找 `A11Y_JSON::` 行；成功取 out[-400:]，失败 out[-800:]。
 fn run_scan(index_path: &Path, pw_uri: &str, axe: &Path) -> (Option<Value>, String) {
     let js = match write_runner_js(pw_uri) {
         Ok(p) => p,
@@ -281,7 +280,7 @@ fn all_violations(data: &Value) -> Vec<Value> {
     out
 }
 
-/// A/B/C 判据求值，返回 (ok, lines)。逐行复刻 judge()。
+/// A/B/C 判据求值，返回 (ok, lines)。逐行复刻 `judge()`。
 fn judge(data: &Value) -> (bool, Vec<String>) {
     let mut ok = true;
     let mut lines: Vec<String> = Vec::new();
@@ -321,18 +320,18 @@ fn judge(data: &Value) -> (bool, Vec<String>) {
                 .collect::<Vec<_>>()
         })
         .collect();
-    if !sev.is_empty() {
+    if sev.is_empty() {
+        lines.push(format!(
+            "A axe 扫描: PASS（4 组合 critical/serious = 0；moderate = {}）",
+            mods.len()
+        ));
+    } else {
         ok = false;
         let sub: Vec<&Value> = sev.iter().take(6).map(|(_, v)| *v).collect();
         lines.push(format!(
             "A axe 扫描: FAIL（critical/serious {} 处）：{}",
             sev.len(),
             brief(&sub)
-        ));
-    } else {
-        lines.push(format!(
-            "A axe 扫描: PASS（4 组合 critical/serious = 0；moderate = {}）",
-            mods.len()
         ));
     }
     if !mods.is_empty() {
@@ -355,13 +354,13 @@ fn judge(data: &Value) -> (bool, Vec<String>) {
             .and_then(|o| o.get("expanded"))
             .and_then(Value::as_str)
             == Some("true");
-    if !b_ok {
+    if b_ok {
+        lines.push("B 键盘契约: PASS（exportMenu 打开→首项聚焦→ArrowDown/ArrowUp 移动→Escape 关并归还焦点）".to_string());
+    } else {
         ok = false;
         let kb_dump = serde_json::to_string(&kb).unwrap_or_default();
         let truncated = tail_chars(&kb_dump, 200);
         lines.push(format!("B 键盘契约: FAIL {truncated}"));
-    } else {
-        lines.push("B 键盘契约: PASS（exportMenu 打开→首项聚焦→ArrowDown/ArrowUp 移动→Escape 关并归还焦点）".to_string());
     }
 
     // C
@@ -387,14 +386,13 @@ fn judge(data: &Value) -> (bool, Vec<String>) {
             && n_sb == "smooth"
             && rd_sb == "auto";
         let detail = format!(
-            "forced: breadcrumb border 色 {n_bc}\u{2192}{}；contrast: --muted {n_mu}\u{2192}{}；reduced: scroll-behavior {n_sb}\u{2192}{}",
-            f_bc, ct_mu, rd_sb
+            "forced: breadcrumb border 色 {n_bc}\u{2192}{f_bc}；contrast: --muted {n_mu}\u{2192}{ct_mu}；reduced: scroll-behavior {n_sb}\u{2192}{rd_sb}"
         );
-        if !c_ok {
+        if c_ok {
+            lines.push(format!("C 媒体分支: PASS（{detail}）"));
+        } else {
             ok = false;
             lines.push(format!("C 媒体分支: FAIL {detail}"));
-        } else {
-            lines.push(format!("C 媒体分支: PASS（{detail}）"));
         }
     } else {
         ok = false;
@@ -410,9 +408,7 @@ fn judge(data: &Value) -> (bool, Vec<String>) {
             .iter()
             .take(3)
             .map(|e| {
-                e.as_str()
-                    .map(tail_chars_of_120)
-                    .unwrap_or_else(|| e.to_string())
+                e.as_str().map_or_else(|| e.to_string(), tail_chars_of_120)
             })
             .collect();
         lines.push(format!("   INFO 页面错误: {}", sub.join("; ")));
@@ -426,14 +422,11 @@ fn tail_chars_of_120(s: &str) -> String {
     s.chars().take(120).collect()
 }
 
-/// 复刻 cmd_selftest。返回值：0 命中／1 未命中；输出经 flush（平台换行）。
+/// 复刻 `cmd_selftest。返回值：0` 命中／1 未命中；输出经 flush（平台换行）。
 fn cmd_selftest(index: &Path, pw_uri: &str, axe: &Path) -> u8 {
-    let src = match std::fs::read_to_string(index) {
-        Ok(s) => s,
-        Err(_) => {
-            flush("selftest FAIL：无法读取 index.html\n", "");
-            return 1;
-        }
+    let src = if let Ok(s) = std::fs::read_to_string(index) { s } else {
+        flush("selftest FAIL：无法读取 index.html\n", "");
+        return 1;
     };
     let lang_needle = "lang=\"zh-Hans\"";
     if !src.contains(lang_needle) {
@@ -465,12 +458,9 @@ fn cmd_selftest(index: &Path, pw_uri: &str, axe: &Path) -> u8 {
     }
     let (data, tail_out) = run_scan(&f, pw_uri, axe);
     let _ = std::fs::remove_dir_all(&td);
-    let data = match data {
-        Some(d) => d,
-        None => {
-            flush(&format!("selftest FAIL：扫描器未产出（{tail_out}）\n"), "");
-            return 1;
-        }
+    let data = if let Some(d) = data { d } else {
+        flush(&format!("selftest FAIL：扫描器未产出（{tail_out}）\n"), "");
+        return 1;
     };
     let vs = all_violations(&data);
     let vs_refs: Vec<&Value> = vs.iter().collect();
@@ -496,7 +486,7 @@ fn cmd_selftest(index: &Path, pw_uri: &str, axe: &Path) -> u8 {
         html_lang.as_deref().unwrap_or("None"),
         button_name.as_deref().unwrap_or("None")
     ));
-    let hits = matches!(html_lang.as_deref(), Some("serious") | Some("critical"))
+    let hits = matches!(html_lang.as_deref(), Some("serious" | "critical"))
         && button_name.as_deref() == Some("critical");
     out.push_str(&format!(
         "判据非空自证：{}\n",
@@ -507,7 +497,7 @@ fn cmd_selftest(index: &Path, pw_uri: &str, axe: &Path) -> u8 {
         }
     ));
     flush(&out, "");
-    if hits { 0 } else { 1 }
+    u8::from(!hits)
 }
 
 struct Opts {
@@ -562,15 +552,12 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
         );
         return Ok(ExitCode::from(2));
     }
-    let pw = match resolve_playwright_entry(root) {
-        Some(p) => p,
-        None => {
-            flush(
-                "依赖缺失：playwright 入口解析失败（候选均不存在）（exit 2）\n",
-                "",
-            );
-            return Ok(ExitCode::from(2));
-        }
+    let pw = if let Some(p) = resolve_playwright_entry(root) { p } else {
+        flush(
+            "依赖缺失：playwright 入口解析失败（候选均不存在）（exit 2）\n",
+            "",
+        );
+        return Ok(ExitCode::from(2));
     };
     let index = root.join("05-卷册大纲").join("目录").join("index.html");
     if !index.exists() {
@@ -586,12 +573,9 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
     }
 
     let (data, tail) = run_scan(&index, &pw_uri, &axe);
-    let data = match data {
-        Some(d) => d,
-        None => {
-            flush(&format!("扫描失败：{tail}\n"), "");
-            return Ok(ExitCode::from(2));
-        }
+    let data = if let Some(d) = data { d } else {
+        flush(&format!("扫描失败：{tail}\n"), "");
+        return Ok(ExitCode::from(2));
     };
     let (ok, lines) = judge(&data);
     let mut out = String::new();
@@ -603,7 +587,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
     out.push_str(if ok { "PASS" } else { "FAIL" });
     out.push('\n');
     flush(&out, "");
-    Ok(ExitCode::from(if ok { 0 } else { 1 }))
+    Ok(ExitCode::from(u8::from(!ok)))
 }
 
 /// 复刻 shutil.which：在 PATH 中查找可执行文件。

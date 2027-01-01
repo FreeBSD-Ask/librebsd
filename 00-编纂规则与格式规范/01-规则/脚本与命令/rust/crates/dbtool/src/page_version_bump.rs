@@ -74,7 +74,7 @@ fn judge(old: &Extracted, new: &Extracted) -> (bool, String) {
     if !changed && new.ver != old.ver {
         return (
             true,
-            format!("版本号已递增 {}→{}（无结构变化——允许，如校准批）", ov, nv),
+            format!("版本号已递增 {ov}→{nv}（无结构变化——允许，如校准批）"),
         );
     }
     (

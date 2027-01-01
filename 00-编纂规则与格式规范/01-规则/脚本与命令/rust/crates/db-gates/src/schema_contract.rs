@@ -10,6 +10,7 @@ fn actual_constraints(constraints: &[ConstraintMeta], table: &str) -> BTreeSet<S
 }
 
 /// schema 契约门禁：实际结构 == 契约；无未登记表／列／约束。
+#[must_use]
 pub fn audit_schema_contract(
     db: &str,
     tables: &[TableMeta],

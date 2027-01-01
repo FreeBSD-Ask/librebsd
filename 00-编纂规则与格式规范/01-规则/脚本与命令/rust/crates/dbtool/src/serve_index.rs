@@ -51,7 +51,7 @@ fn content_type(path: &Path) -> &'static str {
     match path
         .extension()
         .and_then(|e| e.to_str())
-        .map(|e| e.to_ascii_lowercase())
+        .map(str::to_ascii_lowercase)
         .as_deref()
     {
         Some("html") => "text/html; charset=utf-8",
@@ -79,8 +79,7 @@ impl Asset {
         let mtime = std::fs::metadata(path)?
             .modified()?
             .duration_since(UNIX_EPOCH)
-            .map(|d| d.as_secs())
-            .unwrap_or(0);
+            .map_or(0, |d| d.as_secs());
         // mtime=0：同内容必得同压缩字节，便于回归对照。
         let mut enc = GzEncoder::new(Vec::new(), Compression::new(6));
         enc.write_all(&raw)?;
@@ -103,8 +102,7 @@ fn asset(rel: &str, root: &Path, cache: &Cache) -> Option<Asset> {
         .and_then(|m| m.modified())
         .ok()?
         .duration_since(UNIX_EPOCH)
-        .map(|d| d.as_secs())
-        .unwrap_or(0);
+        .map_or(0, |d| d.as_secs());
     {
         let guard = cache.lock().ok()?;
         if let Some(a) = guard.get(rel)
@@ -147,8 +145,7 @@ fn write_common(w: &mut impl Write, code: u16, reason: &str) -> std::io::Result<
         http_date(
             SystemTime::now()
                 .duration_since(UNIX_EPOCH)
-                .map(|d| d.as_secs())
-                .unwrap_or(0)
+                .map_or(0, |d| d.as_secs())
         )
     )
 }
@@ -209,8 +206,7 @@ fn respond(
     }
 
     let want_gz = header(headers, "Accept-Encoding")
-        .map(|v| v.contains("gzip"))
-        .unwrap_or(false);
+        .is_some_and(|v| v.contains("gzip"));
     let body: &[u8] = if want_gz { &a.gzip } else { &a.raw };
     write_common(w, 200, "OK")?;
     write!(
@@ -324,15 +320,12 @@ fn lan_ip() -> String {
     if s.connect("8.8.8.8:80").is_err() {
         return "127.0.0.1".to_string();
     }
-    s.local_addr()
-        .map(|a| a.ip().to_string())
-        .unwrap_or_else(|_| "127.0.0.1".to_string())
+    s.local_addr().map_or_else(|_| "127.0.0.1".to_string(), |a| a.ip().to_string())
 }
 
 fn pid_dir() -> PathBuf {
     std::env::var_os("LOCALAPPDATA")
-        .map(PathBuf::from)
-        .unwrap_or_default()
+        .map_or_default(PathBuf::from)
         .join("senseindex")
 }
 
@@ -349,7 +342,7 @@ fn write_pid(port: u16, path: &str) -> Option<PathBuf> {
     }
     std::fs::write(&p, format!("{}\n", std::process::id()))
         .ok()
-        .map(|_| p)
+        .map(|()| p)
 }
 
 fn report_failure(e: &str) {
@@ -518,8 +511,7 @@ pub(crate) fn selftest() -> u8 {
         "write_pid 写入当前 PID",
         p.is_some()
             && std::fs::read_to_string(p.unwrap())
-                .map(|s| s.trim() == std::process::id().to_string())
-                .unwrap_or(false),
+                .is_ok_and(|s| s.trim() == std::process::id().to_string()),
         &mut fails,
     );
     check("lan_ip 非空", !lan_ip().is_empty(), &mut fails);
@@ -529,7 +521,7 @@ pub(crate) fn selftest() -> u8 {
         check("临时实例可绑定", false, &mut fails);
         return finish(fails);
     };
-    let port = listener.local_addr().map(|a| a.port()).unwrap_or(0);
+    let port = listener.local_addr().map_or(0, |a| a.port());
     let root = Arc::new(td.clone());
     let cache: Cache = Arc::new(Mutex::new(HashMap::new()));
     let (root2, cache2) = (Arc::clone(&root), Arc::clone(&cache));
@@ -561,15 +553,14 @@ pub(crate) fn selftest() -> u8 {
     check(
         "gzip 协商并解压回原文",
         gz.as_ref()
-            .map(|(st, h, b)| {
+            .is_some_and(|(st, h, b)| {
                 *st == 200 && h.to_ascii_lowercase().contains("content-encoding: gzip") && {
                     use flate2::read::GzDecoder;
                     let mut out = Vec::new();
                     GzDecoder::new(&b[..]).read_to_end(&mut out).is_ok()
                         && out == b"<html>self</html>"
                 }
-            })
-            .unwrap_or(false),
+            }),
         &mut fails,
     );
     let lm = get("/", "")
@@ -587,8 +578,7 @@ pub(crate) fn selftest() -> u8 {
                 "GET / HTTP/1.1\r\nHost: x\r\nConnection: close\r\nIf-Modified-Since: {lm}\r\n\r\n"
             ),
         )
-        .map(|(st, _, b)| st == 304 && b.is_empty())
-        .unwrap_or(false),
+        .is_some_and(|(st, _, b)| st == 304 && b.is_empty()),
         &mut fails,
     );
     check(
@@ -607,8 +597,7 @@ pub(crate) fn selftest() -> u8 {
             port,
             "HEAD / HTTP/1.1\r\nHost: x\r\nConnection: close\r\n\r\n",
         )
-        .map(|(st, _, b)| st == 200 && b.is_empty())
-        .unwrap_or(false),
+        .is_some_and(|(st, _, b)| st == 200 && b.is_empty()),
         &mut fails,
     );
     let _ = std::fs::remove_dir_all(&td);

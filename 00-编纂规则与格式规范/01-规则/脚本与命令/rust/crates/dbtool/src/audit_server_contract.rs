@@ -25,7 +25,7 @@
 //!
 //! ## --record
 //! 追加一行 JSONL（schema_version=gate-record-v1，TD-003 试点），字段与 Python 版同序同义；
-//! 键序、空值与时间基准逐项对齐（time_basis 用本地时区 RFC3339 秒级）。
+//! `键序、空值与时间基准逐项对齐（time_basis` 用本地时区 RFC3339 秒级）。
 
 use anyhow::Result;
 use std::io::{Read, Write};
@@ -105,20 +105,18 @@ fn http_request(
         }
     }
     let mut body: Vec<u8> = buf[hdr_end + 4..].to_vec();
-    if !chunked {
-        if let Some(cl) = clen {
-            while body.len() < cl {
-                let n = match stream.read(&mut tmp) {
-                    Ok(n) => n,
-                    Err(_) => break,
-                };
-                if n == 0 {
-                    break;
-                }
-                body.extend_from_slice(&tmp[..n]);
+    if chunked {
+        let _ = stream.read_to_end(&mut body);
+    } else if let Some(cl) = clen {
+        while body.len() < cl {
+            let n = match stream.read(&mut tmp) {
+                Ok(n) => n,
+                Err(_) => break,
+            };
+            if n == 0 {
+                break;
             }
-        } else {
-            let _ = stream.read_to_end(&mut body);
+            body.extend_from_slice(&tmp[..n]);
         }
     } else {
         let _ = stream.read_to_end(&mut body);
@@ -139,10 +137,10 @@ fn assert_404(port: u16, paths: &[&str], timeout: Duration) -> Vec<String> {
         match http_request(port, p, &[], "GET", timeout) {
             Some((st, _, _)) => {
                 if st != 404 {
-                    bad.push(format!("{}→{}", p, st));
+                    bad.push(format!("{p}→{st}"));
                 }
             }
-            None => bad.push(format!("{}→OSError", p)),
+            None => bad.push(format!("{p}→OSError")),
         }
     }
     bad
@@ -184,7 +182,7 @@ fn parse_response(raw: &[u8]) -> Option<Resp> {
     let body = if chunked {
         dechunk(body_all)
     } else if let Some(n) = content_length {
-        body_all.iter().take(n).cloned().collect()
+        body_all.iter().take(n).copied().collect()
     } else {
         body_all.to_vec()
     };
@@ -277,7 +275,7 @@ impl<'a> BitReader<'a> {
             self.bit_pos = 0;
             self.byte_pos += 1;
         }
-        Some(b as u32)
+        Some(u32::from(b))
     }
     fn bits(&mut self, n: u32) -> Option<u32> {
         let mut v = 0u32;
@@ -316,7 +314,7 @@ fn build_huffman(lengths: &[u8]) -> Option<Huffman> {
     let mut left: i32 = 1;
     for (len, c) in count.iter().enumerate().skip(1) {
         left <<= 1;
-        left -= *c as i32;
+        left -= i32::from(*c);
         if left < 0 {
             return None;
         }
@@ -343,7 +341,7 @@ fn decode(br: &mut BitReader, h: &Huffman) -> Option<u16> {
     let mut index = 0i32;
     for len in 1..=MAXBITLEN {
         code |= br.bit()? as i32;
-        let cnt = h.count[len] as i32;
+        let cnt = i32::from(h.count[len]);
         if code - first < cnt {
             return Some(h.symbol[(index + (code - first)) as usize]);
         }
@@ -405,12 +403,12 @@ fn inflate_block(
             if idx >= 29 {
                 return None;
             }
-            let length = LENGTH_BASE[idx] as usize + br.bits(LENGTH_EXTRA[idx] as u32)? as usize;
+            let length = LENGTH_BASE[idx] as usize + br.bits(u32::from(LENGTH_EXTRA[idx]))? as usize;
             let dsym = decode(br, dist)? as usize;
             if dsym >= 30 {
                 return None;
             }
-            let distance = DIST_BASE[dsym] as usize + br.bits(DIST_EXTRA[dsym] as u32)? as usize;
+            let distance = DIST_BASE[dsym] as usize + br.bits(u32::from(DIST_EXTRA[dsym]))? as usize;
             if distance == 0 || distance > out.len() {
                 return None;
             }
@@ -601,7 +599,7 @@ fn run_contract(port: u16, ctx: &Ctx) -> Vec<Row> {
                     }
                 }
             }
-            last_mod = hdr_get(&hd, "Last-Modified").map(|s| s.to_string());
+            last_mod = hdr_get(&hd, "Last-Modified").map(ToString::to_string);
             out.push(Row {
                 code: "A",
                 name: "传输压缩（gzip）且正文逐字节正确",
@@ -680,10 +678,10 @@ fn run_contract(port: u16, ctx: &Ctx) -> Vec<Row> {
                     continue;
                 }
                 if st == 200 {
-                    bad.push(format!("{}→200", p));
+                    bad.push(format!("{p}→200"));
                 }
             }
-            None => bad.push(format!("{}→OSError", p)),
+            None => bad.push(format!("{p}→OSError")),
         }
     }
     out.push(Row {
@@ -853,12 +851,11 @@ fn check_freshness() -> Row {
             "GET",
             timeout,
         )
-        .and_then(|(_, hd, _)| hdr_get(&hd, "Last-Modified").map(|s| s.to_string()));
+        .and_then(|(_, hd, _)| hdr_get(&hd, "Last-Modified").map(ToString::to_string));
         // mtime 前进 2 秒
         let t = SystemTime::now()
             .duration_since(UNIX_EPOCH)
-            .map(|d| d.as_secs() as i64 + 2)
-            .unwrap_or(0);
+            .map_or(0, |d| d.as_secs() as i64 + 2);
         set_file_mtime(&idx, t);
         let _ = std::fs::write(&idx, "<html>v2</html>");
         set_file_mtime(&idx, t);
@@ -927,7 +924,7 @@ fn py_bytes_repr(b: &[u8]) -> String {
             b'\r' => s.push_str("\\r"),
             b'\t' => s.push_str("\\t"),
             0x20..=0x7e => s.push(c as char),
-            _ => s.push_str(&format!("\\x{:02x}", c)),
+            _ => s.push_str(&format!("\\x{c:02x}")),
         }
     }
     s.push('\'');
@@ -957,7 +954,7 @@ fn serve_defective(listener: std::net::TcpListener, root: PathBuf) {
     }
 }
 
-fn handle_defective(mut stream: std::net::TcpStream, root: PathBuf) -> std::io::Result<()> {
+fn handle_defective(mut stream: TcpStream, root: PathBuf) -> std::io::Result<()> {
     let mut buf = [0u8; 8192];
     let n = stream.read(&mut buf)?;
     if n == 0 {
@@ -978,15 +975,12 @@ fn handle_defective(mut stream: std::net::TcpStream, root: PathBuf) -> std::io::
     let target = if rel.is_empty() { "index.html" } else { rel };
 
     let full = root.join(target);
-    let meta = match std::fs::metadata(&full) {
-        Ok(m) => m,
-        Err(_) => {
-            // 404
-            stream.write_all(b"HTTP/1.0 404 Not Found\r\n")?;
-            write_defective_headers(&mut stream, None, None, true)?;
-            stream.write_all(b"HTTP 404\n")?;
-            return Ok(());
-        }
+    let meta = if let Ok(m) = std::fs::metadata(&full) { m } else {
+        // 404
+        stream.write_all(b"HTTP/1.0 404 Not Found\r\n")?;
+        write_defective_headers(&mut stream, None, None, true)?;
+        stream.write_all(b"HTTP 404\n")?;
+        return Ok(());
     };
 
     if meta.is_dir() {
@@ -1007,8 +1001,7 @@ fn handle_defective(mut stream: std::net::TcpStream, root: PathBuf) -> std::io::
 
     let not_modified = match (&ims, lm) {
         (Some(ims), Some(lm)) => parse_http_date(ims)
-            .map(|ims_t| lm <= ims_t)
-            .unwrap_or(false),
+            .is_some_and(|ims_t| lm <= ims_t),
         _ => false,
     };
     if not_modified {
@@ -1025,7 +1018,7 @@ fn handle_defective(mut stream: std::net::TcpStream, root: PathBuf) -> std::io::
 }
 
 fn write_defective_headers(
-    stream: &mut std::net::TcpStream,
+    stream: &mut TcpStream,
     last_mod: Option<i64>,
     last_mod_str: Option<&str>,
     _with_body: bool,
@@ -1034,7 +1027,7 @@ fn write_defective_headers(
     stream.write_all(b"Cache-Control: no-store, no-cache, must-revalidate\r\n")?;
     stream.write_all(b"Expires: 0\r\n")?;
     if let Some(lm) = last_mod_str {
-        stream.write_all(format!("Last-Modified: {}\r\n", lm).as_bytes())?;
+        stream.write_all(format!("Last-Modified: {lm}\r\n").as_bytes())?;
     }
     let _ = last_mod;
     stream.write_all(b"\r\n")?;
@@ -1138,7 +1131,7 @@ fn parse(args: &[String]) -> Parse {
                         i += 1;
                     }
                     Err(_) => {
-                        return Parse::Err(format!("argument --port: invalid int value: '{}'", v));
+                        return Parse::Err(format!("argument --port: invalid int value: '{v}'"));
                     }
                 },
             },
@@ -1223,17 +1216,17 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
                 &opts.record,
                 &rows,
                 &title,
-                if fails != 0 { 1 } else { 0 },
+                i32::from(fails != 0),
                 &ctx,
             );
             out.push_str(&format!("  record: {}\n", shown_path(&opts.record)));
         }
         flush(&out, "");
-        return Ok(ExitCode::from(if fails != 0 { 1 } else { 0 }));
+        return Ok(ExitCode::from(u8::from(fails != 0)));
     }
 
     let port = opts.port.or_else(free_port).unwrap_or(0);
-    let title = format!("服务器契约门禁（第十一件）：{}:{}", HOST, port);
+    let title = format!("服务器契约门禁（第十一件）：{HOST}:{port}");
 
     let (server, _idx) = paths(root);
     let docroot = index.parent().unwrap_or(Path::new(".")).to_path_buf();
@@ -1242,7 +1235,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
     if !crate::serve_index::spawn_server_on(HOST, port, docroot) {
         flush(
             "",
-            &format!("服务器未就绪（port={}）：无法绑定端口\n", port),
+            &format!("服务器未就绪（port={port}）：无法绑定端口\n"),
         );
         return Ok(ExitCode::from(2));
     }
@@ -1255,7 +1248,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
     let rep;
     {
         if !wait_ready(port) {
-            flush("", &format!("服务器未就绪（port={}）\n", port));
+            flush("", &format!("服务器未就绪（port={port}）\n"));
             return Ok(ExitCode::from(2));
         }
         rows = run_contract(port, &ctx);
@@ -1269,13 +1262,13 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
             &opts.record,
             &rows,
             &title,
-            if fails != 0 { 1 } else { 0 },
+            i32::from(fails != 0),
             &ctx,
         );
         out.push_str(&format!("  record: {}\n", shown_path(&opts.record)));
     }
     flush(&out, "");
-    Ok(ExitCode::from(if fails != 0 { 1 } else { 0 }))
+    Ok(ExitCode::from(u8::from(fails != 0)))
 }
 
 fn shown_path(s: &str) -> String {
@@ -1376,19 +1369,13 @@ fn write_record(path: &str, rows: &[Row], title: &str, exit_code: i32, ctx: &Ctx
 
 fn cmd_selftest(root: &Path) -> ExitCode {
     let (server, _) = paths(root); // 取真实服务器二进制（H 项自起临时实例用）；下方 root 会被缺陷服务器临时目录遮蔽
-    let port = match free_port() {
-        Some(p) => p,
-        None => {
-            eprintln!("自检失败：无法分配端口");
-            return ExitCode::from(2);
-        }
+    let port = if let Some(p) = free_port() { p } else {
+        eprintln!("自检失败：无法分配端口");
+        return ExitCode::from(2);
     };
-    let (listener, root) = match start_defective(port) {
-        Some(x) => x,
-        None => {
-            eprintln!("自检失败：内置缺陷服务器未就绪");
-            return ExitCode::from(2);
-        }
+    let (listener, root) = if let Some(x) = start_defective(port) { x } else {
+        eprintln!("自检失败：内置缺陷服务器未就绪");
+        return ExitCode::from(2);
     };
     let h = std::thread::spawn(move || serve_defective(listener, root));
     let _ = h;
@@ -1412,8 +1399,7 @@ fn cmd_selftest(root: &Path) -> ExitCode {
     let mut out = rep;
     if missing.is_empty() {
         out.push_str(&format!(
-            "  ✅ 判据非空：A/B/D/F 全部命中（共 {} 项 FAIL），判据具判别力\n",
-            fails
+            "  ✅ 判据非空：A/B/D/F 全部命中（共 {fails} 项 FAIL），判据具判别力\n"
         ));
         flush(&out, "");
         ExitCode::SUCCESS

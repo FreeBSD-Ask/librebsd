@@ -59,7 +59,7 @@ fn gz(bytes: &[u8]) -> usize {
     if enc.write_all(bytes).is_err() {
         return 0;
     }
-    enc.finish().map(|v| v.len()).unwrap_or(0)
+    enc.finish().map_or(0, |v| v.len())
 }
 
 struct Stats {
@@ -74,8 +74,8 @@ fn measure(html: &str, subs: usize) -> Stats {
     let raw_bytes = html.as_bytes();
     let mut behavior = String::new();
     for c in re_script().captures_iter(html) {
-        let attrs = c.get(1).map(|m| m.as_str()).unwrap_or("");
-        let body = c.get(2).map(|m| m.as_str()).unwrap_or("");
+        let attrs = c.get(1).map_or("", |m| m.as_str());
+        let body = c.get(2).map_or("", |m| m.as_str());
         let is_data = attrs.contains("application/gzip+base64")
             || attrs.contains("id=\"ui-strings\"")
             || attrs.contains("application/ld+json");
@@ -181,7 +181,7 @@ fn run(root: &Path) -> Result<u8> {
     }
     println!("{}", "-".repeat(72));
     println!("  合计 1 件／4 项，FAIL {fails} 项");
-    Ok(if fails == 0 { 0 } else { 1 })
+    Ok(u8::from(fails != 0))
 }
 
 /// 正负夹具：合规页 PASS、超限页 FAIL 且命中 B／C／R／G。
@@ -220,8 +220,7 @@ pub(crate) fn selftest() -> Result<u8> {
         !judge(&s_b)
             .iter()
             .find(|(c, _, _)| *c == "B")
-            .map(|(_, ok, _)| *ok)
-            .unwrap_or(true),
+            .is_none_or(|(_, ok, _)| *ok),
     );
     let big_css = format!(
         "<html><head><style>{}</style></head><body>a</body></html>",
@@ -233,8 +232,7 @@ pub(crate) fn selftest() -> Result<u8> {
         !judge(&s_c)
             .iter()
             .find(|(c, _, _)| *c == "C")
-            .map(|(_, ok, _)| *ok)
-            .unwrap_or(true),
+            .is_none_or(|(_, ok, _)| *ok),
     );
     let big_html = "a".repeat(RAW_PER_SUB + 1);
     let s_r = measure(&big_html, 1);
@@ -243,8 +241,7 @@ pub(crate) fn selftest() -> Result<u8> {
         !judge(&s_r)
             .iter()
             .find(|(c, _, _)| *c == "R")
-            .map(|(_, ok, _)| *ok)
-            .unwrap_or(true),
+            .is_none_or(|(_, ok, _)| *ok),
     );
     let mut s_g = measure(&big_html, 1);
     s_g.raw = 100; // 只让 gzip 判据越界
@@ -254,8 +251,7 @@ pub(crate) fn selftest() -> Result<u8> {
         !judge(&s_g)
             .iter()
             .find(|(c, _, _)| *c == "G")
-            .map(|(_, ok, _)| *ok)
-            .unwrap_or(true),
+            .is_none_or(|(_, ok, _)| *ok),
     );
     if fails.is_empty() {
         println!("  ✅ 判据非空：四项均可命中");

@@ -1,4 +1,4 @@
-//! 第九件：05-卷册大纲/目录 页面资产层完整性门禁（替代 audit_page_assets.py）。
+//! 第九件：05-卷册大纲/目录 页面资产层完整性门禁（替代 `audit_page_assets.py`）。
 //!
 //! 覆盖既有八件门禁的共同盲区：内嵌字体子集覆盖度（B）、品牌派生件形制（C）、
 //! 自包含性（D）、测试夹具口径与未决项交叉核验（E）。A—E 五组判据；0 异常 exit 0，
@@ -18,7 +18,7 @@ use std::io::Cursor;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
-/// 五层解耦装配源（第八件 assemble_index 的输入）。
+/// 五层解耦装配源（第八件 `assemble_index` 的输入）。
 const SRC_FILES: [(&str, &str); 9] = [
     ("内容层", "data/outline.txt"),
     ("文案层", "data/ui-strings.json"),
@@ -74,7 +74,7 @@ fn base64_decode(s: &str) -> Option<Vec<u8>> {
     let mut buf = 0u32;
     let mut bits = 0u32;
     for c in s.bytes() {
-        let v = match c {
+        let v = u32::from(match c {
             b'A'..=b'Z' => c - b'A',
             b'a'..=b'z' => c - b'a' + 26,
             b'0'..=b'9' => c - b'0' + 52,
@@ -82,7 +82,7 @@ fn base64_decode(s: &str) -> Option<Vec<u8>> {
             b'/' => 63,
             b'=' => break,
             _ => continue,
-        } as u32;
+        });
         buf = (buf << 6) | v;
         bits += 6;
         if bits >= 8 {
@@ -103,7 +103,7 @@ fn base64_encode(data: &[u8]) -> String {
             *chunk.get(1).unwrap_or(&0),
             *chunk.get(2).unwrap_or(&0),
         ];
-        let n = ((b[0] as u32) << 16) | ((b[1] as u32) << 8) | (b[2] as u32);
+        let n = (u32::from(b[0]) << 16) | (u32::from(b[1]) << 8) | u32::from(b[2]);
         s.push(TBL[(n >> 18) as usize & 63] as char);
         s.push(TBL[(n >> 12) as usize & 63] as char);
         s.push(if chunk.len() > 1 {
@@ -137,14 +137,12 @@ fn woff2_cmap(blob: &[u8]) -> std::result::Result<HashSet<u32>, String> {
     Ok(cps)
 }
 
-/// 页面全部可见字符（与 font_subset_rebuild.extract_visible_chars 同源同义）。
+/// 页面全部可见字符（与 `font_subset_rebuild.extract_visible_chars` 同源同义）。
 fn extract_visible_chars(src: &str, root: &Path) -> Vec<char> {
     let mut chars: BTreeSet<char> = BTreeSet::new();
     if let Some(bs) = src.find("<body") {
         let be = src[bs..]
-            .find("</body>")
-            .map(|x| x + bs)
-            .unwrap_or_else(|| src.len().saturating_sub(1));
+            .find("</body>").map_or_else(|| src.len().saturating_sub(1), |x| x + bs);
         let mut body = src[bs..be].to_string();
         body = rx(r"(?s)<script[^>]*>.*?</script>")
             .replace_all(&body, "")
@@ -194,15 +192,12 @@ fn parse_cmap_text(text: &str) -> HashSet<u32> {
         if ln.is_empty() || ln.starts_with('#') {
             continue;
         }
-        let (a, b) = match ln.split_once('-') {
-            Some((a, b)) => (
-                u32::from_str_radix(a, 16).unwrap_or(0),
-                u32::from_str_radix(b, 16).unwrap_or(0),
-            ),
-            None => {
-                let v = u32::from_str_radix(ln, 16).unwrap_or(0);
-                (v, v)
-            }
+        let (a, b) = if let Some((a, b)) = ln.split_once('-') { (
+            u32::from_str_radix(a, 16).unwrap_or(0),
+            u32::from_str_radix(b, 16).unwrap_or(0),
+        ) } else {
+            let v = u32::from_str_radix(ln, 16).unwrap_or(0);
+            (v, v)
         };
         for c in a..=b {
             cps.insert(c);
@@ -270,7 +265,7 @@ fn main_flow(ctx: &mut Ctx) -> i32 {
         .iter()
         .filter(|(_, p)| {
             let full = root.join(p);
-            !(full.is_file() && fs::metadata(&full).map(|m| m.len() > 0).unwrap_or(false))
+            !(full.is_file() && fs::metadata(&full).is_ok_and(|m| m.len() > 0))
         })
         .map(|(l, p)| format!("{l} {p}"))
         .collect();
@@ -294,8 +289,7 @@ fn main_flow(ctx: &mut Ctx) -> i32 {
     let face_re = rx(r"(?s)@font-face\s*\{(.*?)\}");
     let face = face_re
         .captures(&css)
-        .map(|c| c[1].to_string())
-        .unwrap_or_default();
+        .map_or_default(|c| c[1].to_string());
     let url_re = rx(r"url\(\s*data:font/woff2;base64,([A-Za-z0-9+/=]+)\s*\)");
     let m_url = url_re.captures(&face).map(|c| c[1].to_string());
     let has_family = face.contains(FONT_FAMILY);
@@ -335,16 +329,7 @@ fn main_flow(ctx: &mut Ctx) -> i32 {
         let chars = extract_visible_chars(&h, &root);
         let src_path = root.join("data/font-source-cmap.txt");
         let mut src_cps: Option<HashSet<u32>> = None;
-        if !src_path.exists() {
-            ctx.rec(
-                "B4 源字体覆盖清单存在",
-                false,
-                &format!(
-                    "缺 {}，请运行 --refresh-source-cmap",
-                    src_path.display().to_string().replace('\\', "/")
-                ),
-            );
-        } else {
+        if src_path.exists() {
             let txt = read_text(&src_path);
             let set = parse_cmap_text(&txt);
             let rows = txt
@@ -357,6 +342,15 @@ fn main_flow(ctx: &mut Ctx) -> i32 {
                 &format!("{} 码位（{} 区间行）", set.len(), rows),
             );
             src_cps = Some(set);
+        } else {
+            ctx.rec(
+                "B4 源字体覆盖清单存在",
+                false,
+                &format!(
+                    "缺 {}，请运行 --refresh-source-cmap",
+                    src_path.display().to_string().replace('\\', "/")
+                ),
+            );
         }
         if let Some(src) = &src_cps {
             let missing: Vec<char> = chars
@@ -404,25 +398,23 @@ fn main_flow(ctx: &mut Ctx) -> i32 {
             .root
             .parent()
             .and_then(|p| p.parent())
-            .map(|p| p.join("script/_font_embed_20260905/lxgw-wenkai-screen-webfont-1.7.0.tgz"))
-            .unwrap_or_default();
-        if !tgz.exists() {
-            ctx.info(
-                "B4 字体源 tgz 不在场",
-                "跳过交叉核验（基准清单受版本控制，不影响判据）",
-            );
-        } else {
+            .map_or_default(|p| p.join("script/_font_embed_20260905/lxgw-wenkai-screen-webfont-1.7.0.tgz"));
+        if tgz.exists() {
             ctx.info(
                 "B4 字体源 tgz 交叉核验已移出",
                 "按 ADR-0029，核验归 font_subset_rebuild.py 维护模式",
+            );
+        } else {
+            ctx.info(
+                "B4 字体源 tgz 不在场",
+                "跳过交叉核验（基准清单受版本控制，不影响判据）",
             );
         }
     }
 
     // ---- C 品牌派生件形制 ----
     let svg = fs::read(root.join("assets/logo.svg"))
-        .map(|b| String::from_utf8_lossy(&b).to_string())
-        .unwrap_or_default();
+        .map_or_default(|b| String::from_utf8_lossy(&b).to_string());
     let mut c1_bad: Vec<String> = Vec::new();
     if !svg.contains("<svg") {
         c1_bad.push("非 SVG".into());
@@ -461,7 +453,7 @@ fn main_flow(ctx: &mut Ctx) -> i32 {
                 c2_bad.push("ICO 解析失败：帧表越界".into());
                 break;
             }
-            let w = ico[o] as i32;
+            let w = i32::from(ico[o]);
             frames.push(if w == 0 { 256 } else { w });
         }
     }
@@ -637,8 +629,7 @@ fn main_flow(ctx: &mut Ctx) -> i32 {
                 Some(declared) => {
                     let end = h[e..]
                         .find("</script>")
-                        .map(|x| e + x)
-                        .unwrap_or(h.len() - 1);
+                        .map_or(h.len() - 1, |x| e + x);
                     let payload: String =
                         h[e..end].chars().filter(|c| !c.is_whitespace()).collect();
                     let got = base64_encode(&Sha256::digest(payload.as_bytes()));
@@ -676,15 +667,14 @@ fn main_flow(ctx: &mut Ctx) -> i32 {
         let n_src = h.matches("class=\"src\"").count();
         let tests = root.join("tests");
         let mut suite_files: Vec<String> = fs::read_dir(&tests)
-            .map(|rd| {
-                rd.filter_map(|e| e.ok())
-                    .filter_map(|e| e.file_name().to_str().map(|s| s.to_string()))
+            .map_or_default(|rd| {
+                rd.filter_map(std::result::Result::ok)
+                    .filter_map(|e| e.file_name().to_str().map(ToString::to_string))
                     .filter(|f| {
                         f.ends_with(".mjs") && !f.starts_with('_') && !f.starts_with("probe")
                     })
                     .collect()
-            })
-            .unwrap_or_default();
+            });
         suite_files.sort();
         let mut bad_stat: Vec<String> = Vec::new();
         let mut bad_src: Vec<String> = Vec::new();
@@ -821,8 +811,7 @@ fn cmd_selftest() -> i32 {
         std::process::id(),
         std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
-            .map(|d| d.as_nanos())
-            .unwrap_or(0)
+            .map_or(0, |d| d.as_nanos())
     ));
     let decl_line = "- 1.1 测试节@@〔待补·待重建：正文期补齐〕";
     let quote_line = "- 1.1 测试节@@〔溯源：镜像旧标注“待补（B3 深化）”——引述不计〕";

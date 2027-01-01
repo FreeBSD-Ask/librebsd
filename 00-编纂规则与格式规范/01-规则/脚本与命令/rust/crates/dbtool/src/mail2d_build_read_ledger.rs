@@ -1,8 +1,8 @@
-//! mail2d 已读区间台账 `mail2d_read_ledger.json` 生成器（替代 mail2d_build_read_ledger.py）。
+//! mail2d 已读区间台账 `mail2d_read_ledger.json` 生成器（替代 `mail2d_build_read_ledger.py`）。
 //!
 //! 口径：`records`＝每库已判读区间（行序、左闭右开，合并自现存批次 spec，下界）；
-//! `read_effective`＝catalog completed 库取全库封数、其余取 read_judged；status／messages
-//! 以 catalog 为真值；预建 spec（`queued: true` 且尚无 claim_map）不计入已读。
+//! `read_effective`＝catalog completed 库取全库封数、其余取 `read_judged；status／messages`
+//! 以 catalog 为真值；预建 spec（`queued: true` 且尚无 `claim_map）不计入已读`。
 //! 两入口：重建（无参，spec → 台账）与追加（`--append <JSONL>`，现有台账＋批内追加件，
 //! 按 key 合并去重后原子落盘；派生值一律按重建口径重算）。`--selftest` 判据非空自检。
 //!
@@ -257,11 +257,11 @@ impl Item {
             ("status_source".into(), OV::Str(self.status_source.clone())),
             (
                 "records".into(),
-                OV::Arr(self.records.iter().map(|m| m.to_ov()).collect()),
+                OV::Arr(self.records.iter().map(Merged::to_ov).collect()),
             ),
             (
                 "queued_records".into(),
-                OV::Arr(self.queued_records.iter().map(|m| m.to_ov()).collect()),
+                OV::Arr(self.queued_records.iter().map(Merged::to_ov).collect()),
             ),
         ])
     }
@@ -318,7 +318,7 @@ fn discover_scope(maildir: &Path) -> std::collections::HashSet<String> {
         for sub in ["db", "duckdb"] {
             let dir = maildir.join(d).join(sub);
             if let Ok(rd) = fs::read_dir(&dir) {
-                for e in rd.filter_map(|e| e.ok()) {
+                for e in rd.filter_map(std::result::Result::ok) {
                     let n = e.file_name().to_string_lossy().to_string();
                     if n.ends_with(".duckdb") {
                         scope.insert(n[..n.len() - 7].to_string());
@@ -361,18 +361,16 @@ fn collect_spec_spans(spec_dir: &Path, review_logs: &Path) -> (Iv, Iv, Vec<Strin
     let mut ivq: Iv = BTreeMap::new();
     let mut skipped: Vec<String> = Vec::new();
     let mut files: Vec<PathBuf> = fs::read_dir(spec_dir)
-        .map(|rd| {
-            rd.filter_map(|e| e.ok())
+        .map_or_default(|rd| {
+            rd.filter_map(std::result::Result::ok)
                 .map(|e| e.path())
                 .filter(|p| {
                     p.file_name()
                         .and_then(|n| n.to_str())
-                        .map(|n| n.starts_with("_batch_") && n.ends_with(".json"))
-                        .unwrap_or(false)
+                        .is_some_and(|n| n.starts_with("_batch_") && n.ends_with(".json"))
                 })
                 .collect()
-        })
-        .unwrap_or_default();
+        });
     files.sort();
     for f in files {
         let name = f
@@ -380,22 +378,18 @@ fn collect_spec_spans(spec_dir: &Path, review_logs: &Path) -> (Iv, Iv, Vec<Strin
             .and_then(|n| n.to_str())
             .unwrap_or("")
             .to_string();
-        let doc: OV = match fs::read_to_string(&f)
+        let doc: OV = if let Some(v) = fs::read_to_string(&f)
             .ok()
-            .and_then(|t| serde_json::from_str(&t).ok())
-        {
-            Some(v) => v,
-            None => {
-                skipped.push(name);
-                continue;
-            }
+            .and_then(|t| serde_json::from_str(&t).ok()) { v } else {
+            skipped.push(name);
+            continue;
         };
         let lib = doc
             .get("lib")
             .and_then(|x| x.as_str())
-            .map(|s| s.to_string());
-        let off = doc.get("offset").and_then(|x| x.as_i64());
-        let n = doc.get("n").and_then(|x| x.as_i64());
+            .map(ToString::to_string);
+        let off = doc.get("offset").and_then(OV::as_i64);
+        let n = doc.get("n").and_then(OV::as_i64);
         let (Some(lib), Some(off), Some(n)) = (lib, off, n) else {
             skipped.push(name);
             continue;
@@ -403,11 +397,11 @@ fn collect_spec_spans(spec_dir: &Path, review_logs: &Path) -> (Iv, Iv, Vec<Strin
         let tag = doc
             .get("tag")
             .and_then(|x| x.as_str())
-            .map(|s| s.to_string());
+            .map(ToString::to_string);
         if tag.clone().unwrap_or_default().ends_with("dry001") {
             continue;
         }
-        let queued = doc.get("queued").map(|x| x.is_truthy()).unwrap_or(false)
+        let queued = doc.get("queued").is_some_and(OV::is_truthy)
             && !review_logs
                 .join(format!(
                     "{}_claim_map.json",
@@ -436,7 +430,7 @@ fn spans_from_ledger(ledger: &OV) -> (Iv, Iv, Fallback) {
                 fallback.insert(
                     lib.clone(),
                     (
-                        it.get("messages").and_then(|x| x.as_i64()),
+                        it.get("messages").and_then(OV::as_i64),
                         it.get("status")
                             .and_then(|x| x.as_str())
                             .unwrap_or("")
@@ -447,20 +441,20 @@ fn spans_from_ledger(ledger: &OV) -> (Iv, Iv, Fallback) {
             for (field, pool) in [("records", &mut iv), ("queued_records", &mut ivq)] {
                 if let Some(OV::Arr(recs)) = it.get(field) {
                     for rec in recs {
-                        if rec.get("lo").and_then(|x| x.as_i64()).is_none() {
+                        if rec.get("lo").and_then(OV::as_i64).is_none() {
                             continue;
                         }
-                        let lo = rec.get("lo").and_then(|x| x.as_i64()).unwrap_or(0);
-                        let hi = rec.get("hi").and_then(|x| x.as_i64()).unwrap_or(0);
+                        let lo = rec.get("lo").and_then(OV::as_i64).unwrap_or(0);
+                        let hi = rec.get("hi").and_then(OV::as_i64).unwrap_or(0);
                         let tags: Vec<Option<String>> = match rec.get("tags") {
                             Some(OV::Arr(a)) if !a.is_empty() => a
                                 .iter()
-                                .map(|t| t.as_str().map(|s| s.to_string()))
+                                .map(|t| t.as_str().map(ToString::to_string))
                                 .collect(),
                             _ => vec![
                                 rec.get("tag")
                                     .and_then(|t| t.as_str())
-                                    .map(|s| s.to_string()),
+                                    .map(ToString::to_string),
                             ],
                         };
                         for tag in tags {
@@ -509,15 +503,15 @@ fn read_append_file(path: &Path) -> (Option<Vec<AppendRec>>, Option<String>) {
         if !matches!(v, OV::Obj(_)) {
             return (None, Some(format!("追加件第 {} 行须为 JSON 对象", no + 1)));
         }
-        let lib = v.get("lib").and_then(|x| x.as_str()).map(|s| s.to_string());
-        let lo = v.get("lo").and_then(|x| x.as_i64());
-        let hi = v.get("hi").and_then(|x| x.as_i64());
-        let mut tag = v.get("tag").and_then(|x| x.as_str()).map(|s| s.to_string());
+        let lib = v.get("lib").and_then(|x| x.as_str()).map(ToString::to_string);
+        let lo = v.get("lo").and_then(OV::as_i64);
+        let hi = v.get("hi").and_then(OV::as_i64);
+        let mut tag = v.get("tag").and_then(|x| x.as_str()).map(ToString::to_string);
         if tag.is_none()
             && let Some(OV::Arr(tags)) = v.get("tags")
             && let Some(first) = tags.first()
         {
-            tag = first.as_str().map(|s| s.to_string());
+            tag = first.as_str().map(ToString::to_string);
         }
         let (Some(lib), Some(lo), Some(hi)) = (lib, lo, hi) else {
             return (
@@ -536,7 +530,7 @@ fn read_append_file(path: &Path) -> (Option<Vec<AppendRec>>, Option<String>) {
             lo,
             hi,
             tag: tag.unwrap_or_default(),
-            queued: v.get("queued").map(|x| x.is_truthy()).unwrap_or(false),
+            queued: v.get("queued").is_some_and(OV::is_truthy),
         });
     }
     (Some(out), None)
@@ -544,11 +538,10 @@ fn read_append_file(path: &Path) -> (Option<Vec<AppendRec>>, Option<String>) {
 
 fn covered(pool: &Iv, lib: &str, lo: i64, hi: i64, tag: &str) -> bool {
     pool.get(lib)
-        .map(|v| {
+        .is_some_and(|v| {
             v.iter()
                 .any(|(a, b, t)| t.as_deref() == Some(tag) && *a <= lo && *b >= hi)
         })
-        .unwrap_or(false)
 }
 
 fn apply_appends(
@@ -623,7 +616,7 @@ fn build_items(
             base.insert(
                 lib.clone(),
                 (
-                    x.get("messages").and_then(|v| v.as_i64()),
+                    x.get("messages").and_then(OV::as_i64),
                     x.get("traversal_status")
                         .and_then(|v| v.as_str())
                         .unwrap_or("")
@@ -653,8 +646,8 @@ fn build_items(
             derive_item(
                 tot,
                 &stt,
-                iv.get(&lib).map(|v| v.as_slice()).unwrap_or(&[]),
-                ivq.get(&lib).map(|v| v.as_slice()).unwrap_or(&[]),
+                iv.get(&lib).map(Vec::as_slice).unwrap_or(&[]),
+                ivq.get(&lib).map(Vec::as_slice).unwrap_or(&[]),
             ),
         );
     }
@@ -779,15 +772,9 @@ fn cmd_rebuild(
     maildir: Option<&Path>,
     quiet: bool,
 ) -> std::result::Result<(Items, PathBuf), String> {
-    let review_logs = review_logs
-        .map(|p| p.to_path_buf())
-        .unwrap_or_else(|| spec_dir.join("review_logs"));
-    let catalog_path = catalog_path
-        .map(|p| p.to_path_buf())
-        .unwrap_or_else(|| spec_dir.join("mail2d_catalog_by_size.json"));
-    let ledger_path = ledger_path
-        .map(|p| p.to_path_buf())
-        .unwrap_or_else(|| spec_dir.join("mail2d_read_ledger.json"));
+    let review_logs = review_logs.map_or_else(|| spec_dir.join("review_logs"), Path::to_path_buf);
+    let catalog_path = catalog_path.map_or_else(|| spec_dir.join("mail2d_catalog_by_size.json"), Path::to_path_buf);
+    let ledger_path = ledger_path.map_or_else(|| spec_dir.join("mail2d_read_ledger.json"), Path::to_path_buf);
     let catalog: OV = match fs::read_to_string(&catalog_path)
         .ok()
         .and_then(|t| serde_json::from_str(&t).ok())
@@ -814,7 +801,7 @@ fn cmd_rebuild(
     Ok((items, ledger_path))
 }
 
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn cmd_append(
     _c: &Ctx,
     ledger_path: &Path,
@@ -824,15 +811,13 @@ fn cmd_append(
     quiet: bool,
 ) -> std::result::Result<(Items, usize, usize, PathBuf), String> {
     let ledger_path = abspath(ledger_path);
-    let out_path = out_path
-        .map(|p| p.to_path_buf())
-        .unwrap_or_else(|| ledger_path.clone());
-    let catalog_path = catalog_path.map(|p| p.to_path_buf()).unwrap_or_else(|| {
+    let out_path = out_path.map_or_else(|| ledger_path.clone(), Path::to_path_buf);
+    let catalog_path = catalog_path.map_or_else(|| {
         ledger_path
             .parent()
             .unwrap_or(Path::new("."))
             .join("mail2d_catalog_by_size.json")
-    });
+    }, Path::to_path_buf);
     let (records, err) = read_append_file(append_path);
     if let Some(e) = err {
         return Err(e);
@@ -872,7 +857,7 @@ fn cmd_append(
                 cat_map.insert(
                     db.strip_suffix(".duckdb").unwrap_or(db).to_string(),
                     (
-                        x.get("messages").and_then(|v| v.as_i64()),
+                        x.get("messages").and_then(OV::as_i64),
                         x.get("traversal_status")
                             .and_then(|v| v.as_str())
                             .unwrap_or("")
@@ -887,11 +872,8 @@ fn cmd_append(
     if let Some(OV::Obj(entries)) = ledger.get("items") {
         for (k, v) in entries {
             let parsed = item_from_ov(v);
-            match parsed {
-                Some(it) => items.insert(k.clone(), it),
-                None => {
-                    // 非标准条目：保留原文（以最小 Item 无法表达时跳过，仅追加模式涉及库才重算）
-                }
+            if let Some(it) = parsed { items.insert(k.clone(), it) } else {
+                // 非标准条目：保留原文（以最小 Item 无法表达时跳过，仅追加模式涉及库才重算）
             }
         }
     }
@@ -909,8 +891,8 @@ fn cmd_append(
         let new = derive_item(
             tot,
             &stt,
-            iv.get(&lib).map(|v| v.as_slice()).unwrap_or(&[]),
-            ivq.get(&lib).map(|v| v.as_slice()).unwrap_or(&[]),
+            iv.get(&lib).map(Vec::as_slice).unwrap_or(&[]),
+            ivq.get(&lib).map(Vec::as_slice).unwrap_or(&[]),
         );
         let old = items.get(&lib).cloned();
         if old.as_ref() != Some(&new) {
@@ -961,7 +943,7 @@ fn cmd_append(
         ledger
             .get("updated")
             .and_then(|x| x.as_str())
-            .map(|s| s.to_string())
+            .map(ToString::to_string)
     } else {
         Some(chrono::Local::now().format("%Y-%m-%dT%H:%M").to_string())
     };
@@ -995,19 +977,19 @@ fn cmd_append(
 }
 
 fn item_from_ov(v: &OV) -> Option<Item> {
-    let messages = v.get("messages").and_then(|x| x.as_i64())?;
+    let messages = v.get("messages").and_then(OV::as_i64)?;
     let mrec = |field: &str| -> Vec<Merged> {
         match v.get(field) {
             Some(OV::Arr(a)) => a
                 .iter()
                 .filter_map(|r| {
                     Some(Merged {
-                        lo: r.get("lo").and_then(|x| x.as_i64())?,
-                        hi: r.get("hi").and_then(|x| x.as_i64())?,
+                        lo: r.get("lo").and_then(OV::as_i64)?,
+                        hi: r.get("hi").and_then(OV::as_i64)?,
                         tags: match r.get("tags") {
                             Some(OV::Arr(ts)) => ts
                                 .iter()
-                                .map(|t| t.as_str().map(|s| s.to_string()))
+                                .map(|t| t.as_str().map(ToString::to_string))
                                 .collect(),
                             _ => Vec::new(),
                         },
@@ -1029,12 +1011,12 @@ fn item_from_ov(v: &OV) -> Option<Item> {
             .and_then(|x| x.as_str())
             .unwrap_or("")
             .to_string(),
-        read_spec: v.get("read_spec").and_then(|x| x.as_i64()).unwrap_or(0),
-        read_judged: v.get("read_judged").and_then(|x| x.as_i64()).unwrap_or(0),
-        queued_spec: v.get("queued_spec").and_then(|x| x.as_i64()).unwrap_or(0),
+        read_spec: v.get("read_spec").and_then(OV::as_i64).unwrap_or(0),
+        read_judged: v.get("read_judged").and_then(OV::as_i64).unwrap_or(0),
+        queued_spec: v.get("queued_spec").and_then(OV::as_i64).unwrap_or(0),
         read_effective: v
             .get("read_effective")
-            .and_then(|x| x.as_i64())
+            .and_then(OV::as_i64)
             .unwrap_or(0),
         status_source: v
             .get("status_source")
@@ -1130,7 +1112,7 @@ fn cmd_selftest(_here: &Path) -> i32 {
         &ledger,
         &OV::Obj(vec![
             ("updated".into(), OV::Str("2026-10-22".into())),
-            ("note".into(), OV::Str("".into())),
+            ("note".into(), OV::Str(String::new())),
             ("items".into(), OV::Obj(Vec::new())),
         ]),
     );
@@ -1156,8 +1138,7 @@ fn cmd_selftest(_here: &Path) -> i32 {
     }
     let rec = items
         .get("lib")
-        .map(|x| x.records.clone())
-        .unwrap_or_default();
+        .map_or_default(|x| x.records.clone());
     let want_rec = vec![Merged {
         lo: 0,
         hi: 40,
@@ -1179,7 +1160,7 @@ fn cmd_selftest(_here: &Path) -> i32 {
         .and_then(|x| x.get("lib"))
         .and_then(|x| x.get("records"))
         .cloned();
-    if back_rec != Some(OV::Arr(rec.iter().map(|m| m.to_ov()).collect())) {
+    if back_rec != Some(OV::Arr(rec.iter().map(Merged::to_ov).collect())) {
         fails.push("正例落盘回读与内存结果不符".into());
     }
 
@@ -1202,11 +1183,7 @@ fn cmd_selftest(_here: &Path) -> i32 {
         &bad_file,
         "{\"lib\": \"lib\", \"lo\": 40, \"hi\": 60, \"tag\": \"t_b003\"}\n{坏 JSON\n",
     );
-    let rc = if cmd_append(&c, &ledger, &bad_file, None, None, true).is_err() {
-        1
-    } else {
-        0
-    };
+    let rc = i32::from(cmd_append(&c, &ledger, &bad_file, None, None, true).is_err());
     if rc != 1 {
         fails.push(format!("坏 JSON 追加件应返回 1，实际 {rc}"));
     }
@@ -1279,14 +1256,10 @@ fn main_flow(root: &Path, o: &Opts) -> i32 {
     }
     let maildir = o
         .maildir
-        .as_deref()
-        .map(PathBuf::from)
-        .unwrap_or_else(|| c.maildir.clone());
+        .as_deref().map_or_else(|| c.maildir.clone(), PathBuf::from);
     let ledger = o
         .ledger
-        .as_deref()
-        .map(PathBuf::from)
-        .unwrap_or_else(|| here.join("mail2d_read_ledger.json"));
+        .as_deref().map_or_else(|| here.join("mail2d_read_ledger.json"), PathBuf::from);
     if let Some(app) = &o.append {
         match cmd_append(
             &c,
@@ -1305,9 +1278,7 @@ fn main_flow(root: &Path, o: &Opts) -> i32 {
     } else {
         let catalog = o
             .catalog
-            .as_deref()
-            .map(PathBuf::from)
-            .unwrap_or_else(|| here.join("mail2d_catalog_by_size.json"));
+            .as_deref().map_or_else(|| here.join("mail2d_catalog_by_size.json"), PathBuf::from);
         if !catalog.exists() {
             say!(
                 "重建失败：catalog 不存在 {}（本目录为参考件，运行请用 script/_db_row_mining/ 原件）",

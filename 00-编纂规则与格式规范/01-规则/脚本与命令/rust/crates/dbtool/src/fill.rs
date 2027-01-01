@@ -245,15 +245,15 @@ fn cmd_append(root: &Path, data: &Path, file: &str, batch: &str, write: bool) ->
     }
 
     let mut out = String::new();
-    if !target.is_file() {
-        out.push_str(HEADER);
-        out.push('\n');
-    } else {
+    if target.is_file() {
         // 确保原文件末尾有换行再接续
         let cur = fs::read_to_string(&target)?;
         if !cur.is_empty() && !cur.ends_with('\n') {
             out.push('\n');
         }
+    } else {
+        out.push_str(HEADER);
+        out.push('\n');
     }
     out.push_str(&to_write.join("\n"));
     out.push('\n');
@@ -468,7 +468,7 @@ impl<'a> Lexer<'a> {
             self.i += 1;
         }
         if self.i == digits_from {
-            bail!("位置 {} 处期望整数", start);
+            bail!("位置 {start} 处期望整数");
         }
         Ok(std::str::from_utf8(&self.s[start..self.i])
             .context("整数非 UTF-8")?
@@ -478,7 +478,7 @@ impl<'a> Lexer<'a> {
     /// 读一个值：列表（`[` 或 `(`）／字符串／整数。
     fn value(&mut self) -> Result<Val> {
         match self.peek() {
-            Some(b'[') | Some(b'(') => {
+            Some(b'[' | b'(') => {
                 let open = self.peek().unwrap();
                 let close = if open == b'[' { b']' } else { b')' };
                 self.i += 1;
@@ -819,7 +819,7 @@ fn find_target_by_batch(root: &Path, batch: &str) -> Result<PathBuf> {
     }
 }
 
-/// 读目标 title_candidate TSV 中指定 batch 的行，还原为 Row（补 batch 列前的 12 列）。
+/// 读目标 `title_candidate` TSV 中指定 batch 的行，还原为 Row（补 batch 列前的 12 列）。
 fn read_target_rows(path: &Path, batch: &str) -> Result<Vec<Row>> {
     let text =
         fs::read_to_string(path).with_context(|| format!("读取目标失败：{}", path.display()))?;

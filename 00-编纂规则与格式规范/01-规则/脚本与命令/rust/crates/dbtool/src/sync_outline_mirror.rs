@@ -1,4 +1,4 @@
-//! `dbtool sync-outline-mirror` —— 大纲目录镜像全量再生与双射校验（第二十六件；替代 sync_outline_mirror.py）。
+//! `dbtool sync-outline-mirror` —— 大纲目录镜像全量再生与双射校验（第二十六件；替代 `sync_outline_mirror.py`）。
 //!
 //! 扫描 `05-卷册大纲/` 四层树（卷／章／节／小节），生成 `SUMMARY.md`（`# Summary` 后逐条列表，
 //! 缩进 0/2/4/6，题面与磁盘名逐字一致，空目录照列，零树外条目）。`chapter_keywords.json`／
@@ -95,12 +95,11 @@ struct Tree {
 
 fn sorted_dir(dir: &Path) -> Vec<String> {
     let mut v: Vec<String> = std::fs::read_dir(dir)
-        .map(|rd| {
+        .map_or_default(|rd| {
             rd.flatten()
                 .map(|e| e.file_name().to_string_lossy().into_owned())
                 .collect()
-        })
-        .unwrap_or_default();
+        });
     v.sort();
     v
 }
@@ -143,12 +142,9 @@ fn scan_tree(root: &Path) -> Result<Tree, String> {
         if ROOT_ALLOWED_DIRS.contains(&vname.as_str()) {
             continue;
         }
-        let vm = match vol_re().captures(&vname) {
-            Some(m) => m,
-            None => {
-                anomalies.push(("vol_name_bad".into(), vname, "须为 第NN卷-slug".into()));
-                continue;
-            }
+        let vm = if let Some(m) = vol_re().captures(&vname) { m } else {
+            anomalies.push(("vol_name_bad".into(), vname, "须为 第NN卷-slug".into()));
+            continue;
         };
         let vnum: i64 = vm[1].parse().unwrap();
         if vnum < 1 {
@@ -167,7 +163,7 @@ fn scan_tree(root: &Path) -> Result<Tree, String> {
             anomalies.push((
                 "root_dir_missing".into(),
                 d.to_string(),
-                format!("根级缺 {} 子树（装配源或映射参考失位）", d),
+                format!("根级缺 {d} 子树（装配源或映射参考失位）"),
             ));
         }
     }
@@ -203,39 +199,36 @@ fn scan_chapters(
             ));
             continue;
         }
-        let cm = match ch_re().captures(&cname) {
-            Some(m) => m,
-            None => {
-                anomalies.push((
-                    "chapter_name_bad".into(),
-                    rel,
-                    "须为 第N章-slug（卷内编号）".into(),
-                ));
-                continue;
-            }
+        let cm = if let Some(m) = ch_re().captures(&cname) { m } else {
+            anomalies.push((
+                "chapter_name_bad".into(),
+                rel,
+                "须为 第N章-slug（卷内编号）".into(),
+            ));
+            continue;
         };
         let cnum: i64 = cm[1].parse().unwrap();
-        if cnum < CH_NUM_MIN || ch_max.map(|m| cnum > m).unwrap_or(false) {
+        if cnum < CH_NUM_MIN || ch_max.is_some_and(|m| cnum > m) {
             let tail = match ch_max {
-                Some(m) => format!("，且 ≤ {}", m),
+                Some(m) => format!("，且 ≤ {m}"),
                 None => String::new(),
             };
             anomalies.push((
                 "chapter_num_range".into(),
                 rel.clone(),
-                format!("章号 {} 越界（须 ≥ 1{}）", cnum, tail),
+                format!("章号 {cnum} 越界（须 ≥ 1{tail}）"),
             ));
         }
         if let Some(prev) = ch_seen.get(&cnum) {
             anomalies.push((
                 "chapter_num_dup".into(),
                 rel.clone(),
-                format!("卷内章号与 {} 重复", prev),
+                format!("卷内章号与 {prev} 重复"),
             ));
         } else {
             ch_seen.insert(cnum, rel);
         }
-        let slug = cm.get(2).map(|m| m.as_str()).unwrap_or("").to_string();
+        let slug = cm.get(2).map_or("", |m| m.as_str()).to_string();
         drop(cm);
         items.push((cnum, cname, slug));
     }
@@ -264,7 +257,7 @@ fn scan_sections(
     let mut seen: std::collections::HashMap<i64, String> = std::collections::HashMap::new();
     for sname in sorted_dir(&base) {
         let sfull = base.join(&sname);
-        let rel = format!("{}/{}", base_rel, sname);
+        let rel = format!("{base_rel}/{sname}");
         if !sfull.is_dir() {
             anomalies.push((
                 "stray_file".into(),
@@ -273,16 +266,13 @@ fn scan_sections(
             ));
             continue;
         }
-        let sm = match sec_re().captures(&sname) {
-            Some(m) => m,
-            None => {
-                anomalies.push((
-                    "section_name_bad".into(),
-                    rel,
-                    "须为 M.N-slug（M＝卷内章号）".into(),
-                ));
-                continue;
-            }
+        let sm = if let Some(m) = sec_re().captures(&sname) { m } else {
+            anomalies.push((
+                "section_name_bad".into(),
+                rel,
+                "须为 M.N-slug（M＝卷内章号）".into(),
+            ));
+            continue;
         };
         if sm[1].parse::<i64>().unwrap() != chap.ord {
             anomalies.push((
@@ -296,7 +286,7 @@ fn scan_sections(
             anomalies.push((
                 "section_num_dup".into(),
                 rel.clone(),
-                format!("节号 {} 与 {} 重复", snum, prev),
+                format!("节号 {snum} 与 {prev} 重复"),
             ));
         } else {
             seen.insert(snum, rel);
@@ -340,21 +330,18 @@ fn scan_subs(
             continue;
         }
         let ffull = base.join(&fname);
-        let rel = format!("{}/{}/{}", base_rel, sname, fname);
+        let rel = format!("{base_rel}/{sname}/{fname}");
         if !ffull.is_file() {
             anomalies.push(("stray_dir".into(), rel, "节层只允许小节 .md 文件".into()));
             continue;
         }
-        let bm = match sub_re().captures(&fname) {
-            Some(m) => m,
-            None => {
-                anomalies.push((
-                    "subsection_name_bad".into(),
-                    rel,
-                    "须为 M.N.P-slug.md（M＝卷内章号）".into(),
-                ));
-                continue;
-            }
+        let bm = if let Some(m) = sub_re().captures(&fname) { m } else {
+            anomalies.push((
+                "subsection_name_bad".into(),
+                rel,
+                "须为 M.N.P-slug.md（M＝卷内章号）".into(),
+            ));
+            continue;
         };
         if bm[1].parse::<i64>().unwrap() != chap.ord || bm[2].parse::<i64>().unwrap() != sec.num {
             anomalies.push((
@@ -371,7 +358,7 @@ fn scan_subs(
             anomalies.push((
                 "subsection_num_dup".into(),
                 rel.clone(),
-                format!("小节号 {} 与 {} 重复", pnum, prev),
+                format!("小节号 {pnum} 与 {prev} 重复"),
             ));
         } else {
             seen.insert(pnum, rel);
@@ -438,7 +425,7 @@ fn parse_summary(text: &str) -> (Vec<(usize, usize, String)>, Vec<Diag>) {
     let lines: Vec<&str> = text.split('\n').collect();
     let first = lines.first().copied().unwrap_or("");
     if first.trim() != "# Summary" {
-        problems.push(("S_HEADER".into(), format!("首行为 {:?}", first)));
+        problems.push(("S_HEADER".into(), format!("首行为 {first:?}")));
     }
     for (idx, line) in lines.iter().enumerate().skip(1) {
         let lineno = idx + 1;
@@ -449,22 +436,19 @@ fn parse_summary(text: &str) -> (Vec<(usize, usize, String)>, Vec<Diag>) {
             let head: String = line.chars().take(80).collect();
             problems.push((
                 "S_FORMAT".into(),
-                format!("第 {} 行非列表条目：{:?}", lineno, head),
+                format!("第 {lineno} 行非列表条目：{head:?}"),
             ));
             continue;
         }
-        match line_re().captures(line) {
-            Some(m) => {
-                let indent = m.get(1).map(|x| x.len()).unwrap_or(0);
-                entries.push((lineno, indent, m[2].to_string()));
-            }
-            None => {
-                let head: String = line.chars().take(80).collect();
-                problems.push((
-                    "S_FORMAT".into(),
-                    format!("第 {} 行无法解析：{:?}", lineno, head),
-                ));
-            }
+        if let Some(m) = line_re().captures(line) {
+            let indent = m.get(1).map_or(0, |x| x.len());
+            entries.push((lineno, indent, m[2].to_string()));
+        } else {
+            let head: String = line.chars().take(80).collect();
+            problems.push((
+                "S_FORMAT".into(),
+                format!("第 {lineno} 行无法解析：{head:?}"),
+            ));
         }
     }
     (entries, problems)
@@ -475,7 +459,7 @@ fn validate(tree: &Tree, summary_text: &str) -> Vec<Diag> {
     for (kind, rel, detail) in &tree.anomalies {
         problems.push((
             format!("T_{}", kind.to_uppercase()),
-            format!("{}：{}", rel, detail),
+            format!("{rel}：{detail}"),
         ));
     }
     let vnums: Vec<i64> = tree.volumes.iter().map(|v| v.num).collect();
@@ -492,7 +476,7 @@ fn validate(tree: &Tree, summary_text: &str) -> Vec<Diag> {
     }
     for v in &tree.volumes {
         let mut cnums: Vec<i64> = v.chapters.iter().map(|c| c.num).collect();
-        cnums.sort();
+        cnums.sort_unstable();
         let cseq: Vec<i64> = (1..=cnums.len() as i64).collect();
         if !cnums.is_empty() && cnums != cseq {
             let first = cnums
@@ -585,14 +569,14 @@ fn first_diff(disk: &[u8], want: &[u8]) -> String {
 fn compare_disk(out_dir: &Path, summary_text: &str) -> Vec<Diag> {
     let mut problems = Vec::new();
     let spath = out_dir.join("SUMMARY.md");
-    if !spath.is_file() {
-        problems.push(("D_MISSING_TEXT".into(), format!("缺 {}", spath.display())));
-    } else {
+    if spath.is_file() {
         let disk = std::fs::read(&spath).unwrap_or_default();
         let want = summary_text.as_bytes();
         if disk != want {
             problems.push(("D_DRIFT_TEXT".into(), first_diff(&disk, want)));
         }
+    } else {
+        problems.push(("D_MISSING_TEXT".into(), format!("缺 {}", spath.display())));
     }
     problems
 }
@@ -634,8 +618,7 @@ fn print_counts(tree: &Tree, summary_text: &str) -> Vec<(usize, usize, String)> 
     let (nv, nc, ns, nb, total) = tree_counts(tree);
     let (entries, _) = parse_summary(summary_text);
     println!(
-        "  树：{} 卷 / {} 章 / {} 节 / {} 小节（实体合计 {}）",
-        nv, nc, ns, nb, total
+        "  树：{nv} 卷 / {nc} 章 / {ns} 节 / {nb} 小节（实体合计 {total}）"
     );
     println!(
         "  镜像条目：{}；主题索引由 build_theme_index 独立再生",
@@ -652,14 +635,14 @@ fn print_problems(problems: &[Diag], limit: usize) {
     for (code, n) in &counter {
         let t = code_text(code);
         if t.is_empty() {
-            println!("  [{}] {}（{} 项）", code, code, n);
+            println!("  [{code}] {code}（{n} 项）");
         } else {
-            println!("  [{}] {}（{} 项）", code, t, n);
+            println!("  [{code}] {t}（{n} 项）");
         }
     }
     println!("  {}", "-".repeat(68));
     for (code, detail) in problems.iter().take(limit) {
-        println!("    · {}：{}", code, detail);
+        println!("    · {code}：{detail}");
     }
     if problems.len() > limit {
         println!("    …（另 {} 项，已按判据码汇总）", problems.len() - limit);
@@ -670,7 +653,7 @@ fn cmd_list(root: &Path, out_dir: &Path) -> i32 {
     let (tree, summary_text) = match build_all(root) {
         Ok(x) => x,
         Err(e) => {
-            eprintln!("FATAL：{}", e);
+            eprintln!("FATAL：{e}");
             return 2;
         }
     };
@@ -698,7 +681,7 @@ fn cmd_list(root: &Path, out_dir: &Path) -> i32 {
     if !tree.anomalies.is_empty() {
         println!("  树结构异常：{} 项", tree.anomalies.len());
         for (kind, rel, detail) in tree.anomalies.iter().take(20) {
-            println!("    · [{}] {}：{}", kind, rel, detail);
+            println!("    · [{kind}] {rel}：{detail}");
         }
     }
     println!("  镜像条目合计：{}", entries.len());
@@ -712,7 +695,7 @@ fn cmd_check(root: &Path, out_dir: &Path, verbose: bool) -> i32 {
     let (tree, summary_text) = match build_all(root) {
         Ok(x) => x,
         Err(e) => {
-            eprintln!("FATAL：{}", e);
+            eprintln!("FATAL：{e}");
             return 2;
         }
     };
@@ -765,7 +748,7 @@ fn cmd_write(root: &Path, out_dir: &Path) -> i32 {
     let (tree, summary_text) = match build_all(root) {
         Ok(x) => x,
         Err(e) => {
-            eprintln!("FATAL：{}", e);
+            eprintln!("FATAL：{e}");
             return 2;
         }
     };
@@ -779,7 +762,7 @@ fn cmd_write(root: &Path, out_dir: &Path) -> i32 {
     }
     let (dirty, why) = normalization_probe(&summary_text);
     if dirty {
-        println!("  [W_NORM] {}", why);
+        println!("  [W_NORM] {why}");
         return 1;
     }
     let summary_path = out_dir.join("SUMMARY.md");
@@ -795,7 +778,7 @@ fn cmd_write(root: &Path, out_dir: &Path) -> i32 {
                 if !ps.is_empty() {
                     println!("  主题索引写后复核 FAIL {} 项：", ps.len());
                     for x in ps.iter().take(20) {
-                        println!("    · {}", x);
+                        println!("    · {x}");
                     }
                     return 1;
                 }
@@ -804,7 +787,7 @@ fn cmd_write(root: &Path, out_dir: &Path) -> i32 {
                 } else {
                     written.join("、")
                 };
-                println!("  [theme] {}；复核 PASS", desc);
+                println!("  [theme] {desc}；复核 PASS");
                 0
             }
             Err(e) => {
@@ -890,7 +873,7 @@ fn run_selftest(root: &Path) -> i32 {
     let tree_dir = fix.join("tree");
     let out_dir = fix.join("out");
     println!("{}", "=".repeat(72));
-    println!("大纲根级派生件自检（合成夹具，保留于 {}）", SELFTEST_REL);
+    println!("大纲根级派生件自检（合成夹具，保留于 {SELFTEST_REL}）");
     println!("{}", "=".repeat(72));
     let mut ok = true;
     let mut n_chk = 0i64;
@@ -912,7 +895,7 @@ fn run_selftest(root: &Path) -> i32 {
     let tree = match scan_tree(&tree_dir) {
         Ok(t) => t,
         Err(e) => {
-            eprintln!("  ❌ Fatal：{}", e);
+            eprintln!("  ❌ Fatal：{e}");
             return 1;
         }
     };
@@ -920,7 +903,7 @@ fn run_selftest(root: &Path) -> i32 {
     chk(
         "合成树计数 2 卷／3 章／4 节／6 小节",
         (nv, nc, ns, nb) == (2, 3, 4, 6),
-        &format!("实为 {}/{}/{}/{}", nv, nc, ns, nb),
+        &format!("实为 {nv}/{nc}/{ns}/{nb}"),
     );
     let summary_text = render_summary(&tree);
     let (entries, parse_problems) = parse_summary(&summary_text);
@@ -968,7 +951,7 @@ fn run_selftest(root: &Path) -> i32 {
     );
     chk("主题索引生成器 selftest", bti::run_selftest(root) == 0, "");
     // 负向夹具
-    let lines: Vec<String> = summary_text.split('\n').map(|s| s.to_string()).collect();
+    let lines: Vec<String> = summary_text.split('\n').map(ToString::to_string).collect();
     let target_line = lines
         .iter()
         .position(|ln| ln.contains("2.2.1-beta小节.md"))
@@ -1002,7 +985,7 @@ fn run_selftest(root: &Path) -> i32 {
         let codes: Vec<String> = probs.iter().map(|(c, _)| c.clone()).collect();
         let hit = codes.iter().any(|c| c == expect);
         chk(
-            &format!("负向夹具 {} 命中 {}", name, expect),
+            &format!("负向夹具 {name} 命中 {expect}"),
             hit,
             &format!("实得 {:?}", {
                 let mut s = codes.clone();
@@ -1012,7 +995,7 @@ fn run_selftest(root: &Path) -> i32 {
             }),
         );
         chk(
-            &format!("负向夹具 {} 整体判 FAIL", name),
+            &format!("负向夹具 {name} 整体判 FAIL"),
             !probs.is_empty(),
             "",
         );
@@ -1022,15 +1005,14 @@ fn run_selftest(root: &Path) -> i32 {
             chk(
                 "题面改字后条目数不变（证明非计数判据）",
                 n_before == n_after,
-                &format!("{} vs {}", n_before, n_after),
+                &format!("{n_before} vs {n_after}"),
             );
         }
     }
     println!("{}", "-".repeat(72));
     if ok {
         println!(
-            "  ✅ selftest PASS：自检 {} 项，负向夹具 4 类全部命中",
-            n_chk
+            "  ✅ selftest PASS：自检 {n_chk} 项，负向夹具 4 类全部命中"
         );
         0
     } else {
@@ -1078,12 +1060,8 @@ pub fn run(root: &Path, args: &[String]) -> anyhow::Result<ExitCode> {
     if selftest {
         return Ok(ExitCode::from(run_selftest(root) as u8));
     }
-    let rdir: PathBuf = root_arg
-        .map(PathBuf::from)
-        .unwrap_or_else(|| root.join("05-卷册大纲"));
-    let odir: PathBuf = out_arg
-        .map(PathBuf::from)
-        .unwrap_or_else(|| root.join("05-卷册大纲"));
+    let rdir: PathBuf = root_arg.map_or_else(|| root.join("05-卷册大纲"), PathBuf::from);
+    let odir: PathBuf = out_arg.map_or_else(|| root.join("05-卷册大纲"), PathBuf::from);
     let code = if write {
         cmd_write(&rdir, &odir)
     } else if list {

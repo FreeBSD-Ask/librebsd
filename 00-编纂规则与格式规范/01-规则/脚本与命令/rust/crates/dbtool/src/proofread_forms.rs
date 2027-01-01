@@ -144,7 +144,7 @@ struct Finding {
     text: String,
 }
 
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn push_finding(
     out: &mut Vec<Finding>,
     path_disp: &str,
@@ -280,7 +280,7 @@ fn collect_md(dir: &Path, out: &mut Vec<PathBuf>) {
     let mut files = Vec::new();
     for e in rd.flatten() {
         let name = e.file_name().to_string_lossy().into_owned();
-        if e.file_type().map(|t| t.is_dir()).unwrap_or(false) {
+        if e.file_type().is_ok_and(|t| t.is_dir()) {
             dirs.push(name);
         } else {
             files.push(name);
@@ -329,8 +329,7 @@ pub(crate) fn selftest() -> u8 {
         std::process::id(),
         std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
-            .map(|d| d.as_nanos())
-            .unwrap_or(0)
+            .map_or(0, |d| d.as_nanos())
     ));
     let _ = fs::remove_dir_all(&td);
     let mut ok = true;
@@ -372,7 +371,7 @@ pub(crate) fn selftest() -> u8 {
     }
     let _ = fs::remove_dir_all(&td);
     println!("[selftest] {}", if ok { "PASS" } else { "FAIL" });
-    if ok { 0 } else { 1 }
+    u8::from(!ok)
 }
 
 pub fn run(root: &Path, argv: &[String]) -> Result<ExitCode> {
@@ -451,7 +450,7 @@ pub fn run(root: &Path, argv: &[String]) -> Result<ExitCode> {
             }
         }
     }
-    Ok(ExitCode::from(if fail.is_empty() { 0 } else { 1 }))
+    Ok(ExitCode::from(u8::from(!fail.is_empty())))
 }
 
 #[cfg(test)]

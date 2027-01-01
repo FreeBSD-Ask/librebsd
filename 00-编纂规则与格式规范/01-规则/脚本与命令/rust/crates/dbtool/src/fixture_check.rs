@@ -1,4 +1,4 @@
-//! `dbtool fixture-check` —— 第十三件门禁：测试夹具新鲜度（替代 audit_fixture_freshness.py）。
+//! `dbtool fixture-check` —— 第十三件门禁：测试夹具新鲜度（替代 `audit_fixture_freshness.py`）。
 //!
 //! 判据（默认面，与 Python 版逐项一致）：
 //!   - 口径族：夹具中 `N 卷 N 章 N 节` 三元组须唯一且等于内容源派生值；
@@ -41,7 +41,7 @@ pub fn run(root: &Path, argv: &[String]) -> Result<ExitCode> {
     let (triples, notes) = scan_fixtures(&args.tests)?;
     let rows = evaluate(&truth, &triples, &notes);
     let fails = report(&rows, &args.tests);
-    Ok(ExitCode::from(if fails > 0 { 1 } else { 0 }))
+    Ok(ExitCode::from(u8::from(fails > 0)))
 }
 
 fn parse(root: &Path, argv: &[String]) -> Result<Args> {
@@ -152,7 +152,7 @@ fn scan_fixtures(tests: &Path) -> Result<(Vec<TripleHit>, Vec<NoteHit>)> {
                 triples.push(TripleHit {
                     file: name.clone(),
                     line: i + 1,
-                    text: m.get(0).map(|x| x.as_str().to_string()).unwrap_or_default(),
+                    text: m.get(0).map_or_default(|x| x.as_str().to_string()),
                     value: (g[0], g[1], g[2]),
                 });
             }
@@ -164,7 +164,7 @@ fn scan_fixtures(tests: &Path) -> Result<(Vec<TripleHit>, Vec<NoteHit>)> {
                 notes.push(NoteHit {
                     file: name.clone(),
                     line: i + 1,
-                    text: m.get(0).map(|x| x.as_str().to_string()).unwrap_or_default(),
+                    text: m.get(0).map_or_default(|x| x.as_str().to_string()),
                     value: v,
                 });
             }
@@ -176,7 +176,7 @@ fn scan_fixtures(tests: &Path) -> Result<(Vec<TripleHit>, Vec<NoteHit>)> {
                 notes.push(NoteHit {
                     file: name.clone(),
                     line: i + 1,
-                    text: m.get(0).map(|x| x.as_str().to_string()).unwrap_or_default(),
+                    text: m.get(0).map_or_default(|x| x.as_str().to_string()),
                     value: v,
                 });
             }
@@ -310,7 +310,7 @@ fn selftest() -> Result<ExitCode> {
     let rows = evaluate(&truth, &t, &n);
     let fails = rows.iter().filter(|r| !r.ok).count();
     if fails != 0 {
-        bail!("selftest 新鲜件应 PASS，实得 {} FAIL", fails);
+        bail!("selftest 新鲜件应 PASS，实得 {fails} FAIL");
     }
     // 陈旧件：应 FAIL
     fs::write(&fresh, "x = `74 卷 539 章 3918 节`; y = `注 1796`;\n")?;

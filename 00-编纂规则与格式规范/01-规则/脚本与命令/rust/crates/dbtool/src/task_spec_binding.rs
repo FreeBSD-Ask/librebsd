@@ -94,7 +94,7 @@ fn parse_binding(path: &Path) -> Result<Vec<HashMap<String, String>>> {
 }
 
 fn field<'a>(row: &'a HashMap<String, String>, key: &str) -> &'a str {
-    row.get(key).map(|s| s.as_str()).unwrap_or("")
+    row.get(key).map_or("", String::as_str)
 }
 
 struct CheckOut {
@@ -147,8 +147,7 @@ fn check_root(root: &Path) -> Result<CheckOut> {
         let parent = spec.parent().unwrap_or(&spec);
         let pname = parent
             .file_name()
-            .map(|s| s.to_string_lossy().into_owned())
-            .unwrap_or_default();
+            .map_or_default(|s| s.to_string_lossy().into_owned());
         let sid = field(r, "spec_id");
         for (fname, key) in [
             ("spec.md", "spec_sha256"),
@@ -157,13 +156,13 @@ fn check_root(root: &Path) -> Result<CheckOut> {
         ] {
             let f = parent.join(fname);
             if !f.exists() {
-                fails.push(format!("B1：缺 {}/{}", pname, fname));
+                fails.push(format!("B1：缺 {pname}/{fname}"));
             } else if sha256_file(&f)? != field(r, key) {
-                fails.push(format!("B2：{} {}/{} 哈希不符", sid, fname, key));
+                fails.push(format!("B2：{sid} {fname}/{key} 哈希不符"));
             }
         }
         if spec.exists() && sha256_file(&spec)? != field(r, "spec_sha256") {
-            fails.push(format!("B2：{} spec 哈希不符", sid));
+            fails.push(format!("B2：{sid} spec 哈希不符"));
         }
     }
     let want_goals: BTreeSet<i64> = (1..=12).collect();
@@ -211,10 +210,10 @@ fn check_root(root: &Path) -> Result<CheckOut> {
         let sid = field(r, "spec_id");
         let text = fs::read_to_string(&spec)?;
         let Some(cap) = fm_re().captures(&text) else {
-            fails.push(format!("B7：{} frontmatter 缺失", sid));
+            fails.push(format!("B7：{sid} frontmatter 缺失"));
             continue;
         };
-        let body = cap.get(1).map(|m| m.as_str()).unwrap_or("");
+        let body = cap.get(1).map_or("", |m| m.as_str());
         let mut fm: HashMap<String, String> = HashMap::new();
         for line in body.split('\n') {
             if let Some(pos) = line.find(':') {
@@ -236,7 +235,7 @@ fn check_root(root: &Path) -> Result<CheckOut> {
             let matches = matches!(got, Some(v) if v == want);
             if !matches {
                 let disp = got.cloned().unwrap_or_else(|| "None".to_string());
-                fails.push(format!("B7：{} {}={}", sid, k, disp));
+                fails.push(format!("B7：{sid} {k}={disp}"));
             }
         }
     }
@@ -251,8 +250,7 @@ fn check_root(root: &Path) -> Result<CheckOut> {
 fn unique_temp(tag: &str) -> std::path::PathBuf {
     let nanos = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
-        .map(|d| d.as_nanos())
-        .unwrap_or(0);
+        .map_or(0, |d| d.as_nanos());
     std::env::temp_dir().join(format!("{tag}_{}_{}", std::process::id(), nanos))
 }
 
@@ -279,11 +277,11 @@ fn copy_tree(src: &Path, dst: &Path) -> Result<()> {
 fn patch_binding(tmp: &Path, sid: &str, field_name: &str, value: &str) -> Result<()> {
     let bp = tmp.join(SPEC_DIR).join("BINDING.tsv");
     let text = fs::read_to_string(&bp)?;
-    let mut lines: Vec<String> = text.split('\n').map(|s| s.to_string()).collect();
+    let mut lines: Vec<String> = text.split('\n').map(ToString::to_string).collect();
     if lines.is_empty() {
         return Ok(());
     }
-    let header: Vec<String> = lines[0].split('\t').map(|s| s.to_string()).collect();
+    let header: Vec<String> = lines[0].split('\t').map(ToString::to_string).collect();
     let idx = match header.iter().position(|h| h == field_name) {
         Some(x) => x,
         None => return Ok(()),
@@ -293,7 +291,7 @@ fn patch_binding(tmp: &Path, sid: &str, field_name: &str, value: &str) -> Result
         None => return Ok(()),
     };
     for line in lines.iter_mut().skip(1) {
-        let mut cells: Vec<String> = line.split('\t').map(|s| s.to_string()).collect();
+        let mut cells: Vec<String> = line.split('\t').map(ToString::to_string).collect();
         if cells.len() > sid_idx && cells[sid_idx] == sid {
             while cells.len() <= idx {
                 cells.push(String::new());
@@ -309,11 +307,11 @@ fn patch_binding(tmp: &Path, sid: &str, field_name: &str, value: &str) -> Result
 fn drop_row(tmp: &Path, sid: &str) -> Result<()> {
     let bp = tmp.join(SPEC_DIR).join("BINDING.tsv");
     let text = fs::read_to_string(&bp)?;
-    let lines: Vec<String> = text.split('\n').map(|s| s.to_string()).collect();
+    let lines: Vec<String> = text.split('\n').map(ToString::to_string).collect();
     if lines.is_empty() {
         return Ok(());
     }
-    let header: Vec<String> = lines[0].split('\t').map(|s| s.to_string()).collect();
+    let header: Vec<String> = lines[0].split('\t').map(ToString::to_string).collect();
     let idx = match header.iter().position(|h| h == "spec_id") {
         Some(x) => x,
         None => return Ok(()),
@@ -411,7 +409,7 @@ fn selftest(root: &Path, out: &mut String) -> Result<u8> {
                     .to_string()
             })
             .collect();
-        let expect_set: BTreeSet<String> = expect.iter().map(|s| s.to_string()).collect();
+        let expect_set: BTreeSet<String> = expect.iter().map(ToString::to_string).collect();
         let hit = expect_set.iter().any(|e| got.contains(e));
         if !hit {
             failures.push(format!(

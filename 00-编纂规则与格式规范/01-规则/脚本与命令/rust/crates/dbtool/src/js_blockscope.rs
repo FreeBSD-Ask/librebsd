@@ -2,7 +2,7 @@
 //! （替代 `audit_js_blockscope.py`；只读）。
 //!
 //! 判据（FAIL）：`function` 具名声明出现于普通块（if／for／while／switch／try 等
-//! 非函数体大括号）之内，且该名在块外存在词法引用——严格模式运行时必 ReferenceError。
+//! 非函数体大括号）之内，且该名在块外存在词法引用——严格模式运行时必 `ReferenceError`。
 //!
 //! 实现与 Python 版逐项一致：
 //!   * mini-lexer 四态（注释／单双引号串／模板字面量含 `${}` 插值／正则字面量）
@@ -78,7 +78,7 @@ fn regex_prev_ok(src: &[char], out: &[char], i: usize) -> bool {
         let start = (k as usize).saturating_sub(12);
         let tail: String = src[start..=k as usize].iter().collect();
         if let Some(m) = word_tail_re().captures(&tail) {
-            let w = m.get(1).map(|x| x.as_str()).unwrap_or("");
+            let w = m.get(1).map_or("", |x| x.as_str());
             if [
                 "return",
                 "typeof",
@@ -318,8 +318,7 @@ fn scan(clean: &[char], fname: &str) -> (Vec<Violation>, usize) {
         let pos = s[..m0.start()].chars().count();
         let name = caps
             .get(1)
-            .map(|m| m.as_str().to_string())
-            .unwrap_or_default();
+            .map_or_default(|m| m.as_str().to_string());
         let mut st: Vec<Ent> = Vec::new();
         for j in 0..pos {
             if clean[j] == '{' {
@@ -373,7 +372,7 @@ fn scan(clean: &[char], fname: &str) -> (Vec<Violation>, usize) {
         }
         for caps in name_re().captures_iter(&s) {
             let m = caps.get(0).expect("whole match");
-            let nm = caps.get(1).map(|x| x.as_str()).unwrap_or("");
+            let nm = caps.get(1).map_or("", |x| x.as_str());
             if nm != name {
                 continue;
             }
@@ -454,11 +453,7 @@ pub(crate) fn selftest() -> ExitCode {
         b(ok_d),
         b(ok_e)
     );
-    ExitCode::from(if ok_a && ok_b && prop && ok_d && ok_e {
-        0
-    } else {
-        1
-    })
+    ExitCode::from(u8::from(!(ok_a && ok_b && prop && ok_d && ok_e)))
 }
 
 fn run_scan(root: &Path) -> Result<ExitCode> {
@@ -493,7 +488,7 @@ fn run_scan(root: &Path) -> Result<ExitCode> {
             format!("FAIL {bad_total} 项")
         }
     );
-    Ok(ExitCode::from(if bad_total == 0 { 0 } else { 1 }))
+    Ok(ExitCode::from(u8::from(bad_total != 0)))
 }
 
 pub fn run(root: &Path, argv: &[String]) -> Result<ExitCode> {

@@ -1,6 +1,6 @@
 //! T301 二级处置（ykla 2026-12-21 批准）：REJECTED 候选的跨卷可归性复算与 REROUTE 台账。
 //!
-//! 背景：v0 把 match_score=0.30 的兜底桶全数归入 V-071（`historical_claims_audit.duckdb`
+//! 背景：v0 把 `match_score=0.30` 的兜底桶全数归入 V-071（`historical_claims_audit.duckdb`
 //! 的 `slot_assignment` 中 V-071 是唯一非 0.9 归卷）。`judge` 按本组卷主题复判后，大量候选实为
 //! 他卷题材（T=2、本组无子节可容纳）。若按 FR-004 直接 REJECTED→quarantine→硬删会销毁跨卷
 //! 证据，故本器对全部 75 卷复算强特征词（**词边界匹配**，修正 `"2bsd" ⊂ "4.2bsd"` 一类
@@ -20,13 +20,13 @@ use crate::duck;
 use crate::judge::{self, SubsecIndex};
 
 /// reroute 运行参数（表名后缀约定同 `judge`：`w2g{N}` → `{base}_w2g{N}`）。
-pub struct RerouteCfg {
+pub(crate) struct RerouteCfg {
     pub root: std::path::PathBuf,
     pub group: u32,
     pub wave2: bool,
     /// 本组输出库；缺省 `04-现代研究文献/historical_claims_audit_w2g{N}.duckdb`
     pub out_db: std::path::PathBuf,
-    /// 目标库（读 target_set 子节索引）；缺省 `04-现代研究文献/historical_claims_audit.duckdb`
+    /// 目标库（读 `target_set` 子节索引）；缺省 `04-现代研究文献/historical_claims_audit.duckdb`
     pub audit_db: std::path::PathBuf,
     /// claim 库；缺省 `04-现代研究文献/historical_claims.duckdb`
     pub claim_db: std::path::PathBuf,
@@ -37,7 +37,7 @@ pub struct RerouteCfg {
     pub table_suffix: String,
     /// reroute 台账 TSV 输出路径（--apply 时写盘）
     pub ledger: Option<std::path::PathBuf>,
-    /// 将 NO_MATCH（确无可容纳者）写入 quarantine 表（FR-004）
+    /// 将 `NO_MATCH（确无可容纳者）写入` quarantine 表（FR-004）
     pub quarantine: bool,
     /// 二轮：一并处置 NC/NE 中 T=4 仅由跨卷共用泛词支撑者（V71 兜底泄漏）
     pub include_shared_nc: bool,
@@ -85,10 +85,8 @@ fn tokenize(text_l: &str) -> Vec<String> {
     for ch in text_l.chars() {
         if ch.is_ascii_alphanumeric() || ch == '.' || ch == '+' || ch == '-' || ch == '_' {
             cur.push(ch);
-        } else {
-            if !cur.is_empty() {
-                out.push(std::mem::take(&mut cur));
-            }
+        } else if !cur.is_empty() {
+            out.push(std::mem::take(&mut cur));
         }
     }
     if !cur.is_empty() {
@@ -178,11 +176,11 @@ fn vol_to_group(root: &Path) -> BTreeMap<u32, String> {
     map
 }
 
-/// 单条待重路由候选：(claim_id, target_uid, batch, judged_at, claim_text, origin_verdict)。
+/// `单条待重路由候选：(claim_id`, `target_uid`, batch, `judged_at`, `claim_text`, `origin_verdict`)。
 type RejectedRow = (String, String, String, String, String, String);
 
 /// 候选集与文本：优先快照，回退 claim 库。`origin_verdict` 携带原始判据供台账标注。
-/// 首轮只取 REJECTED/OUT_OF_SCOPE；`include_shared_nc` 时并入 NC/NE（二轮共用泛词泄漏）。
+/// 首轮只取 `REJECTED/OUT_OF_SCOPE`；`include_shared_nc` 时并入 NC/NE（二轮共用泛词泄漏）。
 fn load_rejected(cfg: &RerouteCfg) -> Result<Vec<RejectedRow>> {
     let slot_table = judge::tbl("slot_assignment", &cfg.table_suffix);
     let verdict_filter = if cfg.include_shared_nc {
@@ -227,7 +225,7 @@ fn load_rejected(cfg: &RerouteCfg) -> Result<Vec<RejectedRow>> {
                  FROM rej r LEFT JOIN hc.claim c USING(claim_id) WHERE c.claim_id IS NOT NULL;\n",
             );
         }
-    };
+    }
     sql.push_str(
         "SELECT claim_id, target_uid, batch, judged_at, claim_text, origin FROM txt ORDER BY claim_id;\n\
          DETACH gd;\n",
@@ -248,7 +246,7 @@ fn load_rejected(cfg: &RerouteCfg) -> Result<Vec<RejectedRow>> {
     Ok(out)
 }
 
-/// 代表性 source_db（每 claim 取最小），供台账标注归属来源库。
+/// 代表性 `source_db（每` claim 取最小），供台账标注归属来源库。
 fn load_source_db(cfg: &RerouteCfg) -> Result<BTreeMap<String, String>> {
     let slot_table = judge::tbl("slot_assignment", &cfg.table_suffix);
     let extra = if cfg.include_shared_nc {
@@ -287,14 +285,13 @@ fn load_source_db(cfg: &RerouteCfg) -> Result<BTreeMap<String, String>> {
     Ok(map)
 }
 
-pub fn run(cfg: &RerouteCfg) -> Result<()> {
+pub(crate) fn run(cfg: &RerouteCfg) -> Result<()> {
     let vols_all = all_vols(&cfg.audit_db)?;
     eprintln!(
         "[reroute] group={} 卷域={:?} mode={}",
         cfg.group,
         judge::load_group_vols(&cfg.root, cfg.group, cfg.wave2)
-            .map(|(v, _)| v)
-            .unwrap_or_default(),
+            .map_or_default(|(v, _)| v),
         if cfg.apply { "apply" } else { "dry-run" }
     );
     eprintln!("[reroute] 目标集子节索引覆盖 {} 卷", vols_all.len());
@@ -386,7 +383,7 @@ pub fn run(cfg: &RerouteCfg) -> Result<()> {
         eprintln!("[reroute] {c}: {n}");
     }
     for (v, n) in reroute_tgt.iter().take(15) {
-        let grp = v2g.get(v).map(String::as_str).unwrap_or("—");
+        let grp = v2g.get(v).map_or("—", String::as_str);
         eprintln!("[reroute] REROUTE -> V-{v:03}（{grp}）：{n}");
     }
 

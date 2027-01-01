@@ -79,14 +79,12 @@ fn family_of(body: &str) -> Option<(String, &'static str)> {
 fn num_tuple(name: &str) -> Vec<i64> {
     match num_tuple_re().captures(name) {
         Some(c) => c
-            .get(1)
-            .map(|m| {
+            .get(1).map_or_else(|| vec![1_000_000_000], |m| {
                 m.as_str()
                     .split('.')
                     .filter_map(|x| x.parse().ok())
                     .collect()
-            })
-            .unwrap_or_else(|| vec![1_000_000_000]),
+            }),
         None => vec![1_000_000_000],
     }
 }
@@ -102,7 +100,7 @@ fn head_num(name: &str) -> i64 {
 fn chapter_key(rel: &str) -> (i64, i64) {
     let parts: Vec<&str> = rel.split('/').collect();
     let a = head_num(parts[0]);
-    let b = parts.get(1).map(|x| head_num(x)).unwrap_or(0);
+    let b = parts.get(1).map_or(0, |x| head_num(x));
     (a, b)
 }
 
@@ -127,7 +125,7 @@ fn collect_md(root: &Path) -> Vec<(String, PathBuf)> {
         let mut files = Vec::new();
         for e in rd.flatten() {
             let name = e.file_name().to_string_lossy().into_owned();
-            if e.file_type().map(|t| t.is_dir()).unwrap_or(false) {
+            if e.file_type().is_ok_and(|t| t.is_dir()) {
                 dirs.push(name);
             } else {
                 files.push(name);
@@ -172,10 +170,10 @@ fn collect(root: &Path) -> (Markers, Kinds) {
         }
         let text = fs::read_to_string(&path).unwrap_or_default();
         for m in comment_re().captures_iter(&text) {
-            if let Some((fam, kind)) = family_of(m.get(1).map(|x| x.as_str()).unwrap_or("")) {
+            if let Some((fam, kind)) = family_of(m.get(1).map_or("", |x| x.as_str())) {
                 kinds.entry(fam.clone()).or_default().insert(kind);
                 if kind == "begin" || kind == "end" {
-                    let start = m.get(0).map(|x| x.start()).unwrap_or(0);
+                    let start = m.get(0).map_or(0, |x| x.start());
                     let line = text[..start].matches('\n').count() + 1;
                     markers.insert((fam, rel.clone(), line), kind);
                 }
@@ -282,11 +280,11 @@ fn run_gate(root: &Path, check: bool, csv: Option<&str>) -> u8 {
     println!("BEGIN/END 章内配对审计（根：{}）", display_root(root));
     println!("{}", "=".repeat(72));
     for (fam, (b, e)) in &totals {
-        println!("  {:<22} BEGIN {:>4} / END {:>4}", fam, b, e);
+        println!("  {fam:<22} BEGIN {b:>4} / END {e:>4}");
     }
     println!("  异常 {} 条", anomalies.len());
     for (fam, code, rel, line) in &anomalies {
-        println!("    {:<10} {:<14} {}:{}", code, fam, rel, line);
+        println!("    {code:<10} {fam:<14} {rel}:{line}");
     }
     if let Some(path) = csv {
         let mut buf = String::from("family,code,file,line\n");
@@ -300,7 +298,7 @@ fn run_gate(root: &Path, check: bool, csv: Option<&str>) -> u8 {
             ));
         }
         if fs::write(path, buf).is_ok() {
-            println!("  明细：{}", path);
+            println!("  明细：{path}");
         }
     }
     println!("{}", "-".repeat(72));
@@ -309,7 +307,7 @@ fn run_gate(root: &Path, check: bool, csv: Option<&str>) -> u8 {
     } else {
         println!("  结论：FAIL");
     }
-    if check && !anomalies.is_empty() { 1 } else { 0 }
+    u8::from(check && !anomalies.is_empty())
 }
 
 fn csv_field(s: &str) -> String {
@@ -323,8 +321,7 @@ fn csv_field(s: &str) -> String {
 fn temp_dir(tag: &str) -> PathBuf {
     let nanos = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
-        .map(|d| d.as_nanos())
-        .unwrap_or(0);
+        .map_or(0, |d| d.as_nanos());
     std::env::temp_dir().join(format!("{tag}_{}_{}", std::process::id(), nanos))
 }
 
@@ -429,7 +426,7 @@ pub(crate) fn selftest() -> u8 {
         .filter(|x| x.0 == "XC")
         .map(|x| x.1.as_str())
         .collect();
-    codes.sort();
+    codes.sort_unstable();
     if codes != ["P1-孤儿END", "P2-未配BEGIN"] {
         bad.push(format!("跨章配对应拆成一孤一未配，实得 {a7:?}"));
     }

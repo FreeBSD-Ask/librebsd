@@ -126,9 +126,7 @@ pub fn run(root: &Path, args: AuditArgs) -> Result<ExitCode> {
                 "{:<26} {:<20} {:>8} {:<34} {:>6} {}",
                 r.name,
                 if r.stamp.is_empty() { "-" } else { &r.stamp },
-                r.age_hours
-                    .map(|h| format!("{h:.1}"))
-                    .unwrap_or_else(|| "-".to_string()),
+                r.age_hours.map_or_else(|| "-".to_string(), |h| format!("{h:.1}")),
                 r.integrity,
                 r.window_failures,
                 r.problem.unwrap_or("ok")

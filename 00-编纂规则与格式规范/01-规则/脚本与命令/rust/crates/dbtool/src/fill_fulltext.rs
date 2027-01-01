@@ -1,13 +1,13 @@
-//! `dbtool fill-fulltext` —— 补齐 references_fulltext 的 fulltext（替代 _fill_fulltext_final.py）。
+//! `dbtool fill-fulltext` —— 补齐 `references_fulltext` 的 fulltext（替代 _`fill_fulltext_final.py`）。
 //!
 //! 判定「references 中尚无 fulltext」的记录，解析 `file_path` 后提取正文：
-//!   - html/htm：去 script/style/等块标签与其余标签后压平空白（native_text）；
-//!   - txt：原文（native_text）；
-//!   - pdf：PyMuPDF 子进程提取文本层（pymupdf_textlayer，30s 超时）。
+//!   - html/htm：去 `script/style/等块标签与其余标签后压平空白（native_text`）；
+//!   - `txt：原文（native_text`）；
+//!   - pdf：PyMuPDF `子进程提取文本层（pymupdf_textlayer，30s` 超时）。
 //!
-//! 写入 fulltext ＋ fulltext_blocks（block_index 真实序号，char_offset 刻意留空）。
+//! 写入 fulltext ＋ `fulltext_blocks（block_index` `真实序号，char_offset` 刻意留空）。
 //!
-//! DB 写入全走 DuckDB CLI；PDF 文本层经 `PYTHON_EXE`（缺省 `python`）子进程，
+//! DB 写入全走 `DuckDB` CLI；PDF 文本层经 `PYTHON_EXE`（缺省 `python`）子进程，
 //! 不 import duckdb。`--dry-run` 只判定不写库。
 
 use anyhow::{Result, bail};
@@ -224,25 +224,23 @@ pub fn run(root: &Path, argv: &[String]) -> Result<ExitCode> {
 
 fn row_str(row: &Value, key: &str) -> String {
     row.get(key)
-        .map(|v| match v {
+        .map_or_default(|v| match v {
             Value::String(s) => s.clone(),
             Value::Null => String::new(),
             other => other.to_string(),
         })
-        .unwrap_or_default()
 }
 
 fn next_id(db: &Path, table: &str) -> Result<i64> {
     let sql = format!(
-        "SELECT MAX(TRY_CAST(id AS BIGINT)) AS m FROM \"{}\" WHERE id IS NOT NULL AND id <> '' \
-         AND regexp_matches(id, '^[0-9]+$')",
-        table
+        "SELECT MAX(TRY_CAST(id AS BIGINT)) AS m FROM \"{table}\" WHERE id IS NOT NULL AND id <> '' \
+         AND regexp_matches(id, '^[0-9]+$')"
     );
     let rows = query_rows(db, &sql)?;
     let m = rows
         .first()
         .and_then(|r| r.get("m"))
-        .and_then(|v| v.as_i64())
+        .and_then(Value::as_i64)
         .unwrap_or(0);
     Ok(m + 1)
 }

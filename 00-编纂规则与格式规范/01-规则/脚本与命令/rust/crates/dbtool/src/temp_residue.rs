@@ -5,7 +5,7 @@
 //! （…/零宽/BOM/[MASKED]/[path]/前导 `._` /尾部 `~`）④任务临时目录（`_audit_tmp`/`_tmp_*`）
 //! ⑤根目录物理条目与 `root-manifest.tsv` 双向一致（2026-12-21 010 批）
 //! ⑥`--scope all` 时 `script/` 总占用不超过 `script-quota.txt` 的 `total_mb`。
-//! 作用域：`--scope repo`（默认，只扫 Git 跟踪树＋根清单）｜`all`（含 script/_tmp/review_logs＋配额）。
+//! 作用域：`--scope repo`（默认，只扫 Git 跟踪树＋根清单）｜`all`（含 script/_`tmp/review_logs＋配额`）。
 //! 退出码：0 干净；1 有残留；2 环境/用法错误。
 //!
 //! 用法：`audit-temp-residue [--scope repo|all] [--json] [--limit N] [--selftest]`。
@@ -63,7 +63,7 @@ fn git_tracked(root: &Path) -> HashSet<String> {
         Ok(o) => String::from_utf8_lossy(&o.stdout)
             .split('\0')
             .filter(|s| !s.is_empty())
-            .map(|s| s.to_string())
+            .map(ToString::to_string)
             .collect(),
         Err(_) => HashSet::new(),
     }
@@ -106,7 +106,7 @@ fn join_rel(comp: &[String], name: &str) -> String {
     }
 }
 
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn walk_dir(
     dir: &Path,
     scope: &str,
@@ -132,7 +132,7 @@ fn walk_dir(
     let mut files: Vec<String> = Vec::new();
     for e in rd.flatten() {
         let name = e.file_name().to_string_lossy().into_owned();
-        let is_dir = e.file_type().map(|t| t.is_dir()).unwrap_or(false);
+        let is_dir = e.file_type().is_ok_and(|t| t.is_dir());
         if is_dir {
             dirs.push(name);
         } else {
@@ -256,7 +256,7 @@ fn dir_size_bytes(p: &Path) -> u64 {
         if ft.is_dir() {
             total += dir_size_bytes(&e.path());
         } else if ft.is_file() {
-            total += e.metadata().map(|m| m.len()).unwrap_or(0);
+            total += e.metadata().map_or(0, |m| m.len());
         }
     }
     total
@@ -359,8 +359,7 @@ fn render_json(scope: &str, residues: &[Residue]) -> String {
 fn unique_temp(tag: &str) -> std::path::PathBuf {
     let nanos = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
-        .map(|d| d.as_nanos())
-        .unwrap_or(0);
+        .map_or(0, |d| d.as_nanos());
     std::env::temp_dir().join(format!("{tag}_{}_{}", std::process::id(), nanos))
 }
 
@@ -399,7 +398,7 @@ fn selftest(out: &mut String) -> u8 {
     let got2 = scan(&td2, "all", &tracked2, true);
     if !got2.is_empty() {
         let names: Vec<String> = got2.iter().map(|r| r.path.clone()).collect();
-        failures.push(format!("净目录误报：{:?}", names));
+        failures.push(format!("净目录误报：{names:?}"));
     }
     let _ = fs::remove_dir_all(&td2);
 
@@ -478,7 +477,7 @@ fn parse_int(s: &str) -> Option<i64> {
 
 fn is_neg_int(s: &str) -> bool {
     let b = s.as_bytes();
-    b.len() > 1 && b[0] == b'-' && b[1..].iter().all(|c| c.is_ascii_digit())
+    b.len() > 1 && b[0] == b'-' && b[1..].iter().all(u8::is_ascii_digit)
 }
 
 fn parse(args: &[String]) -> Parse {

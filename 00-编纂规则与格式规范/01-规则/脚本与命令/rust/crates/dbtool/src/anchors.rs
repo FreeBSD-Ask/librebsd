@@ -25,6 +25,7 @@ pub struct Anchors {
 }
 
 impl Anchors {
+    #[must_use]
     pub fn total(&self) -> usize {
         self.mats.len() + self.cl_rms.len() + self.cl_ns.len()
     }

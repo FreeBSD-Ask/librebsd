@@ -1,4 +1,4 @@
-//! TUHS Wiki 独立 SQL 复核器（替代 verify_tuhs_wiki_sql.py）：
+//! TUHS Wiki 独立 SQL 复核器（替代 `verify_tuhs_wiki_sql.py`）：
 //! 对 `tuhs_wiki.duckdb` 以独立 SQL 与独立文件系统扫描复算 V1–V5、V10、V12。
 //!
 //! 独立性：不复用主验证器任何函数／常量；SQL 自写，哈希现算。V1 页面清单派生自写
@@ -120,13 +120,12 @@ fn namespace_of(page_id: &str, namespaces: &[String]) -> String {
     let mut best: Option<&str> = None;
     for ns in namespaces {
         if (page_id == ns || page_id.starts_with(&format!("{ns}:")))
-            && best.map(|b| ns.len() > b.len()).unwrap_or(true)
+            && best.is_none_or(|b| ns.len() > b.len())
         {
             best = Some(ns);
         }
     }
-    best.map(|b| b.to_string())
-        .unwrap_or_else(|| TOP_SENTINEL.to_string())
+    best.map_or_else(|| TOP_SENTINEL.to_string(), ToString::to_string)
 }
 
 fn fmt_items(items: &[String], limit: usize) -> String {
@@ -328,7 +327,7 @@ fn parse_target(url: &str) -> std::result::Result<Target, SsrfBlocked> {
             Some(end) => {
                 let host = &hostport[1..end];
                 let after = &hostport[end + 1..];
-                let port = after.strip_prefix(':').map(|p| p.to_string());
+                let port = after.strip_prefix(':').map(ToString::to_string);
                 (host.to_string(), port)
             }
             None => return Err(SsrfBlocked("malformed_url:Invalid IPv6 URL".into())),
@@ -387,7 +386,7 @@ fn is_global_v4(a: Ipv4Addr) -> bool {
         || o[0] >= 240)
 }
 
-/// IPv6 是否全局地址（对齐 ipaddress 的 _private_networks 口径）。
+/// IPv6 是否全局地址（对齐 ipaddress 的 _`private_networks` 口径）。
 fn is_global_v6(a: Ipv6Addr) -> bool {
     let seg = a.segments();
     let in_prefix = |net: [u16; 8], prefix: u32| -> bool {
@@ -434,7 +433,7 @@ fn embedded_ipv4(a: Ipv6Addr) -> Option<Ipv4Addr> {
         return Some(Ipv4Addr::from((val & 0xFFFF_FFFF) as u32));
     }
     if seg[0] == 0x2002 {
-        let v4 = ((seg[1] as u32) << 16) | seg[2] as u32;
+        let v4 = (u32::from(seg[1]) << 16) | u32::from(seg[2]);
         return Some(Ipv4Addr::from(v4));
     }
     None
@@ -472,7 +471,7 @@ fn resolve_global(
     std::thread::spawn(move || {
         let res = (host_owned.as_str(), port)
             .to_socket_addrs()
-            .map(|it| it.collect::<Vec<SocketAddr>>())
+            .map(Iterator::collect::<Vec<SocketAddr>>)
             .map_err(|e| e.to_string());
         let _ = tx.send(res);
     });
@@ -553,12 +552,9 @@ fn http_unescape(s: &str) -> String {
                 .map(|c| c.to_string()),
             _ => None,
         };
-        match rep {
-            Some(r) => out.push_str(&r),
-            None => {
-                out.push('&');
-                out.push_str(&ent);
-            }
+        if let Some(r) = rep { out.push_str(&r) } else {
+            out.push('&');
+            out.push_str(&ent);
         }
     }
     out
@@ -599,22 +595,20 @@ fn urljoin(base: &str, loc: &str) -> String {
     if loc.starts_with("http://") || loc.starts_with("https://") {
         return loc.to_string();
     }
-    let scheme = base.split_once("://").map(|x| x.0).unwrap_or("https");
+    let scheme = base.split_once("://").map_or("https", |x| x.0);
     if let Some(rest) = loc.strip_prefix("//") {
         return format!("{scheme}://{rest}");
     }
-    let after_scheme = base.split_once("://").map(|x| x.1).unwrap_or("");
+    let after_scheme = base.split_once("://").map_or("", |x| x.1);
     let authority = after_scheme.split('/').next().unwrap_or("");
     if loc.starts_with('/') {
         return format!("{scheme}://{authority}{loc}");
     }
     let path = base
         .split_once("://")
-        .map(|x| x.1)
-        .unwrap_or("")
+        .map_or("", |x| x.1)
         .split_once('/')
-        .map(|x| x.1)
-        .unwrap_or("");
+        .map_or("", |x| x.1);
     let dir = match path.rfind('/') {
         Some(i) => &path[..=i],
         None => "",
@@ -670,11 +664,11 @@ fn http_get_checked(
             let body = std::env::temp_dir().join(format!(".tuhs_body_{stamp}"));
             // O_EXCL 原子占位：curl 只会写入我们刚创建的普通文件，不跟随预置符号链接。
             let prep = (|| -> std::io::Result<()> {
-                std::fs::OpenOptions::new()
+                fs::OpenOptions::new()
                     .write(true)
                     .create_new(true)
                     .open(&hdr)?;
-                std::fs::OpenOptions::new()
+                fs::OpenOptions::new()
                     .write(true)
                     .create_new(true)
                     .open(&body)?;
@@ -735,14 +729,11 @@ fn http_get_checked(
                 _ => return Ok((body_data, current.clone())),
             }
         }
-        match next_url {
-            Some(n) => current = n,
-            None => {
-                if let Some(e) = last_error {
-                    return Err(e);
-                }
-                return Err("no_address_succeeded".into());
+        if let Some(n) = next_url { current = n } else {
+            if let Some(e) = last_error {
+                return Err(e);
             }
+            return Err("no_address_succeeded".into());
         }
     }
     Err("too_many_redirects".into())
@@ -762,7 +753,7 @@ impl IndexClient {
             timeout,
             min_interval: 1.5,
             retries: 3,
-            last_call: Instant::now() - Duration::from_secs(10),
+            last_call: Instant::now().checked_sub(Duration::from_secs(10)).unwrap(),
             requests: 0,
         }
     }
@@ -858,7 +849,7 @@ fn counts_of(pages: &BTreeSet<String>, namespaces: &[String]) -> BTreeMap<String
 
 fn derive_scope_online(timeout: u64) -> Derived {
     let mut client = IndexClient::new(timeout);
-    let mut queue: Vec<String> = NAMESPACES.iter().map(|s| s.to_string()).collect();
+    let mut queue: Vec<String> = NAMESPACES.iter().map(ToString::to_string).collect();
     let mut visited_ns: Vec<String> = Vec::new();
     let mut pages: BTreeSet<String> = BTreeSet::new();
     let mut errors: Vec<String> = Vec::new();
@@ -870,7 +861,7 @@ fn derive_scope_online(timeout: u64) -> Derived {
         visited_ns.push(ns.clone());
         let mut todo_offsets: Vec<Option<i64>> = vec![None];
         let mut fetched_offsets: BTreeSet<i64> = BTreeSet::new();
-        while let Some(offset) = todo_offsets.first().cloned() {
+        while let Some(offset) = todo_offsets.first().copied() {
             todo_offsets.remove(0);
             if let Some(off) = offset {
                 if fetched_offsets.contains(&off) {
@@ -888,7 +879,7 @@ fn derive_scope_online(timeout: u64) -> Derived {
                     errors.push(format!(
                         "{}{}: {}",
                         ns,
-                        offset.map(|o| format!("@{o}")).unwrap_or_default(),
+                        offset.map_or_default(|o| format!("@{o}")),
                         exc
                     ));
                     todo_offsets.clear();
@@ -906,8 +897,8 @@ fn derive_scope_online(timeout: u64) -> Derived {
                     queue.push(sub);
                 }
             }
-            let mut offs_sorted: Vec<i64> = found_offsets.iter().cloned().collect();
-            offs_sorted.sort();
+            let mut offs_sorted: Vec<i64> = found_offsets.iter().copied().collect();
+            offs_sorted.sort_unstable();
             for value in offs_sorted {
                 if !fetched_offsets.contains(&value) && !todo_offsets.contains(&Some(value)) {
                     todo_offsets.push(Some(value));
@@ -938,7 +929,7 @@ fn derive_scope_online(timeout: u64) -> Derived {
 }
 
 fn scope_from_page_set(page_ids: &BTreeSet<String>) -> Derived {
-    let namespaces: Vec<String> = NAMESPACES.iter().map(|s| s.to_string()).collect();
+    let namespaces: Vec<String> = NAMESPACES.iter().map(ToString::to_string).collect();
     let pages = page_ids.clone();
     Derived {
         baseline: pages.len(),
@@ -1034,7 +1025,7 @@ fn check_v1(db: &Db, derived: Option<&Derived>, derive_error: Option<&str>) -> C
         *actual_counts.entry(v_str(r.get("namespace"))).or_insert(0) += 1;
     }
     let mut problems: Vec<String> = Vec::new();
-    if baseline.as_ref().map(|b| v_i64(Some(b))).unwrap_or(-1) != page_keys.len() as i64 {
+    if baseline.as_ref().map_or(-1, |b| v_i64(Some(b))) != page_keys.len() as i64 {
         problems.push(format!(
             "基线页数 {} != 实测 {}",
             v_disp(baseline.as_ref()),
@@ -1174,7 +1165,7 @@ fn check_v2(db: &Db, root: &Path) -> CheckResult {
         let md = root.join(&md_rel);
         if !wt.exists() {
             missing_wt.push(format!("{key}（{wt_rel}）"));
-        } else if fs::metadata(&wt).map(|m| m.len()).unwrap_or(1) == 0 {
+        } else if fs::metadata(&wt).map_or(1, |m| m.len()) == 0 {
             empty_wt.push(format!("{key}（{wt_rel}）"));
         }
         if !md.exists() {
@@ -1234,7 +1225,7 @@ fn check_v2(db: &Db, root: &Path) -> CheckResult {
     )
 }
 
-/// 匹配 HTML 标签（对应 Python 的 HTML_TAG_RE，但无 lookahead：
+/// 匹配 HTML 标签（对应 Python 的 `HTML_TAG_RE，但无` lookahead：
 /// 先匹配标签名，再手工检查其后的字符属 [\s/>]）。
 fn html_tags(text: &str) -> Vec<String> {
     let re = rx(
@@ -1259,8 +1250,7 @@ fn check_v3(db: &Db) -> CheckResult {
         .scalar("SELECT COUNT(*) FROM pages")
         .ok()
         .flatten()
-        .map(|v| v_i64(Some(&v)))
-        .unwrap_or(0);
+        .map_or(0, |v| v_i64(Some(&v)));
     if total == 0 {
         return fail(cid, name, "至少 1 页", "0 页", "判据为空：pages 无行");
     }
@@ -1366,8 +1356,7 @@ fn check_v4(db: &Db) -> CheckResult {
         .scalar("SELECT COUNT(*) FROM pages")
         .ok()
         .flatten()
-        .map(|v| v_i64(Some(&v)))
-        .unwrap_or(0);
+        .map_or(0, |v| v_i64(Some(&v)));
     if total == 0 {
         return fail(cid, name, "至少 1 页", "0 页", "判据为空：pages 无行");
     }
@@ -1451,8 +1440,7 @@ fn check_v5(db: &Db) -> CheckResult {
         .scalar("SELECT COUNT(*) FROM pages")
         .ok()
         .flatten()
-        .map(|v| v_i64(Some(&v)))
-        .unwrap_or(0);
+        .map_or(0, |v| v_i64(Some(&v)));
     if total == 0 {
         return fail(cid, name, "至少 1 页", "0 页", "判据为空：pages 无行");
     }
@@ -1539,7 +1527,7 @@ fn check_v5(db: &Db) -> CheckResult {
 
 fn walk_files(dir: &Path, out: &mut Vec<PathBuf>) {
     if let Ok(rd) = fs::read_dir(dir) {
-        for e in rd.filter_map(|e| e.ok()) {
+        for e in rd.filter_map(std::result::Result::ok) {
             let p = e.path();
             if p.is_dir() {
                 walk_files(&p, out);
@@ -1604,7 +1592,7 @@ fn check_v10(root: &Path, db_path: &Path) -> CheckResult {
         let head = fs::read(&path).map(|b| b[..b.len().min(8)].to_vec());
         match head {
             Err(e) => {
-                violations_magic.push(format!("{}（读取失败：{e}）", rel_display(root, &path)))
+                violations_magic.push(format!("{}（读取失败：{e}）", rel_display(root, &path)));
             }
             Ok(head) => {
                 for (magic, kind) in MAGIC_SIGNATURES {
@@ -1654,9 +1642,7 @@ fn check_v10(root: &Path, db_path: &Path) -> CheckResult {
 }
 
 fn rel_display(root: &Path, p: &Path) -> String {
-    p.strip_prefix(root)
-        .map(|r| r.to_string_lossy().replace('\\', "/"))
-        .unwrap_or_else(|_| p.to_string_lossy().to_string())
+    p.strip_prefix(root).map_or_else(|_| p.to_string_lossy().to_string(), |r| r.to_string_lossy().replace('\\', "/"))
 }
 
 fn check_v12(db: &Db, root: &Path) -> CheckResult {
@@ -1666,8 +1652,7 @@ fn check_v12(db: &Db, root: &Path) -> CheckResult {
         .scalar("SELECT COUNT(*) FROM pages")
         .ok()
         .flatten()
-        .map(|v| v_i64(Some(&v)))
-        .unwrap_or(0);
+        .map_or(0, |v| v_i64(Some(&v)));
     if total == 0 {
         return fail(cid, name, "至少 1 页", "0 页", "判据为空：pages 无行");
     }
@@ -1849,8 +1834,7 @@ fn write_verification(
         .scalar("SELECT COALESCE(MAX(id), 0) FROM verification")
         .ok()
         .flatten()
-        .map(|v| v_i64(Some(&v)))
-        .unwrap_or(0);
+        .map_or(0, |v| v_i64(Some(&v)));
     let stamp = now_iso();
     let mut sql = String::new();
     for item in results {
@@ -1858,7 +1842,7 @@ fn write_verification(
         sql.push_str(&format!(
             "INSERT INTO verification (id, run_id, round, check_id, check_name, expected, actual, passed, detail, verified_at) VALUES ({}, {}, {}, {}, {}, {}, {}, {}, {}, {});\n",
             next_id,
-            run_id.map(sql_lit).unwrap_or_else(|| "NULL".into()),
+            run_id.map_or_else(|| "NULL".into(), sql_lit),
             sql_lit(round_name),
             sql_lit(&item.check_id),
             sql_lit(&item.name),
@@ -1889,8 +1873,7 @@ fn check_runtime(db: &Db, repo: &Path) -> (Option<String>, Option<String>) {
     // 基线文件为说明性长文，唯一机读口径是其中的 `duckdb==X.Y.Z` 钉定串。
     let baseline = rx(r"duckdb==([0-9]+\.[0-9]+\.[0-9]+)")
         .captures(&fs::read_to_string(&baseline_path).unwrap_or_default())
-        .map(|c| c[1].to_string())
-        .unwrap_or_default();
+        .map_or_default(|c| c[1].to_string());
     if !baseline.is_empty() && version != baseline {
         return (
             Some(format!("duckdb 运行时版本 {version} != {baseline}")),
@@ -2371,13 +2354,13 @@ fn cmd_selftest(repo: &Path) -> i32 {
     check!(
         "SSRF：内嵌 IPv4 解嵌（NAT64 本地前缀）",
         embedded_ipv4("64:ff9b:1::7f00:1".parse::<Ipv6Addr>().unwrap())
-            == Some(Ipv4Addr::new(127, 0, 0, 1)),
+            == Some(Ipv4Addr::LOCALHOST),
         ""
     );
     check!(
         "SSRF：内嵌 IPv4 解嵌（6to4）",
         embedded_ipv4("2002:7f00:1::".parse::<Ipv6Addr>().unwrap())
-            == Some(Ipv4Addr::new(127, 0, 0, 1)),
+            == Some(Ipv4Addr::LOCALHOST),
         ""
     );
     check!(
@@ -2468,8 +2451,7 @@ fn cmd_selftest(repo: &Path) -> i32 {
         .iter()
         .filter(|x| x.check_id == "SQL-V1")
         .map(|x| x.detail.clone())
-        .collect::<Vec<_>>()
-        .join("");
+        .collect::<String>();
     check!("离线 V1 披露未重派生", v1_detail.contains("未重派生"), "");
 
     let _ = fs::remove_dir_all(&workdir);
@@ -2545,8 +2527,7 @@ fn main_flow(repo: &Path, o: &Opts) -> i32 {
         Some(p) => abs_from(repo, p),
         None => db_path
             .parent()
-            .map(|p| p.to_path_buf())
-            .unwrap_or_default(),
+            .map_or_default(Path::to_path_buf),
     };
     if !db_path.exists() {
         esay!("ERROR: 库不存在：{}", db_path.display());
@@ -2578,7 +2559,7 @@ fn main_flow(repo: &Path, o: &Opts) -> i32 {
     let missing: Vec<String> = REQUIRED_TABLES
         .iter()
         .filter(|t| !existing.contains(**t))
-        .map(|t| t.to_string())
+        .map(ToString::to_string)
         .collect();
     if !missing.is_empty() {
         esay!("ERROR: 架构不符，缺表：{}", fmt_items(&missing, 20));
@@ -2647,7 +2628,7 @@ fn main_flow(repo: &Path, o: &Opts) -> i32 {
             format!("：{}", failed.join(", "))
         }
     );
-    if failed.is_empty() { 0 } else { 1 }
+    i32::from(!failed.is_empty())
 }
 
 fn abs_from(repo: &Path, p: &str) -> PathBuf {

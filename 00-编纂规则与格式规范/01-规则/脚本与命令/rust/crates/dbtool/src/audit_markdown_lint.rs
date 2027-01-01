@@ -299,7 +299,7 @@ fn glob_dir(dir: &Path, pats: &[String], root: &Path, out: &mut Vec<String>) {
         let mut subs: Vec<PathBuf> = Vec::new();
         if let Ok(rd) = fs::read_dir(dir) {
             for e in rd.flatten() {
-                if e.file_type().map(|t| t.is_dir()).unwrap_or(false) {
+                if e.file_type().is_ok_and(|t| t.is_dir()) {
                     subs.push(e.path());
                 }
             }
@@ -323,8 +323,8 @@ fn glob_dir(dir: &Path, pats: &[String], root: &Path, out: &mut Vec<String>) {
             continue;
         }
         let p = e.path();
-        let is_file = e.file_type().map(|t| t.is_file()).unwrap_or(false);
-        let is_dir = e.file_type().map(|t| t.is_dir()).unwrap_or(false);
+        let is_file = e.file_type().is_ok_and(|t| t.is_file());
+        let is_dir = e.file_type().is_ok_and(|t| t.is_dir());
         if last {
             if is_file && let Ok(rel) = p.strip_prefix(root) {
                 out.push(rel_posix(rel));
@@ -340,7 +340,7 @@ fn resolve(root: &Path, patterns: &[&str]) -> (Vec<String>, Vec<String>) {
     let mut files: Vec<String> = Vec::new();
     let mut empty: Vec<String> = Vec::new();
     for pat in patterns {
-        let segs: Vec<String> = pat.split('/').map(|s| s.to_string()).collect();
+        let segs: Vec<String> = pat.split('/').map(ToString::to_string).collect();
         let mut hits: Vec<String> = Vec::new();
         glob_dir(root, &segs, root, &mut hits);
         hits.sort();
@@ -367,7 +367,7 @@ fn find_bin() -> Option<PathBuf> {
     let exts: Vec<String> = pathext
         .split(';')
         .filter(|s| !s.is_empty())
-        .map(|s| s.to_string())
+        .map(ToString::to_string)
         .collect();
     for dir in std::env::split_paths(&path) {
         if dir.as_os_str().is_empty() {
@@ -462,7 +462,7 @@ fn selftest() -> u8 {
 
     // T0：夹具须覆盖 MANIFEST 的每个模式
     let t0 = MANIFEST.iter().all(|pat| {
-        let segs: Vec<String> = pat.split('/').map(|s| s.to_string()).collect();
+        let segs: Vec<String> = pat.split('/').map(ToString::to_string).collect();
         let mut hits: Vec<String> = Vec::new();
         glob_dir(&tmp, &segs, &tmp, &mut hits);
         !hits.is_empty()
@@ -477,7 +477,7 @@ fn selftest() -> u8 {
     };
 
     let cases: Vec<(&str, u8, u8)> = vec![
-        ("T0 夹具覆盖闸面全部模式", if t0 { 0 } else { 1 }, 0),
+        ("T0 夹具覆盖闸面全部模式", u8::from(!t0), 0),
         ("T1 正常（全模式命中、lint 干净）", gate_exit(&[]), 0),
         ("T2a 新号文自动入面（解禁后零登记）", gate_exit(&[]), 0),
         ("T2b 未覆盖号段自警 → FAIL", gate_exit(&[]), 1),
@@ -515,14 +515,13 @@ fn selftest() -> u8 {
             "有未通过项"
         }
     );
-    if ok { 0 } else { 1 }
+    u8::from(!ok)
 }
 
 fn temp_dir(tag: &str) -> PathBuf {
     let nanos = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
-        .map(|d| d.as_nanos())
-        .unwrap_or(0);
+        .map_or(0, |d| d.as_nanos());
     std::env::temp_dir().join(format!("{tag}_{}_{}", std::process::id(), nanos))
 }
 
@@ -643,7 +642,7 @@ pub fn run(root: &Path, argv: &[String]) -> Result<ExitCode> {
     }
 
     // 号文系列防衰减护栏：顶层 70 号以后数字起首的 .md 全部须在闸面解析集内。
-    let face_set: HashSet<&str> = files.iter().map(|s| s.as_str()).collect();
+    let face_set: HashSet<&str> = files.iter().map(String::as_str).collect();
     let haowen = root.join(HAOWEN_DIR);
     let mut entries: Vec<String> = Vec::new();
     if let Ok(rd) = fs::read_dir(&haowen) {
@@ -682,8 +681,7 @@ pub fn run(root: &Path, argv: &[String]) -> Result<ExitCode> {
         .filter(|name| {
             haowen_num_re()
                 .captures(name)
-                .map(|m| m.get(1).unwrap().as_str().parse::<u32>().unwrap_or(0) >= HAOWEN_MIN_NUM)
-                .unwrap_or(false)
+                .is_some_and(|m| m.get(1).unwrap().as_str().parse::<u32>().unwrap_or(0) >= HAOWEN_MIN_NUM)
         })
         .count();
     outln!(
@@ -695,7 +693,7 @@ pub fn run(root: &Path, argv: &[String]) -> Result<ExitCode> {
     let Some(total) = total else {
         errln!("[exit 1] 无法解析 lint 输出；原始输出前 20 行：");
         let lines = py_splitlines(&text);
-        let head: Vec<&str> = lines.iter().take(20).map(|s| s.as_str()).collect();
+        let head: Vec<&str> = lines.iter().take(20).map(String::as_str).collect();
         errln!("{}", head.join("\n"));
         return Ok(ExitCode::from(1));
     };

@@ -1,7 +1,7 @@
-//! `dbtool audit-mail2d-batch` —— 第三十一件门禁：mail2d 批次收口对账（替代 audit_mail2d_batch.py）。
+//! `dbtool audit-mail2d-batch` —— 第三十一件门禁：mail2d 批次收口对账（替代 `audit_mail2d_batch.py`）。
 //!
 //! 单批 mail2d 的六件产物对账（只读）：spec／候选表／叙述总表／认领映射／claim 库／宿主 .md。
-//! 判据 B1—B7 逐条独立打印；任一 FAIL 退出码 1；依赖缺失 2。数据库走 DuckDB CLI（read-only），不 import duckdb。
+//! 判据 B1—B7 逐条独立打印；任一 FAIL 退出码 1；依赖缺失 2。数据库走 `DuckDB` CLI（read-only），不 import duckdb。
 
 use anyhow::Result;
 use regex::Regex;
@@ -46,7 +46,7 @@ fn norm_pk(v: &Value) -> String {
         if f.fract() == 0.0 {
             return (f as i64).to_string();
         }
-        return format!("{}", f);
+        return format!("{f}");
     }
     let text = match v.as_str() {
         Some(s) => s.trim().to_string(),
@@ -73,7 +73,7 @@ fn fmt_set(items: &BTreeSet<String>, limit: usize) -> String {
         return "无".to_string();
     }
     let v: Vec<&String> = items.iter().collect();
-    let head: Vec<String> = v.iter().take(limit).map(|s| s.to_string()).collect();
+    let head: Vec<String> = v.iter().take(limit).map(|s| (*s).clone()).collect();
     let mut out = head.join("、");
     if v.len() > limit {
         out.push_str(&format!("…（共 {} 项）", v.len()));
@@ -92,11 +92,11 @@ fn parse_spec(path: &Path) -> Result<BTreeMap<String, Value>, String> {
     }
     let text = match fs::read_to_string(path) {
         Ok(t) => t,
-        Err(e) => return Err(format!("spec 读取／解析失败：{}", e)),
+        Err(e) => return Err(format!("spec 读取／解析失败：{e}")),
     };
     let v: Value = match serde_json::from_str(&text) {
         Ok(v) => v,
-        Err(e) => return Err(format!("spec 读取／解析失败：{}", e)),
+        Err(e) => return Err(format!("spec 读取／解析失败：{e}")),
     };
     match v {
         Value::Object(m) => Ok(m.into_iter().collect()),
@@ -113,7 +113,7 @@ fn parse_range(spec: &BTreeMap<String, Value>) -> Result<(i64, i64), String> {
         let re = Regex::new(r"^\s*(\d+)\s*(?:-|\.\.)\s*(\d+)\s*$").unwrap();
         match re.captures(s) {
             Some(c) => (c[1].parse().unwrap_or(0), c[2].parse().unwrap_or(0)),
-            None => return Err(format!("pk_range 字符串无法解析：{:?}", s)),
+            None => return Err(format!("pk_range 字符串无法解析：{s:?}")),
         }
     } else if let Some(arr) = raw.as_array() {
         if arr.len() != 2 {
@@ -127,13 +127,13 @@ fn parse_range(spec: &BTreeMap<String, Value>) -> Result<(i64, i64), String> {
             .or_else(|| arr[1].as_u64().map(|x| x as i64));
         match (a, b) {
             (Some(a), Some(b)) => (a, b),
-            _ => return Err(format!("pk_range 含非整数：{}", raw)),
+            _ => return Err(format!("pk_range 含非整数：{raw}")),
         }
     } else {
-        return Err(format!("pk_range 类型非法：{}", raw));
+        return Err(format!("pk_range 类型非法：{raw}"));
     };
     if lo > hi {
-        return Err(format!("pk_range 下界 {} 大于上界 {}", lo, hi));
+        return Err(format!("pk_range 下界 {lo} 大于上界 {hi}"));
     }
     Ok((lo, hi))
 }
@@ -163,7 +163,7 @@ fn parse_candidates(path: &Path) -> Result<Vec<String>, String> {
     }
     let text = match fs::read_to_string(path) {
         Ok(t) => t,
-        Err(e) => return Err(format!("候选表读取失败：{}", e)),
+        Err(e) => return Err(format!("候选表读取失败：{e}")),
     };
     if text.trim().is_empty() {
         return Ok(Vec::new());
@@ -243,7 +243,7 @@ fn parse_narr(path: &Path) -> Result<Vec<(String, String)>, String> {
     }
     let text = match fs::read_to_string(path) {
         Ok(t) => t,
-        Err(e) => return Err(format!("叙述总表读取失败：{}", e)),
+        Err(e) => return Err(format!("叙述总表读取失败：{e}")),
     };
     let mut out = Vec::new();
     for line in text.lines() {
@@ -268,11 +268,11 @@ fn parse_claim_map(path: &Path) -> Result<BTreeMap<String, String>, String> {
     }
     let text = match fs::read_to_string(path) {
         Ok(t) => t,
-        Err(e) => return Err(format!("claim_map 解析失败：{}", e)),
+        Err(e) => return Err(format!("claim_map 解析失败：{e}")),
     };
     let v: Value = match serde_json::from_str(&text) {
         Ok(v) => v,
-        Err(e) => return Err(format!("claim_map 解析失败：{}", e)),
+        Err(e) => return Err(format!("claim_map 解析失败：{e}")),
     };
     let mut out = BTreeMap::new();
     match v {
@@ -283,7 +283,7 @@ fn parse_claim_map(path: &Path) -> Result<BTreeMap<String, String>, String> {
                     _ => Some(val.clone()),
                 };
                 match vv {
-                    None => return Err(format!("claim_map 键 {} 缺 claim_id", k)),
+                    None => return Err(format!("claim_map 键 {k} 缺 claim_id")),
                     Some(c) => {
                         out.insert(norm_pk_str(&k), scalar_str(&c));
                     }
@@ -320,7 +320,7 @@ fn check_b1(tag: &str, spec_path: &Path, cand_path: Option<&Path>, sampled: bool
     };
     let (lo, hi) = match parse_range(&spec) {
         Ok(x) => x,
-        Err(e) => return row("B1", "FAIL", format!("spec pk_range 不可用：{}", e)),
+        Err(e) => return row("B1", "FAIL", format!("spec pk_range 不可用：{e}")),
     };
     let n = match spec_int(&spec, "n") {
         Some(n) if n > 0 => n,
@@ -337,21 +337,20 @@ fn check_b1(tag: &str, spec_path: &Path, cand_path: Option<&Path>, sampled: bool
                     "B1",
                     "FAIL",
                     format!(
-                        "sampled 模式要求 spec 提供 pk_missing_count（跨度 {}）",
-                        span
+                        "sampled 模式要求 spec 提供 pk_missing_count（跨度 {span}）"
                     ),
                 );
             }
         };
         if missing < 0 {
-            return row("B1", "FAIL", format!("pk_missing_count 为负：{}", missing));
+            return row("B1", "FAIL", format!("pk_missing_count 为负：{missing}"));
         }
         let valid = span - missing;
         if valid < 0 {
             return row(
                 "B1",
                 "FAIL",
-                format!("跨度({}) − 缺号({}) 为负，spec 不可用", span, missing),
+                format!("跨度({span}) − 缺号({missing}) 为负，spec 不可用"),
             );
         }
         let cand_path = match cand_path {
@@ -366,7 +365,7 @@ fn check_b1(tag: &str, spec_path: &Path, cand_path: Option<&Path>, sampled: bool
         };
         let cands = match parse_candidates(cand_path) {
             Ok(c) => c,
-            Err(e) => return row("B1", "FAIL", format!("无法取得候选集：{}", e)),
+            Err(e) => return row("B1", "FAIL", format!("无法取得候选集：{e}")),
         };
         let taken = cands.len() as i64;
         if taken > valid {
@@ -374,8 +373,7 @@ fn check_b1(tag: &str, spec_path: &Path, cand_path: Option<&Path>, sampled: bool
                 "B1",
                 "FAIL",
                 format!(
-                    "实取 {} 行 > 有效窗口行数 {}（跨度 {} − 缺号 {}）",
-                    taken, valid, span, missing
+                    "实取 {taken} 行 > 有效窗口行数 {valid}（跨度 {span} − 缺号 {missing}）"
                 ),
             );
         }
@@ -393,8 +391,7 @@ fn check_b1(tag: &str, spec_path: &Path, cand_path: Option<&Path>, sampled: bool
             && t != tag
         {
             detail.push_str(&format!(
-                "；⚠ spec tag={} 与 --tag={} 不同（仅提示）",
-                t, tag
+                "；⚠ spec tag={t} 与 --tag={tag} 不同（仅提示）"
             ));
         }
         return row("B1", "PASS", detail);
@@ -404,7 +401,7 @@ fn check_b1(tag: &str, spec_path: &Path, cand_path: Option<&Path>, sampled: bool
         return row(
             "B1",
             "FAIL",
-            format!("n={} 大于区间跨度 {}（pk_range {}–{}）", n, span, lo, hi),
+            format!("n={n} 大于区间跨度 {span}（pk_range {lo}–{hi}）"),
         );
     }
     if let Some(m) = missing
@@ -414,14 +411,12 @@ fn check_b1(tag: &str, spec_path: &Path, cand_path: Option<&Path>, sampled: bool
             "B1",
             "FAIL",
             format!(
-                "n({}) + pk_missing_count({}) != 跨度({})（pk_range {}–{}）",
-                n, m, span, lo, hi
+                "n({n}) + pk_missing_count({m}) != 跨度({span})（pk_range {lo}–{hi}）"
             ),
         );
     }
     let mut detail = format!(
-        "spec 存在；pk_range {}–{}（跨度 {}）；n={}",
-        lo, hi, span, n
+        "spec 存在；pk_range {lo}–{hi}（跨度 {span}）；n={n}"
     );
     if missing.is_none() && span != n {
         detail.push_str(&format!("；未声明缺号，区间含 {} 个空位", span - n));
@@ -430,8 +425,7 @@ fn check_b1(tag: &str, spec_path: &Path, cand_path: Option<&Path>, sampled: bool
         && t != tag
     {
         detail.push_str(&format!(
-            "；⚠ spec tag={} 与 --tag={} 不同（仅提示）",
-            t, tag
+            "；⚠ spec tag={t} 与 --tag={tag} 不同（仅提示）"
         ));
     }
     row("B1", "PASS", detail)
@@ -446,7 +440,7 @@ fn check_b2(spec_path: &Path, cand_path: &Path, srcdb_path: Option<&Path>) -> (V
         Ok(s) => s,
         Err(e) => {
             return (
-                vec![row("B2", "FAIL", format!("无法取得 pk_range：{}", e))],
+                vec![row("B2", "FAIL", format!("无法取得 pk_range：{e}"))],
                 false,
             );
         }
@@ -455,7 +449,7 @@ fn check_b2(spec_path: &Path, cand_path: &Path, srcdb_path: Option<&Path>) -> (V
         Ok(x) => x,
         Err(e) => {
             return (
-                vec![row("B2", "FAIL", format!("无法取得 pk_range：{}", e))],
+                vec![row("B2", "FAIL", format!("无法取得 pk_range：{e}"))],
                 false,
             );
         }
@@ -525,8 +519,7 @@ fn check_b2(spec_path: &Path, cand_path: &Path, srcdb_path: Option<&Path>) -> (V
                     "B2",
                     "SKIP",
                     format!(
-                        "{}；未提供 --srcdb，源库存在性未核（SKIP，不得视为 PASS）",
-                        static_
+                        "{static_}；未提供 --srcdb，源库存在性未核（SKIP，不得视为 PASS）"
                     ),
                 )],
                 false,
@@ -551,7 +544,7 @@ fn check_b2(spec_path: &Path, cand_path: &Path, srcdb_path: Option<&Path>) -> (V
                 .filter_map(|x| {
                     x.get("name")
                         .and_then(|v| v.as_str())
-                        .map(|s| s.to_string())
+                        .map(ToString::to_string)
                 })
                 .collect();
             if names.is_empty() {
@@ -569,7 +562,7 @@ fn check_b2(spec_path: &Path, cand_path: &Path, srcdb_path: Option<&Path>) -> (V
     let body_col = ["body", "text", "content"]
         .iter()
         .find(|c| cols.iter().any(|x| x == *c))
-        .map(|c| c.to_string());
+        .map(ToString::to_string);
     let body_col = match body_col {
         Some(c) => c,
         None => {
@@ -671,7 +664,7 @@ fn classify_err(code: &'static str, text: &str) -> (Vec<Row>, bool) {
             vec![row(
                 code,
                 "FAIL",
-                format!("源库 messages 表缺失或不可查询：{}", text),
+                format!("源库 messages 表缺失或不可查询：{text}"),
             )],
             false,
         )
@@ -680,7 +673,7 @@ fn classify_err(code: &'static str, text: &str) -> (Vec<Row>, bool) {
             vec![row(
                 code,
                 "SKIP",
-                format!("依赖缺失：源库查询失败（{}）", text),
+                format!("依赖缺失：源库查询失败（{text}）"),
             )],
             true,
         )
@@ -700,7 +693,7 @@ fn check_b3(
 ) -> Row {
     let cands = match parse_candidates(cand_path) {
         Ok(c) => c,
-        Err(e) => return row("B3", "FAIL", format!("无法取得候选集：{}", e)),
+        Err(e) => return row("B3", "FAIL", format!("无法取得候选集：{e}")),
     };
     let nrows = match parse_narr(narr_path) {
         Ok(n) => n,
@@ -729,14 +722,14 @@ fn check_b3(
         for (pk, text) in &nrows {
             let ln = text.chars().count();
             if ln < narr_min {
-                short.push(format!("{}({})", pk, ln));
+                short.push(format!("{pk}({ln})"));
             } else if ln > narr_max {
-                over.push(format!("{}({})", pk, ln));
+                over.push(format!("{pk}({ln})"));
             }
             if let Some(last) = text.chars().last()
                 && nar_tail(last)
             {
-                tail.push(format!("{}('{}')", pk, last));
+                tail.push(format!("{pk}('{last}')"));
             }
         }
         if !short.is_empty() {
@@ -758,8 +751,7 @@ fn check_b3(
     let mut detail = format!("narr {} 行；pk 集合与候选一致", narr.len());
     if semantics {
         detail.push_str(&format!(
-            "；长度 {}–{} 合规、句末无标点",
-            narr_min, narr_max
+            "；长度 {narr_min}–{narr_max} 合规、句末无标点"
         ));
     }
     row("B3", "PASS", detail)
@@ -768,7 +760,7 @@ fn check_b3(
 fn check_b4(cand_path: &Path, map_path: &Path) -> Row {
     let cands = match parse_candidates(cand_path) {
         Ok(c) => c,
-        Err(e) => return row("B4", "FAIL", format!("无法取得候选集：{}", e)),
+        Err(e) => return row("B4", "FAIL", format!("无法取得候选集：{e}")),
     };
     let cmap = match parse_claim_map(map_path) {
         Ok(m) => m,
@@ -799,7 +791,7 @@ fn check_b4(cand_path: &Path, map_path: &Path) -> Row {
 fn check_b5(cand_path: &Path, map_path: &Path, db_path: &Path) -> (Row, bool) {
     let _cands = match parse_candidates(cand_path) {
         Ok(c) => c,
-        Err(e) => return (row("B5", "FAIL", format!("无法取得候选集：{}", e)), false),
+        Err(e) => return (row("B5", "FAIL", format!("无法取得候选集：{e}")), false),
     };
     let cmap = match parse_claim_map(map_path) {
         Ok(m) => m,
@@ -846,7 +838,7 @@ fn check_b5(cand_path: &Path, map_path: &Path, db_path: &Path) -> (Row, bool) {
             .map(|c| quote_literal(c))
             .collect::<Vec<_>>()
             .join(",");
-        let sql = format!("SELECT claim_id FROM claim WHERE claim_id IN ({})", in_list);
+        let sql = format!("SELECT claim_id FROM claim WHERE claim_id IN ({in_list})");
         match query_rows(db_path, &sql) {
             Ok(rows) => {
                 for r in rows {
@@ -858,12 +850,12 @@ fn check_b5(cand_path: &Path, map_path: &Path, db_path: &Path) -> (Row, bool) {
             Err(e) => {
                 if e.to_string().contains("Catalog") {
                     return (
-                        row("B5", "FAIL", format!("claim 表缺失或不可查询：{}", e)),
+                        row("B5", "FAIL", format!("claim 表缺失或不可查询：{e}")),
                         false,
                     );
                 }
                 return (
-                    row("B5", "SKIP", format!("依赖缺失：查询失败（{}）", e)),
+                    row("B5", "SKIP", format!("依赖缺失：查询失败（{e}）")),
                     true,
                 );
             }
@@ -885,7 +877,7 @@ fn check_b5(cand_path: &Path, map_path: &Path, db_path: &Path) -> (Row, bool) {
         .iter()
         .map(|c| pk_re.captures(c).unwrap()[1].parse().unwrap_or(0))
         .collect();
-    nums.sort();
+    nums.sort_unstable();
     let mut dedup = nums.clone();
     dedup.dedup();
     if dedup.len() != nums.len() {
@@ -895,7 +887,7 @@ fn check_b5(cand_path: &Path, map_path: &Path, db_path: &Path) -> (Row, bool) {
                 dup.push(w[0]);
             }
         }
-        let dup_s: Vec<String> = dup.iter().map(|x| x.to_string()).collect();
+        let dup_s: Vec<String> = dup.iter().map(ToString::to_string).collect();
         return (
             row(
                 "B5",
@@ -946,14 +938,14 @@ fn check_b5(cand_path: &Path, map_path: &Path, db_path: &Path) -> (Row, bool) {
 fn check_b6(spec_path: &Path, cand_path: &Path, host_paths: &[PathBuf]) -> Row {
     let cands = match parse_candidates(cand_path) {
         Ok(c) => c,
-        Err(e) => return row("B6", "FAIL", format!("无法取得候选集：{}", e)),
+        Err(e) => return row("B6", "FAIL", format!("无法取得候选集：{e}")),
     };
     let cand_set: BTreeSet<String> = cands.iter().cloned().collect();
     let want_lib = match parse_spec(spec_path) {
         Ok(spec) => spec
             .get("lib")
             .and_then(|v| v.as_str())
-            .map(|s| s.to_string()),
+            .map(ToString::to_string),
         Err(_) => None,
     };
     let mark_re = Regex::new(r"ROW_MINE:\s*([^\s]+?)\.messages\.(\d+)").unwrap();
@@ -965,7 +957,7 @@ fn check_b6(spec_path: &Path, cand_path: &Path, host_paths: &[PathBuf]) -> Row {
         }
         let text = match fs::read_to_string(host) {
             Ok(t) => t,
-            Err(e) => return row("B6", "FAIL", format!("宿主读取失败：{}", e)),
+            Err(e) => return row("B6", "FAIL", format!("宿主读取失败：{e}")),
         };
         for c in mark_re.captures_iter(&text) {
             total_marks += 1;
@@ -1035,13 +1027,13 @@ fn check_b7_synthetic(
         };
         let name = p.file_name().and_then(|s| s.to_str()).unwrap_or("");
         if name.to_lowercase().contains("pilot") {
-            bad.push(format!("{} 文件名含 pilot：{}", label, name));
+            bad.push(format!("{label} 文件名含 pilot：{name}"));
         }
         if p.exists()
             && let Ok(text) = fs::read_to_string(p)
             && text.contains(synth)
         {
-            bad.push(format!("{} 内容含 {}", label, synth));
+            bad.push(format!("{label} 内容含 {synth}"));
         }
     }
     if !bad.is_empty() {
@@ -1054,7 +1046,7 @@ fn check_b7_synthetic(
     )
 }
 
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn run_checks(
     tag: &str,
     spec_path: &Path,
@@ -1099,10 +1091,10 @@ fn run_checks(
         )),
         _ => rows.push(row("B5", "SKIP", "未提供 --db".to_string())),
     }
-    if !host_paths.is_empty() {
-        rows.push(check_b6(spec_path, cand_path, host_paths));
-    } else {
+    if host_paths.is_empty() {
         rows.push(row("B6", "SKIP", "未提供 --outline-host".to_string()));
+    } else {
+        rows.push(check_b6(spec_path, cand_path, host_paths));
     }
     if reject_synthetic {
         rows.push(check_b7_synthetic(Some(cand_path), narr_path, map_path));
@@ -1118,7 +1110,7 @@ fn run_checks(
 
 fn report(rows: &[Row], tag: &str) -> usize {
     println!("{}", "=".repeat(72));
-    println!("mail2d 批次收口门禁 · tag={}", tag);
+    println!("mail2d 批次收口门禁 · tag={tag}");
     println!("{}", "=".repeat(72));
     let mut fails = 0;
     for r in rows {
@@ -1139,9 +1131,9 @@ fn report(rows: &[Row], tag: &str) -> usize {
         skip
     );
     if warns > 0 {
-        line.push_str(&format!("／WARN {}", warns));
+        line.push_str(&format!("／WARN {warns}"));
     }
-    println!("{}", line);
+    println!("{line}");
     fails
 }
 
@@ -1246,7 +1238,7 @@ fn parse_args(argv: &[String]) -> Result<Args, String> {
                 a.selftest = true;
                 i += 1;
             }
-            _ => return Err(format!("未知参数：{}", cur)),
+            _ => return Err(format!("未知参数：{cur}")),
         }
     }
     Ok(a)
@@ -1256,19 +1248,16 @@ pub fn run(_root: &Path, argv: &[String]) -> Result<ExitCode> {
     let args = match parse_args(argv) {
         Ok(a) => a,
         Err(e) => {
-            println!("{}", e);
+            println!("{e}");
             return Ok(ExitCode::from(2));
         }
     };
     if args.selftest {
         return Ok(ExitCode::from(selftest()));
     }
-    let (tag, spec, cands) = match (&args.tag, &args.spec, &args.candidates) {
-        (Some(t), Some(s), Some(c)) => (t.clone(), s.clone(), c.clone()),
-        _ => {
-            println!("需要 --tag／--spec／--candidates（或使用 --selftest）");
-            return Ok(ExitCode::from(2));
-        }
+    let (tag, spec, cands) = if let (Some(t), Some(s), Some(c)) = (&args.tag, &args.spec, &args.candidates) { (t.clone(), s.clone(), c.clone()) } else {
+        println!("需要 --tag／--spec／--candidates（或使用 --selftest）");
+        return Ok(ExitCode::from(2));
     };
     let (rows, dep) = run_checks(
         &tag,
@@ -1290,7 +1279,7 @@ pub fn run(_root: &Path, argv: &[String]) -> Result<ExitCode> {
         println!("  依赖缺失：退出码 2");
         return Ok(ExitCode::from(2));
     }
-    Ok(ExitCode::from(if fails > 0 { 1 } else { 0 }))
+    Ok(ExitCode::from(u8::from(fails > 0)))
 }
 
 // ── 自检 ──────────────────────────────────────────────────────────────────────
@@ -1305,8 +1294,7 @@ const POS_IDS: [&str; 4] = [
 
 fn narr_text(pk: &str) -> String {
     let head = format!(
-        "合成叙述占位（{}）：用于校验批次收口门禁的 pk 对账与叙述长度尾标点判据",
-        pk
+        "合成叙述占位（{pk}）：用于校验批次收口门禁的 pk 对账与叙述长度尾标点判据"
     );
     let mut s: String = head
         .chars()
@@ -1337,7 +1325,7 @@ fn write_fixture(root: &Path, with_db: bool) -> std::io::Result<Fixture> {
     fs::write(&spec_path, spec)?;
     let mut cand = String::new();
     for pk in POS_PKS {
-        cand.push_str(&format!("{}\tL4\t摘要{}\n", pk, pk));
+        cand.push_str(&format!("{pk}\tL4\t摘要{pk}\n"));
     }
     let cand_path = root.join("cand.tsv");
     fs::write(&cand_path, cand)?;
@@ -1362,8 +1350,7 @@ fn write_fixture(root: &Path, with_db: bool) -> std::io::Result<Fixture> {
     let mut host = String::from("# 宿主\n\n");
     for pk in POS_PKS {
         host.push_str(&format!(
-            "<!-- ROW_MINE: testlib.messages.{} -->\n**当事人自述**（证据等级：L4）\n\n正文{}\n\n",
-            pk, pk
+            "<!-- ROW_MINE: testlib.messages.{pk} -->\n**当事人自述**（证据等级：L4）\n\n正文{pk}\n\n"
         ));
     }
     let host_path = root.join("host.md");
@@ -1385,7 +1372,7 @@ fn write_fixture(root: &Path, with_db: bool) -> std::io::Result<Fixture> {
                     &format!(
                         "INSERT INTO messages VALUES ({}, {});",
                         pk,
-                        quote_literal(&format!("正文占位{}", pk))
+                        quote_literal(&format!("正文占位{pk}"))
                     ),
                 );
             }
@@ -1424,7 +1411,7 @@ fn selftest() -> u8 {
     let fx = match write_fixture(&base, has_db) {
         Ok(f) => f,
         Err(e) => {
-            println!("  夹具落盘失败：{}", e);
+            println!("  夹具落盘失败：{e}");
             let _ = fs::remove_dir_all(&tmp);
             return 1;
         }
@@ -1449,7 +1436,7 @@ fn selftest() -> u8 {
     let st = status_map(&rows);
     for (c, s) in &st {
         if *s == "FAIL" {
-            failures.push(format!("正样本应 0 FAIL，实际 {}={}", c, s));
+            failures.push(format!("正样本应 0 FAIL，实际 {c}={s}"));
         }
     }
     if dep {
@@ -1546,13 +1533,9 @@ fn selftest() -> u8 {
             let fails = nrows.iter().filter(|r| r.status == "FAIL").count();
             let rc = if ndep {
                 2
-            } else if fails > 0 {
-                1
-            } else {
-                0
-            };
+            } else { i32::from(fails > 0) };
             if rc != 1 {
-                failures.push(format!("{} 负向夹具退出码应为 1，实际 {}", code, rc));
+                failures.push(format!("{code} 负向夹具退出码应为 1，实际 {rc}"));
             }
             if code != "B1" && ns.get("B1") != Some(&"PASS") {
                 failures.push(format!(
@@ -1584,14 +1567,14 @@ fn selftest() -> u8 {
     });
     run_neg("neg_b3_short", "B3", false, false, &|d: &Path| {
         let t = fs::read_to_string(d.join("narr.tsv")).unwrap();
-        let mut lines: Vec<String> = t.lines().map(|s| s.to_string()).collect();
+        let mut lines: Vec<String> = t.lines().map(ToString::to_string).collect();
         let parts: Vec<&str> = lines[0].split('\t').collect();
         lines[0] = format!("{}\t{}\t短句", parts[0], parts[1]);
         fs::write(d.join("narr.tsv"), lines.join("\n") + "\n").unwrap();
     });
     run_neg("neg_b3_tail", "B3", false, false, &|d: &Path| {
         let t = fs::read_to_string(d.join("narr.tsv")).unwrap();
-        let mut lines: Vec<String> = t.lines().map(|s| s.to_string()).collect();
+        let mut lines: Vec<String> = t.lines().map(ToString::to_string).collect();
         let parts: Vec<&str> = lines[0].split('\t').collect();
         let mut probe: String = "尾标点探针"
             .chars()
@@ -1661,8 +1644,7 @@ fn selftest() -> u8 {
         .0
         .iter()
         .find(|r| r.code == "B1")
-        .map(|r| r.detail.clone())
-        .unwrap_or_default();
+        .map_or_default(|r| r.detail.clone());
     if ws.get("B1") != Some(&"PASS") {
         failures.push(format!(
             "--sampled 宽窗口 B1 应 PASS，实际 {:?}：{}",
@@ -1671,7 +1653,7 @@ fn selftest() -> u8 {
         ));
     }
     if !wdetail.contains("未取行数 = 9994") || !wdetail.contains("有效窗口行数") {
-        failures.push(format!("--sampled 未按有效窗口口径报数：{}", wdetail));
+        failures.push(format!("--sampled 未按有效窗口口径报数：{wdetail}"));
     }
     let prow = run_checks(
         "tst_b001",
@@ -1752,7 +1734,7 @@ fn selftest() -> u8 {
     if !failures.is_empty() {
         println!("  ❌ 判据非空自检失败：");
         for f in &failures {
-            println!("     - {}", f);
+            println!("     - {f}");
         }
         return 1;
     }

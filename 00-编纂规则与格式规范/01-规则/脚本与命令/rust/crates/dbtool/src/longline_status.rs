@@ -7,7 +7,7 @@
 //! 原子替换失败则整份未动（临时件清理）。
 //!
 //! 口径与 Python 版逐项一致（数字、分隔符、顺序、⚠ 文案、退出码）；
-//! `--deep` 的只读子进程白名单与 `_duck` 查询等价（改用 DuckDB CLI `-readonly`）。
+//! `--deep` 的只读子进程白名单与 `_duck` 查询等价（改用 `DuckDB` CLI `-readonly`）。
 //! 零 unsafe。
 
 use anyhow::{Context, Result, bail};
@@ -136,7 +136,7 @@ impl Ctx {
 }
 
 // ---------------------------------------------------------------- 有序 JSON
-/// 保留插入顺序的 JSON 值（serde_json 默认按 BTreeMap 排序键，无法与 Python 逐字节对齐）。
+/// 保留插入顺序的 JSON `值（serde_json` 默认按 `BTreeMap` 排序键，无法与 Python 逐字节对齐）。
 #[derive(Clone)]
 enum J {
     Null,
@@ -282,7 +282,7 @@ fn jeq(a: &J, b: &Value) -> bool {
             xs.len() == ys.len()
                 && xs
                     .iter()
-                    .all(|(k, x)| ys.get(k).map(|y| jeq(x, y)).unwrap_or(false))
+                    .all(|(k, x)| ys.get(k).is_some_and(|y| jeq(x, y)))
         }
         _ => match (j_num(a), v_num(b)) {
             (Some(x), Some(y)) => x == y,
@@ -406,7 +406,7 @@ fn to_int(v: Option<&Value>) -> i64 {
         Some(Value::String(x)) => x
             .trim()
             .parse::<i64>()
-            .unwrap_or_else(|_| x.trim().parse::<f64>().map(|f| f as i64).unwrap_or(0)),
+            .unwrap_or_else(|_| x.trim().parse::<f64>().map_or(0, |f| f as i64)),
         Some(Value::Bool(b)) => i64::from(*b),
         _ => 0,
     }
@@ -630,15 +630,14 @@ fn probe_mail2d(c: &Ctx) -> Result<Option<Probe>> {
         let citems: Vec<&Value> = cd
             .get("items")
             .and_then(|x| x.as_array())
-            .map(|a| {
+            .map_or_default(|a| {
                 a.iter()
                     .filter(|x| {
                         let path = x.get("path").and_then(|p| p.as_str()).unwrap_or("");
                         M2_SCOPE.iter().any(|s| path.contains(s))
                     })
                     .collect()
-            })
-            .unwrap_or_default();
+            });
         let ccomp = citems
             .iter()
             .filter(|x| x.get("traversal_status").and_then(|t| t.as_str()) == Some("completed"))
@@ -725,10 +724,10 @@ fn probe_h1(c: &Ctx) -> Result<Option<Probe>> {
         })
         .map(|b| to_int(b.get("n")))
         .sum();
-    let tot_v = if !batches.is_empty() {
-        Some(Value::from(batches.len() as i64))
-    } else {
+    let tot_v = if batches.is_empty() {
         t.get("batches").cloned()
+    } else {
+        Some(Value::from(batches.len() as i64))
     };
     let tot = to_int(tot_v.as_ref());
     let mut stale: Vec<String> = Vec::new();
@@ -933,14 +932,14 @@ fn probe_h3(c: &Ctx) -> Result<Option<Probe>> {
         0.0
     };
     let mut prog = format!("{} 库｜{}/{}（{:.2}%）", n, comma(eff), comma(tot), pct);
-    if !closed.is_empty() {
+    if closed.is_empty() {
+        prog.push_str("｜0 库 completed（四库均 in_progress）");
+    } else {
         prog.push_str(&format!(
             "｜已 completed {}（{}）",
             closed.len(),
             closed.join("、")
         ));
-    } else {
-        prog.push_str("｜0 库 completed（四库均 in_progress）");
     }
     if !last_tag.is_empty() {
         let mut sorted = last_tag.clone();
@@ -1008,8 +1007,7 @@ fn probe_h4(c: &Ctx) -> Result<Option<Probe>> {
         nseg += rec
             .get("records")
             .and_then(|x| x.as_array())
-            .map(|a| a.len() as i64)
-            .unwrap_or(0);
+            .map_or(0, |a| a.len() as i64);
         if rec.get("status").and_then(|x| x.as_str()) == Some("completed") {
             closed.push(lib.to_string());
         }
@@ -1275,7 +1273,7 @@ fn probe_landing05(c: &Ctx) -> Result<Option<Probe>> {
         for ln in text.split('\n') {
             let cols: Vec<&str> = ln.split('\t').collect();
             match &hdr {
-                None => hdr = Some(cols.iter().map(|x| x.to_string()).collect()),
+                None => hdr = Some(cols.iter().map(ToString::to_string).collect()),
                 Some(h) => {
                     if cols.len() == h.len()
                         && let Some(pos) = h.iter().position(|x| x == "status")
@@ -1294,8 +1292,7 @@ fn probe_landing05(c: &Ctx) -> Result<Option<Probe>> {
         let done = counts
             .iter()
             .find(|(k, _)| k == "CONFIRMED")
-            .map(|(_, v)| *v)
-            .unwrap_or(0);
+            .map_or(0, |(_, v)| *v);
         let mut sorted = counts.clone();
         sorted.sort_by(|a, b| a.0.cmp(&b.0));
         let parts = sorted
@@ -1356,8 +1353,7 @@ fn probe_bline(c: &Ctx) -> Result<Option<Probe>> {
     Ok(probe(
         if d < n { "DORMANT" } else { "CLOSED" },
         format!(
-            "队列 {}/{} 单元 DONE（{:.1}%）｜另有 {} 个历史 DONE 单元不在现行队列",
-            d, n, pct, hist
+            "队列 {d}/{n} 单元 DONE（{pct:.1}%）｜另有 {hist} 个历史 DONE 单元不在现行队列"
         ),
         obj(vec![
             ("queue_units", J::Int(n)),
@@ -1518,7 +1514,7 @@ fn probe_title_design(c: &Ctx) -> Result<Option<Probe>> {
     if dd.is_dir() {
         let mut names: Vec<String> = fs::read_dir(&dd)?
             .flatten()
-            .filter_map(|e| e.file_name().to_str().map(|x| x.to_string()))
+            .filter_map(|e| e.file_name().to_str().map(ToString::to_string))
             .collect();
         names.sort();
         for name in names {
@@ -1553,7 +1549,7 @@ fn probe_title_design(c: &Ctx) -> Result<Option<Probe>> {
     if exd.is_dir() {
         let mut names: Vec<String> = fs::read_dir(&exd)?
             .flatten()
-            .filter_map(|e| e.file_name().to_str().map(|x| x.to_string()))
+            .filter_map(|e| e.file_name().to_str().map(ToString::to_string))
             .collect();
         names.sort();
         for name in names {
@@ -1676,8 +1672,7 @@ fn probe_claim008(c: &Ctx) -> Result<Option<Probe>> {
     let ck = read_required(&chk_p)?;
     let count = |pat: &str, text: &str| -> i64 {
         Regex::new(pat)
-            .map(|re| re.find_iter(text).count() as i64)
-            .unwrap_or(0)
+            .map_or(0, |re| re.find_iter(text).count() as i64)
     };
     let t_done = count(r"(?m)^- \[x\] T\d+", &t);
     let t_all = count(r"(?m)^- \[[ x]\] T\d+", &t);
@@ -1693,8 +1688,7 @@ fn probe_claim008(c: &Ctx) -> Result<Option<Probe>> {
             if name.starts_with("008-")
                 && name.ends_with("-卷域综合组任务书.md")
                 && fs::read_to_string(e.path())
-                    .map(|s| s.contains("**状态**：CLOSED"))
-                    .unwrap_or(false)
+                    .is_ok_and(|s| s.contains("**状态**：CLOSED"))
             {
                 w1_closed += 1;
             }
@@ -1707,8 +1701,7 @@ fn probe_claim008(c: &Ctx) -> Result<Option<Probe>> {
         "content",
         "00-008-3-批记-T301-20261206.md",
     ]))
-    .map(|s| s.contains("**状态**：CLOSED"))
-    .unwrap_or(false)
+    .is_ok_and(|s| s.contains("**状态**：CLOSED"))
     {
         w1_closed += 1;
     }
@@ -1717,8 +1710,7 @@ fn probe_claim008(c: &Ctx) -> Result<Option<Probe>> {
         "01-编纂规划与报告归档",
         "008-5-卷域组台账-20261206.md",
     ]))
-    .map(|s| s.contains("`CLOSED`（2026-12-21 Wave 1 收尾"))
-    .unwrap_or(false)
+    .is_ok_and(|s| s.contains("`CLOSED`（2026-12-21 Wave 1 收尾"))
     {
         w1_closed += 1;
     }
@@ -1740,8 +1732,7 @@ fn probe_claim008(c: &Ctx) -> Result<Option<Probe>> {
         }
     }
     let rotation_ok = fs::read_to_string(w2_dir.join("00-总览与卷域划分-20261221.md"))
-        .map(|s| s.contains("20 线并行轮转支持"))
-        .unwrap_or(false);
+        .is_ok_and(|s| s.contains("20 线并行轮转支持"));
     let hc = c.p(&["04-现代研究文献", "historical_claims.duckdb"]);
     let db = c.p(&[
         "04-现代研究文献",
@@ -1790,13 +1781,13 @@ fn probe_claim008(c: &Ctx) -> Result<Option<Probe>> {
             ("wave2_groups", J::Int(w2_total)),
             ("wave2_ready", J::Int(w2_ready)),
             ("wave2_active", J::Int(w2_active)),
-            ("rotation_approved", J::Int(if rotation_ok { 1 } else { 0 })),
+            ("rotation_approved", J::Int(i64::from(rotation_ok))),
             ("tasks_done", J::Int(t_done)),
             ("tasks_total", J::Int(t_all)),
             ("checks_done", J::Int(c_done)),
             ("checks_total", J::Int(c_all)),
-            ("claims", claims.map(J::Int).unwrap_or(J::Null)),
-            ("doubts", doubts.map(J::Int).unwrap_or(J::Null)),
+            ("claims", claims.map_or(J::Null, J::Int)),
+            ("doubts", doubts.map_or(J::Null, J::Int)),
         ]),
         vec![
             tasks_p.clone(),
@@ -2185,9 +2176,7 @@ fn run_deep(c: &Ctx, lines: &[Line]) {
             Ok(text) => {
                 let tail: Vec<&str> = text.split('\n').filter(|x| !x.trim().is_empty()).collect();
                 let last = tail
-                    .last()
-                    .map(|x| trunc_chars(x, 110))
-                    .unwrap_or_else(|| "(无输出)".to_string());
+                    .last().map_or_else(|| "(无输出)".to_string(), |x| trunc_chars(x, 110));
                 println!("[{}] {}", pad(l.id, 8), last);
             }
             Err(e) => println!(
@@ -2223,8 +2212,7 @@ fn parse_stamp(text: &str) -> Option<NaiveDateTime> {
 
 fn debt_ok(c: &Ctx, td: &str) -> bool {
     read_required(&c.debt_register)
-        .map(|t| t.contains(td))
-        .unwrap_or(false)
+        .is_ok_and(|t| t.contains(td))
 }
 
 fn check(c: &Ctx, lines: &[Line], max_age_days: i64) -> i32 {
@@ -2330,8 +2318,7 @@ fn check(c: &Ctx, lines: &[Line], max_age_days: i64) -> i32 {
     let age = Local::now().naive_local() - gen_at;
     if age.num_days() > max_age_days {
         println!(
-            "  ⚠ 登记表机读块生成于 {}，已超 {} 天，建议刷新",
-            gen_text, max_age_days
+            "  ⚠ 登记表机读块生成于 {gen_text}，已超 {max_age_days} 天，建议刷新"
         );
     }
     if !fails.is_empty() {
@@ -2504,9 +2491,7 @@ fn i_of(text: &str) -> usize {
 fn tmp_path(registry: &Path) -> PathBuf {
     let dir = registry.parent().unwrap_or(Path::new("."));
     let name = registry
-        .file_name()
-        .map(|x| x.to_string_lossy().into_owned())
-        .unwrap_or_else(|| "registry".to_string());
+        .file_name().map_or_else(|| "registry".to_string(), |x| x.to_string_lossy().into_owned());
     dir.join(format!("{name}.tmp-block-{}", std::process::id()))
 }
 

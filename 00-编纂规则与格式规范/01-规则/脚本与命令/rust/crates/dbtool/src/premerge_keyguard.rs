@@ -1,7 +1,7 @@
-//! `dbtool premerge-keyguard` —— experimental 门禁：merge_subsections 前置键集守卫
+//! `dbtool premerge-keyguard` —— experimental `门禁：merge_subsections` 前置键集守卫
 //! （替代 `premerge_keyguard.py`；只读，不写任何文件）。
 //!
-//! 判据：逐卷比对 `映射/design/fragments/V{NN}.tsv` 的键集（vol, sub_no）与
+//! 判据：逐卷比对 `映射/design/fragments/V{NN}.tsv` 的键集（vol, `sub_no）与`
 //! `目录/data/outline.txt` 四级行键集（卷, M.N.P）；键差非零即 FAIL 并列出卷号与差样。
 //! 全库一致（或仅 `--vol` 白名单）方可行 `merge --write`。
 //!
@@ -89,7 +89,7 @@ fn py_tuples(items: &[Key]) -> String {
         .iter()
         .map(|(v, s)| {
             let esc = s.replace('\\', "\\\\").replace('\'', "\\'");
-            format!("({}, '{}')", v, esc)
+            format!("({v}, '{esc}')")
         })
         .collect();
     format!("[{}]", parts.join(", "))
@@ -104,7 +104,7 @@ fn read_records(text: &str) -> Vec<Vec<String>> {
         if line.is_empty() {
             continue;
         }
-        out.push(line.split('\t').map(|s| s.to_string()).collect());
+        out.push(line.split('\t').map(ToString::to_string).collect());
     }
     out
 }

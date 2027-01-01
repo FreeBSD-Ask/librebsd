@@ -117,9 +117,7 @@ fn check_static(lines: &[&str]) -> Vec<(usize, String)> {
         if let (Some(c), Some(ch)) = (sec_re().captures(ln), cur_ch) {
             let sec_ch = c[1].parse::<u32>().unwrap_or(u32::MAX);
             if sec_ch != ch {
-                let vol = cur_vol
-                    .map(|v| v.to_string())
-                    .unwrap_or_else(|| "None".to_string());
+                let vol = cur_vol.map_or_else(|| "None".to_string(), |v| v.to_string());
                 bad.push((
                     idx + 1,
                     format!(

@@ -29,10 +29,10 @@ fn log_path(root: &Path) -> PathBuf {
 fn scan_stats(src: &Path) -> (u64, u64) {
     let mut n = 0;
     let mut total = 0;
-    for e in WalkDir::new(src).into_iter().filter_map(|e| e.ok()) {
+    for e in WalkDir::new(src).into_iter().filter_map(std::result::Result::ok) {
         if e.file_type().is_file() {
             n += 1;
-            total += fs::metadata(e.path()).map(|m| m.len()).unwrap_or(0);
+            total += fs::metadata(e.path()).map_or(0, |m| m.len());
         }
     }
     (n, total)
@@ -101,7 +101,7 @@ fn backup_one(root: &Path) -> Result<Value> {
         "timestamp": stamp,
         "file_count": n_files,
         "size_bytes": total_bytes,
-        "compressed_size_bytes": fs::metadata(&gz).map(|m| m.len()).unwrap_or(0),
+        "compressed_size_bytes": fs::metadata(&gz).map_or(0, |m| m.len()),
         "integrity": integrity,
     });
     fs::write(
@@ -119,7 +119,7 @@ fn backup_one(root: &Path) -> Result<Value> {
         stamp,
         n_files,
         total_bytes as f64 / 1048576.0,
-        fs::metadata(&gz).map(|m| m.len()).unwrap_or(0) as f64 / 1048576.0,
+        fs::metadata(&gz).map_or(0, |m| m.len()) as f64 / 1048576.0,
         manifest
             .get("integrity")
             .and_then(Value::as_str)

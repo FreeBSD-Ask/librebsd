@@ -201,7 +201,7 @@ fn handle_entry(
     let bytes = if is_dir {
         -1
     } else {
-        fs::metadata(full).map(|m| m.len() as i64).unwrap_or(-1)
+        fs::metadata(full).map_or(-1, |m| m.len() as i64)
     };
     let rec = Rec {
         path: rel.to_string(),
@@ -308,7 +308,7 @@ fn dump_tsv(root: &Path, hits: &[Rec], dest: &Path) -> Result<usize> {
         let line = format!(
             "{}\t{}\t{}\t{}\t{}\n",
             r.path,
-            if r.is_dir { 1 } else { 0 },
+            i32::from(r.is_dir),
             r.bytes,
             digest,
             r.families.join(",")
@@ -321,8 +321,7 @@ fn dump_tsv(root: &Path, hits: &[Rec], dest: &Path) -> Result<usize> {
 fn temp_dir(tag: &str) -> PathBuf {
     let nanos = SystemTime::now()
         .duration_since(UNIX_EPOCH)
-        .map(|d| d.as_nanos())
-        .unwrap_or(0);
+        .map_or(0, |d| d.as_nanos());
     std::env::temp_dir().join(format!("{tag}_{}_{}", std::process::id(), nanos))
 }
 
@@ -466,7 +465,7 @@ fn selftest() -> Result<ExitCode> {
             format!("FAIL {bad} 项")
         }
     );
-    Ok(ExitCode::from(if bad == 0 { 0 } else { 1 }))
+    Ok(ExitCode::from(u8::from(bad != 0)))
 }
 
 #[derive(Serialize)]
@@ -561,7 +560,7 @@ fn run_scan(
         println!("根目录：{}", root.display());
         fam_count.sort_by_key(|a| std::cmp::Reverse(a.1));
         for (f, n) in &fam_count {
-            println!("  族 {:<12} {:5} 件", f, n);
+            println!("  族 {f:<12} {n:5} 件");
         }
         println!(
             "违规：{} 件／{:.2} MB｜豁免（{}）：{} 件／{:.2} MB｜12-数据库备份 正式归档体：{} 件",

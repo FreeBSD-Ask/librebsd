@@ -59,7 +59,7 @@ fn collect_md(dir: &Path, out: &mut Vec<PathBuf>) {
     let mut files = Vec::new();
     for e in rd.flatten() {
         let name = e.file_name().to_string_lossy().into_owned();
-        if e.file_type().map(|t| t.is_dir()).unwrap_or(false) {
+        if e.file_type().is_ok_and(|t| t.is_dir()) {
             dirs.push(name);
         } else {
             files.push(name);
@@ -97,7 +97,7 @@ fn scope_files(root: &Path) -> Vec<PathBuf> {
     if let Ok(rd) = fs::read_dir(&doctrine_dir) {
         for e in rd.flatten() {
             let name = e.file_name().to_string_lossy().into_owned();
-            if name.ends_with(".md") && e.file_type().map(|t| t.is_file()).unwrap_or(false) {
+            if name.ends_with(".md") && e.file_type().is_ok_and(|t| t.is_file()) {
                 doctrine.push(doctrine_dir.join(name));
             }
         }
@@ -110,8 +110,7 @@ fn scope_files(root: &Path) -> Vec<PathBuf> {
 
 fn read_text(path: &Path) -> String {
     fs::read_to_string(path)
-        .map(|s| s.replace('\u{feff}', ""))
-        .unwrap_or_default()
+        .map_or_default(|s| s.replace('\u{feff}', ""))
 }
 
 /// 剥围栏代码块，返回 (行号, 行文本)。
@@ -149,15 +148,14 @@ fn check_r1(files: &[PathBuf], root: &Path) -> Vec<String> {
         for (i, line) in strip_fences(&text) {
             let masked = inline_code_re().replace_all(&line, "").to_string();
             for m in link_re().captures_iter(&masked) {
-                let t = m.get(1).map(|x| x.as_str()).unwrap_or("").trim();
+                let t = m.get(1).map_or("", |x| x.as_str()).trim();
                 if scheme_re().is_match(t) || !t.to_lowercase().ends_with(".md") {
                     continue;
                 }
                 if !p
                     .parent()
                     .map(|d| d.join(t))
-                    .map(|x| x.exists())
-                    .unwrap_or(false)
+                    .is_some_and(|x| x.exists())
                 {
                     bad.push(format!("{} L{} → {}", rel_disp(root, p), i, t));
                 }
@@ -276,8 +274,8 @@ fn check_r4(files: &[PathBuf], root: &Path) -> Vec<String> {
             let Some(c) = heading_re().captures(&line) else {
                 continue;
             };
-            let lvl = c.get(1).map(|x| x.as_str().len()).unwrap_or(0);
-            let title = norm(c.get(2).map(|x| x.as_str()).unwrap_or(""));
+            let lvl = c.get(1).map_or(0, |x| x.as_str().len());
+            let title = norm(c.get(2).map_or("", |x| x.as_str()));
             let parent = if lvl > 1 {
                 stack.get(&(lvl - 1)).cloned()
             } else {
@@ -341,7 +339,7 @@ fn run_checks(root: &Path) -> Vec<Row> {
                 bad.len(),
                 bad.iter()
                     .take(5)
-                    .map(|s| s.as_str())
+                    .map(String::as_str)
                     .collect::<Vec<_>>()
                     .join("；")
             )
@@ -409,8 +407,7 @@ pub(crate) fn selftest() -> u8 {
         std::process::id(),
         std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
-            .map(|d| d.as_nanos())
-            .unwrap_or(0)
+            .map_or(0, |d| d.as_nanos())
     ));
     let _ = fs::remove_dir_all(&tmp);
     let mut failures: Vec<String> = Vec::new();
@@ -542,7 +539,7 @@ pub fn run(root: &Path, argv: &[String]) -> Result<ExitCode> {
     }
     let rows = run_checks(&base);
     let fails = report(&rows);
-    Ok(ExitCode::from(if fails > 0 { 1 } else { 0 }))
+    Ok(ExitCode::from(u8::from(fails > 0)))
 }
 
 #[cfg(test)]

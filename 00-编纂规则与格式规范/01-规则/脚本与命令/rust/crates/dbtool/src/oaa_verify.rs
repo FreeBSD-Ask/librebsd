@@ -1,8 +1,8 @@
-//! 大纲邮件素材审计·后验门禁（每批收尾必跑；替代 oaa_verify.py）。
+//! 大纲邮件素材审计·后验门禁（每批收尾必跑；替代 `oaa_verify.py`）。
 //!
 //! G1 宿主内每条锚点都有 processed 判定（合并集：基线 ∪ 四组分片台账）；
 //! G2 锚点总数守恒；G3 块体机检（5 行结构、摘要汉字 30—80、总字符 ≤200、禁字符、纪律串）；
-//! G4 等级一致性（块头证据等级 == 主库 claim.evidence_level，经 fetch 档案）；
+//! G4 等级一致性（块头证据等级 == 主库 `claim.evidence_level，经` fetch 档案）；
 //! G5 数据库行数守恒（经 duckdb CLI 只读计数）；G6 编码（UTF-8 无 BOM、LF）。
 //! `--selftest` 在系统临时目录跑 G1–G6 夹具自测，不读生产库。
 
@@ -202,7 +202,7 @@ fn md_files_recursive(dir: &Path) -> Vec<PathBuf> {
     let mut stack = vec![dir.to_path_buf()];
     while let Some(d) = stack.pop() {
         if let Ok(rd) = fs::read_dir(&d) {
-            for e in rd.filter_map(|e| e.ok()) {
+            for e in rd.filter_map(std::result::Result::ok) {
                 let p = e.path();
                 if p.is_dir() {
                     stack.push(p);
@@ -217,18 +217,16 @@ fn md_files_recursive(dir: &Path) -> Vec<PathBuf> {
 
 fn glob_fetch(work: &Path) -> Vec<PathBuf> {
     let mut v: Vec<PathBuf> = fs::read_dir(work)
-        .map(|rd| {
-            rd.filter_map(|e| e.ok())
+        .map_or_default(|rd| {
+            rd.filter_map(std::result::Result::ok)
                 .map(|e| e.path())
                 .filter(|p| {
                     p.file_name()
                         .and_then(|n| n.to_str())
-                        .map(|n| n.ends_with(".fetch.jsonl"))
-                        .unwrap_or(false)
+                        .is_some_and(|n| n.ends_with(".fetch.jsonl"))
                 })
                 .collect()
-        })
-        .unwrap_or_default();
+        });
     v.sort();
     v
 }
@@ -357,7 +355,7 @@ fn main_flow(root: &Path, o: &Opts) -> i32 {
                 None => !ln.trim_start().starts_with("<!--"),
             };
             if inline {
-                let start = rm.find(ln).map(|m| m.start()).unwrap_or(0);
+                let start = rm.find(ln).map_or(0, |m| m.start());
                 let narr = &ln[..start];
                 if rx(r"[「」『』＊]").is_match(narr) || narr.contains('"') || is_bad_star(narr)
                 {
@@ -411,10 +409,12 @@ fn main_flow(root: &Path, o: &Opts) -> i32 {
         let sql = "SELECT (SELECT count(*) FROM claim) AS c1, (SELECT count(*) FROM claim_evidence) AS c2, (SELECT count(*) FROM evidence) AS c3";
         match crate::duck::query_rows(&ps.main_db, sql) {
             Ok(rows) => {
-                let c1 = rows.first().map(|r| row_col(r, "c1")).unwrap_or(0);
-                let c2 = rows.first().map(|r| row_col(r, "c2")).unwrap_or(0);
-                let c3 = rows.first().map(|r| row_col(r, "c3")).unwrap_or(0);
-                if (c1, c2, c3) != (dc, o.db_ce.unwrap_or(0), o.db_ev.unwrap_or(0)) {
+                let c1 = rows.first().map_or(0, |r| row_col(r, "c1"));
+                let c2 = rows.first().map_or(0, |r| row_col(r, "c2"));
+                let c3 = rows.first().map_or(0, |r| row_col(r, "c3"));
+                if (c1, c2, c3) == (dc, o.db_ce.unwrap_or(0), o.db_ev.unwrap_or(0)) {
+                    say!("G5 DB 行数守恒: claim={c1} ce={c2} ev={c3}");
+                } else {
                     fails.push(format!(
                         "G5 DB 行数漂移: 基线 ({}, {}, {}) → ({}, {}, {})",
                         dc,
@@ -424,8 +424,6 @@ fn main_flow(root: &Path, o: &Opts) -> i32 {
                         c2,
                         c3
                     ));
-                } else {
-                    say!("G5 DB 行数守恒: claim={c1} ce={c2} ev={c3}");
                 }
             }
             Err(e) => fails.push(format!("G5 DB 读取失败: {e}")),
@@ -465,7 +463,7 @@ fn main_flow(root: &Path, o: &Opts) -> i32 {
 
 /// 取 JSON 行的指定列（数值）。
 fn row_col(r: &Value, key: &str) -> i64 {
-    r.get(key).map(|v| v_i64(Some(v))).unwrap_or(0)
+    r.get(key).map_or(0, |v| v_i64(Some(v)))
 }
 
 fn v_i64(v: Option<&Value>) -> i64 {
@@ -792,13 +790,11 @@ fn cmd_selftest() -> i32 {
             .collect();
         let ok = code == want
             && marks.iter().all(|mk| out.contains(mk))
-            && check.map(|f| f(&out)).unwrap_or(true);
+            && check.is_none_or(|f| f(&out));
         if !ok {
             bad += 1;
         }
-        let detail = if !hit.is_empty() {
-            hit.iter().take(2).cloned().collect::<Vec<_>>().join("；")
-        } else {
+        let detail = if hit.is_empty() {
             let joined: String = out
                 .lines()
                 .filter(|l| {
@@ -807,6 +803,8 @@ fn cmd_selftest() -> i32 {
                 .collect::<Vec<_>>()
                 .join("；");
             joined.chars().take(120).collect()
+        } else {
+            hit.iter().take(2).cloned().collect::<Vec<_>>().join("；")
         };
         say!(
             "[{}] {}：退出码 {}（期望 {}）｜ {}",
@@ -830,7 +828,7 @@ fn cmd_selftest() -> i32 {
         n_cases
     );
     let _ = n_cases;
-    if bad == 0 { 0 } else { 1 }
+    i32::from(bad != 0)
 }
 
 pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {

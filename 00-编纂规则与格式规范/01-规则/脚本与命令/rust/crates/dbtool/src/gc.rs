@@ -205,7 +205,7 @@ where
         .follow_links(false)
         .into_iter()
         .filter_entry(|e| !stop(e.path()));
-    for e in iter.filter_map(|e| e.ok()) {
+    for e in iter.filter_map(std::result::Result::ok) {
         if e.path() == start {
             continue;
         }
@@ -261,7 +261,7 @@ fn remove_one(path: &Path) -> Outcome {
 
 fn is_busy(e: &std::io::Error) -> bool {
     matches!(e.kind(), std::io::ErrorKind::PermissionDenied)
-        || matches!(e.raw_os_error(), Some(5) | Some(32))
+        || matches!(e.raw_os_error(), Some(5 | 32))
 }
 
 fn describe_error(e: &std::io::Error) -> String {
@@ -336,15 +336,14 @@ fn is_pruned(p: &Path) -> bool {
 
 fn is_dir_no_follow(p: &Path) -> bool {
     fs::symlink_metadata(p)
-        .map(|m| m.file_type().is_dir())
-        .unwrap_or(false)
+        .is_ok_and(|m| m.file_type().is_dir())
 }
 
 fn size_of(p: &Path, is_dir: bool) -> u64 {
     if is_dir {
         dir_size(p)
     } else {
-        fs::symlink_metadata(p).map(|m| m.len()).unwrap_or(0)
+        fs::symlink_metadata(p).map_or(0, |m| m.len())
     }
 }
 
@@ -352,7 +351,7 @@ fn dir_size(p: &Path) -> u64 {
     WalkDir::new(p)
         .follow_links(false)
         .into_iter()
-        .filter_map(|e| e.ok())
+        .filter_map(std::result::Result::ok)
         .filter(|e| e.file_type().is_file())
         .filter_map(|e| e.metadata().ok())
         .map(|m| m.len())

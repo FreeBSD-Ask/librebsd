@@ -1,6 +1,7 @@
 use crate::model::{ColumnMeta, Finding, OrphanRow, TableMeta};
 
 /// 孤儿门禁：逻辑外键孤儿 0。逻辑外键由 dbtool 以 `<表>_id -> <表>.id` 启发式枚举。
+#[must_use]
 pub fn audit_orphans(
     db: &str,
     _tables: &[TableMeta],

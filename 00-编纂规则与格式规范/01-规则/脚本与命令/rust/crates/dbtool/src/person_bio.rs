@@ -1,10 +1,10 @@
 //! 第十五件门禁：人物库语义完整性（原 `audit_person_bio_integrity.py`，2026-12-02 Rust 化）。
 //!
 //! 对象：`10-交叉索引/cross_indexes.duckdb` 的 `person_bio_research` 表（全表）。
-//! 判据（行级，违例即 FAIL 并列 person_id）：
+//! 判据（行级，违例即 FAIL 并列 `person_id`）：
 //!   P1 sources     非空且为合法 JSON 数组（每行须载明一手／二手来源）
-//!   P2 doubt_flags 非空且为合法 JSON 数组（显式 `[]` 亦算非空——须声明「无」）
-//!   P3 check_date  非空（最近核查日期）
+//!   P2 `doubt_flags` 非空且为合法 JSON 数组（显式 `[]` 亦算非空——须声明「无」）
+//!   P3 `check_date`  非空（最近核查日期）
 //!   P4 priority    非空且 ∈ {P0,P1,P2,P3}
 //!
 //! 存量豁免（显式登记，非免检）：`scope_tag='outline-legacy'` 或无 `research_round`
@@ -71,8 +71,7 @@ fn check_row(r: &Row) -> Vec<String> {
 
     if r.check_date
         .as_deref()
-        .map(str::trim)
-        .unwrap_or("")
+        .map_or("", str::trim)
         .is_empty()
     {
         probs.push("P3 check_date 空".to_string());

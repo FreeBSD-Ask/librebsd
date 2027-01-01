@@ -1,4 +1,4 @@
-//! `dbtool audit-task-lifecycle` —— 第三十二件门禁：任务强制审计、复核与轮替（替代 audit_task_lifecycle.py）。
+//! `dbtool audit-task-lifecycle` —— 第三十二件门禁：任务强制审计、复核与轮替（替代 `audit_task_lifecycle.py`）。
 //!
 //! 对象：任务审计台账／任务复核台账／理论缺口登记三表，`.trae/specs/` 扫描面，13 号轮替槽。
 //! 判据 L1—L12：台账表头、准入行、收口行、字段与起算日、枚举、ID 唯一、复核轮次与角色、复核引用、
@@ -157,8 +157,7 @@ fn flow_layer_text(p: &Paths) -> String {
             .filter(|f| {
                 f.file_name()
                     .and_then(|n| n.to_str())
-                    .map(|n| n.ends_with(".md"))
-                    .unwrap_or(false)
+                    .is_some_and(|n| n.ends_with(".md"))
             })
             .collect();
         fs.sort();
@@ -336,7 +335,7 @@ fn tasks_state(path: &Path) -> Option<(usize, usize)> {
     let re = Regex::new(r"(?m)^\s*-\s*\[(x|X| )\]").unwrap();
     let boxes: Vec<String> = re
         .captures_iter(&text)
-        .map(|c| c.get(1).map(|m| m.as_str().to_string()).unwrap_or_default())
+        .map(|c| c.get(1).map_or_default(|m| m.as_str().to_string()))
         .collect();
     if boxes.is_empty() {
         return None;
@@ -461,20 +460,20 @@ fn run_checks(root: &Path) -> Vec<Check> {
         };
         skip_note = format!("；未启动 {} 个计入 SKIP：{}{}", skipped.len(), shown, trunc);
     }
-    let head = if !missing_intake.is_empty() {
-        format!("缺准入行：{}", missing_intake.join("、"))
-    } else {
+    let head = if missing_intake.is_empty() {
         format!(
             "扫描 {} 个生效后 spec，已启动 {} 个均有准入行",
             specs.len(),
             started.len()
         )
+    } else {
+        format!("缺准入行：{}", missing_intake.join("、"))
     };
     rows.push(Check {
         rid: "L2",
         name: "生效后新任务有准入行",
         ok: missing_intake.is_empty(),
-        detail: format!("{}{}", head, skip_note),
+        detail: format!("{head}{skip_note}"),
     });
 
     // L3 已收口任务有收口行
@@ -489,18 +488,15 @@ fn run_checks(root: &Path) -> Vec<Check> {
             continue;
         }
         let row = audit.iter().find(|r| r.get("任务 ID").trim() == slug);
-        let row = match row {
-            Some(r) => r,
-            None => {
-                close_bad.push(format!("{} 无审计行", slug));
-                continue;
-            }
+        let row = if let Some(r) = row { r } else {
+            close_bad.push(format!("{slug} 无审计行"));
+            continue;
         };
         if row.get("收口结论").trim() != "PASS" {
             close_bad.push(format!("{} 收口结论={}", slug, row.get("收口结论")));
         } else if is_placeholder(&row.get("收口证据")) || is_placeholder(&row.get("changelog"))
         {
-            close_bad.push(format!("{} 缺收口证据或 changelog", slug));
+            close_bad.push(format!("{slug} 缺收口证据或 changelog"));
         }
     }
     rows.push(Check {
@@ -549,35 +545,34 @@ fn run_checks(root: &Path) -> Vec<Check> {
             continue;
         }
         match parse_date(&r.get("起算日")) {
-            None => field_bad.push(format!("{} 起算日不可解析", tid)),
+            None => field_bad.push(format!("{tid} 起算日不可解析")),
             Some(d) => {
                 if d < effective() {
-                    field_bad.push(format!("{} 起算日 {} 早于生效日", tid, d));
+                    field_bad.push(format!("{tid} 起算日 {d} 早于生效日"));
                 }
             }
         }
         match r.get("复核轮次").parse::<i32>() {
             Ok(n) => {
                 if n <= 0 {
-                    field_bad.push(format!("{} 复核轮次非正", tid));
+                    field_bad.push(format!("{tid} 复核轮次非正"));
                 }
             }
-            Err(_) => field_bad.push(format!("{} 复核轮次非整数", tid)),
+            Err(_) => field_bad.push(format!("{tid} 复核轮次非整数")),
         }
         if ["PASS", "不适用"].contains(&r.get("收口结论").trim()) {
             let ev = r.get("收口证据");
             if is_placeholder(&ev) || is_placeholder(&r.get("changelog")) {
-                field_bad.push(format!("{} 收口 PASS 但缺收口证据或 changelog", tid));
+                field_bad.push(format!("{tid} 收口 PASS 但缺收口证据或 changelog"));
             } else {
                 for token in ["已知限制=", "轮替=", "归档="] {
                     if !ev.contains(token) {
-                        field_bad.push(format!("{} 收口证据缺 {}", tid, token));
+                        field_bad.push(format!("{tid} 收口证据缺 {token}"));
                     }
                 }
                 if !["git=", "备份=", "prebak="].iter().any(|t| ev.contains(t)) {
                     field_bad.push(format!(
-                        "{} 收口证据缺 git=／备份=（历史 prebak= 仍认）",
-                        tid
+                        "{tid} 收口证据缺 git=／备份=（历史 prebak= 仍认）"
                     ));
                 }
             }
@@ -672,7 +667,7 @@ fn run_checks(root: &Path) -> Vec<Check> {
         let mut gated: Vec<String> = Vec::new();
         if let Some(d) = declared {
             if d < need {
-                role_bad.push(format!("{} 声明 {} 轮、{} 至少 {} 轮", tid, d, risk, need));
+                role_bad.push(format!("{tid} 声明 {d} 轮、{risk} 至少 {need} 轮"));
             }
             if (rs.len() as i32) < d {
                 gated.push(format!("{} 声明 {} 轮、实有 {} 轮", tid, d, rs.len()));
@@ -688,27 +683,27 @@ fn run_checks(root: &Path) -> Vec<Check> {
             ));
         }
         if rs.iter().any(|x| x.get("角色") == "作者") {
-            role_bad.push(format!("{} 存在作者自批", tid));
+            role_bad.push(format!("{tid} 存在作者自批"));
         }
         if risk == "高风险" && !rs.iter().any(|x| x.get("角色") == "ykla") {
-            gated.push(format!("{} 高风险缺 ykla 签收", tid));
+            gated.push(format!("{tid} 高风险缺 ykla 签收"));
         }
         let mut nums: Vec<i32> = Vec::new();
         for x in &rs {
             match x.get("轮次").parse::<i32>() {
                 Ok(n) => nums.push(n),
-                Err(_) => role_bad.push(format!("{} 轮次非整数", tid)),
+                Err(_) => role_bad.push(format!("{tid} 轮次非整数")),
             }
         }
         let nset: BTreeSet<i32> = nums.iter().copied().collect();
         if nset.len() != nums.len() {
-            role_bad.push(format!("{} 轮次编号重复 {:?}", tid, nums));
+            role_bad.push(format!("{tid} 轮次编号重复 {nums:?}"));
         } else if !nums.is_empty() {
             let mut sorted = nums.clone();
-            sorted.sort();
+            sorted.sort_unstable();
             let expected: Vec<i32> = (1..=(nums.len() as i32)).collect();
             if sorted != expected {
-                gated.push(format!("{} 轮次不连续 {:?}", tid, nums));
+                gated.push(format!("{tid} 轮次不连续 {nums:?}"));
             }
         }
         if settled {
@@ -746,7 +741,7 @@ fn run_checks(root: &Path) -> Vec<Check> {
         let tid = r.get("任务 ID");
         let latest = r.get("最新复核 ID").trim().to_string();
         if !is_placeholder(&latest) && !review_ids.contains(&latest) {
-            ref_bad.push(format!("{} 最新复核 ID 悬空：{}", tid, latest));
+            ref_bad.push(format!("{tid} 最新复核 ID 悬空：{latest}"));
         }
     }
     for r in &review {
@@ -775,8 +770,8 @@ fn run_checks(root: &Path) -> Vec<Check> {
     });
 
     // L9 轮替阈值与指针
-    let audit_bytes = std::fs::metadata(&p.audit).map(|m| m.len()).unwrap_or(0);
-    let review_bytes = std::fs::metadata(&p.review).map(|m| m.len()).unwrap_or(0);
+    let audit_bytes = std::fs::metadata(&p.audit).map_or(0, |m| m.len());
+    let review_bytes = std::fs::metadata(&p.review).map_or(0, |m| m.len());
     let (_rot_header, rot_rows, _rot_err) =
         parse_table(&p.audit, &["轮替日期", "归档指针", "源行哈希"], None);
     let rotation: Vec<TblRow> = rot_rows
@@ -795,7 +790,7 @@ fn run_checks(root: &Path) -> Vec<Check> {
                 if is_placeholder(&ptr) {
                     rot_bad.push("轮替行缺归档指针".to_string());
                 } else if !root.join(&ptr).exists() {
-                    rot_bad.push(format!("归档指针不存在：{}", ptr));
+                    rot_bad.push(format!("归档指针不存在：{ptr}"));
                 }
             }
         }
@@ -864,7 +859,7 @@ fn run_checks(root: &Path) -> Vec<Check> {
             };
             let (_h, arows, err) = parse_table(&fpath, &["任务 ID"], Some(&AUDIT_COLS));
             if let Some(e) = err {
-                rot_bad2.push(format!("{} 无法解析：{}", ptr, e));
+                rot_bad2.push(format!("{ptr} 无法解析：{e}"));
                 continue;
             }
             for a in &arows {
@@ -874,14 +869,14 @@ fn run_checks(root: &Path) -> Vec<Check> {
                 }
                 archived_ids.insert(tid.clone());
                 if !["PASS", "不适用"].contains(&a.get("收口结论").as_str()) {
-                    rot_bad2.push(format!("{} 收录未收口任务 {}", ptr, tid));
+                    rot_bad2.push(format!("{ptr} 收录未收口任务 {tid}"));
                 }
                 let expected = r.get("源行哈希").trim().to_string();
                 let raw = a.raw.clone();
                 if is_placeholder(&expected) {
-                    rot_bad2.push(format!("{} 轮替行缺源行哈希", ptr));
+                    rot_bad2.push(format!("{ptr} 轮替行缺源行哈希"));
                 } else if sha256_hex16(&raw) != expected {
-                    rot_bad2.push(format!("{} 归档行哈希不符：{}", ptr, tid));
+                    rot_bad2.push(format!("{ptr} 归档行哈希不符：{tid}"));
                 }
             }
         }
@@ -918,7 +913,7 @@ fn run_checks(root: &Path) -> Vec<Check> {
     ];
     let flow_text = flow_layer_text(&p);
     let mut wire_bad: Vec<String> = Vec::new();
-    for (name, path, needle) in checks.iter() {
+    for (name, path, needle) in &checks {
         let hay = if *path == &p.flow {
             &flow_text
         } else {
@@ -953,7 +948,7 @@ fn run_checks(root: &Path) -> Vec<Check> {
         let tid = r.get("任务 ID");
         let theory = r.get("理论适用性").trim().to_string();
         if is_placeholder(&theory) {
-            tg_bad.push(format!("{} 理论适用性为空", tid));
+            tg_bad.push(format!("{tid} 理论适用性为空"));
             continue;
         }
         let refs: Vec<String> = tg_re
@@ -961,11 +956,11 @@ fn run_checks(root: &Path) -> Vec<Check> {
             .map(|m| m.as_str().to_string())
             .collect();
         if refs.is_empty() && theory != "适用" {
-            tg_bad.push(format!("{} 理论适用性既非“适用”也无 TG 编号", tid));
+            tg_bad.push(format!("{tid} 理论适用性既非“适用”也无 TG 编号"));
         }
         for r2 in &refs {
             if !tg_ids.contains_key(r2) {
-                tg_bad.push(format!("{} 引用悬空 {}", tid, r2));
+                tg_bad.push(format!("{tid} 引用悬空 {r2}"));
             } else if !TG_STATUS.contains(&tg_ids[r2].get("采纳状态").as_str()) {
                 tg_bad.push(format!(
                     "{} 的 {} 采纳状态非法：{}",
@@ -997,13 +992,13 @@ fn sha256_hex16(s: &str) -> String {
     digest
         .iter()
         .take(8)
-        .map(|b| format!("{:02x}", b))
+        .map(|b| format!("{b:02x}"))
         .collect()
 }
 
 fn report(rows: &[Check], title: &str) -> i32 {
     let fails = rows.iter().filter(|r| !r.ok).count();
-    println!("== {} ==", title);
+    println!("== {title} ==");
     for r in rows {
         println!(
             "{} {:<28} {}",
@@ -1016,7 +1011,7 @@ fn report(rows: &[Check], title: &str) -> i32 {
         }
     }
     println!("-- 合计：{} 项，FAIL {} --", rows.len(), fails);
-    if fails == 0 { 0 } else { 1 }
+    i32::from(fails != 0)
 }
 
 fn write(path: &Path, text: &str) {
@@ -1075,10 +1070,10 @@ fn fixture(root: &Path, a: &FixtureArgs) {
     write(&p.rule, "任务强制审计、复核与轮替\n");
     write(&p.flow, "任务准入审计\n任务收口审计\n独立复核\n");
     write(&p.rotation_rule, "任务审计与复核台账轮替\n");
-    write(&p.rule_readme, &format!("{}\n", SCRIPT_REF));
-    write(&p.cmd_readme, &format!("{}\n", SCRIPT_REF));
-    write(&p.agents, &format!("{}\n", SCRIPT_REF));
-    write(&p.registry, &format!("{}\n", SCRIPT_REF));
+    write(&p.rule_readme, &format!("{SCRIPT_REF}\n"));
+    write(&p.cmd_readme, &format!("{SCRIPT_REF}\n"));
+    write(&p.agents, &format!("{SCRIPT_REF}\n"));
+    write(&p.registry, &format!("{SCRIPT_REF}\n"));
     write(&p.archive_index, "# 13\n");
 
     let tid = "fixture-task-20261022";
@@ -1092,11 +1087,11 @@ fn fixture(root: &Path, a: &FixtureArgs) {
         "—"
     };
     let changelog = if a.close { "id=1" } else { "—" };
-    let name = if !a.field { "" } else { "夹具任务" };
-    let type_v = if !a.enum_ {
-        "杂项"
-    } else {
+    let name = if a.field { "夹具任务" } else { "" };
+    let type_v = if a.enum_ {
         "需求／范围"
+    } else {
+        "杂项"
     };
 
     let mut audit_rows: Vec<String> = Vec::new();
@@ -1108,8 +1103,7 @@ fn fixture(root: &Path, a: &FixtureArgs) {
     }
     if a.duplicate {
         audit_rows.push(format!(
-            "| {} | 重复 | 需求／范围 | 普通 | 复核子代理 | 2026-10-22 | PASS | spec.md | 2 | RV-2 | 适用 | 未收口 | — | — | 2027-01-22 |",
-            tid
+            "| {tid} | 重复 | 需求／范围 | 普通 | 复核子代理 | 2026-10-22 | PASS | spec.md | 2 | RV-2 | 适用 | 未收口 | — | — | 2027-01-22 |"
         ));
     }
     let header = format!(
@@ -1126,7 +1120,7 @@ fn fixture(root: &Path, a: &FixtureArgs) {
             if body.is_empty() {
                 String::new()
             } else {
-                format!("{}\n", body)
+                format!("{body}\n")
             }
         ),
     );
@@ -1137,11 +1131,10 @@ fn fixture(root: &Path, a: &FixtureArgs) {
         let rid = if i == 1 {
             "RV-1".to_string()
         } else {
-            format!("RV-{}", i)
+            format!("RV-{i}")
         };
         review_rows.push(format!(
-            "| {} | {} | {} | {} | 2026-10-22 | v{} | 判据 | PASS | 无 | 无 | 证据 |",
-            rid, tid, i, role, i
+            "| {rid} | {tid} | {i} | {role} | 2026-10-22 | v{i} | 判据 | PASS | 无 | 无 | 证据 |"
         ));
     }
     if a.dangling_review {
@@ -1171,8 +1164,7 @@ fn fixture(root: &Path, a: &FixtureArgs) {
     write(
         &p.tg,
         &format!(
-            "# TG\n\n{}| TG-001 | G0–G5 | 缺口 | 证据 | 建议 | 规则 | P0 | 采纳 | 失效 | 2027-01-22 |\n",
-            theader
+            "# TG\n\n{theader}| TG-001 | G0–G5 | 缺口 | 证据 | 建议 | 规则 | P0 | 采纳 | 失效 | 2027-01-22 |\n"
         ),
     );
 
@@ -1196,8 +1188,7 @@ fn fixture(root: &Path, a: &FixtureArgs) {
         write(&arch_dir.join("index.md"), "# archive\n");
         let close_v2 = if a.rotation_open { "未收口" } else { "PASS" };
         let arch_row = format!(
-            "| {} | 归档 | 需求／范围 | 高风险 | 主代理 | 2026-10-22 | PASS | spec | 3 | RV-1 | 适用 | {} | git=fixture；已知限制=无；轮替=未触发；归档=fixture | id=1 | 2027-01-22 |",
-            tid, close_v2
+            "| {tid} | 归档 | 需求／范围 | 高风险 | 主代理 | 2026-10-22 | PASS | spec | 3 | RV-1 | 适用 | {close_v2} | git=fixture；已知限制=无；轮替=未触发；归档=fixture | id=1 | 2027-01-22 |"
         );
         let row_hash = if a.bad_hash {
             "0000000000000000".to_string()
@@ -1206,15 +1197,14 @@ fn fixture(root: &Path, a: &FixtureArgs) {
         };
         write(
             &arch_dir.join("任务审计台账.md"),
-            &format!("# 归档\n\n{}{}\n", header, arch_row),
+            &format!("# 归档\n\n{header}{arch_row}\n"),
         );
         let _ = std::fs::write(
             &p.audit,
             read(&p.audit).replace(
                 "| — | — | — | — | — | — |",
                 &format!(
-                    "| 2026-10-22 | 2026-Q4 | 1 | 01-项目管理/01-编纂规划与报告归档/长线任务归档总登记表/13-任务审计与复核轮替/2026-Q4 | {} | id=2 |",
-                    row_hash
+                    "| 2026-10-22 | 2026-Q4 | 1 | 01-项目管理/01-编纂规划与报告归档/长线任务归档总登记表/13-任务审计与复核轮替/2026-Q4 | {row_hash} | id=2 |"
                 ),
             ),
         );
@@ -1232,8 +1222,7 @@ fn failed_codes(root: &Path) -> BTreeSet<&'static str> {
 fn selftest() -> i32 {
     let nanos = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
-        .map(|d| d.as_nanos())
-        .unwrap_or(0);
+        .map_or(0, |d| d.as_nanos());
     let tmp = std::env::temp_dir().join(format!("atl_selftest_{}_{}", std::process::id(), nanos));
     let _ = std::fs::create_dir_all(&tmp);
     let root = tmp.as_path();
@@ -1410,7 +1399,7 @@ fn selftest() -> i32 {
                     format!(
                         "（{} 未判 FAIL；同夹具另有 {}，非本判据口径）",
                         code,
-                        fails.iter().cloned().collect::<Vec<_>>().join("、")
+                        fails.iter().copied().collect::<Vec<_>>().join("、")
                     )
                 } else {
                     String::new()
@@ -1425,7 +1414,7 @@ fn selftest() -> i32 {
             format!(
                 "（期望 {}，实际 {:?}）",
                 expect.unwrap_or("无 FAIL"),
-                fails.iter().cloned().collect::<Vec<_>>()
+                fails.iter().copied().collect::<Vec<_>>()
             )
         };
         println!(
@@ -1439,10 +1428,10 @@ fn selftest() -> i32 {
     let _ = std::fs::remove_dir_all(root);
     println!(
         "-- 自检：{}/{} --",
-        cases.len() - if ok_all { 0 } else { 1 },
+        cases.len() - usize::from(!ok_all),
         cases.len()
     );
-    if ok_all { 0 } else { 1 }
+    i32::from(!ok_all)
 }
 
 pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {

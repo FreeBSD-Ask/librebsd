@@ -209,8 +209,7 @@ fn parse_outline(text: &str) -> Vec<VolNode> {
                 Some(c) => (
                     cn_to_num(&c[1]),
                     c.get(2)
-                        .map(|m| m.as_str())
-                        .unwrap_or("")
+                        .map_or("", |m| m.as_str())
                         .trim()
                         .to_string(),
                 ),
@@ -232,13 +231,12 @@ fn parse_outline(text: &str) -> Vec<VolNode> {
                 Some(c) => (
                     c[1].parse::<u32>().unwrap_or(0),
                     c.get(2)
-                        .map(|m| m.as_str())
-                        .unwrap_or("")
+                        .map_or("", |m| m.as_str())
                         .trim()
                         .to_string(),
                 ),
                 None => (
-                    vol.as_ref().map(|v| v.chs.len() as u32 + 1).unwrap_or(1),
+                    vol.as_ref().map_or(1, |v| v.chs.len() as u32 + 1),
                     body.to_string(),
                 ),
             };
@@ -252,7 +250,7 @@ fn parse_outline(text: &str) -> Vec<VolNode> {
         if let Some(c) = RE_SEC.captures(line) {
             flush_sec(&mut sec, &mut ch);
             mode = Mode::None;
-            let rest = c.get(2).map(|m| m.as_str()).unwrap_or("").trim();
+            let rest = c.get(2).map_or("", |m| m.as_str()).trim();
             let mut it = rest.splitn(2, "@@");
             let title = it.next().unwrap_or("").trim().to_string();
             let tail = it.next().unwrap_or("");
@@ -270,7 +268,7 @@ fn parse_outline(text: &str) -> Vec<VolNode> {
         }
         if let Some(c) = RE_SUB.captures(line) {
             mode = Mode::None;
-            let rest = c.get(2).map(|m| m.as_str()).unwrap_or("").trim();
+            let rest = c.get(2).map_or("", |m| m.as_str()).trim();
             let mut it = rest.splitn(2, "@@");
             let title = it.next().unwrap_or("").trim().to_string();
             let tail = it.next().unwrap_or("");
@@ -407,8 +405,7 @@ fn parse_frontmatter(text: &str) -> (HashMap<String, String>, String) {
     let mut fm: HashMap<String, String> = HashMap::new();
     let first = lines
         .first()
-        .map(|l| l.trim_start_matches('\u{feff}').trim())
-        .unwrap_or("");
+        .map_or("", |l| l.trim_start_matches('\u{feff}').trim());
     if first != "---" {
         return (fm, text.to_string());
     }
@@ -425,7 +422,7 @@ fn parse_frontmatter(text: &str) -> (HashMap<String, String>, String) {
             i += 1;
             while i < lines.len() && (lines[i].starts_with("  ") || lines[i].trim().is_empty()) {
                 if lines[i].trim().is_empty() {
-                    if !buf.is_empty() && buf.last().map(|s| !s.is_empty()).unwrap_or(false) {
+                    if !buf.is_empty() && buf.last().is_some_and(|s| !s.is_empty()) {
                         buf.push(String::new());
                     }
                 } else {
@@ -716,7 +713,7 @@ fn validate_zola_link_checker(value: &serde_json::Value, errors: &mut Vec<String
                 ZOLA_LINK_CHECKER_LEVELS,
             ),
             "skip_prefixes" | "skip_anchor_prefixes" | "ignored_files" => {
-                zola_string_array(errors, &format!("zola.link_checker.{key}"), item)
+                zola_string_array(errors, &format!("zola.link_checker.{key}"), item);
             }
             other => zola_error(errors, format!("不支持的 [zola.link_checker] 键：{other}")),
         }
@@ -764,7 +761,7 @@ fn validate_zola_highlighting(value: &serde_json::Value, errors: &mut Vec<String
     for (key, item) in table {
         match key.as_str() {
             "error_on_missing_language" | "add_color_scheme" => {
-                zola_bool(errors, &format!("zola.markdown.highlighting.{key}"), item)
+                zola_bool(errors, &format!("zola.markdown.highlighting.{key}"), item);
             }
             "style" => zola_enum(
                 errors,
@@ -791,7 +788,7 @@ fn validate_zola_highlighting(value: &serde_json::Value, errors: &mut Vec<String
                 zola_string(errors, "zola.markdown.highlighting.dark_theme", item);
             }
             "extra_grammars" | "extra_themes" => {
-                zola_string_array(errors, &format!("zola.markdown.highlighting.{key}"), item)
+                zola_string_array(errors, &format!("zola.markdown.highlighting.{key}"), item);
             }
             other => zola_error(
                 errors,
@@ -893,11 +890,9 @@ fn toml_inline(value: &serde_json::Value, base_url: &str) -> String {
     match value {
         serde_json::Value::Null => "\"\"".to_string(),
         serde_json::Value::Bool(flag) => flag.to_string(),
-        serde_json::Value::Number(n) => n.as_i64().map(|i| i.to_string()).unwrap_or_else(|| {
-            n.as_f64()
-                .map(|f| format!("{f}"))
-                .unwrap_or_else(|| "0".to_string())
-        }),
+        serde_json::Value::Number(n) => n.as_i64().map_or_else(|| {
+            n.as_f64().map_or_else(|| "0".to_string(), |f| format!("{f}"))
+        }, |i| i.to_string()),
         serde_json::Value::String(text) => jkey(&replace_all_text(text, "{base_url}", base_url)),
         serde_json::Value::Array(items) => {
             let parts: Vec<String> = items
@@ -952,15 +947,13 @@ fn emit_cfg_table(
     let mut seen: Vec<String> = Vec::new();
     for (key, fallback) in defaults {
         seen.push((*key).to_string());
-        let value = cfg_object_value(overrides, key)
-            .map(|item| toml_inline(&item, base_url))
-            .unwrap_or_else(|| (*fallback).to_string());
+        let value = cfg_object_value(overrides, key).map_or_else(|| (*fallback).to_string(), |item| toml_inline(&item, base_url));
         out.push_str(&format!("{key} = {value}\n"));
     }
     if let Some(value) = overrides
         && let Some(map) = value.as_object()
     {
-        for (key, item) in map.iter() {
+        for (key, item) in map {
             if seen.iter().any(|k| k.as_str() == key.as_str()) || item.is_object() {
                 continue;
             }
@@ -1090,9 +1083,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8> {
 
     // 站点配置：标题、主题选项（[extra] 通用透传与 [zola] 顶层覆盖）、站内文案模板
     // 与站点资源文件名全部来自 site.json；默认位于 05-卷册大纲/目录/zola/site.json。
-    let site_config_path = arg(args, "site-config")
-        .map(|path| PathBuf::from(&path))
-        .unwrap_or_else(|| catalog.join("zola").join("site.json"));
+    let site_config_path = arg(args, "site-config").map_or_else(|| catalog.join("zola").join("site.json"), |path| PathBuf::from(&path));
     let site_text = fs::read_to_string(&site_config_path)
         .with_context(|| format!("读站点配置失败：{}", site_config_path.display()))?;
     let site: serde_json::Value = match serde_json::from_str(&site_text) {
@@ -1110,21 +1101,21 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8> {
     let Some(title) = site_map
         .get("title")
         .and_then(serde_json::Value::as_str)
-        .map(|text| text.to_string())
+        .map(ToString::to_string)
     else {
         return fail("站点配置缺少字符串键 title");
     };
     let Some(description) = site_map
         .get("description")
         .and_then(serde_json::Value::as_str)
-        .map(|text| text.to_string())
+        .map(ToString::to_string)
     else {
         return fail("站点配置缺少字符串键 description");
     };
     let Some(default_language) = site_map
         .get("default_language")
         .and_then(serde_json::Value::as_str)
-        .map(|text| text.to_string())
+        .map(ToString::to_string)
     else {
         return fail("站点配置缺少字符串键 default_language");
     };
@@ -1135,8 +1126,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8> {
         content_map
             .and_then(|map| map.get(key))
             .and_then(serde_json::Value::as_str)
-            .map(|text| text.to_string())
-            .unwrap_or_default()
+            .map_or_default(ToString::to_string)
     };
     let volume_heading = content_text("volume_heading");
     let chapter_heading = content_text("chapter_heading");
@@ -1174,7 +1164,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8> {
         let Some(table) = value.as_object() else {
             return fail("站点配置 zola 必须是对象");
         };
-        for (key, item) in table.iter() {
+        for (key, item) in table {
             if matches!(
                 key.as_str(),
                 "compile_sass"
@@ -1350,9 +1340,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8> {
             .unwrap_or(fallback)
     };
     let zola_json_or = |key: &str, fallback: &str| -> String {
-        zola_value(&site, key)
-            .map(|value| toml_inline(&value, &base_url))
-            .unwrap_or_else(|| fallback.to_string())
+        zola_value(&site, key).map_or_else(|| fallback.to_string(), |value| toml_inline(&value, &base_url))
     };
     let mut zola_toml = String::new();
     zola_toml.push_str(&format!("base_url = {}\n", jkey(&base_url)));
@@ -1454,7 +1442,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8> {
         let Some(extra_map) = extra_value.as_object() else {
             return fail("站点配置 extra 必须是对象");
         };
-        for (key, item) in extra_map.iter() {
+        for (key, item) in extra_map {
             zola_toml.push_str(&format!(
                 "{} = {}\n",
                 toml_key(key),
@@ -1780,7 +1768,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8> {
                             escape_md_inline(&format!("{} {}", sub.num, plain_title(&sub.title)))
                         );
                     }
-                    let thesis = one_line(fm.get("thesis").map(|s| s.as_str()).unwrap_or(""), 180);
+                    let thesis = one_line(fm.get("thesis").map_or("", String::as_str), 180);
                     let edit_path = pathdiff(&repo_root, src_file);
                     let desc = if thesis.is_empty() {
                         format!("{} {}", sub.num, plain_title(&sub.title))
@@ -1811,8 +1799,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8> {
                     }
                     let date_line = page_date
                         .as_deref()
-                        .map(|date| format!("date = {date}\n"))
-                        .unwrap_or_default();
+                        .map_or_default(|date| format!("date = {date}\n"));
                     let page_text = format!(
                         "+++\ntitle = {}\ndescription = {}\n{date_line}weight = {page_weight}\n[extra]\n{}\n+++\n\n{text}\n",
                         jkey(&format!("{} {}", sub.num, plain_title(&sub.title))),

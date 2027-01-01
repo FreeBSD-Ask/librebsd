@@ -132,7 +132,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
     let fix = args.iter().any(|a| a == "--fix");
     let base: PathBuf = root.join("05-卷册大纲").join("目录");
 
-    let mut files: Vec<String> = FILES.iter().map(|s| s.to_string()).collect();
+    let mut files: Vec<String> = FILES.iter().map(ToString::to_string).collect();
 
     // 143 批 wave5：行为层源件清单化——src/js 清单项入守卫面。
     let mf = base.join("src").join("js").join("manifest.txt");
@@ -151,19 +151,23 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
     for rel in &files {
         let p = base.join(rel);
         if !p.exists() {
-            println!("  {:<28} 缺失", rel);
+            println!("  {rel:<28} 缺失");
             continue;
         }
-        let raw = match fs::read(&p) {
-            Ok(b) => b,
-            Err(_) => {
-                println!("  {:<28} 缺失", rel);
-                continue;
-            }
+        let raw = if let Ok(b) = fs::read(&p) { b } else {
+            println!("  {rel:<28} 缺失");
+            continue;
         };
         let s = String::from_utf8_lossy(&raw).into_owned();
         let (issues, notes) = scan_bytes(&raw);
-        if !issues.is_empty() {
+        if issues.is_empty() {
+            let suffix = if notes.is_empty() {
+                String::new()
+            } else {
+                format!("  ｜ 提示：{}", notes.join(" ｜ "))
+            };
+            println!("  ✅ {rel:<26} 通过{suffix}");
+        } else {
             bad_total += 1;
             println!("  🔴 {:<26} {}", rel, issues.join(" ｜ "));
             if fix && (s.contains('\u{300c}') || s.contains('\u{300d}')) {
@@ -173,13 +177,6 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
                 let _ = fs::write(&p, s2.as_bytes());
                 println!("       → 已归一：直角引号 -> 中文弯引号");
             }
-        } else {
-            let suffix = if notes.is_empty() {
-                String::new()
-            } else {
-                format!("  ｜ 提示：{}", notes.join(" ｜ "))
-            };
-            println!("  ✅ {:<26} 通过{}", rel, suffix);
         }
     }
     println!();

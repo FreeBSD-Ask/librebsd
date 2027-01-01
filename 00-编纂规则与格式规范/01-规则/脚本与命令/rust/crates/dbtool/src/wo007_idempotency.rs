@@ -1,7 +1,7 @@
 //! WO-007 幂等防护模块（Rust 移植，对应 `wo007_idempotency.py`）。
 //!
-//! 任何向大纲 md 写入自动增补块（DATA_VERIFY_BLOCK / MAIL_MINE / DB_POINTS /
-//! COL_SCAN / DEEP_ANALYSIS / PODCAST_REVIEW / ROW_MINE 等）的脚本，写入前必须调用
+//! 任何向大纲 md `写入自动增补块（DATA_VERIFY_BLOCK` / `MAIL_MINE` / `DB_POINTS` /
+//! `COL_SCAN` / `DEEP_ANALYSIS` / `PODCAST_REVIEW` / `ROW_MINE` 等）的脚本，写入前必须调用
 //! `has_block()` / `ensure_absent()` 检查，已存在同名块则跳过或更新，禁止重复追加。
 //! 另提供 `normalize_dbnames()`：写盘前把旧库名（*.db）统一为现行 *.duckdb（防再生）。
 //! 另提供 `normalize_terms()`：写盘前全书体例用词规范化（如“基础系统”→“基本系统”）。
@@ -41,7 +41,7 @@ pub const BLOCK_MARKS: [&str; 12] = [
 /// 库名归一目标。
 enum DbName {
     Fixed(&'static str),
-    /// bsd_commits.db：需调用方给 repo 才能映射，否则原样保留。
+    /// `bsd_commits.db：需调用方给` repo 才能映射，否则原样保留。
     RequiresRepoContext,
 }
 
@@ -77,18 +77,20 @@ fn db_map() -> Vec<(Regex, DbName)> {
 /// ⚠️ b027 事故教训：本函数只匹配 `<!-- 紧跟 mark` 的形态，对
 /// `<!-- ROW_MINE: db.messages.<pk> -->` 这类行内锚点恒返回 False；
 /// 此类请改用 `has_prefixed_block()` / `existing_pks()`。
+#[must_use]
 pub fn has_block(text: &str, mark: &str) -> bool {
     let pat = format!(r"<!--\s*/?\s*{}", regex::escape(mark));
     Regex::new(&pat).expect("has_block regex").is_match(text)
 }
 
-/// 行内前缀型锚点（mark 之后紧跟 ":" 冒号再接键值，如 ROW_MINE: db.table.pk）。
+/// 行内前缀型锚点（mark 之后紧跟 ":" 冒号再接键值，如 `ROW_MINE`: db.table.pk）。
 fn prefixed_anchor_re(mark: &str) -> Regex {
     let pat = format!(r"<!--\s*/?\s*{}\s*:\s*[\w.\-]+\s*-->", regex::escape(mark));
     Regex::new(&pat).expect("prefixed anchor regex")
 }
 
 /// 检测带冒号前缀的行内锚点块，如 `<!-- ROW_MINE: freebsd-hubs.messages.123 -->`。
+#[must_use]
 pub fn has_prefixed_block(text: &str, mark: &str) -> bool {
     prefixed_anchor_re(mark).is_match(text)
 }
@@ -97,6 +99,7 @@ pub fn has_prefixed_block(text: &str, mark: &str) -> bool {
 ///
 /// ⚠️ 非数字 pk 教训（TD-023）：尾部捕获为 `[\w.\-]+`，数字键行为不变，
 /// 非数字键（如 login-zazhi.articles.CL-1-128）不再漏判。
+#[must_use]
 pub fn existing_pks(text: &str, mark: &str, source_prefix: &str) -> Vec<String> {
     let pat = format!(
         r"<!--\s*/?\s*{}\s*:\s*{}([\w.\-]+)\s*-->",
@@ -105,11 +108,12 @@ pub fn existing_pks(text: &str, mark: &str, source_prefix: &str) -> Vec<String> 
     );
     let re = Regex::new(&pat).expect("existing_pks regex");
     re.captures_iter(text)
-        .map(|c| c.get(1).map(|m| m.as_str().to_string()).unwrap_or_default())
+        .map(|c| c.get(1).map_or_default(|m| m.as_str().to_string()))
         .collect()
 }
 
 /// 列出 text 中已存在的全部块标记。
+#[must_use]
 pub fn all_blocks(text: &str) -> Vec<&'static str> {
     BLOCK_MARKS
         .iter()
@@ -120,7 +124,8 @@ pub fn all_blocks(text: &str) -> Vec<&'static str> {
 
 /// 幂等写入：若 mark 块已存在，原样返回 text（跳过）；
 /// 不存在且给出 content 则追加 content；未给 content 仅返回原 text。
-/// 返回 (new_text, appended_bool)。
+/// 返回 (`new_text`, `appended_bool`)。
+#[must_use]
 pub fn ensure_absent<'a>(text: &'a str, mark: &str, content: Option<&'a str>) -> (String, bool) {
     if has_block(text, mark) {
         return (text.to_string(), false);
@@ -139,7 +144,8 @@ pub fn ensure_absent<'a>(text: &'a str, mark: &str, content: Option<&'a str>) ->
 }
 
 /// 写盘前库名规范化。旧 *.db → *.duckdb；
-/// bsd_commits.db 需调用方给 repo（如 "freebsd"）才能映射，否则原样保留并交人工。
+/// `bsd_commits.db` 需调用方给 repo（如 "freebsd"）才能映射，否则原样保留并交人工。
+#[must_use]
 pub fn normalize_dbnames(text: &str, repo: Option<&str>) -> String {
     let mut text = text.to_string();
     for (pat, new) in db_map() {
@@ -158,6 +164,7 @@ pub fn normalize_dbnames(text: &str, repo: Option<&str>) -> String {
 }
 
 /// 术语规范化：全书体例统一用词。禁旧词再生。
+#[must_use]
 pub fn normalize_terms(text: &str) -> String {
     // TERM_MAP 与 Python 同序。
     let term_map: [(&str, &str); 1] = [("基础系统", "基本系统")];
@@ -171,6 +178,7 @@ pub fn normalize_terms(text: &str) -> String {
 }
 
 /// 是否需要库名归一化（与 Python `normalize_needed` 逐字等价，含其冗余子句）。
+#[must_use]
 pub fn normalize_needed(text: &str) -> bool {
     let a = Regex::new(r"\b\w+\.db\b")
         .expect("normalize_needed a")
@@ -186,8 +194,9 @@ pub fn normalize_needed(text: &str) -> bool {
     (a && b) || c
 }
 
-/// 计算 write_guard 的归一结果（不落盘）：库名 + 术语 + 强制 LF。
-/// 返回 (new_text, applied_desc)。与 Python `write_guard` 中除落盘外的逻辑逐字等价。
+/// 计算 `write_guard` 的归一结果（不落盘）：库名 + 术语 + 强制 LF。
+/// 返回 (`new_text`, `applied_desc)。与` Python `write_guard` 中除落盘外的逻辑逐字等价。
+#[must_use]
 pub fn compute_write_guard(new_text: &str, repo: Option<&str>) -> (String, Vec<String>) {
     let mut applied: Vec<String> = Vec::new();
     let mut text = new_text.to_string();
@@ -207,8 +216,9 @@ pub fn compute_write_guard(new_text: &str, repo: Option<&str>) -> (String, Vec<S
     (text, applied)
 }
 
-/// 计算 write_text_lf 的归一结果（不落盘）：仅强制 LF。
-/// 返回 (new_text, applied_desc)。与 Python `write_text_lf` 中除落盘外的逻辑等价。
+/// 计算 `write_text_lf` 的归一结果（不落盘）：仅强制 LF。
+/// 返回 (`new_text`, `applied_desc)。与` Python `write_text_lf` 中除落盘外的逻辑等价。
+#[must_use]
 pub fn compute_write_text_lf(text: &str) -> (String, Vec<String>) {
     let mut applied: Vec<String> = Vec::new();
     let mut text = text.to_string();
@@ -223,7 +233,7 @@ pub fn compute_write_text_lf(text: &str) -> (String, Vec<String>) {
 ///
 /// TD-016 D3：旧实现直接覆写目标件，写入中途异常会留半制品；原子替换保证目标件
 /// 要么是旧全文、要么是新全文。本函数**不改动任何字节**：编码与 CRLF／库名／术语
-/// 归一由调用方（write_guard／write_text_lf）先做好，此处只负责把给定字节整体落盘。
+/// `归一由调用方（write_guard／write_text_lf）先做好，此处只负责把给定字节整体落盘`。
 /// 本轮 fixture 不调用本函数（不写盘）。
 pub(crate) fn atomic_write_bytes(path: &Path, data: &[u8]) -> std::io::Result<()> {
     use std::io::Write;
@@ -231,8 +241,7 @@ pub(crate) fn atomic_write_bytes(path: &Path, data: &[u8]) -> std::io::Result<()
     let dir = dir.unwrap_or_else(|| Path::new("."));
     let nanos = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
-        .map(|d| d.as_nanos())
-        .unwrap_or(0);
+        .map_or(0, |d| d.as_nanos());
     let tmp = dir.join(format!(".wo007_{}_{}.tmp", std::process::id(), nanos));
     {
         let mut f = std::fs::File::create(&tmp)?;
@@ -256,7 +265,8 @@ pub(crate) fn atomic_write_bytes(path: &Path, data: &[u8]) -> std::io::Result<()
 }
 
 /// LF 安全写盘（二进制写入，绕开换行翻译）。用于不需库名／术语归一的场合。
-/// 返回 (written_bool, applied_desc)。本轮 fixture 不自检路径调用（不写盘）。
+/// 返回 (`written_bool`, `applied_desc)。本轮` fixture 不自检路径调用（不写盘）。
+#[must_use]
 pub fn write_text_lf(path: &Path, text: &str) -> (bool, Vec<String>) {
     let (normalized, applied) = compute_write_text_lf(text);
     let _ = atomic_write_bytes(path, normalized.as_bytes());
@@ -264,7 +274,8 @@ pub fn write_text_lf(path: &Path, text: &str) -> (bool, Vec<String>) {
 }
 
 /// 写盘统一入口：normalize 库名 + 术语 + 强制 UTF-8 无 BOM + LF。
-/// 返回 (written_bool, guards_applied_desc)。本轮 fixture 不自检路径调用（不写盘）。
+/// 返回 (`written_bool`, `guards_applied_desc)。本轮` fixture 不自检路径调用（不写盘）。
+#[must_use]
 pub fn write_guard(path: &Path, new_text: &str, repo: Option<&str>) -> (bool, Vec<String>) {
     let (normalized, applied) = compute_write_guard(new_text, repo);
     let _ = atomic_write_bytes(path, normalized.as_bytes());
@@ -272,6 +283,7 @@ pub fn write_guard(path: &Path, new_text: &str, repo: Option<&str>) -> (bool, Ve
 }
 
 /// 自检入口（fixture 用，纯计算，不写盘）。返回 (ok, lines)。
+#[must_use]
 pub fn selftest() -> (bool, Vec<String>) {
     let mut lines: Vec<String> = Vec::new();
     let mut fails: Vec<String> = Vec::new();

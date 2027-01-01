@@ -41,7 +41,7 @@ fn head_re() -> &'static Regex {
 /// 返回 `Some(id)`＝开锚（id 可为 None）；`None`＝非开锚（含关闭标记）。
 fn deep_open_id(s: &str) -> Option<Option<String>> {
     let c = deep_anchor_re().captures(s)?;
-    let rest = c.get(1).map(|m| m.as_str()).unwrap_or("").trim();
+    let rest = c.get(1).map_or("", |m| m.as_str()).trim();
     if rest.starts_with('/') {
         return None;
     }
@@ -86,7 +86,7 @@ fn collect_md(root: &Path) -> Vec<(String, PathBuf)> {
         let mut files = Vec::new();
         for e in rd.flatten() {
             let name = e.file_name().to_string_lossy().into_owned();
-            if e.file_type().map(|t| t.is_dir()).unwrap_or(false) {
+            if e.file_type().is_ok_and(|t| t.is_dir()) {
                 dirs.push(name);
             } else {
                 files.push(name);
@@ -151,7 +151,7 @@ fn scan(root: &Path) -> ScanOut {
                 continue;
             }
             if let Some(c) = row_mine_re().captures(s) {
-                let aid = c.get(1).map(|m| m.as_str()).unwrap_or("").to_string();
+                let aid = c.get(1).map_or("", |m| m.as_str()).to_string();
                 anchors += 1;
                 spans.push((i, aid.clone(), section.clone()));
                 row_spans.push((i, aid.clone(), section.clone()));
@@ -217,7 +217,7 @@ fn scan(root: &Path) -> ScanOut {
                 }
             }
             let mut seg: Vec<&str> = lines[i..end].to_vec();
-            while seg.last().map(|x| x.trim().is_empty()).unwrap_or(false) {
+            while seg.last().is_some_and(|x| x.trim().is_empty()) {
                 seg.pop();
             }
             let joined = seg.join("\n");
@@ -307,7 +307,7 @@ fn run_check(root: &Path, csv: Option<&str>) -> Result<u8> {
             g.copies,
             g.lines
                 .iter()
-                .map(|x| x.to_string())
+                .map(ToString::to_string)
                 .collect::<Vec<_>>()
                 .join(",")
         );
@@ -327,7 +327,7 @@ fn run_check(root: &Path, csv: Option<&str>) -> Result<u8> {
             g.block_len,
             g.lines
                 .iter()
-                .map(|x| x.to_string())
+                .map(ToString::to_string)
                 .collect::<Vec<_>>()
                 .join(",")
         );
@@ -351,11 +351,7 @@ fn run_check(root: &Path, csv: Option<&str>) -> Result<u8> {
         write_csv(csv_path, &out)?;
         println!("明细已写 {csv_path}");
     }
-    Ok(if !(out.a_bad.is_empty() && out.b_bad.is_empty()) {
-        1
-    } else {
-        0
-    })
+    Ok(u8::from(!(out.a_bad.is_empty() && out.b_bad.is_empty())))
 }
 
 fn csv_field(s: &str) -> String {
@@ -376,7 +372,7 @@ fn write_csv(path: &str, out: &ScanOut) -> Result<()> {
             g.copies,
             g.lines
                 .iter()
-                .map(|x| x.to_string())
+                .map(ToString::to_string)
                 .collect::<Vec<_>>()
                 .join(",")
         ));
@@ -386,7 +382,7 @@ fn write_csv(path: &str, out: &ScanOut) -> Result<()> {
             "L{} block={} sec={}",
             g.lines
                 .iter()
-                .map(|x| x.to_string())
+                .map(ToString::to_string)
                 .collect::<Vec<_>>()
                 .join(","),
             g.block_len,
@@ -421,8 +417,7 @@ fn write_csv(path: &str, out: &ScanOut) -> Result<()> {
 fn temp_dir(tag: &str) -> PathBuf {
     let nanos = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
-        .map(|d| d.as_nanos())
-        .unwrap_or(0);
+        .map_or(0, |d| d.as_nanos());
     std::env::temp_dir().join(format!("{tag}_{}_{}", std::process::id(), nanos))
 }
 
@@ -520,7 +515,7 @@ fn selftest() -> Result<u8> {
         "-- selftest：{} --",
         if all_ok { "7/7 PASS" } else { "FAIL" }
     );
-    Ok(if all_ok { 0 } else { 1 })
+    Ok(u8::from(!all_ok))
 }
 
 pub fn run(root: &Path, argv: &[String]) -> Result<ExitCode> {

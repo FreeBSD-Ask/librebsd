@@ -243,7 +243,7 @@ fn walk_filtered(root: &Path, name: &str, extra_skip: &[&str]) -> Vec<PathBuf> {
     let mut files: Vec<PathBuf> = Vec::new();
     for entry in walkdir::WalkDir::new(root)
         .into_iter()
-        .filter_map(|e| e.ok())
+        .filter_map(std::result::Result::ok)
     {
         if !entry.file_type().is_file() {
             continue;
@@ -278,7 +278,7 @@ fn walk_rs(root: &Path) -> Vec<PathBuf> {
     let mut files: Vec<PathBuf> = Vec::new();
     for entry in walkdir::WalkDir::new(root)
         .into_iter()
-        .filter_map(|e| e.ok())
+        .filter_map(std::result::Result::ok)
     {
         if !entry.file_type().is_file() {
             continue;
@@ -642,7 +642,7 @@ fn is_true(doc: &TomlDoc, key: &str) -> bool {
     matches!(doc.scalars.get(key), Some(TomlScalar::Bool(true)))
 }
 
-/// U3：自有 crate 必须 unsafe_code = forbid（workspace 或 crate 级）。
+/// U3：自有 crate 必须 `unsafe_code` = forbid（workspace 或 crate 级）。
 fn check_cargo_lints(root: &Path) -> Vec<(PathBuf, &'static str, String)> {
     let mut problems: Vec<(PathBuf, &'static str, String)> = Vec::new();
     let tomls = cargo_tomls(root);
@@ -825,7 +825,7 @@ fn run_check(root: &Path, as_json: bool) -> i32 {
             pln!("       （零态：本仓库当前无自有 Rust 源码；新增源码即受本门禁约束）");
         }
     }
-    if total == 0 { 0 } else { 1 }
+    i32::from(total != 0)
 }
 
 // ── selftest ─────────────────────────────────────────────────────────────
@@ -833,8 +833,7 @@ fn tmpdir(prefix: &str) -> PathBuf {
     let mut base = std::env::temp_dir();
     let nanos = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
-        .map(|d| d.as_nanos())
-        .unwrap_or(0);
+        .map_or(0, |d| d.as_nanos());
     let pid = std::process::id();
     for k in 0..1000u32 {
         let name = format!("{prefix}{pid}_{nanos}_{k}");
@@ -958,7 +957,7 @@ fn selftest() -> i32 {
         passed,
         total_cases
     );
-    if passed == total_cases { 0 } else { 1 }
+    i32::from(passed != total_cases)
 }
 
 const HELP: &str = "usage: audit_rust_unsafe.py [-h] [--root ROOT] [--check] [--selftest] [--list]
@@ -988,12 +987,9 @@ pub fn run(root: &Path, argv: &[String]) -> Result<ExitCode> {
             }
             "--root" => {
                 i += 1;
-                match argv.get(i) {
-                    Some(v) => root_arg = Some(v.clone()),
-                    None => {
-                        epr!("audit_rust_unsafe.py: error: argument --root: expected one argument");
-                        return Ok(ExitCode::from(2));
-                    }
+                if let Some(v) = argv.get(i) { root_arg = Some(v.clone()) } else {
+                    epr!("audit_rust_unsafe.py: error: argument --root: expected one argument");
+                    return Ok(ExitCode::from(2));
                 }
             }
             "--check" => {}

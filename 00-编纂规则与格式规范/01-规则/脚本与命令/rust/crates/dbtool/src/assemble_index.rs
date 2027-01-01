@@ -1,4 +1,4 @@
-//! `dbtool assemble-index` —— 05-卷册大纲/目录装配器（簇A，替代 assemble_index.py；第八件）。
+//! `dbtool assemble-index` —— 05-卷册大纲/目录装配器（簇A，替代 `assemble_index.py；第八件`）。
 //!
 //! 四层源 → 单文件交付物：内容层 `data/outline.txt`、格式层 `assets/doc.css`、现代化层
 //! `assets/modern.css`、行为层 `src/js/*.js`（经 `assets/doc.js` 派生）＋`assets/theme-preset.js`、
@@ -291,14 +291,14 @@ fn parse_outline(text: &str) -> Result<Vec<Vol>, String> {
         };
         if let Some(c) = over_re().captures(line) {
             if cur.overview.is_some() {
-                return Err(format!("outline.txt 第 {} 行：同一卷出现两个卷导言", ln));
+                return Err(format!("outline.txt 第 {ln} 行：同一卷出现两个卷导言"));
             }
             cur.overview = Some(c[1].to_string());
             continue;
         }
         if let Some(c) = note_re().captures(line) {
             if cur.note.is_some() {
-                return Err(format!("outline.txt 第 {} 行：同一卷出现两个卷分工注", ln));
+                return Err(format!("outline.txt 第 {ln} 行：同一卷出现两个卷分工注"));
             }
             cur.note = Some(c[1].to_string());
             continue;
@@ -336,7 +336,7 @@ fn parse_outline(text: &str) -> Result<Vec<Vol>, String> {
             let ch = cur
                 .chapters
                 .last_mut()
-                .ok_or_else(|| format!("outline.txt 第 {} 行：章题之前出现节", ln))?;
+                .ok_or_else(|| format!("outline.txt 第 {ln} 行：章题之前出现节"))?;
             ch.secs.push(Sec {
                 num,
                 title,
@@ -376,12 +376,11 @@ fn parse_outline(text: &str) -> Result<Vec<Vol>, String> {
             let p = num
                 .rsplit_once('.')
                 .and_then(|(_, b)| b.parse::<usize>().ok())
-                .ok_or_else(|| format!("outline.txt 第 {} 行：小节号 {} 无法解析", ln, num))?;
+                .ok_or_else(|| format!("outline.txt 第 {ln} 行：小节号 {num} 无法解析"))?;
             let expect = sec.subs.len() + 1;
             if p != expect {
                 return Err(format!(
-                    "outline.txt 第 {} 行：小节号 {} 不连续（期望 .{}）",
-                    ln, num, expect
+                    "outline.txt 第 {ln} 行：小节号 {num} 不连续（期望 .{expect}）"
                 ));
             }
             let (title, src, pre) = split_note(&ms[2], ln, "小节")?;
@@ -465,8 +464,7 @@ fn render_outline(vols: &[Vol]) -> Result<String, String> {
     for vol in vols {
         let v = vol.num;
         out.push(format!(
-            "<section class=\"doc-block\" id=\"vol-{}\" role=\"doc-part\">",
-            v
+            "<section class=\"doc-block\" id=\"vol-{v}\" role=\"doc-part\">"
         ));
         out.push(format!("<h2>{}</h2>", esc(&vol.title)?));
         out.push(String::new());
@@ -493,19 +491,17 @@ fn render_outline(vols: &[Vol]) -> Result<String, String> {
                 let sec_id = format!("vol-{}-ch-{}-sec-{}", v, m, num.replace('.', "-"));
                 if sec.subs.is_empty() {
                     out.push(format!(
-                        "<li id=\"{}\"><span class=\"sec-num\">{}</span> {}</li>",
-                        sec_id, num, inner
+                        "<li id=\"{sec_id}\"><span class=\"sec-num\">{num}</span> {inner}</li>"
                     ));
                     continue;
                 }
                 out.push(format!(
-                    "<li id=\"{}\"><span class=\"sec-num\">{}</span> {}",
-                    sec_id, num, inner
+                    "<li id=\"{sec_id}\"><span class=\"sec-num\">{num}</span> {inner}"
                 ));
                 out.push("<ul class=\"subsections\">".to_string());
                 for sub in &sec.subs {
                     let sinner = sec_inner(&sub.title, &sub.src, sub.pre)?;
-                    let p = sub.num.rsplit_once('.').map(|(_, b)| b).unwrap_or("");
+                    let p = sub.num.rsplit_once('.').map_or("", |(_, b)| b);
                     let sid = format!("vol-{}-ch-{}-sec-{}-sub-{}", v, m, num.replace('.', "-"), p);
                     out.push(format!(
                         "<li id=\"{}\"><span class=\"sec-num\">{}</span> {}</li>",
@@ -566,7 +562,7 @@ fn render_toc_static(vols: &[Vol]) -> Result<(String, String), String> {
                 ));
                 right.push("<ul class=\"toc-sub-list\">".to_string());
                 for sub in &sec.subs {
-                    let p = sub.num.rsplit_once('.').map(|(_, b)| b).unwrap_or("");
+                    let p = sub.num.rsplit_once('.').map_or("", |(_, b)| b);
                     let subid =
                         format!("vol-{}-ch-{}-sec-{}-sub-{}", i, m, num.replace('.', "-"), p);
                     right.push(format!(
@@ -653,11 +649,11 @@ fn derive_metrics(vols: &[Vol]) -> Vec<(String, String)> {
         ("N_PENDING".into(), n_pending.to_string()),
         (
             "TRIPLE".into(),
-            format!("{} 卷 {} 章 {} 节", n_vol, n_ch, n_sec),
+            format!("{n_vol} 卷 {n_ch} 章 {n_sec} 节"),
         ),
         (
             "QUAD".into(),
-            format!("{} 卷 {} 章 {} 节 {} 小节", n_vol, n_ch, n_sec, n_sub),
+            format!("{n_vol} 卷 {n_ch} 章 {n_sec} 节 {n_sub} 小节"),
         ),
     ]
 }
@@ -708,14 +704,14 @@ fn behavior_source(paths: &Paths, check: bool) -> Result<String, String> {
             blob.len()
         );
     }
-    String::from_utf8(blob).map_err(|e| format!("src/js 拼接非 UTF-8：{}", e))
+    String::from_utf8(blob).map_err(|e| format!("src/js 拼接非 UTF-8：{e}"))
 }
 
 fn assemble(paths: &Paths, check: bool) -> Result<String, String> {
     let mut tpl = read(&paths.tpl)?;
     // 非正文文案层：先 {{UI:<键>}}，再走度量替换（顺序不可颠倒）。
     let ui = crate::embed::parse_json(&read(&paths.ui_strings)?)
-        .map_err(|e| format!("ui-strings.json 非法 JSON：{}", e))?;
+        .map_err(|e| format!("ui-strings.json 非法 JSON：{e}"))?;
     let ui_obj = match &ui {
         crate::embed::JVal::Obj(o) => o,
         _ => return Err("ui-strings.json 顶层非对象".into()),
@@ -729,7 +725,7 @@ fn assemble(paths: &Paths, check: bool) -> Result<String, String> {
         }
     }
     for (k, v) in &ui_flat {
-        tpl = tpl.replace(&format!("{{{{UI:{}}}}}", k), v);
+        tpl = tpl.replace(&format!("{{{{UI:{k}}}}}"), v);
     }
     if ui_left_re().is_match(&tpl) {
         return Err(format!(
@@ -792,10 +788,10 @@ fn assemble(paths: &Paths, check: bool) -> Result<String, String> {
 
     let mut schema = read(&paths.schema)?;
     for (k, v) in &met {
-        schema = schema.replace(&format!("{{{{{}}}}}", k), v);
+        schema = schema.replace(&format!("{{{{{k}}}}}"), v);
     }
     for (k, v) in &met {
-        tpl = tpl.replace(&format!("{{{{{}}}}}", k), v);
+        tpl = tpl.replace(&format!("{{{{{k}}}}}"), v);
     }
 
     // 运行时映射（供行为层 getElementById("ui-strings")）：先解析文案内派生标记。
@@ -818,7 +814,7 @@ fn assemble(paths: &Paths, check: bool) -> Result<String, String> {
         ui_runtime.push((k.clone(), crate::embed::JVal::Str(vv)));
     }
     if !ui_dropped.is_empty() {
-        println!("INFO：运行时映射剔除含未解析标记的键：{:?}", ui_dropped);
+        println!("INFO：运行时映射剔除含未解析标记的键：{ui_dropped:?}");
     }
 
     let strip_nl = |s: String| -> String { s.trim_matches('\n').to_string() };
@@ -851,9 +847,9 @@ fn assemble(paths: &Paths, check: bool) -> Result<String, String> {
         ("UI_JSON", ui_json),
     ];
     for (k, v) in &subs {
-        let ph = format!("{{{{{}}}}}", k);
+        let ph = format!("{{{{{k}}}}}");
         if !tpl.contains(&ph) {
-            return Err(format!("模板缺少占位符 {{{{{}}}}}", k));
+            return Err(format!("模板缺少占位符 {{{{{k}}}}}"));
         }
         tpl = tpl.replace(&ph, v);
     }
@@ -897,7 +893,7 @@ fn hex_sha256(bytes: &[u8]) -> String {
     let digest = Sha256::digest(bytes);
     let mut s = String::with_capacity(64);
     for b in digest {
-        s.push_str(&format!("{:02x}", b));
+        s.push_str(&format!("{b:02x}"));
     }
     s
 }
@@ -953,7 +949,7 @@ fn cmd_write(paths: &Paths) -> Result<u8, String> {
         write(&paths.index, &built)?;
         let old_n = old.len();
         let new_n = built.len();
-        println!("assemble：已装配 {} → {} 字节", old_n, new_n);
+        println!("assemble：已装配 {old_n} → {new_n} 字节");
         if old_n != 0 && new_n > old_n * 120 / 100 {
             println!(
                 "  ⚠ 单体膨胀告警：增幅 {:.1}%（{} → {} 字节，阈值 20 个百分点；2026-09-29 由 5 上调：P3-2 无脚本静态目录为有意增体量）",
@@ -966,7 +962,7 @@ fn cmd_write(paths: &Paths) -> Result<u8, String> {
     let vols = parse_outline(&read(&paths.outline)?)?;
     let met = derive_metrics(&vols);
     let quad = met_get(&met, "QUAD").unwrap_or("");
-    println!("口径（由内容源派生）：{}", quad);
+    println!("口径（由内容源派生）：{quad}");
     Ok(0)
 }
 

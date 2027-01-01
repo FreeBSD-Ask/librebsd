@@ -1,4 +1,4 @@
-//! 第三十九件：小节标题一致性与证据完整性门禁（替代 audit_title_consistency.py）。
+//! 第三十九件：小节标题一致性与证据完整性门禁（替代 `audit_title_consistency.py`）。
 //!
 //! 对象：`映射/title-design/V{NN}.tsv`、`映射/title-evidence/V{NN}.tsv`、
 //! `title-design/approvals.tsv`、`approved/V{NN}.title.ok`、`exceptions/V{NN}.tsv`。
@@ -26,7 +26,7 @@ const DESIGN_HDR: [&str; 10] = [
     "sources",
     "status",
 ];
-/// FR-030（008 T121 按卷惰性置空）：设计台账允许的尾部扩展列（对齐已退役 Python 版 DESIGN_HDR_EXT）。
+/// FR-030（008 T121 按卷惰性置空）：设计台账允许的尾部扩展列（对齐已退役 Python 版 `DESIGN_HDR_EXT`）。
 const DESIGN_HDR_EXT: [&str; 2] = ["status_pre008", "title_version"];
 const EVID_HDR: [&str; 8] = [
     "subsection_id",
@@ -308,7 +308,7 @@ fn rows_of(p: &Path) -> std::result::Result<RowsT, String> {
     let hdr = lines[0].split('\t').map(|s| s.trim().to_string()).collect();
     let body = lines[1..]
         .iter()
-        .map(|l| l.split('\t').map(|s| s.to_string()).collect())
+        .map(|l| l.split('\t').map(ToString::to_string).collect())
         .collect();
     Ok(Some((hdr, body)))
 }
@@ -394,7 +394,7 @@ fn load_design(dir: &Path) -> std::result::Result<Design, String> {
     }
     let mut names: Vec<String> = fs::read_dir(dir)
         .map_err(|e| format!("读取目录 {} 失败：{}", dir.display(), e))?
-        .filter_map(|e| e.ok())
+        .filter_map(std::result::Result::ok)
         .map(|e| e.file_name().to_string_lossy().to_string())
         .collect();
     names.sort();
@@ -412,7 +412,7 @@ fn load_design(dir: &Path) -> std::result::Result<Design, String> {
             || hdr
                 .iter()
                 .take(DESIGN_HDR.len())
-                .map(|s| s.as_str())
+                .map(String::as_str)
                 .collect::<Vec<_>>()
                 != DESIGN_HDR
         {
@@ -437,7 +437,7 @@ fn load_evid(dir: &Path) -> std::result::Result<Evid, String> {
     }
     let mut names: Vec<String> = fs::read_dir(dir)
         .map_err(|e| format!("读取目录 {} 失败：{}", dir.display(), e))?
-        .filter_map(|e| e.ok())
+        .filter_map(std::result::Result::ok)
         .map(|e| e.file_name().to_string_lossy().to_string())
         .collect();
     names.sort();
@@ -451,7 +451,7 @@ fn load_evid(dir: &Path) -> std::result::Result<Evid, String> {
             Some(x) => x,
             None => continue,
         };
-        if hdr.iter().map(|s| s.as_str()).collect::<Vec<_>>() != EVID_HDR {
+        if hdr.iter().map(String::as_str).collect::<Vec<_>>() != EVID_HDR {
             return Err(format!("{} 表头不合 schema：{}", name, py_list(&hdr)));
         }
         out.insert(caps[1].to_string(), (p, hdr, rows));
@@ -505,7 +505,7 @@ struct Ctx<'a> {
 }
 
 impl Ctx<'_> {
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn rec(
         &mut self,
         code: &str,
@@ -613,7 +613,7 @@ fn py_list(items: &[String]) -> String {
         "[{}]",
         items
             .iter()
-            .map(|s| format!("'{}'", s))
+            .map(|s| format!("'{s}'"))
             .collect::<Vec<_>>()
             .join(", ")
     )
@@ -626,7 +626,7 @@ fn split_sources(s: &str) -> Vec<&str> {
 }
 
 fn pct1(x: f64) -> String {
-    format!("{:.1}", x)
+    format!("{x:.1}")
 }
 
 fn ok_str(t: Tri) -> &'static str {
@@ -709,7 +709,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
         }
         if json {
             println!("{s}");
-            return Ok(ExitCode::from(if fails == 0 { 0 } else { 1 }));
+            return Ok(ExitCode::from(u8::from(fails != 0)));
         }
     }
     let mode = if check {
@@ -725,7 +725,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
             root.display()
         ),
     );
-    Ok(ExitCode::from(if fails == 0 { 0 } else { 1 }))
+    Ok(ExitCode::from(u8::from(fails != 0)))
 }
 
 /// 基线可豁免项的稳定键：编号形态（`V…` 开头且无空白）。
@@ -847,7 +847,7 @@ fn abspath(p: &Path) -> PathBuf {
 fn lexnorm(p: PathBuf) -> PathBuf {
     let mut out = PathBuf::new();
     for c in p.components() {
-        use std::path::Component::*;
+        use std::path::Component::{CurDir, ParentDir};
         match c {
             CurDir => {}
             ParentDir => {
@@ -1055,16 +1055,13 @@ fn run_gate(
 
     let mut bad2: Vec<String> = Vec::new();
     for r in &all_rows {
-        let parts = match id_parts(&r.sid) {
-            Some(p) => p,
-            None => {
-                bad2.push(format!("{}（段数≠4）", r.sid));
-                continue;
-            }
+        let parts = if let Some(p) = id_parts(&r.sid) { p } else {
+            bad2.push(format!("{}（段数≠4）", r.sid));
+            continue;
         };
         let vol_want = if r.vol.chars().all(|c| c.is_ascii_digit()) && !r.vol.is_empty() {
             match r.vol.parse::<i64>() {
-                Ok(n) => format!("V{:02}", n),
+                Ok(n) => format!("V{n:02}"),
                 Err(_) => r.vol.clone(),
             }
         } else {
@@ -1114,7 +1111,7 @@ fn run_gate(
                 }
             })
             .collect();
-        orders.sort();
+        orders.sort_unstable();
         let want: Vec<i64> = (1..=idxs.len() as i64).collect();
         if orders != want {
             bad3.push(format!("V{}.{}.{}", k.0, k.1, k.2));
@@ -1448,26 +1445,26 @@ fn run_gate(
         let mut hits: Vec<String> = BANNED_TITLE
             .iter()
             .filter(|w| r.title.contains(**w))
-            .map(|w| w.to_string())
+            .map(ToString::to_string)
             .collect();
         let t_chk = tech_fail_re().replace_all(&r.title, "·").to_string();
         hits.extend(
             BANNED_HIERARCHY
                 .iter()
                 .filter(|w| t_chk.contains(**w))
-                .map(|w| w.to_string()),
+                .map(ToString::to_string),
         );
         hits.extend(
             BANNED_INEVITABLE
                 .iter()
                 .filter(|w| r.title.contains(**w))
-                .map(|w| w.to_string()),
+                .map(ToString::to_string),
         );
         hits.extend(
             BANNED_LABOR
                 .iter()
                 .filter(|w| r.title.contains(**w))
-                .map(|w| w.to_string()),
+                .map(ToString::to_string),
         );
         if !hits.is_empty() {
             bad_c7.push(format!("{}（{}）", r.sid, join_cn(&hits)));
@@ -1493,7 +1490,7 @@ fn run_gate(
         let words: Vec<String> = REVIEW_TERMS
             .iter()
             .filter(|w| r.title.contains(**w))
-            .map(|w| w.to_string())
+            .map(ToString::to_string)
             .collect();
         if !words.is_empty() {
             info_c7.push(format!("{}（{}）", r.sid, join_cn(&words)));
@@ -1525,7 +1522,7 @@ fn run_gate(
         let hits: Vec<String> = BANNED_AI
             .iter()
             .filter(|w| r.title.contains(**w))
-            .map(|w| w.to_string())
+            .map(ToString::to_string)
             .collect();
         if !hits.is_empty() {
             bad_c8a.push(format!("{}（{}）", r.sid, join_cn(&hits)));
@@ -1572,18 +1569,14 @@ fn run_gate(
                 c8b_reg_err.push(format!("第 {} 行列数 {}<3", ln, parts.len()));
                 continue;
             }
-            let vv = match vol6_re().captures(parts[0].trim()) {
-                Some(c) => c[1].to_string(),
-                None => {
-                    c8b_reg_err.push(format!("第 {} 行卷号非法：{}", ln, parts[0]));
-                    continue;
-                }
+            let vv = if let Some(c) = vol6_re().captures(parts[0].trim()) { c[1].to_string() } else {
+                c8b_reg_err.push(format!("第 {} 行卷号非法：{}", ln, parts[0]));
+                continue;
             };
             let mode = parts[1].trim();
             if mode != "cap" && mode != "exempt" {
                 c8b_reg_err.push(format!(
-                    "第 {} 行 mode 非法（须 cap／exempt）：{}",
-                    ln, mode
+                    "第 {ln} 行 mode 非法（须 cap／exempt）：{mode}"
                 ));
                 continue;
             }
@@ -1591,18 +1584,15 @@ fn run_gate(
             let mut okc = true;
             for it in parts[2]
                 .split('；')
-                .map(|x| x.trim())
+                .map(str::trim)
                 .filter(|x| !x.is_empty())
             {
-                match cap_item_re().captures(it) {
-                    Some(mt) => {
-                        caps.insert(mt[1].to_string(), mt[2].parse::<usize>().unwrap_or(0));
-                    }
-                    None => {
-                        c8b_reg_err.push(format!("第 {} 行尾簇格式非法：{}", ln, it));
-                        okc = false;
-                        break;
-                    }
+                if let Some(mt) = cap_item_re().captures(it) {
+                    caps.insert(mt[1].to_string(), mt[2].parse::<usize>().unwrap_or(0));
+                } else {
+                    c8b_reg_err.push(format!("第 {ln} 行尾簇格式非法：{it}"));
+                    okc = false;
+                    break;
                 }
             }
             if okc {
@@ -1725,7 +1715,7 @@ fn run_gate(
     if rreg_path.is_file()
         && let Some((rhdr, rbody)) = rows_of(&rreg_path)?
     {
-        if rhdr.iter().map(|s| s.as_str()).collect::<Vec<_>>() != RETITLE_HDR {
+        if rhdr.iter().map(String::as_str).collect::<Vec<_>>() != RETITLE_HDR {
             return Err(format!(
                 "retitle-progress.tsv 表头不合 schema：{}",
                 py_list(&rhdr)
@@ -1743,8 +1733,7 @@ fn run_gate(
     }
     let enforce = |vol: &str| -> bool {
         rreg.get(vol)
-            .map(|s| RETITLE_ENFORCE.contains(&s.as_str()))
-            .unwrap_or(false)
+            .is_some_and(|s| RETITLE_ENFORCE.contains(&s.as_str()))
     };
 
     let mut bad_c8d: Vec<String> = Vec::new();
@@ -1770,14 +1759,7 @@ fn run_gate(
             }
         }
     }
-    if !bad_c8d.is_empty() {
-        ctx.f(
-            "C8d",
-            "C8d 去公式化：同卷含「的」题占比 ≤60%（重拟卷硬拦）",
-            bad_c8d.clone(),
-            format!("超限卷 {}：{}", bad_c8d.len(), join_cn(&head(&bad_c8d, 6))),
-        );
-    } else {
+    if bad_c8d.is_empty() {
         ctx.rec(
             "C8d",
             "C8d 去公式化：同卷含「的」题占比 ≤60%",
@@ -1795,6 +1777,13 @@ fn run_gate(
             vec![],
             vec![],
             info_c8d,
+        );
+    } else {
+        ctx.f(
+            "C8d",
+            "C8d 去公式化：同卷含「的」题占比 ≤60%（重拟卷硬拦）",
+            bad_c8d.clone(),
+            format!("超限卷 {}：{}", bad_c8d.len(), join_cn(&head(&bad_c8d, 6))),
         );
     }
 
@@ -1821,14 +1810,7 @@ fn run_gate(
             }
         }
     }
-    if !bad_c8e.is_empty() {
-        ctx.f(
-            "C8e",
-            "C8e 去公式化：同卷 8—12 字题占比 ≤80%（重拟卷硬拦；2026-12-13 ykla 调高）",
-            bad_c8e.clone(),
-            format!("超限卷 {}：{}", bad_c8e.len(), join_cn(&head(&bad_c8e, 6))),
-        );
-    } else {
+    if bad_c8e.is_empty() {
         ctx.rec(
             "C8e",
             "C8e 去公式化：同卷 8—12 字题占比 ≤80%",
@@ -1847,6 +1829,13 @@ fn run_gate(
             vec![],
             info_c8e,
         );
+    } else {
+        ctx.f(
+            "C8e",
+            "C8e 去公式化：同卷 8—12 字题占比 ≤80%（重拟卷硬拦；2026-12-13 ykla 调高）",
+            bad_c8e.clone(),
+            format!("超限卷 {}：{}", bad_c8e.len(), join_cn(&head(&bad_c8e, 6))),
+        );
     }
 
     let mut info_c8: Vec<String> = Vec::new();
@@ -1855,7 +1844,7 @@ fn run_gate(
         let words: Vec<String> = REVIEW_AI
             .iter()
             .filter(|w| r.title.contains(**w))
-            .map(|w| w.to_string())
+            .map(ToString::to_string)
             .collect();
         if !words.is_empty() {
             info_c8.push(format!("{}（{}）", r.sid, join_cn(&words)));
@@ -2032,7 +2021,7 @@ fn run_gate(
     if excdir.is_dir() {
         let mut names: Vec<String> = fs::read_dir(&excdir)
             .map_err(|e| format!("读取目录 {} 失败：{}", excdir.display(), e))?
-            .filter_map(|e| e.ok())
+            .filter_map(std::result::Result::ok)
             .map(|e| e.file_name().to_string_lossy().to_string())
             .collect();
         names.sort();
@@ -2047,11 +2036,11 @@ fn run_gate(
             if hdr.len() < EXC_HDR.len()
                 || hdr[..EXC_HDR.len()]
                     .iter()
-                    .map(|s| s.as_str())
+                    .map(String::as_str)
                     .collect::<Vec<_>>()
                     != EXC_HDR
             {
-                return Err(format!("{} 表头不合 schema", name));
+                return Err(format!("{name} 表头不合 schema"));
             }
             let unknown: Vec<String> = hdr[EXC_HDR.len()..]
                 .iter()
@@ -2178,7 +2167,7 @@ fn run_gate(
             bad_f1.push(format!("{}（source_count 非整数）", r.sid));
             continue;
         }
-        let setn = srcs.iter().cloned().collect::<BTreeSet<_>>().len();
+        let setn = srcs.iter().copied().collect::<BTreeSet<_>>().len();
         if n.parse::<usize>().unwrap_or(0) != setn {
             bad_f1.push(format!("{}（count={}，集合={}）", r.sid, n, setn));
         }
@@ -2308,8 +2297,7 @@ fn run_gate(
             if n_bare > 1 || n_cross > 1 || (n_cross > 0 && n_bare == 0) {
                 let b26: String = base.chars().take(26).collect();
                 bad_g2.push(format!(
-                    "V{}：{}（主 {}／从 {}）",
-                    vol, b26, n_bare, n_cross
+                    "V{vol}：{b26}（主 {n_bare}／从 {n_cross}）"
                 ));
                 bad_g2_ids.extend(groups_ids[&base].iter().cloned());
             }
@@ -2336,7 +2324,7 @@ fn run_gate(
     if appr.exists()
         && let Some((hdr, body)) = rows_of(&appr)?
     {
-        if hdr.iter().map(|s| s.as_str()).collect::<Vec<_>>() != APPR_HDR {
+        if hdr.iter().map(String::as_str).collect::<Vec<_>>() != APPR_HDR {
             return Err("approvals.tsv 表头不合 schema".into());
         }
         for c in body {
@@ -2355,7 +2343,7 @@ fn run_gate(
     if okdir.is_dir() {
         let mut names: Vec<String> = fs::read_dir(&okdir)
             .map_err(|e| format!("读取目录 {} 失败：{}", okdir.display(), e))?
-            .filter_map(|e| e.ok())
+            .filter_map(std::result::Result::ok)
             .map(|e| e.file_name().to_string_lossy().to_string())
             .collect();
         names.sort();
@@ -2372,7 +2360,7 @@ fn run_gate(
                 }
             }
             if !design.contains_key(&vol) {
-                bad_h1.push(format!("V{}（无台账却存在 title.ok）", vol));
+                bad_h1.push(format!("V{vol}（无台账却存在 title.ok）"));
                 continue;
             }
             let cur = sha_file(&design[&vol].0)?;
@@ -2384,16 +2372,15 @@ fn run_gate(
                     marked.chars().take(12).collect()
                 };
                 let c12: String = cur.chars().take(12).collect();
-                bad_h1.push(format!("V{}（hash 不符：标记 {} ≠ 实 {}）", vol, m12, c12));
+                bad_h1.push(format!("V{vol}（hash 不符：标记 {m12} ≠ 实 {c12}）"));
             }
             let has_appr = appr_rows.iter().any(|a| {
-                a.get("kind").map(|s| s == "title").unwrap_or(false)
+                a.get("kind").is_some_and(|s| s == "title")
                     && a.get("vol")
-                        .map(|s| s == &format!("V{}", vol))
-                        .unwrap_or(false)
+                        .is_some_and(|s| s == &format!("V{vol}"))
             });
             if !has_appr {
-                bad_h2.push(format!("V{}", vol));
+                bad_h2.push(format!("V{vol}"));
             }
             let drafts: Vec<&Row> = all_rows
                 .iter()
@@ -2541,7 +2528,7 @@ fn run_gate(
             let hits: Vec<String> = BANNED_AI
                 .iter()
                 .filter(|w| t.contains(**w))
-                .map(|w| w.to_string())
+                .map(ToString::to_string)
                 .collect();
             if !hits.is_empty() {
                 bad_j3.push(format!("V{} {}（{}）", v, sn, join_cn(&hits)));
@@ -2568,7 +2555,7 @@ fn run_gate(
             let hits: Vec<String> = REVIEW_AI
                 .iter()
                 .filter(|w| t.contains(**w))
-                .map(|w| w.to_string())
+                .map(ToString::to_string)
                 .collect();
             if !hits.is_empty() {
                 info_j3.push(format!("V{} {}（{}）", v, sn, join_cn(&hits)));
@@ -2603,12 +2590,12 @@ fn run_gate(
             .collect();
         for sn in &out_keys {
             if !led_keys.contains(sn) {
-                bad_j4.push(format!("V{} {}（台账无族）", v, sn));
+                bad_j4.push(format!("V{v} {sn}（台账无族）"));
             }
         }
         for sn in &led_keys {
             if !out_keys.contains(sn) {
-                bad_j4.push(format!("V{} {}（outline 无节）", v, sn));
+                bad_j4.push(format!("V{v} {sn}（outline 无节）"));
             }
         }
     }
@@ -2640,9 +2627,7 @@ fn run_gate(
     }
     let mut reg: BTreeMap<i32, JReg> = BTreeMap::new();
     let mut reg_err: Vec<String> = Vec::new();
-    if !regp.exists() {
-        reg_err.push(format!("注册表缺失：{}", regp.display()));
-    } else {
+    if regp.exists() {
         for (i, line) in read_text(&regp)?.split('\n').enumerate() {
             if line.trim().is_empty() {
                 continue;
@@ -2659,39 +2644,33 @@ fn run_gate(
                 reg_err.push(format!("第 {} 行列数 {}≠8", ln, parts.len()));
                 continue;
             }
-            let vv = match vol6_re().captures(parts[0].trim()) {
-                Some(c) => c[1].parse::<i32>().unwrap_or(0),
-                None => {
-                    reg_err.push(format!("第 {} 行卷号非法：{}", ln, parts[0]));
-                    continue;
-                }
+            let vv = if let Some(c) = vol6_re().captures(parts[0].trim()) { c[1].parse::<i32>().unwrap_or(0) } else {
+                reg_err.push(format!("第 {} 行卷号非法：{}", ln, parts[0]));
+                continue;
             };
             if reg.contains_key(&vv) {
-                reg_err.push(format!("第 {} 行卷号重复：V{:02}", ln, vv));
+                reg_err.push(format!("第 {ln} 行卷号重复：V{vv:02}"));
                 continue;
             }
             if (parts[1].trim() != "cap" && parts[1].trim() != "exempt")
                 || (parts[3].trim() != "cap" && parts[3].trim() != "exempt")
             {
-                reg_err.push(format!("第 {} 行模式非法（须 cap／exempt）", ln));
+                reg_err.push(format!("第 {ln} 行模式非法（须 cap／exempt）"));
                 continue;
             }
             let mut cap: BTreeMap<String, usize> = BTreeMap::new();
             let mut okc = true;
             for it in parts[4]
                 .split('；')
-                .map(|x| x.trim())
+                .map(str::trim)
                 .filter(|x| !x.is_empty())
             {
-                match cap_item_re().captures(it) {
-                    Some(mt) => {
-                        cap.insert(mt[1].to_string(), mt[2].parse::<usize>().unwrap_or(0));
-                    }
-                    None => {
-                        reg_err.push(format!("第 {} 行尾簇格式非法：{}", ln, it));
-                        okc = false;
-                        break;
-                    }
+                if let Some(mt) = cap_item_re().captures(it) {
+                    cap.insert(mt[1].to_string(), mt[2].parse::<usize>().unwrap_or(0));
+                } else {
+                    reg_err.push(format!("第 {ln} 行尾簇格式非法：{it}"));
+                    okc = false;
+                    break;
                 }
             }
             if !okc {
@@ -2711,11 +2690,13 @@ fn run_gate(
                 },
             );
         }
+    } else {
+        reg_err.push(format!("注册表缺失：{}", regp.display()));
     }
     let mut bad_reg = reg_err.clone();
     for vv in j_all.keys() {
         if !reg.contains_key(vv) {
-            bad_reg.push(format!("V{} 未注册", vv));
+            bad_reg.push(format!("V{vv} 未注册"));
         }
     }
 
@@ -2734,7 +2715,7 @@ fn run_gate(
                 continue;
             }
             let suffix = if r.j1 == "cap" { "" } else { " 未注册" };
-            bad_j1.push(format!("V{:02}-{}（{}{}）", vv, sn, t, suffix));
+            bad_j1.push(format!("V{vv:02}-{sn}（{t}{suffix}）"));
         }
     }
     let mut j1_detail = format!("过短 {} 处", bad_j1.len());
@@ -2885,14 +2866,12 @@ impl<'a> BuildArgs<'a> {
 fn build(a: BuildArgs<'_>) -> PathBuf {
     let (tmp, dd, ed, od) = newroot();
     let n = a.titles.len();
-    let secs: Vec<i64> = a.secs.map(|v| v.to_vec()).unwrap_or_else(|| vec![1; n]);
+    let secs: Vec<i64> = a.secs.map_or_else(|| vec![1; n], <[i64]>::to_vec);
     let id_secs: Vec<i64> = a
-        .id_secs
-        .map(|v| v.to_vec())
-        .unwrap_or_else(|| secs.clone());
+        .id_secs.map_or_else(|| secs.clone(), <[i64]>::to_vec);
     let mut lines: Vec<String> = vec![tab(&DESIGN_HDR)];
     for (i, t) in a.titles.iter().enumerate() {
-        let o = a.orders.map(|v| v[i]).unwrap_or((i + 1) as i64);
+        let o = a.orders.map_or((i + 1) as i64, |v| v[i]);
         let n_src = a
             .sources
             .split(';')
@@ -2934,7 +2913,7 @@ fn build(a: BuildArgs<'_>) -> PathBuf {
     let appr = dd.join("approvals.tsv");
     let okp = od.join(format!("V{}.title.ok", a.vol));
     match a.ok_mode {
-        Some("good") | Some("noappr") => {
+        Some("good" | "noappr") => {
             let mut body = tab(&APPR_HDR) + "\n";
             if a.ok_mode == Some("good") {
                 body += &(tab(&[
@@ -3385,11 +3364,10 @@ fn selftest_impl() -> i32 {
     run_gate(&t2, Some(&mut col)).unwrap();
     let ok_json = col
         .get("C7")
-        .map(|i| {
+        .is_some_and(|i| {
             i.ok == Tri::Fail
                 && i.title_ids.iter().cloned().collect::<Vec<_>>() == vec!["V05.1.1.1".to_string()]
-        })
-        .unwrap_or(false);
+        });
     cases.push((
         "collect 逐题命中（C7 title_ids 精确到题）".into(),
         ok_json,
@@ -3732,5 +3710,5 @@ fn selftest_impl() -> i32 {
     }
     println!("{}", "-".repeat(78));
     println!("  selftest：{} 例，未达预期 {} 例", cases.len(), bad.len());
-    if bad.is_empty() { 0 } else { 1 }
+    i32::from(!bad.is_empty())
 }

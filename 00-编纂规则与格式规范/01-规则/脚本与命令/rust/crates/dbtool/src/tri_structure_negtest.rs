@@ -1,4 +1,4 @@
-//! 结构判据负向自检（第十二件；替代 tests/tri_structure_negtest.py）。
+//! 结构判据负向自检（第十二件；替代 `tests/tri_structure_negtest.py`）。
 //!
 //! 构造约二十二种缺陷副本（K／L／M／C／N-a2…N-i／O／P／Q／Q2／R／S），以
 //! `audit-index-structure --path` 实跑确认对应判据能判 FAIL；N-f 为软限（须 WARN 不阻断），
@@ -31,7 +31,7 @@ fn write_lf(p: &Path, text: &str) {
     fs::write(p, text).expect("夹具写入失败");
 }
 
-/// `<ul` 配对收尾（text[open_idx..] 以 `<ul` 开头）。
+/// `<ul` 配对收尾（text[`open_idx`..] 以 `<ul` 开头）。
 fn match_ul(text: &str, open_idx: usize) -> usize {
     let mut depth = 0i32;
     let mut i = open_idx;
@@ -47,8 +47,7 @@ fn match_ul(text: &str, open_idx: usize) -> usize {
                 depth += 1;
                 i = text[no..]
                     .find('>')
-                    .map(|x| x + no + 1)
-                    .unwrap_or(text.len());
+                    .map_or(text.len(), |x| x + no + 1);
             }
             _ => {
                 depth -= 1;
@@ -77,8 +76,7 @@ fn extract_li(text: &str, start: usize) -> (String, usize) {
                 depth += 1;
                 i = text[no..]
                     .find('>')
-                    .map(|x| x + no + 1)
-                    .unwrap_or(text.len());
+                    .map_or(text.len(), |x| x + no + 1);
             }
             _ => {
                 depth -= 1;
@@ -258,7 +256,7 @@ fn main_flow(root: &Path) -> i32 {
         match no {
             Some(no) if no < nc => {
                 depth += 1;
-                i = h[no..].find('>').map(|x| x + no + 1).unwrap_or(h.len());
+                i = h[no..].find('>').map_or(h.len(), |x| x + no + 1);
             }
             _ => {
                 depth -= 1;
@@ -409,8 +407,7 @@ fn main_flow(root: &Path) -> i32 {
             } else {
                 d[*pos..]
                     .find("</section>")
-                    .map(|x| x + pos)
-                    .unwrap_or(d.len())
+                    .map_or(d.len(), |x| x + pos)
             };
             let seg = &d[*pos..end];
             // 组 1 为 `[^<\n]*`（无标签），年份偏移在原文即准。
@@ -643,24 +640,21 @@ fn main_flow(root: &Path) -> i32 {
     write_lf(
         &p_s1,
         &format!(
-            "{}{}<ul class=\"subsections\"><li id=\"vol-2-ch-1-sec-1-1-sub-1\"><span class=\"sec-num\">1.1.1</span> 小节甲</li><li id=\"vol-2-ch-1-sec-1-1-sub-3\"><span class=\"sec-num\">1.1.3</span> 小节丙</li></ul>{}{}",
-            s_head, s_open, s_close, s_tail
+            "{s_head}{s_open}<ul class=\"subsections\"><li id=\"vol-2-ch-1-sec-1-1-sub-1\"><span class=\"sec-num\">1.1.1</span> 小节甲</li><li id=\"vol-2-ch-1-sec-1-1-sub-3\"><span class=\"sec-num\">1.1.3</span> 小节丙</li></ul>{s_close}{s_tail}"
         ),
     );
     let p_s2 = out.join("_neg_s_sub_orphan.html");
     write_lf(
         &p_s2,
         &format!(
-            "{}{}<ul class=\"subsections\"><li id=\"vol-2-ch-1-sec-1-1-sub-1\"><span class=\"sec-num\">1.2.1</span> 小节甲</li></ul>{}{}",
-            s_head, s_open, s_close, s_tail
+            "{s_head}{s_open}<ul class=\"subsections\"><li id=\"vol-2-ch-1-sec-1-1-sub-1\"><span class=\"sec-num\">1.2.1</span> 小节甲</li></ul>{s_close}{s_tail}"
         ),
     );
     let p_s3 = out.join("_neg_s_sub_empty.html");
     write_lf(
         &p_s3,
         &format!(
-            "{}{}<ul class=\"subsections\"><li id=\"vol-2-ch-1-sec-1-1-sub-1\"><span class=\"sec-num\">1.1.1</span> </li></ul>{}{}",
-            s_head, s_open, s_close, s_tail
+            "{s_head}{s_open}<ul class=\"subsections\"><li id=\"vol-2-ch-1-sec-1-1-sub-1\"><span class=\"sec-num\">1.1.1</span> </li></ul>{s_close}{s_tail}"
         ),
     );
     let m_ft = rx(r"现行大纲目录 · \d+ 卷 \d+ 章 \d+ 节 (\d+) 小节")
@@ -739,9 +733,7 @@ fn main_flow(root: &Path) -> i32 {
         nf_warn.len(),
         nf_fail.len(),
         nf_warn
-            .first()
-            .map(|s| s.trim().to_string())
-            .unwrap_or_else(|| "(无 N-f WARN 行)".to_string())
+            .first().map_or_else(|| "(无 N-f WARN 行)".to_string(), |s| s.trim().to_string())
     );
 
     let ok = results.iter().all(|(hit, _)| *hit) && nf_soft_ok && o2_ok && o3_ok;
@@ -791,7 +783,7 @@ fn main_flow(root: &Path) -> i32 {
             "FAIL（有缺陷未被拦下或非本组判据命中）"
         }
     );
-    if ok && precise { 0 } else { 1 }
+    i32::from(!(ok && precise))
 }
 
 fn selftest() -> Result<ExitCode> {

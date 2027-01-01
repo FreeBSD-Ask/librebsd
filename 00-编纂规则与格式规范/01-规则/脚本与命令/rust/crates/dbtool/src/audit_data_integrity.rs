@@ -1,4 +1,4 @@
-//! `dbtool audit-data-integrity` —— 05-卷册大纲/目录 DATA 数据完整性审计（DATA 门禁；替代 audit_data_integrity.py）。
+//! `dbtool audit-data-integrity` —— 05-卷册大纲/目录 DATA 数据完整性审计（DATA 门禁；替代 `audit_data_integrity.py`）。
 //!
 //! 读取 `index.html` 内嵌压缩数据块 `opt-data-blob`（gzip+base64；回退历史 `var DATA = {...}`），
 //! 审计 persons 段的 n 数组污染：①JSON 残片 ②邮箱形态（仅提示）③内部标识串 ④无人类可读姓名；
@@ -37,7 +37,7 @@ fn truncate(s: &str, n: usize) -> String {
 
 fn extract_data(html: &str, issues: &mut Vec<String>) -> Option<JVal> {
     if let Some(caps) = blob_re().captures(html) {
-        let content = caps.get(2).map(|m| m.as_str()).unwrap_or("");
+        let content = caps.get(2).map_or("", |m| m.as_str());
         let stripped: String = content.chars().filter(|c| !c.is_whitespace()).collect();
         let decoded = base64_decode(&stripped)
             .and_then(|b| gunzip(&b))
@@ -45,16 +45,16 @@ fn extract_data(html: &str, issues: &mut Vec<String>) -> Option<JVal> {
         match decoded {
             Ok(v) => Some(v),
             Err(e) => {
-                issues.push(format!("压缩数据块解码失败：{}", e));
+                issues.push(format!("压缩数据块解码失败：{e}"));
                 None
             }
         }
     } else if let Some(caps) = data_re().captures(html) {
-        let raw = caps.get(1).map(|m| m.as_str()).unwrap_or("");
+        let raw = caps.get(1).map_or("", |m| m.as_str());
         match parse_json(raw) {
             Ok(v) => Some(v),
             Err(e) => {
-                issues.push(format!("DATA 段不是合法 JSON：{}", e));
+                issues.push(format!("DATA 段不是合法 JSON：{e}"));
                 None
             }
         }
@@ -155,7 +155,7 @@ fn audit_persons(data: &JVal) -> PersonsAudit {
             })
             .any(|x| x.chars().any(|c| c.is_ascii_alphabetic() || is_cjk(c)));
         if !has_human {
-            issues.push(format!("此人 n 数组全部污染无法识别：{}", pid));
+            issues.push(format!("此人 n 数组全部污染无法识别：{pid}"));
         }
     }
     let total_names: usize = candidates.iter().map(|(_, items)| items.len()).sum();
@@ -250,12 +250,10 @@ pub fn run(root: &Path, args: &[String]) -> anyhow::Result<ExitCode> {
         let dobj = as_obj(&data).cloned().unwrap_or_default();
         let refs_n = obj_get(&dobj, "refs")
             .and_then(as_obj)
-            .map(|o| o.len())
-            .unwrap_or(0);
+            .map_or(0, Vec::len);
         let revs_n = obj_get(&dobj, "revs")
             .and_then(as_arr)
-            .map(|a| a.len())
-            .unwrap_or(0);
+            .map_or(0, Vec::len);
         println!(
             "DATA 摘要：persons={}，n 数组总元素={}，形态={}，refs={}，revisions={}",
             pa.persons_n,
@@ -291,13 +289,12 @@ pub fn run(root: &Path, args: &[String]) -> anyhow::Result<ExitCode> {
                             );
                         } else {
                             let se = String::from_utf8_lossy(&out.stderr).trim().to_string();
-                            let detail = if !so.is_empty() { so } else { se };
-                            issues.push(format!("persons／refs 段与真值库派生不一致（跑 dbtool export-catalog 重派生后重装）：{}", detail));
+                            let detail = if so.is_empty() { se } else { so };
+                            issues.push(format!("persons／refs 段与真值库派生不一致（跑 dbtool export-catalog 重派生后重装）：{detail}"));
                         }
                     }
                     Err(e) => println!(
-                        "派生一致性：dbtool export-catalog 调起失败，降级跳过（{}）",
-                        e
+                        "派生一致性：dbtool export-catalog 调起失败，降级跳过（{e}）"
                     ),
                 },
                 Err(_) => println!("派生一致性：无法定位当前可执行文件，降级跳过"),
@@ -309,7 +306,7 @@ pub fn run(root: &Path, args: &[String]) -> anyhow::Result<ExitCode> {
     println!("审计文件：{}", path.display());
     println!("DATA 数据完整性审计问题：{} 处", issues.len());
     for x in &issues {
-        println!(" - {}", x);
+        println!(" - {x}");
     }
-    Ok(ExitCode::from(if issues.is_empty() { 0 } else { 1 }))
+    Ok(ExitCode::from(u8::from(!issues.is_empty())))
 }

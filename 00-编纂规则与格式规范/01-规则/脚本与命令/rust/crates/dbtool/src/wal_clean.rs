@@ -1,9 +1,9 @@
-//! `dbtool wal-clean` —— 清理孤立的 WAL/SHM 残留文件（替代 clean_wal.py）。
+//! `dbtool wal-clean` —— 清理孤立的 WAL/SHM 残留文件（替代 `clean_wal.py`）。
 //!
 //! 背景：DuckDB／SQLite 在异常退出后会残留 `*.wal`／`*.shm` 文件，导致再次打开时
 //! 报错或写入能力受损。本器扫描仓库内两类残留并删除（库文件须处于关闭状态）：
 //!   - SQLite：`*.db-wal`、`*.db-shm`
-//!   - DuckDB：`*.duckdb.wal`、`*.duckdb.wal.tmp`
+//!   - `DuckDB`：`*.duckdb.wal`、`*.duckdb.wal.tmp`
 //!
 //! 只读扫描＋删除，不打开数据库；默认 dry-run（只报告），`--apply` 才落盘。
 //! 零 unsafe、零第三方依赖。
