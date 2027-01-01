@@ -166,3 +166,24 @@ V60.12.6.4	corpus_gap	12978	CL-RM-509392	official_doc	primary	D2	w2g8-b206	suppl
 V60.12.6.4	corpus_gap	12978	CL-RM-509393	official_doc	primary	D2	w2g8-b206	supplemented	src.conf(5)：WITHOUT_SPLIT_KERNEL_DEBUG
 V60.12.6.4	corpus_gap	12910	CL-RM-509394	official_doc	primary	D2	w2g8-b206	supplemented	pkgsrc guide：INSTALL_UNSTRIPPED
 V60.12.6.4	corpus_gap	12972	CL-RM-509395	official_doc	primary	D2	w2g8-b206	supplemented	kerneldebug：主机带符号 kernel、目标可 stripped
+V60.12.6.5	corpus_gap	13032	CL-RM-509850	official_doc	primary	D2	w2g8-b207	supplemented	NetBSD ddb(4)：内核内调试器
+V60.12.6.5	corpus_gap	13033	CL-RM-509851	official_doc	primary	D2	w2g8-b207	supplemented	NetBSD crash(8)：检视与调试系统映像
+V60.12.6.5	corpus_gap	13033	CL-RM-509852	official_doc	primary	D2	w2g8-b207	supplemented	NetBSD crash(8)：语法同 ddb
+V60.12.6.5	corpus_gap	12971	CL-RM-509853	official_doc	primary	D2	w2g8-b207	supplemented	FreeBSD kgdb(1)：基于 gdb 调试核心文件
+V60.12.6.5	corpus_gap	12973	CL-RM-509854	official_doc	primary	D2	w2g8-b207	supplemented	OpenBSD ddb(4)：类 gdb 语法
+V60.12.7.1	corpus_gap	12922	CL-RM-509855	official_doc	primary	D2	w2g8-b207	supplemented	OpenBSD Innovations：tmux 2007 始创
+V60.12.7.1	corpus_gap	12922	CL-RM-509856	official_doc	primary	D2	w2g8-b207	supplemented	OpenBSD Innovations：mandoc 2008 始创
+V60.12.7.1	corpus_gap	12922	CL-RM-509857	official_doc	primary	D2	w2g8-b207	supplemented	OpenBSD Innovations：LibreSSL 2014-04-13 始创
+V60.12.7.1	corpus_gap	12922	CL-RM-509858	official_doc	primary	D2	w2g8-b207	supplemented	OpenBSD Innovations：doas 2015-07-16 引入
+V60.12.7.2	corpus_gap	12724	CL-RM-509859	official_doc	primary	D2	w2g8-b207	supplemented	OpenBSD Goals：许可政策（GPL 新增代码不接受）
+V60.12.7.2	corpus_gap	12724	CL-RM-509860	official_doc	primary	D2	w2g8-b207	supplemented	OpenBSD Goals：ANY PURPOSE 无限制
+V60.12.7.2	corpus_gap	12922	CL-RM-509861	official_doc	primary	D2	w2g8-b207	supplemented	OpenBSD Innovations：LibreSSL 为 OpenSSL 1.0.1g 分叉
+V60.12.7.3	corpus_gap	12922	CL-RM-509862	official_doc	primary	D2	w2g8-b207	supplemented	OpenBSD Innovations：OpenSSH 为 SSH 1.2.12 分叉
+V60.12.7.3	corpus_gap	12922	CL-RM-509863	official_doc	primary	D2	w2g8-b207	supplemented	OpenBSD Innovations：特权分离 2002 年首现
+V60.12.7.3	corpus_gap	13034	CL-RM-509864	official_doc	primary	D2	w2g8-b207	supplemented	Debian openssh-server：portable 版 OpenSSH
+V60.12.7.3	corpus_gap	12928	CL-RM-509865	official_doc	primary	D2	w2g8-b207	supplemented	FreeBSD 14.0 relnotes：OpenSSH 9.5p1
+V60.12.7.4	corpus_gap	12928	CL-RM-509866	official_doc	primary	D2	w2g8-b207	supplemented	FreeBSD 14.0 relnotes：fmtree(8) 移除
+V60.12.7.4	corpus_gap	12928	CL-RM-509867	official_doc	primary	D2	w2g8-b207	supplemented	FreeBSD 14.0 relnotes：minigzip(1) 移除
+V60.12.7.4	corpus_gap	12928	CL-RM-509868	official_doc	primary	D2	w2g8-b207	supplemented	FreeBSD 14.0 relnotes：portsnap(8) 移除
+V60.12.7.4	corpus_gap	12928	CL-RM-509869	official_doc	primary	D2	w2g8-b207	supplemented	FreeBSD 14.0 relnotes：telnetd(8) 移除
+V60.12.7.4	corpus_gap	12922	CL-RM-509870	official_doc	primary	D2	w2g8-b207	supplemented	OpenBSD Innovations：mandoc 2009-04-06 引入
