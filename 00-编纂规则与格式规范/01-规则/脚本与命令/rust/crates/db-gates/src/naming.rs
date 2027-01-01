@@ -70,16 +70,18 @@ const RESERVED: &[&str] = &[
     "with",
 ];
 
-fn snake_re() -> &'static Regex {
-    static RE: OnceLock<Regex> = OnceLock::new();
-    RE.get_or_init(|| Regex::new(r"^[a-z][a-z0-9_]*$").expect("snake regex"))
+fn snake_re() -> Option<&'static Regex> {
+    static RE: OnceLock<Option<Regex>> = OnceLock::new();
+    RE.get_or_init(|| Regex::new(r"^[a-z][a-z0-9_]*$").ok())
+        .as_ref()
 }
 
+/// 审计表名与列名：必须匹配 `snake_case`，且不得使用 SQL 保留字。
 #[must_use]
 pub fn audit_naming(db: &str, tables: &[TableMeta], cols: &[ColumnMeta]) -> Vec<Finding> {
     let mut out = Vec::new();
     for t in tables {
-        if !snake_re().is_match(&t.name) {
+        if !snake_re().is_some_and(|re| re.is_match(&t.name)) {
             out.push(Finding::fail(db, &t.name, "", "NAME_TABLE", &t.name));
         }
         if RESERVED.contains(&t.name.to_lowercase().as_str()) {
@@ -87,7 +89,7 @@ pub fn audit_naming(db: &str, tables: &[TableMeta], cols: &[ColumnMeta]) -> Vec<
         }
     }
     for c in cols {
-        if !snake_re().is_match(&c.name) {
+        if !snake_re().is_some_and(|re| re.is_match(&c.name)) {
             out.push(Finding::fail(db, &c.table, &c.name, "NAME_COLUMN", &c.name));
         }
         if RESERVED.contains(&c.name.to_lowercase().as_str()) {
