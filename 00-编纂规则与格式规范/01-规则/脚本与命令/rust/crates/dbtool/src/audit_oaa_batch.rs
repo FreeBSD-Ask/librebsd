@@ -230,7 +230,10 @@ fn read_jsonl(path: &Path) -> (Vec<Rec>, usize, Vec<(usize, String)>) {
     for (i, line) in lines.iter().enumerate() {
         match serde_json::from_str::<Value>(line) {
             Ok(Value::Object(_)) => recs.push(rec_from_line(line)),
-            Ok(other) => errors.push((i.saturating_add(1), format!("非 JSON 对象：{}", json_type_name(&other)))),
+            Ok(other) => errors.push((
+                i.saturating_add(1),
+                format!("非 JSON 对象：{}", json_type_name(&other)),
+            )),
             Err(e) => errors.push((i.saturating_add(1), format!("JSON 非法：{e}"))),
         }
     }
@@ -291,20 +294,19 @@ fn read_shard(path: &Path) -> (Vec<Rec>, usize, Option<String>) {
 // ── 审计判据 S1–S7 ──────────────────────────────────────────────────────
 
 fn data_files(dir: &Path) -> Vec<PathBuf> {
-    let mut v: Vec<PathBuf> = fs::read_dir(dir)
-        .map_or_default(|rd| {
-            rd.filter_map(std::result::Result::ok)
-                .map(|e| e.path())
-                .filter(|p| {
-                    p.is_file()
-                        && EXTS.contains(&ext_lower(p).as_str())
-                        && !p
-                            .file_name()
-                            .and_then(|n| n.to_str())
-                            .is_some_and(|n| n.starts_with('.'))
-                })
-                .collect()
-        });
+    let mut v: Vec<PathBuf> = fs::read_dir(dir).map_or_default(|rd| {
+        rd.filter_map(std::result::Result::ok)
+            .map(|e| e.path())
+            .filter(|p| {
+                p.is_file()
+                    && EXTS.contains(&ext_lower(p).as_str())
+                    && !p
+                        .file_name()
+                        .and_then(|n| n.to_str())
+                        .is_some_and(|n| n.starts_with('.'))
+            })
+            .collect()
+    });
     v.sort();
     v
 }
@@ -1027,7 +1029,9 @@ fn ledger_index(dir: &Path) -> LedgerIndex {
             errors.push(format!("{name}:{lineno} {msg}"));
         }
         for rec in records {
-            let key = if let Some(Value::String(s)) = rec.get("key") { s.clone() } else {
+            let key = if let Some(Value::String(s)) = rec.get("key") {
+                s.clone()
+            } else {
                 errors.push(format!("{name} 有记录缺 key 字段"));
                 continue;
             };
@@ -1106,12 +1110,15 @@ fn anchors_from_outline(directory: &Path) -> (AnchorSet, Vec<String>) {
             .map_or_default(|r| r.to_string_lossy().replace('\\', "/"));
         for m in rm_pat.captures_iter(&txt) {
             let k = anchor_key(&m[1], &m[3], &rel);
-            *occ.entry(k).or_insert(0) = (*occ.entry(k).or_insert(0)).saturating_add(1);
-            *per_host.entry(rel.clone()).or_insert(0) = (*per_host.entry(rel.clone()).or_insert(0)).saturating_add(1);
+            let e = occ.entry(k).or_insert(0);
+            *e = e.saturating_add(1);
+            *per_host.entry(rel.clone()).or_insert(0) =
+                (*per_host.entry(rel.clone()).or_insert(0)).saturating_add(1);
         }
         for m in mi_pat.captures_iter(&txt) {
             let k = anchor_key("MAIL_INSIGHT", m[1].trim(), &rel);
-            *occ.entry(k.clone()).or_insert(0) = (*occ.entry(k.clone()).or_insert(0)).saturating_add(1);
+            *occ.entry(k.clone()).or_insert(0) =
+                (*occ.entry(k.clone()).or_insert(0)).saturating_add(1);
             mi_keys.insert(k);
         }
     }
@@ -1187,7 +1194,8 @@ fn anchors_from_file(path: &Path) -> (AnchorSet, Vec<String>) {
             mi_keys.insert(k);
         } else {
             let host = k.splitn(3, '|').nth(2).unwrap_or("").to_string();
-            *per_host.entry(host).or_insert(0) = (*per_host.entry(host).or_insert(0)).saturating_add(1);
+            let e = per_host.entry(host).or_insert(0);
+            *e = e.saturating_add(1);
         }
     }
     (
@@ -1266,8 +1274,10 @@ fn anchors_from_git(rev: &str, repo_root: &Path) -> (AnchorSet, Vec<String>) {
                     continue;
                 };
                 let key = anchor_key(&m[1], &m[3], &rel);
-                *per_host.entry(rel).or_insert(0) = (*per_host.entry(rel).or_insert(0)).saturating_add(1);
-                *occ.entry(key).or_insert(0) = (*occ.entry(key).or_insert(0)).saturating_add(1);
+                let e = per_host.entry(rel).or_insert(0);
+                *e = e.saturating_add(1);
+                let e = occ.entry(key).or_insert(0);
+                *e = e.saturating_add(1);
             } else {
                 let mid = mtch
                     .split_once("MAIL_INSIGHT:")
@@ -1277,7 +1287,8 @@ fn anchors_from_git(rev: &str, repo_root: &Path) -> (AnchorSet, Vec<String>) {
                 }
                 let key = anchor_key("MAIL_INSIGHT", mid, &rel);
                 mi_keys.insert(key.clone());
-                *occ.entry(key).or_insert(0) = (*occ.entry(key).or_insert(0)).saturating_add(1);
+                let e = occ.entry(key).or_insert(0);
+                *e = e.saturating_add(1);
             }
         }
     }
@@ -1438,7 +1449,10 @@ fn cmd_reconcile(
     }
     let beacon: Value = if let Some(v) = fs::read_to_string(&beacon_json)
         .ok()
-        .and_then(|t| serde_json::from_str(&t).ok()) { v } else {
+        .and_then(|t| serde_json::from_str(&t).ok())
+    {
+        v
+    } else {
         println!("  依赖缺失：浮标读取失败");
         return 2;
     };
@@ -1578,7 +1592,8 @@ fn cmd_reconcile(
         let rel = key.splitn(3, '|').nth(2).unwrap_or("");
         for g in CLAIM_GROUPS {
             if claims.get(g).is_some_and(|s| s.contains(rel)) {
-                *occ_done.get_mut(g).unwrap() = (*occ_done.get_mut(g).unwrap()).saturating_add(*n as i64);
+                *occ_done.get_mut(g).unwrap() =
+                    (*occ_done.get_mut(g).unwrap()).saturating_add(*n as i64);
                 break;
             }
         }
@@ -1615,7 +1630,8 @@ fn cmd_reconcile(
         if k.matches('|').count() >= 2
             && let Some(host) = k.splitn(3, '|').nth(2)
         {
-            *host_keys.entry(host.to_string()).or_insert(0) = (*host_keys.entry(host.to_string()).or_insert(0)).saturating_add(1);
+            *host_keys.entry(host.to_string()).or_insert(0) =
+                (*host_keys.entry(host.to_string()).or_insert(0)).saturating_add(1);
         }
     }
     let per_host_map: BTreeMap<String, usize> = as_.per_host.clone();
@@ -1750,7 +1766,10 @@ fn cmd_reconcile(
         println!(
             "  ⚠ other {} 条须人工裁（逐条见 {}）",
             other,
-            csv_path.map_or_else(|| "未给 --csv，故未落盘".to_string(), |p| p.display().to_string())
+            csv_path.map_or_else(
+                || "未给 --csv，故未落盘".to_string(),
+                |p| p.display().to_string()
+            )
         );
         if fail_on_other {
             fails.push(format!("other {other} 条（--fail-on-other）"));
@@ -1905,7 +1924,7 @@ fn mutate_key_ambiguous(shards: &Path, judg: &Path) {
         rewrite_recs(&sp, |r| {
             let mut v = r.vals.clone();
             let pk = r.get("pk").and_then(Value::as_i64).unwrap_or(0);
-            v.push(("id".into(), Value::from(1000.saturating_add(pk))));
+            v.push(("id".into(), Value::from(1000_i64.saturating_add(pk))));
             v
         });
         let jp = judg.join(name);
@@ -1918,7 +1937,7 @@ fn mutate_key_ambiguous(shards: &Path, judg: &Path) {
                 .and_then(|x| x.parse().ok())
                 .unwrap_or(0);
             v.push(("pk".into(), Value::from(pk)));
-            v.push(("id".into(), Value::from(1000.saturating_add(pk))));
+            v.push(("id".into(), Value::from(1000_i64.saturating_add(pk))));
             v
         });
     }
@@ -1939,7 +1958,7 @@ fn mutate_key_all_mismatch(shards: &Path, judg: &Path) {
         rewrite_recs(&sp, |r| {
             let mut v = r.vals.clone();
             let pk = r.get("pk").and_then(Value::as_i64).unwrap_or(0);
-            v.push(("id".into(), Value::from(1000.saturating_add(pk))));
+            v.push(("id".into(), Value::from(1000_i64.saturating_add(pk))));
             v
         });
         let jp = judg.join(name);
@@ -1955,14 +1974,17 @@ fn mutate_key_all_mismatch(shards: &Path, judg: &Path) {
                 if k == "key" {
                     vals.push((
                         k.clone(),
-                        Value::from(format!("host-a|{}|05-卷册大纲/x.md", pk.saturating_add(500))),
+                        Value::from(format!(
+                            "host-a|{}|05-卷册大纲/x.md",
+                            pk.saturating_add(500)
+                        )),
                     ));
                 } else {
                     vals.push((k.clone(), val.clone()));
                 }
             }
             vals.push(("pk".into(), Value::from(pk.saturating_add(100))));
-            vals.push(("id".into(), Value::from(2000.saturating_add(pk))));
+            vals.push(("id".into(), Value::from(2000_i64.saturating_add(pk))));
             vals
         });
     }
@@ -2370,7 +2392,8 @@ fn expect_reconcile(title: &str, case_dir: &Path, failures: &mut Vec<String>) {
     let mut cats: BTreeMap<String, usize> = BTreeMap::new();
     for r in body {
         if r.len() > 1 {
-            *cats.entry(r[1].clone()).or_insert(0) = (*cats.entry(r[1].clone()).or_insert(0)).saturating_add(1);
+            *cats.entry(r[1].clone()).or_insert(0) =
+                (*cats.entry(r[1].clone()).or_insert(0)).saturating_add(1);
         }
     }
     for (category, n) in want {

@@ -194,7 +194,9 @@ fn dechunk(data: &[u8]) -> Vec<u8> {
     let mut i = 0;
     while i < data.len() {
         let mut j = i;
-        while j.saturating_add(1) < data.len() && !(data[j] == b'\r' && data[j.saturating_add(1)] == b'\n') {
+        while j.saturating_add(1) < data.len()
+            && !(data[j] == b'\r' && data[j.saturating_add(1)] == b'\n')
+        {
             j = j.saturating_add(1);
         }
         let size_str = String::from_utf8_lossy(&data[i..j]);
@@ -217,7 +219,8 @@ fn find_subslice(haystack: &[u8], needle: &[u8]) -> Option<usize> {
     if needle.is_empty() || haystack.len() < needle.len() {
         return None;
     }
-    (0..=haystack.len().saturating_sub(needle.len())).find(|&i| &haystack[i..i.saturating_add(needle.len())] == needle)
+    (0..=haystack.len().saturating_sub(needle.len()))
+        .find(|&i| &haystack[i..i.saturating_add(needle.len())] == needle)
 }
 
 fn hdr_get<'a>(headers: &'a [(String, String)], name: &str) -> Option<&'a str> {
@@ -403,12 +406,14 @@ fn inflate_block(
             if idx >= 29 {
                 return None;
             }
-            let length = (LENGTH_BASE[idx] as usize).saturating_add(br.bits(u32::from(LENGTH_EXTRA[idx]))? as usize);
+            let length = (LENGTH_BASE[idx] as usize)
+                .saturating_add(br.bits(u32::from(LENGTH_EXTRA[idx]))? as usize);
             let dsym = decode(br, dist)? as usize;
             if dsym >= 30 {
                 return None;
             }
-            let distance = (DIST_BASE[dsym] as usize).saturating_add(br.bits(u32::from(DIST_EXTRA[dsym]))? as usize);
+            let distance = (DIST_BASE[dsym] as usize)
+                .saturating_add(br.bits(u32::from(DIST_EXTRA[dsym]))? as usize);
             if distance == 0 || distance > out.len() {
                 return None;
             }
@@ -526,7 +531,7 @@ fn gzip_decompress(data: &[u8]) -> Option<Vec<u8>> {
             return None;
         }
         let xlen = data[pos] as usize | (data[pos.saturating_add(1)] as usize) << 8;
-        pos = pos.saturating_add(2.saturating_add(xlen));
+        pos = pos.saturating_add(2usize.saturating_add(xlen));
     }
     if flg & 0x08 != 0 {
         // FNAME
@@ -905,7 +910,9 @@ fn set_file_mtime(path: &Path, epoch_secs: i64) {
 // 简化 filetime：用 std::fs::File 的时间戳。这里用 platform set_file_times via
 // std::fs::FileTimes（stable since 1.75）。
 fn filetime_from_unix(secs: i64) -> std::fs::FileTimes {
-    let t = SystemTime::UNIX_EPOCH.saturating_add(Duration::from_secs(secs.max(0) as u64));
+    let t = SystemTime::UNIX_EPOCH
+        .checked_add(Duration::from_secs(secs.max(0) as u64))
+        .unwrap_or(SystemTime::UNIX_EPOCH);
     std::fs::FileTimes::new().set_modified(t)
 }
 
@@ -975,7 +982,9 @@ fn handle_defective(mut stream: TcpStream, root: PathBuf) -> std::io::Result<()>
     let target = if rel.is_empty() { "index.html" } else { rel };
 
     let full = root.join(target);
-    let meta = if let Ok(m) = std::fs::metadata(&full) { m } else {
+    let meta = if let Ok(m) = std::fs::metadata(&full) {
+        m
+    } else {
         // 404
         stream.write_all(b"HTTP/1.0 404 Not Found\r\n")?;
         write_defective_headers(&mut stream, None, None, true)?;
@@ -1000,8 +1009,7 @@ fn handle_defective(mut stream: TcpStream, root: PathBuf) -> std::io::Result<()>
     let lm_str = lm.map(mtime_string);
 
     let not_modified = match (&ims, lm) {
-        (Some(ims), Some(lm)) => parse_http_date(ims)
-            .is_some_and(|ims_t| lm <= ims_t),
+        (Some(ims), Some(lm)) => parse_http_date(ims).is_some_and(|ims_t| lm <= ims_t),
         _ => false,
     };
     if not_modified {
@@ -1212,13 +1220,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
         let (fails, rep) = report(&rows, &title);
         let mut out = rep;
         if !opts.record.is_empty() {
-            write_record(
-                &opts.record,
-                &rows,
-                &title,
-                i32::from(fails != 0),
-                &ctx,
-            );
+            write_record(&opts.record, &rows, &title, i32::from(fails != 0), &ctx);
             out.push_str(&format!("  record: {}\n", shown_path(&opts.record)));
         }
         flush(&out, "");
@@ -1233,10 +1235,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
     // 进程内起服务器：不派生任何子进程，也就没有命令注入面。
     // --keep 仍被接受以兼容旧 CLI，但已无子进程可留。
     if !crate::serve_index::spawn_server_on(HOST, port, docroot) {
-        flush(
-            "",
-            &format!("服务器未就绪（port={port}）：无法绑定端口\n"),
-        );
+        flush("", &format!("服务器未就绪（port={port}）：无法绑定端口\n"));
         return Ok(ExitCode::from(2));
     }
 
@@ -1258,13 +1257,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
     let (fails, r) = rep;
     let mut out = r;
     if !opts.record.is_empty() {
-        write_record(
-            &opts.record,
-            &rows,
-            &title,
-            i32::from(fails != 0),
-            &ctx,
-        );
+        write_record(&opts.record, &rows, &title, i32::from(fails != 0), &ctx);
         out.push_str(&format!("  record: {}\n", shown_path(&opts.record)));
     }
     flush(&out, "");
@@ -1369,11 +1362,15 @@ fn write_record(path: &str, rows: &[Row], title: &str, exit_code: i32, ctx: &Ctx
 
 fn cmd_selftest(root: &Path) -> ExitCode {
     let (server, _) = paths(root); // 取真实服务器二进制（H 项自起临时实例用）；下方 root 会被缺陷服务器临时目录遮蔽
-    let port = if let Some(p) = free_port() { p } else {
+    let port = if let Some(p) = free_port() {
+        p
+    } else {
         eprintln!("自检失败：无法分配端口");
         return ExitCode::from(2);
     };
-    let (listener, root) = if let Some(x) = start_defective(port) { x } else {
+    let (listener, root) = if let Some(x) = start_defective(port) {
+        x
+    } else {
         eprintln!("自检失败：内置缺陷服务器未就绪");
         return ExitCode::from(2);
     };

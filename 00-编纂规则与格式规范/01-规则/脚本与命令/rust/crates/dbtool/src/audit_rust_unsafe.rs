@@ -987,7 +987,9 @@ pub fn run(root: &Path, argv: &[String]) -> Result<ExitCode> {
             }
             "--root" => {
                 i += 1;
-                if let Some(v) = argv.get(i) { root_arg = Some(v.clone()) } else {
+                if let Some(v) = argv.get(i) {
+                    root_arg = Some(v.clone())
+                } else {
                     epr!("audit_rust_unsafe.py: error: argument --root: expected one argument");
                     return Ok(ExitCode::from(2));
                 }

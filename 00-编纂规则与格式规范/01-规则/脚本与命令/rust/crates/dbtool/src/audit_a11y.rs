@@ -407,9 +407,7 @@ fn judge(data: &Value) -> (bool, Vec<String>) {
         let sub: Vec<String> = errs
             .iter()
             .take(3)
-            .map(|e| {
-                e.as_str().map_or_else(|| e.to_string(), tail_chars_of_120)
-            })
+            .map(|e| e.as_str().map_or_else(|| e.to_string(), tail_chars_of_120))
             .collect();
         lines.push(format!("   INFO 页面错误: {}", sub.join("; ")));
     }
@@ -424,7 +422,9 @@ fn tail_chars_of_120(s: &str) -> String {
 
 /// 复刻 `cmd_selftest。返回值：0` 命中／1 未命中；输出经 flush（平台换行）。
 fn cmd_selftest(index: &Path, pw_uri: &str, axe: &Path) -> u8 {
-    let src = if let Ok(s) = std::fs::read_to_string(index) { s } else {
+    let src = if let Ok(s) = std::fs::read_to_string(index) {
+        s
+    } else {
         flush("selftest FAIL：无法读取 index.html\n", "");
         return 1;
     };
@@ -458,7 +458,9 @@ fn cmd_selftest(index: &Path, pw_uri: &str, axe: &Path) -> u8 {
     }
     let (data, tail_out) = run_scan(&f, pw_uri, axe);
     let _ = std::fs::remove_dir_all(&td);
-    let data = if let Some(d) = data { d } else {
+    let data = if let Some(d) = data {
+        d
+    } else {
         flush(&format!("selftest FAIL：扫描器未产出（{tail_out}）\n"), "");
         return 1;
     };
@@ -552,7 +554,9 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
         );
         return Ok(ExitCode::from(2));
     }
-    let pw = if let Some(p) = resolve_playwright_entry(root) { p } else {
+    let pw = if let Some(p) = resolve_playwright_entry(root) {
+        p
+    } else {
         flush(
             "依赖缺失：playwright 入口解析失败（候选均不存在）（exit 2）\n",
             "",
@@ -573,7 +577,9 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
     }
 
     let (data, tail) = run_scan(&index, &pw_uri, &axe);
-    let data = if let Some(d) = data { d } else {
+    let data = if let Some(d) = data {
+        d
+    } else {
         flush(&format!("扫描失败：{tail}\n"), "");
         return Ok(ExitCode::from(2));
     };

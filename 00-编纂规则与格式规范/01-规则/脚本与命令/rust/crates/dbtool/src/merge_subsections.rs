@@ -219,7 +219,9 @@ fn load_fragments(
         let sub_re = rx(r"^(\d{1,3})\.(\d{1,3})\.(\d{1,4})$");
         for r in &tsv.rows {
             let sub_no = r.get("sub_no").map_or("", |s| s.trim());
-            let ms = if let Some(c) = sub_re.captures(sub_no) { c } else {
+            let ms = if let Some(c) = sub_re.captures(sub_no) {
+                c
+            } else {
                 esay!("FATAL fragment {fnm} sub_no 形制非法：{sub_no:?}");
                 std::process::exit(2);
             };
@@ -232,12 +234,8 @@ fn load_fragments(
                 .or_default()
                 .push(Frag {
                     sub: p,
-                    title: r
-                        .get("title")
-                        .map_or_default(|s| s.trim().to_string()),
-                    evidence: r
-                        .get("evidence")
-                        .map_or_default(|s| s.trim().to_string()),
+                    title: r.get("title").map_or_default(|s| s.trim().to_string()),
+                    evidence: r.get("evidence").map_or_default(|s| s.trim().to_string()),
                 });
         }
     }
@@ -662,9 +660,7 @@ fn cmd_selftest() -> i32 {
         false,
     )
     .0;
-    let deleted = new3
-        .as_deref()
-        .is_some_and(|t| !t.contains("1.1.2"));
+    let deleted = new3.as_deref().is_some_and(|t| !t.contains("1.1.2"));
     if deleted {
         ok.push("正例 删行同步".into());
     } else {

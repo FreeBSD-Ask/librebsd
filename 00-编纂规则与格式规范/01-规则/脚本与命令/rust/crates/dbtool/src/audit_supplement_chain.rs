@@ -1,4 +1,19 @@
-#![expect(missing_docs, clippy::unwrap_used, clippy::manual_let_else, clippy::unwrap_in_result, clippy::too_many_lines, clippy::items_after_statements, clippy::match_same_arms, clippy::missing_errors_doc, clippy::struct_field_names, clippy::get_first, clippy::map_unwrap_or, clippy::used_underscore_binding, clippy::unnecessary_wraps, reason = "CLI/移植模块剩余风格 lint 不影响正确性，后续逐步收敛")]
+#![expect(
+    missing_docs,
+    clippy::unwrap_used,
+    clippy::manual_let_else,
+    clippy::unwrap_in_result,
+    clippy::too_many_lines,
+    clippy::items_after_statements,
+    clippy::match_same_arms,
+    clippy::missing_errors_doc,
+    clippy::struct_field_names,
+    clippy::get_first,
+    clippy::map_unwrap_or,
+    clippy::used_underscore_binding,
+    clippy::unnecessary_wraps,
+    reason = "CLI/移植模块剩余风格 lint 不影响正确性，后续逐步收敛"
+)]
 //! `dbtool audit-supplement-chain` —— `第四十三件门禁：DOC_MINE` 补证链（替代 `audit_supplement_chain.py`）。
 //!
 //! `判据正文见《DOC_MINE` 补证块格式规则》§八 D1—D6：
@@ -175,7 +190,10 @@ struct Finding {
 // ── 杂项 ──────────────────────────────────────────────────────────────────────
 
 fn rel(root: &Path, p: &Path) -> String {
-    p.strip_prefix(root).map_or_else(|_| p.to_string_lossy().to_string(), |x| x.to_string_lossy().replace('\\', "/"))
+    p.strip_prefix(root).map_or_else(
+        |_| p.to_string_lossy().to_string(),
+        |x| x.to_string_lossy().replace('\\', "/"),
+    )
 }
 
 /// 读 TSV（utf-8-sig，tab 分隔）为行字典；缺文件返回空。
@@ -398,11 +416,17 @@ fn scan_blocks(root: &Path, outline: &Path) -> (Vec<Block>, Vec<String>) {
                     line4: None,
                     shape_ok: false,
                 };
-                let seg: Vec<&str> = lines.iter().skip((i).saturating_add(1)).take(4).copied().collect();
+                let seg: Vec<&str> = lines
+                    .iter()
+                    .skip((i).saturating_add(1))
+                    .take(4)
+                    .copied()
+                    .collect();
                 if seg.len() >= 4
                     && seg.get(1).copied().unwrap_or_default().trim().is_empty()
                     && seg.get(3).copied().unwrap_or_default().trim().is_empty()
-                    && let Some(hm) = head_re.captures(seg.get(0).copied().unwrap_or_default().trim())
+                    && let Some(hm) =
+                        head_re.captures(seg.get(0).copied().unwrap_or_default().trim())
                 {
                     row.head = Some(hm["head"].trim().to_string());
                     row.lv = Some(hm["lv"].to_string());
@@ -627,10 +651,7 @@ fn ref_rows(db: &Path, ids: &[String]) -> HashMap<String, HashMap<String, String
                     .unwrap_or("")
                     .to_string(),
             );
-            m.insert(
-                "year".to_string(),
-                r.get("year").map_or_default(vstr),
-            );
+            m.insert("year".to_string(), r.get("year").map_or_default(vstr));
             m.insert(
                 "file_path".to_string(),
                 r.get("file_path")
@@ -881,9 +902,7 @@ fn check(outline: &Path, claim_db: &Path, ref_db: &Path, vol: Option<&str>) -> V
                                     &mut f,
                                 );
                             }
-                            if s.get("claim_id")
-                                .is_none_or(|x| x.trim().is_empty())
-                            {
+                            if s.get("claim_id").is_none_or(|x| x.trim().is_empty()) {
                                 add(
                                     "D1",
                                     "FAIL",
@@ -1182,12 +1201,7 @@ fn check(outline: &Path, claim_db: &Path, ref_db: &Path, vol: Option<&str>) -> V
 
     for rid in &ref_ids_early {
         if !refs.contains_key(rid) {
-            add(
-                "D3",
-                "FAIL",
-                format!("ref{rid} 不在 references 表"),
-                &mut f,
-            );
+            add("D3", "FAIL", format!("ref{rid} 不在 references 表"), &mut f);
         }
     }
 
@@ -1549,7 +1563,12 @@ fn check_d6(
                 add(
                     "D6",
                     "FAIL",
-                    format!("{} 台账 {} 但树 status={}", sid, state_status, rq(&st.status)),
+                    format!(
+                        "{} 台账 {} 但树 status={}",
+                        sid,
+                        state_status,
+                        rq(&st.status)
+                    ),
                     f,
                 );
             }
@@ -1602,12 +1621,7 @@ fn check_d6(
                     }
                     if kind == "row_mine" || kind == "commit_mine" {
                         if rref.is_empty() {
-                            add(
-                                "D6",
-                                "FAIL",
-                                format!("{sid} {kind} 缺 resolution_ref"),
-                                f,
-                            );
+                            add("D6", "FAIL", format!("{sid} {kind} 缺 resolution_ref"), f);
                         } else if !st.anchors.contains(&rref) {
                             add(
                                 "D6",

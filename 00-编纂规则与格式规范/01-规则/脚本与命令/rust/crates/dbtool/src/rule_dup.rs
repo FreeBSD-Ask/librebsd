@@ -110,8 +110,7 @@ fn scope_files(root: &Path) -> Vec<PathBuf> {
 }
 
 fn read_text(path: &Path) -> String {
-    fs::read_to_string(path)
-        .map_or_default(|s| s.replace('\u{feff}', ""))
+    fs::read_to_string(path).map_or_default(|s| s.replace('\u{feff}', ""))
 }
 
 /// 剥围栏代码块，返回 (行号, 行文本)。
@@ -153,11 +152,7 @@ fn check_r1(files: &[PathBuf], root: &Path) -> Vec<String> {
                 if scheme_re().is_match(t) || !t.to_lowercase().ends_with(".md") {
                     continue;
                 }
-                if !p
-                    .parent()
-                    .map(|d| d.join(t))
-                    .is_some_and(|x| x.exists())
-                {
+                if !p.parent().map(|d| d.join(t)).is_some_and(|x| x.exists()) {
                     bad.push(format!("{} L{} → {}", rel_disp(root, p), i, t));
                 }
             }

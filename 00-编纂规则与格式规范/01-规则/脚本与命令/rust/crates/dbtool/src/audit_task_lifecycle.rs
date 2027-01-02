@@ -488,7 +488,9 @@ fn run_checks(root: &Path) -> Vec<Check> {
             continue;
         }
         let row = audit.iter().find(|r| r.get("任务 ID").trim() == slug);
-        let row = if let Some(r) = row { r } else {
+        let row = if let Some(r) = row {
+            r
+        } else {
             close_bad.push(format!("{slug} 无审计行"));
             continue;
         };
@@ -571,9 +573,7 @@ fn run_checks(root: &Path) -> Vec<Check> {
                     }
                 }
                 if !["git=", "备份=", "prebak="].iter().any(|t| ev.contains(t)) {
-                    field_bad.push(format!(
-                        "{tid} 收口证据缺 git=／备份=（历史 prebak= 仍认）"
-                    ));
+                    field_bad.push(format!("{tid} 收口证据缺 git=／备份=（历史 prebak= 仍认）"));
                 }
             }
         }
@@ -989,11 +989,7 @@ fn sha256_hex16(s: &str) -> String {
     let mut h = Sha256::new();
     h.update(s.as_bytes());
     let digest = h.finalize();
-    digest
-        .iter()
-        .take(8)
-        .map(|b| format!("{b:02x}"))
-        .collect()
+    digest.iter().take(8).map(|b| format!("{b:02x}")).collect()
 }
 
 fn report(rows: &[Check], title: &str) -> i32 {
@@ -1088,11 +1084,7 @@ fn fixture(root: &Path, a: &FixtureArgs) {
     };
     let changelog = if a.close { "id=1" } else { "—" };
     let name = if a.field { "夹具任务" } else { "" };
-    let type_v = if a.enum_ {
-        "需求／范围"
-    } else {
-        "杂项"
-    };
+    let type_v = if a.enum_ { "需求／范围" } else { "杂项" };
 
     let mut audit_rows: Vec<String> = Vec::new();
     if a.intake {

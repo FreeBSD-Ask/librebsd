@@ -336,9 +336,7 @@ fn check_b1(tag: &str, spec_path: &Path, cand_path: Option<&Path>, sampled: bool
                 return row(
                     "B1",
                     "FAIL",
-                    format!(
-                        "sampled 模式要求 spec 提供 pk_missing_count（跨度 {span}）"
-                    ),
+                    format!("sampled 模式要求 spec 提供 pk_missing_count（跨度 {span}）"),
                 );
             }
         };
@@ -372,9 +370,7 @@ fn check_b1(tag: &str, spec_path: &Path, cand_path: Option<&Path>, sampled: bool
             return row(
                 "B1",
                 "FAIL",
-                format!(
-                    "实取 {taken} 行 > 有效窗口行数 {valid}（跨度 {span} − 缺号 {missing}）"
-                ),
+                format!("实取 {taken} 行 > 有效窗口行数 {valid}（跨度 {span} − 缺号 {missing}）"),
             );
         }
         let mut detail = format!(
@@ -390,9 +386,7 @@ fn check_b1(tag: &str, spec_path: &Path, cand_path: Option<&Path>, sampled: bool
         if let Some(t) = spec.get("tag").and_then(|v| v.as_str())
             && t != tag
         {
-            detail.push_str(&format!(
-                "；⚠ spec tag={t} 与 --tag={tag} 不同（仅提示）"
-            ));
+            detail.push_str(&format!("；⚠ spec tag={t} 与 --tag={tag} 不同（仅提示）"));
         }
         return row("B1", "PASS", detail);
     }
@@ -410,23 +404,17 @@ fn check_b1(tag: &str, spec_path: &Path, cand_path: Option<&Path>, sampled: bool
         return row(
             "B1",
             "FAIL",
-            format!(
-                "n({n}) + pk_missing_count({m}) != 跨度({span})（pk_range {lo}–{hi}）"
-            ),
+            format!("n({n}) + pk_missing_count({m}) != 跨度({span})（pk_range {lo}–{hi}）"),
         );
     }
-    let mut detail = format!(
-        "spec 存在；pk_range {lo}–{hi}（跨度 {span}）；n={n}"
-    );
+    let mut detail = format!("spec 存在；pk_range {lo}–{hi}（跨度 {span}）；n={n}");
     if missing.is_none() && span != n {
         detail.push_str(&format!("；未声明缺号，区间含 {} 个空位", span - n));
     }
     if let Some(t) = spec.get("tag").and_then(|v| v.as_str())
         && t != tag
     {
-        detail.push_str(&format!(
-            "；⚠ spec tag={t} 与 --tag={tag} 不同（仅提示）"
-        ));
+        detail.push_str(&format!("；⚠ spec tag={t} 与 --tag={tag} 不同（仅提示）"));
     }
     row("B1", "PASS", detail)
 }
@@ -518,9 +506,7 @@ fn check_b2(spec_path: &Path, cand_path: &Path, srcdb_path: Option<&Path>) -> (V
                 vec![row(
                     "B2",
                     "SKIP",
-                    format!(
-                        "{static_}；未提供 --srcdb，源库存在性未核（SKIP，不得视为 PASS）"
-                    ),
+                    format!("{static_}；未提供 --srcdb，源库存在性未核（SKIP，不得视为 PASS）"),
                 )],
                 false,
             );
@@ -750,9 +736,7 @@ fn check_b3(
     }
     let mut detail = format!("narr {} 行；pk 集合与候选一致", narr.len());
     if semantics {
-        detail.push_str(&format!(
-            "；长度 {narr_min}–{narr_max} 合规、句末无标点"
-        ));
+        detail.push_str(&format!("；长度 {narr_min}–{narr_max} 合规、句末无标点"));
     }
     row("B3", "PASS", detail)
 }
@@ -1255,10 +1239,13 @@ pub fn run(_root: &Path, argv: &[String]) -> Result<ExitCode> {
     if args.selftest {
         return Ok(ExitCode::from(selftest()));
     }
-    let (tag, spec, cands) = if let (Some(t), Some(s), Some(c)) = (&args.tag, &args.spec, &args.candidates) { (t.clone(), s.clone(), c.clone()) } else {
-        println!("需要 --tag／--spec／--candidates（或使用 --selftest）");
-        return Ok(ExitCode::from(2));
-    };
+    let (tag, spec, cands) =
+        if let (Some(t), Some(s), Some(c)) = (&args.tag, &args.spec, &args.candidates) {
+            (t.clone(), s.clone(), c.clone())
+        } else {
+            println!("需要 --tag／--spec／--candidates（或使用 --selftest）");
+            return Ok(ExitCode::from(2));
+        };
     let (rows, dep) = run_checks(
         &tag,
         &spec,
@@ -1293,9 +1280,7 @@ const POS_IDS: [&str; 4] = [
 ];
 
 fn narr_text(pk: &str) -> String {
-    let head = format!(
-        "合成叙述占位（{pk}）：用于校验批次收口门禁的 pk 对账与叙述长度尾标点判据"
-    );
+    let head = format!("合成叙述占位（{pk}）：用于校验批次收口门禁的 pk 对账与叙述长度尾标点判据");
     let mut s: String = head
         .chars()
         .chain(std::iter::repeat_n('述', 90))
@@ -1531,9 +1516,7 @@ fn selftest() -> u8 {
                 ));
             }
             let fails = nrows.iter().filter(|r| r.status == "FAIL").count();
-            let rc = if ndep {
-                2
-            } else { i32::from(fails > 0) };
+            let rc = if ndep { 2 } else { i32::from(fails > 0) };
             if rc != 1 {
                 failures.push(format!("{code} 负向夹具退出码应为 1，实际 {rc}"));
             }

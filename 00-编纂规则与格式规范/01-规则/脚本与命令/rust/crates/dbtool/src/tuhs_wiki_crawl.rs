@@ -1,4 +1,20 @@
-#![expect(missing_docs, clippy::needless_borrow, clippy::too_many_lines, clippy::format_push_string, clippy::get_first, clippy::struct_field_names, clippy::useless_borrows_in_formatting, clippy::match_same_arms, clippy::expect_used, clippy::format_collect, clippy::items_after_statements, clippy::missing_errors_doc, clippy::unused_self, clippy::unwrap_used, reason = "CLI/移植模块剩余风格 lint 不影响正确性，后续逐步收敛")]
+#![expect(
+    missing_docs,
+    clippy::needless_borrow,
+    clippy::too_many_lines,
+    clippy::format_push_string,
+    clippy::get_first,
+    clippy::struct_field_names,
+    clippy::useless_borrows_in_formatting,
+    clippy::match_same_arms,
+    clippy::expect_used,
+    clippy::format_collect,
+    clippy::items_after_statements,
+    clippy::missing_errors_doc,
+    clippy::unused_self,
+    clippy::unwrap_used,
+    reason = "CLI/移植模块剩余风格 lint 不影响正确性，后续逐步收敛"
+)]
 //! TUHS Wiki 抓取器（替代 `tuhs_wiki_crawl.py`）。
 //!
 //! 递归抓取 `wiki.tuhs.org` 全站（14 命名空间＋子命名空间），双形态落盘
@@ -206,7 +222,11 @@ impl WikiTextToMarkdown {
     fn image(&mut self, inner: &str, context: &str) -> String {
         let parts: Vec<&str> = inner.splitn(2, '|').collect();
         let raw_target = parts.get(0).copied().unwrap_or_default().trim();
-        let alt = if parts.len() > 1 { parts.get(1).copied().unwrap_or_default().trim() } else { "" };
+        let alt = if parts.len() > 1 {
+            parts.get(1).copied().unwrap_or_default().trim()
+        } else {
+            ""
+        };
         let target = raw_target.split('?').next().unwrap_or("");
         self.result.link_count = (self.result.link_count).saturating_add(1);
         let url = if rx(r"(?i)^[a-z][a-z0-9+.-]*://").is_match(target) {
@@ -314,11 +334,15 @@ impl WikiTextToMarkdown {
             if chars.get(i).copied().unwrap_or_default() == Self::TOKEN_OPEN {
                 let mut j = (i).saturating_add(1);
                 let mut digits = String::new();
-                while j < chars.len() && chars.get(j).copied().unwrap_or_default().is_ascii_digit() {
+                while j < chars.len() && chars.get(j).copied().unwrap_or_default().is_ascii_digit()
+                {
                     digits.push(chars.get(j).copied().unwrap_or_default());
                     j = (j).saturating_add(1);
                 }
-                if j < chars.len() && chars.get(j).copied().unwrap_or_default() == Self::TOKEN_CLOSE && !digits.is_empty() {
+                if j < chars.len()
+                    && chars.get(j).copied().unwrap_or_default() == Self::TOKEN_CLOSE
+                    && !digits.is_empty()
+                {
                     let idx: usize = digits.parse().unwrap_or(usize::MAX);
                     if idx < self.tokens.len() {
                         restored.push_str(&self.tokens.get(idx).cloned().unwrap_or_default());
@@ -372,7 +396,9 @@ impl WikiTextToMarkdown {
                     while i < n {
                         let any_close = rx(&format!(r"(?i)</{tag}>"));
                         if any_close.is_match(&lines.get(i).cloned().unwrap_or_default()) {
-                            let before = any_close.replace(&lines.get(i).cloned().unwrap_or_default(), "").to_string();
+                            let before = any_close
+                                .replace(&lines.get(i).cloned().unwrap_or_default(), "")
+                                .to_string();
                             if !before.is_empty() {
                                 body_lines.push(before);
                             }
@@ -420,7 +446,8 @@ impl WikiTextToMarkdown {
             // 表格
             if rx(r"^\s*[|^]").is_match(&line) {
                 let mut table_lines: Vec<String> = Vec::new();
-                while i < n && rx(r"^\s*[|^]").is_match(&lines.get(i).cloned().unwrap_or_default()) {
+                while i < n && rx(r"^\s*[|^]").is_match(&lines.get(i).cloned().unwrap_or_default())
+                {
                     table_lines.push(lines.get(i).cloned().unwrap_or_default().clone());
                     i = (i).saturating_add(1);
                 }
@@ -436,7 +463,8 @@ impl WikiTextToMarkdown {
                 let mut list_lines: Vec<String> = Vec::new();
                 while i < n
                     && (rx(r"^\s*(?:\*|-)\s+").is_match(&lines.get(i).cloned().unwrap_or_default())
-                        || rx(r"^\s{0,2}\d+\.\s+").is_match(&lines.get(i).cloned().unwrap_or_default()))
+                        || rx(r"^\s{0,2}\d+\.\s+")
+                            .is_match(&lines.get(i).cloned().unwrap_or_default()))
                 {
                     list_lines.push(lines.get(i).cloned().unwrap_or_default().clone());
                     i = (i).saturating_add(1);
@@ -449,11 +477,22 @@ impl WikiTextToMarkdown {
             // 预格式化（行首 ≥2 空格）
             if rx(r"^ {2,}\S").is_match(&line) {
                 let mut pre_lines: Vec<String> = Vec::new();
-                while i < n && (rx(r"^ {2,}\S").is_match(&lines.get(i).cloned().unwrap_or_default()) || lines.get(i).cloned().unwrap_or_default().trim().is_empty()) {
+                while i < n
+                    && (rx(r"^ {2,}\S").is_match(&lines.get(i).cloned().unwrap_or_default())
+                        || lines.get(i).cloned().unwrap_or_default().trim().is_empty())
+                {
                     if lines.get(i).cloned().unwrap_or_default().trim().is_empty() {
                         break;
                     }
-                    pre_lines.push(lines.get(i).cloned().unwrap_or_default().chars().skip(2).collect());
+                    pre_lines.push(
+                        lines
+                            .get(i)
+                            .cloned()
+                            .unwrap_or_default()
+                            .chars()
+                            .skip(2)
+                            .collect(),
+                    );
                     i = (i).saturating_add(1);
                 }
                 out.push(String::new());
@@ -556,7 +595,10 @@ impl WikiTextToMarkdown {
             .iter()
             .map(|r| {
                 let mut v = r.1.clone();
-                v.extend(std::iter::repeat_n(String::new(), (ncol).saturating_sub(v.len())));
+                v.extend(std::iter::repeat_n(
+                    String::new(),
+                    (ncol).saturating_sub(v.len()),
+                ));
                 v
             })
             .collect();
@@ -585,7 +627,13 @@ impl WikiTextToMarkdown {
                 .map(|m| m.as_str().to_string())
                 .collect();
             if !hits.is_empty() {
-                let sample: String = hits.get(0).cloned().unwrap_or_default().chars().take(120).collect();
+                let sample: String = hits
+                    .get(0)
+                    .cloned()
+                    .unwrap_or_default()
+                    .chars()
+                    .take(120)
+                    .collect();
                 self.result.warnings.push(format!(
                     "{label} × {}，原文保留；示例：{sample}",
                     hits.len()
@@ -616,9 +664,19 @@ fn hard_breaks(s: &str) -> String {
     let mut out = String::new();
     let mut i = 0;
     while i < chars.len() {
-        if chars.get(i).copied().unwrap_or_default() == '\\' && (i).saturating_add(1) < chars.len() && chars.get((i).saturating_add(1)).copied().unwrap_or_default() == '\\' {
+        if chars.get(i).copied().unwrap_or_default() == '\\'
+            && (i).saturating_add(1) < chars.len()
+            && chars
+                .get((i).saturating_add(1))
+                .copied()
+                .unwrap_or_default()
+                == '\\'
+        {
             let mut j = (i).saturating_add(2);
-            while j < chars.len() && (chars.get(j).copied().unwrap_or_default() == ' ' || chars.get(j).copied().unwrap_or_default() == '\t') {
+            while j < chars.len()
+                && (chars.get(j).copied().unwrap_or_default() == ' '
+                    || chars.get(j).copied().unwrap_or_default() == '\t')
+            {
                 j = (j).saturating_add(1);
             }
             if j < chars.len() && chars.get(j).copied().unwrap_or_default() == '\n' {
@@ -675,7 +733,9 @@ fn html_events(src: &str) -> Vec<Ev> {
             }
             continue;
         }
-        if b.get(i..).unwrap_or(&[]).starts_with(&['<', '!']) || b.get(i..).unwrap_or(&[]).starts_with(&['<', '?']) {
+        if b.get(i..).unwrap_or(&[]).starts_with(&['<', '!'])
+            || b.get(i..).unwrap_or(&[]).starts_with(&['<', '?'])
+        {
             match b.get(i..).unwrap_or(&[]).iter().position(|c| *c == '>') {
                 Some(off) => i = (i).saturating_add((off).saturating_add(1)),
                 None => i = n,
@@ -685,10 +745,22 @@ fn html_events(src: &str) -> Vec<Ev> {
         let closing = b.get((i).saturating_add(1)) == Some(&'/');
         let mut j = i.saturating_add(1).saturating_add(usize::from(closing));
         let name_start = j;
-        while j < n && (b.get(j).copied().unwrap_or_default().is_ascii_alphanumeric() || b.get(j).copied().unwrap_or_default() == '-') {
+        while j < n
+            && (b
+                .get(j)
+                .copied()
+                .unwrap_or_default()
+                .is_ascii_alphanumeric()
+                || b.get(j).copied().unwrap_or_default() == '-')
+        {
             j = (j).saturating_add(1);
         }
-        let name: String = b.get(name_start..j).unwrap_or(&[]).iter().collect::<String>().to_lowercase();
+        let name: String = b
+            .get(name_start..j)
+            .unwrap_or(&[])
+            .iter()
+            .collect::<String>()
+            .to_lowercase();
         // 解析属性到标签结束
         let mut attrs: Vec<(String, String)> = Vec::new();
         let mut k = j;
@@ -709,10 +781,18 @@ fn html_events(src: &str) -> Vec<Ev> {
                 continue;
             }
             let an_start = k;
-            while k < n && !b.get(k).copied().unwrap_or_default().is_whitespace() && !['=', '>', '/'].contains(&b.get(k).copied().unwrap_or_default()) {
+            while k < n
+                && !b.get(k).copied().unwrap_or_default().is_whitespace()
+                && !['=', '>', '/'].contains(&b.get(k).copied().unwrap_or_default())
+            {
                 k = (k).saturating_add(1);
             }
-            let an: String = b.get(an_start..k).unwrap_or(&[]).iter().collect::<String>().to_lowercase();
+            let an: String = b
+                .get(an_start..k)
+                .unwrap_or(&[])
+                .iter()
+                .collect::<String>()
+                .to_lowercase();
             while k < n && b.get(k).copied().unwrap_or_default().is_whitespace() {
                 k = (k).saturating_add(1);
             }
@@ -722,7 +802,10 @@ fn html_events(src: &str) -> Vec<Ev> {
                 while k < n && b.get(k).copied().unwrap_or_default().is_whitespace() {
                     k = (k).saturating_add(1);
                 }
-                if k < n && (b.get(k).copied().unwrap_or_default() == '"' || b.get(k).copied().unwrap_or_default() == '\'') {
+                if k < n
+                    && (b.get(k).copied().unwrap_or_default() == '"'
+                        || b.get(k).copied().unwrap_or_default() == '\'')
+                {
                     let q = b.get(k).copied().unwrap_or_default();
                     k = (k).saturating_add(1);
                     let vs = k;
@@ -735,7 +818,10 @@ fn html_events(src: &str) -> Vec<Ev> {
                     }
                 } else {
                     let vs = k;
-                    while k < n && !b.get(k).copied().unwrap_or_default().is_whitespace() && b.get(k).copied().unwrap_or_default() != '>' {
+                    while k < n
+                        && !b.get(k).copied().unwrap_or_default().is_whitespace()
+                        && b.get(k).copied().unwrap_or_default() != '>'
+                    {
                         k = (k).saturating_add(1);
                     }
                     av = b.get(vs..k).unwrap_or(&[]).iter().collect();
@@ -758,7 +844,11 @@ fn html_events(src: &str) -> Vec<Ev> {
         if (name == "script" || name == "style") && !self_closing {
             let close = format!("</{name}");
             if let Some(off) = src.get(i..).unwrap_or("").to_lowercase().find(&close) {
-                out.push(Ev::Data(src.get(i..(i).saturating_add(off)).unwrap_or("").to_string()));
+                out.push(Ev::Data(
+                    src.get(i..(i).saturating_add(off))
+                        .unwrap_or("")
+                        .to_string(),
+                ));
                 i = (i).saturating_add((off).saturating_add(close.len()));
                 while i < n && b.get(i).copied().unwrap_or_default() != '>' {
                     i = (i).saturating_add(1);
@@ -772,7 +862,9 @@ fn html_events(src: &str) -> Vec<Ev> {
         } else if (name == "title" || name == "textarea") && !self_closing {
             let close = format!("</{name}");
             if let Some(off) = src.get(i..).unwrap_or("").to_lowercase().find(&close) {
-                out.push(Ev::Data(http_unescape(&src.get(i..(i).saturating_add(off)).unwrap_or(""))));
+                out.push(Ev::Data(http_unescape(
+                    &src.get(i..(i).saturating_add(off)).unwrap_or(""),
+                )));
                 i = (i).saturating_add((off).saturating_add(close.len()));
                 while i < n && b.get(i).copied().unwrap_or_default() != '>' {
                     i = (i).saturating_add(1);
@@ -1050,11 +1142,7 @@ impl HtmlToMarkdown {
             self.recent_text.push(data.to_string());
             let t = rx(r"\s+").replace_all(data, " ");
             if !t.trim().is_empty() {
-                let t = if self
-                    .parts
-                    .last()
-                    .is_some_and(|x| x.ends_with("\n\n"))
-                {
+                let t = if self.parts.last().is_some_and(|x| x.ends_with("\n\n")) {
                     t.trim_start().to_string()
                 } else {
                     t.to_string()
@@ -1065,11 +1153,7 @@ impl HtmlToMarkdown {
         }
         let text = rx(r"\s+").replace_all(data, " ");
         if !text.trim().is_empty() {
-            let text = if self
-                .parts
-                .last()
-                .is_some_and(|x| x.ends_with("\n\n"))
-            {
+            let text = if self.parts.last().is_some_and(|x| x.ends_with("\n\n")) {
                 text.trim_start().to_string()
             } else {
                 text.to_string()
@@ -1103,12 +1187,18 @@ impl HtmlToMarkdown {
             .iter()
             .map(|(_, c)| {
                 let mut v = c.clone();
-                v.extend(std::iter::repeat_n(String::new(), (ncol).saturating_sub(v.len())));
+                v.extend(std::iter::repeat_n(
+                    String::new(),
+                    (ncol).saturating_sub(v.len()),
+                ));
                 v
             })
             .collect();
         let mut out = String::from("\n\n");
-        out.push_str(&format!("| {} |", norm.get(0).cloned().unwrap_or_default().join(" | ")));
+        out.push_str(&format!(
+            "| {} |",
+            norm.get(0).cloned().unwrap_or_default().join(" | ")
+        ));
         out.push('\n');
         out.push_str(&format!("| {} |", vec!["---"; ncol].join(" | ")));
         out.push('\n');
@@ -1227,7 +1317,9 @@ fn sanitize_component(name: &str, limit: usize) -> String {
         cleaned = format!(
             "{}-{}",
             head,
-            &crate::build_theme_index::sha1_hex(name.as_bytes()).get(..8).unwrap_or("")
+            &crate::build_theme_index::sha1_hex(name.as_bytes())
+                .get(..8)
+                .unwrap_or("")
         );
     }
     cleaned
@@ -1235,8 +1327,13 @@ fn sanitize_component(name: &str, limit: usize) -> String {
 
 fn wiki_rel_paths(page_id: &str, _namespace: &str) -> (String, String) {
     let segments: Vec<&str> = page_id.split(':').collect();
-    let ns_parts: &[&str] = segments.get(..(segments.len()).saturating_sub(1)).unwrap_or(&[]);
-    let leaf_raw = segments.get((segments.len()).saturating_sub(1)).copied().unwrap_or_default();
+    let ns_parts: &[&str] = segments
+        .get(..(segments.len()).saturating_sub(1))
+        .unwrap_or(&[]);
+    let leaf_raw = segments
+        .get((segments.len()).saturating_sub(1))
+        .copied()
+        .unwrap_or_default();
     let mut leaf = sanitize_component(leaf_raw, 80);
     if leaf != leaf_raw {
         let short: String = leaf_raw.chars().take(60).collect();
@@ -1244,7 +1341,9 @@ fn wiki_rel_paths(page_id: &str, _namespace: &str) -> (String, String) {
             &format!(
                 "{}-{}",
                 sanitize_component(&short, 80),
-                &crate::build_theme_index::sha1_hex(page_id.as_bytes()).get(..8).unwrap_or("")
+                &crate::build_theme_index::sha1_hex(page_id.as_bytes())
+                    .get(..8)
+                    .unwrap_or("")
             ),
             80,
         );
@@ -1301,7 +1400,9 @@ fn external_rel_path(canonical_url: &str) -> String {
 fn external_page_key(canonical_url: &str) -> String {
     format!(
         "ext:{}",
-        &crate::build_theme_index::sha1_hex(canonical_url.as_bytes()).get(..16).unwrap_or("")
+        &crate::build_theme_index::sha1_hex(canonical_url.as_bytes())
+            .get(..16)
+            .unwrap_or("")
     )
 }
 
@@ -1378,7 +1479,11 @@ fn percent_decode(s: &str) -> String {
     while i < b.len() {
         if b.get(i).copied().unwrap_or_default() == b'%'
             && (i).saturating_add(2) < b.len()
-            && let Ok(v) = u8::from_str_radix(&s.get((i).saturating_add(1)..(i).saturating_add(3)).unwrap_or(""), 16)
+            && let Ok(v) = u8::from_str_radix(
+                &s.get((i).saturating_add(1)..(i).saturating_add(3))
+                    .unwrap_or(""),
+                16,
+            )
         {
             out.push(v);
             i = (i).saturating_add(3);
@@ -1460,18 +1565,24 @@ fn http_unescape(s: &str) -> String {
             "quot" => Some("\"".into()),
             "apos" => Some("'".into()),
             "nbsp" => Some("\u{a0}".into()),
-            e if e.starts_with("#x") || e.starts_with("#X") => u32::from_str_radix(&e.get(2..).unwrap_or(""), 16)
-                .ok()
-                .and_then(char::from_u32)
-                .map(|c| c.to_string()),
-            e if e.starts_with('#') => e.get(1..).unwrap_or("")
+            e if e.starts_with("#x") || e.starts_with("#X") => {
+                u32::from_str_radix(&e.get(2..).unwrap_or(""), 16)
+                    .ok()
+                    .and_then(char::from_u32)
+                    .map(|c| c.to_string())
+            }
+            e if e.starts_with('#') => e
+                .get(1..)
+                .unwrap_or("")
                 .parse::<u32>()
                 .ok()
                 .and_then(char::from_u32)
                 .map(|c| c.to_string()),
             _ => None,
         };
-        if let Some(r) = rep { out.push_str(&r) } else {
+        if let Some(r) = rep {
+            out.push_str(&r)
+        } else {
             out.push('&');
             out.push_str(&ent);
         }
@@ -1530,10 +1641,7 @@ fn alternate_url(url: &str) -> Option<String> {
     let host = url_host(url).to_lowercase();
     let path = url_path(url);
     let query = url_query(url);
-    let scheme = url
-        .split_once("://")
-        .map_or("https", |x| x.0)
-        .to_string();
+    let scheme = url.split_once("://").map_or("https", |x| x.0).to_string();
     if (host == "www.freebsd.org" || host == "freebsd.org") && path.starts_with("/cgi/man.cgi") {
         return Some(urlunsplit(&scheme, "man.freebsd.org", &path, &query));
     }
@@ -1650,9 +1758,7 @@ impl UrlClassifier {
             return result;
         }
         if let Some(do_vals) = query.get("do") {
-            let do_value = do_vals
-                .first()
-                .map_or_default(|s| s.to_lowercase());
+            let do_value = do_vals.first().map_or_default(|s| s.to_lowercase());
             if !do_value.is_empty() && do_value != "show" {
                 result.kind = "non_content".into();
                 result.resolution_status = "skipped".into();
@@ -1768,7 +1874,12 @@ fn extract_wikitext_urls(source: &str) -> Vec<(String, String, String)> {
     for m in rx(r#"https?://[^\s\[\]{}<>"|]+"#).find_iter(&cleaned) {
         let url = m.as_str().to_string();
         // 字符偏移
-        let start = cleaned.get(..m.start()).unwrap_or("").chars().count().saturating_sub(60);
+        let start = cleaned
+            .get(..m.start())
+            .unwrap_or("")
+            .chars()
+            .count()
+            .saturating_sub(60);
         let end = (cleaned.get(..m.end()).unwrap_or("").chars().count()).saturating_add(60);
         let context: String = chars
             .get(start.min(chars.len())..end.min(chars.len()))
@@ -1821,13 +1932,23 @@ fn parse_markdown_blocks(markdown: &str) -> Vec<Block> {
             idx = (idx).saturating_add(1);
             let mut code_lines: Vec<&str> = Vec::new();
             while idx < n {
-                if lines.get(idx).copied().unwrap_or_default().trim().starts_with("```") {
-                    offset = offset.saturating_add(lines.get(idx).copied().unwrap_or_default().chars().count()).saturating_add(1);
+                if lines
+                    .get(idx)
+                    .copied()
+                    .unwrap_or_default()
+                    .trim()
+                    .starts_with("```")
+                {
+                    offset = offset
+                        .saturating_add(lines.get(idx).copied().unwrap_or_default().chars().count())
+                        .saturating_add(1);
                     idx = idx.saturating_add(1);
                     break;
                 }
                 code_lines.push(lines.get(idx).copied().unwrap_or_default());
-                offset = offset.saturating_add(lines.get(idx).copied().unwrap_or_default().chars().count()).saturating_add(1);
+                offset = offset
+                    .saturating_add(lines.get(idx).copied().unwrap_or_default().chars().count())
+                    .saturating_add(1);
                 idx = idx.saturating_add(1);
             }
             blocks.push(Block {
@@ -1920,10 +2041,19 @@ fn parse_markdown_blocks(markdown: &str) -> Vec<Block> {
         }
         if stripped.starts_with('>') {
             let mut quote_lines: Vec<String> = Vec::new();
-            while idx < n && lines.get(idx).copied().unwrap_or_default().trim().starts_with('>') {
+            while idx < n
+                && lines
+                    .get(idx)
+                    .copied()
+                    .unwrap_or_default()
+                    .trim()
+                    .starts_with('>')
+            {
                 let t = lines.get(idx).copied().unwrap_or_default().trim();
                 quote_lines.push(t.get(1..).unwrap_or("").trim().to_string());
-                offset = offset.saturating_add(lines.get(idx).copied().unwrap_or_default().chars().count()).saturating_add(1);
+                offset = offset
+                    .saturating_add(lines.get(idx).copied().unwrap_or_default().chars().count())
+                    .saturating_add(1);
                 idx = (idx).saturating_add(1);
             }
             blocks.push(Block {
@@ -2306,7 +2436,10 @@ fn cmd_selftest(repo: &Path) -> i32 {
     ] {
         let blocked = guard_magic(magic, "fixture").is_err();
         check!(
-            format!("guard blocks {}", py_bytes_repr(&magic.get(..4).unwrap_or(&[]))),
+            format!(
+                "guard blocks {}",
+                py_bytes_repr(&magic.get(..4).unwrap_or(&[]))
+            ),
             blocked,
             ""
         );
@@ -2444,7 +2577,9 @@ fn cmd_selftest(repo: &Path) -> i32 {
 
 pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
     if args.iter().any(|a| a == "--selftest") {
-        return Ok(ExitCode::from(u8::try_from(cmd_selftest(root)).unwrap_or_default()));
+        return Ok(ExitCode::from(
+            u8::try_from(cmd_selftest(root)).unwrap_or_default(),
+        ));
     }
     say!("tuhs-wiki-crawl：完整抓取面移植进行中（当前提供 --selftest）");
     Ok(ExitCode::from(2))
@@ -2599,7 +2734,9 @@ fn embedded_ipv4(a: Ipv6Addr) -> Option<Ipv4Addr> {
     let nat64_known = seg[0] == 0x64 && seg[1] == 0xff9b && seg[2..6].iter().all(|x| *x == 0);
     let nat64_local = seg[0] == 0x64 && seg[1] == 0xff9b && seg[2] == 1;
     if nat64_known || nat64_local {
-        return Some(Ipv4Addr::from(u32::try_from(val & 0xFFFF_FFFF).unwrap_or_default()));
+        return Some(Ipv4Addr::from(
+            u32::try_from(val & 0xFFFF_FFFF).unwrap_or_default(),
+        ));
     }
     if seg[0] == 0x2002 {
         let v4 = (u32::from(seg[1]) << 16) | u32::from(seg[2]);
@@ -2713,7 +2850,10 @@ impl CrawlLog {
         }
     }
 
-    #[expect(clippy::too_many_arguments, reason = "URL 抓取参数集，拆分反而增加调用复杂度")]
+    #[expect(
+        clippy::too_many_arguments,
+        reason = "URL 抓取参数集，拆分反而增加调用复杂度"
+    )]
     fn add(
         &mut self,
         url: &str,
@@ -2750,7 +2890,8 @@ impl CrawlLog {
     fn summary(&self) -> BTreeMap<String, usize> {
         let mut out: BTreeMap<String, usize> = BTreeMap::new();
         for r in &self.rows {
-            *out.entry(r.url_kind.clone()).or_insert(0) = (*out.entry(r.url_kind.clone()).or_insert(0)).saturating_add(1usize);
+            *out.entry(r.url_kind.clone()).or_insert(0) =
+                (*out.entry(r.url_kind.clone()).or_insert(0)).saturating_add(1usize);
         }
         out
     }
@@ -2872,7 +3013,14 @@ impl HttpClient {
                         duration,
                     );
                     if status == 429 || status == 503 {
-                        let mut wait = RETRY_DELAYS.get(attempt.saturating_sub(1).min((RETRY_DELAYS.len()).saturating_sub(1))).copied().unwrap_or_default();
+                        let mut wait = RETRY_DELAYS
+                            .get(
+                                attempt
+                                    .saturating_sub(1)
+                                    .min((RETRY_DELAYS.len()).saturating_sub(1)),
+                            )
+                            .copied()
+                            .unwrap_or_default();
                         if let Some(ra) = retry_after.and_then(|x| x.parse::<u64>().ok()) {
                             wait = wait.max(ra);
                         }
@@ -2902,7 +3050,12 @@ impl HttpClient {
                     );
                     last_error = Some(exc);
                     if attempt < attempts {
-                        std::thread::sleep(Duration::from_secs(RETRY_DELAYS.get((attempt).saturating_sub(1)).copied().unwrap_or_default()));
+                        std::thread::sleep(Duration::from_secs(
+                            RETRY_DELAYS
+                                .get((attempt).saturating_sub(1))
+                                .copied()
+                                .unwrap_or_default(),
+                        ));
                     }
                 }
             }
@@ -2985,7 +3138,8 @@ impl HttpClient {
         url: &str,
         url_kind: &str,
     ) -> (Option<Vec<u8>>, Option<String>, Option<HttpResp>) {
-        let (resp, err, _) = self.request(url, url_kind, (1usize).saturating_add(RETRY_DELAYS.len()));
+        let (resp, err, _) =
+            self.request(url, url_kind, (1usize).saturating_add(RETRY_DELAYS.len()));
         match resp {
             None => (None, err, None),
             Some(r) => (Some(r.body.clone()), None, Some(r)),
@@ -3257,7 +3411,9 @@ fn upsert(
     }
     let mut data: Vec<(String, DbVal)> = Vec::new();
     if let Some(idc) = id_col {
-        if let Some(s) = seq { data.push((idc.to_string(), DbVal::Int(s.next(db, table)?))) } else {
+        if let Some(s) = seq {
+            data.push((idc.to_string(), DbVal::Int(s.next(db, table)?)))
+        } else {
             let mut s = IdSeq::new();
             data.push((idc.to_string(), DbVal::Int(s.next(db, table)?)));
         }

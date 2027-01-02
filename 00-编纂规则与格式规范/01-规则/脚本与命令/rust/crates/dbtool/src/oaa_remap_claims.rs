@@ -68,8 +68,11 @@ type SecIndex = HashMap<(i32, String, String), Vec<String>>;
 type VolIndex = HashMap<(i32, String), Vec<String>>;
 
 fn sorted_entries(dir: &Path) -> Vec<PathBuf> {
-    let mut v: Vec<PathBuf> = fs::read_dir(dir)
-        .map_or_default(|rd| rd.filter_map(std::result::Result::ok).map(|e| e.path()).collect());
+    let mut v: Vec<PathBuf> = fs::read_dir(dir).map_or_default(|rd| {
+        rd.filter_map(std::result::Result::ok)
+            .map(|e| e.path())
+            .collect()
+    });
     v.sort();
     v
 }
@@ -228,13 +231,12 @@ fn rewrite(repo: &Path, claims_file: &Path, root_name: &str, apply: bool, stamp:
         return 2;
     }
     let old_lines = raw_lines_of(claims_file);
-    let old_sha = fs::read(claims_file)
-        .map_or_default(|b| {
-            Sha256::digest(&b)
-                .iter()
-                .map(|x| format!("{x:02x}"))
-                .collect::<String>()
-        });
+    let old_sha = fs::read(claims_file).map_or_default(|b| {
+        Sha256::digest(&b)
+            .iter()
+            .map(|x| format!("{x:02x}"))
+            .collect::<String>()
+    });
     println!("[sha-before] {old_sha}（零副本；留痕与回滚由 Git 承担，2026-10-23 旁路备份封禁令）");
     if let Err(e) = fs::write(claims_file, &body) {
         eprintln!("[check] 写入失败：{e}（零写入）");
@@ -304,7 +306,7 @@ fn check(repo: &Path, claims_file: &Path, root_name: &str) -> (i32, Vec<String>)
         .collect();
     let (sec, volidx) = build_index(repo, &root_dir);
     let mut lines: Vec<String> = Vec::new();
-    let (mut n_exist, mut n_unique, mut n_amb, mut n_unmatch) = (0usize, 0, 0, 0);
+    let (mut n_exist, mut n_unique, mut n_amb, mut n_unmatch) = (0usize, 0usize, 0usize, 0usize);
     for rel in &rels {
         if repo.join(rel).exists() {
             n_exist = n_exist.saturating_add(1);

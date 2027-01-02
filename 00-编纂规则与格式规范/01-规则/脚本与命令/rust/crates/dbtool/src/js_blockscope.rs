@@ -317,9 +317,7 @@ fn scan(clean: &[char], fname: &str) -> (Vec<Violation>, usize) {
     for caps in fn_re().captures_iter(&s) {
         let m0 = caps.get(0).expect("whole match");
         let pos = s[..m0.start()].chars().count();
-        let name = caps
-            .get(1)
-            .map_or_default(|m| m.as_str().to_string());
+        let name = caps.get(1).map_or_default(|m| m.as_str().to_string());
         let mut st: Vec<Ent> = Vec::new();
         for j in 0..pos {
             if clean[j] == '{' {

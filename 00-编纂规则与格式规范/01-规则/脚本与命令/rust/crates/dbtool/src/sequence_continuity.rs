@@ -45,11 +45,7 @@ fn audit(html: &str) -> Vec<String> {
         .captures_iter(html)
         .map(|c| {
             let m = c.get(0).expect("whole match");
-            let ch: usize = c
-                .get(1)
-                .map_or("0", |x| x.as_str())
-                .parse()
-                .unwrap_or(0);
+            let ch: usize = c.get(1).map_or("0", |x| x.as_str()).parse().unwrap_or(0);
             (m.start(), ch)
         })
         .collect();
@@ -59,16 +55,8 @@ fn audit(html: &str) -> Vec<String> {
         let secs: Vec<(usize, usize, String)> = sec_re()
             .captures_iter(seg)
             .map(|c| {
-                let ci: usize = c
-                    .get(1)
-                    .map_or("0", |x| x.as_str())
-                    .parse()
-                    .unwrap_or(0);
-                let mi: usize = c
-                    .get(2)
-                    .map_or("0", |x| x.as_str())
-                    .parse()
-                    .unwrap_or(0);
+                let ci: usize = c.get(1).map_or("0", |x| x.as_str()).parse().unwrap_or(0);
+                let mi: usize = c.get(2).map_or("0", |x| x.as_str()).parse().unwrap_or(0);
                 let t = c.get(3).map_or("", |x| x.as_str()).to_string();
                 (ci, mi, t)
             })

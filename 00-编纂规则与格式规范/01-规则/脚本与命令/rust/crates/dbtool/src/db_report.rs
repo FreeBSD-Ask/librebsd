@@ -244,8 +244,9 @@ fn audit_db(root: &Path, name: &str, rel: &str, label: &'static str) -> DbReport
     })
     .unwrap_or_else(|| "unknown".into());
 
-    r.size_mb = std::fs::metadata(&full)
-        .map_or(0.0, |m| (m.len() as f64 / 1_048_576.0 * 10.0).round() / 10.0);
+    r.size_mb = std::fs::metadata(&full).map_or(0.0, |m| {
+        (m.len() as f64 / 1_048_576.0 * 10.0).round() / 10.0
+    });
     r.table_count = names.len();
     for (t, c) in names.iter().zip(counts.iter()) {
         if let Some(n) = c {
@@ -433,8 +434,14 @@ pub fn run(root: &Path, skip_version_check: bool) -> Result<u8> {
         ]
         .into_iter()
         .collect();
-        let missing: Vec<String> = design.difference(&actual).map(ToString::to_string).collect();
-        let extra: Vec<String> = actual.difference(&design).map(ToString::to_string).collect();
+        let missing: Vec<String> = design
+            .difference(&actual)
+            .map(ToString::to_string)
+            .collect();
+        let extra: Vec<String> = actual
+            .difference(&design)
+            .map(ToString::to_string)
+            .collect();
         println!("  Design tables: {}", design.len());
         println!("  Actual tables: {}", actual.len());
         println!("  Matching: {}", design.intersection(&actual).count());

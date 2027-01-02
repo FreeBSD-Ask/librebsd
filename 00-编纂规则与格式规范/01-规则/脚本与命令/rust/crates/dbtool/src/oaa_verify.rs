@@ -64,7 +64,11 @@ fn star_pair_spans(s: &str) -> Vec<(usize, usize, String)> {
         // 字符索引（Python 口径）
         let ci = s[..start].chars().count();
         let cj = s[..end].chars().count();
-        let prev = if ci > 0 { Some(chars[ci.saturating_sub(1)]) } else { None };
+        let prev = if ci > 0 {
+            Some(chars[ci.saturating_sub(1)])
+        } else {
+            None
+        };
         let next = chars.get(cj).copied();
         if prev == Some('/') {
             continue;
@@ -91,7 +95,7 @@ fn pairs_and_roles(s: &str) -> (Vec<(usize, usize)>, StarRoles) {
         .map(|m| s[..m.start()].chars().count())
         .collect();
     let mut pairs = Vec::new();
-    let mut i = 0;
+    let mut i: usize = 0;
     while i.saturating_add(1) < ms.len() {
         pairs.push((ms[i], ms[i.saturating_add(1)].saturating_add(2)));
         i = i.saturating_add(2);
@@ -135,7 +139,11 @@ fn violation_stars(s: &str) -> std::collections::HashSet<usize> {
         if *c != '*' {
             continue;
         }
-        let prev = if i > 0 { Some(chars[i.saturating_sub(1)]) } else { None };
+        let prev = if i > 0 {
+            Some(chars[i.saturating_sub(1)])
+        } else {
+            None
+        };
         let next = chars.get(i.saturating_add(1)).copied();
         if let (Some(p), Some(n)) = (prev, next)
             && (p as u32) > 0x2E7F
@@ -216,17 +224,16 @@ fn md_files_recursive(dir: &Path) -> Vec<PathBuf> {
 }
 
 fn glob_fetch(work: &Path) -> Vec<PathBuf> {
-    let mut v: Vec<PathBuf> = fs::read_dir(work)
-        .map_or_default(|rd| {
-            rd.filter_map(std::result::Result::ok)
-                .map(|e| e.path())
-                .filter(|p| {
-                    p.file_name()
-                        .and_then(|n| n.to_str())
-                        .is_some_and(|n| n.ends_with(".fetch.jsonl"))
-                })
-                .collect()
-        });
+    let mut v: Vec<PathBuf> = fs::read_dir(work).map_or_default(|rd| {
+        rd.filter_map(std::result::Result::ok)
+            .map(|e| e.path())
+            .filter(|p| {
+                p.file_name()
+                    .and_then(|n| n.to_str())
+                    .is_some_and(|n| n.ends_with(".fetch.jsonl"))
+            })
+            .collect()
+    });
     v.sort();
     v
 }
@@ -371,11 +378,20 @@ fn main_flow(root: &Path, o: &Opts) -> i32 {
                     .to_string();
                 let (c, l) = (cjk(&body), body.chars().count());
                 if c < 30 {
-                    fails.push(format!("G3 字数不足 CJK={c} 总={l}: {rel}:{}", i.saturating_add(4)));
+                    fails.push(format!(
+                        "G3 字数不足 CJK={c} 总={l}: {rel}:{}",
+                        i.saturating_add(4)
+                    ));
                 } else if !o.len_flex && (c > 120 || l > 200) {
-                    fails.push(format!("G3 字数 CJK={c} 总={l}: {rel}:{}", i.saturating_add(4)));
+                    fails.push(format!(
+                        "G3 字数 CJK={c} 总={l}: {rel}:{}",
+                        i.saturating_add(4)
+                    ));
                 } else if o.len_flex && (c > 120 || l > 200) {
-                    say!("  长度超限(备案): {rel}:{} CJK={c} 总={l}", i.saturating_add(4));
+                    say!(
+                        "  长度超限(备案): {rel}:{} CJK={c} 总={l}",
+                        i.saturating_add(4)
+                    );
                 }
                 if rx(r"[「」『』＊]").is_match(summ) || summ.contains('"') || is_bad_star(summ)
                 {
@@ -396,7 +412,10 @@ fn main_flow(root: &Path, o: &Opts) -> i32 {
                 if let Some(hm) = rx(r"证据等级：(L\d)").captures(next)
                     && &hm[1] != level
                 {
-                    fails.push(format!("G4 等级不符 DB 真值 {level}: {rel}:{}", i.saturating_add(2)));
+                    fails.push(format!(
+                        "G4 等级不符 DB 真值 {level}: {rel}:{}",
+                        i.saturating_add(2)
+                    ));
                 }
             }
         }
@@ -771,7 +790,7 @@ fn cmd_selftest() -> i32 {
     ];
     say!("== oaa_verify --selftest（系统临时目录夹具，不读生产库）==");
     let n_cases = cases.len();
-    let mut bad = 0;
+    let mut bad: usize = 0;
     for (title, cfg, want, marks, check) in cases {
         let root = std::env::temp_dir().join(format!(
             "oaa_verify_selftest_{}_{}",

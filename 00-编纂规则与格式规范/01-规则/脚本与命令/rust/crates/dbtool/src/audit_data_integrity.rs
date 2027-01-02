@@ -248,12 +248,8 @@ pub fn run(root: &Path, args: &[String]) -> anyhow::Result<ExitCode> {
             );
         }
         let dobj = as_obj(&data).cloned().unwrap_or_default();
-        let refs_n = obj_get(&dobj, "refs")
-            .and_then(as_obj)
-            .map_or(0, Vec::len);
-        let revs_n = obj_get(&dobj, "revs")
-            .and_then(as_arr)
-            .map_or(0, Vec::len);
+        let refs_n = obj_get(&dobj, "refs").and_then(as_obj).map_or(0, Vec::len);
+        let revs_n = obj_get(&dobj, "revs").and_then(as_arr).map_or(0, Vec::len);
         println!(
             "DATA 摘要：persons={}，n 数组总元素={}，形态={}，refs={}，revisions={}",
             pa.persons_n,
@@ -293,9 +289,9 @@ pub fn run(root: &Path, args: &[String]) -> anyhow::Result<ExitCode> {
                             issues.push(format!("persons／refs 段与真值库派生不一致（跑 dbtool export-catalog 重派生后重装）：{detail}"));
                         }
                     }
-                    Err(e) => println!(
-                        "派生一致性：dbtool export-catalog 调起失败，降级跳过（{e}）"
-                    ),
+                    Err(e) => {
+                        println!("派生一致性：dbtool export-catalog 调起失败，降级跳过（{e}）")
+                    }
                 },
                 Err(_) => println!("派生一致性：无法定位当前可执行文件，降级跳过"),
             }

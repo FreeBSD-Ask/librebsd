@@ -1,4 +1,16 @@
-#![expect(missing_docs, clippy::expect_used, clippy::too_many_lines, clippy::format_push_string, clippy::unwrap_used, clippy::needless_borrow, clippy::items_after_statements, clippy::format_collect, clippy::default_trait_access, clippy::missing_errors_doc, reason = "CLI/移植模块剩余风格 lint 不影响正确性，后续逐步收敛")]
+#![expect(
+    missing_docs,
+    clippy::expect_used,
+    clippy::too_many_lines,
+    clippy::format_push_string,
+    clippy::unwrap_used,
+    clippy::needless_borrow,
+    clippy::items_after_statements,
+    clippy::format_collect,
+    clippy::default_trait_access,
+    clippy::missing_errors_doc,
+    reason = "CLI/移植模块剩余风格 lint 不影响正确性，后续逐步收敛"
+)]
 //! TUHS Wiki 独立 SQL 复核器（替代 `verify_tuhs_wiki_sql.py`）：
 //! 对 `tuhs_wiki.duckdb` 以独立 SQL 与独立文件系统扫描复算 V1–V5、V10、V12。
 //!
@@ -431,7 +443,9 @@ fn embedded_ipv4(a: Ipv6Addr) -> Option<Ipv4Addr> {
     let nat64_known = seg[0] == 0x64 && seg[1] == 0xff9b && seg[2..6].iter().all(|x| *x == 0);
     let nat64_local = seg[0] == 0x64 && seg[1] == 0xff9b && seg[2] == 1;
     if nat64_known || nat64_local {
-        return Some(Ipv4Addr::from(u32::try_from(val & 0xFFFF_FFFF).unwrap_or_default()));
+        return Some(Ipv4Addr::from(
+            u32::try_from(val & 0xFFFF_FFFF).unwrap_or_default(),
+        ));
     }
     if seg[0] == 0x2002 {
         let v4 = (u32::from(seg[1]) << 16) | u32::from(seg[2]);
@@ -542,18 +556,24 @@ fn http_unescape(s: &str) -> String {
             "quot" => Some("\"".to_string()),
             "apos" => Some("'".to_string()),
             "nbsp" => Some("\u{a0}".to_string()),
-            e if e.starts_with("#x") || e.starts_with("#X") => u32::from_str_radix(&e.get(2..).unwrap_or(""), 16)
-                .ok()
-                .and_then(char::from_u32)
-                .map(|c| c.to_string()),
-            e if e.starts_with('#') => e.get(1..).unwrap_or("")
+            e if e.starts_with("#x") || e.starts_with("#X") => {
+                u32::from_str_radix(&e.get(2..).unwrap_or(""), 16)
+                    .ok()
+                    .and_then(char::from_u32)
+                    .map(|c| c.to_string())
+            }
+            e if e.starts_with('#') => e
+                .get(1..)
+                .unwrap_or("")
                 .parse::<u32>()
                 .ok()
                 .and_then(char::from_u32)
                 .map(|c| c.to_string()),
             _ => None,
         };
-        if let Some(r) = rep { out.push_str(&r) } else {
+        if let Some(r) = rep {
+            out.push_str(&r)
+        } else {
             out.push('&');
             out.push_str(&ent);
         }
@@ -567,7 +587,11 @@ fn percent_decode(s: &str) -> String {
     let mut i = 0;
     while i < b.len() {
         if b.get(i).copied().unwrap_or_default() == b'%' && (i).saturating_add(2) < b.len() {
-            let h = u8::from_str_radix(&s.get((i).saturating_add(1)..(i).saturating_add(3)).unwrap_or(""), 16);
+            let h = u8::from_str_radix(
+                &s.get((i).saturating_add(1)..(i).saturating_add(3))
+                    .unwrap_or(""),
+                16,
+            );
             if let Ok(v) = h {
                 out.push(v);
                 i = (i).saturating_add(3);
@@ -647,9 +671,12 @@ fn http_get_checked(
     let mut current = url.to_string();
     for _hop in 0..=max_redirects {
         let target = parse_target(&current).map_err(|e| e.0)?;
-        let addresses =
-            resolve_global(&target.host, target.port, (f64::from(u32::try_from(timeout).unwrap_or(u32::MAX))).min(DNS_TIMEOUT))
-                .map_err(|e| e.0)?;
+        let addresses = resolve_global(
+            &target.host,
+            target.port,
+            (f64::from(u32::try_from(timeout).unwrap_or(u32::MAX))).min(DNS_TIMEOUT),
+        )
+        .map_err(|e| e.0)?;
         let mut next_url: Option<String> = None;
         let mut last_error: Option<String> = None;
         for address in &addresses {
@@ -730,7 +757,9 @@ fn http_get_checked(
                 _ => return Ok((body_data, current.clone())),
             }
         }
-        if let Some(n) = next_url { current = n } else {
+        if let Some(n) = next_url {
+            current = n
+        } else {
             if let Some(e) = last_error {
                 return Err(e);
             }
@@ -843,7 +872,8 @@ struct Derived {
 fn counts_of(pages: &BTreeSet<String>, namespaces: &[String]) -> BTreeMap<String, i64> {
     let mut c: BTreeMap<String, i64> = BTreeMap::new();
     for k in pages {
-        *c.entry(namespace_of(k, namespaces)).or_insert(0) = (*c.entry(namespace_of(k, namespaces)).or_insert(0)).saturating_add(1);
+        *c.entry(namespace_of(k, namespaces)).or_insert(0) =
+            (*c.entry(namespace_of(k, namespaces)).or_insert(0)).saturating_add(1);
     }
     c
 }
@@ -1023,10 +1053,13 @@ fn check_v1(db: &Db, derived: Option<&Derived>, derive_error: Option<&str>) -> C
     let actual_sha = sha256_page_set(&page_set);
     let mut actual_counts: BTreeMap<String, i64> = BTreeMap::new();
     for r in &page_rows {
-        *actual_counts.entry(v_str(r.get("namespace"))).or_insert(0) = (*actual_counts.entry(v_str(r.get("namespace"))).or_insert(0)).saturating_add(1);
+        *actual_counts.entry(v_str(r.get("namespace"))).or_insert(0) =
+            (*actual_counts.entry(v_str(r.get("namespace"))).or_insert(0)).saturating_add(1);
     }
     let mut problems: Vec<String> = Vec::new();
-    if baseline.as_ref().map_or(-1, |b| v_i64(Some(b))) != i64::try_from(page_keys.len()).unwrap_or_default() {
+    if baseline.as_ref().map_or(-1, |b| v_i64(Some(b)))
+        != i64::try_from(page_keys.len()).unwrap_or_default()
+    {
         problems.push(format!(
             "基线页数 {} != 实测 {}",
             v_disp(baseline.as_ref()),
@@ -1079,7 +1112,9 @@ fn check_v1(db: &Db, derived: Option<&Derived>, derive_error: Option<&str>) -> C
                 fmt_items(&d.errors, 10)
             ));
         }
-        if Some(i64::try_from(d.baseline).unwrap_or_default()) != baseline.as_ref().map(|b| v_i64(Some(b))) {
+        if Some(i64::try_from(d.baseline).unwrap_or_default())
+            != baseline.as_ref().map(|b| v_i64(Some(b)))
+        {
             problems.push(format!(
                 "派生页数 {} != 基线 {}",
                 d.baseline,
@@ -1643,7 +1678,10 @@ fn check_v10(root: &Path, db_path: &Path) -> CheckResult {
 }
 
 fn rel_display(root: &Path, p: &Path) -> String {
-    p.strip_prefix(root).map_or_else(|_| p.to_string_lossy().to_string(), |r| r.to_string_lossy().replace('\\', "/"))
+    p.strip_prefix(root).map_or_else(
+        |_| p.to_string_lossy().to_string(),
+        |r| r.to_string_lossy().replace('\\', "/"),
+    )
 }
 
 fn check_v12(db: &Db, root: &Path) -> CheckResult {
@@ -1898,7 +1936,9 @@ fn check_runtime(db: &Db, repo: &Path) -> (Option<String>, Option<String>) {
                 if let Some(pos) = s.find("storage_version") {
                     let rest = &s.get(pos..).unwrap_or("");
                     if let Some(eq) = rest.find('=') {
-                        let val: String = rest.get((eq).saturating_add(1)..).unwrap_or("")
+                        let val: String = rest
+                            .get((eq).saturating_add(1)..)
+                            .unwrap_or("")
                             .chars()
                             .take_while(|c| *c != ',' && *c != '}' && *c != ']')
                             .collect();
@@ -2067,7 +2107,10 @@ fn build_fixture(db_path: &Path, root: &Path, schema_text: &str, drop_block_uniq
             ("status", s_lit("active")),
             ("md_path", s_lit(md)),
             ("sha256_markdown", s_lit(&sha256_bytes(md_text.as_bytes()))),
-            ("char_count", n_lit(i64::try_from(char_len(md_text)).unwrap_or_default())),
+            (
+                "char_count",
+                n_lit(i64::try_from(char_len(md_text)).unwrap_or_default()),
+            ),
             ("fetch_mode", s_lit("live")),
             (
                 "extraction_method",
@@ -2097,10 +2140,16 @@ fn build_fixture(db_path: &Path, root: &Path, schema_text: &str, drop_block_uniq
         sql.push_str(&insert_sql(
             "fulltext",
             &[
-                ("id", n_lit((i64::try_from(i).unwrap_or(i64::MAX)).saturating_add(1))),
+                (
+                    "id",
+                    n_lit((i64::try_from(i).unwrap_or(i64::MAX)).saturating_add(1)),
+                ),
                 ("page_key", s_lit(key)),
                 ("content", s_lit(body)),
-                ("char_count", n_lit(i64::try_from(char_len(body)).unwrap_or_default())),
+                (
+                    "char_count",
+                    n_lit(i64::try_from(char_len(body)).unwrap_or_default()),
+                ),
                 ("extraction_method", s_lit("wikitext")),
                 ("encoding", s_lit("utf-8")),
                 ("line_ending", s_lit("lf")),
@@ -2116,7 +2165,10 @@ fn build_fixture(db_path: &Path, root: &Path, schema_text: &str, drop_block_uniq
         sql.push_str(&insert_sql(
             "fulltext_blocks",
             &[
-                ("id", n_lit((i64::try_from(i).unwrap_or(i64::MAX)).saturating_add(1))),
+                (
+                    "id",
+                    n_lit((i64::try_from(i).unwrap_or(i64::MAX)).saturating_add(1)),
+                ),
                 ("page_key", s_lit(key)),
                 ("block_index", n_lit(0)),
                 ("block_type", s_lit("heading")),
@@ -2174,7 +2226,10 @@ fn build_fixture(db_path: &Path, root: &Path, schema_text: &str, drop_block_uniq
         sql.push_str(&insert_sql(
             "conversions",
             &[
-                ("id", n_lit((i64::try_from(i).unwrap_or(i64::MAX)).saturating_add(1))),
+                (
+                    "id",
+                    n_lit((i64::try_from(i).unwrap_or(i64::MAX)).saturating_add(1)),
+                ),
                 ("page_key", s_lit(key)),
                 ("converter", s_lit(converter)),
                 ("converter_version", s_lit("tuhs-md/1.0")),
@@ -2360,8 +2415,7 @@ fn cmd_selftest(repo: &Path) -> i32 {
     );
     check!(
         "SSRF：内嵌 IPv4 解嵌（6to4）",
-        embedded_ipv4("2002:7f00:1::".parse::<Ipv6Addr>().unwrap())
-            == Some(Ipv4Addr::LOCALHOST),
+        embedded_ipv4("2002:7f00:1::".parse::<Ipv6Addr>().unwrap()) == Some(Ipv4Addr::LOCALHOST),
         ""
     );
     check!(
@@ -2526,9 +2580,7 @@ fn main_flow(repo: &Path, o: &Opts) -> i32 {
     };
     let root = match &o.root {
         Some(p) => abs_from(repo, p),
-        None => db_path
-            .parent()
-            .map_or_default(Path::to_path_buf),
+        None => db_path.parent().map_or_default(Path::to_path_buf),
     };
     if !db_path.exists() {
         esay!("ERROR: 库不存在：{}", db_path.display());
@@ -2662,7 +2714,9 @@ fn py_path_display(p: &Path) -> String {
 
 pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
     match parse_args(args) {
-        Ok(o) => Ok(ExitCode::from(u8::try_from(main_flow(root, &o)).unwrap_or_default())),
+        Ok(o) => Ok(ExitCode::from(
+            u8::try_from(main_flow(root, &o)).unwrap_or_default(),
+        )),
         Err(msg) if msg.is_empty() => Ok(ExitCode::SUCCESS),
         Err(msg) => {
             esay!("dbtool verify-tuhs-wiki-sql: error: {msg}");

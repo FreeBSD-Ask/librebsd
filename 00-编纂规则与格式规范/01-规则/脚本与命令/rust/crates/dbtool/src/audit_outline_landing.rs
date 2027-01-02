@@ -151,9 +151,7 @@ fn need_cols(path: &Path, need: &[&str], name: &str) -> std::result::Result<(), 
         let mut miss_sorted = miss.clone();
         miss_sorted.sort();
         let cols_sorted: Vec<String> = cols.into_iter().collect();
-        println!(
-            "FATAL {name} 缺列：{miss_sorted:?}（实有 {cols_sorted:?}）"
-        );
+        println!("FATAL {name} 缺列：{miss_sorted:?}（实有 {cols_sorted:?}）");
         return Err(());
     }
     Ok(())
@@ -519,7 +517,9 @@ fn run_gate(root: &Path, mapdir: &Path) -> GR {
     }
     let mapdir = mapdir.to_path_buf();
     let targets_raw = read_tsv(&mapdir.join("targets.tsv"));
-    let targets = if let Some(t) = targets_raw { t } else {
+    let targets = if let Some(t) = targets_raw {
+        t
+    } else {
         println!(
             "FATAL 缺 {}/targets.tsv（目标注册表；先跑 outline_registry.py --write）",
             mapdir.display()
@@ -1103,9 +1103,7 @@ fn run_gate(root: &Path, mapdir: &Path) -> GR {
             } else {
                 "FAIL"
             },
-            detail: format!(
-                "over260={over} ledger={over_ledger_len} badpath={badname}"
-            ),
+            detail: format!("over260={over} ledger={over_ledger_len} badpath={badname}"),
         });
     } else {
         res.push(skip("L13", "映射基础设施未建"));

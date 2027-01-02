@@ -335,8 +335,7 @@ fn is_pruned(p: &Path) -> bool {
 }
 
 fn is_dir_no_follow(p: &Path) -> bool {
-    fs::symlink_metadata(p)
-        .is_ok_and(|m| m.file_type().is_dir())
+    fs::symlink_metadata(p).is_ok_and(|m| m.file_type().is_dir())
 }
 
 fn size_of(p: &Path, is_dir: bool) -> u64 {

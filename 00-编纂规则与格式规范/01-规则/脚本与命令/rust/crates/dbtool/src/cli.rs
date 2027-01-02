@@ -1028,9 +1028,7 @@ fn run(cli: Cli) -> Result<ExitCode> {
                 eprintln!("[FAIL] DuckDB CLI {actual} ≠ 基线 {expected}");
                 Ok(ExitCode::from(2))
             } else {
-                println!(
-                    "[WARN] DuckDB CLI {actual} ≠ 基线 {expected}（--strict 时退出码 2）"
-                );
+                println!("[WARN] DuckDB CLI {actual} ≠ 基线 {expected}（--strict 时退出码 2）");
                 Ok(ExitCode::SUCCESS)
             }
         }

@@ -215,10 +215,8 @@ fn build_maps(d: &str) -> Maps {
             .filter_map(|c| c.get(1)?.as_str().parse().ok())
             .collect();
         vol_ch.insert(*vid, chs.clone());
-        let chap_re = Regex::new(&format!(
-            r#"<h3 class="chapter" id="vol-{vid}-ch-(\d+)">"#
-        ))
-        .unwrap();
+        let chap_re =
+            Regex::new(&format!(r#"<h3 class="chapter" id="vol-{vid}-ch-(\d+)">"#)).unwrap();
         let chap_heads: Vec<(usize, i64)> = chap_re
             .captures_iter(seg)
             .filter_map(|c| {

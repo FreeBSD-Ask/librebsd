@@ -12,7 +12,11 @@
 //! 用法：`dbtool audit-memory --dir <记忆库目录> [--archive <归档目录>] [--hot-hours N]
 //!   [--max-desc N] [--json] [--selftest] [--list]`。
 //! 退出码：0＝无 FAIL；1＝有 FAIL；2＝用法错误。只读工具（ADR-0033 §12）。
-#![expect(clippy::print_stdout, clippy::print_stderr, reason = "CLI 工具正常输出")]
+#![expect(
+    clippy::print_stdout,
+    clippy::print_stderr,
+    reason = "CLI 工具正常输出"
+)]
 
 use anyhow::Result;
 use serde_json::{Value, json};
@@ -631,28 +635,48 @@ pub fn run(root: &Path, argv: &[String]) -> Result<ExitCode> {
                 println!("{HELP}");
                 return Ok(ExitCode::SUCCESS);
             }
-            "--dir" => if let Some(v) = take(&mut i) { dir_arg = Some(v) } else {
-                eprintln!("audit-memory: error: argument --dir: expected one argument");
-                return Ok(ExitCode::from(2));
-            },
-            "--archive" => if let Some(v) = take(&mut i) { archive_arg = Some(v) } else {
-                eprintln!("audit-memory: error: argument --archive: expected one argument");
-                return Ok(ExitCode::from(2));
-            },
-            "--hot-hours" => if let Some(v) = take(&mut i) { if let Ok(n) = v.parse::<u64>() { hot_hours = n } else {
-                eprintln!("audit-memory: error: --hot-hours 须为整数：{v}");
-                return Ok(ExitCode::from(2));
-            } } else {
-                eprintln!("audit-memory: error: argument --hot-hours: expected one argument");
-                return Ok(ExitCode::from(2));
-            },
-            "--max-desc" => if let Some(v) = take(&mut i) { if let Ok(n) = v.parse::<usize>() { max_desc = n } else {
-                eprintln!("audit-memory: error: --max-desc 须为整数：{v}");
-                return Ok(ExitCode::from(2));
-            } } else {
-                eprintln!("audit-memory: error: argument --max-desc: expected one argument");
-                return Ok(ExitCode::from(2));
-            },
+            "--dir" => {
+                if let Some(v) = take(&mut i) {
+                    dir_arg = Some(v)
+                } else {
+                    eprintln!("audit-memory: error: argument --dir: expected one argument");
+                    return Ok(ExitCode::from(2));
+                }
+            }
+            "--archive" => {
+                if let Some(v) = take(&mut i) {
+                    archive_arg = Some(v)
+                } else {
+                    eprintln!("audit-memory: error: argument --archive: expected one argument");
+                    return Ok(ExitCode::from(2));
+                }
+            }
+            "--hot-hours" => {
+                if let Some(v) = take(&mut i) {
+                    if let Ok(n) = v.parse::<u64>() {
+                        hot_hours = n
+                    } else {
+                        eprintln!("audit-memory: error: --hot-hours 须为整数：{v}");
+                        return Ok(ExitCode::from(2));
+                    }
+                } else {
+                    eprintln!("audit-memory: error: argument --hot-hours: expected one argument");
+                    return Ok(ExitCode::from(2));
+                }
+            }
+            "--max-desc" => {
+                if let Some(v) = take(&mut i) {
+                    if let Ok(n) = v.parse::<usize>() {
+                        max_desc = n
+                    } else {
+                        eprintln!("audit-memory: error: --max-desc 须为整数：{v}");
+                        return Ok(ExitCode::from(2));
+                    }
+                } else {
+                    eprintln!("audit-memory: error: argument --max-desc: expected one argument");
+                    return Ok(ExitCode::from(2));
+                }
+            }
             "--json" => json_flag = true,
             "--selftest" => selftest_flag = true,
             "--list" => list_flag = true,
@@ -669,12 +693,16 @@ pub fn run(root: &Path, argv: &[String]) -> Result<ExitCode> {
     }
     let dir = match dir_arg {
         Some(d) => PathBuf::from(d),
-        None => if let Some(d) = autodetect_memory_dir(root) { d } else {
-            eprintln!(
-                "audit-memory: error: 缺少必需参数 --dir（自动探测未命中唯一记忆库目录）"
-            );
-            return Ok(ExitCode::from(2));
-        },
+        None => {
+            if let Some(d) = autodetect_memory_dir(root) {
+                d
+            } else {
+                eprintln!(
+                    "audit-memory: error: 缺少必需参数 --dir（自动探测未命中唯一记忆库目录）"
+                );
+                return Ok(ExitCode::from(2));
+            }
+        }
     };
     let archive = match archive_arg {
         Some(a) => Some(PathBuf::from(a)),

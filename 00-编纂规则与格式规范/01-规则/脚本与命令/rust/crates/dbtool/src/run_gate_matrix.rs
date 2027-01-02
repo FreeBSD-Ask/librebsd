@@ -278,9 +278,7 @@ fn run_gate(argv: &[String], cwd: &Path, timeout: u64) -> (i64, Vec<u8>) {
     let _ = child.wait();
 
     if timed_out {
-        let msg = format!(
-            "TIMEOUT after {timeout}s（执行窗不足，非门禁结论；须单跑复验）"
-        );
+        let msg = format!("TIMEOUT after {timeout}s（执行窗不足，非门禁结论；须单跑复验）");
         return (STATUS_TIMEOUT, msg.into_bytes());
     }
     let _ = waited;

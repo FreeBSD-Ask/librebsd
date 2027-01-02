@@ -231,6 +231,9 @@ mod tests {
     fn missing_contract_warns() {
         let out = audit_schema_contract("db", &[table()], &[col("VARCHAR", false)], &[], None);
         assert_eq!(out.len(), 1);
-        assert_eq!(out.first().expect("contract finding").code, "CONTRACT_MISSING");
+        assert_eq!(
+            out.first().expect("contract finding").code,
+            "CONTRACT_MISSING"
+        );
     }
 }

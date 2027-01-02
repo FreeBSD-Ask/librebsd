@@ -88,7 +88,7 @@ fn base64_decode(s: &str) -> Option<Vec<u8>> {
         if bits >= 8 {
             bits = bits.saturating_sub(8);
             out.push((buf >> bits) as u8);
-            buf &= (1 << bits).saturating_sub(1);
+            buf &= (1u32 << bits).saturating_sub(1);
         }
     }
     Some(out)
@@ -142,7 +142,8 @@ fn extract_visible_chars(src: &str, root: &Path) -> Vec<char> {
     let mut chars: BTreeSet<char> = BTreeSet::new();
     if let Some(bs) = src.find("<body") {
         let be = src[bs..]
-            .find("</body>").map_or_else(|| src.len().saturating_sub(1), |x| x.saturating_add(bs));
+            .find("</body>")
+            .map_or_else(|| src.len().saturating_sub(1), |x| x.saturating_add(bs));
         let mut body = src[bs..be].to_string();
         body = rx(r"(?s)<script[^>]*>.*?</script>")
             .replace_all(&body, "")
@@ -192,10 +193,12 @@ fn parse_cmap_text(text: &str) -> HashSet<u32> {
         if ln.is_empty() || ln.starts_with('#') {
             continue;
         }
-        let (a, b) = if let Some((a, b)) = ln.split_once('-') { (
-            u32::from_str_radix(a, 16).unwrap_or(0),
-            u32::from_str_radix(b, 16).unwrap_or(0),
-        ) } else {
+        let (a, b) = if let Some((a, b)) = ln.split_once('-') {
+            (
+                u32::from_str_radix(a, 16).unwrap_or(0),
+                u32::from_str_radix(b, 16).unwrap_or(0),
+            )
+        } else {
             let v = u32::from_str_radix(ln, 16).unwrap_or(0);
             (v, v)
         };
@@ -207,7 +210,7 @@ fn parse_cmap_text(text: &str) -> HashSet<u32> {
 }
 
 fn count_pending_decl(text: &str) -> usize {
-    let mut n = 0;
+    let mut n: usize = 0;
     for ln in text.lines() {
         if !ln.starts_with("- ") {
             continue;
@@ -287,9 +290,7 @@ fn main_flow(ctx: &mut Ctx) -> i32 {
     // ---- B1 @font-face 形制 ----
     let n_face = css.matches("@font-face").count();
     let face_re = rx(r"(?s)@font-face\s*\{(.*?)\}");
-    let face = face_re
-        .captures(&css)
-        .map_or_default(|c| c[1].to_string());
+    let face = face_re.captures(&css).map_or_default(|c| c[1].to_string());
     let url_re = rx(r"url\(\s*data:font/woff2;base64,([A-Za-z0-9+/=]+)\s*\)");
     let m_url = url_re.captures(&face).map(|c| c[1].to_string());
     let has_family = face.contains(FONT_FAMILY);
@@ -398,7 +399,9 @@ fn main_flow(ctx: &mut Ctx) -> i32 {
             .root
             .parent()
             .and_then(|p| p.parent())
-            .map_or_default(|p| p.join("script/_font_embed_20260905/lxgw-wenkai-screen-webfont-1.7.0.tgz"));
+            .map_or_default(|p| {
+                p.join("script/_font_embed_20260905/lxgw-wenkai-screen-webfont-1.7.0.tgz")
+            });
         if tgz.exists() {
             ctx.info(
                 "B4 字体源 tgz 交叉核验已移出",
@@ -448,7 +451,7 @@ fn main_flow(ctx: &mut Ctx) -> i32 {
             c2_bad.push(format!("ICO 头非法（reserved={res} type={typ}）"));
         }
         for i in 0..n {
-            let o = 6.saturating_add(i.saturating_mul(16));
+            let o = 6usize.saturating_add(i.saturating_mul(16));
             if o.saturating_add(2) > ico.len() {
                 c2_bad.push("ICO 解析失败：帧表越界".into());
                 break;
@@ -666,15 +669,12 @@ fn main_flow(ctx: &mut Ctx) -> i32 {
         let stat = format!("{v} 卷 {c} 章 {s} 节");
         let n_src = h.matches("class=\"src\"").count();
         let tests = root.join("tests");
-        let mut suite_files: Vec<String> = fs::read_dir(&tests)
-            .map_or_default(|rd| {
-                rd.filter_map(std::result::Result::ok)
-                    .filter_map(|e| e.file_name().to_str().map(ToString::to_string))
-                    .filter(|f| {
-                        f.ends_with(".mjs") && !f.starts_with('_') && !f.starts_with("probe")
-                    })
-                    .collect()
-            });
+        let mut suite_files: Vec<String> = fs::read_dir(&tests).map_or_default(|rd| {
+            rd.filter_map(std::result::Result::ok)
+                .filter_map(|e| e.file_name().to_str().map(ToString::to_string))
+                .filter(|f| f.ends_with(".mjs") && !f.starts_with('_') && !f.starts_with("probe"))
+                .collect()
+        });
         suite_files.sort();
         let mut bad_stat: Vec<String> = Vec::new();
         let mut bad_src: Vec<String> = Vec::new();

@@ -30,7 +30,10 @@ fn log_path(root: &Path) -> PathBuf {
 fn scan_stats(src: &Path) -> (u64, u64) {
     let mut n = 0;
     let mut total = 0;
-    for e in WalkDir::new(src).into_iter().filter_map(std::result::Result::ok) {
+    for e in WalkDir::new(src)
+        .into_iter()
+        .filter_map(std::result::Result::ok)
+    {
         if e.file_type().is_file() {
             n += 1;
             total += fs::metadata(e.path()).map_or(0, |m| m.len());

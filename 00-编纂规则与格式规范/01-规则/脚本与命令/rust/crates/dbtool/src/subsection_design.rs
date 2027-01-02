@@ -102,7 +102,7 @@ fn cn2int(s: &str) -> Option<u32> {
         if let Some(c) = rest.first()
             && let Some(i) = cn2_index(&c.to_string())
         {
-            return Some(10.saturating_add(i as u32).saturating_add(1));
+            return Some(10u32.saturating_add(i as u32).saturating_add(1));
         }
         return None;
     }
@@ -113,8 +113,16 @@ fn cn2int(s: &str) -> Option<u32> {
             return None;
         }
         if let (Some(ai), Some(bi)) = (cn2_index(a), cn2_index(b)) {
-            let bpart = if b.is_empty() { 0 } else { (bi as u32).saturating_add(1) };
-            return Some(((ai as u32).saturating_add(1)).saturating_mul(10).saturating_add(bpart));
+            let bpart = if b.is_empty() {
+                0
+            } else {
+                (bi as u32).saturating_add(1)
+            };
+            return Some(
+                ((ai as u32).saturating_add(1))
+                    .saturating_mul(10)
+                    .saturating_add(bpart),
+            );
         }
     }
     None
@@ -648,7 +656,11 @@ fn selftest() -> u8 {
     for x in &bad {
         println!("  [FAIL] {x}");
     }
-    println!("自检 {} 项，失败 {} 项", ok.len().saturating_add(bad.len()), bad.len());
+    println!(
+        "自检 {} 项，失败 {} 项",
+        ok.len().saturating_add(bad.len()),
+        bad.len()
+    );
     let _ = fs::remove_dir_all(&base);
     u8::from(!bad.is_empty())
 }
@@ -681,7 +693,7 @@ pub fn run(root: &Path, argv: &[String]) -> Result<ExitCode> {
     let mapdir = map_arg.map_or_else(|| root_dir.join("映射"), PathBuf::from);
     println!("小节设计台账一致性门禁（第三十八件）");
     let res = run_gate(&root_dir, &mapdir)?;
-    let mut n_fail = 0;
+    let mut n_fail: usize = 0;
     for (no, st, detail) in &res {
         println!("  {st} {no} {detail}");
         if st == "FAIL" {

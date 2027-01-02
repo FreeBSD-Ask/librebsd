@@ -141,9 +141,7 @@ fn mode_of(fam: &str, kinds: &BTreeMap<String, HashSet<&'static str>>) -> &'stat
     if ks.is_some_and(|s| s.contains("close")) {
         return "block";
     }
-    if ks
-        .is_some_and(|s| s.contains("begin") || s.contains("end"))
-    {
+    if ks.is_some_and(|s| s.contains("begin") || s.contains("end")) {
         return "begin_end";
     }
     "single"

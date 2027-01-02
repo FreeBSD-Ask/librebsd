@@ -58,7 +58,9 @@ pub fn run(root: &Path, args: AuditArgs) -> Result<ExitCode> {
     let log = backup_root(root).join("backup_log.jsonl");
     let text = fs::read_to_string(&log).unwrap_or_default();
     let now = Local::now().naive_local();
-    let window_start = now.saturating_sub(Duration::hours(args.window_hours));
+    let window_start = now
+        .checked_sub_signed(Duration::hours(args.window_hours))
+        .unwrap_or(now);
 
     let mut latest: BTreeMap<String, Latest> = BTreeMap::new();
     for line in text.lines() {
@@ -126,7 +128,8 @@ pub fn run(root: &Path, args: AuditArgs) -> Result<ExitCode> {
                 "{:<26} {:<20} {:>8} {:<34} {:>6} {}",
                 r.name,
                 if r.stamp.is_empty() { "-" } else { &r.stamp },
-                r.age_hours.map_or_else(|| "-".to_string(), |h| format!("{h:.1}")),
+                r.age_hours
+                    .map_or_else(|| "-".to_string(), |h| format!("{h:.1}")),
                 r.integrity,
                 r.window_failures,
                 r.problem.unwrap_or("ok")
@@ -169,7 +172,9 @@ fn build_row(name: &str, latest: Option<&Latest>, now: NaiveDateTime, stale_hour
             problem: Some("无任何备份记录"),
         };
     };
-    let age_hours = l.stamp.map(|s| (now.saturating_sub(s)).num_minutes() as f64 / 60.0);
+    let age_hours = l
+        .stamp
+        .map(|s| now.signed_duration_since(s).num_minutes() as f64 / 60.0);
     let problem = if l.integrity != "ok" {
         Some("最新归档失败")
     } else if age_hours.is_some_and(|h| h > stale_hours as f64) {

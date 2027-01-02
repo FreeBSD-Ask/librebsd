@@ -290,8 +290,7 @@ pub(crate) fn run(cfg: &RerouteCfg) -> Result<()> {
     eprintln!(
         "[reroute] group={} 卷域={:?} mode={}",
         cfg.group,
-        judge::load_group_vols(&cfg.root, cfg.group, cfg.wave2)
-            .map_or_default(|(v, _)| v),
+        judge::load_group_vols(&cfg.root, cfg.group, cfg.wave2).map_or_default(|(v, _)| v),
         if cfg.apply { "apply" } else { "dry-run" }
     );
     eprintln!("[reroute] 目标集子节索引覆盖 {} 卷", vols_all.len());

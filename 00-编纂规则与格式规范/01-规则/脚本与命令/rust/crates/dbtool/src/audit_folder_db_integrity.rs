@@ -301,8 +301,10 @@ fn audit_one_db(root: &Path, cfg: &DbCfg) -> Results {
             }
         };
         if disk_sha != sha {
-            let mtime_iso = fs::metadata(&abs)
-                .and_then(|m| m.modified()).map_or_else(|_| "unknown".to_string(), |t| sys_to_bjt(t).format("%Y-%m-%dT%H:%M:%S").to_string());
+            let mtime_iso = fs::metadata(&abs).and_then(|m| m.modified()).map_or_else(
+                |_| "unknown".to_string(),
+                |t| sys_to_bjt(t).format("%Y-%m-%dT%H:%M:%S").to_string(),
+            );
             let reason = infer_mismatch_reason(&abs, &mtime);
             res.mismatch.push(format!(
                 "- file_id: {file_id}, file_path: `{file_path}`, db_sha256: `{sha}`, disk_sha256: `{disk_sha}`, mtime: {mtime_iso}, 推断原因: {reason}"
@@ -317,7 +319,10 @@ fn audit_one_db(root: &Path, cfg: &DbCfg) -> Results {
             Ok(rd) => rd,
             Err(_) => continue,
         };
-        let mut entries: Vec<PathBuf> = rd.filter_map(std::result::Result::ok).map(|e| e.path()).collect();
+        let mut entries: Vec<PathBuf> = rd
+            .filter_map(std::result::Result::ok)
+            .map(|e| e.path())
+            .collect();
         entries.sort();
         for p in entries {
             let ft = match fs::symlink_metadata(&p) {
@@ -353,15 +358,19 @@ fn audit_one_db(root: &Path, cfg: &DbCfg) -> Results {
             if db_paths.contains(&rel_posix) {
                 continue;
             }
-            let folder_rel = p
-                .strip_prefix(&folder_path)
-                .ok().map_or_else(|| rel_posix.clone(), |x| x.to_string_lossy().replace('\\', "/"));
+            let folder_rel = p.strip_prefix(&folder_path).ok().map_or_else(
+                || rel_posix.clone(),
+                |x| x.to_string_lossy().replace('\\', "/"),
+            );
             let (size, mtime_iso, mtime_dt) = match fs::metadata(&p) {
                 Ok(md) => {
                     let mt = md.modified().ok().map(|t| sys_to_bjt(t).naive_local());
                     (
                         md.len() as i64,
-                        mt.map_or_else(|| "unknown".to_string(), |x| x.format("%Y-%m-%dT%H:%M:%S").to_string()),
+                        mt.map_or_else(
+                            || "unknown".to_string(),
+                            |x| x.format("%Y-%m-%dT%H:%M:%S").to_string(),
+                        ),
                         mt,
                     )
                 }

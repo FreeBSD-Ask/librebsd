@@ -583,8 +583,7 @@ fn cp_display(cp: u32) -> String {
     if is_cf(cp) {
         "-".to_string()
     } else {
-        char::from_u32(cp)
-            .map_or_default(|c| c.to_string())
+        char::from_u32(cp).map_or_default(|c| c.to_string())
     }
 }
 

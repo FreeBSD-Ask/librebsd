@@ -19,8 +19,7 @@ pub fn all() -> Vec<(&'static str, bool)> {
         ),
         (
             "page_budget",
-            crate::page_budget::selftest()
-                .is_ok_and(|c| c == 0),
+            crate::page_budget::selftest().is_ok_and(|c| c == 0),
         ),
         ("wo007_idempotency", crate::wo007_idempotency::selftest().0),
         ("audit_memory", crate::audit_memory::selftest() == 0),

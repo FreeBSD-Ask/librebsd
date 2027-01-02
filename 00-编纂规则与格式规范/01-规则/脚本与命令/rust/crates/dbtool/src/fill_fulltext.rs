@@ -223,12 +223,11 @@ pub fn run(root: &Path, argv: &[String]) -> Result<ExitCode> {
 }
 
 fn row_str(row: &Value, key: &str) -> String {
-    row.get(key)
-        .map_or_default(|v| match v {
-            Value::String(s) => s.clone(),
-            Value::Null => String::new(),
-            other => other.to_string(),
-        })
+    row.get(key).map_or_default(|v| match v {
+        Value::String(s) => s.clone(),
+        Value::Null => String::new(),
+        other => other.to_string(),
+    })
 }
 
 fn next_id(db: &Path, table: &str) -> Result<i64> {

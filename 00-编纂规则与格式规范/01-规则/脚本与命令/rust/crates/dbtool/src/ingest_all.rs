@@ -117,18 +117,19 @@ pub fn run(root: &Path, argv: &[String]) -> Result<ExitCode> {
     let mut fail = 0usize;
     for (i, (fp, fn_, rel)) in files.iter().enumerate() {
         let low = fn_.to_lowercase();
-        let head: Vec<u8> = fs::read(fp)
-            .map_or_default(|b| {
-                let mut h = vec![0u8; 4];
-                let n = b.len().min(4);
-                h[..n].copy_from_slice(&b[..n]);
-                h
-            });
+        let head: Vec<u8> = fs::read(fp).map_or_default(|b| {
+            let mut h = vec![0u8; 4];
+            let n = b.len().min(4);
+            h[..n].copy_from_slice(&b[..n]);
+            h
+        });
         if low.ends_with(".pdf") && head != b"%PDF" {
             fail += 1;
             continue;
         }
-        let sha = if let Ok(s) = sha256_file(fp) { s } else {
+        let sha = if let Ok(s) = sha256_file(fp) {
+            s
+        } else {
             fail += 1;
             continue;
         };
@@ -166,7 +167,9 @@ pub fn run(root: &Path, argv: &[String]) -> Result<ExitCode> {
             dup += 1;
             continue;
         }
-        let outcome = if let Ok(o) = extract_text(fp, &low) { o } else {
+        let outcome = if let Ok(o) = extract_text(fp, &low) {
+            o
+        } else {
             fail += 1;
             continue;
         };

@@ -333,17 +333,11 @@ fn find_bounded(text: &str, name: &str) -> Option<usize> {
             .next_back()
             .is_none_or(|c| !ascii_alpha(c));
         let end = pos + name.len();
-        let after_ok = text[end..]
-            .chars()
-            .next()
-            .is_none_or(|c| !ascii_alpha(c));
+        let after_ok = text[end..].chars().next().is_none_or(|c| !ascii_alpha(c));
         if before_ok && after_ok {
             return Some(pos);
         }
-        let step = text[pos..]
-            .chars()
-            .next()
-            .map_or(1, char::len_utf8);
+        let step = text[pos..].chars().next().map_or(1, char::len_utf8);
         start = pos + step;
     }
     None
@@ -427,11 +421,7 @@ fn check_cell(text: &str, variants: &[(&'static str, String)]) -> Vec<Hit> {
     let mut seen_tok: BTreeSet<String> = BTreeSet::new();
     for m in colon_re().captures_iter(&stripped) {
         let tok = m.get(1).unwrap().as_str();
-        if !tok
-            .chars()
-            .next()
-            .is_some_and(|c| c.is_ascii_uppercase())
-        {
+        if !tok.chars().next().is_some_and(|c| c.is_ascii_uppercase()) {
             continue;
         }
         if colon_exclude().contains(&tok.to_lowercase())
@@ -659,13 +649,12 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
         }
     };
     let td = root.join("05-卷册大纲").join("映射").join("title-design");
-    let has_files = fs::read_dir(&td)
-        .is_ok_and(|rd| {
-            rd.flatten().any(|e| {
-                let n = e.file_name().to_string_lossy().into_owned();
-                n.starts_with('V') && n.ends_with(".tsv") && e.path().is_file()
-            })
-        });
+    let has_files = fs::read_dir(&td).is_ok_and(|rd| {
+        rd.flatten().any(|e| {
+            let n = e.file_name().to_string_lossy().into_owned();
+            n.starts_with('V') && n.ends_with(".tsv") && e.path().is_file()
+        })
+    });
     if !has_files {
         print!("[EXIT2] 依赖缺失：判据非空纪律：台账目录为空{NL}");
         return Ok(ExitCode::from(2));

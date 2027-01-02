@@ -69,11 +69,7 @@ fn check_row(r: &Row) -> Vec<String> {
         },
     }
 
-    if r.check_date
-        .as_deref()
-        .map_or("", str::trim)
-        .is_empty()
-    {
+    if r.check_date.as_deref().map_or("", str::trim).is_empty() {
         probs.push("P3 check_date 空".to_string());
     }
 

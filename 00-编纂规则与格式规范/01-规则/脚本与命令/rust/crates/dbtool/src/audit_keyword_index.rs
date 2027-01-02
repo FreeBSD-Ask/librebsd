@@ -209,7 +209,9 @@ fn check_dir(out_dir: &Path, structure: bool) -> (Vec<Diag>, Vec<Diag>) {
             if !is_meta {
                 *share_norm.entry(cid.clone()).or_insert(0) += 1;
             }
-            let c = if let Some(c) = by_id.get(cid) { c } else {
+            let c = if let Some(c) = by_id.get(cid) {
+                c
+            } else {
                 problems.push(("C0".into(), format!("节 {sid} 引用词表外主题 {cid}")));
                 continue;
             };
@@ -228,10 +230,7 @@ fn check_dir(out_dir: &Path, structure: bool) -> (Vec<Diag>, Vec<Diag>) {
                 _ => pref.clone(),
             };
             if lab != pref {
-                problems.push((
-                    "C7".into(),
-                    format!("索引标签与词表不符：{lab} ≠ {pref}"),
-                ));
+                problems.push(("C7".into(), format!("索引标签与词表不符：{lab} ≠ {pref}")));
             }
             if banned.contains(&lab) {
                 problems.push(("C2".into(), format!("节 {sid} 主题为禁用泛词：{lab}")));
@@ -363,10 +362,10 @@ fn check_dir(out_dir: &Path, structure: bool) -> (Vec<Diag>, Vec<Diag>) {
     }
 
     // G
-    let kw_mb = std::fs::metadata(out_dir.join(bti::KW))
-        .map_or(0.0, |m| m.len() as f64 / 1048576.0);
-    let rev_mb = std::fs::metadata(out_dir.join(bti::REV))
-        .map_or(0.0, |m| m.len() as f64 / 1048576.0);
+    let kw_mb =
+        std::fs::metadata(out_dir.join(bti::KW)).map_or(0.0, |m| m.len() as f64 / 1048576.0);
+    let rev_mb =
+        std::fs::metadata(out_dir.join(bti::REV)).map_or(0.0, |m| m.len() as f64 / 1048576.0);
     if kw_mb > MAX_KW_MB {
         problems.push((
             "G1".into(),
@@ -538,7 +537,9 @@ fn run_selftest(root: &Path) -> i32 {
             break;
         }
     }
-    let sid = if let Some(s) = target_sid { s } else {
+    let sid = if let Some(s) = target_sid {
+        s
+    } else {
         println!("  ❌ 无合适夹具节");
         let _ = std::fs::remove_dir_all(&fix);
         return 1;

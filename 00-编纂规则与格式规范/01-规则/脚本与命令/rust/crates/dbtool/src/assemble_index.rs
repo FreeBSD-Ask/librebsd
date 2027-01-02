@@ -647,10 +647,7 @@ fn derive_metrics(vols: &[Vol]) -> Vec<(String, String)> {
         ("N_CH_BIBLIO".into(), n_bib.to_string()),
         ("N_SRC".into(), n_src.to_string()),
         ("N_PENDING".into(), n_pending.to_string()),
-        (
-            "TRIPLE".into(),
-            format!("{n_vol} 卷 {n_ch} 章 {n_sec} 节"),
-        ),
+        ("TRIPLE".into(), format!("{n_vol} 卷 {n_ch} 章 {n_sec} 节")),
         (
             "QUAD".into(),
             format!("{n_vol} 卷 {n_ch} 章 {n_sec} 节 {n_sub} 小节"),

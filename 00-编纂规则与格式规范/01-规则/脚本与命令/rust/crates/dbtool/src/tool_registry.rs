@@ -156,7 +156,9 @@ struct CheckOut {
 
 fn check(root: &Path, tracked: Option<&HashSet<String>>) -> Result<CheckOut> {
     let owned;
-    let tracked = if let Some(t) = tracked { t } else {
+    let tracked = if let Some(t) = tracked {
+        t
+    } else {
         owned = git_tracked(root);
         &owned
     };
@@ -246,8 +248,10 @@ fn check(root: &Path, tracked: Option<&HashSet<String>>) -> Result<CheckOut> {
                 ));
             }
         }
-        *seen_ids.entry(field("tool_id")).or_insert(0) = (*seen_ids.entry(field("tool_id")).or_insert(0)).saturating_add(1);
-        *seen_paths.entry(rel).or_insert(0) = (*seen_paths.entry(rel).or_insert(0)).saturating_add(1);
+        *seen_ids.entry(field("tool_id")).or_insert(0) =
+            (*seen_ids.entry(field("tool_id")).or_insert(0)).saturating_add(1);
+        let e = seen_paths.entry(rel).or_insert(0);
+        *e = e.saturating_add(1);
     }
 
     let dup_ids: Vec<&String> = seen_ids
@@ -344,11 +348,7 @@ fn check(root: &Path, tracked: Option<&HashSet<String>>) -> Result<CheckOut> {
             .filter(|r| r.get("lifecycle").map(String::as_str) == Some("stable"))
             .count();
         if let Some(c) = stable_re().captures(&text) {
-            let n: usize = c
-                .get(1)
-                .map_or("0", |m| m.as_str())
-                .parse()
-                .unwrap_or(0);
+            let n: usize = c.get(1).map_or("0", |m| m.as_str()).parse().unwrap_or(0);
             if n != n_stable {
                 errors.push(format!("B10 dashboard stable {n} ≠ TSV 复算 {n_stable}"));
             }

@@ -12,7 +12,11 @@
 //!
 //! `--check` 检测（默认）；`--sync` 仅重写标记块内基准行与 BEGIN 日期戳；
 //! `--list` 打印权威基准；`--selftest` 负向夹具；`--verbose` 列出全部豁免命中。
-#![expect(clippy::print_stdout, clippy::print_stderr, reason = "CLI 工具正常输出")]
+#![expect(
+    clippy::print_stdout,
+    clippy::print_stderr,
+    reason = "CLI 工具正常输出"
+)]
 
 use anyhow::Result;
 use chrono::Local;
@@ -289,13 +293,12 @@ fn classify_dm(ln: &str, v: &V) -> bool {
 fn target_files(root: &Path) -> Vec<PathBuf> {
     let target = root.join("05-卷册大纲/目录");
     let mut files: Vec<PathBuf> = Vec::new();
-    let mut dir_md: Vec<PathBuf> = fs::read_dir(&target)
-        .map_or_default(|rd| {
-            rd.flatten()
-                .map(|e| e.path())
-                .filter(|p| p.is_file() && p.extension().is_some_and(|x| x == "md"))
-                .collect()
-        });
+    let mut dir_md: Vec<PathBuf> = fs::read_dir(&target).map_or_default(|rd| {
+        rd.flatten()
+            .map(|e| e.path())
+            .filter(|p| p.is_file() && p.extension().is_some_and(|x| x == "md"))
+            .collect()
+    });
     dir_md.sort_by_key(|p| p.file_name().map(|n| n.to_string_lossy().to_lowercase()));
     files.extend(dir_md);
     let agents = root.join("AGENTS.md");
@@ -303,13 +306,12 @@ fn target_files(root: &Path) -> Vec<PathBuf> {
         files.push(agents);
     }
     let rules = root.join("00-编纂规则与格式规范/01-规则");
-    let mut rule_md: Vec<PathBuf> = fs::read_dir(&rules)
-        .map_or_default(|rd| {
-            rd.flatten()
-                .map(|e| e.path())
-                .filter(|p| p.is_file() && p.extension().is_some_and(|x| x == "md"))
-                .collect()
-        });
+    let mut rule_md: Vec<PathBuf> = fs::read_dir(&rules).map_or_default(|rd| {
+        rd.flatten()
+            .map(|e| e.path())
+            .filter(|p| p.is_file() && p.extension().is_some_and(|x| x == "md"))
+            .collect()
+    });
     rule_md.sort_by_key(|p| p.file_name().map(|n| n.to_string_lossy().to_lowercase()));
     files.extend(rule_md);
     files

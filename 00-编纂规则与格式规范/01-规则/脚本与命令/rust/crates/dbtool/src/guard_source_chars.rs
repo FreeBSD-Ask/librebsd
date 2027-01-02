@@ -47,7 +47,10 @@ fn split_lines(s: &str) -> Vec<&str> {
             };
         } else if b == b'\n' || b == 0x0b || b == 0x0c || (0x1c..=0x1e).contains(&b) {
             width = 1;
-        } else if b == 0xc2 && i.saturating_add(1) < bytes.len() && bytes[i.saturating_add(1)] == 0x85 {
+        } else if b == 0xc2
+            && i.saturating_add(1) < bytes.len()
+            && bytes[i.saturating_add(1)] == 0x85
+        {
             // U+0085 NEL
             width = 2;
         } else if b == 0xe2
@@ -154,7 +157,9 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
             println!("  {rel:<28} 缺失");
             continue;
         }
-        let raw = if let Ok(b) = fs::read(&p) { b } else {
+        let raw = if let Ok(b) = fs::read(&p) {
+            b
+        } else {
             println!("  {rel:<28} 缺失");
             continue;
         };

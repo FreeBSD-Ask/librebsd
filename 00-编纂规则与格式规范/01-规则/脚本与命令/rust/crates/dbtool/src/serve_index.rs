@@ -12,7 +12,11 @@
 //! 6. 只读：仅 GET/HEAD，其余 501。
 //! 7. 幂等：端口被占用即静默退出（退出码 0）。
 //! 8. PID 文件与错误日志落在 `%LOCALAPPDATA%\senseindex\`。
-#![expect(clippy::print_stdout, clippy::print_stderr, reason = "CLI 工具正常输出")]
+#![expect(
+    clippy::print_stdout,
+    clippy::print_stderr,
+    reason = "CLI 工具正常输出"
+)]
 
 use anyhow::{Context, Result};
 use flate2::Compression;
@@ -206,8 +210,7 @@ fn respond(
         return w.flush();
     }
 
-    let want_gz = header(headers, "Accept-Encoding")
-        .is_some_and(|v| v.contains("gzip"));
+    let want_gz = header(headers, "Accept-Encoding").is_some_and(|v| v.contains("gzip"));
     let body: &[u8] = if want_gz { &a.gzip } else { &a.raw };
     write_common(w, 200, "OK")?;
     write!(
@@ -321,7 +324,8 @@ fn lan_ip() -> String {
     if s.connect("8.8.8.8:80").is_err() {
         return "127.0.0.1".to_string();
     }
-    s.local_addr().map_or_else(|_| "127.0.0.1".to_string(), |a| a.ip().to_string())
+    s.local_addr()
+        .map_or_else(|_| "127.0.0.1".to_string(), |a| a.ip().to_string())
 }
 
 fn pid_dir() -> PathBuf {
@@ -553,15 +557,13 @@ pub(crate) fn selftest() -> u8 {
     let gz = get("/", "Accept-Encoding: gzip\r\n");
     check(
         "gzip 协商并解压回原文",
-        gz.as_ref()
-            .is_some_and(|(st, h, b)| {
-                *st == 200 && h.to_ascii_lowercase().contains("content-encoding: gzip") && {
-                    use flate2::read::GzDecoder;
-                    let mut out = Vec::new();
-                    GzDecoder::new(&b[..]).read_to_end(&mut out).is_ok()
-                        && out == b"<html>self</html>"
-                }
-            }),
+        gz.as_ref().is_some_and(|(st, h, b)| {
+            *st == 200 && h.to_ascii_lowercase().contains("content-encoding: gzip") && {
+                use flate2::read::GzDecoder;
+                let mut out = Vec::new();
+                GzDecoder::new(&b[..]).read_to_end(&mut out).is_ok() && out == b"<html>self</html>"
+            }
+        }),
         &mut fails,
     );
     let lm = get("/", "")

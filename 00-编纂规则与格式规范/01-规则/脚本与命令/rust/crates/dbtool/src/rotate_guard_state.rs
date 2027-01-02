@@ -579,9 +579,7 @@ impl Row {
             ("at".into(), jstr(&self.at)),
             (
                 "schema".into(),
-                self.schema
-                    .as_ref()
-                    .map_or(J::Null, |s| jstr(s.as_str())),
+                self.schema.as_ref().map_or(J::Null, |s| jstr(s.as_str())),
             ),
             ("updated_at".into(), self.updated_at.clone()),
             ("claim_rows".into(), self.claim_rows.clone()),
@@ -1284,11 +1282,7 @@ fn selftest() -> Out {
         .collect();
     chk!(
         "T7 两槽＋live",
-        o.code == 0
-            && arr.len() == 3
-            && names
-                .last()
-                .is_some_and(|n| n.starts_with(SLOT_PREFIX)),
+        o.code == 0 && arr.len() == 3 && names.last().is_some_and(|n| n.starts_with(SLOT_PREFIX)),
         format!("{} {names:?}", o.code)
     );
 

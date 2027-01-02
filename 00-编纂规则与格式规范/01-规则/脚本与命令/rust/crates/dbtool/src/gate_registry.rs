@@ -1012,10 +1012,7 @@ fn run_checks(
     for st in ALL_STAGES {
         let count = reg_names
             .iter()
-            .filter(|n| {
-                stage_of(n)
-                    .is_some_and(|v| v.split(',').any(|s| s == st))
-            })
+            .filter(|n| stage_of(n).is_some_and(|v| v.split(',').any(|s| s == st)))
             .count();
         coverage.push(format!("{st}:{count}"));
     }
@@ -1051,7 +1048,7 @@ fn report(rows: &[Row], title: &str) -> usize {
     println!("{}", "=".repeat(72));
     println!("{title}");
     println!("{}", "=".repeat(72));
-    let mut fails = 0;
+    let mut fails: usize = 0;
     for r in rows {
         println!(
             "  [{}] {:<4} {}",
@@ -1175,9 +1172,9 @@ pub fn run_cli(root: &Path, argv: &[String]) -> Result<ExitCode> {
         }
     }
     let rows = run_checks(root, &cmd, &tests, REGISTRY, true);
-    Ok(ExitCode::from(
-        u8::from(report(&rows, "门禁体系元门禁（第十六件）") > 0),
-    ))
+    Ok(ExitCode::from(u8::from(
+        report(&rows, "门禁体系元门禁（第十六件）") > 0,
+    )))
 }
 
 #[cfg(test)]

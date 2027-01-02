@@ -1055,7 +1055,9 @@ fn run_gate(
 
     let mut bad2: Vec<String> = Vec::new();
     for r in &all_rows {
-        let parts = if let Some(p) = id_parts(&r.sid) { p } else {
+        let parts = if let Some(p) = id_parts(&r.sid) {
+            p
+        } else {
             bad2.push(format!("{}（段数≠4）", r.sid));
             continue;
         };
@@ -1569,15 +1571,15 @@ fn run_gate(
                 c8b_reg_err.push(format!("第 {} 行列数 {}<3", ln, parts.len()));
                 continue;
             }
-            let vv = if let Some(c) = vol6_re().captures(parts[0].trim()) { c[1].to_string() } else {
+            let vv = if let Some(c) = vol6_re().captures(parts[0].trim()) {
+                c[1].to_string()
+            } else {
                 c8b_reg_err.push(format!("第 {} 行卷号非法：{}", ln, parts[0]));
                 continue;
             };
             let mode = parts[1].trim();
             if mode != "cap" && mode != "exempt" {
-                c8b_reg_err.push(format!(
-                    "第 {ln} 行 mode 非法（须 cap／exempt）：{mode}"
-                ));
+                c8b_reg_err.push(format!("第 {ln} 行 mode 非法（须 cap／exempt）：{mode}"));
                 continue;
             }
             let mut caps: BTreeMap<String, usize> = BTreeMap::new();
@@ -2296,9 +2298,7 @@ fn run_gate(
             let n_bare = flags.len().saturating_sub(n_cross);
             if n_bare > 1 || n_cross > 1 || (n_cross > 0 && n_bare == 0) {
                 let b26: String = base.chars().take(26).collect();
-                bad_g2.push(format!(
-                    "V{vol}：{b26}（主 {n_bare}／从 {n_cross}）"
-                ));
+                bad_g2.push(format!("V{vol}：{b26}（主 {n_bare}／从 {n_cross}）"));
                 bad_g2_ids.extend(groups_ids[&base].iter().cloned());
             }
         }
@@ -2376,8 +2376,7 @@ fn run_gate(
             }
             let has_appr = appr_rows.iter().any(|a| {
                 a.get("kind").is_some_and(|s| s == "title")
-                    && a.get("vol")
-                        .is_some_and(|s| s == &format!("V{vol}"))
+                    && a.get("vol").is_some_and(|s| s == &format!("V{vol}"))
             });
             if !has_appr {
                 bad_h2.push(format!("V{vol}"));
@@ -2520,7 +2519,8 @@ fn run_gate(
             .parse()
             .map_err(|_| format!("invalid literal for int() with base 10: '{}'", r.vol))?;
         let k = (v, format!("{}.{}", r.chapter, r.section));
-        *led_all.entry(k).or_insert(0) = (*led_all.entry(k).or_insert(0)).saturating_add(1);
+        let e = led_all.entry(k).or_insert(0);
+        *e = e.saturating_add(1);
     }
     let mut bad_j3: Vec<String> = Vec::new();
     for (v, items) in &j_all {
@@ -2644,7 +2644,9 @@ fn run_gate(
                 reg_err.push(format!("第 {} 行列数 {}≠8", ln, parts.len()));
                 continue;
             }
-            let vv = if let Some(c) = vol6_re().captures(parts[0].trim()) { c[1].parse::<i32>().unwrap_or(0) } else {
+            let vv = if let Some(c) = vol6_re().captures(parts[0].trim()) {
+                c[1].parse::<i32>().unwrap_or(0)
+            } else {
                 reg_err.push(format!("第 {} 行卷号非法：{}", ln, parts[0]));
                 continue;
             };
@@ -2867,8 +2869,7 @@ fn build(a: BuildArgs<'_>) -> PathBuf {
     let (tmp, dd, ed, od) = newroot();
     let n = a.titles.len();
     let secs: Vec<i64> = a.secs.map_or_else(|| vec![1; n], <[i64]>::to_vec);
-    let id_secs: Vec<i64> = a
-        .id_secs.map_or_else(|| secs.clone(), <[i64]>::to_vec);
+    let id_secs: Vec<i64> = a.id_secs.map_or_else(|| secs.clone(), <[i64]>::to_vec);
     let mut lines: Vec<String> = vec![tab(&DESIGN_HDR)];
     for (i, t) in a.titles.iter().enumerate() {
         let o = a.orders.map_or((i.saturating_add(1)) as i64, |v| v[i]);
@@ -3362,12 +3363,10 @@ fn selftest_impl() -> i32 {
     ));
     let mut col: BTreeMap<String, Ind> = BTreeMap::new();
     run_gate(&t2, Some(&mut col)).unwrap();
-    let ok_json = col
-        .get("C7")
-        .is_some_and(|i| {
-            i.ok == Tri::Fail
-                && i.title_ids.iter().cloned().collect::<Vec<_>>() == vec!["V05.1.1.1".to_string()]
-        });
+    let ok_json = col.get("C7").is_some_and(|i| {
+        i.ok == Tri::Fail
+            && i.title_ids.iter().cloned().collect::<Vec<_>>() == vec!["V05.1.1.1".to_string()]
+    });
     cases.push((
         "collect 逐题命中（C7 title_ids 精确到题）".into(),
         ok_json,

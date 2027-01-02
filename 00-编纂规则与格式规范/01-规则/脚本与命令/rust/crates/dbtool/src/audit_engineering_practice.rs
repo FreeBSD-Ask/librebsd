@@ -254,10 +254,7 @@ fn flow_h2_map(flow_dir: &Path) -> BTreeMap<String, Vec<String>> {
             .to_string();
         let hs: Vec<String> = h2_re
             .captures_iter(&read(&f))
-            .map(|c| {
-                c.get(1)
-                    .map_or_default(|m| m.as_str().trim().to_string())
-            })
+            .map(|c| c.get(1).map_or_default(|m| m.as_str().trim().to_string()))
             .collect();
         out.insert(name, hs);
     }
@@ -320,10 +317,8 @@ fn flow_index_check(text: &str, flow_dir: &Path) -> (bool, String) {
         .captures_iter(block)
         .map(|c| {
             (
-                c.get(1)
-                    .map_or_default(|m| m.as_str().trim().to_string()),
-                c.get(2)
-                    .map_or_default(|m| m.as_str().trim().to_string()),
+                c.get(1).map_or_default(|m| m.as_str().trim().to_string()),
+                c.get(2).map_or_default(|m| m.as_str().trim().to_string()),
             )
         })
         .collect();
@@ -416,10 +411,8 @@ fn flow_index00_check(flow_dir: &Path) -> (bool, String) {
         .captures_iter(head)
         .map(|c| {
             (
-                c.get(1)
-                    .map_or_default(|m| m.as_str().trim().to_string()),
-                c.get(2)
-                    .map_or_default(|m| m.as_str().trim().to_string()),
+                c.get(1).map_or_default(|m| m.as_str().trim().to_string()),
+                c.get(2).map_or_default(|m| m.as_str().trim().to_string()),
             )
         })
         .collect();
@@ -493,12 +486,14 @@ fn flow_index00_check(flow_dir: &Path) -> (bool, String) {
     let mut hcount: BTreeMap<String, usize> = BTreeMap::new();
     for hs in h2map.values() {
         for h in hs {
-            *hcount.entry(h.clone()).or_insert(0) = (*hcount.entry(h.clone()).or_insert(0)).saturating_add(1);
+            *hcount.entry(h.clone()).or_insert(0) =
+                (*hcount.entry(h.clone()).or_insert(0)).saturating_add(1);
         }
     }
     let mut bcount: BTreeMap<String, usize> = BTreeMap::new();
     for b in &bullets {
-        *bcount.entry(b.clone()).or_insert(0) = (*bcount.entry(b.clone()).or_insert(0)).saturating_add(1);
+        *bcount.entry(b.clone()).or_insert(0) =
+            (*bcount.entry(b.clone()).or_insert(0)).saturating_add(1);
     }
     let bextra = counter_sub(&bcount, &hcount);
     let bmiss = counter_sub(&hcount, &bcount);
@@ -1173,7 +1168,7 @@ fn run_checks(root: &Path) -> (Vec<Check>, Option<String>) {
 /// "目标" 不被 "非目标" 满足：存在 "目标" 且其前一字符不是 "非"。
 fn has_intent_goal(text: &str) -> bool {
     let chars: Vec<char> = text.chars().collect();
-    let mut i = 0;
+    let mut i: usize = 0;
     while i.saturating_add(1) < chars.len() {
         if chars[i] == '目' && chars[i.saturating_add(1)] == '标' {
             let preceded_by_fei = i >= 1 && chars[i.saturating_sub(1)] == '非';
@@ -1204,7 +1199,7 @@ fn report(rows: &[Check], title: &str) -> usize {
     println!("{bar}");
     println!("{title}");
     println!("{bar}");
-    let mut fails = 0;
+    let mut fails: usize = 0;
     for c in rows {
         let status = if c.ok { "PASS" } else { "FAIL" };
         println!("  [{}] {:<4} {}", status, c.code, c.name);
@@ -1612,9 +1607,7 @@ fn run_selftest() -> i32 {
         }
         return 1;
     }
-    println!(
-        "  ✅ 判据非空自检通过：正样本 0 FAIL；E1–E8/E7b/E11/E13 {n_cases} 项负向夹具均命中"
-    );
+    println!("  ✅ 判据非空自检通过：正样本 0 FAIL；E1–E8/E7b/E11/E13 {n_cases} 项负向夹具均命中");
     0
 }
 
@@ -1673,10 +1666,8 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
     if let Some(rd) = rule_date {
         if let Ok(d) = chrono::NaiveDate::parse_from_str(&rd, "%Y-%m-%d") {
             let today = chrono::Local::now().date_naive();
-            if (today.saturating_sub(d)).num_days() > 0 {
-                println!(
-                    "  [WARN] E6 复审日期已过：{rd}（不判 FAIL，但应在下批前复审）"
-                );
+            if today.signed_duration_since(d).num_days() > 0 {
+                println!("  [WARN] E6 复审日期已过：{rd}（不判 FAIL，但应在下批前复审）");
             }
         } else {
             println!("  [WARN] E6 复审日期格式无法解析：{rd}");

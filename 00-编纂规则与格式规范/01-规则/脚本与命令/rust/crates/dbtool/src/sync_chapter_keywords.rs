@@ -147,13 +147,12 @@ fn scan(out_dir: &Path) -> Vec<Row> {
     let chno = rx(r"^第(\d+)章");
     let secfile = rx(r"^(\d+\.\d+(?:\.\d+)?)-.*\.md$");
     let secnum = rx(r"^(\d+)\.(\d+)");
-    let mut vols: Vec<String> = fs::read_dir(out_dir)
-        .map_or_default(|rd| {
-            rd.filter_map(std::result::Result::ok)
-                .map(|e| e.file_name().to_string_lossy().to_string())
-                .filter(|d| out_dir.join(d).is_dir() && volno.is_match(d))
-                .collect()
-        });
+    let mut vols: Vec<String> = fs::read_dir(out_dir).map_or_default(|rd| {
+        rd.filter_map(std::result::Result::ok)
+            .map(|e| e.file_name().to_string_lossy().to_string())
+            .filter(|d| out_dir.join(d).is_dir() && volno.is_match(d))
+            .collect()
+    });
     vols.sort_by_key(|d| {
         volno
             .captures(d)
@@ -163,13 +162,12 @@ fn scan(out_dir: &Path) -> Vec<Row> {
     let mut rows: Vec<Row> = Vec::new();
     for v in vols {
         let vdir = out_dir.join(&v);
-        let mut chs: Vec<String> = fs::read_dir(&vdir)
-            .map_or_default(|rd| {
-                rd.filter_map(std::result::Result::ok)
-                    .map(|e| e.file_name().to_string_lossy().to_string())
-                    .filter(|d| vdir.join(d).is_dir() && chno.is_match(d))
-                    .collect()
-            });
+        let mut chs: Vec<String> = fs::read_dir(&vdir).map_or_default(|rd| {
+            rd.filter_map(std::result::Result::ok)
+                .map(|e| e.file_name().to_string_lossy().to_string())
+                .filter(|d| vdir.join(d).is_dir() && chno.is_match(d))
+                .collect()
+        });
         chs.sort_by_key(|d| {
             chno.captures(d)
                 .and_then(|c| c[1].parse::<i32>().ok())
@@ -181,12 +179,11 @@ fn scan(out_dir: &Path) -> Vec<Row> {
                 .captures(&c)
                 .and_then(|x| x[1].parse().ok())
                 .unwrap_or(0);
-            let mut files: Vec<String> = fs::read_dir(&cdir)
-                .map_or_default(|rd| {
-                    rd.filter_map(std::result::Result::ok)
-                        .map(|e| e.file_name().to_string_lossy().to_string())
-                        .collect()
-                });
+            let mut files: Vec<String> = fs::read_dir(&cdir).map_or_default(|rd| {
+                rd.filter_map(std::result::Result::ok)
+                    .map(|e| e.file_name().to_string_lossy().to_string())
+                    .collect()
+            });
             files.sort();
             let mut secs: Vec<String> = files
                 .iter()
@@ -194,14 +191,12 @@ fn scan(out_dir: &Path) -> Vec<Row> {
                 .cloned()
                 .collect();
             secs.sort_by_key(|f| {
-                secnum
-                    .captures(f)
-                    .map_or((0, 0), |m| {
-                        (
-                            m[1].parse::<i64>().unwrap_or(0),
-                            m[2].parse::<i64>().unwrap_or(0),
-                        )
-                    })
+                secnum.captures(f).map_or((0, 0), |m| {
+                    (
+                        m[1].parse::<i64>().unwrap_or(0),
+                        m[2].parse::<i64>().unwrap_or(0),
+                    )
+                })
             });
             let mut sub_rows: Vec<String> = Vec::new();
             for f in &secs {
@@ -325,15 +320,13 @@ fn build(rows: &[Row], cur: &Book) -> (Book, Vec<String>) {
     for r in rows {
         let key = format!("V{:02}-C{:03}", r.vn, r.ch);
         let prev = cur.get(&key).cloned();
-        let mut kws: Vec<String> = prev
-            .as_ref()
-            .map_or_default(|p| {
-                p.keywords
-                    .iter()
-                    .filter(|k| term.is_match(k))
-                    .cloned()
-                    .collect()
-            });
+        let mut kws: Vec<String> = prev.as_ref().map_or_default(|p| {
+            p.keywords
+                .iter()
+                .filter(|k| term.is_match(k))
+                .cloned()
+                .collect()
+        });
         if kws.is_empty() {
             kws = derive(&r.h1, &r.subs);
             derived.push(key.clone());
@@ -352,16 +345,17 @@ fn build(rows: &[Row], cur: &Book) -> (Book, Vec<String>) {
 }
 
 fn ch_key(k: &str) -> (i64, i64) {
-    rx(r"^V(\d+)-C(\d+)$")
-        .captures(k)
-        .map_or((
+    rx(r"^V(\d+)-C(\d+)$").captures(k).map_or(
+        (
             0,
             if k.chars().all(|c| c.is_ascii_digit()) {
                 k.parse().unwrap_or(0)
             } else {
                 0
             },
-        ), |m| (m[1].parse().unwrap_or(0), m[2].parse().unwrap_or(0)))
+        ),
+        |m| (m[1].parse().unwrap_or(0), m[2].parse().unwrap_or(0)),
+    )
 }
 
 fn py_repr(s: &str) -> String {
@@ -467,9 +461,7 @@ fn cmd_selftest() -> i32 {
         let _ = fs::remove_dir_all(&tmp);
         return 1;
     }
-    let kw = base
-        .get("V01-C001")
-        .map_or_default(|c| c.keywords.clone());
+    let kw = base.get("V01-C001").map_or_default(|c| c.keywords.clone());
     if !(kw.contains(&"alpha".to_string()) && kw.contains(&"beta".to_string())) {
         say!("selftest: FAIL 派生词表 {:?}", derived);
         let _ = fs::remove_dir_all(&tmp);

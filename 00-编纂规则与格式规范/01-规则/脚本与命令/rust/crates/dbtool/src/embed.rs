@@ -658,12 +658,14 @@ fn inflate_block(br: &mut BitReader, out: &mut Vec<u8>, lit: &Huff, dist: &Huff)
             if dsym >= LENGTH_BASE.len() {
                 return None;
             }
-            let len = LENGTH_BASE[dsym] as usize + br.getbits(u32::from(LENGTH_EXTRA[dsym]))? as usize;
+            let len =
+                LENGTH_BASE[dsym] as usize + br.getbits(u32::from(LENGTH_EXTRA[dsym]))? as usize;
             let dsym2 = decode_sym(br, dist)? as usize;
             if dsym2 >= DIST_BASE.len() {
                 return None;
             }
-            let distv = DIST_BASE[dsym2] as usize + br.getbits(u32::from(DIST_EXTRA[dsym2]))? as usize;
+            let distv =
+                DIST_BASE[dsym2] as usize + br.getbits(u32::from(DIST_EXTRA[dsym2]))? as usize;
             if distv > out.len() {
                 return None;
             }

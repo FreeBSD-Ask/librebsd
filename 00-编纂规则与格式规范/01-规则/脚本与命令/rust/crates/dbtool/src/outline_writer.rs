@@ -184,9 +184,7 @@ fn looks_path(s: &str) -> bool {
 }
 
 fn chapter_dir_of(host: &Path) -> PathBuf {
-    let d = abspath(host)
-        .parent()
-        .map_or_default(Path::to_path_buf);
+    let d = abspath(host).parent().map_or_default(Path::to_path_buf);
     let mut cur = d.clone();
     loop {
         let name = cur.file_name().and_then(|n| n.to_str()).unwrap_or("");
@@ -513,7 +511,8 @@ fn scan_anchors(scan_root: &Path) -> Scan {
         };
         for m in anchor_re().captures_iter(&txt) {
             let k = (m[1].to_string(), m[2].to_string());
-            *counts.entry(k.clone()).or_insert(0) = (*counts.entry(k.clone()).or_insert(0)).saturating_add(1);
+            *counts.entry(k.clone()).or_insert(0) =
+                (*counts.entry(k.clone()).or_insert(0)).saturating_add(1);
             where_.entry(k.clone()).or_insert_with(|| abspath(&p));
             let tail: String = txt[m.get(0).unwrap().end()..].chars().take(300).collect();
             if let Some(mc) = rx(r"claim\.(CL-RM-\d+)").captures(&tail) {
@@ -718,23 +717,19 @@ fn build_plan(a: &A) -> std::result::Result<State, Abort> {
         py_path(&work),
         ledger.as_deref().map_or_else(|| "-".into(), py_path),
         scan_root_fixed
-            .as_deref().map_or_else(|| "(per-host chapter)".into(), py_path),
+            .as_deref()
+            .map_or_else(|| "(per-host chapter)".into(), py_path),
         py_path(&allow),
         a.write
     );
     say!(
         "[inputs] narr={} claim-map={} outline-map={} host-map={} candidates={} db={}",
         py_path(&narr_path),
-        cmap_path
-            .as_deref().map_or_else(|| "-".into(), py_path),
-        omap_path
-            .as_deref().map_or_else(|| "-".into(), py_path),
-        hmap_path
-            .as_deref().map_or_else(|| "-".into(), py_path),
-        cand_path
-            .as_deref().map_or_else(|| "-".into(), py_path),
-        db_path
-            .as_deref().map_or_else(|| "-".into(), py_path)
+        cmap_path.as_deref().map_or_else(|| "-".into(), py_path),
+        omap_path.as_deref().map_or_else(|| "-".into(), py_path),
+        hmap_path.as_deref().map_or_else(|| "-".into(), py_path),
+        cand_path.as_deref().map_or_else(|| "-".into(), py_path),
+        db_path.as_deref().map_or_else(|| "-".into(), py_path)
     );
 
     let mut labels = labels_for(&a.labels);
@@ -875,7 +870,9 @@ fn build_plan(a: &A) -> std::result::Result<State, Abort> {
             add_bad!(pk, format!("pk 越界（批号段 {lo}-{hi}）"));
             continue;
         }
-        let entry = if let Some(e) = cmap.get(pk) { e } else {
+        let entry = if let Some(e) = cmap.get(pk) {
+            e
+        } else {
             unregistered.push(pk.clone());
             continue;
         };
@@ -895,7 +892,9 @@ fn build_plan(a: &A) -> std::result::Result<State, Abort> {
             None
         };
         let lv = lv_d.clone().or(lv_c.clone());
-        let lv = if let Some(l) = lv { l } else {
+        let lv = if let Some(l) = lv {
+            l
+        } else {
             add_bad!(pk, "等级来源缺失（须 --db 或 --candidates）".into());
             continue;
         };
@@ -1094,7 +1093,8 @@ fn build_plan(a: &A) -> std::result::Result<State, Abort> {
             let txt = read_raw(host).unwrap_or_default();
             for m in anchor_re().captures_iter(&txt) {
                 let k = (m[1].to_string(), m[2].to_string());
-                *counts.entry(k.clone()).or_insert(0) = (*counts.entry(k.clone()).or_insert(0)).saturating_add(1);
+                *counts.entry(k.clone()).or_insert(0) =
+                    (*counts.entry(k.clone()).or_insert(0)).saturating_add(1);
                 where_.entry(k.clone()).or_insert_with(|| abspath(host));
                 let tail: String = txt[m.get(0).unwrap().end()..].chars().take(300).collect();
                 if let Some(mc) = rx(r"claim\.(CL-RM-\d+)").captures(&tail) {
@@ -1410,10 +1410,7 @@ fn do_write(st: &State, a: &A) -> std::result::Result<i32, Abort> {
                         Err(e2) => say!("[warn] 台账截断失败，请人工核对：{e2}"),
                     }
                 }
-                if !ledger_existed
-                    && lp.exists()
-                    && fs::metadata(lp).map_or(1, |m| m.len()) == 0
-                {
+                if !ledger_existed && lp.exists() && fs::metadata(lp).map_or(1, |m| m.len()) == 0 {
                     let _ = fs::remove_file(lp);
                     say!(
                         "[cleanup]（失败路径）已删除被截断为空的本次新建台账：{}",
@@ -1491,7 +1488,8 @@ fn post_assert(
             .entry((m[1].to_string(), m[2].to_string()))
             .or_insert(0) = (*new_counts
             .entry((m[1].to_string(), m[2].to_string()))
-            .or_insert(0)).saturating_add(1);
+            .or_insert(0))
+        .saturating_add(1);
     }
     for it in items {
         let n = new_counts
@@ -1517,10 +1515,14 @@ fn post_assert(
 
 fn rollback(originals: &BTreeMap<PathBuf, String>, written: &[PathBuf], root: &Path) {
     for host in written {
-        if let Some(orig) = originals.get(host) { match atomic_write(host, orig) {
-            Ok(()) => say!("[rollback] 已还原 {}", relpath(host, root)),
-            Err(ex) => say!("[rollback] 还原失败 {}：{ex}", relpath(host, root)),
-        } } else { say!("[rollback] 还原失败 {}：无原始副本", relpath(host, root)) }
+        if let Some(orig) = originals.get(host) {
+            match atomic_write(host, orig) {
+                Ok(()) => say!("[rollback] 已还原 {}", relpath(host, root)),
+                Err(ex) => say!("[rollback] 还原失败 {}：{ex}", relpath(host, root)),
+            }
+        } else {
+            say!("[rollback] 还原失败 {}：无原始副本", relpath(host, root))
+        }
     }
 }
 
@@ -1684,15 +1686,15 @@ fn cmd_selftest(_repo: &Path) -> i32 {
     let _ = fs::write(&host_b, "正文 B。\n");
     let inp = allow.join("_inputs");
     let _ = fs::create_dir_all(&inp);
-    let n = 3;
+    let n: usize = 3;
 
     let write_inputs = |bad_key: bool, empty_narr: bool| {
         let mut cmap = serde_json::Map::new();
         for i in 1..=n {
             cmap.insert(
-                (1000.saturating_add(i)).to_string(),
+                (1000usize.saturating_add(i)).to_string(),
                 serde_json::json!({
-                    "claim_id": format!("CL-RM-{:06}", 900000.saturating_add(i)),
+                    "claim_id": format!("CL-RM-{:06}", 900000usize.saturating_add(i)),
                     "hosts": [hostrel],
                     "lib": "stlib",
                 }),
@@ -1706,7 +1708,7 @@ fn cmd_selftest(_repo: &Path) -> i32 {
             .map(|i| {
                 format!(
                     "{}\t{}\t第 {} 条演练叙述，用于自检判据非空。",
-                    1000.saturating_add(i),
+                    1000usize.saturating_add(i),
                     hostrel,
                     i
                 )
@@ -1721,7 +1723,13 @@ fn cmd_selftest(_repo: &Path) -> i32 {
         }
         let _ = fs::write(inp.join("narr.tsv"), rows.join("\n") + "\n");
         let mut cands: Vec<String> = (1..=n)
-            .map(|i| format!("{}|L4|第 {} 条演练候选摘要。", 1000.saturating_add(i), i))
+            .map(|i| {
+                format!(
+                    "{}|L4|第 {} 条演练候选摘要。",
+                    1000usize.saturating_add(i),
+                    i
+                )
+            })
             .collect();
         if bad_key {
             cands.push("9999999|L4|坏 key 候选。".into());

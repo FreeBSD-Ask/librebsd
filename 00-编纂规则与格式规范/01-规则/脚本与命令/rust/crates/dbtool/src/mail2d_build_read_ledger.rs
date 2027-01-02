@@ -360,17 +360,16 @@ fn collect_spec_spans(spec_dir: &Path, review_logs: &Path) -> (Iv, Iv, Vec<Strin
     let mut iv: Iv = BTreeMap::new();
     let mut ivq: Iv = BTreeMap::new();
     let mut skipped: Vec<String> = Vec::new();
-    let mut files: Vec<PathBuf> = fs::read_dir(spec_dir)
-        .map_or_default(|rd| {
-            rd.filter_map(std::result::Result::ok)
-                .map(|e| e.path())
-                .filter(|p| {
-                    p.file_name()
-                        .and_then(|n| n.to_str())
-                        .is_some_and(|n| n.starts_with("_batch_") && n.ends_with(".json"))
-                })
-                .collect()
-        });
+    let mut files: Vec<PathBuf> = fs::read_dir(spec_dir).map_or_default(|rd| {
+        rd.filter_map(std::result::Result::ok)
+            .map(|e| e.path())
+            .filter(|p| {
+                p.file_name()
+                    .and_then(|n| n.to_str())
+                    .is_some_and(|n| n.starts_with("_batch_") && n.ends_with(".json"))
+            })
+            .collect()
+    });
     files.sort();
     for f in files {
         let name = f
@@ -380,7 +379,10 @@ fn collect_spec_spans(spec_dir: &Path, review_logs: &Path) -> (Iv, Iv, Vec<Strin
             .to_string();
         let doc: OV = if let Some(v) = fs::read_to_string(&f)
             .ok()
-            .and_then(|t| serde_json::from_str(&t).ok()) { v } else {
+            .and_then(|t| serde_json::from_str(&t).ok())
+        {
+            v
+        } else {
             skipped.push(name);
             continue;
         };
@@ -503,10 +505,16 @@ fn read_append_file(path: &Path) -> (Option<Vec<AppendRec>>, Option<String>) {
         if !matches!(v, OV::Obj(_)) {
             return (None, Some(format!("追加件第 {} 行须为 JSON 对象", no + 1)));
         }
-        let lib = v.get("lib").and_then(|x| x.as_str()).map(ToString::to_string);
+        let lib = v
+            .get("lib")
+            .and_then(|x| x.as_str())
+            .map(ToString::to_string);
         let lo = v.get("lo").and_then(OV::as_i64);
         let hi = v.get("hi").and_then(OV::as_i64);
-        let mut tag = v.get("tag").and_then(|x| x.as_str()).map(ToString::to_string);
+        let mut tag = v
+            .get("tag")
+            .and_then(|x| x.as_str())
+            .map(ToString::to_string);
         if tag.is_none()
             && let Some(OV::Arr(tags)) = v.get("tags")
             && let Some(first) = tags.first()
@@ -537,11 +545,10 @@ fn read_append_file(path: &Path) -> (Option<Vec<AppendRec>>, Option<String>) {
 }
 
 fn covered(pool: &Iv, lib: &str, lo: i64, hi: i64, tag: &str) -> bool {
-    pool.get(lib)
-        .is_some_and(|v| {
-            v.iter()
-                .any(|(a, b, t)| t.as_deref() == Some(tag) && *a <= lo && *b >= hi)
-        })
+    pool.get(lib).is_some_and(|v| {
+        v.iter()
+            .any(|(a, b, t)| t.as_deref() == Some(tag) && *a <= lo && *b >= hi)
+    })
 }
 
 fn apply_appends(
@@ -773,8 +780,14 @@ fn cmd_rebuild(
     quiet: bool,
 ) -> std::result::Result<(Items, PathBuf), String> {
     let review_logs = review_logs.map_or_else(|| spec_dir.join("review_logs"), Path::to_path_buf);
-    let catalog_path = catalog_path.map_or_else(|| spec_dir.join("mail2d_catalog_by_size.json"), Path::to_path_buf);
-    let ledger_path = ledger_path.map_or_else(|| spec_dir.join("mail2d_read_ledger.json"), Path::to_path_buf);
+    let catalog_path = catalog_path.map_or_else(
+        || spec_dir.join("mail2d_catalog_by_size.json"),
+        Path::to_path_buf,
+    );
+    let ledger_path = ledger_path.map_or_else(
+        || spec_dir.join("mail2d_read_ledger.json"),
+        Path::to_path_buf,
+    );
     let catalog: OV = match fs::read_to_string(&catalog_path)
         .ok()
         .and_then(|t| serde_json::from_str(&t).ok())
@@ -812,12 +825,15 @@ fn cmd_append(
 ) -> std::result::Result<(Items, usize, usize, PathBuf), String> {
     let ledger_path = abspath(ledger_path);
     let out_path = out_path.map_or_else(|| ledger_path.clone(), Path::to_path_buf);
-    let catalog_path = catalog_path.map_or_else(|| {
-        ledger_path
-            .parent()
-            .unwrap_or(Path::new("."))
-            .join("mail2d_catalog_by_size.json")
-    }, Path::to_path_buf);
+    let catalog_path = catalog_path.map_or_else(
+        || {
+            ledger_path
+                .parent()
+                .unwrap_or(Path::new("."))
+                .join("mail2d_catalog_by_size.json")
+        },
+        Path::to_path_buf,
+    );
     let (records, err) = read_append_file(append_path);
     if let Some(e) = err {
         return Err(e);
@@ -872,7 +888,9 @@ fn cmd_append(
     if let Some(OV::Obj(entries)) = ledger.get("items") {
         for (k, v) in entries {
             let parsed = item_from_ov(v);
-            if let Some(it) = parsed { items.insert(k.clone(), it) } else {
+            if let Some(it) = parsed {
+                items.insert(k.clone(), it)
+            } else {
                 // 非标准条目：保留原文（以最小 Item 无法表达时跳过，仅追加模式涉及库才重算）
             }
         }
@@ -1014,10 +1032,7 @@ fn item_from_ov(v: &OV) -> Option<Item> {
         read_spec: v.get("read_spec").and_then(OV::as_i64).unwrap_or(0),
         read_judged: v.get("read_judged").and_then(OV::as_i64).unwrap_or(0),
         queued_spec: v.get("queued_spec").and_then(OV::as_i64).unwrap_or(0),
-        read_effective: v
-            .get("read_effective")
-            .and_then(OV::as_i64)
-            .unwrap_or(0),
+        read_effective: v.get("read_effective").and_then(OV::as_i64).unwrap_or(0),
         status_source: v
             .get("status_source")
             .and_then(|x| x.as_str())
@@ -1136,9 +1151,7 @@ fn cmd_selftest(_here: &Path) -> i32 {
     if items.map != rebuilt_map {
         fails.push("正例结果与同输入重建不一致".into());
     }
-    let rec = items
-        .get("lib")
-        .map_or_default(|x| x.records.clone());
+    let rec = items.get("lib").map_or_default(|x| x.records.clone());
     let want_rec = vec![Merged {
         lo: 0,
         hi: 40,
@@ -1256,10 +1269,12 @@ fn main_flow(root: &Path, o: &Opts) -> i32 {
     }
     let maildir = o
         .maildir
-        .as_deref().map_or_else(|| c.maildir.clone(), PathBuf::from);
+        .as_deref()
+        .map_or_else(|| c.maildir.clone(), PathBuf::from);
     let ledger = o
         .ledger
-        .as_deref().map_or_else(|| here.join("mail2d_read_ledger.json"), PathBuf::from);
+        .as_deref()
+        .map_or_else(|| here.join("mail2d_read_ledger.json"), PathBuf::from);
     if let Some(app) = &o.append {
         match cmd_append(
             &c,
@@ -1278,7 +1293,8 @@ fn main_flow(root: &Path, o: &Opts) -> i32 {
     } else {
         let catalog = o
             .catalog
-            .as_deref().map_or_else(|| here.join("mail2d_catalog_by_size.json"), PathBuf::from);
+            .as_deref()
+            .map_or_else(|| here.join("mail2d_catalog_by_size.json"), PathBuf::from);
         if !catalog.exists() {
             say!(
                 "重建失败：catalog 不存在 {}（本目录为参考件，运行请用 script/_db_row_mining/ 原件）",

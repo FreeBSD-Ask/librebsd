@@ -76,13 +76,12 @@ fn r_int(r: &[(String, JVal)], k: &str) -> Option<i64> {
 
 // ------------------------------------------------------------------ 数据加载
 fn list_dir(dir: &Path, suffix: &str) -> Vec<String> {
-    let mut v: Vec<String> = std::fs::read_dir(dir)
-        .map_or_default(|rd| {
-            rd.flatten()
-                .map(|e| e.file_name().to_string_lossy().into_owned())
-                .filter(|n| n.ends_with(suffix))
-                .collect()
-        });
+    let mut v: Vec<String> = std::fs::read_dir(dir).map_or_default(|rd| {
+        rd.flatten()
+            .map(|e| e.file_name().to_string_lossy().into_owned())
+            .filter(|n| n.ends_with(suffix))
+            .collect()
+    });
     v.sort();
     v
 }
@@ -105,7 +104,9 @@ fn load_judgements(root: &Path) -> HashMap<String, JVal> {
             if l.trim().is_empty() {
                 continue;
             }
-            let r = if let Ok(v) = parse_json(l) { v } else {
+            let r = if let Ok(v) = parse_json(l) {
+                v
+            } else {
                 eprintln!("  ! 判读坏行跳过: {f}");
                 continue;
             };
@@ -235,16 +236,22 @@ fn apply(root: &Path, hosts: &[String], dry_run: bool) -> (i64, i64, i64) {
             if !key.contains('|') || !key.ends_with(rel.as_str()) {
                 continue;
             }
-            let fb = if let Some(f) = fetch.get(key.as_str()) { f } else {
+            let fb = if let Some(f) = fetch.get(key.as_str()) {
+                f
+            } else {
                 eprintln!("  ! 无 fetch 档案: {key}");
                 n_err = n_err.saturating_add(1);
                 continue;
             };
-            let fbo = if let Some(o) = as_obj(fb) { o } else {
+            let fbo = if let Some(o) = as_obj(fb) {
+                o
+            } else {
                 n_err = n_err.saturating_add(1);
                 continue;
             };
-            let ln = if let Some(l) = r_int(fbo, "line") { l } else {
+            let ln = if let Some(l) = r_int(fbo, "line") {
+                l
+            } else {
                 eprintln!(
                     "  ! 锚点行越界: {} line ?（宿主仅 {} 行）",
                     key,
@@ -282,7 +289,9 @@ fn apply(root: &Path, hosts: &[String], dry_run: bool) -> (i64, i64, i64) {
                     let tail = orig[idx as usize..].to_string();
                     let mut ns_trim = ns.trim_end().to_string();
                     if ns_trim.ends_with('`') {
-                        ns_trim = ns_trim[..ns_trim.len().saturating_sub(1)].trim_end().to_string();
+                        ns_trim = ns_trim[..ns_trim.len().saturating_sub(1)]
+                            .trim_end()
+                            .to_string();
                     }
                     lines[li] = format!("{ns_trim}{tail}");
                 } else {
@@ -340,9 +349,7 @@ fn apply(root: &Path, hosts: &[String], dry_run: bool) -> (i64, i64, i64) {
                 && !lines[siu].contains(TAIL)
                 && !lines[siu].contains(ALT_TAIL)
             {
-                eprintln!(
-                    "  ! 摘要行落点与 fetch summ_line 不一致: {key} line {ln}"
-                );
+                eprintln!("  ! 摘要行落点与 fetch summ_line 不一致: {key} line {ln}");
                 n_err = n_err.saturating_add(1);
                 continue;
             }
@@ -424,9 +431,7 @@ fn apply(root: &Path, hosts: &[String], dry_run: bool) -> (i64, i64, i64) {
             continue;
         }
         if n_apply == 0 {
-            println!(
-                "{rel}: 应用 {n_apply} ｜ 幂等跳过 {n_skip} ｜ 未写盘（行数守恒 {orig_n}）"
-            );
+            println!("{rel}: 应用 {n_apply} ｜ 幂等跳过 {n_skip} ｜ 未写盘（行数守恒 {orig_n}）");
             continue;
         }
         let mut out = lines.join("\n");
@@ -456,9 +461,7 @@ fn apply(root: &Path, hosts: &[String], dry_run: bool) -> (i64, i64, i64) {
             "将写入 {tot_apply} 条／幂等跳过 {tot_skip} 条／放弃宿主 {tot_abandon} 个（dry-run 未写盘）"
         );
     } else {
-        println!(
-            "写入 {tot_apply} 条／幂等跳过 {tot_skip} 条／放弃宿主 {tot_abandon} 个"
-        );
+        println!("写入 {tot_apply} 条／幂等跳过 {tot_skip} 条／放弃宿主 {tot_abandon} 个");
     }
     (tot_apply, tot_skip, tot_abandon)
 }
@@ -576,7 +579,7 @@ fn run_selftest() -> i32 {
     }
     let _ = std::fs::remove_dir_all(&root);
 
-    let mut bad_n = 0;
+    let mut bad_n: usize = 0;
     for (title, ok, detail) in &cases {
         if !ok {
             bad_n = bad_n.saturating_add(1);

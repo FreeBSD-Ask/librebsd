@@ -285,8 +285,7 @@ fn run(cli: Cli) -> Result<()> {
                     group.to_string()
                 }
             });
-            let out = out
-                .unwrap_or_else(|| judge::default_snapshot_path(&root, &suffix));
+            let out = out.unwrap_or_else(|| judge::default_snapshot_path(&root, &suffix));
             let cfg = judge::SnapshotCfg {
                 root: root.clone(),
                 group,
@@ -502,11 +501,14 @@ fn cmd_targets(root: &Path, out: Option<&Path>, apply: bool) -> Result<()> {
         return Ok(());
     }
 
-    let dest = out.map_or_else(|| {
-        root.join("05-卷册大纲")
-            .join("映射")
-            .join("target_set_v0.csv")
-    }, Path::to_path_buf);
+    let dest = out.map_or_else(
+        || {
+            root.join("05-卷册大纲")
+                .join("映射")
+                .join("target_set_v0.csv")
+        },
+        Path::to_path_buf,
+    );
     let mut csv = String::from(
         "target_uid,target_id,level,parent_uid,title,path,topic_tag,status,target_set_ver,extracted_at\n",
     );
@@ -545,10 +547,13 @@ fn csv_field(s: &str) -> String {
 /// T113 身份层校验（FR-022 `audit_target_identity`）：uid 唯一／行集一一对应／
 /// 路径无冲突／别名与可追溯链接无悬空。只读，不写库。
 fn cmd_verify(root: &Path, db: Option<&Path>) -> Result<()> {
-    let db_path = db.map_or_else(|| {
-        root.join("04-现代研究文献")
-            .join("historical_claims_audit.duckdb")
-    }, Path::to_path_buf);
+    let db_path = db.map_or_else(
+        || {
+            root.join("04-现代研究文献")
+                .join("historical_claims_audit.duckdb")
+        },
+        Path::to_path_buf,
+    );
     let sql = r"
 SELECT
  (SELECT count(*) FROM target_set) AS ts_n,
@@ -633,10 +638,13 @@ fn cmd_partition(
     // 从独立库 slot_assignment 取各卷 v0 归卷 claim 数（输出记录；LPT 负载按 metric 选）
     let mut vol_claim = std::collections::BTreeMap::<u32, u64>::new();
     let undecided: u64 = {
-        let db_path = db.map_or_else(|| {
-            root.join("04-现代研究文献")
-                .join("historical_claims_audit.duckdb")
-        }, Path::to_path_buf);
+        let db_path = db.map_or_else(
+            || {
+                root.join("04-现代研究文献")
+                    .join("historical_claims_audit.duckdb")
+            },
+            Path::to_path_buf,
+        );
         let rows = duck::query_rows(
             &db_path,
             "SELECT target_uid, count(*) AS c FROM slot_assignment \
@@ -702,7 +710,10 @@ fn cmd_partition(
         return Ok(());
     }
 
-    let dest = out.map_or_else(|| root.join("05-卷册大纲").join("映射").join("卷域划分.tsv"), Path::to_path_buf);
+    let dest = out.map_or_else(
+        || root.join("05-卷册大纲").join("映射").join("卷域划分.tsv"),
+        Path::to_path_buf,
+    );
     let mut csv = String::from("vol_no,vol_title,subsec_count,claim_count,domain_group\n");
     for (v, title) in &vol_title {
         let s = vol_sub.get(v).copied().unwrap_or(0);

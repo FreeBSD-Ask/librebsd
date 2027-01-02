@@ -160,13 +160,11 @@ fn identify(db: &Path) -> Result<(Vec<serde_json::Value>, Vec<serde_json::Value>
     )?;
     for g in &groups {
         let sha = g["s"].as_str().unwrap_or("");
-        let raw_ids: Vec<String> = g["ids"]
-            .as_array()
-            .map_or_default(|a| {
-                a.iter()
-                    .filter_map(|v| v.as_str().map(String::from))
-                    .collect()
-            });
+        let raw_ids: Vec<String> = g["ids"].as_array().map_or_default(|a| {
+            a.iter()
+                .filter_map(|v| v.as_str().map(String::from))
+                .collect()
+        });
         let mut ids = raw_ids.clone();
         ids.sort_by_key(|k| id_key(k));
         let primary = ids[0].clone();
@@ -204,13 +202,11 @@ fn identify(db: &Path) -> Result<(Vec<serde_json::Value>, Vec<serde_json::Value>
          GROUP BY t, a, y HAVING count(*) > 1",
     )?;
     for g in &fgroups {
-        let raw_ids: Vec<String> = g["ids"]
-            .as_array()
-            .map_or_default(|a| {
-                a.iter()
-                    .filter_map(|v| v.as_str().map(String::from))
-                    .collect()
-            });
+        let raw_ids: Vec<String> = g["ids"].as_array().map_or_default(|a| {
+            a.iter()
+                .filter_map(|v| v.as_str().map(String::from))
+                .collect()
+        });
         let mut ids = raw_ids;
         ids.sort_by_key(|k| id_key(k));
         let primary = ids[0].clone();
@@ -280,8 +276,7 @@ fn identify(db: &Path) -> Result<(Vec<serde_json::Value>, Vec<serde_json::Value>
             .and_then(|e| e.to_str())
             .unwrap_or("")
             .to_lowercase();
-        let header = fs::read(&full)
-            .map_or_default(|b| b[..b.len().min(8)].to_vec());
+        let header = fs::read(&full).map_or_default(|b| b[..b.len().min(8)].to_vec());
         let is_corrupted = (ext == "pdf" && !header.starts_with(b"%PDF-"))
             || (ext == "epub" && !header.starts_with(b"PK"));
         if is_corrupted {

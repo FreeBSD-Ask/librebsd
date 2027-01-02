@@ -1623,7 +1623,8 @@ CREATE INDEX IF NOT EXISTS idx_{table}_target  ON "{table}" (target_uid);
             r.p,
             r.l,
             duck::quote_literal(r.verdict),
-            r.reason_code.map_or_else(|| "NULL".into(), duck::quote_literal),
+            r.reason_code
+                .map_or_else(|| "NULL".into(), duck::quote_literal),
             duck::quote_literal(CRITERIA_VER),
             duck::quote_literal(TARGET_SET_VER),
             duck::quote_literal(JUDGE_VER),

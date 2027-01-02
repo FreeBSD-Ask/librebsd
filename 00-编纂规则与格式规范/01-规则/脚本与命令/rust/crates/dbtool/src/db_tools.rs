@@ -110,8 +110,7 @@ fn is_known(name: &str) -> bool {
 }
 
 fn size_mb(p: &Path) -> f64 {
-    fs::metadata(p)
-        .map_or(-1.0, |m| m.len() as f64 / 1_048_576.0)
+    fs::metadata(p).map_or(-1.0, |m| m.len() as f64 / 1_048_576.0)
 }
 
 fn mtime_display(p: &Path) -> String {
@@ -362,9 +361,7 @@ fn cmd_list(root: &Path) -> Result<ExitCode> {
             let s = if src.exists() { size_mb(&src) } else { -1.0 };
             (s, -1.0, "-".to_string(), "未建立".to_string())
         };
-        println!(
-            "{name:<18} {s_mb:>10.1} {d_mb:>10.1} {mtime:>12} {status}"
-        );
+        println!("{name:<18} {s_mb:>10.1} {d_mb:>10.1} {mtime:>12} {status}");
     }
     Ok(ExitCode::SUCCESS)
 }
@@ -412,9 +409,7 @@ fn optimize_one(root: &Path, name: &str) -> Result<()> {
     }
     let src = src_path(root, name);
     if !src.exists() && manifest_path(root, name).exists() {
-        println!(
-            "[归档态] {name} SQLite 源已归档，--optimize 直接作用于 DuckDB 主库"
-        );
+        println!("[归档态] {name} SQLite 源已归档，--optimize 直接作用于 DuckDB 主库");
     }
     let before = size_mb(&dst);
     let t0 = std::time::Instant::now();

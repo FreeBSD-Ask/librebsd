@@ -279,10 +279,7 @@ fn jeq(a: &J, b: &Value) -> bool {
             xs.len() == ys.len() && xs.iter().zip(ys.iter()).all(|(x, y)| jeq(x, y))
         }
         (J::Obj(xs), Value::Object(ys)) => {
-            xs.len() == ys.len()
-                && xs
-                    .iter()
-                    .all(|(k, x)| ys.get(k).is_some_and(|y| jeq(x, y)))
+            xs.len() == ys.len() && xs.iter().all(|(k, x)| ys.get(k).is_some_and(|y| jeq(x, y)))
         }
         _ => match (j_num(a), v_num(b)) {
             (Some(x), Some(y)) => x == y,
@@ -1352,9 +1349,7 @@ fn probe_bline(c: &Ctx) -> Result<Option<Probe>> {
     };
     Ok(probe(
         if d < n { "DORMANT" } else { "CLOSED" },
-        format!(
-            "队列 {d}/{n} 单元 DONE（{pct:.1}%）｜另有 {hist} 个历史 DONE 单元不在现行队列"
-        ),
+        format!("队列 {d}/{n} 单元 DONE（{pct:.1}%）｜另有 {hist} 个历史 DONE 单元不在现行队列"),
         obj(vec![
             ("queue_units", J::Int(n)),
             ("done_in_queue", J::Int(d)),
@@ -1671,8 +1666,7 @@ fn probe_claim008(c: &Ctx) -> Result<Option<Probe>> {
     let t = read_required(&tasks_p)?;
     let ck = read_required(&chk_p)?;
     let count = |pat: &str, text: &str| -> i64 {
-        Regex::new(pat)
-            .map_or(0, |re| re.find_iter(text).count() as i64)
+        Regex::new(pat).map_or(0, |re| re.find_iter(text).count() as i64)
     };
     let t_done = count(r"(?m)^- \[x\] T\d+", &t);
     let t_all = count(r"(?m)^- \[[ x]\] T\d+", &t);
@@ -1687,8 +1681,7 @@ fn probe_claim008(c: &Ctx) -> Result<Option<Probe>> {
             let name = e.file_name().to_string_lossy().to_string();
             if name.starts_with("008-")
                 && name.ends_with("-卷域综合组任务书.md")
-                && fs::read_to_string(e.path())
-                    .is_ok_and(|s| s.contains("**状态**：CLOSED"))
+                && fs::read_to_string(e.path()).is_ok_and(|s| s.contains("**状态**：CLOSED"))
             {
                 w1_closed += 1;
             }
@@ -2176,7 +2169,8 @@ fn run_deep(c: &Ctx, lines: &[Line]) {
             Ok(text) => {
                 let tail: Vec<&str> = text.split('\n').filter(|x| !x.trim().is_empty()).collect();
                 let last = tail
-                    .last().map_or_else(|| "(无输出)".to_string(), |x| trunc_chars(x, 110));
+                    .last()
+                    .map_or_else(|| "(无输出)".to_string(), |x| trunc_chars(x, 110));
                 println!("[{}] {}", pad(l.id, 8), last);
             }
             Err(e) => println!(
@@ -2211,8 +2205,7 @@ fn parse_stamp(text: &str) -> Option<NaiveDateTime> {
 }
 
 fn debt_ok(c: &Ctx, td: &str) -> bool {
-    read_required(&c.debt_register)
-        .is_ok_and(|t| t.contains(td))
+    read_required(&c.debt_register).is_ok_and(|t| t.contains(td))
 }
 
 fn check(c: &Ctx, lines: &[Line], max_age_days: i64) -> i32 {
@@ -2317,9 +2310,7 @@ fn check(c: &Ctx, lines: &[Line], max_age_days: i64) -> i32 {
     }
     let age = Local::now().naive_local() - gen_at;
     if age.num_days() > max_age_days {
-        println!(
-            "  ⚠ 登记表机读块生成于 {gen_text}，已超 {max_age_days} 天，建议刷新"
-        );
+        println!("  ⚠ 登记表机读块生成于 {gen_text}，已超 {max_age_days} 天，建议刷新");
     }
     if !fails.is_empty() {
         println!("\n✗ 一致性检查 FAIL（{} 项）：", fails.len());
@@ -2490,8 +2481,10 @@ fn i_of(text: &str) -> usize {
 
 fn tmp_path(registry: &Path) -> PathBuf {
     let dir = registry.parent().unwrap_or(Path::new("."));
-    let name = registry
-        .file_name().map_or_else(|| "registry".to_string(), |x| x.to_string_lossy().into_owned());
+    let name = registry.file_name().map_or_else(
+        || "registry".to_string(),
+        |x| x.to_string_lossy().into_owned(),
+    );
     dir.join(format!("{name}.tmp-block-{}", std::process::id()))
 }
 

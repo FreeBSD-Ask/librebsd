@@ -94,12 +94,11 @@ struct Tree {
 }
 
 fn sorted_dir(dir: &Path) -> Vec<String> {
-    let mut v: Vec<String> = std::fs::read_dir(dir)
-        .map_or_default(|rd| {
-            rd.flatten()
-                .map(|e| e.file_name().to_string_lossy().into_owned())
-                .collect()
-        });
+    let mut v: Vec<String> = std::fs::read_dir(dir).map_or_default(|rd| {
+        rd.flatten()
+            .map(|e| e.file_name().to_string_lossy().into_owned())
+            .collect()
+    });
     v.sort();
     v
 }
@@ -142,7 +141,9 @@ fn scan_tree(root: &Path) -> Result<Tree, String> {
         if ROOT_ALLOWED_DIRS.contains(&vname.as_str()) {
             continue;
         }
-        let vm = if let Some(m) = vol_re().captures(&vname) { m } else {
+        let vm = if let Some(m) = vol_re().captures(&vname) {
+            m
+        } else {
             anomalies.push(("vol_name_bad".into(), vname, "须为 第NN卷-slug".into()));
             continue;
         };
@@ -199,7 +200,9 @@ fn scan_chapters(
             ));
             continue;
         }
-        let cm = if let Some(m) = ch_re().captures(&cname) { m } else {
+        let cm = if let Some(m) = ch_re().captures(&cname) {
+            m
+        } else {
             anomalies.push((
                 "chapter_name_bad".into(),
                 rel,
@@ -266,7 +269,9 @@ fn scan_sections(
             ));
             continue;
         }
-        let sm = if let Some(m) = sec_re().captures(&sname) { m } else {
+        let sm = if let Some(m) = sec_re().captures(&sname) {
+            m
+        } else {
             anomalies.push((
                 "section_name_bad".into(),
                 rel,
@@ -335,7 +340,9 @@ fn scan_subs(
             anomalies.push(("stray_dir".into(), rel, "节层只允许小节 .md 文件".into()));
             continue;
         }
-        let bm = if let Some(m) = sub_re().captures(&fname) { m } else {
+        let bm = if let Some(m) = sub_re().captures(&fname) {
+            m
+        } else {
             anomalies.push((
                 "subsection_name_bad".into(),
                 rel,
@@ -617,9 +624,7 @@ fn print_targets(root: &Path, out_dir: &Path) {
 fn print_counts(tree: &Tree, summary_text: &str) -> Vec<(usize, usize, String)> {
     let (nv, nc, ns, nb, total) = tree_counts(tree);
     let (entries, _) = parse_summary(summary_text);
-    println!(
-        "  树：{nv} 卷 / {nc} 章 / {ns} 节 / {nb} 小节（实体合计 {total}）"
-    );
+    println!("  树：{nv} 卷 / {nc} 章 / {ns} 节 / {nb} 小节（实体合计 {total}）");
     println!(
         "  镜像条目：{}；主题索引由 build_theme_index 独立再生",
         entries.len()
@@ -1011,9 +1016,7 @@ fn run_selftest(root: &Path) -> i32 {
     }
     println!("{}", "-".repeat(72));
     if ok {
-        println!(
-            "  ✅ selftest PASS：自检 {n_chk} 项，负向夹具 4 类全部命中"
-        );
+        println!("  ✅ selftest PASS：自检 {n_chk} 项，负向夹具 4 类全部命中");
         0
     } else {
         eprintln!("  ❌ selftest FAIL");

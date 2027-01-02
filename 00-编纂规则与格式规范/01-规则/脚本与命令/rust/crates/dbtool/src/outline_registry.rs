@@ -6,7 +6,11 @@
 //! 漂移按「同父同题 → 同层同题 → 模糊改题（difflib 比值 ≥ 0.86）→ 新增」复用旧 ID，
 //! 退役节点保留原 ID 并置 status=retired。模糊比值以纯 Rust 精确复刻 Python
 //! `difflib.SequenceMatcher(None,a,b).ratio()`（R/O 最长匹配递归，无 autojunk 影响面）。
-#![expect(clippy::print_stdout, clippy::print_stderr, reason = "CLI 工具正常输出")]
+#![expect(
+    clippy::print_stdout,
+    clippy::print_stderr,
+    reason = "CLI 工具正常输出"
+)]
 
 use anyhow::Result;
 use regex::Regex;
@@ -277,23 +281,17 @@ fn assign_ids(nodes: &mut [Node]) {
             "ch" => {
                 c += 1;
                 nodes[i].node_id = format!("C-{c:04}");
-                nodes[i].parent_id = nodes[i]
-                    .parent
-                    .map_or_default(|p| nodes[p].node_id.clone());
+                nodes[i].parent_id = nodes[i].parent.map_or_default(|p| nodes[p].node_id.clone());
             }
             "subsec" => {
                 ss += 1;
                 nodes[i].node_id = format!("SS-{ss:07}");
-                nodes[i].parent_id = nodes[i]
-                    .parent
-                    .map_or_default(|p| nodes[p].node_id.clone());
+                nodes[i].parent_id = nodes[i].parent.map_or_default(|p| nodes[p].node_id.clone());
             }
             _ => {
                 s += 1;
                 nodes[i].node_id = format!("S-{s:06}");
-                nodes[i].parent_id = nodes[i]
-                    .parent
-                    .map_or_default(|p| nodes[p].node_id.clone());
+                nodes[i].parent_id = nodes[i].parent.map_or_default(|p| nodes[p].node_id.clone());
             }
         }
     }

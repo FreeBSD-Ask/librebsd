@@ -305,9 +305,7 @@ fn match_ul_end(text: &str, open_pos: usize) -> usize {
         };
         if no != usize::MAX && no < nc {
             depth += 1;
-            i = text[no..]
-                .find('>')
-                .map_or(text.len(), |x| x + no + 1);
+            i = text[no..].find('>').map_or(text.len(), |x| x + no + 1);
         } else {
             depth -= 1;
             i = nc + 5;
@@ -663,9 +661,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
     let mut vtitle_bad: Vec<String> = Vec::new();
     let vt_re = rx(r"^第([一二三四五六七八九十]+)卷[　\s]*(.*)$");
     for (i, (_vid, t, _)) in vols[..vols.len() - 1].iter().enumerate() {
-        let ok = vt_re
-            .captures(t)
-            .is_some_and(|m| cn2int(&m[1]) == vno[i]);
+        let ok = vt_re.captures(t).is_some_and(|m| cn2int(&m[1]) == vno[i]);
         if !ok {
             vtitle_bad.push(t.clone());
         }
@@ -730,7 +726,8 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
                 ch_bad.push((cid.clone(), ChBad::Text(t.clone())));
             }
             let t2 = m
-                .as_ref().map_or_else(|| t.clone(), |x| x[2].trim().to_string());
+                .as_ref()
+                .map_or_else(|| t.clone(), |x| x[2].trim().to_string());
             if seen_in_vol.contains_key(&t2) {
                 dup_ch.push((t2.clone(), seen_in_vol[&t2].clone(), cid.clone()));
             }
@@ -840,9 +837,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
                 }
             }
             let txts: Vec<String> = lis.iter().map(|x| de_sentinel(&strip_tags(x))).collect();
-            let last = txts
-                .last()
-                .map_or_default(|x| x.trim().to_string());
+            let last = txts.last().map_or_default(|x| x.trim().to_string());
             let has_bib = txts.iter().any(|x| x.contains("本章书目述评"));
             if has_bib && !last.contains("本章书目述评") {
                 bib_bad.push((cid.clone(), last.chars().take(40).collect()));

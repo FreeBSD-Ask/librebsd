@@ -72,7 +72,7 @@ fn cn2int(s: &str) -> Option<i64> {
         if !a.is_empty() && cn_digit(a).is_none() {
             return None;
         }
-        let av = (if a.is_empty() {1} else {cn_digit(a)?}).saturating_mul(100);
+        let av = (if a.is_empty() { 1 } else { cn_digit(a)? }).saturating_mul(100);
         if b.is_empty() {
             return Some(av);
         }
@@ -373,7 +373,10 @@ fn scan(o: &Outline, lines: &[&str]) -> Hits {
                     continue;
                 };
                 let whole = cm.get(0).expect("整匹配");
-                let m_end = head[..whole.start()].chars().count().saturating_add(whole.as_str().chars().count());
+                let m_end = head[..whole.start()]
+                    .chars()
+                    .count()
+                    .saturating_add(whole.as_str().chars().count());
                 if !live_from(&tc, m_end) {
                     continue;
                 }
@@ -416,7 +419,10 @@ fn scan(o: &Outline, lines: &[&str]) -> Hits {
                     let head = take_chars(tail, 28);
                     if let Some(cm) = ch_ref_re().captures(&head) {
                         let w = cm.get(0).expect("整匹配");
-                        let c_end = head[..w.start()].chars().count().saturating_add(w.as_str().chars().count());
+                        let c_end = head[..w.start()]
+                            .chars()
+                            .count()
+                            .saturating_add(w.as_str().chars().count());
                         if live_from(&tc, c_end)
                             && let Ok(c) = cm[1].parse::<u32>()
                             && o.has_ch(*v, c)
@@ -476,7 +482,9 @@ fn scan_refs(
             }
             let vol = o.and_then(|o| o.vol_by_ln.get(idx).copied().flatten());
             let label = vol.map_or_else(|| "?".into(), |v| format!("卷{v}"));
-            bad.entry(rid).or_default().push((idx.saturating_add(1), label));
+            bad.entry(rid)
+                .or_default()
+                .push((idx.saturating_add(1), label));
         }
     }
     bad
@@ -491,7 +499,11 @@ fn scan_subject_agency(lines: &[&str]) -> Vec<(usize, String, String)> {
         }
         for (rx, why) in subject_patterns() {
             if rx.is_match(line) {
-                out.push((idx.saturating_add(1), why.to_string(), take_chars(line.trim(), 140)));
+                out.push((
+                    idx.saturating_add(1),
+                    why.to_string(),
+                    take_chars(line.trim(), 140),
+                ));
             }
         }
     }

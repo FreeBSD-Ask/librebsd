@@ -10,7 +10,11 @@
 //! `zola.toml`、`build.sh`、`themes/<theme.toml name>/` 主题运行期文件、`static/`。
 //!
 //! 站点身份、主题选项与站内文案全部来自站点配置，不在本生成器里硬编码。
-#![expect(clippy::print_stdout, clippy::print_stderr, reason = "CLI 工具正常输出")]
+#![expect(
+    clippy::print_stdout,
+    clippy::print_stderr,
+    reason = "CLI 工具正常输出"
+)]
 
 use anyhow::{Context, Result};
 use regex::Regex;
@@ -209,10 +213,7 @@ fn parse_outline(text: &str) -> Vec<VolNode> {
             let (no, title) = match RE_VOL.captures(body) {
                 Some(c) => (
                     cn_to_num(&c[1]),
-                    c.get(2)
-                        .map_or("", |m| m.as_str())
-                        .trim()
-                        .to_string(),
+                    c.get(2).map_or("", |m| m.as_str()).trim().to_string(),
                 ),
                 None => ((vols.len() + 1) as u32, body.to_string()),
             };
@@ -231,10 +232,7 @@ fn parse_outline(text: &str) -> Vec<VolNode> {
             let (no, title) = match RE_CH.captures(body) {
                 Some(c) => (
                     c[1].parse::<u32>().unwrap_or(0),
-                    c.get(2)
-                        .map_or("", |m| m.as_str())
-                        .trim()
-                        .to_string(),
+                    c.get(2).map_or("", |m| m.as_str()).trim().to_string(),
                 ),
                 None => (
                     vol.as_ref().map_or(1, |v| v.chs.len() as u32 + 1),
@@ -891,9 +889,13 @@ fn toml_inline(value: &serde_json::Value, base_url: &str) -> String {
     match value {
         serde_json::Value::Null => "\"\"".to_string(),
         serde_json::Value::Bool(flag) => flag.to_string(),
-        serde_json::Value::Number(n) => n.as_i64().map_or_else(|| {
-            n.as_f64().map_or_else(|| "0".to_string(), |f| format!("{f}"))
-        }, |i| i.to_string()),
+        serde_json::Value::Number(n) => n.as_i64().map_or_else(
+            || {
+                n.as_f64()
+                    .map_or_else(|| "0".to_string(), |f| format!("{f}"))
+            },
+            |i| i.to_string(),
+        ),
         serde_json::Value::String(text) => jkey(&replace_all_text(text, "{base_url}", base_url)),
         serde_json::Value::Array(items) => {
             let parts: Vec<String> = items
@@ -948,7 +950,10 @@ fn emit_cfg_table(
     let mut seen: Vec<String> = Vec::new();
     for (key, fallback) in defaults {
         seen.push((*key).to_string());
-        let value = cfg_object_value(overrides, key).map_or_else(|| (*fallback).to_string(), |item| toml_inline(&item, base_url));
+        let value = cfg_object_value(overrides, key).map_or_else(
+            || (*fallback).to_string(),
+            |item| toml_inline(&item, base_url),
+        );
         out.push_str(&format!("{key} = {value}\n"));
     }
     if let Some(value) = overrides
@@ -1084,7 +1089,10 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8> {
 
     // 站点配置：标题、主题选项（[extra] 通用透传与 [zola] 顶层覆盖）、站内文案模板
     // 与站点资源文件名全部来自 site.json；默认位于 05-卷册大纲/目录/zola/site.json。
-    let site_config_path = arg(args, "site-config").map_or_else(|| catalog.join("zola").join("site.json"), |path| PathBuf::from(&path));
+    let site_config_path = arg(args, "site-config").map_or_else(
+        || catalog.join("zola").join("site.json"),
+        |path| PathBuf::from(&path),
+    );
     let site_text = fs::read_to_string(&site_config_path)
         .with_context(|| format!("读站点配置失败：{}", site_config_path.display()))?;
     let site: serde_json::Value = match serde_json::from_str(&site_text) {
@@ -1341,7 +1349,10 @@ pub fn run(root: &Path, args: &[String]) -> Result<u8> {
             .unwrap_or(fallback)
     };
     let zola_json_or = |key: &str, fallback: &str| -> String {
-        zola_value(&site, key).map_or_else(|| fallback.to_string(), |value| toml_inline(&value, &base_url))
+        zola_value(&site, key).map_or_else(
+            || fallback.to_string(),
+            |value| toml_inline(&value, &base_url),
+        )
     };
     let mut zola_toml = String::new();
     zola_toml.push_str(&format!("base_url = {}\n", jkey(&base_url)));

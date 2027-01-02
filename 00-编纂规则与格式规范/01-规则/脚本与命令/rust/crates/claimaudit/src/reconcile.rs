@@ -395,10 +395,13 @@ CREATE INDEX IF NOT EXISTS idx_{table}_claim ON "{table}" (claim_id);
             duck::quote_literal(&d.source_id),
             duck::quote_literal(&d.locator_kind),
             d.quote_hash
-                .as_deref().map_or_else(|| "NULL".into(), duck::quote_literal),
+                .as_deref()
+                .map_or_else(|| "NULL".into(), duck::quote_literal),
             d.source_hash
-                .as_deref().map_or_else(|| "NULL".into(), duck::quote_literal),
-            d.hash_match.map_or_else(|| "NULL".into(), |b| b.to_string()),
+                .as_deref()
+                .map_or_else(|| "NULL".into(), duck::quote_literal),
+            d.hash_match
+                .map_or_else(|| "NULL".into(), |b| b.to_string()),
             duck::quote_literal(d.diff_class),
             d.quote_len,
             duck::quote_literal(RECON_VER),
@@ -475,9 +478,7 @@ WHERE "{table}".claim_id = nv.claim_id
         .iter()
         .filter(|d| matches!(d.diff_class, "MISSING" | "HASH_MISMATCH" | "QUOTE_ANOMALY"))
         .count();
-    eprintln!(
-        "[recon] E 回填：{n} 条差异涉及 claim 已按 cap 下调 E 并重导五态"
-    );
+    eprintln!("[recon] E 回填：{n} 条差异涉及 claim 已按 cap 下调 E 并重导五态");
     Ok(())
 }
 

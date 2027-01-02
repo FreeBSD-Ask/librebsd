@@ -64,7 +64,11 @@ pub(crate) fn sha1_hex(data: &[u8]) -> String {
             ]);
         }
         for i in 16..80 {
-            w[i] = (w[i.saturating_sub(3)] ^ w[i.saturating_sub(8)] ^ w[i.saturating_sub(14)] ^ w[i.saturating_sub(16)]).rotate_left(1);
+            w[i] = (w[i.saturating_sub(3)]
+                ^ w[i.saturating_sub(8)]
+                ^ w[i.saturating_sub(14)]
+                ^ w[i.saturating_sub(16)])
+            .rotate_left(1);
         }
         let (mut a, mut b, mut c, mut d, mut e) = (h[0], h[1], h[2], h[3], h[4]);
         for (i, &wi) in w.iter().enumerate() {
@@ -482,7 +486,8 @@ fn label_of(cid: &str, by_id: &HashMap<String, JVal>) -> String {
         .get(cid)
         .and_then(as_obj)
         .and_then(|o| obj_get(o, "prefLabel"))
-        .and_then(as_str).map_or_else(|| cid.to_string(), ToString::to_string)
+        .and_then(as_str)
+        .map_or_else(|| cid.to_string(), ToString::to_string)
 }
 
 fn pick_themes(
@@ -655,9 +660,7 @@ fn doc_counts(
     latin: &HashMap<String, Vec<String>>,
 ) -> (HashMap<String, i64>, HashSet<String>) {
     let text = std::fs::read_to_string(path).unwrap_or_default();
-    let yao = yd_re()
-        .captures(&text)
-        .map_or_default(|c| c[1].to_string());
+    let yao = yd_re().captures(&text).map_or_default(|c| c[1].to_string());
     let t = cap(scan_text(title, trie, latin), 3);
     let y = cap(scan_text(&yao, trie, latin), 3);
     let b = cap(scan_text(&text, trie, latin), MAX_BODY_COUNT);
@@ -666,7 +669,13 @@ fn doc_counts(
         let tv = t.get(cid).copied().unwrap_or(0);
         let bv = b.get(cid).copied().unwrap_or(0);
         let yv = y.get(cid).copied().unwrap_or(0);
-        merged.insert(cid.clone(), 3.saturating_mul(tv).saturating_add(bv).saturating_add(yv));
+        merged.insert(
+            cid.clone(),
+            3_i64
+                .saturating_mul(tv)
+                .saturating_add(bv)
+                .saturating_add(yv),
+        );
     }
     let tset: HashSet<String> = t.into_keys().collect();
     (merged, tset)
@@ -834,7 +843,8 @@ fn scan_text_rec(
         let mut j = i;
         loop {
             for cid in &cur.term {
-                *ids.entry(cid.clone()).or_insert(0) = (*ids.entry(cid.clone()).or_insert(0)).saturating_add(1);
+                *ids.entry(cid.clone()).or_insert(0) =
+                    (*ids.entry(cid.clone()).or_insert(0)).saturating_add(1);
             }
             j = j.saturating_add(1);
             if j >= n {
@@ -849,7 +859,8 @@ fn scan_text_rec(
     for m in lat_re().find_iter(text) {
         if let Some(cids) = latin.get(&m.as_str().to_lowercase()) {
             for cid in cids {
-                *ids.entry(cid.clone()).or_insert(0) = (*ids.entry(cid.clone()).or_insert(0)).saturating_add(1);
+                *ids.entry(cid.clone()).or_insert(0) =
+                    (*ids.entry(cid.clone()).or_insert(0)).saturating_add(1);
             }
         }
     }
@@ -927,7 +938,8 @@ fn build_docs(
                     let raw: HashMap<String, i64> =
                         raw.into_iter().filter(|(_, n)| *n > 0).collect();
                     for cid in raw.keys() {
-                        *df.entry(cid.clone()).or_insert(0) = (*df.entry(cid.clone()).or_insert(0)).saturating_add(1);
+                        *df.entry(cid.clone()).or_insert(0) =
+                            (*df.entry(cid.clone()).or_insert(0)).saturating_add(1);
                     }
                     sub_docs.push(SubDoc {
                         vi,
@@ -990,7 +1002,8 @@ fn build_docs(
                 let mut sec_score: HashMap<String, f64> = HashMap::new();
                 for x in &s.subs {
                     for cid in sub_pick.get(&x.key).cloned().unwrap_or_default() {
-                        *sec_df.entry(cid.clone()).or_insert(0) = (*sec_df.entry(cid.clone()).or_insert(0)).saturating_add(1);
+                        *sec_df.entry(cid.clone()).or_insert(0) =
+                            (*sec_df.entry(cid.clone()).or_insert(0)).saturating_add(1);
                         *sec_score.entry(cid.clone()).or_insert(0.0) += weights
                             .get(&x.key)
                             .and_then(|w| w.get(&cid))
@@ -1048,14 +1061,16 @@ fn build_docs(
                 let mut tech_n: HashMap<String, i64> = HashMap::new();
                 for x in &s.subs {
                     for p in extract_projects(&x.title, vocab) {
-                        *proj_n.entry(p).or_insert(0) = (*proj_n.entry(p).or_insert(0)).saturating_add(1);
+                        let e = proj_n.entry(p).or_insert(0);
+                        *e = e.saturating_add(1);
                     }
                     for t in extract_tech(
                         &x.title,
                         sub_pick.get(&x.key).map(Vec::as_slice).unwrap_or(&[]),
                         &by_id,
                     ) {
-                        *tech_n.entry(t).or_insert(0) = (*tech_n.entry(t).or_insert(0)).saturating_add(1);
+                        let e = tech_n.entry(t).or_insert(0);
+                        *e = e.saturating_add(1);
                     }
                 }
                 let projects = topn(proj_n, MAX_PROJ);
@@ -1088,13 +1103,16 @@ fn build_docs(
             for s in &c.sections {
                 if let Some(row) = sections_out.get(&s.key) {
                     for cid in &row.themes {
-                        *themes.entry(cid.clone()).or_insert(0) = (*themes.entry(cid.clone()).or_insert(0)).saturating_add(1);
+                        *themes.entry(cid.clone()).or_insert(0) =
+                            (*themes.entry(cid.clone()).or_insert(0)).saturating_add(1);
                     }
                     for d in &row.domains {
-                        *doms.entry(d.clone()).or_insert(0) = (*doms.entry(d.clone()).or_insert(0)).saturating_add(1);
+                        *doms.entry(d.clone()).or_insert(0) =
+                            (*doms.entry(d.clone()).or_insert(0)).saturating_add(1);
                     }
                     for p in &row.projects {
-                        *proj.entry(p.clone()).or_insert(0) = (*proj.entry(p.clone()).or_insert(0)).saturating_add(1);
+                        *proj.entry(p.clone()).or_insert(0) =
+                            (*proj.entry(p.clone()).or_insert(0)).saturating_add(1);
                     }
                 }
             }
@@ -1123,7 +1141,8 @@ fn build_docs(
         for c in &v.chapters {
             if let Some(ch) = chapters_out.get(&c.key) {
                 for cid in &ch.themes {
-                    *agg.entry(cid.clone()).or_insert(0) = (*agg.entry(cid.clone()).or_insert(0)).saturating_add(1);
+                    *agg.entry(cid.clone()).or_insert(0) =
+                        (*agg.entry(cid.clone()).or_insert(0)).saturating_add(1);
                 }
             }
         }
@@ -1235,7 +1254,8 @@ fn build_docs(
                         if !row.themes.contains(&cid) {
                             row.themes.push(cid.clone());
                         }
-                        if ((row.themes.len() as i64).saturating_add(row.auto.len() as i64)) >= need {
+                        if ((row.themes.len() as i64).saturating_add(row.auto.len() as i64)) >= need
+                        {
                             break;
                         }
                     }
@@ -1726,18 +1746,16 @@ pub(crate) fn load_disk(dir: &Path, name: &str) -> Result<Option<JVal>, Fatal> {
     }
     let text =
         std::fs::read_to_string(&p).map_err(|e| Fatal(format!("磁盘 {name} 无法解析：{e}")))?;
-    let doc = crate::embed::parse_json(&text)
-        .map_err(|e| Fatal(format!("磁盘 {name} 无法解析：{e}")))?;
+    let doc =
+        crate::embed::parse_json(&text).map_err(|e| Fatal(format!("磁盘 {name} 无法解析：{e}")))?;
     Ok(Some(doc))
 }
 pub(crate) fn arr_strings(o: &[(String, JVal)], k: &str) -> Vec<String> {
-    obj_get(o, k)
-        .and_then(as_arr)
-        .map_or_default(|a| {
-            a.iter()
-                .filter_map(|c| as_str(c).map(ToString::to_string))
-                .collect()
-        })
+    obj_get(o, k).and_then(as_arr).map_or_default(|a| {
+        a.iter()
+            .filter_map(|c| as_str(c).map(ToString::to_string))
+            .collect()
+    })
 }
 
 pub(crate) fn check_all(out_dir: &Path, deep: bool) -> Result<Vec<String>, Fatal> {
@@ -2008,11 +2026,15 @@ pub(crate) fn write_all(out_dir: &Path) -> Result<Vec<String>, Fatal> {
 }
 
 pub(crate) fn list_stats(out_dir: &Path) -> Result<i32, Fatal> {
-    let kw = if let Some(x) = load_disk(out_dir, KW)? { x } else {
+    let kw = if let Some(x) = load_disk(out_dir, KW)? {
+        x
+    } else {
         println!("缺派生件：先跑 --write");
         return Ok(1);
     };
-    let rev = if let Some(x) = load_disk(out_dir, REV)? { x } else {
+    let rev = if let Some(x) = load_disk(out_dir, REV)? {
+        x
+    } else {
         println!("缺派生件：先跑 --write");
         return Ok(1);
     };
@@ -2039,14 +2061,17 @@ pub(crate) fn list_stats(out_dir: &Path) -> Result<i32, Fatal> {
         .iter()
         .map(|(_, r)| {
             let ro = as_obj(r).cloned().unwrap_or_default();
-            arr_strings(&ro, "themes").len().saturating_add(arr_strings(&ro, "auto").len())
+            arr_strings(&ro, "themes")
+                .len()
+                .saturating_add(arr_strings(&ro, "auto").len())
         })
         .collect();
     let mut share: HashMap<String, i64> = HashMap::new();
     for (_, r) in &sections {
         let ro = as_obj(r).cloned().unwrap_or_default();
         for cid in arr_strings(&ro, "themes") {
-            *share.entry(cid).or_insert(0) = (*share.entry(cid).or_insert(0)).saturating_add(1);
+            let e = share.entry(cid).or_insert(0);
+            *e = e.saturating_add(1);
         }
     }
     let mut top: Vec<(String, i64)> = share.into_iter().collect();
@@ -2133,8 +2158,7 @@ pub(crate) fn list_stats(out_dir: &Path) -> Result<i32, Fatal> {
             println!(
                 "{} {:.2} MB",
                 name,
-                p.metadata()
-                    .map_or(0.0, |m| m.len() as f64 / 1048576.0)
+                p.metadata().map_or(0.0, |m| m.len() as f64 / 1048576.0)
             );
         }
     }
@@ -2214,7 +2238,9 @@ pub(crate) fn run_selftest(root: &Path) -> i32 {
         if obj_get(sec_21, "meta").and_then(as_bool) != Some(false) {
             return Err("2.1 meta".into());
         }
-        let n21 = arr_strings(sec_21, "themes").len().saturating_add(arr_strings(sec_21, "auto").len());
+        let n21 = arr_strings(sec_21, "themes")
+            .len()
+            .saturating_add(arr_strings(sec_21, "auto").len());
         if !(3..=6).contains(&n21) {
             return Err(format!("2.1 n={n21}"));
         }

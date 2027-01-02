@@ -92,17 +92,16 @@ fn spec_dirs(root: &Path) -> Vec<PathBuf> {
     if !base.is_dir() {
         return Vec::new();
     }
-    let mut dirs: Vec<PathBuf> = fs::read_dir(&base)
-        .map_or_default(|rd| {
-            rd.flatten()
-                .filter(|e| e.file_type().is_ok_and(|t| t.is_dir()))
-                .map(|e| e.path())
-                .filter(|p| {
-                    p.file_name()
-                        .is_some_and(|n| spec_re().is_match(&n.to_string_lossy()))
-                })
-                .collect()
-        });
+    let mut dirs: Vec<PathBuf> = fs::read_dir(&base).map_or_default(|rd| {
+        rd.flatten()
+            .filter(|e| e.file_type().is_ok_and(|t| t.is_dir()))
+            .map(|e| e.path())
+            .filter(|p| {
+                p.file_name()
+                    .is_some_and(|n| spec_re().is_match(&n.to_string_lossy()))
+            })
+            .collect()
+    });
     dirs.sort();
     dirs
 }
@@ -277,14 +276,13 @@ fn validate(root: &Path) -> Vec<(&'static str, String)> {
 
     let rec_dir = root.join("01-项目管理").join("01-编纂规划与报告归档");
     if rec_dir.is_dir() {
-        let mut files: Vec<PathBuf> = fs::read_dir(&rec_dir)
-            .map_or_default(|rd| {
-                rd.flatten()
-                    .filter(|e| e.file_type().is_ok_and(|t| t.is_file()))
-                    .map(|e| e.path())
-                    .filter(|p| p.extension().is_some_and(|x| x == "md"))
-                    .collect()
-            });
+        let mut files: Vec<PathBuf> = fs::read_dir(&rec_dir).map_or_default(|rd| {
+            rd.flatten()
+                .filter(|e| e.file_type().is_ok_and(|t| t.is_file()))
+                .map(|e| e.path())
+                .filter(|p| p.extension().is_some_and(|x| x == "md"))
+                .collect()
+        });
         files.sort();
         for f in files {
             let name = f

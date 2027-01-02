@@ -679,9 +679,9 @@ pub fn run(root: &Path, argv: &[String]) -> Result<ExitCode> {
     let band = entries
         .iter()
         .filter(|name| {
-            haowen_num_re()
-                .captures(name)
-                .is_some_and(|m| m.get(1).unwrap().as_str().parse::<u32>().unwrap_or(0) >= HAOWEN_MIN_NUM)
+            haowen_num_re().captures(name).is_some_and(|m| {
+                m.get(1).unwrap().as_str().parse::<u32>().unwrap_or(0) >= HAOWEN_MIN_NUM
+            })
         })
         .count();
     outln!(

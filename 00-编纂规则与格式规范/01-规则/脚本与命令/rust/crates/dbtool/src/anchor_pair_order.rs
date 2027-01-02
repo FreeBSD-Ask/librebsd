@@ -7,7 +7,11 @@
 //!
 //! 判据：P1 章内孤儿 END；P2 章内未配 BEGIN；P3 跨章表现为 P1＋P2；P4 未闭合注释。
 //! 退出码：0／1（`--check` 命中）／2（根目录缺失）。
-#![expect(clippy::print_stdout, clippy::print_stderr, reason = "CLI 工具正常输出")]
+#![expect(
+    clippy::print_stdout,
+    clippy::print_stderr,
+    reason = "CLI 工具正常输出"
+)]
 
 use anyhow::Result;
 use regex::Regex;
@@ -79,13 +83,15 @@ fn family_of(body: &str) -> Option<(String, &'static str)> {
 
 fn num_tuple(name: &str) -> Vec<i64> {
     match num_tuple_re().captures(name) {
-        Some(c) => c
-            .get(1).map_or_else(|| vec![1_000_000_000], |m| {
+        Some(c) => c.get(1).map_or_else(
+            || vec![1_000_000_000],
+            |m| {
                 m.as_str()
                     .split('.')
                     .filter_map(|x| x.parse().ok())
                     .collect()
-            }),
+            },
+        ),
         None => vec![1_000_000_000],
     }
 }

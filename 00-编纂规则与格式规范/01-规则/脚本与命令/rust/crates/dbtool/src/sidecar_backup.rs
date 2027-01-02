@@ -585,7 +585,10 @@ fn run_scan(
             );
         }
         if hits.len() > limit {
-            println!("  …另有 {} 件未列出（--json 取全量）", hits.len().saturating_sub(limit));
+            println!(
+                "  …另有 {} 件未列出（--json 取全量）",
+                hits.len().saturating_sub(limit)
+            );
         }
     }
 

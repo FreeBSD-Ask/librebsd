@@ -518,9 +518,7 @@ fn run_map(root: &Path, write: bool, db: &Path) -> Result<()> {
         let table = text_of(row, "source_table");
         let n = int_of(row, "rows");
         let path = resolve_path(root, &source_db, &registry, &index);
-        let local = path
-            .as_ref()
-            .map_or_default(|p| relative_path(root, p));
+        let local = path.as_ref().map_or_default(|p| relative_path(root, p));
         let spec = text_spec(&source_db, &table, &local, path.is_some());
         let (kind, note) = if spec.kind == "unresolved" {
             if path.is_some() {
@@ -772,9 +770,7 @@ fn run_hash(root: &Path, apply: bool, offset: usize, limit: usize, db: &Path) ->
             );
             continue;
         }
-        if fs::metadata(&src)
-            .is_ok_and(|m| m.len() > MAX_BULK_BYTES)
-        {
+        if fs::metadata(&src).is_ok_and(|m| m.len() > MAX_BULK_BYTES) {
             skipped.push(f);
             continue;
         }
@@ -818,9 +814,7 @@ fn run_hash(root: &Path, apply: bool, offset: usize, limit: usize, db: &Path) ->
         );
         for f in &skipped {
             let src = root.join(&f[4]);
-            if fs::metadata(&src)
-                .is_ok_and(|m| m.len() > MAX_TARGETED_BYTES)
-            {
+            if fs::metadata(&src).is_ok_and(|m| m.len() > MAX_TARGETED_BYTES) {
                 continue;
             }
             let pks = target_local_pks(db, &f[0], &f[1])?;

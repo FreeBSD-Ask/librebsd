@@ -5,10 +5,8 @@ use crate::model::{ColumnMeta, Finding};
 
 fn date_re() -> Option<&'static Regex> {
     static RE: OnceLock<Option<Regex>> = OnceLock::new();
-    RE.get_or_init(|| {
-        Regex::new(r"(?i)(^|_)(date|time|year|month|day|timestamp|at)($|_)").ok()
-    })
-    .as_ref()
+    RE.get_or_init(|| Regex::new(r"(?i)(^|_)(date|time|year|month|day|timestamp|at)($|_)").ok())
+        .as_ref()
 }
 
 fn num_re() -> Option<&'static Regex> {

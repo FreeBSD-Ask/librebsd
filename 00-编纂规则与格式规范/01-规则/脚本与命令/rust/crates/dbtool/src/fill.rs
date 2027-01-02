@@ -103,15 +103,22 @@ fn read_tsv(path: &Path) -> Result<Vec<Row>> {
         }
         let f: Vec<&str> = line.split('\t').collect();
         if f.len() != 12 {
-            bail!("第 {} 行列数为 {}，应为 12：{line}", i.saturating_add(1), f.len());
+            bail!(
+                "第 {} 行列数为 {}，应为 12：{line}",
+                i.saturating_add(1),
+                f.len()
+            );
         }
         rows.push(Row {
             target_uid: f[0].to_string(),
             subsection_id: f[1].to_string(),
-            candidate_no: f[2]
-                .trim()
-                .parse()
-                .with_context(|| format!("第 {} 行 candidate_no 非整数：{}", i.saturating_add(1), f[2]))?,
+            candidate_no: f[2].trim().parse().with_context(|| {
+                format!(
+                    "第 {} 行 candidate_no 非整数：{}",
+                    i.saturating_add(1),
+                    f[2]
+                )
+            })?,
             title: f[3].to_string(),
             t: f[4].to_string(),
             c: f[5].to_string(),
@@ -119,10 +126,9 @@ fn read_tsv(path: &Path) -> Result<Vec<Row>> {
             d: f[7].to_string(),
             r: f[8].to_string(),
             total: f[9].to_string(),
-            selected: f[10]
-                .trim()
-                .parse()
-                .with_context(|| format!("第 {} 行 selected 非整数：{}", i.saturating_add(1), f[10]))?,
+            selected: f[10].trim().parse().with_context(|| {
+                format!("第 {} 行 selected 非整数：{}", i.saturating_add(1), f[10])
+            })?,
             reason: f[11].to_string(),
         });
     }
@@ -565,9 +571,20 @@ fn extract_rows_from_py(src: &str) -> Result<Vec<Row>> {
                     let s = vint(&f[3])?;
                     let d = vint(&f[4])?;
                     let r = vint(&f[5])?;
-                    ((t.saturating_add(cc).saturating_add(s).saturating_add(d).saturating_add(r)).to_string(), vint(&f[6])?, vstr(&f[7])?)
+                    (
+                        (t.saturating_add(cc)
+                            .saturating_add(s)
+                            .saturating_add(d)
+                            .saturating_add(r))
+                        .to_string(),
+                        vint(&f[6])?,
+                        vstr(&f[7])?,
+                    )
                 }
-                n => bail!("{sub}#{} 候选项应为 8 或 9 项，实得 {n} 项", i.saturating_add(1)),
+                n => bail!(
+                    "{sub}#{} 候选项应为 8 或 9 项，实得 {n} 项",
+                    i.saturating_add(1)
+                ),
             };
             rows.push(Row {
                 target_uid: uid.clone(),
@@ -685,7 +702,9 @@ fn cmd_retire(
             }
         }
     }
-    let extra = tgt_rows.len().saturating_sub(rows.len().saturating_add(missing));
+    let extra = tgt_rows
+        .len()
+        .saturating_sub(rows.len().saturating_add(missing));
     println!(
         "[info] 交叉校验：脚本 {} 行，目标同批 {} 行，差异 {} 项，目标多出 {} 行{}",
         rows.len(),

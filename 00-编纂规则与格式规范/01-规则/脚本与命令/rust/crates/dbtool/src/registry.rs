@@ -14,7 +14,10 @@ const SKIP: &[&str] = &["12-数据库备份", "script", "dvd6", "17-DDJ期刊史
 #[must_use]
 pub fn scan_dbs(root: &Path) -> Vec<PathBuf> {
     let mut out = Vec::new();
-    for entry in WalkDir::new(root).into_iter().filter_map(std::result::Result::ok) {
+    for entry in WalkDir::new(root)
+        .into_iter()
+        .filter_map(std::result::Result::ok)
+    {
         if !entry.file_type().is_file() {
             continue;
         }

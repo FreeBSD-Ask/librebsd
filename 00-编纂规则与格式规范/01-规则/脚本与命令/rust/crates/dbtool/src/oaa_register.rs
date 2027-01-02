@@ -417,8 +417,10 @@ fn register(
     say!(
         "登记 {n_in} 条 ｜ processed 总量 {} ｜ → {}",
         by_key.len(),
-        proc_path
-            .strip_prefix(repo).map_or_else(|_| proc_path.to_string_lossy().to_string(), |r| r.to_string_lossy().to_string())
+        proc_path.strip_prefix(repo).map_or_else(
+            |_| proc_path.to_string_lossy().to_string(),
+            |r| r.to_string_lossy().to_string()
+        )
     );
     Ok((n_in, n_new, n_upd))
 }
@@ -485,16 +487,19 @@ fn cmd_selftest() -> i32 {
     let mut keys1: Vec<String> = String::from_utf8_lossy(&raw1)
         .lines()
         .filter_map(|x| serde_json::from_str::<Value>(x).ok())
-        .filter_map(|v| v.get("key").and_then(|k| k.as_str()).map(ToString::to_string))
+        .filter_map(|v| {
+            v.get("key")
+                .and_then(|k| k.as_str())
+                .map(ToString::to_string)
+        })
         .collect();
     keys1.sort();
-    let leftovers: Vec<String> = fs::read_dir(&aud)
-        .map_or_default(|rd| {
-            rd.filter_map(std::result::Result::ok)
-                .map(|e| e.file_name().to_string_lossy().to_string())
-                .filter(|n| n.ends_with(".tmp"))
-                .collect()
-        });
+    let leftovers: Vec<String> = fs::read_dir(&aud).map_or_default(|rd| {
+        rd.filter_map(std::result::Result::ok)
+            .map(|e| e.file_name().to_string_lossy().to_string())
+            .filter(|n| n.ends_with(".tmp"))
+            .collect()
+    });
     let ok1 = keys1 == vec!["a|1|h.md".to_string(), "b|2|h.md".to_string()]
         && leftovers.is_empty()
         && !raw1.starts_with(&[0xef, 0xbb, 0xbf])
@@ -657,7 +662,7 @@ fn cmd_selftest() -> i32 {
     let _ = fs::remove_dir_all(&root_t);
     let _ = fs::remove_dir_all(&root);
 
-    let mut bad_n = 0;
+    let mut bad_n: usize = 0;
     for (title, ok, detail) in &cases {
         if !ok {
             bad_n = bad_n.saturating_add(1);

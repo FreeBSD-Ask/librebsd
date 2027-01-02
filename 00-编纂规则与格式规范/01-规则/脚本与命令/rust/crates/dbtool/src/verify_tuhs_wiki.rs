@@ -293,7 +293,7 @@ fn is_global_v4(a: Ipv4Addr) -> bool {
         let mask = if prefix == 0 {
             0
         } else {
-            u32::MAX << (32.saturating_sub(prefix))
+            u32::MAX << (32u32.saturating_sub(prefix))
         };
         ip & mask == n & mask
     };
@@ -322,7 +322,7 @@ fn is_global_v6(a: Ipv6Addr) -> bool {
         let mask = if prefix == 0 {
             0
         } else {
-            u128::MAX << (128.saturating_sub(prefix))
+            u128::MAX << (128u32.saturating_sub(prefix))
         };
         ip & mask == n & mask
     };
@@ -479,7 +479,9 @@ fn http_unescape(s: &str) -> String {
                 .map(|c| c.to_string()),
             _ => None,
         };
-        if let Some(r) = rep { out.push_str(&r) } else {
+        if let Some(r) = rep {
+            out.push_str(&r)
+        } else {
             out.push('&');
             out.push_str(&ent);
         }
@@ -650,7 +652,9 @@ fn http_get_checked(
                 }
             }
         }
-        if let Some(n) = next_url { current = n } else {
+        if let Some(n) = next_url {
+            current = n
+        } else {
             if let Some(e) = last_error {
                 return Err(e);
             }
@@ -729,7 +733,8 @@ impl NetClient {
                 }
             }
             if attempt < self.attempts {
-                let delay = RETRY_DELAYS[(attempt.saturating_sub(1)).min(RETRY_DELAYS.len().saturating_sub(1))];
+                let delay = RETRY_DELAYS
+                    [(attempt.saturating_sub(1)).min(RETRY_DELAYS.len().saturating_sub(1))];
                 std::thread::sleep(Duration::from_secs(delay));
             }
         }
@@ -932,7 +937,10 @@ fn print_result(result: &Check, verbose: bool, limit: usize) {
     say!("{line}");
     for (index, item) in result.lines.iter().enumerate() {
         if index >= limit {
-            say!("    …另有 {} 条明细", result.lines.len().saturating_sub(limit));
+            say!(
+                "    …另有 {} 条明细",
+                result.lines.len().saturating_sub(limit)
+            );
             break;
         }
         say!("    {item}");
@@ -1052,7 +1060,8 @@ fn wikitext_structure(text: &str) -> BTreeMap<&'static str, usize> {
         let line = &lines[index];
         if let Some(opened) = rx(r"(?i)^\s*<(code|file)([^>]*)>(.*)$").captures(line) {
             let tag = opened[1].to_lowercase();
-            *counts.get_mut("code_blocks").unwrap() = (*counts.get_mut("code_blocks").unwrap()).saturating_add(1);
+            *counts.get_mut("code_blocks").unwrap() =
+                (*counts.get_mut("code_blocks").unwrap()).saturating_add(1);
             let rest = &opened[3];
             if rx(&format!(r"(?i)</{tag}>\s*$")).is_match(rest) {
                 index = index.saturating_add(1);
@@ -1075,15 +1084,19 @@ fn wikitext_structure(text: &str) -> BTreeMap<&'static str, usize> {
         if let Some(heading) = wikitext_heading(line)
             && !heading.is_empty()
         {
-            *counts.get_mut("headings").unwrap() = (*counts.get_mut("headings").unwrap()).saturating_add(1);
-            *counts.get_mut("links").unwrap() = (*counts.get_mut("links").unwrap()).saturating_add(inline_link_count(&heading));
+            *counts.get_mut("headings").unwrap() =
+                (*counts.get_mut("headings").unwrap()).saturating_add(1);
+            *counts.get_mut("links").unwrap() =
+                (*counts.get_mut("links").unwrap()).saturating_add(inline_link_count(&heading));
             index = index.saturating_add(1);
             continue;
         }
         if rx(r"^\s*[|^]").is_match(line) {
             let (rows, links, next) = consume_wikitext_table(&lines, index);
-            *counts.get_mut("table_rows").unwrap() = (*counts.get_mut("table_rows").unwrap()).saturating_add(rows);
-            *counts.get_mut("links").unwrap() = (*counts.get_mut("links").unwrap()).saturating_add(links);
+            *counts.get_mut("table_rows").unwrap() =
+                (*counts.get_mut("table_rows").unwrap()).saturating_add(rows);
+            *counts.get_mut("links").unwrap() =
+                (*counts.get_mut("links").unwrap()).saturating_add(links);
             index = next;
             continue;
         }
@@ -1092,13 +1105,15 @@ fn wikitext_structure(text: &str) -> BTreeMap<&'static str, usize> {
                 && (rx(r"^\s*(?:\*|-)\s+").is_match(&lines[index])
                     || rx(r"^\s{0,2}\d+\.\s+").is_match(&lines[index]))
             {
-                *counts.get_mut("links").unwrap() = (*counts.get_mut("links").unwrap()).saturating_add(inline_link_count(&lines[index]));
+                *counts.get_mut("links").unwrap() = (*counts.get_mut("links").unwrap())
+                    .saturating_add(inline_link_count(&lines[index]));
                 index = index.saturating_add(1);
             }
             continue;
         }
         if rx(r"^ {2,}\S").is_match(line) {
-            *counts.get_mut("code_blocks").unwrap() = (*counts.get_mut("code_blocks").unwrap()).saturating_add(1);
+            *counts.get_mut("code_blocks").unwrap() =
+                (*counts.get_mut("code_blocks").unwrap()).saturating_add(1);
             while index < lines.len() && rx(r"^ {2,}\S").is_match(&lines[index]) {
                 index = index.saturating_add(1);
             }
@@ -1123,7 +1138,8 @@ fn wikitext_structure(text: &str) -> BTreeMap<&'static str, usize> {
             paragraph.push(line.clone());
             index = index.saturating_add(1);
         }
-        *counts.get_mut("links").unwrap() = (*counts.get_mut("links").unwrap()).saturating_add(inline_link_count(&paragraph.join("\n")));
+        *counts.get_mut("links").unwrap() = (*counts.get_mut("links").unwrap())
+            .saturating_add(inline_link_count(&paragraph.join("\n")));
     }
     counts
 }
@@ -1141,7 +1157,8 @@ fn md_structure(markdown: &str) -> BTreeMap<&'static str, usize> {
     for line in normalize_newlines(markdown).split('\n') {
         if line.trim().starts_with("```") {
             if !in_fence {
-                *counts.get_mut("code_blocks").unwrap() = (*counts.get_mut("code_blocks").unwrap()).saturating_add(1);
+                *counts.get_mut("code_blocks").unwrap() =
+                    (*counts.get_mut("code_blocks").unwrap()).saturating_add(1);
             }
             in_fence = !in_fence;
             continue;
@@ -1150,12 +1167,18 @@ fn md_structure(markdown: &str) -> BTreeMap<&'static str, usize> {
             continue;
         }
         if rx(r"^#{1,6}\s+").is_match(line) {
-            *counts.get_mut("headings").unwrap() = (*counts.get_mut("headings").unwrap()).saturating_add(1);
+            *counts.get_mut("headings").unwrap() =
+                (*counts.get_mut("headings").unwrap()).saturating_add(1);
         }
         if rx(r"^\s*[|^]").is_match(line) && !rx(r"^\s*\|[\s:\-|]+\|\s*$").is_match(line) {
-            *counts.get_mut("table_rows").unwrap() = (*counts.get_mut("table_rows").unwrap()).saturating_add(1);
+            *counts.get_mut("table_rows").unwrap() =
+                (*counts.get_mut("table_rows").unwrap()).saturating_add(1);
         }
-        *counts.get_mut("links").unwrap() = (*counts.get_mut("links").unwrap()).saturating_add(line.matches("](").count().saturating_add(rx(r"<https?://[^>\s]+>").find_iter(line).count()));
+        *counts.get_mut("links").unwrap() = (*counts.get_mut("links").unwrap()).saturating_add(
+            line.matches("](")
+                .count()
+                .saturating_add(rx(r"<https?://[^>\s]+>").find_iter(line).count()),
+        );
     }
     counts
 }
@@ -1208,7 +1231,8 @@ impl HtmlStructure {
         }
         if tag == "pre" {
             self.pre_depth = self.pre_depth.saturating_add(1);
-            *self.counts.get_mut("code_blocks").unwrap() = (*self.counts.get_mut("code_blocks").unwrap()).saturating_add(1);
+            *self.counts.get_mut("code_blocks").unwrap() =
+                (*self.counts.get_mut("code_blocks").unwrap()).saturating_add(1);
             return;
         }
         if self.pre_depth > 0 {
@@ -1219,7 +1243,10 @@ impl HtmlStructure {
                 self.in_heading = true;
                 self.heading_parts = Vec::new();
             }
-            "a" | "img" => *self.counts.get_mut("links").unwrap() = (*self.counts.get_mut("links").unwrap()).saturating_add(1),
+            "a" | "img" => {
+                *self.counts.get_mut("links").unwrap() =
+                    (*self.counts.get_mut("links").unwrap()).saturating_add(1)
+            }
             "tr" => self.row_cells = 0,
             "td" | "th" => self.row_cells = self.row_cells.saturating_add(1),
             _ => {}
@@ -1243,12 +1270,14 @@ impl HtmlStructure {
             return;
         }
         if tag == "tr" && self.row_cells > 0 {
-            *self.counts.get_mut("table_rows").unwrap() = (*self.counts.get_mut("table_rows").unwrap()).saturating_add(1);
+            *self.counts.get_mut("table_rows").unwrap() =
+                (*self.counts.get_mut("table_rows").unwrap()).saturating_add(1);
             self.row_cells = 0;
         }
         if ["h1", "h2", "h3", "h4", "h5", "h6"].contains(&tag.as_str()) && self.in_heading {
             if !self.heading_parts.join("").trim().is_empty() {
-                *self.counts.get_mut("headings").unwrap() = (*self.counts.get_mut("headings").unwrap()).saturating_add(1);
+                *self.counts.get_mut("headings").unwrap() =
+                    (*self.counts.get_mut("headings").unwrap()).saturating_add(1);
             }
             self.in_heading = false;
             self.heading_parts = Vec::new();
@@ -1386,7 +1415,7 @@ impl Mt {
             }
             k = k.saturating_sub(1);
         }
-        let mut k = 623;
+        let mut k: usize = 623;
         while k > 0 {
             let prev = m.mt[i.saturating_sub(1)];
             m.mt[i] =
@@ -1415,7 +1444,8 @@ impl Mt {
     fn next_u32(&mut self) -> u32 {
         if self.idx >= 624 {
             for i in 0..624 {
-                let y = (self.mt[i] & 0x8000_0000) | (self.mt[(i.saturating_add(1)) % 624] & 0x7fff_ffff);
+                let y = (self.mt[i] & 0x8000_0000)
+                    | (self.mt[(i.saturating_add(1)) % 624] & 0x7fff_ffff);
                 let mut next = self.mt[(i.saturating_add(397)) % 624] ^ (y >> 1);
                 if y & 1 != 0 {
                     next ^= 0x9908_b0df;
@@ -1437,7 +1467,7 @@ impl Mt {
         if k == 0 {
             return 0;
         }
-        self.next_u32() >> (32.saturating_sub(k))
+        self.next_u32() >> (32u32.saturating_sub(k))
     }
 
     fn randbelow(&mut self, n: usize) -> usize {
@@ -1532,7 +1562,8 @@ fn derive_page_set(
                     pages.insert(item.clone());
                 }
             }
-            *index_counts.entry(ns.clone()).or_insert(0) = (*index_counts.entry(ns.clone()).or_insert(0)).saturating_add(ids.len());
+            *index_counts.entry(ns.clone()).or_insert(0) =
+                (*index_counts.entry(ns.clone()).or_insert(0)).saturating_add(ids.len());
             for cap in rx(r#"idx=([^"&'>]+)"#).captures_iter(&text) {
                 let sub = percent_decode(&cap[1]).trim().to_string();
                 if !sub.is_empty()
@@ -1620,7 +1651,9 @@ fn check_v1(ctx: &mut VerifyContext) -> Check {
         "{}"
     } else {
         &scope_json
-    }) { v } else {
+    }) {
+        v
+    } else {
         r.fail(&format!(
             "crawl_runs.scope_json 不是合法 JSON（run={run_id}）"
         ));
@@ -1683,7 +1716,8 @@ fn check_v1(ctx: &mut VerifyContext) -> Check {
         if ns != want {
             r.fail(&format!("命名空间归属不符：{key} 库内={ns} 期望={want}"));
         }
-        *computed.entry(ns).or_insert(0) = (*computed.entry(ns).or_insert(0)).saturating_add(1);
+        let e = computed.entry(ns).or_insert(0);
+        *e = e.saturating_add(1);
     }
     let all_keys: BTreeSet<String> = computed
         .keys()
@@ -1991,7 +2025,8 @@ fn check_v4(ctx: &mut VerifyContext) -> Check {
     let mut status_counts: BTreeMap<String, usize> = BTreeMap::new();
     for row in &links {
         let status = val_str(row.get("resolution_status").unwrap_or(&Value::Null));
-        *status_counts.entry(status).or_insert(0) = (*status_counts.entry(status).or_insert(0)).saturating_add(1);
+        let e = status_counts.entry(status).or_insert(0);
+        *e = e.saturating_add(1);
     }
     let mut actual = format!(
         "外链 {} 条；状态分布 {}",
@@ -2389,12 +2424,11 @@ fn check_v7(ctx: &mut VerifyContext, repo: &Path) -> Check {
 }
 
 fn parquet_count(dir: &Path) -> usize {
-    fs::read_dir(dir)
-        .map_or(0, |rd| {
-            rd.filter_map(std::result::Result::ok)
-                .filter(|e| e.path().extension().and_then(|s| s.to_str()) == Some("parquet"))
-                .count()
-        })
+    fs::read_dir(dir).map_or(0, |rd| {
+        rd.filter_map(std::result::Result::ok)
+            .filter(|e| e.path().extension().and_then(|s| s.to_str()) == Some("parquet"))
+            .count()
+    })
 }
 
 fn duck_export(db: &Db, dir: &Path) -> Result<(), String> {
@@ -2416,7 +2450,9 @@ fn check_v8(ctx: &mut VerifyContext) -> Check {
     let import_db = work.join("import.duckdb");
     let mut exported = 0usize;
     let mut compared = 0usize;
-    if let Err(e) = duck_export(ctx.db, &export_dir) { r.fail(&format!("EXPORT／IMPORT 失败：{e}")) } else {
+    if let Err(e) = duck_export(ctx.db, &export_dir) {
+        r.fail(&format!("EXPORT／IMPORT 失败：{e}"))
+    } else {
         exported = parquet_count(&export_dir);
         let imported = Db {
             path: import_db.clone(),
@@ -2662,10 +2698,19 @@ fn check_v10(ctx: &mut VerifyContext) -> Check {
             .unwrap_or("")
             .to_lowercase();
         *ext_counts
-            .entry(if suffix.is_empty() {"（无扩展名）".to_string()} else {format!(".{suffix}")})
+            .entry(if suffix.is_empty() {
+                "（无扩展名）".to_string()
+            } else {
+                format!(".{suffix}")
+            })
             .or_insert(0) = (*ext_counts
-            .entry(if suffix.is_empty() {"（无扩展名）".to_string()} else {format!(".{suffix}")})
-            .or_insert(0)).saturating_add(1);
+            .entry(if suffix.is_empty() {
+                "（无扩展名）".to_string()
+            } else {
+                format!(".{suffix}")
+            })
+            .or_insert(0))
+        .saturating_add(1);
         let allowed = ALLOWED_TEXT_EXT.contains(&suffix.as_str())
             || (IMAGE_EXT.contains(&suffix.as_str()) && relative.contains("raw/media"));
         if !allowed {
@@ -2802,7 +2847,8 @@ fn check_v11(ctx: &mut VerifyContext) -> Check {
             }
             if field == "table_rows"
                 && kind == "external"
-                && ((dst as i64).saturating_sub(src as i64)).abs() <= std::cmp::max(2, (src as f64 * 0.2) as i64)
+                && ((dst as i64).saturating_sub(src as i64)).abs()
+                    <= std::cmp::max(2, (src as f64 * 0.2) as i64)
             {
                 {
                     r.info(&format!(
@@ -3472,8 +3518,7 @@ fn cmd_selftest(repo: &Path) -> i32 {
     );
     check!(
         "SSRF：内嵌 IPv4 解嵌（6to4）",
-        embedded_ipv4("2002:7f00:1::".parse::<Ipv6Addr>().unwrap())
-            == Some(Ipv4Addr::LOCALHOST),
+        embedded_ipv4("2002:7f00:1::".parse::<Ipv6Addr>().unwrap()) == Some(Ipv4Addr::LOCALHOST),
         ""
     );
     check!(
@@ -3596,17 +3641,16 @@ fn cmd_selftest(repo: &Path) -> i32 {
         let mut ctx = VerifyContext::new(&db, root, true, 30, tmp_parent.clone());
         let results = run_all(&mut ctx, repo, Some(&[target]), false);
         let got = results
-            .first().map_or_else(|| "（未执行）".into(), |x| x.status.clone());
-        let detail = results
             .first()
-            .map_or_default(|x| {
-                x.lines
-                    .iter()
-                    .take(2)
-                    .cloned()
-                    .collect::<Vec<_>>()
-                    .join("; ")
-            });
+            .map_or_else(|| "（未执行）".into(), |x| x.status.clone());
+        let detail = results.first().map_or_default(|x| {
+            x.lines
+                .iter()
+                .take(2)
+                .cloned()
+                .collect::<Vec<_>>()
+                .join("; ")
+        });
         check!(
             &format!("缺陷“{label}”被 {target} 命中（{got}）"),
             got == "FAIL",
@@ -3757,9 +3801,7 @@ fn main_flow(repo: &Path, o: &Opts) -> i32 {
     };
     let root = match &o.root {
         Some(p) => abs_from(repo, p),
-        None => db_path
-            .parent()
-            .map_or_default(Path::to_path_buf),
+        None => db_path.parent().map_or_default(Path::to_path_buf),
     };
     if !db_path.is_file() {
         esay!("ERROR: 库不存在：{}", db_path.display());
@@ -3789,7 +3831,10 @@ fn main_flow(repo: &Path, o: &Opts) -> i32 {
     say!(
         "[summary] 轮次 {}｜PASS {}／FAIL {}／SKIP {}；verification 写入 {} 行",
         o.round,
-        results.len().saturating_sub(fails.len()).saturating_sub(skips),
+        results
+            .len()
+            .saturating_sub(fails.len())
+            .saturating_sub(skips),
         fails.len(),
         skips,
         written

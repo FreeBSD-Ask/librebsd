@@ -45,9 +45,7 @@ fn match_ul(text: &str, open_idx: usize) -> usize {
         match no {
             Some(no) if no < nc => {
                 depth += 1;
-                i = text[no..]
-                    .find('>')
-                    .map_or(text.len(), |x| x + no + 1);
+                i = text[no..].find('>').map_or(text.len(), |x| x + no + 1);
             }
             _ => {
                 depth -= 1;
@@ -74,9 +72,7 @@ fn extract_li(text: &str, start: usize) -> (String, usize) {
         match no {
             Some(no) if no < nc => {
                 depth += 1;
-                i = text[no..]
-                    .find('>')
-                    .map_or(text.len(), |x| x + no + 1);
+                i = text[no..].find('>').map_or(text.len(), |x| x + no + 1);
             }
             _ => {
                 depth -= 1;
@@ -405,9 +401,7 @@ fn main_flow(root: &Path) -> i32 {
             let end = if i + 1 < chs.len() {
                 chs[i + 1].0
             } else {
-                d[*pos..]
-                    .find("</section>")
-                    .map_or(d.len(), |x| x + pos)
+                d[*pos..].find("</section>").map_or(d.len(), |x| x + pos)
             };
             let seg = &d[*pos..end];
             // 组 1 为 `[^<\n]*`（无标签），年份偏移在原文即准。
@@ -733,7 +727,8 @@ fn main_flow(root: &Path) -> i32 {
         nf_warn.len(),
         nf_fail.len(),
         nf_warn
-            .first().map_or_else(|| "(无 N-f WARN 行)".to_string(), |s| s.trim().to_string())
+            .first()
+            .map_or_else(|| "(无 N-f WARN 行)".to_string(), |s| s.trim().to_string())
     );
 
     let ok = results.iter().all(|(hit, _)| *hit) && nf_soft_ok && o2_ok && o3_ok;
