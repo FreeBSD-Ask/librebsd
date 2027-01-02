@@ -975,3 +975,101 @@ V60.7.6.1	corpus_gap	2512	CL-RM-512153	official_doc	primary	D2	w2g8-b246	supplem
 V60.7.6.1	corpus_gap	2512	CL-RM-512154	official_doc	primary	D2	w2g8-b246	supplemented	ISC 史页 ref2512：4.9／4.9.1 由 DEC 发布，DEC 雇员 Vixie 成为主要看护人
 V60.7.6.1	corpus_gap	2512	CL-RM-512155	official_doc	primary	D2	w2g8-b246	supplemented	ISC 史页 ref2512：Vixie 以自办公司 Vixie Enterprises 赞助 4.9.2
 V60.7.6.1	corpus_gap	2512	CL-RM-512156	official_doc	primary	D2	w2g8-b246	supplemented	ISC 史页 ref2512：初建团队仅 Mark Andrews 仍在，Evan Hunt 2007 年加入
+V60.6.9.5	corpus_gap	13605	CL-RM-512220	mailing_list	primary	D2	w2g8-b243	supplemented	IETF ASRG 邮件列表 2003-06-11 帖（Meng Weng Wong）：SPF 系 RMX 与 DMP 之混合，已建站并链至 Internet Draft
+V60.6.9.5	corpus_gap	13606	CL-RM-512221	official_doc	primary	D2	w2g8-b243	supplemented	RFC 索引（rfc-index.txt）7208 条：2014 年 4 月，PROPOSED STANDARD，Obsoletes RFC4408
+V60.6.9.5	corpus_gap	13606	CL-RM-512222	official_doc	primary	D2	w2g8-b243	supplemented	RFC 索引 6376 条：2011 年 9 月，INTERNET STANDARD，Also STD76，Obsoletes RFC4871、RFC5672
+V60.6.9.5	corpus_gap	13607	CL-RM-512223	official_doc	primary	D2	w2g8-b243	supplemented	DMARC.org History 页：2012-01-30 规范发布；2013-03-31 Internet Draft；2014-04-02 转 Independent Submissions 轨
+V60.7.1.2	corpus_gap	2512	CL-RM-512224	official_doc	primary	D2	w2g8-b243	supplemented	ISC 史页（The History of BIND）：BIND 包为伯克利研究生项目，DARPA 资助，4.8.3 及以前由 CSRG 维护
+V60.7.1.2	corpus_gap	1566	CL-RM-512225	official_doc	primary	D2	w2g8-b243	supplemented	SMM:10 致谢页：DARPA（DoD）资助，Arpa Order No. 4871，合同 N00039-84-C-0089
+V60.7.1.2	corpus_gap	13608	CL-RM-512226	official_doc	primary	D2	w2g8-b243	supplemented	UCB/CSD-84-176 著录页（Mark Painter，1984-05）：解析器专报；页内未载经费语句
+V60.7.1.3	corpus_gap	2512	CL-RM-512227	official_doc	primary	D2	w2g8-b243	supplemented	ISC 史页：Terry、Painter、Riggle、Zhou 四人构成最初的 BIND 项目团队
+V60.7.1.3	corpus_gap	13608	CL-RM-512228	official_doc	primary	D2	w2g8-b243	supplemented	UCB/CSD-84-176 著录页摘要：述 BIND 之解析器部分，解析器为代用户取回信息的本地代理
+V60.7.1.3	corpus_gap	13609	CL-RM-512229	official_doc	primary	D2	w2g8-b243	supplemented	UCB/CSD-84-177 著录页摘要：述 DARPA Internet 名字服务器在 Berkeley Unix 环境的设计与实现
+V60.7.1.3	corpus_gap	13610	CL-RM-512230	official_doc	primary	D2	w2g8-b243	supplemented	UCB/CSD-84-174 著录页摘要：名字服务器之专用数据库设计与实现
+V60.7.1.4	corpus_gap	1566	CL-RM-512231	official_doc	primary	D2	w2g8-b243	supplemented	SMM:10 第 1 节：BIND 完全集成进 BSD 4.3 及以后网络程序
+V60.7.1.4	corpus_gap	1566	CL-RM-512232	official_doc	primary	D2	w2g8-b243	supplemented	SMM:10 第 1 节：解析器为系统库中一组例程，供程序访问域名服务
+V60.7.1.4	corpus_gap	13612	CL-RM-512233	official_doc	primary	D2	w2g8-b243	supplemented	4.3BSD libc/net Makefile：res_* 五件与 getnet*／getproto*／getserv*／rcmd／rexec 同列 SRCS
+V60.7.1.4	corpus_gap	13613	CL-RM-512234	official_doc	primary	D2	w2g8-b243	supplemented	4.3BSD etc/named Makefile：注为 Berkeley Internet Name Domain server，install 目标装入 ${DESTDIR}/etc/named
+V60.7.1.5	corpus_gap	10831	CL-RM-512235	official_doc	primary	D2	w2g8-b243	supplemented	UCB/CSD-84-182 著录页摘要：全称 The Berkeley Internet Name Domain 与缩写 BIND 并书（ref10831 卡同句）
+V60.7.1.5	corpus_gap	1566	CL-RM-512236	official_doc	primary	D2	w2g8-b243	supplemented	SMM:10 第 1 节：全称 The Berkeley Internet Name Domain 与缩写 BIND 并书，BIND 含 named 与 resolver library
+V60.7.1.5	corpus_gap	13611	CL-RM-512237	official_doc	primary	D2	w2g8-b243	supplemented	BIND 9 ARM 第 1 章 1.1 节：全称 The Berkeley Internet Name Domain 与缩写 BIND 并书
+V60.7.4.2	corpus_gap	13615	CL-RM-512238	official_doc	primary	D2	w2g8-b245	supplemented	eventlib(3) 手册页（FreeBSD 4.11）：事件库模型与 evMainLoop
+V60.7.4.2	corpus_gap	13553	CL-RM-512239	web_archive	primary	D2	w2g8-b245	supplemented	ISC BIND 9 页面（2000 存档）：BIND 8 架构难达多处理器多线程性能要求
+V60.7.4.2	corpus_gap	13614	CL-RM-512240	official_doc	primary	D2	w2g8-b245	supplemented	BIND 9.0.0 ARM：BIND 9 现已完全多线程化
+V60.7.4.2	corpus_gap	13614	CL-RM-512241	official_doc	primary	D2	w2g8-b245	supplemented	BIND 9.0.0 README：需良好 pthreads 实现
+V60.7.4.3	corpus_gap	13614	CL-RM-512242	official_doc	primary	D2	w2g8-b245	supplemented	BIND 9.0.0 migration 说明：大体向上兼容 BIND 8，但有一系列 caveats
+V60.7.4.3	corpus_gap	13614	CL-RM-512243	official_doc	primary	D2	w2g8-b245	supplemented	BIND 9.0.0 ARM：配置与 BIND 8.x 大体相似，旧文件只须少量改动
+V60.7.4.3	corpus_gap	13614	CL-RM-512244	official_doc	primary	D2	w2g8-b245	supplemented	BIND 9.0.0 ARM：named-xfer 选项标 obsolete
+V60.7.4.3	corpus_gap	13614	CL-RM-512245	official_doc	primary	D2	w2g8-b245	supplemented	BIND 9.0.0 migration 说明：带错启动与拒绝启动之别
+V60.7.4.4	corpus_gap	2512	CL-RM-512246	official_doc	primary	D2	w2g8-b245	supplemented	《The History of BIND》（ref2512）：ISC 1994 年成立，专为 BIND 开发维护
+V60.7.4.4	corpus_gap	13554	CL-RM-512247	web_archive	primary	D2	w2g8-b245	supplemented	ISC 2000 年 BIND 历史页（存档）：4.9.3 起由 ISC 开发维护，1997-05 发布 BIND 8
+V60.7.4.4	corpus_gap	11654	CL-RM-512248	official_doc	primary	D2	w2g8-b245	supplemented	ISC 许可证页（ref11654）：BIND 9.11.0b 之前以 ISC License 发布（该 ref 库内无 fulltext 行，引文取自其 source_url 页面 2027-01-02 复取）
+V60.7.4.4	corpus_gap	2512	CL-RM-512249	official_doc	primary	D2	w2g8-b245	supplemented	《The History of BIND》（ref2512）：2016 年宣布 BIND 9.11.0+ 改用 MPL 2.0
+V60.7.4.5	corpus_gap	13620	CL-RM-512250	web_archive	primary	D2	w2g8-b245	supplemented	ISC BIND 8 End Of Life Announcement（2007-09-02 存档）：停维、迁移、8.4.7-P1 为末版
+V60.7.4.5	corpus_gap	13618	CL-RM-512251	official_doc	primary	D2	w2g8-b245	supplemented	ISC BIND 9 EOL Dates：表列各分支停维时间，8.x=2007-08、4.x=2001-12
+V60.7.4.5	corpus_gap	13617	CL-RM-512252	official_doc	primary	D2	w2g8-b245	supplemented	ISC Software Support Policy：BIND 9.16 停维后仍发末版
+V60.7.4.5	corpus_gap	13619	CL-RM-512253	official_doc	primary	D2	w2g8-b245	supplemented	ISC BIND 8 Security Vulnerability Matrix：BIND 8 处 End of Life 状态
+V60.7.5.1	corpus_gap	13622	CL-RM-512254	official_doc	primary	D2	w2g8-b245	supplemented	CERT VU#457875（2002-11-19）：多次同时查询与概率方法
+V60.7.5.1	corpus_gap	13623	CL-RM-512255	official_doc	primary	D2	w2g8-b245	supplemented	CERT VU#252735（2007-07-27）：BIND 查询 ID 密码学上偏弱
+V60.7.5.1	corpus_gap	13624	CL-RM-512256	official_doc	primary	D2	w2g8-b245	supplemented	CERT VU#800113（2008-07-08）：缓存投毒之定义与既有文献
+V60.7.5.1	corpus_gap	13625	CL-RM-512257	official_doc	primary	D2	w2g8-b245	supplemented	RFC 5452 §6：只在来源对 QNAME 或其父域有权威时才接受数据
+V60.7.7.2	corpus_gap	13626	CL-RM-512258	official_doc	primary	D2	w2g8-b248	supplemented	dnsmasq 官方文档平台一节：已纳入多数 Linux 发行版与三大 BSD 的 ports 系统
+V60.7.7.2	corpus_gap	13626	CL-RM-512259	official_doc	primary	D2	w2g8-b248	supplemented	dnsmasq 官方文档开篇：轻量、小体积，适用于资源受限的路由器与防火墙
+V60.7.7.2	corpus_gap	13627	CL-RM-512260	official_doc	primary	D2	w2g8-b248	supplemented	FreeBSD ports dns/dnsmasq Makefile：COMMENT、WWW、LICENSE 字段
+V60.7.7.2	corpus_gap	13628	CL-RM-512261	official_doc	primary	D2	w2g8-b248	supplemented	FreeBSD ports dns/unbound Makefile：COMMENT、WWW、LICENSE 字段
+V60.7.7.3	corpus_gap	13632	CL-RM-512262	official_doc	primary	D2	w2g8-b248	supplemented	ISC 知识库“Why use ISC packages?”页：发行版常打包较旧版本，缺安全改进
+V60.7.7.3	corpus_gap	13556	CL-RM-512263	official_doc	primary	D2	w2g8-b248	supplemented	ISC 的 BIND 9 页面：多数操作系统提供 BIND 9 包，版本号可能与 ISC 不一致
+V60.7.7.3	corpus_gap	13629	CL-RM-512264	official_doc	primary	D2	w2g8-b248	supplemented	Unbound 安装文档：包管理器版本的缺点为可能过时或缺编译期选项
+V60.7.7.3	corpus_gap	13634	CL-RM-512265	official_doc	primary	D2	w2g8-b248	supplemented	ISC 支持平台页：Debian LTS 上的 BIND 9 不获正式支持，回归低优先级修复
+V60.7.7.4	corpus_gap	13635	CL-RM-512266	official_doc	primary	D2	w2g8-b248	supplemented	ISC 正式公告：近二十年前以非常宽松的开源许可发布 BIND
+V60.7.7.4	corpus_gap	13635	CL-RM-512267	official_doc	primary	D2	w2g8-b248	supplemented	ISC 正式公告：决定迁往 MPL 2.0，适用于 BIND 9.11.0 及以后版本
+V60.7.7.4	corpus_gap	13637	CL-RM-512268	official_doc	primary	D2	w2g8-b248	supplemented	BIND 9.11.0 发行说明“License Change”节：由 ISC 许可改为 MPL 2.0，自 9.11.0b1 起生效
+V60.7.7.4	corpus_gap	2512	CL-RM-512269	official_doc	primary	D2	w2g8-b248	supplemented	《BIND 的历史》页：2016 年社区讨论后宣布 9.11.0 及以后版本用 MPL 2.0
+V60.7.7.5	corpus_gap	13636	CL-RM-512270	official_doc	primary	D2	w2g8-b248	supplemented	ISC 征求意见公告：BIND 已成为世界上使用最广的域名服务器
+V60.7.7.5	corpus_gap	13635	CL-RM-512271	official_doc	primary	D2	w2g8-b248	supplemented	ISC 正式公告：BIND 开发团队当时仅 4 名全职软件工程师、2 名测试工程师与 1 名经理
+V60.7.7.5	corpus_gap	2512	CL-RM-512272	official_doc	primary	D2	w2g8-b248	supplemented	《BIND 的历史》页：BIND 9 二十余年累计 43 位以上核心开发者
+V60.7.7.5	corpus_gap	13635	CL-RM-512273	official_doc	primary	D2	w2g8-b248	supplemented	ISC 正式公告：约 100 家组织提供财务支持，相当一部分持续近十年
+V60.8.1.1	corpus_gap	13638	CL-RM-512274	official_doc	primary	D2	w2g8-b248	supplemented	crontab(5)：分、时、月份字段匹配且日或星期至少其一匹配时执行命令
+V60.8.1.1	corpus_gap	13638	CL-RM-512275	official_doc	primary	D2	w2g8-b248	supplemented	crontab(5)：cron 命令格式沿袭 V7 标准，并带向上兼容扩展
+V60.8.1.1	corpus_gap	13639	CL-RM-512276	official_doc	primary	D2	w2g8-b248	supplemented	cron(8)：cron 每分钟醒来一次，检查所有已存 crontab 与当前分钟是否应运行
+V60.8.1.1	corpus_gap	13639	CL-RM-512277	official_doc	primary	D2	w2g8-b248	supplemented	cron(8)：每分钟检查 spool 目录与 /etc/crontab 的修改时间，变化则重载
+V60.8.3.2	corpus_gap	13577	CL-RM-512278	official_doc	primary	D2	w2g8-b251	supplemented	inetd(8) 手册页记 /etc/inetd.conf 默认路径与字段分隔、# 注释；服务表格式之实
+V60.8.3.2	corpus_gap	13642	CL-RM-512279	official_doc	primary	D2	w2g8-b251	supplemented	inetd.conf 默认文本首注：Internet server configuration database；停用加 #、启用去 #
+V60.8.3.2	corpus_gap	13642	CL-RM-512280	official_doc	primary	D2	w2g8-b251	supplemented	inetd.conf 默认 ssh 与 telnet 行逐字：七列次序与 inetd(8) 字段列表一致
+V60.8.3.2	corpus_gap	13577	CL-RM-512281	official_doc	primary	D2	w2g8-b251	supplemented	inetd(8) 手册页记 service-name 取 /etc/services 或 Unix 域套接字路径
+V60.8.3.3	corpus_gap	13643	CL-RM-512282	official_doc	primary	D2	w2g8-b251	supplemented	FreeBSD 手册 33.2 节记 Super-Server 之名与只启动一项服务
+V60.8.3.3	corpus_gap	13643	CL-RM-512283	official_doc	primary	D2	w2g8-b251	supplemented	FreeBSD 手册 33.2 节记连接到来时判定程序、派生进程、交付套接字
+V60.8.3.3	corpus_gap	13577	CL-RM-512284	official_doc	primary	D2	w2g8-b251	supplemented	inetd(8) 手册页记程序结束后 inetd 继续监听；服务程序非常驻
+V60.8.3.3	corpus_gap	13577	CL-RM-512285	official_doc	primary	D2	w2g8-b251	supplemented	inetd(8) 手册页记 -c maximum 与 max-child 的并发上限
+V60.8.3.4	corpus_gap	13577	CL-RM-512286	official_doc	primary	D2	w2g8-b251	supplemented	inetd(8) 手册页 TCPMUX 节记程序以文件描述符 0 与 1 取得连接
+V60.8.3.4	corpus_gap	13577	CL-RM-512287	official_doc	primary	D2	w2g8-b251	supplemented	inetd(8) 手册页 TCP Wrappers 节记放行后 inetd 失去控制
+V60.8.3.4	corpus_gap	13577	CL-RM-512288	official_doc	primary	D2	w2g8-b251	supplemented	inetd(8) 手册页记 user 项与低于 root 的权限
+V60.8.3.4	corpus_gap	13643	CL-RM-512289	official_doc	primary	D2	w2g8-b251	supplemented	FreeBSD 手册 33.2 节记 wait/nowait 的套接字交出方式
+V60.8.3.5	corpus_gap	13643	CL-RM-512290	official_doc	primary	D2	w2g8-b251	supplemented	FreeBSD 手册 33.2 节记降载之效以 not heavily used 为前提，对照 stand-alone mode
+V60.8.3.5	corpus_gap	13645	CL-RM-512291	official_doc	primary	D2	w2g8-b251	supplemented	systemd.socket 手册页记套接字单元实现按需启动与并行启动
+V60.8.3.5	corpus_gap	13645	CL-RM-512292	official_doc	primary	D2	w2g8-b251	supplemented	systemd.socket 手册页记原生套接字传递与 inetd(8) 式套接字传递并存
+V60.8.3.5	corpus_gap	13646	CL-RM-512293	official_doc	primary	D2	w2g8-b251	supplemented	launchd.plist(5) 记 inetdCompatibility 键对新项目应避免
+V60.8.4.1	corpus_gap	13641	CL-RM-512294	official_doc	primary	D2	w2g8-b251	supplemented	syslogd(8) 手册页 -4 与 -6 两行逐字
+V60.8.4.1	corpus_gap	13641	CL-RM-512295	official_doc	primary	D2	w2g8-b251	supplemented	syslogd(8) DESCRIPTION 节记消息去向含其他机器
+V60.8.4.1	corpus_gap	13641	CL-RM-512296	official_doc	primary	D2	w2g8-b251	supplemented	syslogd(8) 手册页 -b 节记绑定地址与端口及 IPv6 方括号写法
+V60.8.4.1	corpus_gap	13644	CL-RM-512297	official_doc	primary	D2	w2g8-b251	supplemented	提交 3881628990 记 IPv6 support for syslogd、Reviewed by freebsd-current、Obtained from NetBSD
+V60.8.4.2	corpus_gap	13641	CL-RM-512298	official_doc	primary	D2	w2g8-b252	supplemented	FreeBSD syslogd(8) 手册页 OPTIONS 节 -a 项首段（ascii 本，保留制表符与换行）。
+V60.8.4.2	corpus_gap	13641	CL-RM-512299	official_doc	primary	D2	w2g8-b252	supplemented	FreeBSD syslogd(8) 手册页 OPTIONS 节 -s 项全段。
+V60.8.4.2	corpus_gap	13647	CL-RM-512300	official_doc	primary	D2	w2g8-b252	supplemented	FreeBSD syslog.conf(5) 手册页 DESCRIPTION 节 action 字段第二形。
+V60.8.4.2	corpus_gap	13641	CL-RM-512301	official_doc	primary	D2	w2g8-b252	supplemented	FreeBSD syslogd(8) 手册页 OPTIONS 节 -H 项全段。
+V60.8.4.3	corpus_gap	13641	CL-RM-512302	official_doc	primary	D2	w2g8-b252	supplemented	FreeBSD syslogd(8) 手册页 OPTIONS 节 -O 项全段。
+V60.8.4.3	corpus_gap	13641	CL-RM-512303	official_doc	primary	D2	w2g8-b252	supplemented	FreeBSD syslogd(8) 手册页 DESCRIPTION 节消息形态段。
+V60.8.4.3	corpus_gap	13641	CL-RM-512304	official_doc	primary	D2	w2g8-b252	supplemented	FreeBSD syslogd(8) 手册页 DESCRIPTION 节末两段（时间戳段）。
+V60.8.4.3	corpus_gap	13647	CL-RM-512305	official_doc	primary	D2	w2g8-b252	supplemented	FreeBSD syslog.conf(5) 手册页 BUGS 节第二段。
+V60.8.4.4	corpus_gap	13648	CL-RM-512306	official_doc	primary	D2	w2g8-b252	supplemented	FreeBSD newsyslog(8) 手册页 DESCRIPTION 节首段。
+V60.8.4.4	corpus_gap	13648	CL-RM-512307	official_doc	primary	D2	w2g8-b252	supplemented	FreeBSD newsyslog(8) 手册页 DESCRIPTION 节三因列表。
+V60.8.4.4	corpus_gap	13649	CL-RM-512308	official_doc	primary	D2	w2g8-b252	supplemented	FreeBSD newsyslog.conf(5) 手册页 count 栏说明。
+V60.8.4.4	corpus_gap	13641	CL-RM-512309	official_doc	primary	D2	w2g8-b252	supplemented	FreeBSD syslogd(8) 手册页 BUGS 节首段首句。
+V60.8.4.5	corpus_gap	13641	CL-RM-512310	official_doc	primary	D2	w2g8-b252	supplemented	FreeBSD syslogd(8) 手册页 BUGS 节首段第二句。
+V60.8.4.5	corpus_gap	13641	CL-RM-512311	official_doc	primary	D2	w2g8-b252	supplemented	FreeBSD syslogd(8) 手册页 DESCRIPTION 节文件安全段。
+V60.8.4.5	corpus_gap	13650	CL-RM-512312	official_doc	primary	D2	w2g8-b252	supplemented	FreeBSD syslog(3) 手册页 DESCRIPTION 节 facility 列表 LOG_AUTHPRIV 项。
+V60.8.4.5	corpus_gap	13647	CL-RM-512313	official_doc	primary	D2	w2g8-b252	supplemented	FreeBSD syslog.conf(5) 手册页 DESCRIPTION 节 action 字段第一形（路径）项。
+V60.8.5.1	corpus_gap	10955	CL-RM-512314	official_doc	primary	D2	w2g8-b252	supplemented	FreeBSD su(1) 手册页 NAME 行（复用 ref10955，html 页内嵌文本同形）。
+V60.8.5.1	corpus_gap	10955	CL-RM-512315	official_doc	primary	D2	w2g8-b252	supplemented	FreeBSD su(1) 手册页 DESCRIPTION 首段（复用 ref10955）。
+V60.8.5.1	corpus_gap	10955	CL-RM-512316	official_doc	primary	D2	w2g8-b252	supplemented	FreeBSD su(1) 手册页 DESCRIPTION 环境段（复用 ref10955）。
+V60.8.5.1	corpus_gap	10955	CL-RM-512317	official_doc	primary	D2	w2g8-b252	supplemented	FreeBSD su(1) 手册页 OPTIONS 节 -l 项全段（复用 ref10955）。
