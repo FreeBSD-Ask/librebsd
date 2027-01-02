@@ -153,7 +153,7 @@ fn apply_fix(root: &Path) -> Result<(usize, usize, Vec<String>)> {
     Ok((files, total, skipped))
 }
 
-/// T2：返回 (hits, exempt)。hits＝(relpath, crlf, lone_cr)。
+/// T2：返回 (hits, exempt)。hits＝(relpath, crlf, `lone_cr`)。
 fn run_eol(root: &Path) -> (EolHits, ExemptAgg) {
     let mut hits = Vec::new();
     let mut exempt: ExemptAgg = BTreeMap::new();
@@ -271,14 +271,13 @@ fn report(
     println!("{}", "-".repeat(72));
     let fails = usize::from(!hits.is_empty()) + usize::from(!eol_hits.is_empty());
     println!("  合计 2 项，FAIL {fails} 项");
-    if fails == 0 { 0 } else { 1 }
+    u8::from(fails != 0)
 }
 
 fn temp_dir(tag: &str) -> PathBuf {
     let nanos = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
-        .map(|d| d.as_nanos())
-        .unwrap_or(0);
+        .map_or(0, |d| d.as_nanos());
     std::env::temp_dir().join(format!("{tag}_{}_{}", std::process::id(), nanos))
 }
 

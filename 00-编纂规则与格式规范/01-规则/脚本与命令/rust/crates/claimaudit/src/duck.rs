@@ -1,4 +1,4 @@
-//! DuckDB CLI 子进程访问辅助（沿用 dbtool 模式：不嵌入 duckdb crate）。
+//! `DuckDB` CLI 子进程访问辅助（沿用 dbtool 模式：不嵌入 duckdb crate）。
 //!
 //! 执行面：DuckDB CLI 2.0.1（与项目运行面钉定一致）。查询以 `-json` 输出，
 //! 大表读取走 CSV/流式由调用方决定，避免整表载入内存。
@@ -11,9 +11,9 @@ use std::io::Write;
 use std::path::Path;
 use std::process::{Command, Stdio};
 
-/// DuckDB 可执行文件；可用环境变量 `DUCKDB_BIN` 覆盖（仅接受绝对路径）。
+/// `DuckDB` 可执行文件；可用环境变量 `DUCKDB_BIN` 覆盖（仅接受绝对路径）。
 /// 否则经 `exe_resolve` 在 PATH 绝对目录中解析，绝不返回裸名（CWE-426）。
-pub fn cli_exe() -> String {
+pub(crate) fn cli_exe() -> String {
     if let Ok(v) = std::env::var("DUCKDB_BIN")
         && Path::new(&v).is_absolute()
     {
@@ -34,7 +34,7 @@ fn readonly_args(cmd: &mut Command, db: &Path) {
 }
 
 /// 在指定库执行 SQL（不返回值），stdin 传入。
-pub fn run_sql_db(db: &Path, sql: &str) -> Result<()> {
+pub(crate) fn run_sql_db(db: &Path, sql: &str) -> Result<()> {
     let mut child = Command::new(cli_exe())
         .arg(db)
         .stdin(Stdio::piped())
@@ -60,7 +60,7 @@ pub fn run_sql_db(db: &Path, sql: &str) -> Result<()> {
 }
 
 /// 在内存库执行多语句脚本（stdin），不落盘（用于 ATTACH 只读源库的候选查询／快照构建）。
-pub fn run_sql_memory(sql: &str) -> Result<()> {
+pub(crate) fn run_sql_memory(sql: &str) -> Result<()> {
     let mut child = Command::new(cli_exe())
         .stdin(Stdio::piped())
         .stdout(Stdio::null())
@@ -85,7 +85,7 @@ pub fn run_sql_memory(sql: &str) -> Result<()> {
 }
 
 /// 查询并把结果按 JSON 行返回（每行一个对象）。调用方负责控制结果规模。
-pub fn query_rows(db: &Path, sql: &str) -> Result<Vec<Value>> {
+pub(crate) fn query_rows(db: &Path, sql: &str) -> Result<Vec<Value>> {
     let mut cmd = Command::new(cli_exe());
     readonly_args(&mut cmd, db);
     let child = cmd
@@ -108,7 +108,7 @@ pub fn query_rows(db: &Path, sql: &str) -> Result<Vec<Value>> {
 /// 执行多语句脚本（stdin），返回最后一条 SELECT 的 JSON 行。
 /// 用于需要 ATTACH／TEMP TABLE 的复杂查询；非 SELECT 语句不产生结果集。
 /// 既有库以 `-readonly` 打开，允许多进程并发读；临时表仍可创建。
-pub fn query_rows_script(db: &Path, sql: &str) -> Result<Vec<Value>> {
+pub(crate) fn query_rows_script(db: &Path, sql: &str) -> Result<Vec<Value>> {
     let mut cmd = Command::new(cli_exe());
     readonly_args(&mut cmd, db);
     let mut child = cmd
@@ -136,7 +136,7 @@ pub fn query_rows_script(db: &Path, sql: &str) -> Result<Vec<Value>> {
 }
 
 /// 在内存库执行多语句脚本，返回 JSON 行（不落盘、不取得任何库文件锁）。
-pub fn query_rows_memory_script(sql: &str) -> Result<Vec<Value>> {
+pub(crate) fn query_rows_memory_script(sql: &str) -> Result<Vec<Value>> {
     let mut child = Command::new(cli_exe())
         .arg("-json")
         .stdin(Stdio::piped())
@@ -172,11 +172,11 @@ fn parse_json_rows(stdout: &[u8]) -> Result<Vec<Value>> {
 }
 
 /// SQL 字符串字面量转义（单引号加倍），供拼接参数值使用。
-pub fn quote_literal(text: &str) -> String {
+pub(crate) fn quote_literal(text: &str) -> String {
     format!("'{}'", text.replace('\'', "''"))
 }
 
 /// SQL 标识符引用（双引号加倍）。
-pub fn quote_ident(name: &str) -> String {
+pub(crate) fn quote_ident(name: &str) -> String {
     format!("\"{}\"", name.replace('"', "\"\""))
 }

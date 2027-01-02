@@ -1,4 +1,4 @@
-//! `dbtool run-gate-matrix` —— 门禁批量执行器（工具类非门禁；替代 run_gate_matrix.py）。
+//! `dbtool run-gate-matrix` —— 门禁批量执行器（工具类非门禁；替代 `run_gate_matrix.py`）。
 //!
 //! 按分组增量跑全部判定程序，逐项记录退出码与输出尾迹到 `results.jsonl`（按 id 断点续跑）。
 //! 本轮移植复刻其“如何拼装并调用门禁 / 如何汇总判读”逻辑；子门禁仍调外部命令
@@ -173,14 +173,14 @@ fn build_gates(p: &Paths) -> Vec<Gate> {
         let args: Vec<&str> = args.split_whitespace().collect();
         let argv = match kind {
             "db" => std::iter::once(p.dbtool.display().to_string())
-                .chain(args.iter().map(|s| s.to_string()))
+                .chain(args.iter().map(ToString::to_string))
                 .collect(),
             "py" => {
                 let script = args
                     .first()
                     .unwrap_or_else(|| panic!("门禁表第 {n} 行缺少脚本名"));
                 let mut argv = vec![p.py.to_string(), p.here.join(script).display().to_string()];
-                argv.extend(args[1..].iter().map(|s| s.to_string()));
+                argv.extend(args[1..].iter().map(ToString::to_string));
                 argv
             }
             "bun" => {
@@ -258,7 +258,7 @@ fn run_gate(argv: &[String], cwd: &Path, timeout: u64) -> (i64, Vec<u8>) {
     loop {
         match child.try_wait() {
             Ok(Some(st)) => {
-                code = st.code().map(|c| c as i64).unwrap_or(STATUS_ENV);
+                code = st.code().map_or(STATUS_ENV, i64::from);
                 waited = true;
                 break;
             }
@@ -279,8 +279,7 @@ fn run_gate(argv: &[String], cwd: &Path, timeout: u64) -> (i64, Vec<u8>) {
 
     if timed_out {
         let msg = format!(
-            "TIMEOUT after {}s（执行窗不足，非门禁结论；须单跑复验）",
-            timeout
+            "TIMEOUT after {timeout}s（执行窗不足，非门禁结论；须单跑复验）"
         );
         return (STATUS_TIMEOUT, msg.into_bytes());
     }
@@ -344,7 +343,7 @@ fn cmd_selftest(gates: &[Gate]) -> u8 {
     let mut out = String::new();
     out.push_str(&format!("表项 {} 个；问题 {} 个\n", gates.len(), bad.len()));
     for b in &bad {
-        out.push_str(&format!("  FAIL {}\n", b));
+        out.push_str(&format!("  FAIL {b}\n"));
     }
     out.push_str(&format!(
         "自检：{}\n",
@@ -387,7 +386,7 @@ enum Parse {
     Err(String),
 }
 
-/// 长选项前缀匹配，等价 argparse allow_abbrev=True（唯一前缀才命中）。
+/// 长选项前缀匹配，等价 argparse `allow_abbrev=True（唯一前缀才命中`）。
 fn match_long(arg: &str) -> Option<&'static str> {
     let canon = ["--force", "--out", "--list", "--selftest", "--help"];
     let hits: Vec<&'static str> = canon
@@ -435,11 +434,11 @@ fn parse(args: &[String]) -> Parse {
                 },
                 _ if is_flaglike => unknown.push(a.to_string()),
                 _ => {
-                    if !group_set {
+                    if group_set {
+                        unknown.push(a.to_string());
+                    } else {
                         group = a.to_string();
                         group_set = true;
-                    } else {
-                        unknown.push(a.to_string());
                     }
                 }
             }
@@ -460,7 +459,7 @@ fn parse(args: &[String]) -> Parse {
 
 fn is_neg_int(s: &str) -> bool {
     let b = s.as_bytes();
-    b.len() > 1 && b[0] == b'-' && b[1..].iter().all(|c| c.is_ascii_digit())
+    b.len() > 1 && b[0] == b'-' && b[1..].iter().all(u8::is_ascii_digit)
 }
 
 fn valid_group(g: &str) -> bool {

@@ -300,7 +300,7 @@ fn strip_prefix(s: &str) -> String {
 fn extract_chapter_titles_early(html: &str) -> Vec<String> {
     let mut titles = Vec::new();
     for c in early_h3_re().captures_iter(html) {
-        let raw = c.get(1).map(|m| m.as_str()).unwrap_or("");
+        let raw = c.get(1).map_or("", |m| m.as_str());
         let t = raw.replace("&amp;", "&").trim().to_string();
         if UI_PANELS.iter().any(|p| t.contains(p)) {
             continue;
@@ -315,14 +315,14 @@ fn core_words(title: &str) -> Vec<String> {
     split_re()
         .split(&t)
         .filter(|s| s.chars().count() >= 2)
-        .map(|s| s.to_string())
+        .map(ToString::to_string)
         .collect()
 }
 
 fn extract_chapter_titles_outline(text: &str) -> Vec<String> {
     let mut titles = Vec::new();
     for c in outline_ch_re().captures_iter(text) {
-        let m = c.get(1).map(|x| x.as_str()).unwrap_or("").trim();
+        let m = c.get(1).map_or("", |x| x.as_str()).trim();
         if !m.is_empty() {
             titles.push(strip_prefix(m));
         }
@@ -379,7 +379,7 @@ fn selftest() -> Result<ExitCode> {
             println!("  [FAIL] {name}");
         }
     };
-    let early = r#"<h3>第 3 章 进程管理</h3><h3>跨卷关联图谱</h3><h3>第 4 章 A&amp;B</h3>"#;
+    let early = r"<h3>第 3 章 进程管理</h3><h3>跨卷关联图谱</h3><h3>第 4 章 A&amp;B</h3>";
     check(
         "早期 h3 提取＋UI 面板过滤＋去章前缀",
         extract_chapter_titles_early(early) == vec!["进程管理".to_string(), "A&B".to_string()],
@@ -465,8 +465,7 @@ pub fn run(root: &Path, argv: &[String]) -> Result<ExitCode> {
     println!(
         "  T3 现行内容源：{}",
         op.file_name()
-            .map(|s| s.to_string_lossy().into_owned())
-            .unwrap_or_default()
+            .map_or_default(|s| s.to_string_lossy().into_owned())
     );
     println!("{}", "-".repeat(72));
 

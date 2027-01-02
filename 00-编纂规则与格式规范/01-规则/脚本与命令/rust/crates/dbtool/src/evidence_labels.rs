@@ -38,7 +38,7 @@ pub fn run(root: &Path, verbose: bool) -> Result<u8> {
 
     let mut files: Vec<PathBuf> = walkdir::WalkDir::new(&outline)
         .into_iter()
-        .filter_map(|e| e.ok())
+        .filter_map(std::result::Result::ok)
         .filter(|e| e.file_type().is_file())
         .map(|e| e.path().to_path_buf())
         .filter(|p| p.extension().is_some_and(|x| x == "md"))
@@ -153,19 +153,18 @@ pub fn run(root: &Path, verbose: bool) -> Result<u8> {
     }
 
     println!();
-    if !bad.is_empty() {
-        println!("判定：FAIL（{} 处块头等级与库中真值不符）", bad.len());
-        Ok(1)
-    } else {
+    if bad.is_empty() {
         println!("判定：PASS（claim 引用块头等级与库中真值全部一致）");
         Ok(0)
+    } else {
+        println!("判定：FAIL（{} 处块头等级与库中真值不符）", bad.len());
+        Ok(1)
     }
 }
 
 fn basename(p: &Path) -> String {
     p.file_name()
-        .map(|s| s.to_string_lossy().to_string())
-        .unwrap_or_default()
+        .map_or_default(|s| s.to_string_lossy().to_string())
 }
 
 /// 解析 duckdb `-json` 的两列对象数组为 map。

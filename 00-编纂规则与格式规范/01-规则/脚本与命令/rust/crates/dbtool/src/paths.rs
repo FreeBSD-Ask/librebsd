@@ -27,14 +27,17 @@ pub fn find_root(explicit: Option<PathBuf>) -> Result<PathBuf> {
     bail!("找不到仓库根；请用 --root 或 LIBREBSD_ROOT 指定")
 }
 
+#[must_use]
 pub fn baseline_path(root: &Path) -> PathBuf {
     root.join("00-编纂规则与格式规范/01-规则/脚本与命令/duckdb-version-baseline.txt")
 }
 
+#[must_use]
 pub fn registry_path(root: &Path) -> PathBuf {
     root.join("00-编纂规则与格式规范/01-规则/脚本与命令/db_registry.tsv")
 }
 
+#[must_use]
 pub fn contracts_dir(root: &Path) -> PathBuf {
     root.join("00-编纂规则与格式规范/01-规则/脚本与命令/contracts")
 }

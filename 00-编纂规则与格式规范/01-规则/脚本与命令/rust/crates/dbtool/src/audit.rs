@@ -38,6 +38,7 @@ pub struct GateInput<'a> {
 }
 
 impl What {
+    #[must_use]
     pub fn gate(self, db: &str, inp: &GateInput<'_>) -> Vec<Finding> {
         let GateInput {
             tables,
@@ -108,11 +109,11 @@ fn is_audit_log(table: &str) -> bool {
 /// - `terminology_index.file_id='0'`：跨文件通用 BSD 术语（pkgsrc/pledge/WireGuard…）
 ///   有意不绑定单一源文件，'0' 即“非文件级”哨兵。
 /// - `chapter_metadata.file_id`（status='outline'）：大纲预登记占位行尚未落地到具体
-///   文件，file_id 被复用为批次标签（如 'outline-20261129'）；落地后 status 变更、
-///   file_id 必须回连真实文件，届时会重新纳入检查。
+///   `文件，file_id` 被复用为批次标签（如 'outline-20261129'）；落地后 status 变更、
+///   `file_id` 必须回连真实文件，届时会重新纳入检查。
 /// - `episodes.source_id='youtube_channel'`：播客源类别 slug 哨兵，非 sources.id 引用。
 /// - `source_info.episode_id`：**双键列**——当存在对应期数时回连 `episodes.id`（数字串），
-///   否则存 YouTube 视频 ID（11 字符）作为下载日志键。仅数字串列入 `episodes.id` 检查，
+///   否则存 `YouTube` 视频 ID（11 字符）作为下载日志键。仅数字串列入 `episodes.id` 检查，
 ///   非数字串（视频 ID）不属该外键域；数字串的真实断链仍会捕获。
 fn orphan_sentinel_exemption(table: &str, column: &str) -> Option<&'static str> {
     match (table, column) {
@@ -357,7 +358,7 @@ fn guard_has_claims(db: &Path) -> Result<bool> {
     );
     let text = run_sql_stdin(&sql, true)?;
     let v: Value = serde_json::from_str(text.trim()).unwrap_or(Value::Null);
-    Ok(v.as_array().map(|a| !a.is_empty()).unwrap_or(false))
+    Ok(v.as_array().is_some_and(|a| !a.is_empty()))
 }
 
 fn guard_claims_stats(db: &Path) -> Result<Value> {
@@ -480,8 +481,7 @@ fn guard_claims_verdict(stats: &Value, state: &Value) -> (String, Vec<String>) {
     {
         verdict = 2;
         reasons.push(format!(
-            "S2 fact_text distinct 骤降 {} < 快照 {} × 0.5",
-            fact_distinct, sd
+            "S2 fact_text distinct 骤降 {fact_distinct} < 快照 {sd} × 0.5"
         ));
     }
     if upd_pct > 0.5 {
@@ -496,7 +496,7 @@ fn guard_claims_verdict(stats: &Value, state: &Value) -> (String, Vec<String>) {
         && (rows as f64) < sr as f64 * 0.9
     {
         verdict = 2;
-        reasons.push(format!("S4 evidence 行数骤降 {} < 快照 {} × 0.9", rows, sr));
+        reasons.push(format!("S4 evidence 行数骤降 {rows} < 快照 {sr} × 0.9"));
     }
     if reasons.is_empty() {
         reasons.push("S1—S4 绝对判据与快照比值均通过".to_string());
@@ -513,7 +513,7 @@ fn guard_generic_verdict(name: &str, stats: &Value, state: &Value) -> (String, V
         if let Some(pt) = prev.get("tables").and_then(Value::as_object) {
             let missing: Vec<&str> = pt
                 .keys()
-                .filter(|t| !tables.map(|x| x.contains_key(*t)).unwrap_or(false))
+                .filter(|t| !tables.is_some_and(|x| x.contains_key(*t)))
                 .map(String::as_str)
                 .take(5)
                 .collect();
@@ -527,13 +527,13 @@ fn guard_generic_verdict(name: &str, stats: &Value, state: &Value) -> (String, V
             && (total as f64) < pr as f64 * 0.9
         {
             verdict = 2;
-            reasons.push(format!("G2 总行数骤降 {} < 快照 {} × 0.9", total, pr));
+            reasons.push(format!("G2 总行数骤降 {total} < 快照 {pr} × 0.9"));
         }
     }
     if reasons.is_empty() {
         reasons.push(format!(
             "表 {} 张、总行数 {}",
-            tables.map(|t| t.len()).unwrap_or(0),
+            tables.map_or(0, serde_json::Map::len),
             total
         ));
     }
@@ -610,10 +610,10 @@ fn run_guard(
     if write {
         let generic = guard_generic_stats(&db)?;
         let mut next = state.clone();
-        if !next.get("claims").map(Value::is_object).unwrap_or(false) {
+        if !next.get("claims").is_some_and(Value::is_object) {
             next["claims"] = serde_json::json!({});
         }
-        if !next.get("dbs").map(Value::is_object).unwrap_or(false) {
+        if !next.get("dbs").is_some_and(Value::is_object) {
             next["dbs"] = serde_json::json!({});
         }
         if let (Some(rows), Some(fd), Some(tf), Some(tu)) = (
@@ -722,7 +722,7 @@ fn run_guard_path(root: &Path, path_arg: &str, json: bool) -> Result<i32> {
             });
         }
     } else {
-        if !next.get("dbs").map(Value::is_object).unwrap_or(false) {
+        if !next.get("dbs").is_some_and(Value::is_object) {
             next["dbs"] = serde_json::json!({});
         }
         next["dbs"][label] = serde_json::json!({
@@ -778,8 +778,7 @@ fn run_guard_all(root: &Path, json: bool) -> Result<i32> {
                 stats
                     .get("tables")
                     .and_then(Value::as_object)
-                    .map(|m| m.len())
-                    .unwrap_or(0),
+                    .map_or(0, serde_json::Map::len),
                 stats.get("total_rows").and_then(Value::as_i64).unwrap_or(0)
             );
             if verdict == "FAIL" {
@@ -806,7 +805,7 @@ fn run_guard_all(root: &Path, json: bool) -> Result<i32> {
         println!("== 裁决: PASS（{} 库）==", rows.len());
     }
     let mut next = state.clone();
-    if !next.get("dbs").map(Value::is_object).unwrap_or(false) {
+    if !next.get("dbs").is_some_and(Value::is_object) {
         next["dbs"] = serde_json::json!({});
     }
     for row in &rows {
@@ -850,7 +849,7 @@ pub fn run(root: &Path, what: What, db_filter: Option<&str>, json: bool) -> Resu
     let counts = crate::contract::stem_counts(root);
     let dbs: Vec<std::path::PathBuf> = scan_dbs(root)
         .into_iter()
-        .filter(|db| db_filter.map(|only| db_name(db) == only).unwrap_or(true))
+        .filter(|db| db_filter.is_none_or(|only| db_name(db) == only))
         .collect();
     let per_db = crate::duck::parallel_map(
         dbs,
@@ -911,7 +910,7 @@ pub fn run(root: &Path, what: What, db_filter: Option<&str>, json: bool) -> Resu
         println!("[SUMMARY] {} 项", findings.len());
     }
     let failed = findings.iter().any(|f| f.level == Level::Fail);
-    Ok(if failed { 1 } else { 0 })
+    Ok(i32::from(failed))
 }
 
 #[cfg(test)]

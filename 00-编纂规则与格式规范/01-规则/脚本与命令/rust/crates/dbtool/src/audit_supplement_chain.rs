@@ -1,14 +1,14 @@
-//! `dbtool audit-supplement-chain` —— 第四十三件门禁：DOC_MINE 补证链（替代 audit_supplement_chain.py）。
+//! `dbtool audit-supplement-chain` —— `第四十三件门禁：DOC_MINE` 补证链（替代 `audit_supplement_chain.py`）。
 //!
-//! 判据正文见《DOC_MINE 补证块格式规则》§八 D1—D6：
-//!   D1  例外台账 status 合法性；supplemented 行按 resolution_kind 分轨；
-//!   D2  DOC_MINE 块形、抬头↔source_type、等级↔纪律串、CID 在库且 supported、等级一致；
-//!   D3  raw_source.banned_source=0、provenance_url/file_path 非空、source_id/namespace/local_pk 对齐；
-//!   D4  补证新增 ref 四键（sha256/isbn_doi/source_url/标题+第一作者+年份）唯一或已登记；
-//!   D5  含 DOC_MINE 的小节 ≤12 块且 ≤16,797 B；
+//! `判据正文见《DOC_MINE` 补证块格式规则》§八 D1—D6：
+//!   D1  例外台账 status 合法性；supplemented 行按 `resolution_kind` 分轨；
+//!   D2  `DOC_MINE` `块形、抬头↔source_type、等级↔纪律串、CID` 在库且 supported、等级一致；
+//!   D3  `raw_source.banned_source=0、provenance_url/file_path` `非空、source_id/namespace/local_pk` 对齐；
+//!   D4  补证新增 ref `四键（sha256/isbn_doi/source_url/标题+第一作者+年份）唯一或已登记`；
+//!   D5  含 `DOC_MINE` 的小节 ≤12 块且 ≤16,797 B；
 //!   D6  树内状态与例外台账双向一致。
 //!
-//! DB 访问走 DuckDB CLI（read-only），不 import duckdb。退出码：0 全绿；1 有 FAIL；2 依赖缺失/路径不可解析。
+//! DB 访问走 `DuckDB` CLI（read-only），不 import duckdb。退出码：0 全绿；1 有 FAIL；2 依赖缺失/路径不可解析。
 
 use anyhow::{Context, Result, bail};
 use regex::Regex;
@@ -109,7 +109,7 @@ pub fn run(root: &Path, argv: &[String]) -> Result<ExitCode> {
         }
         println!("Summary: {} FAIL, {} WARN", fails.len(), warns.len());
     }
-    Ok(ExitCode::from(if fails.is_empty() { 0 } else { 1 }))
+    Ok(ExitCode::from(u8::from(!fails.is_empty())))
 }
 
 fn parse(root: &Path, argv: &[String]) -> Result<Args> {
@@ -173,9 +173,7 @@ struct Finding {
 // ── 杂项 ──────────────────────────────────────────────────────────────────────
 
 fn rel(root: &Path, p: &Path) -> String {
-    p.strip_prefix(root)
-        .map(|x| x.to_string_lossy().replace('\\', "/"))
-        .unwrap_or_else(|_| p.to_string_lossy().to_string())
+    p.strip_prefix(root).map_or_else(|_| p.to_string_lossy().to_string(), |x| x.to_string_lossy().replace('\\', "/"))
 }
 
 /// 读 TSV（utf-8-sig，tab 分隔）为行字典；缺文件返回空。
@@ -286,7 +284,7 @@ fn surname(a: &str) -> String {
 
 // Python repr() 近似：字符串以单引号包裹（用于与 Python 消息逐字对齐）。
 fn rq(s: &str) -> String {
-    format!("'{}'", s)
+    format!("'{s}'")
 }
 
 // Python f-string 的默认呈现：None→"None"，Some(s)→s。
@@ -307,7 +305,7 @@ fn repr_opt(o: Option<&String>) -> String {
 
 // 取字符串值（近似 Python str()）：varchar 直取；bool 按 Python 大写 True/False；
 // 整数／小数转字符串（year 列为 SMALLINT，兼容 Python 崩前的语义）。
-fn vstr(v: &serde_json::Value) -> String {
+fn vstr(v: &Value) -> String {
     if let Some(s) = v.as_str() {
         return s.to_string();
     }
@@ -328,7 +326,7 @@ fn vstr(v: &serde_json::Value) -> String {
 }
 
 // Python `x not in (0, None)` 的真值判据：仅布尔真与数值非零计入。
-fn nonzero(v: &serde_json::Value) -> bool {
+fn nonzero(v: &Value) -> bool {
     if let Some(b) = v.as_bool() {
         return b;
     }
@@ -347,7 +345,7 @@ struct Block {
     file: String,
     line: usize,
     ref_id: String,
-    #[allow(dead_code)]
+    #[expect(dead_code)]
     block: String,
     head: Option<String>,
     lv: Option<String>,
@@ -458,10 +456,10 @@ fn walk_md_inner(dir: &Path, out: &mut Vec<PathBuf>) -> Result<()> {
 
 // ── DB 查询（DuckDB CLI，read-only） ──────────────────────────────────────────
 
-/// 每个 claim 的全部 joined raw_source 行（按 source_id 排序）。
+/// 每个 claim 的全部 joined `raw_source` 行（按 `source_id` 排序）。
 ///
 /// 2026-12-14 修正：原实现 `or_insert` 只保留首行，导致多源 claim（一个 claim 连多条
-/// evidence／多个 raw_source）恒被判「source_id 应为首行」「抬头 ≠ 表定」。现保留全部行，
+/// evidence／多个 `raw_source）恒被判「source_id` 应为首行」「抬头 ≠ 表定」。现保留全部行，
 /// 由调用方按「任一行匹配即通过」判定。首行仍用于 claim 级字段（status／level）。
 fn query_claims(
     db: &Path,
@@ -512,7 +510,7 @@ fn query_claims(
             m.insert(
                 "banned_nz".to_string(),
                 Some(
-                    if r.get("banned_source").map(nonzero).unwrap_or(false) {
+                    if r.get("banned_source").is_some_and(nonzero) {
                         "1"
                     } else {
                         "0"
@@ -629,7 +627,7 @@ fn ref_rows(db: &Path, ids: &[String]) -> HashMap<String, HashMap<String, String
             );
             m.insert(
                 "year".to_string(),
-                r.get("year").map(vstr).unwrap_or_default(),
+                r.get("year").map_or_default(vstr),
             );
             m.insert(
                 "file_path".to_string(),
@@ -702,7 +700,7 @@ fn scan_tree_state(root: &Path, outline: &Path, vol: Option<&str>) -> HashMap<St
             None => continue,
         };
         let vnum: u32 = caps[1].parse().unwrap_or(0);
-        let v = format!("V{:02}", vnum);
+        let v = format!("V{vnum:02}");
         if let Some(want) = vol
             && v != want
         {
@@ -761,7 +759,7 @@ fn format_sid(v: &str, chapter: &str, section: &str, subsection: &str) -> Option
     let ch: u32 = chapter.parse().ok()?;
     let sec_last = section.rsplit('.').next().unwrap_or("");
     let sub_last = subsection.rsplit('.').next().unwrap_or("");
-    Some(format!("{}.{}.{}.{}", v, ch, sec_last, sub_last))
+    Some(format!("{v}.{ch}.{sec_last}.{sub_last}"))
 }
 
 // ── 判据核心 ──────────────────────────────────────────────────────────────────
@@ -869,26 +867,25 @@ fn check(outline: &Path, claim_db: &Path, ref_db: &Path, vol: Option<&str>) -> V
                         None => add(
                             "D1",
                             "FAIL",
-                            format!("{}:{} doc_mine 但补证台账无记录", pname, sid),
+                            format!("{pname}:{sid} doc_mine 但补证台账无记录"),
                             &mut f,
                         ),
                         Some(s) => {
-                            if s.get("ref_id").map(|x| x.trim().is_empty()).unwrap_or(true) {
+                            if s.get("ref_id").is_none_or(|x| x.trim().is_empty()) {
                                 add(
                                     "D1",
                                     "FAIL",
-                                    format!("{}:{} 补证台账 ref_id 为空", pname, sid),
+                                    format!("{pname}:{sid} 补证台账 ref_id 为空"),
                                     &mut f,
                                 );
                             }
                             if s.get("claim_id")
-                                .map(|x| x.trim().is_empty())
-                                .unwrap_or(true)
+                                .is_none_or(|x| x.trim().is_empty())
                             {
                                 add(
                                     "D1",
                                     "FAIL",
-                                    format!("{}:{} 补证台账 claim_id 为空", pname, sid),
+                                    format!("{pname}:{sid} 补证台账 claim_id 为空"),
                                     &mut f,
                                 );
                             }
@@ -900,7 +897,7 @@ fn check(outline: &Path, claim_db: &Path, ref_db: &Path, vol: Option<&str>) -> V
                     add(
                         "D1",
                         "FAIL",
-                        format!("{}:{} {} 但 resolution_ref 为空", pname, sid, rk),
+                        format!("{pname}:{sid} {rk} 但 resolution_ref 为空"),
                         &mut f,
                     );
                 }
@@ -969,7 +966,7 @@ fn check(outline: &Path, claim_db: &Path, ref_db: &Path, vol: Option<&str>) -> V
             add(
                 "D2",
                 "FAIL",
-                format!("{} 补证块套用邮件抬头 {}", where_, head),
+                format!("{where_} 补证块套用邮件抬头 {head}"),
                 &mut f,
             );
             continue;
@@ -988,7 +985,7 @@ fn check(outline: &Path, claim_db: &Path, ref_db: &Path, vol: Option<&str>) -> V
             ),
             Some(c) => {
                 let rows: &[HashMap<String, Option<String>>] =
-                    rows_opt.map(|v| v.as_slice()).unwrap_or(&[]);
+                    rows_opt.map(Vec::as_slice).unwrap_or(&[]);
                 let status_opt = c.get("status").cloned().flatten();
                 if status_opt.is_none() {
                     add(
@@ -1047,7 +1044,7 @@ fn check(outline: &Path, claim_db: &Path, ref_db: &Path, vol: Option<&str>) -> V
                     add(
                         "D2",
                         "FAIL",
-                        format!("{} 抬头 {} ≠ 表定 {}", where_, head, want),
+                        format!("{where_} 抬头 {head} ≠ 表定 {want}"),
                         &mut f,
                     );
                 } else {
@@ -1070,7 +1067,7 @@ fn check(outline: &Path, claim_db: &Path, ref_db: &Path, vol: Option<&str>) -> V
                     None => add(
                         "D2",
                         "FAIL",
-                        format!("{} 第 4 行缺「等级：Lx」标注", where_),
+                        format!("{where_} 第 4 行缺「等级：Lx」标注"),
                         &mut f,
                     ),
                     Some(dm) => {
@@ -1098,8 +1095,7 @@ fn check(outline: &Path, claim_db: &Path, ref_db: &Path, vol: Option<&str>) -> V
                 let banned_nz = c
                     .get("banned_nz")
                     .and_then(|v| v.as_deref())
-                    .map(|s| s == "1")
-                    .unwrap_or(false);
+                    .is_some_and(|s| s == "1");
                 if banned_nz {
                     add(
                         "D3",
@@ -1187,7 +1183,7 @@ fn check(outline: &Path, claim_db: &Path, ref_db: &Path, vol: Option<&str>) -> V
             add(
                 "D3",
                 "FAIL",
-                format!("ref{} 不在 references 表", rid),
+                format!("ref{rid} 不在 references 表"),
                 &mut f,
             );
         }
@@ -1211,7 +1207,7 @@ fn check(outline: &Path, claim_db: &Path, ref_db: &Path, vol: Option<&str>) -> V
             blocks
                 .iter()
                 .map(|b| b.file.clone())
-                .collect::<std::collections::HashSet<_>>()
+                .collect::<HashSet<_>>()
                 .len()
         ),
     });
@@ -1227,8 +1223,7 @@ fn sorted_tsv(dir: &Path) -> Vec<PathBuf> {
                 p.extension().and_then(|s| s.to_str()) == Some("tsv")
                     && p.file_name()
                         .and_then(|s| s.to_str())
-                        .map(|n| n.starts_with('V'))
-                        .unwrap_or(false)
+                        .is_some_and(|n| n.starts_with('V'))
             })
             .collect(),
         Err(_) => return Vec::new(),
@@ -1282,7 +1277,7 @@ fn check_d4(
             "{}|{}|{}",
             norm_title(r.get("title").and_then(|v| v.as_str()).unwrap_or("")),
             surname(r.get("author").and_then(|v| v.as_str()).unwrap_or("")),
-            r.get("year").map(vstr).unwrap_or_default().trim()
+            r.get("year").map_or_default(vstr).trim()
         );
         if !h.is_empty() {
             by_hash.entry(h).or_default().push(rid.clone());
@@ -1310,12 +1305,12 @@ fn check_d4(
             .to_lowercase();
         let tri_key = format!(
             "{}|{}|{}",
-            norm_title(r.get("title").map(|s| s.as_str()).unwrap_or("")),
-            surname(r.get("author").map(|s| s.as_str()).unwrap_or("")),
-            r.get("year").map(|s| s.as_str()).unwrap_or("").trim()
+            norm_title(r.get("title").map_or("", String::as_str)),
+            surname(r.get("author").map_or("", String::as_str)),
+            r.get("year").map_or("", String::as_str).trim()
         );
-        let doi = doi_norm(r.get("doi").map(|s| s.as_str()).unwrap_or(""));
-        let url = norm_url(r.get("url").map(|s| s.as_str()).unwrap_or(""));
+        let doi = doi_norm(r.get("doi").map_or("", String::as_str));
+        let url = norm_url(r.get("url").map_or("", String::as_str));
         let checks: Vec<(&str, Vec<String>, bool)> = vec![
             (
                 "sha256",
@@ -1361,8 +1356,8 @@ fn check_d4(
                     .iter()
                     .filter(|o| !pairs.contains(&(rid.clone(), (*o).clone())))
                     .any(|o| {
-                        by_hash.get(&sha).map(|v| v.contains(o)).unwrap_or(false)
-                            || by_tri.get(&tri_key).map(|v| v.contains(o)).unwrap_or(false)
+                        by_hash.get(&sha).is_some_and(|v| v.contains(o))
+                            || by_tri.get(&tri_key).is_some_and(|v| v.contains(o))
                     });
                 if !any_strong {
                     add(
@@ -1407,7 +1402,7 @@ fn check_d5(outline: &Path, f: &mut Vec<Finding>) {
             continue;
         }
         let nr = row_re.find_iter(&text).count();
-        let size = fs::metadata(&p).map(|m| m.len() as usize).unwrap_or(0);
+        let size = fs::metadata(&p).map_or(0, |m| m.len() as usize);
         let path = rel(outline, &p);
         if nd + nr > MAX_BLOCKS {
             f.push(Finding {
@@ -1420,7 +1415,7 @@ fn check_d5(outline: &Path, f: &mut Vec<Finding>) {
             f.push(Finding {
                 code: "D5".into(),
                 level: "FAIL".into(),
-                msg: format!("{} 字节 {} > {}", path, size, MAX_BYTES),
+                msg: format!("{path} 字节 {size} > {MAX_BYTES}"),
             });
         }
     }
@@ -1453,7 +1448,7 @@ fn check_d6(
                 None => add(
                     "D6",
                     "FAIL",
-                    format!("{} skeleton 但缺证台账无对应行", sid),
+                    format!("{sid} skeleton 但缺证台账无对应行"),
                     f,
                 ),
                 Some(r) => {
@@ -1481,7 +1476,7 @@ fn check_d6(
                 add(
                     "D6",
                     "FAIL",
-                    format!("{} closed 缺 closed_at／closed_ref", sid),
+                    format!("{sid} closed 缺 closed_at／closed_ref"),
                     f,
                 );
             }
@@ -1490,15 +1485,15 @@ fn check_d6(
                     None => add(
                         "D6",
                         "FAIL",
-                        format!("{} closed/unresolvable 但台账未记 unresolvable", sid),
+                        format!("{sid} closed/unresolvable 但台账未记 unresolvable"),
                         f,
                     ),
                     Some(r) => {
-                        if r.get("status").map(|s| s.as_str()).unwrap_or("") != "unresolvable" {
+                        if r.get("status").map_or("", String::as_str) != "unresolvable" {
                             add(
                                 "D6",
                                 "FAIL",
-                                format!("{} closed/unresolvable 但台账未记 unresolvable", sid),
+                                format!("{sid} closed/unresolvable 但台账未记 unresolvable"),
                                 f,
                             );
                         }
@@ -1507,7 +1502,7 @@ fn check_d6(
             }
         } else if status == "filled"
             && let Some(r) = row
-            && r.get("status").map(|s| s.as_str()).unwrap_or("") != "supplemented"
+            && r.get("status").map_or("", String::as_str) != "supplemented"
         {
             add(
                 "D6",
@@ -1515,7 +1510,7 @@ fn check_d6(
                 format!(
                     "{} filled 但台账 status={}",
                     sid,
-                    rq(r.get("status").map(|s| s.as_str()).unwrap_or(""))
+                    rq(r.get("status").map_or("", String::as_str))
                 ),
                 f,
             );
@@ -1567,7 +1562,7 @@ fn check_d6(
                     add(
                         "D6",
                         "FAIL",
-                        format!("{} structure 缺 resolution_ref", sid),
+                        format!("{sid} structure 缺 resolution_ref"),
                         f,
                     );
                 }
@@ -1587,7 +1582,7 @@ fn check_d6(
                 None => add(
                     "D6",
                     "FAIL",
-                    format!("{} 台账 supplemented 但树内无该小节", sid),
+                    format!("{sid} 台账 supplemented 但树内无该小节"),
                     f,
                 ),
                 Some(st) => {
@@ -1604,7 +1599,7 @@ fn check_d6(
                             add(
                                 "D6",
                                 "FAIL",
-                                format!("{} {} 缺 resolution_ref", sid, kind),
+                                format!("{sid} {kind} 缺 resolution_ref"),
                                 f,
                             );
                         } else if !st.anchors.contains(&rref) {
@@ -1630,7 +1625,7 @@ fn check_d6(
                 None => add(
                     "D6",
                     "FAIL",
-                    format!("{} 台账 unresolvable 但树未 closed/unresolvable", sid),
+                    format!("{sid} 台账 unresolvable 但树未 closed/unresolvable"),
                     f,
                 ),
                 Some(st) => {
@@ -1638,7 +1633,7 @@ fn check_d6(
                         add(
                             "D6",
                             "FAIL",
-                            format!("{} 台账 unresolvable 但树未 closed/unresolvable", sid),
+                            format!("{sid} 台账 unresolvable 但树未 closed/unresolvable"),
                             f,
                         );
                     }
@@ -1652,8 +1647,7 @@ fn check_d6(
 
 fn block(cid: &str, lv: &str, head: &str, ref_id: &str) -> String {
     format!(
-        "<!-- DOC_MINE: ref{}#3 -->\n**{}**（证据等级：{}，来源：`historical_claims.duckdb.claim.{}`；2026-11-12 V37 补证批 b003）\n\n1993 年该文档记载了接口的初始形态，可与同期提交记录对照。引文出处：Test Doc. 1993.；等级：{}。\n\n",
-        ref_id, head, lv, cid, lv
+        "<!-- DOC_MINE: ref{ref_id}#3 -->\n**{head}**（证据等级：{lv}，来源：`historical_claims.duckdb.claim.{cid}`；2026-11-12 V37 补证批 b003）\n\n1993 年该文档记载了接口的初始形态，可与同期提交记录对照。引文出处：Test Doc. 1993.；等级：{lv}。\n\n"
     )
 }
 
@@ -2074,7 +2068,7 @@ fn selftest() -> Result<ExitCode> {
         }
         fs::write(
             base.join("映射/design/exceptions/V37.tsv"),
-            format!("{}{}", exc_hdr, exc_body),
+            format!("{exc_hdr}{exc_body}"),
         )
         .unwrap();
         let sup_hdr = "subsection_id\tkind\tref_id\tclaim_id\tsource_type\tterrier\tblock_type\tbatch\tstatus\tnote\n";
@@ -2085,7 +2079,7 @@ fn selftest() -> Result<ExitCode> {
         }
         fs::write(
             base.join("映射/design/supplement/V37.tsv"),
-            format!("{}{}", sup_hdr, sup_body),
+            format!("{sup_hdr}{sup_body}"),
         )
         .unwrap();
         let mut fm = format!(
@@ -2136,9 +2130,9 @@ fn selftest() -> Result<ExitCode> {
             ok += 1;
         }
     }
-    println!("自检：{}/{} 通过", ok, total);
+    println!("自检：{ok}/{total} 通过");
     let _ = fs::remove_dir_all(&tmp);
-    Ok(ExitCode::from(if ok == total { 0 } else { 1 }))
+    Ok(ExitCode::from(u8::from(ok != total)))
 }
 
 fn mk_claim_db(path: &Path, rows: &[(&str, &str, &str, &str, &str, i64, &str)]) {
@@ -2164,19 +2158,19 @@ fn mk_claim_db(path: &Path, rows: &[(&str, &str, &str, &str, &str, i64, &str)]) 
         let _ = run_sql_db(path, &ins);
         let ins = format!(
             "insert into evidence values ({},{})",
-            quote_literal(&format!("E-{}", cid)),
-            quote_literal(&format!("SRC-ref:{}", rid))
+            quote_literal(&format!("E-{cid}")),
+            quote_literal(&format!("SRC-ref:{rid}"))
         );
         let _ = run_sql_db(path, &ins);
         let ins = format!(
             "insert into claim_evidence values ({},{})",
             quote_literal(cid),
-            quote_literal(&format!("E-{}", cid))
+            quote_literal(&format!("E-{cid}"))
         );
         let _ = run_sql_db(path, &ins);
         let ins = format!(
             "insert into raw_source values ({},{},{},{},{},{});",
-            quote_literal(&format!("SRC-ref:{}", rid)),
+            quote_literal(&format!("SRC-ref:{rid}")),
             quote_literal("ref"),
             quote_literal(stype),
             quote_literal(url),

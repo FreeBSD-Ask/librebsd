@@ -13,6 +13,7 @@
 use std::path::{Path, PathBuf};
 
 /// 把裸命令名解析为绝对路径；含分隔符或已是绝对路径的输入原样返回。
+#[must_use]
 pub fn resolve(name: &str) -> PathBuf {
     let p = Path::new(name);
     if p.is_absolute() || p.components().count() > 1 {
@@ -33,8 +34,7 @@ pub fn resolve(name: &str) -> PathBuf {
                     std::process::id(),
                     std::time::SystemTime::now()
                         .duration_since(std::time::UNIX_EPOCH)
-                        .map(|d| d.as_nanos())
-                        .unwrap_or(0)
+                        .map_or(0, |d| d.as_nanos())
                 ))
                 .join(name)
         })

@@ -1,0 +1,12 @@
+# 随仓库走的 cargo 配置；链接器 / 镜像源等机器级设置仍由 ~/.cargo/config.toml 提供。
+[build]
+warnings = "deny"
+
+[http]
+ssl-version = { min = "tlsv1.3" }
+
+[registry]
+global-min-publish-age = "7 days"
+
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "control-flow-guard=yes"]

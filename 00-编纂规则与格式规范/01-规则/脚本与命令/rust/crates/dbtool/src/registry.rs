@@ -10,9 +10,10 @@ use crate::paths::registry_path;
 
 const SKIP: &[&str] = &["12-数据库备份", "script", "dvd6", "17-DDJ期刊史料", ".git"];
 
+#[must_use]
 pub fn scan_dbs(root: &Path) -> Vec<PathBuf> {
     let mut out = Vec::new();
-    for entry in WalkDir::new(root).into_iter().filter_map(|e| e.ok()) {
+    for entry in WalkDir::new(root).into_iter().filter_map(std::result::Result::ok) {
         if !entry.file_type().is_file() {
             continue;
         }
@@ -39,6 +40,7 @@ pub fn scan_dbs(root: &Path) -> Vec<PathBuf> {
     out
 }
 
+#[must_use]
 pub fn db_name(p: &Path) -> String {
     p.file_stem()
         .and_then(|s| s.to_str())
@@ -90,7 +92,7 @@ pub fn run(root: &Path, write: bool) -> Result<()> {
             let names: Vec<String> = cat.tables.iter().map(|t| t.name.clone()).collect();
             let rows = count_rows(&db, &names)?;
             let storage = storage_version(&db)?;
-            let bytes = fs::metadata(&db).map(|m| m.len()).unwrap_or(0);
+            let bytes = fs::metadata(&db).map_or(0, |m| m.len());
             let rel = db
                 .strip_prefix(root)
                 .unwrap_or(&db)

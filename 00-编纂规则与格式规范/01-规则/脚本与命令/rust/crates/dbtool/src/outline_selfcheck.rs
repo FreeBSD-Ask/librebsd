@@ -223,9 +223,7 @@ fn main_flow(root: &Path) -> i32 {
     let m = rx(r"(\d+) 卷 (\d+) 章 (\d+) 节").captures(&html);
     say!(
         "   index.html doc-metrics 串 = {}",
-        m.as_ref()
-            .map(|c| c[0].to_string())
-            .unwrap_or_else(|| "未找到".to_string())
+        m.as_ref().map_or_else(|| "未找到".to_string(), |c| c[0].to_string())
     );
     let mut six: Vec<(String, String, String)> = Vec::new();
     for c in rx(r"(\d+) 卷 (\d+) 章 (\d+) 节").captures_iter(&html) {
@@ -269,7 +267,7 @@ fn main_flow(root: &Path) -> i32 {
     let ov_repr = format!(
         "[{}]",
         ov.iter()
-            .map(|x| x.to_string())
+            .map(ToString::to_string)
             .collect::<Vec<_>>()
             .join(", ")
     );
@@ -360,18 +358,14 @@ fn main_flow(root: &Path) -> i32 {
         "BSD UNIX 技术专题史",
         "技术发展史的横向比较",
     ] {
-        let n = match find(sub) {
-            Some(n) => n,
-            None => {
-                say!("   ❌ 未找到「{sub}」");
-                continue;
-            }
+        let n = if let Some(n) = find(sub) { n } else {
+            say!("   ❌ 未找到「{sub}」");
+            continue;
         };
         let li = heads
             .iter()
             .find(|(_, x)| *x == n)
-            .map(|(i, _)| *i)
-            .unwrap_or(0);
+            .map_or(0, |(i, _)| *i);
         let e = heads
             .iter()
             .map(|(j, _)| *j)

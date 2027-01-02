@@ -3,7 +3,7 @@
 //!
 //! B1 工具总表.tsv 存在且表头 21 字段全等；B2 必填非空；B3 lifecycle 枚举；
 //! B4 path 在磁盘存在；B5 tracked 与 `git ls-files` 一致；B6 stable 三判据
-//! （tracked＋规则引用＋selftest；last_verified 空仅 WARN）；B7 id／path 唯一；
+//! （`tracked＋规则引用＋selftest；last_verified` 空仅 WARN）；B7 id／path 唯一；
 //! B8 固定目录顶层 `.py/.mjs/.js/.sql` 无未入表孤儿；B9 one-shot 清单 tracked=true
 //! 即 FAIL，stale／unknown 只统计；B10 `工具总表.md` 的 stable 计数与 TSV 复算一致；
 //! B11 两 TSV 直角引号 0 处。
@@ -132,7 +132,7 @@ type TsvRows = Vec<HashMap<String, String>>;
 fn load_tsv(path: &Path) -> Result<(Vec<String>, TsvRows)> {
     let text = fs::read_to_string(path).with_context(|| format!("读取失败：{}", path.display()))?;
     let mut lines = text.split('\n').filter(|l| !l.is_empty());
-    let header: Vec<String> = lines.next().map(parse_tsv_line).unwrap_or_default();
+    let header: Vec<String> = lines.next().map_or_default(parse_tsv_line);
     let mut rows = Vec::new();
     for line in lines {
         if line.trim().is_empty() {
@@ -156,12 +156,9 @@ struct CheckOut {
 
 fn check(root: &Path, tracked: Option<&HashSet<String>>) -> Result<CheckOut> {
     let owned;
-    let tracked = match tracked {
-        Some(t) => t,
-        None => {
-            owned = git_tracked(root);
-            &owned
-        }
+    let tracked = if let Some(t) = tracked { t } else {
+        owned = git_tracked(root);
+        &owned
     };
     let out_dir = root.join(OUT_REL);
     let tsv = out_dir.join("工具总表.tsv");
@@ -186,7 +183,7 @@ fn check(root: &Path, tracked: Option<&HashSet<String>>) -> Result<CheckOut> {
         });
     }
     let (header, rows) = load_tsv(&tsv)?;
-    if header.iter().map(|s| s.as_str()).collect::<Vec<_>>() != HEADER {
+    if header.iter().map(String::as_str).collect::<Vec<_>>() != HEADER {
         errors.push(format!(
             "B1 表头漂移：{} ≠ {}",
             py_list(&header),
@@ -275,14 +272,13 @@ fn check(root: &Path, tracked: Option<&HashSet<String>>) -> Result<CheckOut> {
     if fixed.exists() {
         if let Ok(rd) = fs::read_dir(&fixed) {
             for e in rd.flatten() {
-                if !e.file_type().map(|t| t.is_file()).unwrap_or(false) {
+                if !e.file_type().is_ok_and(|t| t.is_file()) {
                     continue;
                 }
                 let name = e.file_name().to_string_lossy().into_owned();
                 let ext = name
                     .rsplit_once('.')
-                    .map(|(_, x)| format!(".{}", x.to_lowercase()))
-                    .unwrap_or_default();
+                    .map_or_default(|(_, x)| format!(".{}", x.to_lowercase()));
                 if !matches!(ext.as_str(), ".py" | ".mjs" | ".js" | ".sql") {
                     continue;
                 }
@@ -306,13 +302,11 @@ fn check(root: &Path, tracked: Option<&HashSet<String>>) -> Result<CheckOut> {
         if fixed.exists() { orphans.len() } else { 0 },
     );
 
-    if !one.exists() {
-        errors.push("B9 缺失 one-shot清单.tsv".into());
-    } else {
+    if one.exists() {
         let (_h, orows) = load_tsv(&one)?;
         let bad: Vec<String> = orows
             .iter()
-            .filter(|r| r.get("tracked").map(|v| v.as_str()) == Some("true"))
+            .filter(|r| r.get("tracked").map(String::as_str) == Some("true"))
             .map(|r| r.get("path").cloned().unwrap_or_default())
             .collect();
         if !bad.is_empty() {
@@ -325,11 +319,11 @@ fn check(root: &Path, tracked: Option<&HashSet<String>>) -> Result<CheckOut> {
         stats.insert("oneshot".into(), orows.len());
         let stale = orows
             .iter()
-            .filter(|r| r.get("ttl").map(|v| v.as_str()) == Some("stale"))
+            .filter(|r| r.get("ttl").map(String::as_str) == Some("stale"))
             .count();
         let unknown = orows
             .iter()
-            .filter(|r| r.get("ttl").map(|v| v.as_str()) == Some("unknown"))
+            .filter(|r| r.get("ttl").map(String::as_str) == Some("unknown"))
             .count();
         stats.insert("stale".into(), stale);
         stats.insert("unknown".into(), unknown);
@@ -338,22 +332,21 @@ fn check(root: &Path, tracked: Option<&HashSet<String>>) -> Result<CheckOut> {
                 "B9 清理候选 {stale} 件（TTL 超期，不自动删除，执行见 S11 机制）"
             ));
         }
+    } else {
+        errors.push("B9 缺失 one-shot清单.tsv".into());
     }
 
-    if !md.exists() {
-        errors.push("B10 缺失 工具总表.md".into());
-    } else {
+    if md.exists() {
         let text =
             fs::read_to_string(&md).with_context(|| format!("读取失败：{}", md.display()))?;
         let n_stable = rows
             .iter()
-            .filter(|r| r.get("lifecycle").map(|v| v.as_str()) == Some("stable"))
+            .filter(|r| r.get("lifecycle").map(String::as_str) == Some("stable"))
             .count();
         if let Some(c) = stable_re().captures(&text) {
             let n: usize = c
                 .get(1)
-                .map(|m| m.as_str())
-                .unwrap_or("0")
+                .map_or("0", |m| m.as_str())
                 .parse()
                 .unwrap_or(0);
             if n != n_stable {
@@ -362,6 +355,8 @@ fn check(root: &Path, tracked: Option<&HashSet<String>>) -> Result<CheckOut> {
         } else {
             errors.push("B10 dashboard 缺 stable 计数".into());
         }
+    } else {
+        errors.push("B10 缺失 工具总表.md".into());
     }
 
     let corner = ['\u{300C}', '\u{300D}', '\u{300E}', '\u{300F}'];
@@ -378,7 +373,7 @@ fn check(root: &Path, tracked: Option<&HashSet<String>>) -> Result<CheckOut> {
     stats.insert(
         "stable".into(),
         rows.iter()
-            .filter(|r| r.get("lifecycle").map(|v| v.as_str()) == Some("stable"))
+            .filter(|r| r.get("lifecycle").map(String::as_str) == Some("stable"))
             .count(),
     );
     Ok(CheckOut {
@@ -419,8 +414,7 @@ fn run(root: &Path, tracked: Option<&HashSet<String>>, quiet: bool) -> Result<u8
 fn temp_dir(tag: &str) -> PathBuf {
     let nanos = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
-        .map(|d| d.as_nanos())
-        .unwrap_or(0);
+        .map_or(0, |d| d.as_nanos());
     std::env::temp_dir().join(format!("{tag}_{}_{}", std::process::id(), nanos))
 }
 
@@ -452,7 +446,7 @@ fn write_fixture(root: &Path, rows: &[HashMap<String, String>]) -> Result<()> {
     )?;
     let n_stable = rows
         .iter()
-        .filter(|r| r.get("lifecycle").map(|v| v.as_str()) == Some("stable"))
+        .filter(|r| r.get("lifecycle").map(String::as_str) == Some("stable"))
         .count();
     fs::write(
         out.join("工具总表.md"),

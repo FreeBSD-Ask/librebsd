@@ -1,10 +1,10 @@
-//! provenance_history 审计表完整性门禁（原 `audit_provenance_dupes.py`，2026-12-02 Rust 化）。
+//! `provenance_history` 审计表完整性门禁（原 `audit_provenance_dupes.py`，2026-12-02 Rust 化）。
 //!
 //! 判据（只读；对象 `historical_claims.provenance_history`）：
-//!   D1 FAIL  真重复：同 source_id/event_type/at/detail 多行（唯一真缺陷形态）
+//!   D1 FAIL  真重复：同 `source_id/event_type/at/detail` 多行（唯一真缺陷形态）
 //!   D2a INFO 裁定日前空 id（存量债务，显式登记、不回填）
 //!   D2b FAIL 裁定日起空 id（违反统一约定）
-//!   D3 WARN  source_id 空值（无法回溯）
+//!   D3 WARN  `source_id` 空值（无法回溯）
 //!   D4 INFO  三元组重复但 detail 分歧（同批不同 claim 的正当形态）
 //!   D5 WARN/FAIL id 序列冲突（裁定前 WARN／裁定日起 FAIL）
 //!
@@ -42,7 +42,7 @@ fn q1(db: &Path, sql: &str) -> Result<i64> {
     })
 }
 
-/// 一行结果：按列名取值（duckdb -json 输出对象；serde_json 的 Map 按字母序存键，
+/// 一行结果：按列名取值（duckdb -json `输出对象；serde_json` 的 Map 按字母序存键，
 /// 不能用位置索引，否则列序错乱）。
 struct Row {
     map: std::collections::BTreeMap<String, Value>,
@@ -88,7 +88,7 @@ fn schema_missing(db: &Path) -> Result<Vec<String>> {
     Ok(COLS
         .iter()
         .filter(|c| !have.iter().any(|h| h == *c))
-        .map(|c| c.to_string())
+        .map(ToString::to_string)
         .collect())
 }
 
@@ -390,8 +390,7 @@ fn selftest_run() -> Result<u8> {
         std::process::id(),
         std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
-            .map(|d| d.as_nanos())
-            .unwrap_or(0)
+            .map_or(0, |d| d.as_nanos())
     ));
     std::fs::create_dir_all(&dir)?;
     let db = dir.join("t.duckdb");

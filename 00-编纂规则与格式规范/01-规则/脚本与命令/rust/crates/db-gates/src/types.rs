@@ -30,6 +30,7 @@ fn bool_re() -> &'static Regex {
     })
 }
 
+#[must_use]
 pub fn audit_types(db: &str, cols: &[ColumnMeta]) -> Vec<Finding> {
     let mut out = Vec::new();
     for c in cols {

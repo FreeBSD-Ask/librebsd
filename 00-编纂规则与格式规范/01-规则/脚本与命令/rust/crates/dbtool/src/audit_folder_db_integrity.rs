@@ -1,9 +1,9 @@
-//! 文件夹级数据库完整性复核（替代 SQLite 时代的 audit_folder_db_integrity.py）。
+//! 文件夹级数据库完整性复核（替代 SQLite 时代的 `audit_folder_db_integrity.py`）。
 //!
 //! 对七个功能库的 `files` 表与磁盘做三维度审计：
-//! ① dangling_db_records 数据库登记但磁盘不存在；② unindexed_disk_files 磁盘存在但未登记；
-//! ③ sha256_mismatch 重新计算磁盘 SHA-256 与 `files.sha256` 比对。
-//! 2026-12-08 起以 DuckDB 工作副本（`*.duckdb`）为对象，经 `duckdb` CLI 只读查询
+//! ① `dangling_db_records` 数据库登记但磁盘不存在；② `unindexed_disk_files` 磁盘存在但未登记；
+//! ③ `sha256_mismatch` 重新计算磁盘 SHA-256 与 `files.sha256` 比对。
+//! 2026-12-08 起以 `DuckDB` 工作副本（`*.duckdb`）为对象，经 `duckdb` CLI 只读查询
 //! （原脚本连 SQLite `.db`，七库迁移后对象已不存在且判据恒空转）。
 //! 报告写 `script/_folder_db_logs/integrity_audit_report.md`（UTF-8 无 BOM、LF）。
 
@@ -97,7 +97,7 @@ fn bjt() -> FixedOffset {
     FixedOffset::east_opt(8 * 3600).expect("BJT")
 }
 
-/// SystemTime → 北京时间。
+/// `SystemTime` → 北京时间。
 fn sys_to_bjt(t: std::time::SystemTime) -> chrono::DateTime<FixedOffset> {
     chrono::DateTime::<chrono::Utc>::from(t).with_timezone(&bjt())
 }
@@ -109,7 +109,7 @@ fn compute_sha256(p: &Path) -> std::io::Result<String> {
     Ok(h.finalize().iter().map(|x| format!("{x:02x}")).collect())
 }
 
-/// 只读查询 DuckDB 工作副本（JSON 行）。
+/// 只读查询 `DuckDB` 工作副本（JSON 行）。
 fn query_rows(db: &Path, sql: &str) -> Result<Vec<Value>> {
     let out = Command::new(crate::duck::cli_exe())
         .arg("-readonly")
@@ -162,7 +162,7 @@ fn get_db_built_at(root: &Path, db_name: &str) -> Option<String> {
             return entry
                 .get("timestamp")
                 .and_then(|v| v.as_str())
-                .map(|s| s.to_string());
+                .map(ToString::to_string);
         }
     }
     None
@@ -245,7 +245,7 @@ fn audit_one_db(root: &Path, cfg: &DbCfg) -> Results {
     };
     let mut db_paths: std::collections::HashSet<String> = std::collections::HashSet::new();
     for r in &rows {
-        let file_id = r.get("id").map(|v| v.to_string()).unwrap_or_default();
+        let file_id = r.get("id").map_or_default(ToString::to_string);
         let file_path = r
             .get("file_path")
             .and_then(|v| v.as_str())
@@ -256,7 +256,7 @@ fn audit_one_db(root: &Path, cfg: &DbCfg) -> Results {
             .and_then(|v| v.as_str())
             .unwrap_or("")
             .to_string();
-        let status = r.get("status").map(|v| v.to_string()).unwrap_or_default();
+        let status = r.get("status").map_or_default(ToString::to_string);
         let dup = r.get("duplicate_of_id").cloned().unwrap_or(Value::Null);
         let mtime = r
             .get("mtime")
@@ -302,9 +302,7 @@ fn audit_one_db(root: &Path, cfg: &DbCfg) -> Results {
         };
         if disk_sha != sha {
             let mtime_iso = fs::metadata(&abs)
-                .and_then(|m| m.modified())
-                .map(|t| sys_to_bjt(t).format("%Y-%m-%dT%H:%M:%S").to_string())
-                .unwrap_or_else(|_| "unknown".to_string());
+                .and_then(|m| m.modified()).map_or_else(|_| "unknown".to_string(), |t| sys_to_bjt(t).format("%Y-%m-%dT%H:%M:%S").to_string());
             let reason = infer_mismatch_reason(&abs, &mtime);
             res.mismatch.push(format!(
                 "- file_id: {file_id}, file_path: `{file_path}`, db_sha256: `{sha}`, disk_sha256: `{disk_sha}`, mtime: {mtime_iso}, 推断原因: {reason}"
@@ -319,7 +317,7 @@ fn audit_one_db(root: &Path, cfg: &DbCfg) -> Results {
             Ok(rd) => rd,
             Err(_) => continue,
         };
-        let mut entries: Vec<PathBuf> = rd.filter_map(|e| e.ok()).map(|e| e.path()).collect();
+        let mut entries: Vec<PathBuf> = rd.filter_map(std::result::Result::ok).map(|e| e.path()).collect();
         entries.sort();
         for p in entries {
             let ft = match fs::symlink_metadata(&p) {
@@ -357,16 +355,13 @@ fn audit_one_db(root: &Path, cfg: &DbCfg) -> Results {
             }
             let folder_rel = p
                 .strip_prefix(&folder_path)
-                .ok()
-                .map(|x| x.to_string_lossy().replace('\\', "/"))
-                .unwrap_or_else(|| rel_posix.clone());
+                .ok().map_or_else(|| rel_posix.clone(), |x| x.to_string_lossy().replace('\\', "/"));
             let (size, mtime_iso, mtime_dt) = match fs::metadata(&p) {
                 Ok(md) => {
                     let mt = md.modified().ok().map(|t| sys_to_bjt(t).naive_local());
                     (
                         md.len() as i64,
-                        mt.map(|x| x.format("%Y-%m-%dT%H:%M:%S").to_string())
-                            .unwrap_or_else(|| "unknown".to_string()),
+                        mt.map_or_else(|| "unknown".to_string(), |x| x.format("%Y-%m-%dT%H:%M:%S").to_string()),
                         mt,
                     )
                 }

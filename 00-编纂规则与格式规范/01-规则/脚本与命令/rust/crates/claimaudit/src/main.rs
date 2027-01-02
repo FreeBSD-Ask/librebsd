@@ -33,15 +33,15 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Commands {
-    /// 抽目标集（T102）：解析大纲四级，产出 target_set 行
+    /// 抽目标集（T102）：解析大纲四级，产出 `target_set` 行
     Targets {
         /// 输出 CSV 路径（--apply 时写盘）
         #[arg(long = "out")]
         out: Option<PathBuf>,
     },
-    /// 落位判定（T301：六维五态精判）→ 写本组输出库 slot_assignment_{gN|w2gN}
+    /// 落位判定（T301：六维五态精判）→ 写本组输出库 `slot_assignment`_{gN|w2gN}
     Judge {
-        /// 卷域组号（缺省旧 domain_group 2—11；--wave2 时为 Wave 2 的 1—10）
+        /// 卷域组号（缺省旧 `domain_group` 2—11；--wave2 时为 Wave 2 的 1—10）
         #[arg(long, default_value_t = 2)]
         group: u32,
         /// Wave 2 模式：按 `卷域划分-wave2-10组.tsv` 的 `group_no=008-{N}` 取卷，缺省输出库/表后缀用 w2g
@@ -56,19 +56,19 @@ enum Commands {
         /// 本组输出库；缺省 04-现代研究文献/historical_claims_audit_g{N}.duckdb
         #[arg(long = "out-db")]
         out_db: Option<PathBuf>,
-        /// 目标库（读 target_set）；缺省独立库
+        /// 目标库（读 `target_set）；缺省独立库`
         #[arg(long = "audit-db")]
         audit_db: Option<PathBuf>,
-        /// claim 库；缺省 historical_claims.duckdb
+        /// claim 库；缺省 `historical_claims.duckdb`
         #[arg(long = "claim-db")]
         claim_db: Option<PathBuf>,
         /// 抽样打印条数（逐条六维与五态，供口径复核）
         #[arg(long, default_value_t = 0)]
         sample: usize,
-        /// 组表后缀（缺省同 group；任务组号与 domain_group 号不同时显式指定）
+        /// 组表后缀（缺省同 group；任务组号与 `domain_group` 号不同时显式指定）
         #[arg(long = "table-suffix")]
         table_suffix: Option<String>,
-        /// 候选快照库路径；缺省自动探测 script/_claimaudit_snapshots/<表后缀>.duckdb
+        /// 候选快照库路径；缺省自动探测 script/_`claimaudit_snapshots`/<表后缀>.duckdb
         #[arg(long)]
         snapshot: Option<PathBuf>,
         /// 禁用候选快照，强制实时归卷 SQL
@@ -77,19 +77,19 @@ enum Commands {
     },
     /// 构建候选快照（T301 加速）：一次归卷落快照，后续 judge 批次免重复 LIKE 全库扫描
     Snapshot {
-        /// 卷域组号（缺省旧 domain_group 2—11；--wave2 时为 Wave 2 的 1—10）
+        /// 卷域组号（缺省旧 `domain_group` 2—11；--wave2 时为 Wave 2 的 1—10）
         #[arg(long, default_value_t = 2)]
         group: u32,
         /// Wave 2 模式：按 `卷域划分-wave2-10组.tsv` 的 `group_no=008-{N}` 取卷
         #[arg(long = "wave2")]
         wave2: bool,
-        /// 快照输出路径；缺省 script/_claimaudit_snapshots/<表后缀>.duckdb
+        /// 快照输出路径；缺省 script/_`claimaudit_snapshots`/<表后缀>.duckdb
         #[arg(long = "out")]
         out: Option<PathBuf>,
-        /// 目标库（读 slot_assignment 与 target_set）；缺省独立库
+        /// 目标库（读 `slot_assignment` 与 `target_set）；缺省独立库`
         #[arg(long = "audit-db")]
         audit_db: Option<PathBuf>,
-        /// claim 库；缺省 historical_claims.duckdb
+        /// claim 库；缺省 `historical_claims.duckdb`
         #[arg(long = "claim-db")]
         claim_db: Option<PathBuf>,
         /// 组表后缀（缺省 w2g{N} 或 group）
@@ -107,10 +107,10 @@ enum Commands {
         /// 本组输出库；缺省 04-现代研究文献/historical_claims_audit_w2g{N}.duckdb
         #[arg(long = "out-db")]
         out_db: Option<PathBuf>,
-        /// 目标库（读 target_set 子节索引）；缺省 04-现代研究文献/historical_claims_audit.duckdb
+        /// 目标库（读 `target_set` 子节索引）；缺省 04-现代研究文献/historical_claims_audit.duckdb
         #[arg(long = "audit-db")]
         audit_db: Option<PathBuf>,
-        /// claim 库；缺省 historical_claims.duckdb
+        /// claim 库；缺省 `historical_claims.duckdb`
         #[arg(long = "claim-db")]
         claim_db: Option<PathBuf>,
         /// 候选快照库路径；缺省自动探测
@@ -125,14 +125,14 @@ enum Commands {
         /// reroute 台账 TSV 输出路径（--apply 时写盘）
         #[arg(long)]
         ledger: Option<PathBuf>,
-        /// 将 NO_MATCH（确无可容纳者）写入 quarantine 表（FR-004）
+        /// 将 `NO_MATCH（确无可容纳者）写入` quarantine 表（FR-004）
         #[arg(long)]
         quarantine: bool,
         /// 二轮：一并处置 NC/NE 中 T=4 仅由跨卷共用泛词支撑者（V71 兜底泄漏）
         #[arg(long = "include-shared-nc")]
         include_shared_nc: bool,
     },
-    /// 原始库哈希对账（T303）→ 写 source_reconciliation_{gN|w2gN}
+    /// 原始库哈希对账（T303）→ 写 `source_reconciliation`_{gN|w2gN}
     Reconcile {
         /// 卷域组号（缺省旧 2—11；--wave2 时为 Wave 2 的 1—10）
         #[arg(long, default_value_t = 2)]
@@ -148,10 +148,10 @@ enum Commands {
         /// 目标库；缺省独立库
         #[arg(long = "audit-db")]
         audit_db: Option<PathBuf>,
-        /// claim 库；缺省 historical_claims.duckdb
+        /// claim 库；缺省 `historical_claims.duckdb`
         #[arg(long = "claim-db")]
         claim_db: Option<PathBuf>,
-        /// 组表后缀（缺省同 group；任务组号与 domain_group 号不同时显式指定）
+        /// 组表后缀（缺省同 group；任务组号与 `domain_group` 号不同时显式指定）
         #[arg(long = "table-suffix")]
         table_suffix: Option<String>,
     },
@@ -160,13 +160,13 @@ enum Commands {
         #[arg(long)]
         batch: Option<String>,
     },
-    /// 旧 24 卷→75 卷映射与 outline_path 归一（T304/T126）
+    /// 旧 24 卷→75 卷映射与 `outline_path` 归一（T304/T126）
     Normalize,
     /// 六维评分汇总与五态阈值判定（T108/T104）
     Rubric,
     /// 台账与报表
     Report,
-    /// 身份层与可追溯链接校验（FR-022 audit_target_identity）
+    /// 身份层与可追溯链接校验（FR-022 `audit_target_identity`）
     Verify {
         /// 目标库路径；缺省 04-现代研究文献/historical_claims_audit.duckdb
         #[arg(long)]
@@ -179,7 +179,7 @@ enum Commands {
         /// 负载指标：subsec（T115a，按小节数）或 claim（T115b，读独立库 claim 数）
         #[arg(long, default_value = "subsec")]
         metric: String,
-        /// 目标库（metric=claim 时读 slot_assignment）；缺省独立库
+        /// 目标库（metric=claim 时读 `slot_assignment）；缺省独立库`
         #[arg(long)]
         db: Option<PathBuf>,
         /// 输出 TSV 路径（--apply 时写盘）
@@ -218,15 +218,15 @@ fn run(cli: Cli) -> Result<()> {
             snapshot,
             no_snapshot,
         } => {
-            let audit = audit_db.map(|p| p.to_path_buf()).unwrap_or_else(|| {
+            let audit = audit_db.unwrap_or_else(|| {
                 root.join("04-现代研究文献")
                     .join("historical_claims_audit.duckdb")
             });
-            let claim = claim_db.map(|p| p.to_path_buf()).unwrap_or_else(|| {
+            let claim = claim_db.unwrap_or_else(|| {
                 root.join("04-现代研究文献")
                     .join("historical_claims.duckdb")
             });
-            let out = out_db.map(|p| p.to_path_buf()).unwrap_or_else(|| {
+            let out = out_db.unwrap_or_else(|| {
                 root.join("04-现代研究文献").join(if wave2 {
                     format!("historical_claims_audit_w2g{group}.duckdb")
                 } else {
@@ -270,11 +270,11 @@ fn run(cli: Cli) -> Result<()> {
             claim_db,
             table_suffix,
         } => {
-            let audit = audit_db.map(|p| p.to_path_buf()).unwrap_or_else(|| {
+            let audit = audit_db.unwrap_or_else(|| {
                 root.join("04-现代研究文献")
                     .join("historical_claims_audit.duckdb")
             });
-            let claim = claim_db.map(|p| p.to_path_buf()).unwrap_or_else(|| {
+            let claim = claim_db.unwrap_or_else(|| {
                 root.join("04-现代研究文献")
                     .join("historical_claims.duckdb")
             });
@@ -286,7 +286,6 @@ fn run(cli: Cli) -> Result<()> {
                 }
             });
             let out = out
-                .map(|p| p.to_path_buf())
                 .unwrap_or_else(|| judge::default_snapshot_path(&root, &suffix));
             let cfg = judge::SnapshotCfg {
                 root: root.clone(),
@@ -312,15 +311,15 @@ fn run(cli: Cli) -> Result<()> {
             quarantine,
             include_shared_nc,
         } => {
-            let audit = audit_db.map(|p| p.to_path_buf()).unwrap_or_else(|| {
+            let audit = audit_db.unwrap_or_else(|| {
                 root.join("04-现代研究文献")
                     .join("historical_claims_audit.duckdb")
             });
-            let claim = claim_db.map(|p| p.to_path_buf()).unwrap_or_else(|| {
+            let claim = claim_db.unwrap_or_else(|| {
                 root.join("04-现代研究文献")
                     .join("historical_claims.duckdb")
             });
-            let out = out_db.map(|p| p.to_path_buf()).unwrap_or_else(|| {
+            let out = out_db.unwrap_or_else(|| {
                 root.join("04-现代研究文献").join(if wave2 {
                     format!("historical_claims_audit_w2g{group}.duckdb")
                 } else {
@@ -365,15 +364,15 @@ fn run(cli: Cli) -> Result<()> {
             claim_db,
             table_suffix,
         } => {
-            let audit = audit_db.map(|p| p.to_path_buf()).unwrap_or_else(|| {
+            let audit = audit_db.unwrap_or_else(|| {
                 root.join("04-现代研究文献")
                     .join("historical_claims_audit.duckdb")
             });
-            let claim = claim_db.map(|p| p.to_path_buf()).unwrap_or_else(|| {
+            let claim = claim_db.unwrap_or_else(|| {
                 root.join("04-现代研究文献")
                     .join("historical_claims.duckdb")
             });
-            let out = out_db.map(|p| p.to_path_buf()).unwrap_or_else(|| {
+            let out = out_db.unwrap_or_else(|| {
                 root.join("04-现代研究文献").join(if wave2 {
                     format!("historical_claims_audit_w2g{group}.duckdb")
                 } else {
@@ -503,11 +502,11 @@ fn cmd_targets(root: &Path, out: Option<&Path>, apply: bool) -> Result<()> {
         return Ok(());
     }
 
-    let dest = out.map(|p| p.to_path_buf()).unwrap_or_else(|| {
+    let dest = out.map_or_else(|| {
         root.join("05-卷册大纲")
             .join("映射")
             .join("target_set_v0.csv")
-    });
+    }, Path::to_path_buf);
     let mut csv = String::from(
         "target_uid,target_id,level,parent_uid,title,path,topic_tag,status,target_set_ver,extracted_at\n",
     );
@@ -525,7 +524,7 @@ fn cmd_targets(root: &Path, out: Option<&Path>, apply: bool) -> Result<()> {
     Ok(())
 }
 
-/// T103 主题标签：按卷域主题分类（LINUX_ANCHOR：18／33／34／35／63；COMPARE：52／53／65；余为 BSD）。
+/// T103 `主题标签：按卷域主题分类（LINUX_ANCHOR：18／33／34／35／63；COMPARE：52／53／65；余为` BSD）。
 fn topic_tag(vol: u32) -> &'static str {
     match vol {
         18 | 33 | 34 | 35 | 63 => "LINUX_ANCHOR",
@@ -546,11 +545,11 @@ fn csv_field(s: &str) -> String {
 /// T113 身份层校验（FR-022 `audit_target_identity`）：uid 唯一／行集一一对应／
 /// 路径无冲突／别名与可追溯链接无悬空。只读，不写库。
 fn cmd_verify(root: &Path, db: Option<&Path>) -> Result<()> {
-    let db_path = db.map(|p| p.to_path_buf()).unwrap_or_else(|| {
+    let db_path = db.map_or_else(|| {
         root.join("04-现代研究文献")
             .join("historical_claims_audit.duckdb")
-    });
-    let sql = r#"
+    }, Path::to_path_buf);
+    let sql = r"
 SELECT
  (SELECT count(*) FROM target_set) AS ts_n,
  (SELECT count(*) FROM target_identity) AS ti_n,
@@ -562,10 +561,10 @@ SELECT
  (SELECT count(*) FROM target_alias a WHERE a.old_path IN (SELECT path FROM target_set)) AS alias_path_conflict,
  (SELECT count(*) FROM fill_link f WHERE f.target_uid NOT IN (SELECT target_uid FROM target_identity)) AS fill_dangling,
  (SELECT count(*) FROM (SELECT target_uid, block_no FROM fill_link GROUP BY target_uid, block_no HAVING count(*) > 1)) AS fill_dup_block
-"#;
+";
     let rows = duck::query_rows(&db_path, sql)?;
     let r = rows.first().context("verify 查询无结果")?;
-    let g = |k: &str| r.get(k).and_then(|v| v.as_u64()).unwrap_or(0);
+    let g = |k: &str| r.get(k).and_then(serde_json::Value::as_u64).unwrap_or(0);
 
     let ts_n = g("ts_n");
     let ti_n = g("ti_n");
@@ -634,10 +633,10 @@ fn cmd_partition(
     // 从独立库 slot_assignment 取各卷 v0 归卷 claim 数（输出记录；LPT 负载按 metric 选）
     let mut vol_claim = std::collections::BTreeMap::<u32, u64>::new();
     let undecided: u64 = {
-        let db_path = db.map(|p| p.to_path_buf()).unwrap_or_else(|| {
+        let db_path = db.map_or_else(|| {
             root.join("04-现代研究文献")
                 .join("historical_claims_audit.duckdb")
-        });
+        }, Path::to_path_buf);
         let rows = duck::query_rows(
             &db_path,
             "SELECT target_uid, count(*) AS c FROM slot_assignment \
@@ -645,7 +644,7 @@ fn cmd_partition(
         )?;
         for r in &rows {
             let uid = r.get("target_uid").and_then(|v| v.as_str()).unwrap_or("");
-            let c = r.get("c").and_then(|v| v.as_u64()).unwrap_or(0);
+            let c = r.get("c").and_then(serde_json::Value::as_u64).unwrap_or(0);
             if let Some(num) = uid.strip_prefix("V-")
                 && let Ok(vol) = num.parse::<u32>()
             {
@@ -658,7 +657,7 @@ fn cmd_partition(
         )?;
         u.first()
             .and_then(|r| r.get("c"))
-            .and_then(|v| v.as_u64())
+            .and_then(serde_json::Value::as_u64)
             .unwrap_or(0)
     };
 
@@ -703,9 +702,7 @@ fn cmd_partition(
         return Ok(());
     }
 
-    let dest = out
-        .map(|p| p.to_path_buf())
-        .unwrap_or_else(|| root.join("05-卷册大纲").join("映射").join("卷域划分.tsv"));
+    let dest = out.map_or_else(|| root.join("05-卷册大纲").join("映射").join("卷域划分.tsv"), Path::to_path_buf);
     let mut csv = String::from("vol_no,vol_title,subsec_count,claim_count,domain_group\n");
     for (v, title) in &vol_title {
         let s = vol_sub.get(v).copied().unwrap_or(0);

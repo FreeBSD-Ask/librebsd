@@ -1,4 +1,4 @@
-//! `dbtool export-catalog` —— 目录页数据层派生器（替代 export_catalog_data.py）。
+//! `dbtool export-catalog` —— 目录页数据层派生器（替代 `export_catalog_data.py`）。
 //!
 //! `05-卷册大纲/目录/data/catalog.json` 两段为派生投影，本器为唯一写者：
 //!   - persons：真值＝`10-交叉索引/cross_indexes.duckdb.person_bio_research` 全表；
@@ -7,7 +7,7 @@
 //!   - revs／$schema：透传。
 //!
 //! 输出与 Python 版逐字节同构：顶层键序 $schema／version／persons／refs／revs，
-//! 1 空格缩进，非 ASCII 原样（ensure_ascii=False）。`--check` 只比对 persons／refs
+//! 1 空格缩进，非 ASCII `原样（ensure_ascii=False`）。`--check` 只比对 persons／refs
 //! 两段（语义相等，0 差异 exit 0）。
 
 use anyhow::Result;
@@ -67,8 +67,7 @@ pub fn run(root: &Path, check: bool) -> Result<ExitCode> {
                 "persons 段漂移：盘上 {} vs 派生 {}",
                 old.get("persons")
                     .and_then(|v| v.as_array())
-                    .map(|a| a.len())
-                    .unwrap_or(0),
+                    .map_or(0, Vec::len),
                 persons.len()
             );
         }
@@ -77,8 +76,7 @@ pub fn run(root: &Path, check: bool) -> Result<ExitCode> {
                 "refs 段漂移：盘上 {} vs 派生 {}（跑 dbtool export-catalog 重派生）",
                 old.get("refs")
                     .and_then(|v| v.as_object())
-                    .map(|m| m.len())
-                    .unwrap_or(0),
+                    .map_or(0, Map::len),
                 refs.len()
             );
         }

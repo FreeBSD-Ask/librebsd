@@ -1,4 +1,4 @@
-//! TUHS Wiki 史料库 V1–V12 完整性与保真验证（替代 verify_tuhs_wiki.py）。
+//! TUHS Wiki 史料库 V1–V12 完整性与保真验证（替代 `verify_tuhs_wiki.py`）。
 //!
 //! 对 `03-原始史料库/16-TUHS-Wiki史料/tuhs_wiki.duckdb` 与同目录语料执行 V1–V12 判据，
 //! 逐项打印 PASS／FAIL／INFO，结果写 `verification`（同轮同判据先清后写）。
@@ -178,13 +178,12 @@ fn namespace_of(page_id: &str, namespaces: &[String]) -> String {
     let mut best: Option<&str> = None;
     for ns in namespaces {
         if (page_id == ns || page_id.starts_with(&format!("{ns}:")))
-            && best.map(|b| ns.len() > b.len()).unwrap_or(true)
+            && best.is_none_or(|b| ns.len() > b.len())
         {
             best = Some(ns);
         }
     }
-    best.map(|b| b.to_string())
-        .unwrap_or_else(|| NAMESPACE_SENTINEL.to_string())
+    best.map_or_else(|| NAMESPACE_SENTINEL.to_string(), ToString::to_string)
 }
 
 /// Python `%r` 风格列表：['a', 'b']。
@@ -255,7 +254,7 @@ fn parse_target(url: &str) -> std::result::Result<Target, SsrfBlocked> {
             Some(end) => {
                 let host = &hostport[1..end];
                 let after = &hostport[end + 1..];
-                let port = after.strip_prefix(':').map(|p| p.to_string());
+                let port = after.strip_prefix(':').map(ToString::to_string);
                 (host.to_string(), port)
             }
             None => return Err(SsrfBlocked("malformed_url:Invalid IPv6 URL".into())),
@@ -314,7 +313,7 @@ fn is_global_v4(a: Ipv4Addr) -> bool {
         || o[0] >= 240)
 }
 
-/// IPv6 是否全局地址（对齐 ipaddress 的 _private_networks 口径）。
+/// IPv6 是否全局地址（对齐 ipaddress 的 _`private_networks` 口径）。
 fn is_global_v6(a: Ipv6Addr) -> bool {
     let seg = a.segments();
     let in_prefix = |net: [u16; 8], prefix: u32| -> bool {
@@ -361,7 +360,7 @@ fn embedded_ipv4(a: Ipv6Addr) -> Option<Ipv4Addr> {
         return Some(Ipv4Addr::from((val & 0xFFFF_FFFF) as u32));
     }
     if seg[0] == 0x2002 {
-        let v4 = ((seg[1] as u32) << 16) | seg[2] as u32;
+        let v4 = (u32::from(seg[1]) << 16) | u32::from(seg[2]);
         return Some(Ipv4Addr::from(v4));
     }
     None
@@ -399,7 +398,7 @@ fn resolve_global(
     std::thread::spawn(move || {
         let res = (host_owned.as_str(), port)
             .to_socket_addrs()
-            .map(|it| it.collect::<Vec<SocketAddr>>())
+            .map(Iterator::collect::<Vec<SocketAddr>>)
             .map_err(|e| e.to_string());
         let _ = tx.send(res);
     });
@@ -480,12 +479,9 @@ fn http_unescape(s: &str) -> String {
                 .map(|c| c.to_string()),
             _ => None,
         };
-        match rep {
-            Some(r) => out.push_str(&r),
-            None => {
-                out.push('&');
-                out.push_str(&ent);
-            }
+        if let Some(r) = rep { out.push_str(&r) } else {
+            out.push('&');
+            out.push_str(&ent);
         }
     }
     out
@@ -514,22 +510,20 @@ fn urljoin(base: &str, loc: &str) -> String {
     if loc.starts_with("http://") || loc.starts_with("https://") {
         return loc.to_string();
     }
-    let scheme = base.split_once("://").map(|x| x.0).unwrap_or("https");
+    let scheme = base.split_once("://").map_or("https", |x| x.0);
     if let Some(rest) = loc.strip_prefix("//") {
         return format!("{scheme}://{rest}");
     }
-    let after_scheme = base.split_once("://").map(|x| x.1).unwrap_or("");
+    let after_scheme = base.split_once("://").map_or("", |x| x.1);
     let authority = after_scheme.split('/').next().unwrap_or("");
     if loc.starts_with('/') {
         return format!("{scheme}://{authority}{loc}");
     }
     let path = base
         .split_once("://")
-        .map(|x| x.1)
-        .unwrap_or("")
+        .map_or("", |x| x.1)
         .split_once('/')
-        .map(|x| x.1)
-        .unwrap_or("");
+        .map_or("", |x| x.1);
     let dir = match path.rfind('/') {
         Some(i) => &path[..=i],
         None => "",
@@ -585,11 +579,11 @@ fn http_get_checked(
             let body = std::env::temp_dir().join(format!(".tuhs_body_{stamp}"));
             // O_EXCL 原子占位：curl 只会写入我们刚创建的普通文件，不跟随预置符号链接。
             let prep = (|| -> std::io::Result<()> {
-                std::fs::OpenOptions::new()
+                fs::OpenOptions::new()
                     .write(true)
                     .create_new(true)
                     .open(&hdr)?;
-                std::fs::OpenOptions::new()
+                fs::OpenOptions::new()
                     .write(true)
                     .create_new(true)
                     .open(&body)?;
@@ -656,14 +650,11 @@ fn http_get_checked(
                 }
             }
         }
-        match next_url {
-            Some(n) => current = n,
-            None => {
-                if let Some(e) = last_error {
-                    return Err(e);
-                }
-                return Err("no_address_succeeded".into());
+        if let Some(n) = next_url { current = n } else {
+            if let Some(e) = last_error {
+                return Err(e);
             }
+            return Err("no_address_succeeded".into());
         }
     }
     Err("too_many_redirects".into())
@@ -816,8 +807,7 @@ impl Db {
             .first()
             .and_then(|r| r.as_object())
             .and_then(|m| m.values().next())
-            .map(|v| v_i64(Some(v)) as usize)
-            .unwrap_or(0))
+            .map_or(0, |v| v_i64(Some(v)) as usize))
     }
 }
 
@@ -971,8 +961,7 @@ fn inline_link_count(text: &str) -> usize {
             && target
                 .split('>')
                 .next()
-                .map(|h| h.chars().all(|c| c.is_alphabetic()))
-                .unwrap_or(false)
+                .is_some_and(|h| h.chars().all(char::is_alphabetic))
         {
             return " ".to_string();
         }
@@ -1032,7 +1021,7 @@ fn consume_wikitext_table(lines: &[String], mut index: usize) -> (usize, usize, 
     (rows, links, index)
 }
 
-/// Wikitext 标题行 `== 题 ==`（对应 HEADING_RE，手工复刻 `\1` 回引）。
+/// Wikitext 标题行 `== 题 ==`（对应 `HEADING_RE，手工复刻` `\1` 回引）。
 fn wikitext_heading(line: &str) -> Option<String> {
     let t = line.trim();
     let lead = t.chars().take_while(|c| *c == '=').count();
@@ -1057,7 +1046,7 @@ fn wikitext_structure(text: &str) -> BTreeMap<&'static str, usize> {
     .into_iter()
     .collect();
     let text = normalize_newlines(text);
-    let lines: Vec<String> = text.split('\n').map(|s| s.to_string()).collect();
+    let lines: Vec<String> = text.split('\n').map(ToString::to_string).collect();
     let mut index = 0usize;
     while index < lines.len() {
         let line = &lines[index];
@@ -1268,7 +1257,7 @@ impl HtmlStructure {
     }
 }
 
-/// 事件式 HTML 记号化（对应 HTMLParser 的 start／end／data 事件；rawtext 元素按整段吞）。
+/// 事件式 HTML 记号化（对应 `HTMLParser` 的 start／end／data 事件；rawtext 元素按整段吞）。
 fn html_structure(source: &str) -> BTreeMap<&'static str, usize> {
     let mut st = HtmlStructure::new();
     let s = source;
@@ -1299,7 +1288,7 @@ fn html_structure(source: &str) -> BTreeMap<&'static str, usize> {
             continue;
         }
         let closing = b.get(i + 1) == Some(&'/');
-        let mut j = i + 1 + if closing { 1 } else { 0 };
+        let mut j = i + 1 + usize::from(closing);
         let name_start = j;
         while j < b.len() && (b[j].is_ascii_alphanumeric() || b[j] == '-') {
             j += 1;
@@ -1341,22 +1330,19 @@ fn html_structure(source: &str) -> BTreeMap<&'static str, usize> {
         if rawtext.contains(&name.as_str()) && !self_closing {
             // 吞到配对结束标签
             let close = format!("</{name}");
-            match s[i..].to_lowercase().find(&close) {
-                Some(off) => {
-                    let inner = &s[i..i + off];
-                    st.data(inner);
-                    i = i + off + close.len();
-                    // 跳过 >
-                    while i < b.len() && b[i] != '>' {
-                        i += 1;
-                    }
-                    st.end_tag(&name);
+            if let Some(off) = s[i..].to_lowercase().find(&close) {
+                let inner = &s[i..i + off];
+                st.data(inner);
+                i = i + off + close.len();
+                // 跳过 >
+                while i < b.len() && b[i] != '>' {
                     i += 1;
                 }
-                None => {
-                    st.data(&s[i..]);
-                    i = b.len();
-                }
+                st.end_tag(&name);
+                i += 1;
+            } else {
+                st.data(&s[i..]);
+                i = b.len();
             }
         }
     }
@@ -1456,7 +1442,7 @@ impl Mt {
     }
 
     fn randbelow(&mut self, n: usize) -> usize {
-        let k = usize::BITS - n.max(1).leading_zeros();
+        let k = n.max(1).bit_width();
         loop {
             let r = self.getrandbits(k) as usize;
             if r < n {
@@ -1484,7 +1470,7 @@ impl Mt {
             }
         } else {
             let mut selected: HashSet<usize> = HashSet::new();
-            for slot in result.iter_mut() {
+            for slot in &mut result {
                 let mut j = self.randbelow(n);
                 while selected.contains(&j) {
                     j = self.randbelow(n);
@@ -1502,7 +1488,7 @@ impl Mt {
 fn derive_page_set(
     net: &mut NetClient,
 ) -> std::result::Result<(BTreeSet<String>, BTreeMap<String, usize>), String> {
-    let mut queue: Vec<String> = NAMESPACES.iter().map(|s| s.to_string()).collect();
+    let mut queue: Vec<String> = NAMESPACES.iter().map(ToString::to_string).collect();
     let mut seen: Vec<String> = Vec::new();
     let mut pages: BTreeSet<String> = BTreeSet::new();
     let mut index_counts: BTreeMap<String, usize> = BTreeMap::new();
@@ -1532,7 +1518,7 @@ fn derive_page_set(
                 errors.push(format!(
                     "{}{}: {}",
                     ns,
-                    offset.map(|o| format!("@{o}")).unwrap_or_default(),
+                    offset.map_or_default(|o| format!("@{o}")),
                     error.unwrap_or_default()
                 ));
                 break;
@@ -1631,18 +1617,15 @@ fn check_v1(ctx: &mut VerifyContext) -> Check {
     let row = &runs[0];
     let run_id = val_str(row.get("run_id").unwrap_or(&Value::Null));
     let scope_json = val_str(row.get("scope_json").unwrap_or(&Value::Null));
-    let scope: Value = match serde_json::from_str(if scope_json.is_empty() {
+    let scope: Value = if let Ok(v) = serde_json::from_str(if scope_json.is_empty() {
         "{}"
     } else {
         &scope_json
-    }) {
-        Ok(v) => v,
-        Err(_) => {
-            r.fail(&format!(
-                "crawl_runs.scope_json 不是合法 JSON（run={run_id}）"
-            ));
-            return r;
-        }
+    }) { v } else {
+        r.fail(&format!(
+            "crawl_runs.scope_json 不是合法 JSON（run={run_id}）"
+        ));
+        return r;
     };
     let wiki_rows = ctx
         .db
@@ -1664,7 +1647,7 @@ fn check_v1(ctx: &mut VerifyContext) -> Check {
         r.fail("pages 中 source_kind='wiki' 页面 0 条");
         return r;
     }
-    if baseline.as_ref().map(|b| v_i64(Some(b))).unwrap_or(-1) != keys.len() as i64 {
+    if baseline.as_ref().map_or(-1, |b| v_i64(Some(b))) != keys.len() as i64 {
         r.fail(&format!(
             "基线页数 {} ≠ pages wiki 页数 {}",
             py_disp(baseline.as_ref()),
@@ -1685,7 +1668,7 @@ fn check_v1(ctx: &mut VerifyContext) -> Check {
     }
     let namespaces: Vec<String> = match scope.get("namespaces") {
         Some(Value::Array(a)) if !a.is_empty() => a.iter().map(val_str).collect(),
-        _ => NAMESPACES.iter().map(|s| s.to_string()).collect(),
+        _ => NAMESPACES.iter().map(ToString::to_string).collect(),
     };
     let mut expected_counts: BTreeMap<String, i64> = BTreeMap::new();
     if let Some(Value::Object(m)) = scope.get("namespace_counts") {
@@ -1715,7 +1698,7 @@ fn check_v1(ctx: &mut VerifyContext) -> Check {
             r.fail(&format!("命名空间计数不符：{ns} 库内={got} 基线={want}"));
         }
     }
-    if baseline.as_ref().map(|b| v_i64(Some(b))).unwrap_or(-1) != BASELINE_EXPECTED {
+    if baseline.as_ref().map_or(-1, |b| v_i64(Some(b))) != BASELINE_EXPECTED {
         r.info(&format!(
             "基线 {} 与规格实测口径 {} 不同（仅披露）",
             py_disp(baseline.as_ref()),
@@ -1754,7 +1737,7 @@ fn check_v1(ctx: &mut VerifyContext) -> Check {
                     short_list(&extra, 20)
                 ));
             }
-            if derived.len() as i64 != baseline.as_ref().map(|b| v_i64(Some(b))).unwrap_or(-1) {
+            if derived.len() as i64 != baseline.as_ref().map_or(-1, |b| v_i64(Some(b))) {
                 r.fail(&format!(
                     "派生页数 {} ≠ 基线 {}（清单漂移，须重跑抓取并更新基线）",
                     derived.len(),
@@ -1797,7 +1780,7 @@ fn check_v2(ctx: &mut VerifyContext) -> Check {
                 let path = ctx.root.join(rel);
                 if !path.is_file() {
                     r.fail(&format!("{key}: {label} 文件缺失（{rel}）"));
-                } else if fs::metadata(&path).map(|m| m.len()).unwrap_or(0) == 0 {
+                } else if fs::metadata(&path).map_or(0, |m| m.len()) == 0 {
                     r.fail(&format!("{key}: {label} 文件为空（{rel}）"));
                 }
             }
@@ -1871,7 +1854,7 @@ fn check_v3(ctx: &mut VerifyContext) -> Check {
     let mut residue: Vec<String> = Vec::new();
     let fence = rx(r"(?ms)^[ \t]*```[^\n]*\n.*?^[ \t]*```[ \t]*$");
     let html_res = rx(
-        r#"(?i)</?(?:html|script|div|p|body|style|table|tr|td|th|a|span|meta|link|frame|frameset)\b[^>\n]{0,300}>"#,
+        r"(?i)</?(?:html|script|div|p|body|style|table|tr|td|th|a|span|meta|link|frame|frameset)\b[^>\n]{0,300}>",
     );
     for row in ctx
         .db
@@ -2054,8 +2037,7 @@ fn check_v5(ctx: &mut VerifyContext) -> Check {
                 .map(|row| {
                     row.as_object()
                         .and_then(|m| m.values().next())
-                        .map(|v| py_disp(Some(v)))
-                        .unwrap_or_default()
+                        .map_or_default(|v| py_disp(Some(v)))
                 })
                 .collect();
             r.fail(&format!(
@@ -2255,8 +2237,7 @@ fn check_v7(ctx: &mut VerifyContext, repo: &Path) -> Check {
             )
             .unwrap_or_default(),
         )
-        .map(|c| c[1].to_string())
-        .unwrap_or_default();
+        .map_or_default(|c| c[1].to_string());
     r.expected = format!(
         "duckdb {baseline}；存储 {STORAGE_REQUIRED}+；基表 11、视图 1；主键与唯一约束齐备；无 BLOB"
     );
@@ -2329,7 +2310,7 @@ fn check_v7(ctx: &mut VerifyContext, repo: &Path) -> Check {
         ));
     }
     let ts: BTreeSet<String> = tables.iter().cloned().collect();
-    let es: BTreeSet<String> = EXPECTED_TABLES.iter().map(|s| s.to_string()).collect();
+    let es: BTreeSet<String> = EXPECTED_TABLES.iter().map(ToString::to_string).collect();
     if ts != es {
         r.fail(&format!(
             "基表名单不符：缺 {}；多 {}",
@@ -2340,7 +2321,7 @@ fn check_v7(ctx: &mut VerifyContext, repo: &Path) -> Check {
     if views
         != EXPECTED_VIEWS
             .iter()
-            .map(|s| s.to_string())
+            .map(ToString::to_string)
             .collect::<Vec<_>>()
     {
         r.fail(&format!("视图名单不符：{}", py_list(&views)));
@@ -2364,12 +2345,11 @@ fn check_v7(ctx: &mut VerifyContext, repo: &Path) -> Check {
         for (ctype, columns) in wanted {
             let key = (
                 ctype.to_string(),
-                columns.iter().map(|s| s.to_string()).collect::<Vec<_>>(),
+                columns.iter().map(ToString::to_string).collect::<Vec<_>>(),
             );
             if !actual_constraints
                 .get(table)
-                .map(|s| s.contains(&key))
-                .unwrap_or(false)
+                .is_some_and(|s| s.contains(&key))
             {
                 missing_constraints.push(format!("{table}.{ctype}{}", py_tuple(&key.1)));
             }
@@ -2411,12 +2391,11 @@ fn check_v7(ctx: &mut VerifyContext, repo: &Path) -> Check {
 
 fn parquet_count(dir: &Path) -> usize {
     fs::read_dir(dir)
-        .map(|rd| {
-            rd.filter_map(|e| e.ok())
+        .map_or(0, |rd| {
+            rd.filter_map(std::result::Result::ok)
                 .filter(|e| e.path().extension().and_then(|s| s.to_str()) == Some("parquet"))
                 .count()
         })
-        .unwrap_or(0)
 }
 
 fn duck_export(db: &Db, dir: &Path) -> Result<(), String> {
@@ -2438,23 +2417,20 @@ fn check_v8(ctx: &mut VerifyContext) -> Check {
     let import_db = work.join("import.duckdb");
     let mut exported = 0usize;
     let mut compared = 0usize;
-    match duck_export(ctx.db, &export_dir) {
-        Err(e) => r.fail(&format!("EXPORT／IMPORT 失败：{e}")),
-        Ok(()) => {
-            exported = parquet_count(&export_dir);
-            let imported = Db {
-                path: import_db.clone(),
-            };
-            match duck_import(&imported, &export_dir) {
-                Err(e) => r.fail(&format!("EXPORT／IMPORT 失败：{e}")),
-                Ok(()) => {
-                    for table in EXPECTED_TABLES {
-                        let before = ctx.db.table_count(table).unwrap_or(0);
-                        let after = imported.table_count(table).unwrap_or(0);
-                        compared += 1;
-                        if before != after {
-                            r.fail(&format!("{table} 行数不符：主库 {before}／导入 {after}"));
-                        }
+    if let Err(e) = duck_export(ctx.db, &export_dir) { r.fail(&format!("EXPORT／IMPORT 失败：{e}")) } else {
+        exported = parquet_count(&export_dir);
+        let imported = Db {
+            path: import_db.clone(),
+        };
+        match duck_import(&imported, &export_dir) {
+            Err(e) => r.fail(&format!("EXPORT／IMPORT 失败：{e}")),
+            Ok(()) => {
+                for table in EXPECTED_TABLES {
+                    let before = ctx.db.table_count(table).unwrap_or(0);
+                    let after = imported.table_count(table).unwrap_or(0);
+                    compared += 1;
+                    if before != after {
+                        r.fail(&format!("{table} 行数不符：主库 {before}／导入 {after}"));
                     }
                 }
             }
@@ -2486,8 +2462,7 @@ fn check_v9(ctx: &mut VerifyContext, repo: &Path) -> Check {
         .first()
         .and_then(|x| x.as_object())
         .and_then(|m| m.values().next())
-        .map(|v| v_i64(Some(v)))
-        .unwrap_or(0);
+        .map_or(0, |v| v_i64(Some(v)));
     if incomplete > 0 {
         r.skip(&format!(
             "存在 {incomplete} 个非 active 或缺 md_path 的 wiki 页，幂等二跑前置不成立（先修 V2）"
@@ -2521,7 +2496,7 @@ fn check_v9(ctx: &mut VerifyContext, repo: &Path) -> Check {
         && let Ok(v) =
             serde_json::from_str::<Value>(&val_str(row.get("scope_json").unwrap_or(&Value::Null)))
     {
-        baseline = v.get("baseline").map(|b| v_i64(Some(b))).unwrap_or(0);
+        baseline = v.get("baseline").map_or(0, |b| v_i64(Some(b)));
     }
     let wiki_count = ctx
         .db
@@ -2530,8 +2505,7 @@ fn check_v9(ctx: &mut VerifyContext, repo: &Path) -> Check {
         .first()
         .and_then(|x| x.as_object())
         .and_then(|m| m.values().next())
-        .map(|v| v_i64(Some(v)))
-        .unwrap_or(0);
+        .map_or(0, |v| v_i64(Some(v)));
     if baseline <= 0 || wiki_count != baseline {
         r.skip(&format!(
             "库内 wiki 页 {wiki_count} ≠ 基线 {}，未完成全量抓取；二跑会补抓缺失页并改写语料，故跳过",
@@ -2604,7 +2578,7 @@ fn check_v9(ctx: &mut VerifyContext, repo: &Path) -> Check {
             .iter()
             .rev()
             .take(6)
-            .map(|s| s.to_string())
+            .map(ToString::to_string)
             .collect::<Vec<_>>()
             .into_iter()
             .rev()
@@ -2677,8 +2651,7 @@ fn check_v10(ctx: &mut VerifyContext) -> Check {
         }
         let relative = path
             .strip_prefix(&ctx.root)
-            .map(|x| x.to_string_lossy().replace('\\', "/"))
-            .unwrap_or_default();
+            .map_or_default(|x| x.to_string_lossy().replace('\\', "/"));
         let name = path.file_name().and_then(|n| n.to_str()).unwrap_or("");
         if name.starts_with("tuhs_wiki.duckdb") {
             continue;
@@ -2747,7 +2720,7 @@ impl<T> Pipe for T {}
 
 fn collect_files(dir: &Path, out: &mut Vec<PathBuf>) {
     if let Ok(rd) = fs::read_dir(dir) {
-        for e in rd.filter_map(|e| e.ok()) {
+        for e in rd.filter_map(std::result::Result::ok) {
             let p = e.path();
             if p.is_dir() {
                 collect_files(&p, out);
@@ -2900,8 +2873,7 @@ fn check_v12(ctx: &mut VerifyContext) -> Check {
     };
     let expected_version = meta
         .first()
-        .map(|x| val_str(x.get("value").unwrap_or(&Value::Null)))
-        .unwrap_or_default();
+        .map_or_default(|x| val_str(x.get("value").unwrap_or(&Value::Null)));
     let expected_version = if expected_version.is_empty() {
         CONVERTER_VERSION_FALLBACK.to_string()
     } else {
@@ -3048,7 +3020,7 @@ fn run_all(
             Err(payload) => {
                 let msg = payload
                     .downcast_ref::<&str>()
-                    .map(|s| s.to_string())
+                    .map(ToString::to_string)
                     .or_else(|| payload.downcast_ref::<String>().cloned())
                     .unwrap_or_default();
                 let mut r = Check::new(id, check_names(id));
@@ -3083,8 +3055,7 @@ fn write_verification(
         .first()
         .and_then(|x| x.as_object())
         .and_then(|m| m.values().next())
-        .map(|v| v_i64(Some(v)))
-        .unwrap_or(0);
+        .map_or(0, |v| v_i64(Some(v)));
     let mut written = 0usize;
     for result in results {
         db.exec(&format!(
@@ -3303,7 +3274,7 @@ fn build_fixture(case_dir: &Path, repo: &Path) -> (Db, PathBuf, PathBuf) {
             sql_str(url),
             depth,
             sql_str(&now_iso()),
-            wt.map(sql_str).unwrap_or_else(|| "NULL".into()),
+            wt.map_or_else(|| "NULL".into(), sql_str),
             sql_str(md),
             sql_str(src_sha),
             sql_str(md_sha),
@@ -3499,13 +3470,13 @@ fn cmd_selftest(repo: &Path) -> i32 {
     check!(
         "SSRF：内嵌 IPv4 解嵌（NAT64 本地前缀）",
         embedded_ipv4("64:ff9b:1::7f00:1".parse::<Ipv6Addr>().unwrap())
-            == Some(Ipv4Addr::new(127, 0, 0, 1)),
+            == Some(Ipv4Addr::LOCALHOST),
         ""
     );
     check!(
         "SSRF：内嵌 IPv4 解嵌（6to4）",
         embedded_ipv4("2002:7f00:1::".parse::<Ipv6Addr>().unwrap())
-            == Some(Ipv4Addr::new(127, 0, 0, 1)),
+            == Some(Ipv4Addr::LOCALHOST),
         ""
     );
     check!(
@@ -3564,13 +3535,13 @@ fn cmd_selftest(repo: &Path) -> i32 {
     check!("夹具 12 项判据状态符合预期", smap == expected, &smap_disp);
     check!(
         "V8 EXPORT／IMPORT 可恢复",
-        smap.get("V8").map(|s| s.as_str()) == Some("PASS"),
-        smap.get("V8").map(|s| s.as_str()).unwrap_or("")
+        smap.get("V8").map(String::as_str) == Some("PASS"),
+        smap.get("V8").map_or("", String::as_str)
     );
     check!(
         "V11 结构计数一致",
-        smap.get("V11").map(|s| s.as_str()) == Some("PASS"),
-        smap.get("V11").map(|s| s.as_str()).unwrap_or("")
+        smap.get("V11").map(String::as_str) == Some("PASS"),
+        smap.get("V11").map_or("", String::as_str)
     );
 
     type DefectCase = (&'static str, fn(&Db, &Path), &'static str);
@@ -3628,20 +3599,17 @@ fn cmd_selftest(repo: &Path) -> i32 {
         let mut ctx = VerifyContext::new(&db, root, true, 30, tmp_parent.clone());
         let results = run_all(&mut ctx, repo, Some(&[target]), false);
         let got = results
-            .first()
-            .map(|x| x.status.clone())
-            .unwrap_or_else(|| "（未执行）".into());
+            .first().map_or_else(|| "（未执行）".into(), |x| x.status.clone());
         let detail = results
             .first()
-            .map(|x| {
+            .map_or_default(|x| {
                 x.lines
                     .iter()
                     .take(2)
                     .cloned()
                     .collect::<Vec<_>>()
                     .join("; ")
-            })
-            .unwrap_or_default();
+            });
         check!(
             &format!("缺陷“{label}”被 {target} 命中（{got}）"),
             got == "FAIL",
@@ -3682,7 +3650,7 @@ fn cmd_selftest(repo: &Path) -> i32 {
     );
     check!(
         "空库 V1 FAIL 且不崩溃",
-        smap.get("V1").map(|s| s.as_str()) == Some("FAIL"),
+        smap.get("V1").map(String::as_str) == Some("FAIL"),
         &sd
     );
     check!(
@@ -3771,8 +3739,7 @@ fn verify_runtime(repo: &Path) -> i32 {
             )
             .unwrap_or_default(),
         )
-        .map(|c| c[1].to_string())
-        .unwrap_or_default();
+        .map_or_default(|c| c[1].to_string());
     if !baseline.is_empty() && version != baseline {
         esay!("ERROR: duckdb 版本 {version} 与基线 {baseline} 不符");
         return 2;
@@ -3795,8 +3762,7 @@ fn main_flow(repo: &Path, o: &Opts) -> i32 {
         Some(p) => abs_from(repo, p),
         None => db_path
             .parent()
-            .map(|p| p.to_path_buf())
-            .unwrap_or_default(),
+            .map_or_default(Path::to_path_buf),
     };
     if !db_path.is_file() {
         esay!("ERROR: 库不存在：{}", db_path.display());

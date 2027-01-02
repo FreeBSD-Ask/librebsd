@@ -212,8 +212,8 @@ fn find_sec(s: &str) -> Option<(u32, u32)> {
         let whole = m.get(0)?;
         let before = s[..whole.start()].chars().next_back();
         let after = s[whole.end()..].chars().next();
-        let bad_before = before.is_some_and(|c| c.is_numeric());
-        let bad_after = after.is_some_and(|c| c.is_numeric());
+        let bad_before = before.is_some_and(char::is_numeric);
+        let bad_after = after.is_some_and(char::is_numeric);
         if bad_before || bad_after {
             continue;
         }
@@ -251,7 +251,7 @@ fn clauses(seg: &str, chars: &[char]) -> Vec<(i64, usize, String)> {
     let n = chars.len();
     let mut out = Vec::with_capacity(vr.len());
     for (k, &(v, p)) in vr.iter().enumerate() {
-        let end = vr.get(k + 1).map(|x| x.1).unwrap_or(n);
+        let end = vr.get(k + 1).map_or(n, |x| x.1);
         let lo = p.min(n);
         let hi = end.min(n);
         let tail = if lo >= hi {
@@ -475,7 +475,7 @@ fn scan_refs(
                 continue;
             }
             let vol = o.and_then(|o| o.vol_by_ln.get(idx).copied().flatten());
-            let label = vol.map(|v| format!("卷{v}")).unwrap_or_else(|| "?".into());
+            let label = vol.map_or_else(|| "?".into(), |v| format!("卷{v}"));
             bad.entry(rid).or_default().push((idx + 1, label));
         }
     }
@@ -546,12 +546,11 @@ pub fn run(repo: &Path, argv: &[String]) -> Result<ExitCode> {
     let refs: HashMap<String, String> = json
         .get("refs")
         .and_then(|v| v.as_object())
-        .map(|m| {
+        .map_or_default(|m| {
             m.iter()
                 .filter_map(|(k, v)| v.as_str().map(|s| (k.clone(), s.to_string())))
                 .collect()
-        })
-        .unwrap_or_default();
+        });
 
     let h = scan(&o, &lines);
     let p4 = scan_refs(&lines, &refs, Some(&o));
@@ -710,7 +709,7 @@ fn selftest() -> Result<ExitCode> {
         "T3 cn2int 位值解析: {}",
         if rc_cn { "PASS" } else { "FAIL" }
     );
-    Ok(ExitCode::from(if ok { 0 } else { 1 }))
+    Ok(ExitCode::from(u8::from(!ok)))
 }
 
 #[cfg(test)]

@@ -18,7 +18,7 @@ const MAX_TARGETED_BYTES: u64 = 64 * 1024 * 1024 * 1024;
 
 #[derive(Subcommand)]
 pub enum Cmd {
-    /// 只读清点 raw_source 分组、定位器与哈希覆盖
+    /// 只读清点 `raw_source` 分组、定位器与哈希覆盖
     Inventory {
         /// 写 raw-locator-inventory.tsv；缺省只打印摘要
         #[arg(long)]
@@ -27,7 +27,7 @@ pub enum Cmd {
         #[arg(long)]
         db: Option<PathBuf>,
     },
-    /// 生成 raw_locator_registry.tsv 草案（只读；不写 raw_source）
+    /// 生成 `raw_locator_registry.tsv` 草案（只读；不写 `raw_source`）
     Map {
         /// 写 registry；缺省只打印摘要
         #[arg(long)]
@@ -36,14 +36,14 @@ pub enum Cmd {
         #[arg(long)]
         db: Option<PathBuf>,
     },
-    /// 按 registry 写入 raw_source 的 locator 分类；缺省 dry-run
+    /// 按 registry 写入 `raw_source` 的 locator 分类；缺省 dry-run
     Apply {
         #[arg(long)]
         apply: bool,
         #[arg(long)]
         db: Option<PathBuf>,
     },
-    /// 按 registry 计算 text_hash；分批执行，默认 dry-run
+    /// 按 registry 计算 `text_hash；分批执行，默认` dry-run
     Hash {
         #[arg(long)]
         apply: bool,
@@ -56,21 +56,21 @@ pub enum Cmd {
         #[arg(long)]
         db: Option<PathBuf>,
     },
-    /// 把无本地全文的 references 行降为 catalog_only
+    /// 把无本地全文的 references 行降为 `catalog_only`
     Reconcile {
         #[arg(long)]
         apply: bool,
         #[arg(long)]
         db: Option<PathBuf>,
     },
-    /// 把无本地可哈希正文的合成 commit/tag 行降为 catalog_only
+    /// 把无本地可哈希正文的合成 commit/tag 行降为 `catalog_only`
     Declare {
         #[arg(long)]
         apply: bool,
         #[arg(long)]
         db: Option<PathBuf>,
     },
-    /// 为缺失 content_hash 的行补稳定行指纹（不是 text_hash）
+    /// 为缺失 `content_hash` 的行补稳定行指纹（不是 `text_hash`）
     Backfill {
         #[arg(long)]
         apply: bool,
@@ -84,16 +84,16 @@ pub enum Cmd {
         #[arg(long)]
         db: Option<PathBuf>,
     },
-    /// 加 locator/text_hash/revision 列与 raw_source_history；缺省 dry-run
+    /// 加 `locator/text_hash/revision` 列与 `raw_source_history；缺省` dry-run
     Prepare {
         #[arg(long)]
         apply: bool,
         #[arg(long)]
         db: Option<PathBuf>,
     },
-    /// 受控修订 raw_source 行并写 raw_source_history；缺省 dry-run
+    /// 受控修订 `raw_source` 行并写 `raw_source_history；缺省` dry-run
     Mutate {
-        /// 目标行 source_id
+        /// 目标行 `source_id`
         #[arg(long)]
         source_id: String,
         /// field=value，可重复；字段限白名单
@@ -125,7 +125,7 @@ pub enum Cmd {
         #[arg(long)]
         db: Option<PathBuf>,
     },
-    /// 按历史回滚 raw_source 修订；缺省 dry-run
+    /// 按历史回滚 `raw_source` 修订；缺省 dry-run
     Rollback {
         #[arg(long)]
         source_id: String,
@@ -185,7 +185,7 @@ fn int_of(row: &Value, key: &str) -> i64 {
 }
 
 fn inventory_sql() -> &'static str {
-    r#"
+    r"
     SELECT coalesce(source_db, '<NULL>') AS source_db,
            coalesce(source_table, '<NULL>') AS source_table,
            coalesce(source_type, '<NULL>') AS source_type,
@@ -197,7 +197,7 @@ fn inventory_sql() -> &'static str {
     FROM raw_source
     GROUP BY 1, 2, 3
     ORDER BY rows DESC, source_db, source_table
-    "#
+    "
 }
 
 fn suggested_kind(source_table: &str) -> &'static str {
@@ -520,8 +520,7 @@ fn run_map(root: &Path, write: bool, db: &Path) -> Result<()> {
         let path = resolve_path(root, &source_db, &registry, &index);
         let local = path
             .as_ref()
-            .map(|p| relative_path(root, p))
-            .unwrap_or_default();
+            .map_or_default(|p| relative_path(root, p));
         let spec = text_spec(&source_db, &table, &local, path.is_some());
         let (kind, note) = if spec.kind == "unresolved" {
             if path.is_some() {
@@ -774,8 +773,7 @@ fn run_hash(root: &Path, apply: bool, offset: usize, limit: usize, db: &Path) ->
             continue;
         }
         if fs::metadata(&src)
-            .map(|m| m.len() > MAX_BULK_BYTES)
-            .unwrap_or(false)
+            .is_ok_and(|m| m.len() > MAX_BULK_BYTES)
         {
             skipped.push(f);
             continue;
@@ -821,8 +819,7 @@ fn run_hash(root: &Path, apply: bool, offset: usize, limit: usize, db: &Path) ->
         for f in &skipped {
             let src = root.join(&f[4]);
             if fs::metadata(&src)
-                .map(|m| m.len() > MAX_TARGETED_BYTES)
-                .unwrap_or(false)
+                .is_ok_and(|m| m.len() > MAX_TARGETED_BYTES)
             {
                 continue;
             }
@@ -984,7 +981,7 @@ fn run_verify(db: &Path, json: bool) -> Result<()> {
         return Ok(());
     }
 
-    let sql = r#"
+    let sql = r"
     SELECT count(*) AS n,
            count(*) FILTER (WHERE locator_kind IS NULL OR locator_kind = 'unresolved') AS unresolved,
            count(*) FILTER (WHERE locator_kind = 'catalog_only') AS catalog_only,
@@ -996,7 +993,7 @@ fn run_verify(db: &Path, json: bool) -> Result<()> {
                               AND (local_path IS NULL OR trim(local_path) = '')) AS url_only,
            count(*) FILTER (WHERE revision IS NULL) AS no_revision
     FROM raw_source
-    "#;
+    ";
     let rows = query_rows(db, sql)?;
     let row = rows.first().context("verify 查询无结果")?;
     let no_text_hash = int_of(row, "no_text_hash");
@@ -1030,7 +1027,7 @@ fn run_verify(db: &Path, json: bool) -> Result<()> {
     if json {
         println!("{values}");
     } else {
-        println!("[raw verify] {}", values);
+        println!("[raw verify] {values}");
     }
     if !ok {
         bail!(
@@ -1095,7 +1092,7 @@ fn run_prepare(db: &Path, apply: bool) -> Result<()> {
     Ok(())
 }
 
-/// raw_source 可变字段白名单（原文修正／字段补全面；结构列与主键不可 mutate）
+/// `raw_source` 可变字段白名单（原文修正／字段补全面；结构列与主键不可 mutate）
 const MUTABLE_FIELDS: &[&str] = &[
     "title",
     "author",
@@ -1146,7 +1143,7 @@ fn raw_row(db: &Path, source_id: &str) -> Result<Value> {
         .with_context(|| format!("raw_source 无 source_id={source_id}"))
 }
 
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn history_sql(
     source_id: &str,
     revision: i64,

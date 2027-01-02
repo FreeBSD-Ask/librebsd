@@ -1,16 +1,16 @@
-//! T303 原始库哈希对账引擎（v1）：claim→evidence→raw_source→本地原件行。
+//! T303 `原始库哈希对账引擎（v1）：claim→evidence→raw_source→本地原件行`。
 //!
 //! 口径：本组 claim 的全部 evidence 链接逐条对账。`raw_source.text_hash` 为本地原件
 //! `text_column` 的 SHA-256（实测 `sha256(body)==text_hash`）。对账计算
 //! `quote_hash=sha256(quote)`、`source_hash=sha256(原件文本)`，逐条判 `hash_match`
 //! 与 `diff_class`。`source_reconciliation_gN` 按他组先例只落**差异行**（无 clean-match
-//! 值）：MISSING／HASH_MISMATCH／QUOTE_ANOMALY／LOCATOR_GAP。
+//! `值）：MISSING／HASH_MISMATCH／QUOTE_ANOMALY／LOCATOR_GAP`。
 //!
 //! **引文不经 Rust 中转**：旧邮件正文可能含非 UTF-8 字节，JSON→String 会以 U+FFFD
-//! 替换导致假 QUOTE_ANOMALY。故 `ri` 临时表由 `INSERT ... SELECT` 直接自 claim 库
-//! 构建，引文始终留在 DuckDB 内。
+//! 替换导致假 `QUOTE_ANOMALY。故` `ri` 临时表由 `INSERT ... SELECT` 直接自 claim 库
+//! 构建，引文始终留在 `DuckDB` 内。
 //!
-//! E 回填由 `backfill_e` 完成：HASH_MISMATCH→E≤2、QUOTE_ANOMALY→E≤3、MISSING→E=1。
+//! E 回填由 `backfill_e` `完成：HASH_MISMATCH→E≤2、QUOTE_ANOMALY→E≤3、MISSING→E=1`。
 
 use anyhow::Result;
 use serde_json::Value;
@@ -20,9 +20,9 @@ use std::path::{Path, PathBuf};
 use crate::duck;
 use crate::judge::tbl;
 
-pub const RECON_VER: &str = "claimaudit-0.3.0-recon-v1";
+pub(crate) const RECON_VER: &str = "claimaudit-0.3.0-recon-v1";
 
-pub struct ReconCfg {
+pub(crate) struct ReconCfg {
     pub group: u32,
     pub batch: String,
     pub claim_db: PathBuf,
@@ -57,7 +57,7 @@ struct Diff {
     quote_len: i64,
 }
 
-pub fn run(cfg: &ReconCfg) -> Result<()> {
+pub(crate) fn run(cfg: &ReconCfg) -> Result<()> {
     let links = load_links(cfg)?;
     eprintln!("[recon] group={} 链接={}", cfg.group, links.len());
 
@@ -149,7 +149,7 @@ struct ReconStats {
 /// 取本组全部 claim-evidence-raw_source 链接（不含引文本体）。
 fn load_links(cfg: &ReconCfg) -> Result<Vec<Link>> {
     let sql = format!(
-        r#"
+        r"
 SELECT s.claim_id, ce.evidence_id, e.source_id,
        coalesce(rs.locator_kind,'') AS locator_kind,
        coalesce(rs.local_path,'') AS local_path,
@@ -161,7 +161,7 @@ FROM {slot} s
 JOIN hc.claim_evidence ce ON ce.claim_id = s.claim_id
 JOIN hc.evidence e ON e.evidence_id = ce.evidence_id
 LEFT JOIN hc.raw_source rs ON rs.source_id = e.source_id
-"#,
+",
         slot = tbl("slot_assignment", &cfg.table_suffix)
     );
     let script = format!(
@@ -202,10 +202,10 @@ LEFT JOIN hc.raw_source rs ON rs.source_id = e.source_id
 }
 
 type CalcRow<'a> = (&'a Link, Option<String>, Option<String>, Option<usize>);
-/// (claim_id, evidence_id) → (quote_hash, calc_source_hash, qpos)
+/// (`claim_id`, `evidence_id`) → (`quote_hash`, `calc_source_hash`, qpos)
 type FoundMap = BTreeMap<(String, String), (Option<String>, Option<String>, Option<usize>)>;
 
-/// 逐库核验：`ri` 由 claim 库直接 INSERT SELECT 构建，引文不出 DuckDB。
+/// 逐库核验：`ri` 由 claim 库直接 INSERT SELECT 构建，引文不出 `DuckDB`。
 fn verify_db<'a>(
     cfg: &ReconCfg,
     path: &str,
@@ -225,7 +225,7 @@ fn verify_db<'a>(
     let cident = duck::quote_ident(text_col);
     let pkident = duck::quote_ident(&pk_col);
     let script = format!(
-        r#"
+        r"
 ATTACH {claim} AS hc (READ_ONLY);
 ATTACH {src} AS r (READ_ONLY);
 CREATE TEMP TABLE ri AS
@@ -242,7 +242,7 @@ SELECT ri.claim_id, ri.evidence_id, ri.expected_hash, sha256(ri.quote) AS quote_
        sha256(r_.{c}::VARCHAR) AS calc_hash,
        position(ri.quote IN r_.{c}::VARCHAR) AS qpos
 FROM ri JOIN r.{t} r_ ON r_.{pk}::VARCHAR = ri.pk;
-"#,
+",
         claim = duck::quote_literal(&cfg.claim_db.to_string_lossy()),
         src = duck::quote_literal(path),
         slot = tbl("slot_assignment", &cfg.table_suffix),
@@ -395,16 +395,10 @@ CREATE INDEX IF NOT EXISTS idx_{table}_claim ON "{table}" (claim_id);
             duck::quote_literal(&d.source_id),
             duck::quote_literal(&d.locator_kind),
             d.quote_hash
-                .as_deref()
-                .map(duck::quote_literal)
-                .unwrap_or_else(|| "NULL".into()),
+                .as_deref().map_or_else(|| "NULL".into(), duck::quote_literal),
             d.source_hash
-                .as_deref()
-                .map(duck::quote_literal)
-                .unwrap_or_else(|| "NULL".into()),
-            d.hash_match
-                .map(|b| b.to_string())
-                .unwrap_or_else(|| "NULL".into()),
+                .as_deref().map_or_else(|| "NULL".into(), duck::quote_literal),
+            d.hash_match.map_or_else(|| "NULL".into(), |b| b.to_string()),
             duck::quote_literal(d.diff_class),
             d.quote_len,
             duck::quote_literal(RECON_VER),
@@ -426,9 +420,9 @@ CREATE INDEX IF NOT EXISTS idx_{table}_claim ON "{table}" (claim_id);
     Ok(())
 }
 
-/// E 回填：按对账差异下调 slot_assignment_gN 的 E，并按新 E 重导五态（守序链）。
-/// HASH_MISMATCH→E≤2、QUOTE_ANOMALY→E≤3、MISSING→E=1；LOCATOR_GAP 不动 E（归 P）。
-/// 重导五态只限差异集内的 claim，并保留 reroute 已定的 REROUTE_VOLUME 路由结论
+/// E 回填：按对账差异下调 `slot_assignment_gN` 的 E，并按新 E 重导五态（守序链）。
+/// `HASH_MISMATCH→E≤2、QUOTE_ANOMALY→E≤3、MISSING→E=1；LOCATOR_GAP` 不动 E（归 P）。
+/// 重导五态只限差异集内的 claim，并保留 reroute 已定的 `REROUTE_VOLUME` 路由结论
 /// （008-18 实测：全表重导曾把 16 634 条 reroute 终态打回 REJECTED，2026-12-22 修复）。
 fn backfill_e(cfg: &ReconCfg, diffs: &[Diff]) -> Result<()> {
     if diffs.is_empty() {
@@ -444,11 +438,11 @@ SELECT claim_id, min(CASE diff_class
     WHEN 'HASH_MISMATCH' THEN 2
     WHEN 'QUOTE_ANOMALY' THEN 3
     ELSE 5 END) AS cap
-FROM "{rt}"
+FROM "{recon_t}"
 WHERE diff_class IN ('MISSING','HASH_MISMATCH','QUOTE_ANOMALY')
 GROUP BY claim_id;
-UPDATE "{st}" SET e = least("{st}".e, efix.cap)
-FROM efix WHERE "{st}".claim_id = efix.claim_id;
+UPDATE "{table}" SET e = least("{table}".e, efix.cap)
+FROM efix WHERE "{table}".claim_id = efix.claim_id;
 -- 按回填后的六维重导五态与理由码（守序链与 judge 引擎同口径）
 CREATE TEMP TABLE nv AS
 SELECT claim_id,
@@ -468,15 +462,13 @@ SELECT claim_id,
     WHEN f < 4 THEN 'COMPLETE_FIELDS'
     WHEN a < 4 THEN 'CORRECT_ACCURACY'
     ELSE 'COMPLETE_FIELDS' END AS reason_code
-FROM "{st}";
-UPDATE "{st}" SET verdict = nv.verdict, reason_code = nv.reason_code
+FROM "{table}";
+UPDATE "{table}" SET verdict = nv.verdict, reason_code = nv.reason_code
 FROM nv
-WHERE "{st}".claim_id = nv.claim_id
+WHERE "{table}".claim_id = nv.claim_id
   AND nv.claim_id IN (SELECT claim_id FROM efix)
-  AND "{st}".reason_code IS DISTINCT FROM 'REROUTE_VOLUME';
-"#,
-        rt = recon_t,
-        st = table
+  AND "{table}".reason_code IS DISTINCT FROM 'REROUTE_VOLUME';
+"#
     );
     duck::run_sql_db(&cfg.out_db, &slurp)?;
     let n = diffs
@@ -484,8 +476,7 @@ WHERE "{st}".claim_id = nv.claim_id
         .filter(|d| matches!(d.diff_class, "MISSING" | "HASH_MISMATCH" | "QUOTE_ANOMALY"))
         .count();
     eprintln!(
-        "[recon] E 回填：{} 条差异涉及 claim 已按 cap 下调 E 并重导五态",
-        n
+        "[recon] E 回填：{n} 条差异涉及 claim 已按 cap 下调 E 并重导五态"
     );
     Ok(())
 }

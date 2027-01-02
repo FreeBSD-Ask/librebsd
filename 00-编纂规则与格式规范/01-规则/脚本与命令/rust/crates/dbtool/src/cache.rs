@@ -41,6 +41,7 @@ pub struct Budget {
     pub release_bin_mb: u64,
 }
 
+#[must_use]
 pub fn rust_dir(root: &Path) -> PathBuf {
     root.join("00-编纂规则与格式规范/01-规则/脚本与命令/rust")
 }
@@ -88,7 +89,7 @@ fn dir_size(p: &Path) -> u64 {
     }
     WalkDir::new(p)
         .into_iter()
-        .filter_map(|e| e.ok())
+        .filter_map(std::result::Result::ok)
         .filter(|e| e.file_type().is_file())
         .filter_map(|e| e.metadata().ok())
         .map(|m| m.len())
@@ -100,18 +101,19 @@ fn mb(bytes: u64) -> f64 {
 }
 
 /// target 顶层条目（debug／release／其他）体积，按名称排序。
+#[must_use]
 pub fn target_entries(target: &Path) -> Vec<(String, u64)> {
     let mut out = Vec::new();
     let Ok(rd) = fs::read_dir(target) else {
         return out;
     };
-    for e in rd.filter_map(|e| e.ok()) {
+    for e in rd.filter_map(std::result::Result::ok) {
         let name = e.file_name().to_string_lossy().to_string();
         let p = e.path();
         let size = if p.is_dir() {
             dir_size(&p)
         } else {
-            e.metadata().map(|m| m.len()).unwrap_or(0)
+            e.metadata().map_or(0, |m| m.len())
         };
         out.push((name, size));
     }
@@ -124,7 +126,7 @@ fn exe_sizes(release: &Path) -> Vec<(String, u64)> {
     let Ok(rd) = fs::read_dir(release) else {
         return out;
     };
-    for e in rd.filter_map(|e| e.ok()) {
+    for e in rd.filter_map(std::result::Result::ok) {
         let p = e.path();
         let name = e.file_name().to_string_lossy().to_string();
         // Windows 二进制带 .exe 后缀；Unix 下 release 二进制无扩展名。
@@ -136,7 +138,7 @@ fn exe_sizes(release: &Path) -> Vec<(String, u64)> {
         if !is_exe {
             continue;
         }
-        let size = e.metadata().map(|m| m.len()).unwrap_or(0);
+        let size = e.metadata().map_or(0, |m| m.len());
         out.push((name, size));
     }
     out.sort();
@@ -155,7 +157,7 @@ fn cargo_registry_sizes() -> Vec<(String, u64)> {
         return Vec::new();
     };
     let mut out: Vec<(String, u64)> = rd
-        .filter_map(|e| e.ok())
+        .filter_map(std::result::Result::ok)
         .filter(|e| e.path().is_dir())
         .map(|e| {
             let p = e.path();
@@ -179,13 +181,11 @@ pub fn run_check(root: &Path, as_json: bool) -> Result<i32> {
     let debug = entries
         .iter()
         .find(|(n, _)| n == "debug")
-        .map(|(_, s)| *s)
-        .unwrap_or(0);
+        .map_or(0, |(_, s)| *s);
     let release = entries
         .iter()
         .find(|(n, _)| n == "release")
-        .map(|(_, s)| *s)
-        .unwrap_or(0);
+        .map_or(0, |(_, s)| *s);
     let exes = exe_sizes(&target.join("release"));
     let max_exe = exes.iter().map(|(_, s)| *s).max().unwrap_or(0);
     let registry = cargo_registry_sizes();
@@ -273,7 +273,7 @@ pub fn run_check(root: &Path, as_json: bool) -> Result<i32> {
             println!("  处置: dbtool cache clean --profile dev --apply");
         }
     }
-    Ok(if verdict == "PASS" { 0 } else { 1 })
+    Ok(i32::from(verdict != "PASS"))
 }
 
 pub fn run_clean(root: &Path, profile: &str, apply: bool) -> Result<()> {

@@ -13,7 +13,7 @@
 //!
 //! 六维（整数 1—5）：T 主题／E 证据／A 准确／F 格式（五字段完整）／
 //! P 溯源／L 可填充（唯一子节）。Q20 = 5T+5E+3A+3F+2P+2L（满分 100）。
-//! 五态守序链：REJECTED > QUALIFIED > NEEDS_EVIDENCE > UNDECIDED > NEEDS_COMPLETION。
+//! 五态守序链：REJECTED > QUALIFIED > `NEEDS_EVIDENCE` > UNDECIDED > `NEEDS_COMPLETION`。
 //! U-02（ykla 2026-12-06 定）：完整五字段方可 QUALIFIED；缺字段落补全队列。
 
 use anyhow::{Context, Result, bail};
@@ -23,11 +23,11 @@ use std::path::{Path, PathBuf};
 
 use crate::duck;
 
-pub const JUDGE_VER: &str = "claimaudit-0.3.0-judge-v2";
-pub const CRITERIA_VER: &str = "criteria_v0_20261206";
-pub const TARGET_SET_VER: &str = "target_set_v0_20261206";
+pub(crate) const JUDGE_VER: &str = "claimaudit-0.3.0-judge-v2";
+pub(crate) const CRITERIA_VER: &str = "criteria_v0_20261206";
+pub(crate) const TARGET_SET_VER: &str = "target_set_v0_20261206";
 
-/// 卷强特征词词典（按 domain_group 分组累积：g2 七卷、g10 八卷）。
+/// 卷强特征词词典（按 `domain_group` 分组累积：g2 七卷、g10 八卷）。
 /// w 为匹配权重：专名 ≥0.8，领域词 0.4—0.6；低于 `ROUTE_MIN_W` 不入路由。
 /// 未列入的卷不能路由 UNDECIDED 候选池（`load_candidates` 会 bail），
 /// 新增组须先补本卷词条；同词面跨组重叠由 008-12 合并复平衡（U-05）。
@@ -594,7 +594,7 @@ const BIGRAM_STOP: &str =
 
 /// `judge` 运行参数。
 /// 表名后缀约定：`w2g{N}` → `{base}_w2g{N}`（Wave 2）；纯数字 → `{base}_g{N}`（旧组兼容）。
-pub fn tbl(base: &str, suffix: &str) -> String {
+pub(crate) fn tbl(base: &str, suffix: &str) -> String {
     if let Some(rest) = suffix.strip_prefix("w2g") {
         format!("{base}_w2g{rest}")
     } else {
@@ -602,7 +602,7 @@ pub fn tbl(base: &str, suffix: &str) -> String {
     }
 }
 
-pub struct JudgeCfg {
+pub(crate) struct JudgeCfg {
     pub root: PathBuf,
     pub group: u32,
     pub wave2: bool,
@@ -613,7 +613,7 @@ pub struct JudgeCfg {
     pub claim_db: PathBuf,
     pub apply: bool,
     pub sample: usize,
-    /// 组表后缀（缺省同 group；任务组号与 domain_group 号不同时显式指定）
+    /// 组表后缀（缺省同 group；任务组号与 `domain_group` 号不同时显式指定）
     pub table_suffix: String,
     /// 显式候选快照路径；缺省自动探测 `script/_claimaudit_snapshots/<suffix>.duckdb`
     pub snapshot: Option<PathBuf>,
@@ -622,7 +622,7 @@ pub struct JudgeCfg {
 }
 
 /// 候选快照构建参数（T301 加速，2026-12-21 010 批决策 D-W2-04）。
-pub struct SnapshotCfg {
+pub(crate) struct SnapshotCfg {
     pub root: PathBuf,
     pub group: u32,
     pub wave2: bool,
@@ -633,7 +633,7 @@ pub struct SnapshotCfg {
 }
 
 /// 候选快照默认落点：`script/_claimaudit_snapshots/<表后缀>.duckdb`（可再生临时缓存）。
-pub fn default_snapshot_path(root: &Path, table_suffix: &str) -> PathBuf {
+pub(crate) fn default_snapshot_path(root: &Path, table_suffix: &str) -> PathBuf {
     root.join("script")
         .join("_claimaudit_snapshots")
         .join(format!("{table_suffix}.duckdb"))
@@ -678,7 +678,7 @@ struct Feat {
     has_anchor: bool,
 }
 
-pub fn run(cfg: &JudgeCfg) -> Result<()> {
+pub(crate) fn run(cfg: &JudgeCfg) -> Result<()> {
     let (vols, vol_titles) = load_group_vols(&cfg.root, cfg.group, cfg.wave2)?;
     if vols.is_empty() {
         bail!("卷域划分中找不到 group={}", cfg.group);
@@ -774,7 +774,7 @@ pub fn run(cfg: &JudgeCfg) -> Result<()> {
         eprintln!("  五态 {v}: {n}");
     }
     for (v, n) in &per_vol {
-        let title = vol_titles.get(v).map(String::as_str).unwrap_or("");
+        let title = vol_titles.get(v).map_or("", String::as_str);
         eprintln!("  卷 {v}（{title}）: {n}");
     }
     // 抽样留痕：逐条打印六维与五态，供人工复核口径（不影响写库）。
@@ -804,8 +804,8 @@ pub fn run(cfg: &JudgeCfg) -> Result<()> {
     Ok(())
 }
 
-/// 读 `卷域划分.tsv`（CSV：vol_no,vol_title,subsec_count,claim_count,domain_group），
-/// 取指定 domain_group 的卷与题名。题名可能含逗号，故按“首列 + 中段 + 末三列”解析。
+/// 读 `卷域划分.tsv`（`CSV：vol_no,vol_title,subsec_count,claim_count,domain_group`），
+/// 取指定 `domain_group` 的卷与题名。题名可能含逗号，故按“首列 + 中段 + 末三列”解析。
 pub(crate) fn load_group_vols(
     root: &Path,
     group: u32,
@@ -874,11 +874,11 @@ pub(crate) fn load_group_vols(
     Ok((vols, titles))
 }
 
-/// 从 target_set 读本组卷的 active 子节：`path` 形如 `/18/1/1/1`，首段为卷号。
+/// 从 `target_set` 读本组卷的 active 子节：`path` 形如 `/18/1/1/1`，首段为卷号。
 pub(crate) fn load_subsecs(audit_db: &Path, vols: &[u32]) -> Result<Vec<(String, u32, String)>> {
     let in_list = vols
         .iter()
-        .map(|v| v.to_string())
+        .map(ToString::to_string)
         .collect::<Vec<_>>()
         .join(",");
     let sql = format!(
@@ -944,7 +944,7 @@ fn candidate_cte_sql(vols: &[u32], slot_table: &str) -> String {
         .join(",");
     let vol_nums = vols
         .iter()
-        .map(|v| v.to_string())
+        .map(ToString::to_string)
         .collect::<Vec<_>>()
         .join(",");
     let mut kw_values = String::new();
@@ -989,7 +989,7 @@ fn candidate_cte_sql(vols: &[u32], slot_table: &str) -> String {
         v0kw_values.push_str("(NULL,NULL,0,'')");
     }
     format!(
-        r#"
+        r"
 CREATE TEMP TABLE vkw(vol INT, kw VARCHAR, w DOUBLE, ctx VARCHAR);
 INSERT INTO vkw VALUES {kw_values};
 CREATE TEMP TABLE v0kw(vol INT, kw VARCHAR, w DOUBLE, ctx VARCHAR);
@@ -1028,13 +1028,13 @@ CREATE TEMP TABLE cand AS
     ) kh
   ) r
   WHERE r.rn = 1 AND r.vol IN ({vol_nums});
-"#
+"
     )
 }
 
-/// 证据特征聚合 SELECT（从 TEMP 表 `cand` 取候选，JOIN `hc` 的 claim／evidence／raw_source）。
+/// 证据特征聚合 SELECT（从 TEMP 表 `cand` 取候选，JOIN `hc` 的 `claim／evidence／raw_source`）。
 fn feature_select_sql() -> &'static str {
-    r#"
+    r"
 SELECT
   c.claim_id, cand.cur_uid, cand.v0,
   coalesce(c.claim_text,'') AS claim_text,
@@ -1062,11 +1062,11 @@ GROUP BY c.claim_id, cand.cur_uid, cand.v0, c.claim_text, c.claim_type,
          c.evidence_level, c.status, c.time_start, c.date_display,
          c.controversy_id, c.quality_note
 ORDER BY c.claim_id
-"#
+"
 }
 
-/// 实时候选查询：内存 DuckDB ATTACH audit／claim（只读），不取得任何库写锁。
-/// 与旧实现（主库打开 audit_db）语义逐行等价，供无快照回退与快照构建共用。
+/// 实时候选查询：内存 `DuckDB` ATTACH audit／claim（只读），不取得任何库写锁。
+/// 与旧实现（主库打开 `audit_db）语义逐行等价，供无快照回退与快照构建共用`。
 fn load_candidates(cfg: &JudgeCfg, vols: &[u32]) -> Result<Vec<Value>> {
     let sql = format!(
         "ATTACH {audit} AS aud (READ_ONLY);\nATTACH {claim} AS hc (READ_ONLY);\n{cte}\n{feat}\n",
@@ -1087,9 +1087,8 @@ fn load_candidates_from_snapshot(cfg: &JudgeCfg, snap: &Path) -> Result<Vec<Valu
     let sg = m.get("group_no").and_then(Value::as_i64).unwrap_or(-1);
     let sw = m
         .get("is_wave2")
-        .map(|v| v.as_bool().unwrap_or_else(|| v.as_i64().unwrap_or(0) != 0))
-        .unwrap_or(false);
-    if sg != cfg.group as i64 || sw != cfg.wave2 {
+        .is_some_and(|v| v.as_bool().unwrap_or_else(|| v.as_i64().unwrap_or(0) != 0));
+    if sg != i64::from(cfg.group) || sw != cfg.wave2 {
         bail!(
             "候选快照与目标组不匹配（快照 group={} wave2={}；本次 group={} wave2={}）：{}",
             sg,
@@ -1119,13 +1118,12 @@ fn fs_mtime_secs(p: &Path) -> u64 {
         .and_then(|m| m.modified())
         .ok()
         .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
-        .map(|d| d.as_secs())
-        .unwrap_or(0)
+        .map_or(0, |d| d.as_secs())
 }
 
 /// 构建候选快照（T301 加速）：一次归卷 SQL 落 `<out>`（表 `candidates`＋`snapshot_meta`），
 /// 后续各批判定直接读快照，避免每批重扫 1.2 GB claim 库。`--apply` 才写盘。
-pub fn build_snapshot(cfg: &SnapshotCfg) -> Result<()> {
+pub(crate) fn build_snapshot(cfg: &SnapshotCfg) -> Result<()> {
     let (vols, _titles) = load_group_vols(&cfg.root, cfg.group, cfg.wave2)?;
     if vols.is_empty() {
         bail!("卷域划分中找不到 group={}", cfg.group);
@@ -1151,11 +1149,11 @@ pub fn build_snapshot(cfg: &SnapshotCfg) -> Result<()> {
     let vols_lit = duck::quote_literal(
         &vols
             .iter()
-            .map(|v| v.to_string())
+            .map(ToString::to_string)
             .collect::<Vec<_>>()
             .join(","),
     );
-    let wave_int = if cfg.wave2 { 1 } else { 0 };
+    let wave_int = i32::from(cfg.wave2);
     let sql = format!(
         "ATTACH {audit} AS aud (READ_ONLY);\nATTACH {claim} AS hc (READ_ONLY);\nATTACH {snap} AS snap;\n{cte}\n\
          CREATE TABLE snap.candidates AS {feat};\n\
@@ -1198,8 +1196,7 @@ fn parse_feat(r: &Value) -> Result<Feat> {
     // SQL 聚合把布尔以 0/1 整数输出，故 bool 与整数两种形态都接受。
     let b = |k: &str| {
         r.get(k)
-            .map(|v| v.as_bool().unwrap_or_else(|| v.as_i64().unwrap_or(0) != 0))
-            .unwrap_or(false)
+            .is_some_and(|v| v.as_bool().unwrap_or_else(|| v.as_i64().unwrap_or(0) != 0))
     };
     let i = |k: &str| r.get(k).and_then(Value::as_i64).unwrap_or(0) as i32;
     Ok(Feat {
@@ -1268,11 +1265,7 @@ fn score_one(
     let text_l = f.claim_text.to_lowercase();
 
     // 1) 定卷：已归卷沿用；候选池按强特征词加权取最高。
-    let (vol, match_score, strong) = if !f.cur_uid.is_empty() {
-        let vol = vol_of_uid(&f.cur_uid).filter(|v| vols.contains(v))?;
-        let (w, kw_hit) = best_kw(&text_l, vol);
-        (vol, w.max(0.30), kw_hit)
-    } else {
+    let (vol, match_score, strong) = if f.cur_uid.is_empty() {
         let mut best: Option<(u32, f64, bool)> = None;
         for &v in vols {
             let (w, kw_hit) = best_kw(&text_l, v);
@@ -1285,6 +1278,10 @@ fn score_one(
             return None; // 不入本组
         }
         (v, w, kw_hit)
+    } else {
+        let vol = vol_of_uid(&f.cur_uid).filter(|v| vols.contains(v))?;
+        let (w, kw_hit) = best_kw(&text_l, vol);
+        (vol, w.max(0.30), kw_hit)
     };
     let _ = vol_titles;
 
@@ -1413,7 +1410,7 @@ fn score_one(
 }
 
 fn has_doubt(note: &Option<String>) -> bool {
-    note.as_deref().map(|s| s.contains("存疑")).unwrap_or(false)
+    note.as_deref().is_some_and(|s| s.contains("存疑"))
 }
 
 /// 卷号解析：`V-018` -> 18。
@@ -1550,7 +1547,7 @@ fn is_cjk(c: char) -> bool {
     ('\u{4e00}'..='\u{9fff}').contains(&c)
 }
 
-/// 读输出库已判 claim_id（断点续跑）。
+/// 读输出库已判 `claim_id（断点续跑`）。
 fn load_done(out_db: &Path, table_suffix: &str) -> Result<HashSet<String>> {
     if !out_db.exists() {
         return Ok(HashSet::new());
@@ -1626,9 +1623,7 @@ CREATE INDEX IF NOT EXISTS idx_{table}_target  ON "{table}" (target_uid);
             r.p,
             r.l,
             duck::quote_literal(r.verdict),
-            r.reason_code
-                .map(duck::quote_literal)
-                .unwrap_or_else(|| "NULL".into()),
+            r.reason_code.map_or_else(|| "NULL".into(), duck::quote_literal),
             duck::quote_literal(CRITERIA_VER),
             duck::quote_literal(TARGET_SET_VER),
             duck::quote_literal(JUDGE_VER),

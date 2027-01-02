@@ -19,6 +19,7 @@ pub struct Finding {
 }
 
 impl Finding {
+    #[must_use]
     pub fn fail(db: &str, table: &str, column: &str, code: &str, detail: &str) -> Self {
         Self {
             level: Level::Fail,
@@ -30,6 +31,7 @@ impl Finding {
         }
     }
 
+    #[must_use]
     pub fn warn(db: &str, table: &str, column: &str, code: &str, detail: &str) -> Self {
         Self {
             level: Level::Warn,

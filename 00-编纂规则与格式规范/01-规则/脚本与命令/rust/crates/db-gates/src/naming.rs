@@ -75,6 +75,7 @@ fn snake_re() -> &'static Regex {
     RE.get_or_init(|| Regex::new(r"^[a-z][a-z0-9_]*$").expect("snake regex"))
 }
 
+#[must_use]
 pub fn audit_naming(db: &str, tables: &[TableMeta], cols: &[ColumnMeta]) -> Vec<Finding> {
     let mut out = Vec::new();
     for t in tables {

@@ -1,5 +1,5 @@
 //! `dbtool md-quote-glyphs` —— 第二十四件门禁：全库 Markdown 直角引号清零
-//! （替代 audit_md_quote_glyphs.py）。
+//! （替代 `audit_md_quote_glyphs.py`）。
 //!
 //! 判据（与 Python 版逐项一致）：
 //!   T1 直角引号清零：六个码位（U+300C U+300D U+300E U+300F U+FF62 U+FF63）
@@ -63,7 +63,7 @@ pub fn run(root: &Path, argv: &[String]) -> Result<ExitCode> {
     } else {
         print_report(&scan, ok);
     }
-    Ok(ExitCode::from(if ok { 0 } else { 1 }))
+    Ok(ExitCode::from(u8::from(!ok)))
 }
 
 fn parse(argv: &[String]) -> Result<Args> {
@@ -349,8 +349,7 @@ pub(crate) fn selftest() -> Result<ExitCode> {
             .bad
             .iter()
             .find(|(r, _)| r.ends_with(name))
-            .map(|(_, n)| *n)
-            .unwrap_or(0)
+            .map_or(0, |(_, n)| *n)
     };
     if first.total != 5
         || n_of("bad.md") != 4

@@ -1,17 +1,17 @@
-//! `dbtool cleanup` —— 重复与错误文档清理（替代 cleanup_duplicates_and_errors.py）。
+//! `dbtool cleanup` —— 重复与错误文档清理（替代 `cleanup_duplicates_and_errors.py`）。
 //!
-//! 对象库：`references_fulltext.duckdb`（references／reference_duplicates／chapter_reviews）。
+//! 对象库：`references_fulltext.duckdb`（`references／reference_duplicates／chapter_reviews`）。
 //!   - 识别：SHA-256 精确重复（status 非 deleted/rejected、sha256 非空）、
 //!     标题＋作者＋年份模糊重复（exact 已收组不重复计）；错误侧：缺文件、损坏
 //!     （按**扩展名**判，.pdf 需 `%PDF-` 头、.epub 需 `PK` 头）、过小（<10KB 且非 .caj，
 //!     仅标记复核不删）。
 //!   - 保留规则：每组保留 id 数值序最小者为主副本，其余待删。
 //!   - 删除：`--execute` 才删（不可逆）；文件删后以单条数据修改 CTE 写 references
-//!     （status='deleted'、file_path 加 `[DELETED <date>]` 前缀）＋reference_duplicates
+//!     （status='deleted'、`file_path` 加 `[DELETED <date>]` `前缀）＋reference_duplicates`
 //!     台账（`WHERE ? = 1` 幂等门），单语句原子防“已改状态未写台账”半完成态。
 //!
-//! 默认仅识别并生成清单（script/_cleanup_logs/）；`--sample-only` 打印抽样；
-//! `--execute` 执行。`--selftest` 用临时库夹具断言 9 项判据。`references` 为 DuckDB
+//! 默认仅识别并生成清单（script/_`cleanup_logs`/）；`--sample-only` 打印抽样；
+//! `--execute` 执行。`--selftest` 用临时库夹具断言 9 项判据。`references` 为 `DuckDB`
 //! 保留字，SQL 一律双引号。
 
 use anyhow::{Context, Result, bail};
@@ -133,7 +133,7 @@ pub fn run(root: &Path, argv: &[String]) -> Result<ExitCode> {
             );
         }
     }
-    println!("删除完成: 成功 {}, 失败 {}", deleted, failed);
+    println!("删除完成: 成功 {deleted}, 失败 {failed}");
     println!("保留主副本数: {}", primary_ids.len());
     update_dashboard(root, auto.len(), review.len(), deleted, failed)?;
     Ok(ExitCode::SUCCESS)
@@ -161,12 +161,11 @@ fn identify(db: &Path) -> Result<(Vec<serde_json::Value>, Vec<serde_json::Value>
         let sha = g["s"].as_str().unwrap_or("");
         let raw_ids: Vec<String> = g["ids"]
             .as_array()
-            .map(|a| {
+            .map_or_default(|a| {
                 a.iter()
                     .filter_map(|v| v.as_str().map(String::from))
                     .collect()
-            })
-            .unwrap_or_default();
+            });
         let mut ids = raw_ids.clone();
         ids.sort_by_key(|k| id_key(k));
         let primary = ids[0].clone();
@@ -206,12 +205,11 @@ fn identify(db: &Path) -> Result<(Vec<serde_json::Value>, Vec<serde_json::Value>
     for g in &fgroups {
         let raw_ids: Vec<String> = g["ids"]
             .as_array()
-            .map(|a| {
+            .map_or_default(|a| {
                 a.iter()
                     .filter_map(|v| v.as_str().map(String::from))
                     .collect()
-            })
-            .unwrap_or_default();
+            });
         let mut ids = raw_ids;
         ids.sort_by_key(|k| id_key(k));
         let primary = ids[0].clone();
@@ -282,8 +280,7 @@ fn identify(db: &Path) -> Result<(Vec<serde_json::Value>, Vec<serde_json::Value>
             .unwrap_or("")
             .to_lowercase();
         let header = fs::read(&full)
-            .map(|b| b[..b.len().min(8)].to_vec())
-            .unwrap_or_default();
+            .map_or_default(|b| b[..b.len().min(8)].to_vec());
         let is_corrupted = (ext == "pdf" && !header.starts_with(b"%PDF-"))
             || (ext == "epub" && !header.starts_with(b"PK"));
         if is_corrupted {
@@ -384,7 +381,7 @@ fn root_join(fp: &str) -> PathBuf {
     Path::new(fp).to_path_buf()
 }
 
-/// 删除前路径核验：目标必须位于 root 内且非符号链接（防库内 file_path 被篡改后
+/// 删除前路径核验：目标必须位于 root 内且非符号链接（防库内 `file_path` 被篡改后
 /// 删除宿主任意文件）。绝对路径只在确实落在 root 内时才接受（自测夹具即此形态）。
 fn safe_delete_path(root: &Path, fp: &str) -> Result<PathBuf> {
     if fp.trim().is_empty() {
@@ -431,7 +428,7 @@ fn pre_deletion_checks(db: &Path, item: &serde_json::Value) -> (bool, String) {
             return (false, format!("主副本 id={primary} 不存在于数据库"));
         }
     }
-    let like_pat = format!("%{}%", ref_id);
+    let like_pat = format!("%{ref_id}%");
     let cr_rows = query_rows(
         db,
         &format!(
@@ -450,7 +447,7 @@ fn pre_deletion_checks(db: &Path, item: &serde_json::Value) -> (bool, String) {
             .iter()
             .filter_map(|r| r["cid"].as_str().map(String::from))
             .collect();
-        return (false, format!("被 chapter_reviews 引用: {:?}", ids));
+        return (false, format!("被 chapter_reviews 引用: {ids:?}"));
     }
     (true, "通过".to_string())
 }
@@ -522,16 +519,14 @@ fn execute_deletion(db: &Path, root: &Path, item: &serde_json::Value) -> Result<
 fn today_str() -> String {
     let secs = SystemTime::now()
         .duration_since(UNIX_EPOCH)
-        .map(|d| d.as_secs())
-        .unwrap_or(0);
+        .map_or(0, |d| d.as_secs());
     epoch_to_date(secs)
 }
 
 fn now_str() -> String {
     let secs = SystemTime::now()
         .duration_since(UNIX_EPOCH)
-        .map(|d| d.as_secs())
-        .unwrap_or(0);
+        .map_or(0, |d| d.as_secs());
     let (y, m, d, hh, mm, ss) = epoch_to_ymdhms(secs);
     format!("{y:04}-{m:02}-{d:02} {hh:02}:{mm:02}:{ss:02}")
 }
@@ -611,20 +606,20 @@ fn selftest_case(tmp: &Path, with_dups: bool) -> Result<CaseResult> {
         .to_vec()
         .iter()
         .chain(b"A".iter().cycle().take(20000))
-        .cloned()
+        .copied()
         .collect();
     let _ = fs::write(data.join("a.pdf"), &big_a);
     let _ = fs::write(data.join("b.pdf"), &big_a);
     let big_c: Vec<u8> = b"%PDF-1.4\n"
         .iter()
         .chain(b"C".iter().cycle().take(20000))
-        .cloned()
+        .copied()
         .collect();
     let _ = fs::write(data.join("c.pdf"), &big_c);
     let same: Vec<u8> = b"%PDF-1.4\n"
         .iter()
         .chain(b"D".iter().cycle().take(20000))
-        .cloned()
+        .copied()
         .collect();
     let _ = fs::write(data.join("d.pdf"), &same);
     let _ = fs::write(data.join("e.pdf"), &same);
@@ -863,7 +858,7 @@ fn selftest_case(tmp: &Path, with_dups: bool) -> Result<CaseResult> {
     })
 }
 
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments)]
 fn v1(
     rid: &str,
     fp: &str,
@@ -911,7 +906,7 @@ fn s9(tmp: &Path) -> Result<(String, bool, i64, bool, i64, bool)> {
         .to_vec()
         .iter()
         .chain(b"S".iter().cycle().take(20000))
-        .cloned()
+        .copied()
         .collect();
     let _ = fs::write(data.join("p.pdf"), &body);
     let _ = fs::write(data.join("q.pdf"), &body);
@@ -1016,7 +1011,7 @@ fn selftest() -> Result<ExitCode> {
         ),
         (
             "S9 单语句 CTE 幂等重跑",
-            format!("{:?}", s9),
+            format!("{s9:?}"),
             format!("{:?}", ("deleted", true, 1, true, 1, false)),
         ),
     ];

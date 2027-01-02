@@ -1,38 +1,31 @@
 # cargo-deny 配置（advisories／licenses／bans／sources 四节）
-# 依据：ADR-0027（基线）、ADR-0028（供应链门禁落点）；rust/engineering-standards.txt（standard.cargo-deny）。
-# 实测：cargo-deny 0.22.2，2026-12-04 本机实跑 `cargo deny check`。
-# 规则：exceptions 只能空；确需例外时逐条写 name／version／reason／expiry（失效时点），
-#   不得以“待补”占位，不得放宽到整类许可证。
+# 依据：ADR-0027（基线）、ADR-0028（供应链门禁落点）；rust/engineering-standards.txt；
+# 2027-01-01 三处 Rust 工作区 TOML 全量审计裁定。
+# 规则：exceptions 只能空；确需例外时逐条写 id／reason／expiry，不得以“待补”占位。
+
+[graph]
+targets = []
+
+[output]
+feature-depth = 1
 
 [advisories]
-version = 2
 # 已知漏洞一律阻断；确需临时容忍时逐条写 id／reason／expiry。
+# chrono 0.4.46、ttf-parser 0.25.1、paste 1.0.15 的 unmaintained 记录：到期
+# 2027-03-03（ADR-0027 季度复审日）后重新评估，替换或续期并入 ADR。
 ignore = [
-    # chrono 0.4.45 被 RUSTSEC-2026-0543 标为 unmaintained（INFO 级，2026-11-17 发布，无修复版本）。
-    # 处置：本批只改 deny.toml／ADR，不改业务源码；改用 time／jiff 属依赖替换，归后续批。
-    # 到期（2027-03-03，与 ADR-0027 季度复审同日）后重新评估：或完成替换，或再续期并入 ADR。
     { id = "RUSTSEC-2026-0543", reason = "chrono unmaintained（INFO）；替换 time/jiff 需改源码，归后续批；到期复审", expiry = "2027-03-03" },
-    # ttf-parser 0.25.1 被 RUSTSEC-2026-0192 标为 unmaintained（作者声明停止维护，INFO 级，无修复版本）。
-    # 用途仅 audit_page_assets B2 的 woff2 字体表解析单点；替代 skrifa 属依赖替换＋代码改动，归后续批。
-    # 到期（2027-03-03，与 ADR-0027 季度复审同日）后重新评估：或完成 skrifa 迁移，或再续期并入 ADR。
     { id = "RUSTSEC-2026-0192", reason = "ttf-parser unmaintained（INFO）；仅页面资产门禁单点使用；迁移 skrifa 归后续批；到期复审", expiry = "2027-03-03" },
-    # paste 1.0.15 被 RUSTSEC-2024-0436 标为 unmaintained（INFO 级，无修复版本；2026-12-21 审计 B4 补登记）。
-    # 为传递依赖，替换须改上游依赖链；到期（2027-03-03）后与其余两条一并复审。
     { id = "RUSTSEC-2024-0436", reason = "paste unmaintained（INFO）；传递依赖，替换须改上游链；到期复审", expiry = "2027-03-03" },
 ]
 yanked = "deny"
+# 停维 / 不健全的 crate 连传递依赖也纳入。
+unmaintained = "all"
+unsound = "all"
+unused-ignored-advisory = "deny"
 
 [licenses]
-version = 2
-confidence-threshold = 0.93
-# 允许清单按 2026-12-04 `cargo deny check` 实测依赖逐项核对：实际出现 MIT、Apache-2.0、
-# BSD-2-Clause、Unicode-3.0、Unlicense 五类（含 MIT OR Apache-2.0 组合）。下列为覆盖实测的
-# “最小充分集”，未列入无实际依赖的许可证；新增依赖若引入清单外许可证，先确认再补入本表。
-# 暂未出现、常见可补的候选（出现再加）：Apache-2.0 WITH LLVM-exception、ISC、
-# Unicode-DFS-2016、Zlib。
-# 2026-12-07 补 BSD-3-Clause：第九件 page_assets 拟引入 woff2-patched 0.4.0→brotli 7.0.0，
-# 其声明 “BSD-3-Clause AND MIT”（`cargo deny check` 实测，见 ADR-0029 spike）。BSD-3-Clause 为
-# permissive 无 copyleft，与既有 MIT／Apache 同类；补入后 allow＝六类，exceptions 仍保持空。
+# 最小充分集：按 2027-01-01 全部目标（含 dev）核对，实际出现的就是下列六类。
 allow = [
     "MIT",
     "Apache-2.0",
@@ -41,26 +34,83 @@ allow = [
     "Unicode-3.0",
     "Unlicense",
 ]
-# 允许清单的每一项都应有逐包核对依据；新增项应先跑 `cargo metadata` 确认确有该许可证依赖。
+confidence-threshold = 0.93
+include-dev = true
 exceptions = []
+unused-allowed-license = "deny"
+unused-license-exception = "deny"
+
+[licenses.private]
+# 成员全部 publish = false，但声明了 license = "BSD-2-Clause"，照常核对。
+ignore = false
 
 [bans]
-multiple-versions = "warn"
-# wildcards = "deny" 对私有 workspace 内以 path 引用成员 crate（如 dbtool→db-gates）的
-# 无版本号依赖会误判。本 workspace 的 crates 均未设 publish=false，cargo-deny 将其视为
-# public crate，allow-wildcard-paths 不适用；彻底修复须在各成员 Cargo.toml 加
-# publish=false 或给 path 依赖补版本号（属 Cargo.toml 修改，归另一批）。
-# 本批只写 deny.toml／ADR，故降级为 "warn" 并在注释中登记豁免；恢复硬阻断的判据见 ADR-0028。
+# 同一 crate 多版本一律阻断；当前的重复项全是上游传递依赖，逐条登记 skip。
+multiple-versions = "deny"
 wildcards = "deny"
 highlight = "all"
+workspace-default-features = "allow"
+external-default-features = "allow"
 allow = []
-deny = []
-skip = []
+# 禁入清单：不引入 OpenSSL / aws-lc / native-tls。
+deny = [
+    { crate = "openssl-sys", reason = "不引入 OpenSSL：C 依赖链大、windows-gnu 上难以构建。" },
+    { crate = "aws-lc-sys", reason = "需要 CMake/nasm 级别的 C 工具链；不得引入。" },
+    { crate = "aws-lc-rs", reason = "同 aws-lc-sys。" },
+    { crate = "native-tls", reason = "会拉入 OpenSSL / SChannel；不得引入。" },
+]
+skip = [
+    { crate = "syn@2.0.119", reason = "serde/thiserror 链仍用 syn 2，其它依赖已升 syn 3；待上游统一。" },
+    { crate = "syn@3.0.10", reason = "较新依赖使用 syn 3；两代并存为上游事实。" },
+    { crate = "windows-link@0.2.1", reason = "windows-sys 0.61 的依赖。" },
+    { crate = "windows-link@0.101.0", reason = "windows-sys 0.101 的依赖。" },
+    { crate = "windows-sys@0.61.2", reason = "winapi-util（same-file）等旧链依赖。" },
+    { crate = "windows-sys@0.101.0", reason = "较新依赖使用 windows-sys 0.101。" },
+]
 skip-tree = []
+
+# 构建脚本管控：构建脚本是构建期的任意代码执行；白名单按 Cargo.lock 逐个核对。
+[bans.build]
+allow-build-scripts = [
+    "anyhow",
+    "cpufeatures",
+    "crc32fast",
+    "iana-time-zone-haiku",
+    "libc",
+    "num-traits",
+    "paste",
+    "proc-macro2",
+    "quote",
+    "radium",
+    "rustversion",
+    "serde",
+    "serde_core",
+    "serde_json",
+    "thiserror",
+    "walkdir",
+    "wasm-bindgen",
+    "wasm-bindgen-shared",
+    "zmij",
+]
+executables = "deny"
+interpreted = "deny"
+enable-builtin-globs = true
+
+# 豁免必须钉到具体构建脚本的 SHA-256：构建脚本一变，豁免即失效、重新进入审查。
+# walkdir 的 compare/walk.py 是维护者的对比脚本，与构建无关，从不执行。
+[[bans.build.bypass]]
+name = "walkdir"
+build-script = "248fc347d86c50210b57a8c40bb829c974c0a8ab6b2462ec916d2ffdab2fa488"
+allow-globs = ["compare/walk.py"]
+
+# wasm-bindgen-macro 的 src/worker.js 是运行时给 wasm 用的 JS 片段，只在
+# wasm32 目标参与打包（本工作区不使用 wasm），不是构建期脚本。
+[[bans.build.bypass]]
+name = "wasm-bindgen-macro"
+allow-globs = ["src/worker.js"]
 
 [sources]
 unknown-registry = "deny"
 unknown-git = "deny"
-# Cargo.lock 记录 crates.io 规范源；本机 rsproxy 镜像只替换下载端点，不改锁文件源标识。
 allow-registry = ["https://github.com/rust-lang/crates.io-index"]
 allow-git = []

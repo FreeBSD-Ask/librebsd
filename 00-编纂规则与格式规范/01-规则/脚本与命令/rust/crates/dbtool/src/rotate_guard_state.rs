@@ -1,4 +1,4 @@
-//! `dbtool rotate-guard-state` —— claimdb_guard 快照多槽轮换与污染识别（批 46；
+//! `dbtool rotate-guard-state` —— `claimdb_guard` 快照多槽轮换与污染识别（批 46；
 //! 替代 `rotate_guard_state.py`）。
 //!
 //! 判据：只用快照 JSON 自带指标（`fact_max_pct`／`upd_max_pct`／`distinct/rows`）
@@ -165,7 +165,7 @@ fn encode(j: &J, level: usize, out: &mut String) {
             } else {
                 out.push_str("[\n");
                 for (i, item) in items.iter().enumerate() {
-                    for _ in 0..(level + 1) {
+                    for _ in 0..=level {
                         out.push(' ');
                     }
                     encode(item, level + 1, out);
@@ -186,7 +186,7 @@ fn encode(j: &J, level: usize, out: &mut String) {
             } else {
                 out.push_str("{\n");
                 for (i, (k, v)) in pairs.iter().enumerate() {
-                    for _ in 0..(level + 1) {
+                    for _ in 0..=level {
                         out.push(' ');
                     }
                     out.push_str(&py_json_str(k));
@@ -265,7 +265,7 @@ fn truthy(v: &Value) -> bool {
     match v {
         Value::Null => false,
         Value::Bool(b) => *b,
-        Value::Number(n) => n.as_f64().map(|f| f != 0.0).unwrap_or(false),
+        Value::Number(n) => n.as_f64().is_some_and(|f| f != 0.0),
         Value::String(s) => !s.is_empty(),
         Value::Array(a) => !a.is_empty(),
         Value::Object(m) => !m.is_empty(),
@@ -275,7 +275,7 @@ fn truthy(v: &Value) -> bool {
 fn truthy_num(v: Option<&Value>) -> Num {
     match v {
         None | Some(Value::Null) => Num::Int(0),
-        Some(Value::Bool(b)) => Num::Int(if *b { 1 } else { 0 }),
+        Some(Value::Bool(b)) => Num::Int(i64::from(*b)),
         Some(Value::Number(n)) => {
             if let Some(i) = n.as_i64() {
                 Num::Int(i)
@@ -300,18 +300,18 @@ fn round_num(v: Option<&Value>, nd: usize) -> J {
 fn distinct_ratio(claims: &Value) -> Option<f64> {
     let obj = claims.as_object()?;
     let rows_v = obj.get("rows");
-    let rows_truthy = rows_v.map(truthy).unwrap_or(false);
+    let rows_truthy = rows_v.is_some_and(truthy);
     if !rows_truthy {
         return None;
     }
-    let rows = rows_v.and_then(|v| v.as_f64()).unwrap_or(0.0);
+    let rows = rows_v.and_then(Value::as_f64).unwrap_or(0.0);
     if rows == 0.0 {
         return None;
     }
     let dd = obj
         .get("fact_distinct")
         .filter(|v| truthy(v))
-        .and_then(|v| v.as_f64())
+        .and_then(Value::as_f64)
         .unwrap_or(0.0);
     Some(py_round(dd / rows, 6))
 }
@@ -326,7 +326,7 @@ fn verdict(claims: &Value) -> (String, Vec<String>) {
             );
         }
     };
-    let rows_truthy = obj.get("rows").map(truthy).unwrap_or(false);
+    let rows_truthy = obj.get("rows").is_some_and(truthy);
     if !rows_truthy {
         return (
             "unknown".to_string(),
@@ -336,11 +336,11 @@ fn verdict(claims: &Value) -> (String, Vec<String>) {
     let fmp = obj
         .get("fact_max_pct")
         .filter(|v| !v.is_null())
-        .and_then(|v| v.as_f64());
+        .and_then(Value::as_f64);
     let ump = obj
         .get("upd_max_pct")
         .filter(|v| !v.is_null())
-        .and_then(|v| v.as_f64());
+        .and_then(Value::as_f64);
     let dr = distinct_ratio(claims);
     let mut notes: Vec<String> = Vec::new();
     if let Some(f) = fmp
@@ -581,15 +581,14 @@ impl Row {
                 "schema".into(),
                 self.schema
                     .as_ref()
-                    .map(|s| jstr(s.as_str()))
-                    .unwrap_or(J::Null),
+                    .map_or(J::Null, |s| jstr(s.as_str())),
             ),
             ("updated_at".into(), self.updated_at.clone()),
             ("claim_rows".into(), self.claim_rows.clone()),
             ("fact_distinct".into(), self.fact_distinct.clone()),
             (
                 "distinct_ratio".into(),
-                self.distinct_ratio.map(J::Float).unwrap_or(J::Null),
+                self.distinct_ratio.map_or(J::Null, J::Float),
             ),
             ("fact_max_pct".into(), self.fact_max_pct.clone()),
             ("upd_max_pct".into(), self.upd_max_pct.clone()),
@@ -678,7 +677,7 @@ fn row_for(path: &str, source: &str) -> Row {
         dbs = m.keys().cloned().collect();
         dbs.sort();
     }
-    let size = fs::metadata(path).map(|m| m.len()).unwrap_or(0);
+    let size = fs::metadata(path).map_or(0, |m| m.len());
     let md5 = md5_hex(&raw);
     let at = at_from_meta(path);
     Row {
@@ -725,7 +724,7 @@ fn all_slots(base: &str) -> Vec<Row> {
 }
 
 fn dump(o: &mut Out, rows: &[Row]) {
-    let arr = J::Arr(rows.iter().map(|r| r.to_json()).collect());
+    let arr = J::Arr(rows.iter().map(Row::to_json).collect());
     push_json(o, &arr);
 }
 
@@ -759,8 +758,7 @@ fn atomic_copy(src: &str, dst: &str) {
     let dir = dst_path.parent().unwrap_or_else(|| Path::new("."));
     let uniq = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
-        .map(|d| d.as_nanos())
-        .unwrap_or(0);
+        .map_or(0, |d| d.as_nanos());
     let tmp = dir.join(format!(".rgs_tmp_{}_{}", std::process::id(), uniq));
     if fs::write(&tmp, &data).is_ok() && fs::rename(&tmp, dst_path).is_err() {
         let _ = fs::remove_file(&tmp);
@@ -838,8 +836,8 @@ fn cmd_health(base_arg: Option<&str>, verbose: bool) -> Out {
         .iter()
         .filter(|r| matches!(r.verdict(), "poisoned" | "suspect" | "unreadable"))
         .count();
-    let newest_healthy = good.last().map(|r| jstr(r.name())).unwrap_or(J::Null);
-    let newest_slot = rows.last().map(|r| jstr(r.name())).unwrap_or(J::Null);
+    let newest_healthy = good.last().map_or(J::Null, |r| jstr(r.name()));
+    let newest_slot = rows.last().map_or(J::Null, |r| jstr(r.name()));
     let summary = J::Obj(vec![
         ("total".into(), J::Int(rows.len() as i64)),
         ("healthy".into(), J::Int(good.len() as i64)),
@@ -852,7 +850,7 @@ fn cmd_health(base_arg: Option<&str>, verbose: bool) -> Out {
     if verbose {
         dump(&mut o, &rows);
     }
-    o.code = if good.is_empty() { 1 } else { 0 };
+    o.code = u8::from(good.is_empty());
     o
 }
 
@@ -947,11 +945,11 @@ fn cmd_restore(base_arg: Option<&str>, slot: Option<&str>, force: bool, dry_run:
                 ("verdict".into(), jstr(c.verdict())),
                 (
                     "distinct_ratio".into(),
-                    c.distinct_ratio.map(J::Float).unwrap_or(J::Null),
+                    c.distinct_ratio.map_or(J::Null, J::Float),
                 ),
             ]),
         };
-        let changed = cur.as_ref().map(|c| c.md5() != t.md5()).unwrap_or(false);
+        let changed = cur.as_ref().is_some_and(|c| c.md5() != t.md5());
         let doc = J::Obj(vec![
             ("ok".into(), J::Bool(true)),
             ("dry_run".into(), J::Bool(true)),
@@ -960,7 +958,7 @@ fn cmd_restore(base_arg: Option<&str>, slot: Option<&str>, force: bool, dry_run:
             ("slot_at".into(), jstr(&t.at)),
             (
                 "slot_distinct_ratio".into(),
-                t.distinct_ratio.map(J::Float).unwrap_or(J::Null),
+                t.distinct_ratio.map_or(J::Null, J::Float),
             ),
             ("current".into(), current),
             ("changed".into(), J::Bool(changed)),
@@ -986,13 +984,13 @@ fn cmd_restore(base_arg: Option<&str>, slot: Option<&str>, force: bool, dry_run:
         ("verdict".into(), jstr(t.verdict())),
         (
             "distinct_ratio".into(),
-            t.distinct_ratio.map(J::Float).unwrap_or(J::Null),
+            t.distinct_ratio.map_or(J::Null, J::Float),
         ),
         ("fact_max_pct".into(), t.fact_max_pct.clone()),
         ("into".into(), jstr(&sp)),
         (
             "previous_backup".into(),
-            pre.as_ref().map(|p| jstr(basename(p))).unwrap_or(J::Null),
+            pre.as_ref().map_or(J::Null, |p| jstr(basename(p))),
         ),
         (
             "next".into(),
@@ -1200,8 +1198,7 @@ fn selftest() -> Out {
         std::process::id(),
         std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
-            .map(|d| d.as_nanos())
-            .unwrap_or(0)
+            .map_or(0, |d| d.as_nanos())
     ));
     let _ = fs::create_dir_all(&base_dir);
     let mut fails: Vec<String> = Vec::new();
@@ -1291,8 +1288,7 @@ fn selftest() -> Out {
             && arr.len() == 3
             && names
                 .last()
-                .map(|n| n.starts_with(SLOT_PREFIX))
-                .unwrap_or(false),
+                .is_some_and(|n| n.starts_with(SLOT_PREFIX)),
         format!("{} {names:?}", o.code)
     );
 
@@ -1435,7 +1431,7 @@ fn selftest() -> Out {
             format!("{} 项未通过", fails.len())
         }
     ));
-    o.code = if fails.is_empty() { 0 } else { 1 };
+    o.code = u8::from(!fails.is_empty());
     o
 }
 

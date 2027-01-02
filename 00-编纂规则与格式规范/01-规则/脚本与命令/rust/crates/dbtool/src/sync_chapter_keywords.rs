@@ -1,4 +1,4 @@
-//! 章节检索关键词库同步器（替代 sync_chapter_keywords.py）。
+//! 章节检索关键词库同步器（替代 `sync_chapter_keywords.py`）。
 //!
 //! 职责：SUMMARY.md 每次更新时，同批把 `05-卷册大纲/chapter_keywords.json` 对齐到磁盘实况。
 //! 库结构：键＝`V%02d-C%03d`，值＝{volume,title,subs,keywords}。
@@ -148,13 +148,12 @@ fn scan(out_dir: &Path) -> Vec<Row> {
     let secfile = rx(r"^(\d+\.\d+(?:\.\d+)?)-.*\.md$");
     let secnum = rx(r"^(\d+)\.(\d+)");
     let mut vols: Vec<String> = fs::read_dir(out_dir)
-        .map(|rd| {
-            rd.filter_map(|e| e.ok())
+        .map_or_default(|rd| {
+            rd.filter_map(std::result::Result::ok)
                 .map(|e| e.file_name().to_string_lossy().to_string())
                 .filter(|d| out_dir.join(d).is_dir() && volno.is_match(d))
                 .collect()
-        })
-        .unwrap_or_default();
+        });
     vols.sort_by_key(|d| {
         volno
             .captures(d)
@@ -165,13 +164,12 @@ fn scan(out_dir: &Path) -> Vec<Row> {
     for v in vols {
         let vdir = out_dir.join(&v);
         let mut chs: Vec<String> = fs::read_dir(&vdir)
-            .map(|rd| {
-                rd.filter_map(|e| e.ok())
+            .map_or_default(|rd| {
+                rd.filter_map(std::result::Result::ok)
                     .map(|e| e.file_name().to_string_lossy().to_string())
                     .filter(|d| vdir.join(d).is_dir() && chno.is_match(d))
                     .collect()
-            })
-            .unwrap_or_default();
+            });
         chs.sort_by_key(|d| {
             chno.captures(d)
                 .and_then(|c| c[1].parse::<i32>().ok())
@@ -184,12 +182,11 @@ fn scan(out_dir: &Path) -> Vec<Row> {
                 .and_then(|x| x[1].parse().ok())
                 .unwrap_or(0);
             let mut files: Vec<String> = fs::read_dir(&cdir)
-                .map(|rd| {
-                    rd.filter_map(|e| e.ok())
+                .map_or_default(|rd| {
+                    rd.filter_map(std::result::Result::ok)
                         .map(|e| e.file_name().to_string_lossy().to_string())
                         .collect()
-                })
-                .unwrap_or_default();
+                });
             files.sort();
             let mut secs: Vec<String> = files
                 .iter()
@@ -199,20 +196,18 @@ fn scan(out_dir: &Path) -> Vec<Row> {
             secs.sort_by_key(|f| {
                 secnum
                     .captures(f)
-                    .map(|m| {
+                    .map_or((0, 0), |m| {
                         (
                             m[1].parse::<i64>().unwrap_or(0),
                             m[2].parse::<i64>().unwrap_or(0),
                         )
                     })
-                    .unwrap_or((0, 0))
             });
             let mut sub_rows: Vec<String> = Vec::new();
             for f in &secs {
                 let num = rx(r"^(\d+\.\d+(?:\.\d+)?)-")
                     .captures(f)
-                    .map(|m| m[1].to_string())
-                    .unwrap_or_default();
+                    .map_or_default(|m| m[1].to_string());
                 let mut t =
                     h1(&cdir.join(f)).unwrap_or_else(|| f[..f.len().saturating_sub(3)].to_string());
                 t = rx(&format!(r"^{}\s*", regex::escape(&num)))
@@ -221,7 +216,7 @@ fn scan(out_dir: &Path) -> Vec<Row> {
                 sub_rows.push(format!("{num} {}", norm(&t)).trim().to_string());
             }
             let ch_h1 = h1(&cdir.join("概述.md")).unwrap_or_else(|| c.clone());
-            let title = rx(&format!(r"^第\s*{}\s*章\s*", gn))
+            let title = rx(&format!(r"^第\s*{gn}\s*章\s*"))
                 .replace(&ch_h1, "")
                 .trim()
                 .to_string();
@@ -299,18 +294,16 @@ fn load_current(path: &Path) -> std::result::Result<Book, i32> {
             out.insert(
                 k,
                 Chapter {
-                    volume: v.get("volume").map(vs).unwrap_or_default(),
-                    title: v.get("title").map(vs).unwrap_or_default(),
+                    volume: v.get("volume").map_or_default(vs),
+                    title: v.get("title").map_or_default(vs),
                     subs: v
                         .get("subs")
                         .and_then(|x| x.as_array())
-                        .map(|a| a.iter().map(vs).collect())
-                        .unwrap_or_default(),
+                        .map_or_default(|a| a.iter().map(vs).collect()),
                     keywords: v
                         .get("keywords")
                         .and_then(|x| x.as_array())
-                        .map(|a| a.iter().map(vs).collect())
-                        .unwrap_or_default(),
+                        .map_or_default(|a| a.iter().map(vs).collect()),
                 },
             );
         }
@@ -334,14 +327,13 @@ fn build(rows: &[Row], cur: &Book) -> (Book, Vec<String>) {
         let prev = cur.get(&key).cloned();
         let mut kws: Vec<String> = prev
             .as_ref()
-            .map(|p| {
+            .map_or_default(|p| {
                 p.keywords
                     .iter()
                     .filter(|k| term.is_match(k))
                     .cloned()
                     .collect()
-            })
-            .unwrap_or_default();
+            });
         if kws.is_empty() {
             kws = derive(&r.h1, &r.subs);
             derived.push(key.clone());
@@ -362,15 +354,14 @@ fn build(rows: &[Row], cur: &Book) -> (Book, Vec<String>) {
 fn ch_key(k: &str) -> (i64, i64) {
     rx(r"^V(\d+)-C(\d+)$")
         .captures(k)
-        .map(|m| (m[1].parse().unwrap_or(0), m[2].parse().unwrap_or(0)))
-        .unwrap_or((
+        .map_or((
             0,
             if k.chars().all(|c| c.is_ascii_digit()) {
                 k.parse().unwrap_or(0)
             } else {
                 0
             },
-        ))
+        ), |m| (m[1].parse().unwrap_or(0), m[2].parse().unwrap_or(0)))
 }
 
 fn py_repr(s: &str) -> String {
@@ -478,8 +469,7 @@ fn cmd_selftest() -> i32 {
     }
     let kw = base
         .get("V01-C001")
-        .map(|c| c.keywords.clone())
-        .unwrap_or_default();
+        .map_or_default(|c| c.keywords.clone());
     if !(kw.contains(&"alpha".to_string()) && kw.contains(&"beta".to_string())) {
         say!("selftest: FAIL 派生词表 {:?}", derived);
         let _ = fs::remove_dir_all(&tmp);
@@ -630,7 +620,7 @@ fn main_flow(repo: &Path, o: &Opts) -> i32 {
             derived
                 .iter()
                 .take(20)
-                .map(|x| x.as_str())
+                .map(String::as_str)
                 .collect::<Vec<_>>()
                 .join(","),
             if derived.len() > 20 { "…" } else { "" }
@@ -665,7 +655,7 @@ fn main_flow(repo: &Path, o: &Opts) -> i32 {
         return 0;
     }
     say!("[dry] 未写盘；加 --write 落盘");
-    if structural.is_empty() { 0 } else { 1 }
+    i32::from(!structural.is_empty())
 }
 
 pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {

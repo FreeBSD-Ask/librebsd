@@ -127,8 +127,8 @@ fn approved_vols(mapdir: &Path) -> std::collections::BTreeMap<i32, String> {
     };
     let name_re = rx(r"^V(\d{1,3})\.title\.ok$");
     let mut names: Vec<String> = rd
-        .filter_map(|e| e.ok())
-        .filter_map(|e| e.file_name().to_str().map(|s| s.to_string()))
+        .filter_map(std::result::Result::ok)
+        .filter_map(|e| e.file_name().to_str().map(ToString::to_string))
         .collect();
     names.sort();
     for fnm in names {
@@ -176,7 +176,7 @@ struct Frag {
     evidence: String,
 }
 
-/// fragments → {vol: {(M,N): [Frag]}}（已按 sub_no 升序）。
+/// fragments → {vol: {(M,N): [Frag]}}（已按 `sub_no` 升序）。
 fn load_fragments(
     mapdir: &Path,
 ) -> std::collections::BTreeMap<i32, std::collections::BTreeMap<(i32, i32), Vec<Frag>>> {
@@ -191,8 +191,8 @@ fn load_fragments(
     };
     let name_re = rx(r"^V(\d{1,3})\.tsv$");
     let mut names: Vec<String> = rd
-        .filter_map(|e| e.ok())
-        .filter_map(|e| e.file_name().to_str().map(|s| s.to_string()))
+        .filter_map(std::result::Result::ok)
+        .filter_map(|e| e.file_name().to_str().map(ToString::to_string))
         .collect();
     names.sort();
     for fnm in names {
@@ -218,13 +218,10 @@ fn load_fragments(
         }
         let sub_re = rx(r"^(\d{1,3})\.(\d{1,3})\.(\d{1,4})$");
         for r in &tsv.rows {
-            let sub_no = r.get("sub_no").map(|s| s.trim()).unwrap_or("");
-            let ms = match sub_re.captures(sub_no) {
-                Some(c) => c,
-                None => {
-                    esay!("FATAL fragment {fnm} sub_no 形制非法：{sub_no:?}");
-                    std::process::exit(2);
-                }
+            let sub_no = r.get("sub_no").map_or("", |s| s.trim());
+            let ms = if let Some(c) = sub_re.captures(sub_no) { c } else {
+                esay!("FATAL fragment {fnm} sub_no 形制非法：{sub_no:?}");
+                std::process::exit(2);
             };
             let m = ms[1].parse::<i32>().unwrap_or(0);
             let n = ms[2].parse::<i32>().unwrap_or(0);
@@ -237,12 +234,10 @@ fn load_fragments(
                     sub: p,
                     title: r
                         .get("title")
-                        .map(|s| s.trim().to_string())
-                        .unwrap_or_default(),
+                        .map_or_default(|s| s.trim().to_string()),
                     evidence: r
                         .get("evidence")
-                        .map(|s| s.trim().to_string())
-                        .unwrap_or_default(),
+                        .map_or_default(|s| s.trim().to_string()),
                 });
         }
     }
@@ -256,10 +251,10 @@ fn load_fragments(
 
 fn sub_line(sec: (i32, i32), p: i32, title: &str, evid: &str) -> String {
     let num = format!("{}.{}.{}", sec.0, sec.1, p);
-    if !evid.is_empty() {
-        format!("  - {num} {title}@@〔{evid}〕")
-    } else {
+    if evid.is_empty() {
         format!("  - {num} {title}")
+    } else {
+        format!("  - {num} {title}@@〔{evid}〕")
     }
 }
 
@@ -283,7 +278,7 @@ fn flush_secsubs(
         (Some(v), Some(sec), start) => (v, sec, start),
         _ => return,
     };
-    let want: Option<&Vec<Frag>> = if allowed.get(&v).map(|s| s.as_str()) == Some("OK") {
+    let want: Option<&Vec<Frag>> = if allowed.get(&v).map(String::as_str) == Some("OK") {
         frags.get(&v).and_then(|m| m.get(&sec))
     } else {
         None
@@ -336,7 +331,9 @@ fn flush_secsubs(
         if want_keys.contains(&p) {
             let f = want.iter().find(|x| x.sub == p).unwrap();
             let new = sub_line(sec, p, &f.title, &f.evidence);
-            if new != item.1 {
+            if new == item.1 {
+                report.push(format!("V{:02} {}.{}.{} 同", v, sec.0, sec.1, p));
+            } else {
                 *changed = true;
                 report.push(format!(
                     "V{:02} {}.{}.{} 改 {:?}",
@@ -346,8 +343,6 @@ fn flush_secsubs(
                     p,
                     f.title.chars().take(20).collect::<String>()
                 ));
-            } else {
-                report.push(format!("V{:02} {}.{}.{} 同", v, sec.0, sec.1, p));
             }
             rebuilt.push(new);
             emitted.insert(p);
@@ -387,8 +382,8 @@ fn merge(
     strict: bool,
 ) -> (Option<String>, Vec<String>, bool) {
     let txt = fs::read_to_string(outline_path).unwrap_or_default();
-    let mut lines: Vec<String> = txt.split('\n').map(|s| s.to_string()).collect();
-    if lines.last().map(|s| s.is_empty()).unwrap_or(false) {
+    let mut lines: Vec<String> = txt.split('\n').map(ToString::to_string).collect();
+    if lines.last().is_some_and(String::is_empty) {
         lines.pop();
     }
     let mut report: Vec<String> = Vec::new();
@@ -633,8 +628,7 @@ fn cmd_selftest() -> i32 {
     );
     let has_change = new
         .as_deref()
-        .map(|t| t.contains("1.1.1") && t.contains("1.1.2"))
-        .unwrap_or(false);
+        .is_some_and(|t| t.contains("1.1.1") && t.contains("1.1.2"));
     if has_change {
         ok.push("正例 有变更".into());
     } else {
@@ -670,8 +664,7 @@ fn cmd_selftest() -> i32 {
     .0;
     let deleted = new3
         .as_deref()
-        .map(|t| !t.contains("1.1.2"))
-        .unwrap_or(false);
+        .is_some_and(|t| !t.contains("1.1.2"));
     if deleted {
         ok.push("正例 删行同步".into());
     } else {
@@ -715,7 +708,7 @@ fn cmd_selftest() -> i32 {
         say!("  [FAIL] {x} ");
     }
     say!("自检 {} 项，失败 {} 项", ok.len() + bad.len(), bad.len());
-    if bad.is_empty() { 0 } else { 1 }
+    i32::from(!bad.is_empty())
 }
 
 pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {

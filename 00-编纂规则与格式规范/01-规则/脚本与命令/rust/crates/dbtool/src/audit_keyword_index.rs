@@ -1,7 +1,7 @@
-//! `dbtool audit-keyword-index` —— 主题词索引门禁（第二十七件；替代 audit_keyword_index.py）。
+//! `dbtool audit-keyword-index` —— 主题词索引门禁（第二十七件；替代 `audit_keyword_index.py`）。
 //!
-//! 判据七组：A schema／计数；B 覆盖与题面双射（委派 build_theme_index::check_all）；C 词质；
-//! D 侧面；E 对齐码；F 反查一致；G 尺寸。`--list` 委派 list_stats；`--selftest` 七类负向夹具。
+//! 判据七组：A schema／计数；B 覆盖与题面双射（委派 `build_theme_index::check_all）；C` 词质；
+//! D 侧面；E 对齐码；F 反查一致；G 尺寸。`--list` 委派 `list_stats`；`--selftest` 七类负向夹具。
 //!
 //! 退出码：0 PASS；1 FAIL；2 致命。
 
@@ -75,17 +75,15 @@ fn check_dir(out_dir: &Path, structure: bool) -> (Vec<Diag>, Vec<Diag>) {
     }
     let banned: HashSet<String> = bti::obj_get(&vocab_obj, "banned")
         .and_then(bti::as_arr)
-        .map(|a| {
+        .map_or_default(|a| {
             a.iter()
                 .filter_map(bti::as_str)
-                .map(|s| s.to_string())
+                .map(ToString::to_string)
                 .collect()
-        })
-        .unwrap_or_default();
+        });
     let projects: HashSet<String> = bti::obj_get(&vocab_obj, "projects")
         .and_then(bti::as_obj)
-        .map(|o| o.iter().map(|(k, _)| k.clone()).collect())
-        .unwrap_or_default();
+        .map_or_default(|o| o.iter().map(|(k, _)| k.clone()).collect());
     let mut tech_all: HashSet<String> = HashSet::new();
     for c in &concepts {
         if let Some(ts) = bti::as_obj(c)
@@ -141,8 +139,7 @@ fn check_dir(out_dir: &Path, structure: bool) -> (Vec<Diag>, Vec<Diag>) {
     }
     let n_ch = bti::obj_get(&kw_obj, "chapters")
         .and_then(bti::as_obj)
-        .map(|o| o.len())
-        .unwrap_or(0) as i64;
+        .map_or(0, Vec::len) as i64;
     if def_int("chapters") != n_ch {
         problems.push(("A2".into(), "meta.chapters 与章键数不符".into()));
     }
@@ -180,7 +177,7 @@ fn check_dir(out_dir: &Path, structure: bool) -> (Vec<Diag>, Vec<Diag>) {
             .to_string();
         if is_meta {
             if !(bti::META_MIN..=bti::META_MAX).contains(&n) {
-                problems.push(("C1".into(), format!("元节 {} 词数 {} 越界", sid, n)));
+                problems.push(("C1".into(), format!("元节 {sid} 词数 {n} 越界")));
             }
             for cid in &themes {
                 let broader = by_id
@@ -190,21 +187,21 @@ fn check_dir(out_dir: &Path, structure: bool) -> (Vec<Diag>, Vec<Diag>) {
                     .and_then(bti::as_str)
                     .unwrap_or("");
                 if broader != bti::META_DOMAIN {
-                    problems.push(("C1".into(), format!("元节 {} 主题 {} 非史学域", sid, cid)));
+                    problems.push(("C1".into(), format!("元节 {sid} 主题 {cid} 非史学域")));
                 }
             }
             if !auto.is_empty() {
-                problems.push(("C1".into(), format!("元节 {} 不得有补位词", sid)));
+                problems.push(("C1".into(), format!("元节 {sid} 不得有补位词")));
             }
         } else if !(bti::MIN_T..=bti::MAX_T).contains(&n) {
-            problems.push(("C1".into(), format!("节 {} 词数 {} 越界", sid, n)));
+            problems.push(("C1".into(), format!("节 {sid} 词数 {n} 越界")));
         }
         if auto.len() > 2 {
-            problems.push(("C4".into(), format!("节 {} 补位词 >2", sid)));
+            problems.push(("C4".into(), format!("节 {sid} 补位词 >2")));
         }
         for a in &auto {
             if !title.contains(a.as_str()) || banned.contains(a) || !a.chars().any(is_cjk) {
-                problems.push(("C4".into(), format!("节 {} 补位词非法：{}", sid, a)));
+                problems.push(("C4".into(), format!("节 {sid} 补位词非法：{a}")));
             }
         }
         for cid in &themes {
@@ -212,12 +209,9 @@ fn check_dir(out_dir: &Path, structure: bool) -> (Vec<Diag>, Vec<Diag>) {
             if !is_meta {
                 *share_norm.entry(cid.clone()).or_insert(0) += 1;
             }
-            let c = match by_id.get(cid) {
-                Some(c) => c,
-                None => {
-                    problems.push(("C0".into(), format!("节 {} 引用词表外主题 {}", sid, cid)));
-                    continue;
-                }
+            let c = if let Some(c) = by_id.get(cid) { c } else {
+                problems.push(("C0".into(), format!("节 {sid} 引用词表外主题 {cid}")));
+                continue;
             };
             let pref = bti::as_obj(c)
                 .and_then(|o| bti::obj_get(o, "prefLabel"))
@@ -228,7 +222,7 @@ fn check_dir(out_dir: &Path, structure: bool) -> (Vec<Diag>, Vec<Diag>) {
                 .and_then(bti::as_obj)
                 .and_then(|o| bti::obj_get(o, "label"))
                 .and_then(bti::as_str)
-                .map(|s| s.to_string());
+                .map(ToString::to_string);
             let lab = match idx_label {
                 Some(l) if !l.is_empty() => l,
                 _ => pref.clone(),
@@ -236,11 +230,11 @@ fn check_dir(out_dir: &Path, structure: bool) -> (Vec<Diag>, Vec<Diag>) {
             if lab != pref {
                 problems.push((
                     "C7".into(),
-                    format!("索引标签与词表不符：{} ≠ {}", lab, pref),
+                    format!("索引标签与词表不符：{lab} ≠ {pref}"),
                 ));
             }
             if banned.contains(&lab) {
-                problems.push(("C2".into(), format!("节 {} 主题为禁用泛词：{}", sid, lab)));
+                problems.push(("C2".into(), format!("节 {sid} 主题为禁用泛词：{lab}")));
             }
             let cjk = lab.chars().filter(|c| is_cjk(*c)).count();
             let other = lab
@@ -248,7 +242,7 @@ fn check_dir(out_dir: &Path, structure: bool) -> (Vec<Diag>, Vec<Diag>) {
                 .filter(|c| c.is_alphanumeric() && !is_cjk(*c))
                 .count();
             if cjk < 1 || cjk < other {
-                problems.push(("C3".into(), format!("主题正名中文占比不足：{}", lab)));
+                problems.push(("C3".into(), format!("主题正名中文占比不足：{lab}")));
             }
         }
     }
@@ -257,7 +251,7 @@ fn check_dir(out_dir: &Path, structure: bool) -> (Vec<Diag>, Vec<Diag>) {
     let mut used: HashSet<String> = share.keys().cloned().collect();
     for (_, row) in &secs {
         for d in bti::arr_strings(
-            bti::as_obj(row).map(|x| x.as_slice()).unwrap_or(&[]),
+            bti::as_obj(row).map(Vec::as_slice).unwrap_or(&[]),
             "domains",
         ) {
             used.insert(d);
@@ -268,7 +262,7 @@ fn check_dir(out_dir: &Path, structure: bool) -> (Vec<Diag>, Vec<Diag>) {
         .cloned()
         .unwrap_or_default();
     for (_, row) in &delta {
-        for cid in bti::arr_strings(bti::as_obj(row).map(|x| x.as_slice()).unwrap_or(&[]), "add") {
+        for cid in bti::arr_strings(bti::as_obj(row).map(Vec::as_slice).unwrap_or(&[]), "add") {
             used.insert(cid);
         }
     }
@@ -312,7 +306,7 @@ fn check_dir(out_dir: &Path, structure: bool) -> (Vec<Diag>, Vec<Diag>) {
             .collect();
         unused.sort();
         if !unused.is_empty() {
-            let head: Vec<&str> = unused.iter().take(5).map(|s| s.as_str()).collect();
+            let head: Vec<&str> = unused.iter().take(5).map(String::as_str).collect();
             warns.push((
                 "C6".into(),
                 format!("词表概念零使用 {} 个（如 {:?}）", unused.len(), head),
@@ -325,16 +319,16 @@ fn check_dir(out_dir: &Path, structure: bool) -> (Vec<Diag>, Vec<Diag>) {
         let ro = bti::as_obj(row).cloned().unwrap_or_default();
         let tech = bti::arr_strings(&ro, "technical_terms");
         if tech.len() > 8 {
-            problems.push(("D2".into(), format!("节 {} technical_terms >8", sid)));
+            problems.push(("D2".into(), format!("节 {sid} technical_terms >8")));
         }
         for t in &tech {
             if !tech_all.contains(&t.to_lowercase()) {
-                problems.push(("D2".into(), format!("节 {} 技术词不在词表：{}", sid, t)));
+                problems.push(("D2".into(), format!("节 {sid} 技术词不在词表：{t}")));
             }
         }
         for p in bti::arr_strings(&ro, "projects") {
             if !projects.contains(&p) {
-                problems.push(("D1".into(), format!("节 {} 未知项目侧面：{}", sid, p)));
+                problems.push(("D1".into(), format!("节 {sid} 未知项目侧面：{p}")));
             }
         }
     }
@@ -346,10 +340,10 @@ fn check_dir(out_dir: &Path, structure: bool) -> (Vec<Diag>, Vec<Diag>) {
         let clc = bti::obj_get(&o, "clc").and_then(bti::as_str).unwrap_or("");
         let id = bti::obj_get(&o, "id").and_then(bti::as_str).unwrap_or("");
         if !ccs.is_empty() && !ccs_re().is_match(ccs) {
-            problems.push(("E1".into(), format!("ccs 格式非法：{}（{}）", id, ccs)));
+            problems.push(("E1".into(), format!("ccs 格式非法：{id}（{ccs}）")));
         }
         if !clc.is_empty() && !clc_re().is_match(clc) {
-            problems.push(("E2".into(), format!("clc 格式非法：{}（{}）", id, clc)));
+            problems.push(("E2".into(), format!("clc 格式非法：{id}（{clc}）")));
         }
     }
 
@@ -360,8 +354,7 @@ fn check_dir(out_dir: &Path, structure: bool) -> (Vec<Diag>, Vec<Diag>) {
     }
     let rev_keys: HashSet<String> = bti::obj_get(&rev_obj, "themes")
         .and_then(bti::as_obj)
-        .map(|o| o.iter().map(|(k, _)| k.clone()).collect())
-        .unwrap_or_default();
+        .map_or_default(|o| o.iter().map(|(k, _)| k.clone()).collect());
     if rev_keys != used {
         problems.push((
             "F2".into(),
@@ -371,21 +364,19 @@ fn check_dir(out_dir: &Path, structure: bool) -> (Vec<Diag>, Vec<Diag>) {
 
     // G
     let kw_mb = std::fs::metadata(out_dir.join(bti::KW))
-        .map(|m| m.len() as f64 / 1048576.0)
-        .unwrap_or(0.0);
+        .map_or(0.0, |m| m.len() as f64 / 1048576.0);
     let rev_mb = std::fs::metadata(out_dir.join(bti::REV))
-        .map(|m| m.len() as f64 / 1048576.0)
-        .unwrap_or(0.0);
+        .map_or(0.0, |m| m.len() as f64 / 1048576.0);
     if kw_mb > MAX_KW_MB {
         problems.push((
             "G1".into(),
-            format!("chapter_keywords.json {:.2} MB > 5 MB", kw_mb),
+            format!("chapter_keywords.json {kw_mb:.2} MB > 5 MB"),
         ));
     }
     if rev_mb > MAX_REV_MB {
         problems.push((
             "G1".into(),
-            format!("theme_index.json {:.2} MB > 2 MB", rev_mb),
+            format!("theme_index.json {rev_mb:.2} MB > 2 MB"),
         ));
     }
     (problems, warns)
@@ -397,12 +388,12 @@ fn cmd_check(out_dir: &Path) -> i32 {
     println!("{}", "=".repeat(72));
     let (problems, warns) = check_dir(out_dir, true);
     for (code, detail) in &warns {
-        println!("  WARN [{}] {}", code, detail);
+        println!("  WARN [{code}] {detail}");
     }
     if !problems.is_empty() {
         println!("  校验：FAIL（{} 项）", problems.len());
         for (code, detail) in problems.iter().take(60) {
-            println!("    · [{}] {}", code, detail);
+            println!("    · [{code}] {detail}");
         }
         return 1;
     }
@@ -411,7 +402,7 @@ fn cmd_check(out_dir: &Path) -> i32 {
 }
 
 // ------------------------------------------------------------------ selftest（七类负向夹具）
-#[allow(clippy::ptr_arg)]
+#[expect(clippy::ptr_arg)]
 fn set_obj(o: &mut Vec<(String, JVal)>, k: &str, v: JVal) {
     for (kk, vv) in o.iter_mut() {
         if kk == k {
@@ -519,7 +510,7 @@ fn run_selftest(root: &Path) -> i32 {
     println!("  [{}] 基线 PASS", if ok { "PASS" } else { "FAIL" });
     if !base.is_empty() {
         for (c, d) in base.iter().take(10) {
-            println!("    · [{}] {}", c, d);
+            println!("    · [{c}] {d}");
         }
     }
 
@@ -547,13 +538,10 @@ fn run_selftest(root: &Path) -> i32 {
             break;
         }
     }
-    let sid = match target_sid {
-        Some(s) => s,
-        None => {
-            println!("  ❌ 无合适夹具节");
-            let _ = std::fs::remove_dir_all(&fix);
-            return 1;
-        }
+    let sid = if let Some(s) = target_sid { s } else {
+        println!("  ❌ 无合适夹具节");
+        let _ = std::fs::remove_dir_all(&fix);
+        return 1;
     };
     let themes_of = |d: &JVal| -> Vec<String> {
         let o = bti::as_obj(d)
@@ -582,7 +570,7 @@ fn run_selftest(root: &Path) -> i32 {
         ("反查缺项", false, "F2"),
     ];
     for (idx, (title, is_kw, expect)) in cases.iter().enumerate() {
-        let path: &std::path::Path = if *is_kw { &kw_path } else { &rev_path };
+        let path: &Path = if *is_kw { &kw_path } else { &rev_path };
         let mut doc = parse_json(&std::fs::read_to_string(path).unwrap_or_default()).unwrap();
         apply_case(&mut doc, idx, &sid, &tid);
         write_doc(path, &doc);

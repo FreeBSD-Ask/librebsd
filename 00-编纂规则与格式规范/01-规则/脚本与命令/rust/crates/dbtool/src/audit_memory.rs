@@ -290,18 +290,15 @@ fn check(dir: &Path, archive: Option<&Path>, hot_hours: u64, max_desc: usize) ->
         .map(|b| String::from_utf8_lossy(&b).into_owned());
 
     // A 索引↔磁盘双向差集
-    let index_set: BTreeSet<String> = match &index_text {
-        Some(t) => {
-            let mut s = BTreeSet::new();
-            for l in index_links(t) {
-                s.insert(l);
-            }
-            s
+    let index_set: BTreeSet<String> = if let Some(t) = &index_text {
+        let mut s = BTreeSet::new();
+        for l in index_links(t) {
+            s.insert(l);
         }
-        None => {
-            f.push(Finding::new("FAIL", "MEMORY.md", "索引文件缺失"));
-            BTreeSet::new()
-        }
+        s
+    } else {
+        f.push(Finding::new("FAIL", "MEMORY.md", "索引文件缺失"));
+        BTreeSet::new()
     };
     for c in &cards {
         let name = format!("{}.md", c.stem);
@@ -367,8 +364,7 @@ fn check(dir: &Path, archive: Option<&Path>, hot_hours: u64, max_desc: usize) ->
                 let typ = kv
                     .iter()
                     .find(|(k, _)| k == "type")
-                    .map(|(_, v)| v.as_str())
-                    .unwrap_or("");
+                    .map_or("", |(_, v)| v.as_str());
                 if !matches!(typ, "user" | "feedback" | "project" | "reference") {
                     f.push(Finding::new(
                         "FAIL",
@@ -379,8 +375,7 @@ fn check(dir: &Path, archive: Option<&Path>, hot_hours: u64, max_desc: usize) ->
                 let desc = kv
                     .iter()
                     .find(|(k, _)| k == "description")
-                    .map(|(_, v)| v.clone())
-                    .unwrap_or_default();
+                    .map_or_default(|(_, v)| v.clone());
                 if desc.is_empty() {
                     f.push(Finding::new("FAIL", &c.rel, "description 为空或缺失"));
                 } else if desc.chars().count() > max_desc {
@@ -521,9 +516,7 @@ fn print_findings(f: &[Finding], dir: &Path, archive: Option<&Path>) {
         "目录：{}（{} 张卡；归档层：{}）",
         dir.display(),
         card_files(dir).len(),
-        archive
-            .map(|a| a.display().to_string())
-            .unwrap_or_else(|| "未指定".to_string())
+        archive.map_or_else(|| "未指定".to_string(), |a| a.display().to_string())
     );
     for x in f {
         println!("[{}] {}：{}", x.level, x.path, x.msg);
@@ -544,7 +537,7 @@ fn as_json(f: &[Finding], dir: &Path, archive: Option<&Path>) -> String {
         .collect();
     let doc = json!({
         "dir": dir.display().to_string(),
-        "archive": archive.map(|a| Value::String(a.display().to_string())).unwrap_or(Value::Null),
+        "archive": archive.map_or(Value::Null, |a| Value::String(a.display().to_string())),
         "findings": arr,
         "fail": f.iter().filter(|x| x.level == "FAIL").count(),
         "warn": f.iter().filter(|x| x.level == "WARN").count(),
@@ -637,45 +630,27 @@ pub fn run(root: &Path, argv: &[String]) -> Result<ExitCode> {
                 println!("{HELP}");
                 return Ok(ExitCode::SUCCESS);
             }
-            "--dir" => match take(&mut i) {
-                Some(v) => dir_arg = Some(v),
-                None => {
-                    eprintln!("audit-memory: error: argument --dir: expected one argument");
-                    return Ok(ExitCode::from(2));
-                }
+            "--dir" => if let Some(v) = take(&mut i) { dir_arg = Some(v) } else {
+                eprintln!("audit-memory: error: argument --dir: expected one argument");
+                return Ok(ExitCode::from(2));
             },
-            "--archive" => match take(&mut i) {
-                Some(v) => archive_arg = Some(v),
-                None => {
-                    eprintln!("audit-memory: error: argument --archive: expected one argument");
-                    return Ok(ExitCode::from(2));
-                }
+            "--archive" => if let Some(v) = take(&mut i) { archive_arg = Some(v) } else {
+                eprintln!("audit-memory: error: argument --archive: expected one argument");
+                return Ok(ExitCode::from(2));
             },
-            "--hot-hours" => match take(&mut i) {
-                Some(v) => match v.parse::<u64>() {
-                    Ok(n) => hot_hours = n,
-                    Err(_) => {
-                        eprintln!("audit-memory: error: --hot-hours 须为整数：{v}");
-                        return Ok(ExitCode::from(2));
-                    }
-                },
-                None => {
-                    eprintln!("audit-memory: error: argument --hot-hours: expected one argument");
-                    return Ok(ExitCode::from(2));
-                }
+            "--hot-hours" => if let Some(v) = take(&mut i) { if let Ok(n) = v.parse::<u64>() { hot_hours = n } else {
+                eprintln!("audit-memory: error: --hot-hours 须为整数：{v}");
+                return Ok(ExitCode::from(2));
+            } } else {
+                eprintln!("audit-memory: error: argument --hot-hours: expected one argument");
+                return Ok(ExitCode::from(2));
             },
-            "--max-desc" => match take(&mut i) {
-                Some(v) => match v.parse::<usize>() {
-                    Ok(n) => max_desc = n,
-                    Err(_) => {
-                        eprintln!("audit-memory: error: --max-desc 须为整数：{v}");
-                        return Ok(ExitCode::from(2));
-                    }
-                },
-                None => {
-                    eprintln!("audit-memory: error: argument --max-desc: expected one argument");
-                    return Ok(ExitCode::from(2));
-                }
+            "--max-desc" => if let Some(v) = take(&mut i) { if let Ok(n) = v.parse::<usize>() { max_desc = n } else {
+                eprintln!("audit-memory: error: --max-desc 须为整数：{v}");
+                return Ok(ExitCode::from(2));
+            } } else {
+                eprintln!("audit-memory: error: argument --max-desc: expected one argument");
+                return Ok(ExitCode::from(2));
             },
             "--json" => json_flag = true,
             "--selftest" => selftest_flag = true,
@@ -693,14 +668,11 @@ pub fn run(root: &Path, argv: &[String]) -> Result<ExitCode> {
     }
     let dir = match dir_arg {
         Some(d) => PathBuf::from(d),
-        None => match autodetect_memory_dir(root) {
-            Some(d) => d,
-            None => {
-                eprintln!(
-                    "audit-memory: error: 缺少必需参数 --dir（自动探测未命中唯一记忆库目录）"
-                );
-                return Ok(ExitCode::from(2));
-            }
+        None => if let Some(d) = autodetect_memory_dir(root) { d } else {
+            eprintln!(
+                "audit-memory: error: 缺少必需参数 --dir（自动探测未命中唯一记忆库目录）"
+            );
+            return Ok(ExitCode::from(2));
         },
     };
     let archive = match archive_arg {
@@ -724,7 +696,7 @@ pub fn run(root: &Path, argv: &[String]) -> Result<ExitCode> {
         print_findings(&findings, &dir, archive.as_deref());
     }
     let n_fail = findings.iter().filter(|x| x.level == "FAIL").count();
-    Ok(ExitCode::from(if n_fail > 0 { 1 } else { 0 }))
+    Ok(ExitCode::from(u8::from(n_fail > 0)))
 }
 
 pub(crate) fn selftest() -> i32 {
@@ -1115,7 +1087,7 @@ pub(crate) fn selftest() -> i32 {
         passed,
         total
     );
-    if passed == total { 0 } else { 1 }
+    i32::from(passed != total)
 }
 
 #[cfg(test)]

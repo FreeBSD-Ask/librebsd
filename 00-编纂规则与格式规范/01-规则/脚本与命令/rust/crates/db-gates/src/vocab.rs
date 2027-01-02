@@ -1,6 +1,7 @@
 use crate::model::{ColumnMeta, Finding, TableMeta, VocabRow};
 
-/// 词表门禁：枚举列取值 ⊆ ref_code_value。映射按 list_id == 业务列名。
+/// 词表门禁：枚举列取值 ⊆ `ref_code_value。映射按` `list_id` == 业务列名。
+#[must_use]
 pub fn audit_vocab(
     db: &str,
     _tables: &[TableMeta],

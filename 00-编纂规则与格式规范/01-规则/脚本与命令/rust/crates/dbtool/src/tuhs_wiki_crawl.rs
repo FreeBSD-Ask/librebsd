@@ -1,7 +1,7 @@
-//! TUHS Wiki 抓取器（替代 tuhs_wiki_crawl.py）。
+//! TUHS Wiki 抓取器（替代 `tuhs_wiki_crawl.py`）。
 //!
 //! 递归抓取 `wiki.tuhs.org` 全站（14 命名空间＋子命名空间），双形态落盘
-//! （`.wikitext`／`.md`），写独立 DuckDB 库，并抓取外链页／媒体。SSRF 防线：
+//! （`.wikitext`／`.md`），写独立 `DuckDB` 库，并抓取外链页／媒体。SSRF 防线：
 //! 只放行 http/https、无内嵌凭据、全局地址；连接钉定已校验 IP。HTTPS 经 curl
 //! 子进程（`--resolve` 钉定、`--noproxy`、禁自动重定向），零新 Rust TLS 依赖。
 //!
@@ -67,7 +67,7 @@ fn namespace_of(page_id: &str, namespaces: &[String]) -> String {
     let mut best: Option<String> = None;
     for ns in namespaces {
         if (page_id == ns || page_id.starts_with(&format!("{ns}:")))
-            && best.as_ref().map(|b| ns.len() > b.len()).unwrap_or(true)
+            && best.as_ref().is_none_or(|b| ns.len() > b.len())
         {
             best = Some(ns.clone());
         }
@@ -76,11 +76,11 @@ fn namespace_of(page_id: &str, namespaces: &[String]) -> String {
 }
 
 fn doku_page_url(page_id: &str) -> String {
-    format!("https://wiki.tuhs.org/doku.php?id={}", page_id)
+    format!("https://wiki.tuhs.org/doku.php?id={page_id}")
 }
 
 fn media_url(media_id: &str) -> String {
-    format!("https://wiki.tuhs.org/lib/exe/fetch.php?media={}", media_id)
+    format!("https://wiki.tuhs.org/lib/exe/fetch.php?media={media_id}")
 }
 
 #[derive(Debug)]
@@ -156,7 +156,7 @@ impl WikiTextToMarkdown {
         }
         let head = target.split(':').next().unwrap_or("");
         let before_gt = target.split('>').next().unwrap_or("");
-        if head.contains('>') && before_gt.chars().all(|c| c.is_alphabetic()) {
+        if head.contains('>') && before_gt.chars().all(char::is_alphabetic) {
             return Err(CrawlError("interwiki".into()));
         }
         if target.starts_with('.') {
@@ -336,7 +336,7 @@ impl WikiTextToMarkdown {
 
     fn convert(&mut self, source: &str) -> ConvertResult {
         let text = normalize_newlines(source);
-        let lines: Vec<String> = text.split('\n').map(|s| s.to_string()).collect();
+        let lines: Vec<String> = text.split('\n').map(ToString::to_string).collect();
         let mut out: Vec<String> = Vec::new();
         let mut i = 0usize;
         let n = lines.len();
@@ -678,7 +678,7 @@ fn html_events(src: &str) -> Vec<Ev> {
             continue;
         }
         let closing = b.get(i + 1) == Some(&'/');
-        let mut j = i + 1 + if closing { 1 } else { 0 };
+        let mut j = i + 1 + usize::from(closing);
         let name_start = j;
         while j < n && (b[j].is_ascii_alphanumeric() || b[j] == '-') {
             j += 1;
@@ -752,37 +752,31 @@ fn html_events(src: &str) -> Vec<Ev> {
         i = tag_end + 1;
         if (name == "script" || name == "style") && !self_closing {
             let close = format!("</{name}");
-            match src[i..].to_lowercase().find(&close) {
-                Some(off) => {
-                    out.push(Ev::Data(src[i..i + off].to_string()));
-                    i += off + close.len();
-                    while i < n && b[i] != '>' {
-                        i += 1;
-                    }
-                    out.push(Ev::End(name));
+            if let Some(off) = src[i..].to_lowercase().find(&close) {
+                out.push(Ev::Data(src[i..i + off].to_string()));
+                i += off + close.len();
+                while i < n && b[i] != '>' {
                     i += 1;
                 }
-                None => {
-                    out.push(Ev::Data(src[i..].to_string()));
-                    i = n;
-                }
+                out.push(Ev::End(name));
+                i += 1;
+            } else {
+                out.push(Ev::Data(src[i..].to_string()));
+                i = n;
             }
         } else if (name == "title" || name == "textarea") && !self_closing {
             let close = format!("</{name}");
-            match src[i..].to_lowercase().find(&close) {
-                Some(off) => {
-                    out.push(Ev::Data(http_unescape(&src[i..i + off])));
-                    i += off + close.len();
-                    while i < n && b[i] != '>' {
-                        i += 1;
-                    }
-                    out.push(Ev::End(name));
+            if let Some(off) = src[i..].to_lowercase().find(&close) {
+                out.push(Ev::Data(http_unescape(&src[i..i + off])));
+                i += off + close.len();
+                while i < n && b[i] != '>' {
                     i += 1;
                 }
-                None => {
-                    out.push(Ev::Data(http_unescape(&src[i..])));
-                    i = n;
-                }
+                out.push(Ev::End(name));
+                i += 1;
+            } else {
+                out.push(Ev::Data(http_unescape(&src[i..])));
+                i = n;
             }
         }
         // 自闭合与 void 元素：HTMLParser 只发开始事件（startendtag 在 HtmlToMarkdown
@@ -880,8 +874,7 @@ impl HtmlToMarkdown {
             && skip_div_classes.contains(
                 &attrs
                     .get("class")
-                    .map(|s| s.to_lowercase())
-                    .unwrap_or_default()
+                    .map_or_default(|s| s.to_lowercase())
                     .as_str(),
             )
         {
@@ -1055,8 +1048,7 @@ impl HtmlToMarkdown {
                 let t = if self
                     .parts
                     .last()
-                    .map(|x| x.ends_with("\n\n"))
-                    .unwrap_or(false)
+                    .is_some_and(|x| x.ends_with("\n\n"))
                 {
                     t.trim_start().to_string()
                 } else {
@@ -1071,8 +1063,7 @@ impl HtmlToMarkdown {
             let text = if self
                 .parts
                 .last()
-                .map(|x| x.ends_with("\n\n"))
-                .unwrap_or(false)
+                .is_some_and(|x| x.ends_with("\n\n"))
             {
                 text.trim_start().to_string()
             } else {
@@ -1265,17 +1256,16 @@ fn wiki_rel_paths(page_id: &str, _namespace: &str) -> (String, String) {
 }
 
 fn url_host(url: &str) -> String {
-    let after = url.split_once("://").map(|x| x.1).unwrap_or(url);
+    let after = url.split_once("://").map_or(url, |x| x.1);
     let authority = after.split(['/', '?', '#']).next().unwrap_or("");
     authority
         .rsplit_once('@')
-        .map(|x| x.1)
-        .unwrap_or(authority)
+        .map_or(authority, |x| x.1)
         .to_string()
 }
 
 fn url_path(url: &str) -> String {
-    let after = url.split_once("://").map(|x| x.1).unwrap_or(url);
+    let after = url.split_once("://").map_or(url, |x| x.1);
     let rest = match after.find('/') {
         Some(i) => &after[i..],
         None => return String::new(),
@@ -1285,8 +1275,7 @@ fn url_path(url: &str) -> String {
 
 fn url_query(url: &str) -> String {
     url.split_once('?')
-        .map(|x| x.1.split('#').next().unwrap_or("").to_string())
-        .unwrap_or_default()
+        .map_or_default(|x| x.1.split('#').next().unwrap_or("").to_string())
 }
 
 fn external_rel_path(canonical_url: &str) -> String {
@@ -1421,16 +1410,16 @@ fn urljoin(base: &str, loc: &str) -> String {
     if loc.contains("://") {
         return loc.to_string();
     }
-    let scheme = base.split_once("://").map(|x| x.0).unwrap_or("https");
+    let scheme = base.split_once("://").map_or("https", |x| x.0);
     if let Some(rest) = loc.strip_prefix("//") {
         return format!("{scheme}://{rest}");
     }
-    let after = base.split_once("://").map(|x| x.1).unwrap_or("");
+    let after = base.split_once("://").map_or("", |x| x.1);
     let authority = after.split('/').next().unwrap_or("");
     if loc.starts_with('/') {
         return format!("{scheme}://{authority}{loc}");
     }
-    let path = after.split_once('/').map(|x| x.1).unwrap_or("");
+    let path = after.split_once('/').map_or("", |x| x.1);
     let dir = match path.rfind('/') {
         Some(i) => &path[..=i],
         None => "",
@@ -1476,12 +1465,9 @@ fn http_unescape(s: &str) -> String {
                 .map(|c| c.to_string()),
             _ => None,
         };
-        match rep {
-            Some(r) => out.push_str(&r),
-            None => {
-                out.push('&');
-                out.push_str(&ent);
-            }
+        if let Some(r) = rep { out.push_str(&r) } else {
+            out.push('&');
+            out.push_str(&ent);
         }
     }
     out
@@ -1501,9 +1487,8 @@ fn canonicalize_url(url: &str, base_url: &str) -> String {
     }
     let scheme = full
         .split_once("://")
-        .map(|x| x.0.to_lowercase())
-        .unwrap_or_default();
-    let after = full.split_once("://").map(|x| x.1).unwrap_or("");
+        .map_or_default(|x| x.0.to_lowercase());
+    let after = full.split_once("://").map_or("", |x| x.1);
     let authority_end = after.find(['/', '?', '#']).unwrap_or(after.len());
     let mut netloc = after[..authority_end].to_lowercase();
     if scheme == "http" && netloc.ends_with(":80") {
@@ -1523,15 +1508,13 @@ fn canonicalize_url(url: &str, base_url: &str) -> String {
         && path
             .chars()
             .next_back()
-            .map(|c| TRAILING_PUNCT.contains(c))
-            .unwrap_or(false)
+            .is_some_and(|c| TRAILING_PUNCT.contains(c))
     {
         path.pop();
     }
     let query = rest
         .split_once('?')
-        .map(|x| x.1.split('#').next().unwrap_or("").to_string())
-        .unwrap_or_default();
+        .map_or_default(|x| x.1.split('#').next().unwrap_or("").to_string());
     let trimmed = path.trim_end_matches('/');
     let path = if trimmed.is_empty() { "/" } else { trimmed };
     urlunsplit(&scheme, &netloc, path, &query)
@@ -1543,8 +1526,7 @@ fn alternate_url(url: &str) -> Option<String> {
     let query = url_query(url);
     let scheme = url
         .split_once("://")
-        .map(|x| x.0)
-        .unwrap_or("https")
+        .map_or("https", |x| x.0)
         .to_string();
     if (host == "www.freebsd.org" || host == "freebsd.org") && path.starts_with("/cgi/man.cgi") {
         return Some(urlunsplit(&scheme, "man.freebsd.org", &path, &query));
@@ -1621,8 +1603,7 @@ impl UrlClassifier {
         }
         let scheme = canonical
             .split_once("://")
-            .map(|x| x.0.to_lowercase())
-            .unwrap_or_default();
+            .map_or_default(|x| x.0.to_lowercase());
         let host = url_host(&canonical).to_lowercase();
         let path = url_path(&canonical);
         let ext = url_extension(&canonical);
@@ -1665,8 +1646,7 @@ impl UrlClassifier {
         if let Some(do_vals) = query.get("do") {
             let do_value = do_vals
                 .first()
-                .map(|s| s.to_lowercase())
-                .unwrap_or_default();
+                .map_or_default(|s| s.to_lowercase());
             if !do_value.is_empty() && do_value != "show" {
                 result.kind = "non_content".into();
                 result.resolution_status = "skipped".into();
@@ -1987,7 +1967,10 @@ fn parse_markdown_blocks(markdown: &str) -> Vec<Block> {
             offset += current.chars().count() + 1;
             idx += 1;
         }
-        if !para_lines.is_empty() {
+        if para_lines.is_empty() {
+            offset += line.chars().count() + 1;
+            idx += 1;
+        } else {
             blocks.push(Block {
                 block_type: "paragraph".into(),
                 block_level: None,
@@ -2001,9 +1984,6 @@ fn parse_markdown_blocks(markdown: &str) -> Vec<Block> {
                     line_start
                 },
             });
-        } else {
-            offset += line.chars().count() + 1;
-            idx += 1;
         }
     }
     blocks
@@ -2337,20 +2317,17 @@ fn cmd_selftest(repo: &Path) -> i32 {
     check!("ext guard blocks .html", blocked, "");
     let _ = fs::remove_file(&bad_path);
     let good_path = tmp_dir.join("guard_test.md");
-    match write_text_guard(&good_path, "# 标题\r\n正文 \u{feff}。\r\n") {
-        Ok(n) => {
-            let data = fs::read(&good_path).unwrap_or_default();
-            check!(
-                "write guard LF/no BOM",
-                !data.contains(&b'\r') && !data.starts_with(&[0xef, 0xbb, 0xbf]),
-                ""
-            );
-            check!("write guard bytes", n == data.len(), "");
-        }
-        Err(_) => {
-            check!("write guard LF/no BOM", false, "");
-            check!("write guard bytes", false, "");
-        }
+    if let Ok(n) = write_text_guard(&good_path, "# 标题\r\n正文 \u{feff}。\r\n") {
+        let data = fs::read(&good_path).unwrap_or_default();
+        check!(
+            "write guard LF/no BOM",
+            !data.contains(&b'\r') && !data.starts_with(&[0xef, 0xbb, 0xbf]),
+            ""
+        );
+        check!("write guard bytes", n == data.len(), "");
+    } else {
+        check!("write guard LF/no BOM", false, "");
+        check!("write guard bytes", false, "");
     }
     let _ = fs::remove_file(&good_path);
 
@@ -2385,7 +2362,7 @@ fn cmd_selftest(repo: &Path) -> i32 {
     check!(
         "heading_path",
         child.as_ref().map(|c| c.heading_path.clone()) == Some("Top > Child".into()),
-        child.map(|c| c.heading_path).unwrap_or_default()
+        child.map_or_default(|c| c.heading_path)
     );
     check!(
         "page marker",
@@ -2401,14 +2378,14 @@ fn cmd_selftest(repo: &Path) -> i32 {
     say!("[selftest] 页面集合口径工具");
     let nss: Vec<String> = ["publications", "publications:manuals"]
         .iter()
-        .map(|s| s.to_string())
+        .map(ToString::to_string)
         .collect();
     check!(
         "namespace longest prefix",
         namespace_of("publications:manuals:cb", &nss) == "publications:manuals",
         ""
     );
-    let all_ns: Vec<String> = NAMESPACES.iter().map(|s| s.to_string()).collect();
+    let all_ns: Vec<String> = NAMESPACES.iter().map(ToString::to_string).collect();
     check!(
         "namespace top",
         namespace_of("start", &all_ns) == "(top)",
@@ -2511,7 +2488,7 @@ fn parse_target(url: &str) -> std::result::Result<Target, SsrfBlocked> {
             Some(end) => {
                 let host = &hostport[1..end];
                 let after = &hostport[end + 1..];
-                let port = after.strip_prefix(':').map(|p| p.to_string());
+                let port = after.strip_prefix(':').map(ToString::to_string);
                 (host.to_string(), port)
             }
             None => return Err(SsrfBlocked("malformed_url:Invalid IPv6 URL".into())),
@@ -2570,7 +2547,7 @@ fn is_global_v4(a: Ipv4Addr) -> bool {
         || o[0] >= 240)
 }
 
-/// IPv6 是否全局地址（对齐 ipaddress 的 _private_networks 口径）。
+/// IPv6 是否全局地址（对齐 ipaddress 的 _`private_networks` 口径）。
 fn is_global_v6(a: Ipv6Addr) -> bool {
     let seg = a.segments();
     let in_prefix = |net: [u16; 8], prefix: u32| -> bool {
@@ -2617,7 +2594,7 @@ fn embedded_ipv4(a: Ipv6Addr) -> Option<Ipv4Addr> {
         return Some(Ipv4Addr::from((val & 0xFFFF_FFFF) as u32));
     }
     if seg[0] == 0x2002 {
-        let v4 = ((seg[1] as u32) << 16) | seg[2] as u32;
+        let v4 = (u32::from(seg[1]) << 16) | u32::from(seg[2]);
         return Some(Ipv4Addr::from(v4));
     }
     None
@@ -2655,7 +2632,7 @@ fn resolve_global(
     std::thread::spawn(move || {
         let res = (host_owned.as_str(), port)
             .to_socket_addrs()
-            .map(|it| it.collect::<Vec<SocketAddr>>())
+            .map(Iterator::collect::<Vec<SocketAddr>>)
             .map_err(|e| e.to_string());
         let _ = tx.send(res);
     });
@@ -2728,7 +2705,7 @@ impl CrawlLog {
         }
     }
 
-    #[allow(clippy::too_many_arguments)]
+    #[expect(clippy::too_many_arguments)]
     fn add(
         &mut self,
         url: &str,
@@ -2749,7 +2726,7 @@ impl CrawlLog {
             attempt,
             http_status,
             nbytes,
-            error_type: error_type.map(|s| s.to_string()),
+            error_type: error_type.map(ToString::to_string),
             error_detail: error_detail
                 .map(|s| {
                     let t: String = s.chars().take(500).collect();
@@ -2878,7 +2855,7 @@ impl HttpClient {
                         url,
                         url_kind,
                         attempt as i64,
-                        Some(status as i64),
+                        Some(i64::from(status)),
                         Some(nbytes),
                         None,
                         None,
@@ -2944,11 +2921,11 @@ impl HttpClient {
             let body = std::env::temp_dir().join(format!(".tuhs_b_{stamp}"));
             // O_EXCL 原子占位：curl 只会写入我们刚创建的普通文件，不跟随预置符号链接。
             let prep = (|| -> std::io::Result<()> {
-                std::fs::OpenOptions::new()
+                fs::OpenOptions::new()
                     .write(true)
                     .create_new(true)
                     .open(&hdr)?;
-                std::fs::OpenOptions::new()
+                fs::OpenOptions::new()
                     .write(true)
                     .create_new(true)
                     .open(&body)?;
@@ -3035,7 +3012,7 @@ impl HttpClient {
                     url,
                     url_kind,
                     1,
-                    Some(resp.status as i64),
+                    Some(i64::from(resp.status)),
                     None,
                     None,
                     None,
@@ -3115,12 +3092,12 @@ impl From<i64> for DbVal {
 }
 impl From<Option<String>> for DbVal {
     fn from(o: Option<String>) -> Self {
-        o.map(DbVal::Text).unwrap_or(DbVal::Null)
+        o.map_or(DbVal::Null, DbVal::Text)
     }
 }
 impl From<Option<i64>> for DbVal {
     fn from(o: Option<i64>) -> Self {
-        o.map(DbVal::Int).unwrap_or(DbVal::Null)
+        o.map_or(DbVal::Null, DbVal::Int)
     }
 }
 
@@ -3203,7 +3180,7 @@ impl IdSeq {
             let value = rows
                 .first()
                 .and_then(|r| r.get("m"))
-                .and_then(|v| v.as_i64())
+                .and_then(Value::as_i64)
                 .unwrap_or(0);
             self.cache.insert(table.to_string(), value);
         }
@@ -3264,7 +3241,7 @@ fn upsert(
             first
                 .as_object()
                 .and_then(|m| m.values().next())
-                .and_then(|v| v.as_i64())
+                .and_then(Value::as_i64)
         } else {
             None
         };
@@ -3272,12 +3249,9 @@ fn upsert(
     }
     let mut data: Vec<(String, DbVal)> = Vec::new();
     if let Some(idc) = id_col {
-        match seq {
-            Some(s) => data.push((idc.to_string(), DbVal::Int(s.next(db, table)?))),
-            None => {
-                let mut s = IdSeq::new();
-                data.push((idc.to_string(), DbVal::Int(s.next(db, table)?)));
-            }
+        if let Some(s) = seq { data.push((idc.to_string(), DbVal::Int(s.next(db, table)?))) } else {
+            let mut s = IdSeq::new();
+            data.push((idc.to_string(), DbVal::Int(s.next(db, table)?)));
         }
     }
     for (k, v) in row {
@@ -3317,8 +3291,7 @@ fn upsert(
 fn row_value<'a>(row: &'a [(&str, DbVal)], key: &str) -> &'a DbVal {
     row.iter()
         .find(|(k, _)| *k == key)
-        .map(|(_, v)| v)
-        .unwrap_or(&DbVal::Null)
+        .map_or(&DbVal::Null, |(_, v)| v)
 }
 
 fn now_iso() -> String {

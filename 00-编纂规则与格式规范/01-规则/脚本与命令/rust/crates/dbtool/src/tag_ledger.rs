@@ -5,8 +5,8 @@
 //! （唯一台账）。判据：
 //!
 //! - T1 台账覆盖双向相等——git tag 集合 == 台账 tag 列（缺行／多行均 FAIL）；
-//! - T2 台账 target_sha 在仓库中可解析（`git cat-file -e <sha>^{commit}`）；
-//! - T3 台账 target_sha == 该 tag **当前**指向的提交（检测 tag 被移动／force 改写）；
+//! - T2 台账 `target_sha` 在仓库中可解析（`git cat-file -e <sha>^{commit}`）；
+//! - T3 台账 `target_sha` == 该 tag **当前**指向的提交（检测 tag 被移动／force 改写）；
 //! - T4 新增 lightweight：tag 提交日期 ≥ CUTOFF 且对象类型非 tag → FAIL；存量 → WARN；
 //! - T5 命名形态 `<项目>-<状态>-<YYYYMMDD>`；存量旧代命名 → WARN（不回改历史）。
 //!
@@ -156,8 +156,8 @@ fn read_ledger(path: &Path) -> Option<LedgerFile> {
         let info = TagInfo {
             object_type: parts[1].to_string(),
             target: parts[2].to_string(),
-            date: parts.get(3).map(|s| s.to_string()).unwrap_or_default(),
-            subject: parts.get(4).map(|s| s.to_string()).unwrap_or_default(),
+            date: parts.get(3).map_or_default(ToString::to_string),
+            subject: parts.get(4).map_or_default(ToString::to_string),
         };
         lf.insert(parts[0].to_string(), info);
     }
@@ -191,7 +191,7 @@ fn cmd_dump(root: &Path, ledger: &Path) -> u8 {
         .open(ledger)
         .and_then(|mut f| std::io::Write::write_all(&mut f, appended.as_bytes()));
     if let Err(e) = write_res {
-        println!("[exit 2] 台账写入失败：{}", e);
+        println!("[exit 2] 台账写入失败：{e}");
         return 2;
     }
     println!(
@@ -303,11 +303,11 @@ fn run_checks(
                     t, d.date
                 ));
             } else {
-                warns.push(format!("T4 存量 lightweight：{}", t));
+                warns.push(format!("T4 存量 lightweight：{t}"));
             }
         }
         if !name_re().is_match(t) {
-            warns.push(format!("T5 旧代命名（不回改）：{}", t));
+            warns.push(format!("T5 旧代命名（不回改）：{t}"));
         }
     }
 
@@ -324,10 +324,10 @@ fn run_checks(
             tags.len() - annotated
         );
         for w in &warns {
-            println!("  WARN {}", w);
+            println!("  WARN {w}");
         }
         for f in &fails {
-            println!("  FAIL {}", f);
+            println!("  FAIL {f}");
         }
         println!(
             "判定：{}（FAIL {}／WARN {}）",
@@ -342,8 +342,7 @@ fn run_checks(
 fn nanos() -> u128 {
     std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
-        .map(|d| d.as_nanos())
-        .unwrap_or(0)
+        .map_or(0, |d| d.as_nanos())
 }
 
 fn git_quiet(args: &[&str], cwd: &Path, env: &[(String, String)]) {
@@ -353,7 +352,7 @@ fn git_quiet(args: &[&str], cwd: &Path, env: &[(String, String)]) {
         cmd.env(k, v);
     }
     let status = cmd.output().map(|o| o.status).expect("git run");
-    assert!(status.success(), "git {:?}", args);
+    assert!(status.success(), "git {args:?}");
 }
 
 fn init_tmp_repo(base: &Path) -> PathBuf {
@@ -416,8 +415,7 @@ fn cmd_selftest() -> u8 {
     write_ledger(
         &led,
         &[format!(
-            "proj-alpha-20261117\ttag\t{}\t2026-11-17\tmilestone",
-            sha
+            "proj-alpha-20261117\ttag\t{sha}\t2026-11-17\tmilestone"
         )],
     );
     let (fails, _) = run_checks(&repo, &led, CUTOFF, false);
@@ -445,8 +443,7 @@ fn cmd_selftest() -> u8 {
     write_ledger(
         &led,
         &[format!(
-            "proj-alpha-20261117\ttag\t{}\t2026-11-17\tmilestone",
-            zero
+            "proj-alpha-20261117\ttag\t{zero}\t2026-11-17\tmilestone"
         )],
     );
     let (fails, _) = run_checks(&repo, &led, CUTOFF, false);
@@ -465,8 +462,8 @@ fn cmd_selftest() -> u8 {
     write_ledger(
         &led,
         &[
-            format!("proj-alpha-20261117\ttag\t{}\t2026-11-17\tmilestone", sha),
-            format!("proj-beta-20261118\ttag\t{}\t2026-11-17\tinit", sha),
+            format!("proj-alpha-20261117\ttag\t{sha}\t2026-11-17\tmilestone"),
+            format!("proj-beta-20261118\ttag\t{sha}\t2026-11-17\tinit"),
         ],
     );
     let (fails, _) = run_checks(&repo, &led, CUTOFF, false);
@@ -480,7 +477,7 @@ fn cmd_selftest() -> u8 {
 
     let _ = fs::remove_dir_all(&repo);
     println!("自检：{}", if ok { "PASS" } else { "FAIL" });
-    if ok { 0 } else { 1 }
+    u8::from(!ok)
 }
 
 pub fn run(root: &Path, argv: &[String]) -> Result<ExitCode> {
@@ -511,8 +508,7 @@ pub fn run(root: &Path, argv: &[String]) -> Result<ExitCode> {
     let git_ok = Command::new(exe_resolve::resolve("git"))
         .arg("--version")
         .output()
-        .map(|o| o.status.success())
-        .unwrap_or(false);
+        .is_ok_and(|o| o.status.success());
     if !git_ok {
         println!("[exit 2] git 不可用");
         return Ok(ExitCode::from(2));
@@ -527,10 +523,10 @@ pub fn run(root: &Path, argv: &[String]) -> Result<ExitCode> {
     } else {
         let (fails, err) = run_checks(root, &ledger, CUTOFF, true);
         if let Some(e) = err {
-            println!("[exit 2] {}", e);
+            println!("[exit 2] {e}");
             return Ok(ExitCode::from(2));
         }
-        if fails.is_empty() { 0 } else { 1 }
+        u8::from(!fails.is_empty())
     };
     Ok(ExitCode::from(rc))
 }

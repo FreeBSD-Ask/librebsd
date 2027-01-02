@@ -5,12 +5,13 @@ use std::io::Write;
 use std::path::Path;
 use std::process::{Command, Stdio};
 
-/// DuckDB 可执行文件：`DUCKDB_BIN` 仅在为绝对路径时采用；否则先经 `exe_resolve`
+/// `DuckDB` 可执行文件：`DUCKDB_BIN` 仅在为绝对路径时采用；否则先经 `exe_resolve`
 /// 在 PATH 的绝对目录中解析（绝不返回裸名，避免 Windows 当前目录优先搜索，CWE-426），
 /// 解析不到时回落常见安装位置。
 ///
 /// 回落是为 S4U 计划任务：S4U 不加载用户环境，winget 安装的 `duckdb.exe` 只在用户 PATH
 /// 里（`%LOCALAPPDATA%\Microsoft\WinGet\Links`），系统 PATH 没有（2026-12-15 实测）。
+#[must_use]
 pub fn cli_exe() -> String {
     if let Ok(v) = env::var("DUCKDB_BIN")
         && Path::new(&v).is_absolute()
@@ -129,7 +130,7 @@ pub fn query_json(db: &Path, sql: &str) -> Result<Value> {
     if trimmed.is_empty() {
         return Ok(Value::Null);
     }
-    serde_json::from_str(trimmed).with_context(|| format!("JSON 解析失败：{}", trimmed))
+    serde_json::from_str(trimmed).with_context(|| format!("JSON 解析失败：{trimmed}"))
 }
 
 pub fn query_rows(db: &Path, sql: &str) -> Result<Vec<Value>> {
@@ -137,14 +138,16 @@ pub fn query_rows(db: &Path, sql: &str) -> Result<Vec<Value>> {
     match v {
         Value::Array(rows) => Ok(rows),
         Value::Null => Ok(Vec::new()),
-        other => bail!("期望 JSON 数组，实得：{}", other),
+        other => bail!("期望 JSON 数组，实得：{other}"),
     }
 }
 
+#[must_use]
 pub fn quote_ident(name: &str) -> String {
     format!("\"{}\"", name.replace('"', "\"\""))
 }
 
+#[must_use]
 pub fn quote_literal(text: &str) -> String {
     format!("'{}'", text.replace('\'', "''"))
 }
@@ -198,10 +201,10 @@ where
 }
 
 /// 数据库 I/O 并行度：可用核数，上限 8，至少 1。
+#[must_use]
 pub fn worker_count() -> usize {
     std::thread::available_parallelism()
-        .map(|n| n.get())
-        .unwrap_or(4)
+        .map_or(4, std::num::NonZero::get)
         .clamp(1, 8)
 }
 

@@ -1,4 +1,4 @@
-//! `dbtool apply-fixes` —— 大纲邮件素材审计·把 fix 类判定原地应用到宿主 .md（簇B；替代 apply_fixes.py）。
+//! `dbtool apply-fixes` —— 大纲邮件素材审计·把 fix 类判定原地应用到宿主 .md（簇B；替代 `apply_fixes.py`）。
 //!
 //! 原则（与 Python 原实现逐条对齐）：
 //! - 只改 fix-format／fix-text 且给了“新摘要句”的条目；keep/remap/存疑/fix-db 不动文件。
@@ -68,7 +68,7 @@ fn r_get<'a>(r: &'a [(String, JVal)], k: &str) -> Option<&'a JVal> {
     obj_get(r, k)
 }
 fn r_str(r: &[(String, JVal)], k: &str) -> Option<String> {
-    r_get(r, k).and_then(as_str).map(|s| s.to_string())
+    r_get(r, k).and_then(as_str).map(ToString::to_string)
 }
 fn r_int(r: &[(String, JVal)], k: &str) -> Option<i64> {
     r_get(r, k).and_then(as_int)
@@ -77,13 +77,12 @@ fn r_int(r: &[(String, JVal)], k: &str) -> Option<i64> {
 // ------------------------------------------------------------------ 数据加载
 fn list_dir(dir: &Path, suffix: &str) -> Vec<String> {
     let mut v: Vec<String> = std::fs::read_dir(dir)
-        .map(|rd| {
+        .map_or_default(|rd| {
             rd.flatten()
                 .map(|e| e.file_name().to_string_lossy().into_owned())
                 .filter(|n| n.ends_with(suffix))
                 .collect()
-        })
-        .unwrap_or_default();
+        });
     v.sort();
     v
 }
@@ -106,12 +105,9 @@ fn load_judgements(root: &Path) -> HashMap<String, JVal> {
             if l.trim().is_empty() {
                 continue;
             }
-            let r = match parse_json(l) {
-                Ok(v) => v,
-                Err(_) => {
-                    eprintln!("  ! 判读坏行跳过: {}", f);
-                    continue;
-                }
+            let r = if let Ok(v) = parse_json(l) { v } else {
+                eprintln!("  ! 判读坏行跳过: {f}");
+                continue;
             };
             let ro = match as_obj(&r) {
                 Some(o) => o.clone(),
@@ -171,7 +167,7 @@ fn load_over22(root: &Path) -> HashMap<String, String> {
                     over22.insert(k.clone(), s.to_string());
                 }
             } else {
-                eprintln!("  ! over22 裸 pk 键已忽略（须 db|pk 复合键）: {}", k);
+                eprintln!("  ! over22 裸 pk 键已忽略（须 db|pk 复合键）: {k}");
             }
         }
     }
@@ -184,7 +180,7 @@ fn emit(line: &str) {
 }
 
 // ------------------------------------------------------------------ 主应用逻辑
-#[allow(clippy::needless_range_loop)]
+#[expect(clippy::needless_range_loop)]
 fn apply(root: &Path, hosts: &[String], dry_run: bool) -> (i64, i64, i64) {
     let jud = load_judgements(root);
     let fetch = load_fetch(root);
@@ -203,7 +199,7 @@ fn apply(root: &Path, hosts: &[String], dry_run: bool) -> (i64, i64, i64) {
         let mut lines: Vec<String> = if text.is_empty() {
             Vec::new()
         } else {
-            text.lines().map(|s| s.to_string()).collect()
+            text.lines().map(ToString::to_string).collect()
         };
         let orig_n = lines.len();
         let mut n_apply: i64 = 0;
@@ -239,32 +235,23 @@ fn apply(root: &Path, hosts: &[String], dry_run: bool) -> (i64, i64, i64) {
             if !key.contains('|') || !key.ends_with(rel.as_str()) {
                 continue;
             }
-            let fb = match fetch.get(key.as_str()) {
-                Some(f) => f,
-                None => {
-                    eprintln!("  ! 无 fetch 档案: {}", key);
-                    n_err += 1;
-                    continue;
-                }
+            let fb = if let Some(f) = fetch.get(key.as_str()) { f } else {
+                eprintln!("  ! 无 fetch 档案: {key}");
+                n_err += 1;
+                continue;
             };
-            let fbo = match as_obj(fb) {
-                Some(o) => o,
-                None => {
-                    n_err += 1;
-                    continue;
-                }
+            let fbo = if let Some(o) = as_obj(fb) { o } else {
+                n_err += 1;
+                continue;
             };
-            let ln = match r_int(fbo, "line") {
-                Some(l) => l,
-                None => {
-                    eprintln!(
-                        "  ! 锚点行越界: {} line ?（宿主仅 {} 行）",
-                        key,
-                        lines.len()
-                    );
-                    n_err += 1;
-                    continue;
-                }
+            let ln = if let Some(l) = r_int(fbo, "line") { l } else {
+                eprintln!(
+                    "  ! 锚点行越界: {} line ?（宿主仅 {} 行）",
+                    key,
+                    lines.len()
+                );
+                n_err += 1;
+                continue;
             };
             if ln < 1 || ln as usize > lines.len() {
                 eprintln!(
@@ -279,7 +266,7 @@ fn apply(root: &Path, hosts: &[String], dry_run: bool) -> (i64, i64, i64) {
             let li = (ln as usize) - 1;
             let anchor = r_str(fbo, "anchor_line").unwrap_or_default();
             if lines[li] != anchor {
-                eprintln!("  ! 锚点行不匹配: {} line {}", key, ln);
+                eprintln!("  ! 锚点行不匹配: {key} line {ln}");
                 n_err += 1;
                 continue;
             }
@@ -287,7 +274,7 @@ fn apply(root: &Path, hosts: &[String], dry_run: bool) -> (i64, i64, i64) {
             let inline = block_type == "inline" || !lines[li].trim_start().starts_with("<!--");
             if inline {
                 let orig = lines[li].clone();
-                let mut idx = orig.find("<!--").map(|i| i as i64).unwrap_or(-1);
+                let mut idx = orig.find("<!--").map_or(-1, |i| i as i64);
                 if idx > 0 && orig.as_bytes()[(idx - 1) as usize] == b'`' {
                     idx -= 1;
                 }
@@ -297,7 +284,7 @@ fn apply(root: &Path, hosts: &[String], dry_run: bool) -> (i64, i64, i64) {
                     if ns_trim.ends_with('`') {
                         ns_trim = ns_trim[..ns_trim.len() - 1].trim_end().to_string();
                     }
-                    lines[li] = format!("{}{}", ns_trim, tail);
+                    lines[li] = format!("{ns_trim}{tail}");
                 } else {
                     lines[li] = ns;
                 }
@@ -343,7 +330,7 @@ fn apply(root: &Path, hosts: &[String], dry_run: bool) -> (i64, i64, i64) {
                 }
             }
             if si < 0 {
-                eprintln!("  ! 摘要行（纪律串）未找到: {} line {}", key, ln);
+                eprintln!("  ! 摘要行（纪律串）未找到: {key} line {ln}");
                 n_err += 1;
                 continue;
             }
@@ -354,8 +341,7 @@ fn apply(root: &Path, hosts: &[String], dry_run: bool) -> (i64, i64, i64) {
                 && !lines[siu].contains(ALT_TAIL)
             {
                 eprintln!(
-                    "  ! 摘要行落点与 fetch summ_line 不一致: {} line {}",
-                    key, ln
+                    "  ! 摘要行落点与 fetch summ_line 不一致: {key} line {ln}"
                 );
                 n_err += 1;
                 continue;
@@ -394,7 +380,7 @@ fn apply(root: &Path, hosts: &[String], dry_run: bool) -> (i64, i64, i64) {
             let new_line = if ns.contains(TAIL) || ns.contains(ALT_TAIL) {
                 ns.clone()
             } else {
-                format!("{}{}", ns, tail)
+                format!("{ns}{tail}")
             };
             if new_line == lines[siu] {
                 n_skip += 1;
@@ -422,11 +408,10 @@ fn apply(root: &Path, hosts: &[String], dry_run: bool) -> (i64, i64, i64) {
             tot_abandon += 1;
             if dry_run {
                 emit(&format!(
-                    "{}: 有 {} 处错误，放弃宿主（dry-run 未写盘）",
-                    rel, n_err
+                    "{rel}: 有 {n_err} 处错误，放弃宿主（dry-run 未写盘）"
                 ));
             } else {
-                emit(&format!("{}: 有 {} 处错误，放弃写盘", rel, n_err));
+                emit(&format!("{rel}: 有 {n_err} 处错误，放弃写盘"));
             }
             continue;
         }
@@ -434,15 +419,13 @@ fn apply(root: &Path, hosts: &[String], dry_run: bool) -> (i64, i64, i64) {
         tot_skip += n_skip;
         if dry_run {
             println!(
-                "{}: 将写入 {} 条（dry-run 未写盘）｜ 幂等跳过 {} 条｜ 行数守恒 {}",
-                rel, n_apply, n_skip, orig_n
+                "{rel}: 将写入 {n_apply} 条（dry-run 未写盘）｜ 幂等跳过 {n_skip} 条｜ 行数守恒 {orig_n}"
             );
             continue;
         }
         if n_apply == 0 {
             println!(
-                "{}: 应用 {} ｜ 幂等跳过 {} ｜ 未写盘（行数守恒 {}）",
-                rel, n_apply, n_skip, orig_n
+                "{rel}: 应用 {n_apply} ｜ 幂等跳过 {n_skip} ｜ 未写盘（行数守恒 {orig_n}）"
             );
             continue;
         }
@@ -470,13 +453,11 @@ fn apply(root: &Path, hosts: &[String], dry_run: bool) -> (i64, i64, i64) {
     }
     if dry_run {
         println!(
-            "将写入 {} 条／幂等跳过 {} 条／放弃宿主 {} 个（dry-run 未写盘）",
-            tot_apply, tot_skip, tot_abandon
+            "将写入 {tot_apply} 条／幂等跳过 {tot_skip} 条／放弃宿主 {tot_abandon} 个（dry-run 未写盘）"
         );
     } else {
         println!(
-            "写入 {} 条／幂等跳过 {} 条／放弃宿主 {} 个",
-            tot_apply, tot_skip, tot_abandon
+            "写入 {tot_apply} 条／幂等跳过 {tot_skip} 条／放弃宿主 {tot_abandon} 个"
         );
     }
     (tot_apply, tot_skip, tot_abandon)
@@ -493,9 +474,8 @@ fn put(path: &Path, data: &str) {
 fn make_fixture(jud_rows: &[String], fetch: bool, text: &str, anchor_line: &str) -> PathBuf {
     let nanos = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
-        .map(|d| d.as_nanos())
-        .unwrap_or(0);
-    let root = std::env::temp_dir().join(format!("oaa_apply_selftest_{}", nanos));
+        .map_or(0, |d| d.as_nanos());
+    let root = std::env::temp_dir().join(format!("oaa_apply_selftest_{nanos}"));
     let aud = root
         .join("script")
         .join("_db_row_mining")
@@ -511,8 +491,7 @@ fn make_fixture(jud_rows: &[String], fetch: bool, text: &str, anchor_line: &str)
     put(&jud_dir.join("batch_test.jsonl"), &jl);
     if fetch {
         let fb = format!(
-            "{{\"key\": \"freebsd|100|{}\", \"block_type\": \"block\", \"level\": \"L3\", \"line\": 1, \"anchor_line\": \"{}\", \"summ_line\": \"{}\"}}\n",
-            HOST_REL, anchor_line, OLD_SUMM
+            "{{\"key\": \"freebsd|100|{HOST_REL}\", \"block_type\": \"block\", \"level\": \"L3\", \"line\": 1, \"anchor_line\": \"{anchor_line}\", \"summ_line\": \"{OLD_SUMM}\"}}\n"
         );
         put(&work.join("t1.fetch.jsonl"), &fb);
     }

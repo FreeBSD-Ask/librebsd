@@ -1,7 +1,7 @@
-//! 入纲写入器（唯一实现；ADR-0010 执行件；替代 outline_writer.py）。
+//! 入纲写入器（唯一实现；ADR-0010 执行件；替代 `outline_writer.py`）。
 //!
-//! 宿主权威解析（claim_map.hosts／outline_map／host_map，缺失／歧义／目标不存在即中止，
-//! 禁止按文件名猜）＋块级锚点幂等（ROW_MINE 锚点判重，claim_id 不符可见告警）＋
+//! `宿主权威解析（claim_map.hosts／outline_map／host_map，缺失／歧义／目标不存在即中止`，
+//! `禁止按文件名猜）＋块级锚点幂等（ROW_MINE` `锚点判重，claim_id` 不符可见告警）＋
 //! 路径覆盖断言（写点落 --allow-root、读点落 --input-root）＋原子写（同目录临时件→
 //! flush+fsync→replace）＋写后断言（append-only 前缀、块可回读、每键恰一次、锚点增量、编码）
 //! ＋失败回滚（宿主还原、台账截断回基线、新建空台账清理）。
@@ -186,8 +186,7 @@ fn looks_path(s: &str) -> bool {
 fn chapter_dir_of(host: &Path) -> PathBuf {
     let d = abspath(host)
         .parent()
-        .map(|p| p.to_path_buf())
-        .unwrap_or_default();
+        .map_or_default(Path::to_path_buf);
     let mut cur = d.clone();
     loop {
         let name = cur.file_name().and_then(|n| n.to_str()).unwrap_or("");
@@ -267,7 +266,7 @@ fn load_claim_map(path: &Path) -> std::result::Result<BTreeMap<String, ClaimEntr
                 out.insert(
                     k,
                     ClaimEntry {
-                        claim_id: obj.get("claim_id").map(val_str).unwrap_or_default(),
+                        claim_id: obj.get("claim_id").map_or_default(val_str),
                         hosts,
                         lib: obj.get("lib").map(val_str),
                     },
@@ -391,10 +390,10 @@ fn db_levels(
             .map_err(|e| Abort::new(format!("[check] 读取 claim 库失败：{e}")))?;
         for r in rows {
             out.insert(
-                r.get("claim_id").map(val_str).unwrap_or_default(),
+                r.get("claim_id").map_or_default(val_str),
                 (
-                    r.get("evidence_level").map(val_str).unwrap_or_default(),
-                    r.get("status").map(val_str).unwrap_or_default(),
+                    r.get("evidence_level").map_or_default(val_str),
+                    r.get("status").map_or_default(val_str),
                 ),
             );
         }
@@ -534,7 +533,7 @@ fn collect_md(dir: &Path, out: &mut Vec<PathBuf>) {
         Ok(rd) => rd,
         Err(_) => return,
     };
-    for e in rd.filter_map(|e| e.ok()) {
+    for e in rd.filter_map(std::result::Result::ok) {
         let p = e.path();
         if p.is_dir() {
             collect_md(&p, out);
@@ -717,11 +716,9 @@ fn build_plan(a: &A) -> std::result::Result<State, Abort> {
         "[paths] root={} work={} ledger={} scan-root={} allow-root={} write={}",
         py_path(&root),
         py_path(&work),
-        ledger.as_deref().map(py_path).unwrap_or_else(|| "-".into()),
+        ledger.as_deref().map_or_else(|| "-".into(), py_path),
         scan_root_fixed
-            .as_deref()
-            .map(py_path)
-            .unwrap_or_else(|| "(per-host chapter)".into()),
+            .as_deref().map_or_else(|| "(per-host chapter)".into(), py_path),
         py_path(&allow),
         a.write
     );
@@ -729,25 +726,15 @@ fn build_plan(a: &A) -> std::result::Result<State, Abort> {
         "[inputs] narr={} claim-map={} outline-map={} host-map={} candidates={} db={}",
         py_path(&narr_path),
         cmap_path
-            .as_deref()
-            .map(py_path)
-            .unwrap_or_else(|| "-".into()),
+            .as_deref().map_or_else(|| "-".into(), py_path),
         omap_path
-            .as_deref()
-            .map(py_path)
-            .unwrap_or_else(|| "-".into()),
+            .as_deref().map_or_else(|| "-".into(), py_path),
         hmap_path
-            .as_deref()
-            .map(py_path)
-            .unwrap_or_else(|| "-".into()),
+            .as_deref().map_or_else(|| "-".into(), py_path),
         cand_path
-            .as_deref()
-            .map(py_path)
-            .unwrap_or_else(|| "-".into()),
+            .as_deref().map_or_else(|| "-".into(), py_path),
         db_path
-            .as_deref()
-            .map(py_path)
-            .unwrap_or_else(|| "-".into())
+            .as_deref().map_or_else(|| "-".into(), py_path)
     );
 
     let mut labels = labels_for(&a.labels);
@@ -759,11 +746,11 @@ fn build_plan(a: &A) -> std::result::Result<State, Abort> {
                     return Err(Abort::new(format!(
                         "[check] --label-map 含未知等级键：{}（合法 {}）",
                         py_repr(&lvl),
-                        py_list_str(&LEVELS.iter().map(|s| s.to_string()).collect::<Vec<_>>())
+                        py_list_str(&LEVELS.iter().map(ToString::to_string).collect::<Vec<_>>())
                     )));
                 }
-                let head = spec.get("head").map(val_str).unwrap_or_default();
-                let tail = spec.get("tail").map(val_str).unwrap_or_default();
+                let head = spec.get("head").map_or_default(val_str);
+                let tail = spec.get("tail").map_or_default(val_str);
                 if !spec.is_object() || head.trim().is_empty() || tail.trim().is_empty() {
                     return Err(Abort::new(format!(
                         "[check] --label-map[{lvl}] 缺 head 或 tail（须为非空字符串）"
@@ -776,7 +763,7 @@ fn build_plan(a: &A) -> std::result::Result<State, Abort> {
     say!(
         "[info] 标签表={}（L3→{}）",
         a.labels,
-        labels.get("L3").map(|l| l.head.clone()).unwrap_or_default()
+        labels.get("L3").map_or_default(|l| l.head.clone())
     );
 
     let cmap = match &cmap_path {
@@ -840,7 +827,7 @@ fn build_plan(a: &A) -> std::result::Result<State, Abort> {
         .filter(|k| rx(r"^[0-9]+$").is_match(k))
         .filter_map(|k| k.parse().ok())
         .collect();
-    ckeys.sort();
+    ckeys.sort_unstable();
     let span = if ckeys.is_empty() {
         None
     } else {
@@ -888,12 +875,9 @@ fn build_plan(a: &A) -> std::result::Result<State, Abort> {
             add_bad!(pk, format!("pk 越界（批号段 {lo}-{hi}）"));
             continue;
         }
-        let entry = match cmap.get(pk) {
-            Some(e) => e,
-            None => {
-                unregistered.push(pk.clone());
-                continue;
-            }
+        let entry = if let Some(e) = cmap.get(pk) { e } else {
+            unregistered.push(pk.clone());
+            continue;
         };
         let cid = entry.claim_id.clone();
         if !rx(r"^CL-RM-\d{6}$").is_match(&cid) {
@@ -911,12 +895,9 @@ fn build_plan(a: &A) -> std::result::Result<State, Abort> {
             None
         };
         let lv = lv_d.clone().or(lv_c.clone());
-        let lv = match lv {
-            Some(l) => l,
-            None => {
-                add_bad!(pk, "等级来源缺失（须 --db 或 --candidates）".into());
-                continue;
-            }
+        let lv = if let Some(l) = lv { l } else {
+            add_bad!(pk, "等级来源缺失（须 --db 或 --candidates）".into());
+            continue;
         };
         if !LEVELS.contains(&lv.as_str()) {
             add_bad!(pk, format!("等级非法：{}", py_repr(&lv)));
@@ -1002,8 +983,7 @@ fn build_plan(a: &A) -> std::result::Result<State, Abort> {
             };
             let picked: Vec<String> = c2
                 .as_ref()
-                .map(|x| cands.iter().filter(|c| *c == x).cloned().collect())
-                .unwrap_or_default();
+                .map_or_default(|x| cands.iter().filter(|c| *c == x).cloned().collect());
             if picked.len() != 1 {
                 add_bad!(
                     pk,
@@ -1222,7 +1202,7 @@ fn build_plan(a: &A) -> std::result::Result<State, Abort> {
                 "[check] --host 指定的宿主不在本批计划中：{host_rel_want}（零写入）"
             )));
         }
-        new_total = by_host.values().map(|v| v.len()).sum::<usize>();
+        new_total = by_host.values().map(Vec::len).sum::<usize>();
         say!("[info] --host 过滤：{host_rel_want} → 本批实际写入 {new_total} 块");
     }
 
@@ -1252,13 +1232,12 @@ fn do_write(st: &State, a: &A) -> std::result::Result<i32, Abort> {
     let mut log_rows: Vec<Vec<(String, Value)>> = Vec::new();
     let ledger = st.ledger.clone();
     let mut ledger_fh: Option<fs::File> = None;
-    let ledger_existed = ledger.as_deref().map(|p| p.exists()).unwrap_or(false);
+    let ledger_existed = ledger.as_deref().is_some_and(Path::exists);
     let ledger_size_before = if ledger_existed {
         ledger
             .as_deref()
             .and_then(|p| fs::metadata(p).ok())
-            .map(|m| m.len())
-            .unwrap_or(0)
+            .map_or(0, |m| m.len())
     } else {
         0
     };
@@ -1280,7 +1259,7 @@ fn do_write(st: &State, a: &A) -> std::result::Result<i32, Abort> {
         if !ledger_existed
             && let Some(lp) = &ledger
             && lp.exists()
-            && fs::metadata(lp).map(|m| m.len()).unwrap_or(1) == 0
+            && fs::metadata(lp).map_or(1, |m| m.len()) == 0
         {
             let _ = fs::remove_file(lp);
             say!(
@@ -1402,8 +1381,8 @@ fn do_write(st: &State, a: &A) -> std::result::Result<i32, Abort> {
             Some(std::io::Error::other("injected ledger failure"))
         } else {
             fh.write_all(buf.as_bytes())
-                .and_then(|_| fh.flush())
-                .and_then(|_| fh.sync_all())
+                .and_then(|()| fh.flush())
+                .and_then(|()| fh.sync_all())
                 .err()
         };
         if let Some(ex) = werr {
@@ -1412,8 +1391,7 @@ fn do_write(st: &State, a: &A) -> std::result::Result<i32, Abort> {
                 .as_deref()
                 .filter(|p| p.exists())
                 .and_then(|p| fs::metadata(p).ok())
-                .map(|m| m.len())
-                .unwrap_or(0);
+                .map_or(0, |m| m.len());
             close_ledger(&mut ledger_fh, true);
             if let Some(lp) = &ledger {
                 if lp.exists() && ledger_size_before <= size_now {
@@ -1434,7 +1412,7 @@ fn do_write(st: &State, a: &A) -> std::result::Result<i32, Abort> {
                 }
                 if !ledger_existed
                     && lp.exists()
-                    && fs::metadata(lp).map(|m| m.len()).unwrap_or(1) == 0
+                    && fs::metadata(lp).map_or(1, |m| m.len()) == 0
                 {
                     let _ = fs::remove_file(lp);
                     say!(
@@ -1447,8 +1425,7 @@ fn do_write(st: &State, a: &A) -> std::result::Result<i32, Abort> {
                 "[check] 台账写入失败并已回滚宿主：{}（{ex}）",
                 ledger
                     .as_deref()
-                    .map(|p| p.display().to_string())
-                    .unwrap_or_default()
+                    .map_or_default(|p| p.display().to_string())
             )));
         }
         close_ledger(&mut ledger_fh, false);
@@ -1458,8 +1435,7 @@ fn do_write(st: &State, a: &A) -> std::result::Result<i32, Abort> {
                 log_rows.len(),
                 ledger
                     .as_deref()
-                    .map(|p| p.display().to_string())
-                    .unwrap_or_default()
+                    .map_or_default(|p| p.display().to_string())
             );
         }
     }
@@ -1474,7 +1450,7 @@ fn json_dump_ordered(vals: &[(String, Value)]) -> String {
     format!("{{{}}}", body.join(", "))
 }
 
-/// serde_json 紧凑输出（等效 json.dumps ensure_ascii=False 的值面）。
+/// `serde_json` 紧凑输出（等效 json.dumps `ensure_ascii=False` 的值面）。
 fn json_val(v: &Value) -> String {
     serde_json::to_string(v).unwrap_or_default()
 }
@@ -1539,13 +1515,10 @@ fn post_assert(
 
 fn rollback(originals: &BTreeMap<PathBuf, String>, written: &[PathBuf], root: &Path) {
     for host in written {
-        match originals.get(host) {
-            Some(orig) => match atomic_write(host, orig) {
-                Ok(()) => say!("[rollback] 已还原 {}", relpath(host, root)),
-                Err(ex) => say!("[rollback] 还原失败 {}：{ex}", relpath(host, root)),
-            },
-            None => say!("[rollback] 还原失败 {}：无原始副本", relpath(host, root)),
-        }
+        if let Some(orig) = originals.get(host) { match atomic_write(host, orig) {
+            Ok(()) => say!("[rollback] 已还原 {}", relpath(host, root)),
+            Err(ex) => say!("[rollback] 还原失败 {}：{ex}", relpath(host, root)),
+        } } else { say!("[rollback] 还原失败 {}：无原始副本", relpath(host, root)) }
     }
 }
 
@@ -1780,7 +1753,7 @@ fn cmd_selftest(_repo: &Path) -> i32 {
             "2026-10-22",
         ]
         .iter()
-        .map(|s| s.to_string())
+        .map(ToString::to_string)
         .collect();
         for x in extra {
             base.push(x.clone());
@@ -1837,14 +1810,14 @@ fn cmd_selftest(_repo: &Path) -> i32 {
         &["[done] 写入 3 块／1 宿主", "ledger +3"],
     );
     let after1 = fs::read_to_string(&host_a).unwrap_or_default();
-    if after1.matches("<!-- ROW_MINE:").count() != 3 {
+    if after1.matches("<!-- ROW_MINE:").count() == 3 {
+        say!("[selftest] T1b 宿主块数=3 PASS");
+    } else {
         ok.set(false);
         say!(
             "[selftest] T1b 宿主块数=3 FAIL（实际 {}）",
             after1.matches("<!-- ROW_MINE:").count()
         );
-    } else {
-        say!("[selftest] T1b 宿主块数=3 PASS");
     }
     let o2 = run_case(
         "T2 幂等二跑 +0",
@@ -2146,11 +2119,11 @@ fn cmd_selftest(_repo: &Path) -> i32 {
         2,
         &["宿主编码违规"],
     );
-    if !fresh_ledger.exists() {
-        say!("[selftest] T19b 新建空台账已清理 PASS");
-    } else {
+    if fresh_ledger.exists() {
         ok.set(false);
         say!("[selftest] T19b 新建空台账已清理 FAIL");
+    } else {
+        say!("[selftest] T19b 新建空台账已清理 PASS");
     }
     // T20 默认扫描面零锚 → warn
     let d2 = outs.join("第02卷-x").join("第002章-z").join("002.1-w");
@@ -2227,7 +2200,7 @@ fn cmd_selftest(_repo: &Path) -> i32 {
     let _ = fs::write(&host_a, "正文 A。\n");
     let led_partial = allow.join("ledger_partial.jsonl");
     let _ = fs::write(&led_partial, "{\"pre\": 1}\n");
-    let size_before = fs::metadata(&led_partial).map(|m| m.len()).unwrap_or(0);
+    let size_before = fs::metadata(&led_partial).map_or(0, |m| m.len());
     let before_t22 = fs::read(&host_a).unwrap_or_default();
     LEDGER_FAIL_AT.store(2, Ordering::SeqCst);
     LEDGER_ROWS_SEEN.store(0, Ordering::SeqCst);
@@ -2245,7 +2218,7 @@ fn cmd_selftest(_repo: &Path) -> i32 {
         &["台账写入失败并已回滚宿主", "台账已截断回写前基线"],
     );
     LEDGER_FAIL_AT.store(0, Ordering::SeqCst);
-    let led_ok = fs::metadata(&led_partial).map(|m| m.len()).unwrap_or(0) == size_before
+    let led_ok = fs::metadata(&led_partial).map_or(0, |m| m.len()) == size_before
         && fs::read_to_string(&led_partial).unwrap_or_default() == "{\"pre\": 1}\n";
     let host_ok = fs::read(&host_a).unwrap_or_default() == before_t22;
     say!(
@@ -2305,5 +2278,5 @@ fn cmd_selftest(_repo: &Path) -> i32 {
     }
     say!("[selftest] 合计 {}", if ok.get() { "PASS" } else { "FAIL" });
     let _ = fs::remove_dir_all(&tmp);
-    if ok.get() { 0 } else { 1 }
+    i32::from(!ok.get())
 }

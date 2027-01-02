@@ -1,7 +1,7 @@
-//! 判定 JSONL 批量登记进 processed.jsonl（幂等，同 key 覆盖；替代 oaa_register.py）。
+//! 判定 JSONL 批量登记进 processed.jsonl（幂等，同 key 覆盖；替代 `oaa_register.py`）。
 //!
 //! 每行判读格式：`{"key":..., "判定": keep|fix-format|fix-text|remap|fix-db|存疑, ...}`。
-//! `--ledger` 只接受 audit_outline/ 内的相对文件名；绝对路径、带盘符、含 `..` 或解析后
+//! `--ledger` 只接受 `audit_outline`/ 内的相对文件名；绝对路径、带盘符、含 `..` 或解析后
 //! 越界者一律拒绝（打印原因并 exit 2，零写入）。内容未变（除“时间”外逐字段相同）时
 //! 沿用旧行原文，不刷新时间；写盘为同目录临时件→原子替换（UTF-8 无 BOM、LF）。
 
@@ -323,7 +323,7 @@ fn same_except_time(old_line: &str, new: &JLine) -> bool {
 
 const JUDGEMENTS: [&str; 6] = ["keep", "fix-format", "fix-text", "remap", "fix-db", "存疑"];
 
-/// → (n_in, n_new, n_upd)；Err 为可见错误（调用方 exit 2 或 1）。
+/// → (`n_in`, `n_new`, `n_upd)；Err` 为可见错误（调用方 exit 2 或 1）。
 fn register(
     repo: &Path,
     paths: &[String],
@@ -340,7 +340,7 @@ fn register(
             .unwrap_or_default()
             .lines()
             .filter(|l| !l.trim().is_empty())
-            .map(|l| l.to_string())
+            .map(ToString::to_string)
             .collect();
     }
     let mut by_key: BTreeMap<String, String> = BTreeMap::new();
@@ -389,8 +389,7 @@ fn register(
             let batch = Path::new(p)
                 .file_name()
                 .and_then(|n| n.to_str())
-                .map(|n| n.rsplit_once('.').map(|x| x.0).unwrap_or(n).to_string())
-                .unwrap_or_default();
+                .map_or_default(|n| n.rsplit_once('.').map_or(n, |x| x.0).to_string());
             r.setdefault("批次", Value::from(batch));
             match by_key.get(&key) {
                 Some(old) if same_except_time(old, &r) => {
@@ -419,9 +418,7 @@ fn register(
         "登记 {n_in} 条 ｜ processed 总量 {} ｜ → {}",
         by_key.len(),
         proc_path
-            .strip_prefix(repo)
-            .map(|r| r.to_string_lossy().to_string())
-            .unwrap_or_else(|_| proc_path.to_string_lossy().to_string())
+            .strip_prefix(repo).map_or_else(|_| proc_path.to_string_lossy().to_string(), |r| r.to_string_lossy().to_string())
     );
     Ok((n_in, n_new, n_upd))
 }
@@ -488,17 +485,16 @@ fn cmd_selftest() -> i32 {
     let mut keys1: Vec<String> = String::from_utf8_lossy(&raw1)
         .lines()
         .filter_map(|x| serde_json::from_str::<Value>(x).ok())
-        .filter_map(|v| v.get("key").and_then(|k| k.as_str()).map(|s| s.to_string()))
+        .filter_map(|v| v.get("key").and_then(|k| k.as_str()).map(ToString::to_string))
         .collect();
     keys1.sort();
     let leftovers: Vec<String> = fs::read_dir(&aud)
-        .map(|rd| {
-            rd.filter_map(|e| e.ok())
+        .map_or_default(|rd| {
+            rd.filter_map(std::result::Result::ok)
                 .map(|e| e.file_name().to_string_lossy().to_string())
                 .filter(|n| n.ends_with(".tmp"))
                 .collect()
-        })
-        .unwrap_or_default();
+        });
     let ok1 = keys1 == vec!["a|1|h.md".to_string(), "b|2|h.md".to_string()]
         && leftovers.is_empty()
         && !raw1.starts_with(&[0xef, 0xbb, 0xbf])
@@ -631,7 +627,7 @@ fn cmd_selftest() -> i32 {
             .and_then(|v| {
                 v.get("时间")
                     .and_then(|t| t.as_str())
-                    .map(|s| s.to_string())
+                    .map(ToString::to_string)
             })
     };
     let (t_a, t_b, t_c) = (row_time(&raw_a), row_time(&raw_b), row_time(&raw_c));
@@ -682,7 +678,7 @@ fn cmd_selftest() -> i32 {
         cases.len() - bad_n,
         cases.len()
     );
-    if bad_n == 0 { 0 } else { 1 }
+    i32::from(bad_n != 0)
 }
 
 // ── CLI ──────────────────────────────────────────────────────────────

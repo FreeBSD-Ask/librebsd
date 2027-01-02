@@ -1,4 +1,4 @@
-//! 目标注册表与漂移机制（替代 outline_registry.py，Task 3 生产版）。
+//! 目标注册表与漂移机制（替代 `outline_registry.py，Task` 3 生产版）。
 //!
 //! 解析 `05-卷册大纲/目录/data/outline.txt`，为卷／章／节／小节四级节点分配稳定 ID，
 //! 生成 `05-卷册大纲/映射/targets.tsv`；`--check` 漂移检测、`--sync` 漂移同步（默认 dry-run）、
@@ -60,7 +60,7 @@ fn norm(s: &str) -> String {
 
 // ── difflib.SequenceMatcher 复用 ─────────────────────────────────────────
 
-/// find_longest_match(alo,ahi,blo,bhi)（无 junk 版本）。
+/// `find_longest_match(alo,ahi,blo,bhi)（无` junk 版本）。
 fn find_longest_match(
     a: &[char],
     b: &[char],
@@ -278,24 +278,21 @@ fn assign_ids(nodes: &mut [Node]) {
                 nodes[i].node_id = format!("C-{c:04}");
                 nodes[i].parent_id = nodes[i]
                     .parent
-                    .map(|p| nodes[p].node_id.clone())
-                    .unwrap_or_default();
+                    .map_or_default(|p| nodes[p].node_id.clone());
             }
             "subsec" => {
                 ss += 1;
                 nodes[i].node_id = format!("SS-{ss:07}");
                 nodes[i].parent_id = nodes[i]
                     .parent
-                    .map(|p| nodes[p].node_id.clone())
-                    .unwrap_or_default();
+                    .map_or_default(|p| nodes[p].node_id.clone());
             }
             _ => {
                 s += 1;
                 nodes[i].node_id = format!("S-{s:06}");
                 nodes[i].parent_id = nodes[i]
                     .parent
-                    .map(|p| nodes[p].node_id.clone())
-                    .unwrap_or_default();
+                    .map_or_default(|p| nodes[p].node_id.clone());
             }
         }
     }
@@ -455,10 +452,10 @@ fn drift_row(new: Option<&Node>, old: Option<&Node>, change: &'static str, sim: 
         node_id: r.node_id.clone(),
         level: r.level.clone(),
         change,
-        old_title: old.map(|o| o.title.clone()).unwrap_or_default(),
-        new_title: new.map(|n| n.title.clone()).unwrap_or_default(),
-        old_no: old.map(no_str).unwrap_or_default(),
-        new_no: new.map(no_str).unwrap_or_default(),
+        old_title: old.map_or_default(|o| o.title.clone()),
+        new_title: new.map_or_default(|n| n.title.clone()),
+        old_no: old.map_or_default(no_str),
+        new_no: new.map_or_default(no_str),
         similarity: format!("{sim:.4}"),
     }
 }
@@ -573,8 +570,7 @@ fn reconcile(new_nodes: &mut [Node], old_nodes: &mut [Node]) -> (Vec<DriftRow>, 
             } else {
                 new_nodes[ni]
                     .parent
-                    .map(|p| new_nodes[p].node_id.clone())
-                    .unwrap_or_default()
+                    .map_or_default(|p| new_nodes[p].node_id.clone())
             };
             let mut hit: Option<usize> = None;
             let mut match_kind = "";
@@ -644,65 +640,62 @@ fn reconcile(new_nodes: &mut [Node], old_nodes: &mut [Node]) -> (Vec<DriftRow>, 
                     match_kind = "rename";
                 }
             }
-            match hit {
-                Some(hi) => {
-                    new_nodes[ni].node_id = old_nodes[hi].node_id.clone();
-                    new_nodes[ni].match_kind = match_kind.to_string();
-                    new_nodes[ni].status = "active".into();
-                    new_nodes[ni].first_seen = old_nodes[hi].first_seen.clone();
-                    new_nodes[ni].last_seen = today();
-                    new_nodes[ni].renamed_from = if match_kind == "rename" {
-                        old_nodes[hi].title.clone()
-                    } else {
-                        String::new()
-                    };
-                    used.insert(old_nodes[hi].node_id.clone());
-                    if match_kind == "rename" {
-                        stats.rename_suspect += 1;
-                        drift.push(drift_row(
-                            Some(&new_nodes[ni]),
-                            Some(&old_nodes[hi]),
-                            "RENAME_SUSPECT",
-                            best_r,
-                        ));
-                    } else if old_nodes[hi].vol_no != new_nodes[ni].vol_no
-                        || old_nodes[hi].ch_no != new_nodes[ni].ch_no
-                        || old_nodes[hi].sec_no != new_nodes[ni].sec_no
-                    {
-                        stats.renumber += 1;
-                        drift.push(drift_row(
-                            Some(&new_nodes[ni]),
-                            Some(&old_nodes[hi]),
-                            "renumber",
-                            1.0,
-                        ));
-                    } else {
-                        match match_kind {
-                            "exact-parent" => stats.exact_parent += 1,
-                            _ => stats.exact_level += 1,
-                        }
+            if let Some(hi) = hit {
+                new_nodes[ni].node_id = old_nodes[hi].node_id.clone();
+                new_nodes[ni].match_kind = match_kind.to_string();
+                new_nodes[ni].status = "active".into();
+                new_nodes[ni].first_seen = old_nodes[hi].first_seen.clone();
+                new_nodes[ni].last_seen = today();
+                new_nodes[ni].renamed_from = if match_kind == "rename" {
+                    old_nodes[hi].title.clone()
+                } else {
+                    String::new()
+                };
+                used.insert(old_nodes[hi].node_id.clone());
+                if match_kind == "rename" {
+                    stats.rename_suspect += 1;
+                    drift.push(drift_row(
+                        Some(&new_nodes[ni]),
+                        Some(&old_nodes[hi]),
+                        "RENAME_SUSPECT",
+                        best_r,
+                    ));
+                } else if old_nodes[hi].vol_no != new_nodes[ni].vol_no
+                    || old_nodes[hi].ch_no != new_nodes[ni].ch_no
+                    || old_nodes[hi].sec_no != new_nodes[ni].sec_no
+                {
+                    stats.renumber += 1;
+                    drift.push(drift_row(
+                        Some(&new_nodes[ni]),
+                        Some(&old_nodes[hi]),
+                        "renumber",
+                        1.0,
+                    ));
+                } else {
+                    match match_kind {
+                        "exact-parent" => stats.exact_parent += 1,
+                        _ => stats.exact_level += 1,
                     }
                 }
-                None => {
-                    new_nodes[ni].node_id = next_id(level, &mut counters, &mut ss_counter);
-                    new_nodes[ni].match_kind = "new".into();
-                    new_nodes[ni].status = "active".into();
-                    new_nodes[ni].first_seen = today();
-                    new_nodes[ni].last_seen = today();
-                    new_nodes[ni].renamed_from = String::new();
-                    stats.new += 1;
-                    drift.push(drift_row(Some(&new_nodes[ni]), None, "new", 0.0));
-                }
+            } else {
+                new_nodes[ni].node_id = next_id(level, &mut counters, &mut ss_counter);
+                new_nodes[ni].match_kind = "new".into();
+                new_nodes[ni].status = "active".into();
+                new_nodes[ni].first_seen = today();
+                new_nodes[ni].last_seen = today();
+                new_nodes[ni].renamed_from = String::new();
+                stats.new += 1;
+                drift.push(drift_row(Some(&new_nodes[ni]), None, "new", 0.0));
             }
         }
     }
     for o in old_nodes.iter_mut() {
-        if !used.contains(&o.node_id) {
+        if used.contains(&o.node_id) {
+            o.status = "active".into();
+        } else {
             o.status = "retired".into();
             stats.retired += 1;
             drift.push(drift_row(None, Some(o), "retired", 0.0));
-        } else {
-            o.status = "active".into();
         }
     }
     (drift, stats)
@@ -946,7 +939,7 @@ fn cmd_selftest() -> i32 {
         passed,
         cases.len()
     );
-    if passed == cases.len() { 0 } else { 1 }
+    i32::from(passed != cases.len())
 }
 
 struct Opts {

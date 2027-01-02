@@ -42,13 +42,13 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Cmd {
-    /// 打印 DuckDB CLI 版本并与基线比对
+    /// 打印 `DuckDB` CLI 版本并与基线比对
     Version {
         /// 版本不一致时退出码 2（CI 用）
         #[arg(long)]
         strict: bool,
     },
-    /// 扫描全库生成 db_registry.tsv
+    /// 扫描全库生成 `db_registry.tsv`
     Registry {
         /// 写盘；缺省 dry-run
         #[arg(long)]
@@ -80,15 +80,15 @@ enum Cmd {
         #[arg(long)]
         verbose: bool,
     },
-    /// 第十五件门禁：人物库语义完整性（person_bio_research 四判据；只读）
+    /// `第十五件门禁：人物库语义完整性（person_bio_research` 四判据；只读）
     PersonBio,
     /// 全库审计报告（17 功能＋11 代码库＋4 邮件合并；只读）
     DbReport {
-        /// 跳过 DuckDB 版本探测
+        /// 跳过 `DuckDB` 版本探测
         #[arg(long)]
         skip_version_check: bool,
     },
-    /// provenance_history 审计表完整性门禁（D1—D5；只读）
+    /// `provenance_history` 审计表完整性门禁（D1—D5；只读）
     Provenance {
         /// 被体检的库；缺省 04-现代研究文献/historical_claims.duckdb
         #[arg(long)]
@@ -111,7 +111,7 @@ enum Cmd {
     },
     /// 备份（28 库范围；密槽＋日槽；EXPORT→tar→gz＋三段校验）
     Backup {
-        /// 全量备份（跳过 historical_claims，由其专项任务独担）
+        /// 全量备份（跳过 `historical_claims，由其专项任务独担`）
         #[arg(long)]
         all: bool,
         /// 单库备份
@@ -133,7 +133,7 @@ enum Cmd {
         #[arg(long)]
         list: bool,
     },
-    /// 备份健康诊断（读 backup_log.jsonl，报归档失败／陈旧／缺失；有问题 exit 1）
+    /// 备份健康诊断（读 `backup_log.jsonl，报归档失败／陈旧／缺失；有问题` exit 1）
     BackupAudit {
         /// 陈旧阈值（小时）：最新记录早于该值判 stale
         #[arg(long, default_value_t = 12)]
@@ -161,7 +161,7 @@ enum Cmd {
         #[arg(trailing_var_arg = true, allow_hyphen_values = true)]
         args: Vec<String>,
     },
-    /// 原始层可变与原文本地化（raw_source 定位器、双哈希、历史）
+    /// `原始层可变与原文本地化（raw_source` 定位器、双哈希、历史）
     Raw {
         #[command(subcommand)]
         cmd: raw::Cmd,
@@ -192,7 +192,7 @@ enum Cmd {
         #[arg(long)]
         db: Option<String>,
     },
-    /// 重复与错误文档清理（替代 cleanup_duplicates_and_errors.py）
+    /// 重复与错误文档清理（替代 `cleanup_duplicates_and_errors.py`）
     Cleanup {
         /// 执行删除（不可逆）；缺省仅识别生成清单
         #[arg(long)]
@@ -207,7 +207,7 @@ enum Cmd {
         #[arg(long)]
         db: Option<String>,
     },
-    /// 补齐 references_fulltext 的 fulltext（替代 _fill_fulltext_final.py）
+    /// 补齐 `references_fulltext` 的 fulltext（替代 _`fill_fulltext_final.py`）
     FillFulltext {
         /// 只判定，不写库
         #[arg(long)]
@@ -215,23 +215,23 @@ enum Cmd {
         /// 本批最多处理件数，0＝不限
         #[arg(long, default_value_t = 0)]
         limit: usize,
-        /// 目标 DuckDB 路径；缺省主库（验收请指向临时副本）
+        /// 目标 `DuckDB` 路径；缺省主库（验收请指向临时副本）
         #[arg(long)]
         db: Option<String>,
         /// 单件 PDF 提取超时秒数
         #[arg(long, default_value_t = 30)]
         timeout: u64,
-        /// 库内相对 file_path 的解析根；缺省仓库根
+        /// 库内相对 `file_path` 的解析根；缺省仓库根
         #[arg(long)]
         resolve_root: Option<String>,
     },
-    /// 清理孤立的 WAL/SHM 残留文件（替代 clean_wal.py；默认 dry-run）
+    /// 清理孤立的 WAL/SHM 残留文件（替代 `clean_wal.py；默认` dry-run）
     WalClean {
         /// 落盘删除；缺省只报告
         #[arg(long)]
         apply: bool,
     },
-    /// claim_evidence 链接表统一写入口与修库（audit／fill-id／dedup-id／add／selftest）
+    /// `claim_evidence` 链接表统一写入口与修库（audit／fill-id／dedup-id／add／selftest）
     ClaimLink {
         /// 子命令与其参数（原样透传：--db／--write／--json）
         #[arg(allow_hyphen_values = true, num_args = 0..)]
@@ -249,13 +249,13 @@ enum Cmd {
         #[arg(allow_hyphen_values = true, num_args = 0..)]
         args: Vec<String>,
     },
-    /// 目录页数据层派生器（替代 export_catalog_data.py；persons／refs 段唯一写者）
+    /// 目录页数据层派生器（替代 `export_catalog_data.py；persons／refs` 段唯一写者）
     ExportCatalog {
         /// 只比对 persons／refs 段，不写盘
         #[arg(long)]
         check: bool,
     },
-    /// 全量入库：03-文献下载 下未入库文件（替代 _full_ingest_all.py）
+    /// 全量入库：03-文献下载 下未入库文件（替代 _`full_ingest_all.py`）
     IngestAll {
         /// 只扫描判重，不写库
         #[arg(long)]
@@ -263,7 +263,7 @@ enum Cmd {
         /// 本批最多入库件数，0＝不限
         #[arg(long, default_value_t = 0)]
         limit: usize,
-        /// 目标 DuckDB 路径；缺省主库（验收请指向临时副本）
+        /// 目标 `DuckDB` 路径；缺省主库（验收请指向临时副本）
         #[arg(long)]
         db: Option<String>,
         /// 下载根目录；缺省 04-现代研究文献/03-文献下载（沙箱用）
@@ -273,7 +273,7 @@ enum Cmd {
         #[arg(long)]
         resolve_root: Option<String>,
     },
-    /// 第十三件门禁：测试夹具新鲜度（替代 audit_fixture_freshness.py 默认面）
+    /// 第十三件门禁：测试夹具新鲜度（替代 `audit_fixture_freshness.py` 默认面）
     FixtureCheck {
         /// 夹具目录；缺省 05-卷册大纲/目录/tests
         #[arg(long)]
@@ -285,7 +285,7 @@ enum Cmd {
         #[arg(long)]
         selftest: bool,
     },
-    /// 第四十三件门禁：DOC_MINE 补证链（替代 audit_supplement_chain.py）
+    /// `第四十三件门禁：DOC_MINE` 补证链（替代 `audit_supplement_chain.py`）
     AuditSupplementChain {
         /// 执行判据
         #[arg(long)]
@@ -300,7 +300,7 @@ enum Cmd {
         #[arg(long)]
         json: bool,
     },
-    /// 第三十一件门禁：mail2d 批次收口对账（替代 audit_mail2d_batch.py）
+    /// 第三十一件门禁：mail2d 批次收口对账（替代 `audit_mail2d_batch.py`）
     AuditMail2dBatch {
         /// 批次标签
         #[arg(long)]
@@ -311,13 +311,13 @@ enum Cmd {
         /// 候选表
         #[arg(long)]
         candidates: Option<String>,
-        /// mount_narr.tsv
+        /// `mount_narr.tsv`
         #[arg(long)]
         narr: Option<String>,
-        /// claim_map JSON
+        /// `claim_map` JSON
         #[arg(long = "claim-map")]
         claim_map: Option<String>,
-        /// historical_claims.duckdb
+        /// `historical_claims.duckdb`
         #[arg(long)]
         db: Option<String>,
         /// 源消息库
@@ -345,7 +345,7 @@ enum Cmd {
         #[arg(long)]
         selftest: bool,
     },
-    /// 第二十四件门禁：全库 Markdown 直角引号清零（替代 audit_md_quote_glyphs.py）
+    /// 第二十四件门禁：全库 Markdown 直角引号清零（替代 `audit_md_quote_glyphs.py`）
     MdQuoteGlyphs {
         /// 判据非空自检（临时夹具）
         #[arg(long)]
@@ -354,7 +354,7 @@ enum Cmd {
         #[arg(long)]
         json: bool,
     },
-    /// 第二十八件门禁：Markdown 加粗定界符外侧空格（替代 audit_md_bold_spacing.py；只读）
+    /// 第二十八件门禁：Markdown 加粗定界符外侧空格（替代 `audit_md_bold_spacing.py；只读`）
     MdBoldSpacing {
         /// 限定子树；缺省 05-卷册大纲
         #[arg(long = "scan-root")]
@@ -369,13 +369,13 @@ enum Cmd {
         #[arg(long)]
         selftest: bool,
     },
-    /// 不可见字符扫描：Zs／Cf／填充符／U+FFFD（替代 scan_md_invisible.py；只读）
+    /// 不可见字符扫描：Zs／Cf／填充符／U+FFFD（替代 `scan_md_invisible.py；只读`）
     ScanInvisible {
         /// 判据非空自检（临时夹具）
         #[arg(long)]
         selftest: bool,
     },
-    /// 第十七件门禁：内容源改号同源守卫（A 静态＋B 引用残留；替代 audit_renumber_guard.py；只读）
+    /// 第十七件门禁：内容源改号同源守卫（A 静态＋B 引用残留；替代 `audit_renumber_guard.py；只读`）
     AuditRenumberGuard {
         /// 改号映射“第N卷第M章→第N卷第K章”（可重复）
         #[arg(long = "renamed", action = clap::ArgAction::Append)]
@@ -426,7 +426,7 @@ enum Cmd {
         #[arg(long)]
         selftest: bool,
     },
-    /// 第三十八件门禁：小节设计台账一致性（替代 audit_subsection_design.py；只读）
+    /// 第三十八件门禁：小节设计台账一致性（替代 `audit_subsection_design.py；只读`）
     AuditSubsectionDesign {
         /// 大纲树根；缺省 <仓库根>/05-卷册大纲
         #[arg(long = "scan-root")]
@@ -441,7 +441,7 @@ enum Cmd {
         #[arg(long)]
         selftest: bool,
     },
-    /// 第五件门禁：目录页交叉引用悬空审计（替代 xref_audit.py；只读）
+    /// 第五件门禁：目录页交叉引用悬空审计（替代 `xref_audit.py；只读`）
     XrefAudit {
         /// index.html 路径；缺省 05-卷册大纲/目录/index.html
         #[arg(long)]
@@ -468,7 +468,7 @@ enum Cmd {
         #[arg(long)]
         verbose: bool,
     },
-    /// 第十六件门禁：门禁体系元门禁（替代 audit_gate_registry.py；只读）
+    /// 第十六件门禁：门禁体系元门禁（替代 `audit_gate_registry.py；只读`）
     AuditGateRegistry {
         /// 打印登记表
         #[arg(long)]
@@ -477,7 +477,7 @@ enum Cmd {
         #[arg(long)]
         selftest: bool,
     },
-    /// 第四十九件门禁：建议书—specs 四件套配对与三位编号（替代 audit_spec_pairing.py；只读）
+    /// 第四十九件门禁：建议书—specs 四件套配对与三位编号（替代 `audit_spec_pairing.py；只读`）
     AuditSpecPairing {
         /// 默认校验动作（兼容项）
         #[arg(long)]
@@ -492,7 +492,7 @@ enum Cmd {
         #[arg(long)]
         selftest: bool,
     },
-    /// 第四十八件门禁：S09 全局工具表校验（替代 audit_tool_registry.py；只读）
+    /// 第四十八件门禁：S09 全局工具表校验（替代 `audit_tool_registry.py；只读`）
     AuditToolRegistry {
         /// 默认校验动作（兼容项）
         #[arg(long)]
@@ -519,7 +519,7 @@ enum Cmd {
         #[arg(long)]
         selftest: bool,
     },
-    /// 第四十二件门禁：规则语料单一落点与去重（替代 audit_rule_dup.py；只读）
+    /// 第四十二件门禁：规则语料单一落点与去重（替代 `audit_rule_dup.py；只读`）
     AuditRuleDup {
         /// 打印检查对象
         #[arg(long)]
@@ -531,7 +531,7 @@ enum Cmd {
         #[arg(long)]
         selftest: bool,
     },
-    /// 第四十四件门禁：文档校对形式（替代 audit_proofread_forms.py；只读）
+    /// 第四十四件门禁：文档校对形式（替代 `audit_proofread_forms.py；只读`）
     AuditProofreadForms {
         /// 另指根；缺省仓库根
         #[arg(long = "scan-root")]
@@ -546,7 +546,7 @@ enum Cmd {
         #[arg(long)]
         selftest: bool,
     },
-    /// 第四十五件门禁：条文用语（能愿动词）停用词（替代 audit_rule_modality.py；只读）
+    /// 第四十五件门禁：条文用语（能愿动词）停用词（替代 `audit_rule_modality.py；只读`）
     AuditRuleModality {
         /// 全量巡检（只报不判）
         #[arg(long)]
@@ -570,7 +570,7 @@ enum Cmd {
         #[arg(long)]
         selftest: bool,
     },
-    /// 第二十件门禁：重构静默丢失守卫（替代 audit_silent_loss_guard.py；只读）
+    /// 第二十件门禁：重构静默丢失守卫（替代 `audit_silent_loss_guard.py；只读`）
     AuditSilentLossGuard {
         /// T1 早期载体；缺省仓内快照 outline-t1-20261011.txt；支持 GIT:<commit>:<path>
         #[arg(long)]
@@ -582,7 +582,7 @@ enum Cmd {
         #[arg(long)]
         selftest: bool,
     },
-    /// 第三件门禁：目录页节号／章号连续性＋述评恒末（替代 audit_sequence_continuity.py；只读）
+    /// 第三件门禁：目录页节号／章号连续性＋述评恒末（替代 `audit_sequence_continuity.py；只读`）
     AuditSequenceContinuity {
         /// index.html 路径；缺省 05-卷册大纲/目录/index.html
         #[arg(long)]
@@ -602,7 +602,7 @@ enum Cmd {
         /// 监听地址；局域网用 0.0.0.0，本机用 127.0.0.1
         #[arg(long, default_value = "0.0.0.0")]
         bind: String,
-        /// PID 文件路径；缺省 %LOCALAPPDATA%\senseindex\serve_refactor2026_<port>.pid
+        /// PID 文件路径；缺省 %`LOCALAPPDATA%\senseindex\serve_refactor2026`_<port>.pid
         #[arg(long, default_value = "")]
         pidfile: String,
         /// 不写 PID 文件
@@ -612,7 +612,7 @@ enum Cmd {
         #[arg(long)]
         selftest: bool,
     },
-    /// 第十八件门禁：页面版本号递增兜底（替代 audit_page_version_bump.py；只读）
+    /// 第十八件门禁：页面版本号递增兜底（替代 `audit_page_version_bump.py；只读`）
     AuditPageVersionBump {
         /// 判据非空自检
         #[arg(long)]
@@ -624,7 +624,7 @@ enum Cmd {
         #[arg(long)]
         selftest: bool,
     },
-    /// 磁盘层门禁·术语件＋换行件（替代 audit_disk_terminology.py；只读）
+    /// 磁盘层门禁·术语件＋换行件（替代 `audit_disk_terminology.py；只读`）
     AuditDiskTerminology {
         /// 打印口径与豁免
         #[arg(long)]
@@ -639,7 +639,7 @@ enum Cmd {
         #[arg(long = "scan-root")]
         scan_root: Option<String>,
     },
-    /// 第二十五件门禁：大纲根级派生件入库白名单（替代 audit_mirror_ingest.py；只读）
+    /// 第二十五件门禁：大纲根级派生件入库白名单（替代 `audit_mirror_ingest.py；只读`）
     AuditMirrorIngest {
         /// 打印根级三件的四项状态
         #[arg(long)]
@@ -651,7 +651,7 @@ enum Cmd {
         #[arg(long)]
         selftest: bool,
     },
-    /// 第二十三件门禁：行为源块作用域逃逸（替代 audit_js_blockscope.py；只读）
+    /// 第二十三件门禁：行为源块作用域逃逸（替代 `audit_js_blockscope.py；只读`）
     AuditJsBlockscope {
         /// 判据非空自检（正反夹具）
         #[arg(long)]
@@ -678,7 +678,7 @@ enum Cmd {
         #[arg(long)]
         dump: Option<String>,
     },
-    /// 第四十件门禁：临时残留（替代 audit_temp_residue.py；只读）
+    /// 第四十件门禁：临时残留（替代 `audit_temp_residue.py；只读`）
     AuditTempResidue {
         /// 扫描范围（缺省按脚本默认）
         #[arg(long)]
@@ -693,13 +693,13 @@ enum Cmd {
         #[arg(long)]
         selftest: bool,
     },
-    /// 第四十一件门禁：标题术语形态（替代 audit_title_term_forms.py；只读）
+    /// 第四十一件门禁：标题术语形态（替代 `audit_title_term_forms.py；只读`）
     AuditTitleTermForms {
         /// 合成夹具自检
         #[arg(long)]
         selftest: bool,
     },
-    /// 合并前键集守卫：fragments 键集与大纲键集一致方可行 merge --write（替代 premerge_keyguard.py；只读）
+    /// 合并前键集守卫：fragments 键集与大纲键集一致方可行 merge --write（替代 `premerge_keyguard.py；只读`）
     PremergeKeyguard {
         /// 大纲树根；缺省 <仓库根>/05-卷册大纲（原脚本 `--root`，避全局 --root 改名）
         #[arg(long = "scan-root")]
@@ -708,7 +708,7 @@ enum Cmd {
         #[arg(long)]
         vol: Option<String>,
     },
-    /// 第十件门禁：Markdown lint 汇总（替代 audit_markdown_lint.py；只读，外部 markdownlint-cli2）
+    /// 第十件门禁：Markdown lint 汇总（替代 `audit_markdown_lint.py；只读，外部` markdownlint-cli2）
     AuditMarkdownLint {
         /// 只打印闸面清单
         #[arg(long)]
@@ -749,7 +749,7 @@ enum Cmd {
         #[arg(long)]
         selftest: bool,
     },
-    /// 第五十件门禁：Rust unsafe 红线（替代 audit_rust_unsafe.py；只读）
+    /// 第五十件门禁：Rust unsafe 红线（替代 `audit_rust_unsafe.py；只读`）
     AuditRustUnsafe {
         /// 默认行为（显式指定亦兼容）
         #[arg(long)]
@@ -764,25 +764,25 @@ enum Cmd {
         #[arg(long)]
         selftest: bool,
     },
-    /// 第四十七件门禁：任务清单与规格绑定（替代 audit_task_spec_binding.py；只读）
+    /// 第四十七件门禁：任务清单与规格绑定（替代 `audit_task_spec_binding.py；只读`）
     AuditTaskSpecBinding {
         /// 判据非空自检
         #[arg(long)]
         selftest: bool,
     },
-    /// guard 状态轮换：pre／post／list／health／restore／prune／selftest（替代 rotate_guard_state.py）
+    /// guard 状态轮换：pre／post／list／health／restore／prune／selftest（替代 `rotate_guard_state.py`）
     RotateGuardState {
         /// 子命令与其参数（原样透传，与 argparse 同名同义）
         #[arg(allow_hyphen_values = true, num_args = 1..)]
         args: Vec<String>,
     },
-    /// 第二十二件门禁：目录页无障碍（替代 audit_a11y.py；需 bun/axe/playwright，缺失 exit 2）
+    /// 第二十二件门禁：目录页无障碍（替代 `audit_a11y.py；需` bun/axe/playwright，缺失 exit 2）
     AuditA11y {
         /// 子命令与其参数（原样透传：--selftest／--help 等）
         #[arg(allow_hyphen_values = true, num_args = 0..)]
         args: Vec<String>,
     },
-    /// 门禁批量执行器（工具类非门禁；替代 run_gate_matrix.py）
+    /// 门禁批量执行器（工具类非门禁；替代 `run_gate_matrix.py`）
     RunGateMatrix {
         /// 子命令与其参数（原样透传：--force／--out／--list／--selftest／组名）
         #[arg(allow_hyphen_values = true, num_args = 0..)]
@@ -830,7 +830,7 @@ enum Cmd {
         #[arg(allow_hyphen_values = true, num_args = 0..)]
         args: Vec<String>,
     },
-    /// 目录页 DATA 数据完整性审计（DATA 门禁；替代 audit_data_integrity.py；[index.html 路径]）
+    /// 目录页 DATA 数据完整性审计（DATA 门禁；替代 `audit_data_integrity.py`；[index.html 路径]）
     AuditDataIntegrity {
         /// 参数（原样透传：[index.html 路径]）
         #[arg(allow_hyphen_values = true, num_args = 0..)]
@@ -866,13 +866,13 @@ enum Cmd {
         #[arg(allow_hyphen_values = true, num_args = 0..)]
         args: Vec<String>,
     },
-    /// 目录自检收口复核（A—J 十组；替代 tests/outline_selfcheck.py）
+    /// 目录自检收口复核（A—J 十组；替代 `tests/outline_selfcheck.py`）
     OutlineSelfcheck {
         /// 参数（原样透传）
         #[arg(allow_hyphen_values = true, num_args = 0..)]
         args: Vec<String>,
     },
-    /// 结构判据负向自检（第十二件；替代 tests/tri_structure_negtest.py）
+    /// 结构判据负向自检（第十二件；替代 `tests/tri_structure_negtest.py`）
     TriStructureNegtest {
         /// 参数（原样透传）
         #[arg(allow_hyphen_values = true, num_args = 0..)]
@@ -926,7 +926,7 @@ enum Cmd {
         #[arg(allow_hyphen_values = true, num_args = 0..)]
         args: Vec<String>,
     },
-    /// 判定 JSONL 批量登记进 processed.jsonl（替代 oaa_register.py；<judgement.jsonl>... [--ledger 台账名] [--dry-run] [--selftest]）
+    /// 判定 JSONL 批量登记进 processed.jsonl（替代 `oaa_register.py`；<judgement.jsonl>... [--ledger 台账名] [--dry-run] [--selftest]）
     OaaRegister {
         /// 参数（原样透传）
         #[arg(allow_hyphen_values = true, num_args = 0..)]
@@ -944,7 +944,7 @@ enum Cmd {
         #[arg(allow_hyphen_values = true, num_args = 0..)]
         args: Vec<String>,
     },
-    /// TUHS Wiki 抓取器（替代 tuhs_wiki_crawl.py；完整抓取面移植中，当前 --selftest）
+    /// TUHS Wiki 抓取器（替代 `tuhs_wiki_crawl.py；完整抓取面移植中，当前` --selftest）
     TuhsWikiCrawl {
         /// 参数（原样透传）
         #[arg(allow_hyphen_values = true, num_args = 0..)]
@@ -972,7 +972,7 @@ enum Cmd {
         #[arg(allow_hyphen_values = true, num_args = 0..)]
         args: Vec<String>,
     },
-    /// 源字符守卫：BOM／直角引号／全角空格／TAB／U+FFFD（替代 guard_source_chars.py；默认只读）
+    /// 源字符守卫：BOM／直角引号／全角空格／TAB／U+FFFD（替代 `guard_source_chars.py；默认只读`）
     GuardSourceChars {
         /// 把直角引号归一为中文弯引号（唯一写操作）
         #[arg(long)]
@@ -981,7 +981,7 @@ enum Cmd {
         #[arg(long)]
         selftest: bool,
     },
-    /// 长线任务总表：派生／校验／刷新登记表机读块（替代 _longline_status.py）
+    /// 长线任务总表：派生／校验／刷新登记表机读块（替代 _`longline_status.py`）
     LonglineStatus {
         /// 追加各线自带只读状态命令
         #[arg(long)]
@@ -1022,15 +1022,14 @@ fn run(cli: Cli) -> Result<ExitCode> {
             let expected = baseline_version(&root)?;
             let actual = duck::cli_version()?;
             if actual == expected {
-                println!("duckdb CLI {}（基线 {}）", actual, expected);
+                println!("duckdb CLI {actual}（基线 {expected}）");
                 Ok(ExitCode::SUCCESS)
             } else if strict {
-                eprintln!("[FAIL] DuckDB CLI {} ≠ 基线 {}", actual, expected);
+                eprintln!("[FAIL] DuckDB CLI {actual} ≠ 基线 {expected}");
                 Ok(ExitCode::from(2))
             } else {
                 println!(
-                    "[WARN] DuckDB CLI {} ≠ 基线 {}（--strict 时退出码 2）",
-                    actual, expected
+                    "[WARN] DuckDB CLI {actual} ≠ 基线 {expected}（--strict 时退出码 2）"
                 );
                 Ok(ExitCode::SUCCESS)
             }
@@ -2001,7 +2000,7 @@ pub fn entry() -> ExitCode {
     // 与全局 `--root`（仓库根）同名，全局参数会先被 clap 吃掉。此处先从 argv 剥离该子命令
     // 之后的 `--root`／`--root=`，解析后回填本地参数，保持原脚本 CLI 语义。
     let mut argv: Vec<std::ffi::OsString> = std::env::args_os().collect();
-    let mut outline_root: Option<std::path::PathBuf> = None;
+    let mut outline_root: Option<PathBuf> = None;
     if let Some(pos) = argv.iter().position(|a| {
         a == "audit-outline-landing"
             || a == "audit-title-consistency"
@@ -2014,12 +2013,12 @@ pub fn entry() -> ExitCode {
         while i < argv.len() {
             let arg = argv[i].to_string_lossy().to_string();
             if arg == "--root" && i + 1 < argv.len() {
-                outline_root = Some(std::path::PathBuf::from(argv.remove(i + 1)));
+                outline_root = Some(PathBuf::from(argv.remove(i + 1)));
                 argv.remove(i);
                 continue;
             }
             if let Some(v) = arg.strip_prefix("--root=") {
-                outline_root = Some(std::path::PathBuf::from(v));
+                outline_root = Some(PathBuf::from(v));
                 argv.remove(i);
                 continue;
             }

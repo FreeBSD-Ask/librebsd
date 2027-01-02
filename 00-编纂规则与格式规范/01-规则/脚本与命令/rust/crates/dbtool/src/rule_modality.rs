@@ -91,7 +91,7 @@ fn collect_md(dir: &Path, base: &str, out: &mut Vec<(String, PathBuf)>) {
     let mut files = Vec::new();
     for e in rd.flatten() {
         let name = e.file_name().to_string_lossy().into_owned();
-        if e.file_type().map(|t| t.is_dir()).unwrap_or(false) {
+        if e.file_type().is_ok_and(|t| t.is_dir()) {
             dirs.push(name);
         } else {
             files.push(name);
@@ -206,7 +206,7 @@ fn run_diff(root: &Path, rev: &str) -> Result<u8> {
     for (p, w, ctx) in bad.iter().take(80) {
         println!("  [{w}] {p} → {ctx}");
     }
-    Ok(if bad.is_empty() { 0 } else { 1 })
+    Ok(u8::from(!bad.is_empty()))
 }
 
 fn selftest() -> u8 {
@@ -238,8 +238,7 @@ fn selftest() -> u8 {
         std::process::id(),
         std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
-            .map(|d| d.as_nanos())
-            .unwrap_or(0)
+            .map_or(0, |d| d.as_nanos())
     ));
     let _ = fs::remove_dir_all(&td);
     let dir = td.join("00-编纂规则与格式规范/01-规则");
@@ -257,7 +256,7 @@ fn selftest() -> u8 {
     }
     let _ = fs::remove_dir_all(&td);
     println!("[selftest] {}", if ok { "PASS" } else { "FAIL" });
-    if ok { 0 } else { 1 }
+    u8::from(!ok)
 }
 
 pub fn run(root: &Path, all: bool, diff: Option<&str>, selftest_flag: bool) -> Result<ExitCode> {

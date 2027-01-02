@@ -237,7 +237,7 @@ fn classify_triple(ln: &str, m: &regex::Captures, v: &V, in_block: bool) -> &'st
         && d.1 == Some(v.1)
         && (d.2.is_none() || d.2 == Some(v.2))
         && (d.3.is_none() || v.3.is_none() || d.3 == v.3);
-    let start = m.get(0).map(|x| x.start()).unwrap_or(0);
+    let start = m.get(0).map_or(0, |x| x.start());
     let prefix = char_slice_before(ln, start, 48);
     if in_block {
         return if same { "ok" } else { "drift" };
@@ -259,7 +259,7 @@ fn classify_dm(ln: &str, v: &V) -> bool {
         return false;
     }
     for dm in dm_standalone_re().captures_iter(ln) {
-        let unit = dm.name("unit").map(|m| m.as_str()).unwrap_or("");
+        let unit = dm.name("unit").map_or("", |m| m.as_str());
         let idx = match unit {
             "卷" => 0,
             "章" => 1,
@@ -289,13 +289,12 @@ fn target_files(root: &Path) -> Vec<PathBuf> {
     let target = root.join("05-卷册大纲/目录");
     let mut files: Vec<PathBuf> = Vec::new();
     let mut dir_md: Vec<PathBuf> = fs::read_dir(&target)
-        .map(|rd| {
+        .map_or_default(|rd| {
             rd.flatten()
                 .map(|e| e.path())
-                .filter(|p| p.is_file() && p.extension().map(|x| x == "md").unwrap_or(false))
+                .filter(|p| p.is_file() && p.extension().is_some_and(|x| x == "md"))
                 .collect()
-        })
-        .unwrap_or_default();
+        });
     dir_md.sort_by_key(|p| p.file_name().map(|n| n.to_string_lossy().to_lowercase()));
     files.extend(dir_md);
     let agents = root.join("AGENTS.md");
@@ -304,19 +303,18 @@ fn target_files(root: &Path) -> Vec<PathBuf> {
     }
     let rules = root.join("00-编纂规则与格式规范/01-规则");
     let mut rule_md: Vec<PathBuf> = fs::read_dir(&rules)
-        .map(|rd| {
+        .map_or_default(|rd| {
             rd.flatten()
                 .map(|e| e.path())
-                .filter(|p| p.is_file() && p.extension().map(|x| x == "md").unwrap_or(false))
+                .filter(|p| p.is_file() && p.extension().is_some_and(|x| x == "md"))
                 .collect()
-        })
-        .unwrap_or_default();
+        });
     rule_md.sort_by_key(|p| p.file_name().map(|n| n.to_string_lossy().to_lowercase()));
     files.extend(rule_md);
     files
 }
 
-#[allow(dead_code)]
+#[expect(dead_code)]
 struct Hit {
     file: PathBuf,
     line: usize,
@@ -415,8 +413,7 @@ fn scan(root: &Path, v: &V) -> ScanOut {
 
 fn base_name(p: &Path) -> String {
     p.file_name()
-        .map(|n| n.to_string_lossy().into_owned())
-        .unwrap_or_default()
+        .map_or_default(|n| n.to_string_lossy().into_owned())
 }
 
 fn cmd_check(root: &Path, v: &V, verbose: bool) -> u8 {
@@ -510,16 +507,16 @@ fn cmd_check(root: &Path, v: &V, verbose: bool) -> u8 {
         Some(j) => {
             let jvec: Vec<Option<i64>> = j;
             let vvec: Vec<Option<i64>> = vec![Some(v.0), Some(v.1), Some(v.2), v.3];
-            if jvec != vvec {
+            if jvec == vvec {
+                println!("JSON-LD 口径：一致（{}）", fmt_opt(&jvec));
+                0
+            } else {
                 println!(
                     "❌ jsonld-drift（JSON-LD {} ≠ 权威基准 {}）：需同步",
                     fmt_opt(&jvec),
                     fmt_v(v)
                 );
                 1
-            } else {
-                println!("JSON-LD 口径：一致（{}）", fmt_opt(&jvec));
-                0
             }
         }
     };
@@ -584,7 +581,7 @@ fn cmd_check(root: &Path, v: &V, verbose: bool) -> u8 {
     } else {
         println!("⚠️ 未处置漂移 {bad} 处");
     }
-    if bad == 0 { 0 } else { 1 }
+    u8::from(bad != 0)
 }
 
 fn cmd_sync(root: &Path, v: &V) -> Result<u8> {
@@ -746,7 +743,7 @@ fn selftest() -> u8 {
         cases.len(),
         if bad == 0 { "PASS" } else { "FAIL" }
     );
-    if bad == 0 { 0 } else { 1 }
+    u8::from(bad != 0)
 }
 
 pub fn run(root: &Path, argv: &[String]) -> Result<ExitCode> {

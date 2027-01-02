@@ -1,17 +1,17 @@
-//! `dbtool ingest-all` —— 全量入库（替代 _full_ingest_all.py）。
+//! `dbtool ingest-all` —— 全量入库（替代 _`full_ingest_all.py`）。
 //!
 //! 扫描下载根（缺省 `04-现代研究文献/03-文献下载`）下未入库文件，按格式提取正文后写入
 //! `references_fulltext` 库的 `references`／`fulltext`／`fulltext_blocks`，并对已存在
 //! 的 `sha256` 记 `reference_duplicates`：
-//!   - html/htm：去 script/style/nav 等块标签与其余标签后压平空白（native_text）；
-//!   - md/txt/srt/vtt：原文（native_text）；
-//!   - pdf：PyMuPDF 文本层，经 `PYTHON_EXE`（缺省 `python`）子进程（pymupdf_textlayer）；
-//!   - epub：ebooklib，经 `PYTHON_EXE` 子进程（native_text）。
+//!   - html/htm：去 script/style/nav `等块标签与其余标签后压平空白（native_text`）；
+//!   - `md/txt/srt/vtt：原文（native_text`）；
+//!   - pdf：PyMuPDF 文本层，经 `PYTHON_EXE`（缺省 `python`）`子进程（pymupdf_textlayer`）；
+//!   - epub：ebooklib，经 `PYTHON_EXE` `子进程（native_text`）。
 //!
-//! 幂等：filename／file_path／sha256 三重去重，同键二跑不重复插入。`--dry-run` 只判重不写库。
+//! `幂等：filename／file_path／sha256` 三重去重，同键二跑不重复插入。`--dry-run` 只判重不写库。
 //!
-//! DB 写入走 DuckDB CLI；PDF／EPUB 文本层经 `PYTHON_EXE` 子进程，不 import duckdb。
-//! 缺 PDF／EPUB 依赖时对应格式计为「无文本/待OCR」（no_text），不中断整批，与 Python 一致。
+//! DB 写入走 `DuckDB` CLI；PDF／EPUB 文本层经 `PYTHON_EXE` 子进程，不 import duckdb。
+//! 缺 PDF／EPUB `依赖时对应格式计为「无文本/待OCR」（no_text），不中断整批，与` Python 一致。
 
 use anyhow::{Context, Result, bail};
 use regex::Regex;
@@ -30,7 +30,7 @@ const MERGED_BY: &str = "full_ingest_duckdb_20261017";
 const MIN_TEXT: usize = 50;
 const NUM_ID_RE: &str = "^[0-9]+$";
 
-const PDF_WORKER: &str = r##"import pymupdf as fitz, sys
+const PDF_WORKER: &str = r#"import pymupdf as fitz, sys
 fitz.TOOLS.mupdf_display_errors(False)
 p = sys.argv[1]
 try:
@@ -46,9 +46,9 @@ doc.close()
 sys.stdout.buffer.write(b"TEXT_START")
 sys.stdout.buffer.write(t.encode("utf-8"))
 sys.stdout.buffer.write(b"TEXT_END")
-"##;
+"#;
 
-const EPUB_WORKER: &str = r##"import re, sys, ebooklib
+const EPUB_WORKER: &str = r#"import re, sys, ebooklib
 from ebooklib import epub
 def ex(h):
     h = re.sub(r"<(script|style|nav|header|footer|iframe|form|aside|noscript)[^>]*>.*?</\1>", " ", h, flags=re.S | re.I)
@@ -63,7 +63,7 @@ body = "\n\n".join(p for p in parts if p)
 sys.stdout.buffer.write(b"TEXT_START")
 sys.stdout.buffer.write(body.encode("utf-8", "replace"))
 sys.stdout.buffer.write(b"TEXT_END")
-"##;
+"#;
 
 const SKIP_DIRS: &[&str] = &["ocr", "00-临时放置", "10-无关文件"];
 const ACCEPT_EXT: &[&str] = &[
@@ -117,23 +117,19 @@ pub fn run(root: &Path, argv: &[String]) -> Result<ExitCode> {
     for (i, (fp, fn_, rel)) in files.iter().enumerate() {
         let low = fn_.to_lowercase();
         let head: Vec<u8> = fs::read(fp)
-            .map(|b| {
+            .map_or_default(|b| {
                 let mut h = vec![0u8; 4];
                 let n = b.len().min(4);
                 h[..n].copy_from_slice(&b[..n]);
                 h
-            })
-            .unwrap_or_default();
+            });
         if low.ends_with(".pdf") && head != b"%PDF" {
             fail += 1;
             continue;
         }
-        let sha = match sha256_file(fp) {
-            Ok(s) => s,
-            Err(_) => {
-                fail += 1;
-                continue;
-            }
+        let sha = if let Ok(s) = sha256_file(fp) { s } else {
+            fail += 1;
+            continue;
         };
         if existing_shas.contains(&sha) {
             let row = query_rows(
@@ -169,12 +165,9 @@ pub fn run(root: &Path, argv: &[String]) -> Result<ExitCode> {
             dup += 1;
             continue;
         }
-        let outcome = match extract_text(fp, &low) {
-            Ok(o) => o,
-            Err(_) => {
-                fail += 1;
-                continue;
-            }
+        let outcome = if let Ok(o) = extract_text(fp, &low) { o } else {
+            fail += 1;
+            continue;
         };
         let (text, method) = match outcome {
             None => {
@@ -202,7 +195,7 @@ pub fn run(root: &Path, argv: &[String]) -> Result<ExitCode> {
             "epub" => "epub",
             _ => "txt",
         };
-        let size = fs::metadata(fp).map(|m| m.len()).unwrap_or(0);
+        let size = fs::metadata(fp).map_or(0, |m| m.len());
         let refs_sql = format!(
             // `references` 是 `reference` 的只读视图，DuckDB 拒绝对视图 INSERT；登记须写基表。
             "INSERT INTO reference (id, title, author, year, format, file_path, filename, sha256, file_size, source_tier, created_at, updated_at, ocr_status) VALUES ({}, {}, {}, NULL, {}, {}, {}, {}, {}, {}, {}, {}, {});",
@@ -347,7 +340,7 @@ fn dep_report() {
 
 fn python_import_ok(mod_: &str) -> bool {
     let python = match std::env::var("PYTHON_EXE") {
-        Ok(v) if std::path::Path::new(&v).is_absolute() => v,
+        Ok(v) if Path::new(&v).is_absolute() => v,
         _ => exe_resolve::resolve("python")
             .to_string_lossy()
             .into_owned(),
@@ -359,8 +352,7 @@ fn python_import_ok(mod_: &str) -> bool {
         .stdout(Stdio::null())
         .stderr(Stdio::null())
         .status()
-        .map(|s| s.success())
-        .unwrap_or(false)
+        .is_ok_and(|s| s.success())
 }
 
 // ── 既有键加载 ────────────────────────────────────────────────────────────────
@@ -454,8 +446,7 @@ fn is_skipped_dir(entry: &walkdir::DirEntry) -> bool {
         && entry
             .file_name()
             .to_str()
-            .map(|n| SKIP_DIRS.contains(&n))
-            .unwrap_or(false)
+            .is_some_and(|n| SKIP_DIRS.contains(&n))
 }
 
 fn rel_to(p: &Path, base_ref: &Path) -> String {
@@ -513,7 +504,7 @@ fn extract_text(fp: &Path, low: &str) -> Result<Option<(String, &'static str)>> 
 }
 
 /// 以 UTF-8 读取并**丢弃**非法字节序列（等价 Python `errors="ignore"`）：
-/// 与 `from_utf8_lossy`（替换为 U+FFFD）不同，后者会使 char_count 虚高。
+/// 与 `from_utf8_lossy`（替换为 U+FFFD）不同，后者会使 `char_count` 虚高。
 fn read_text_ignore(p: &Path) -> Result<String> {
     let bytes = fs::read(p).with_context(|| format!("读取失败 {}", p.display()))?;
     let mut out = String::with_capacity(bytes.len());
@@ -617,7 +608,7 @@ fn epub_extract(fp: &Path, timeout_secs: u64) -> WorkerOut {
 
 enum WorkerOut {
     Text(String),
-    /// fitz.open() 等打开失败（Python 外层的 fail 计数，与 no_text 区分）。
+    /// `fitz.open()` 等打开失败（Python 外层的 fail 计数，与 `no_text` 区分）。
     OpenFail,
     /// 依赖缺失／超时／其他非成功退出（计为无文本）。
     NoText,
@@ -625,7 +616,7 @@ enum WorkerOut {
 
 fn run_worker(fp: &Path, worker: &str, timeout_secs: u64) -> WorkerOut {
     let python = match std::env::var("PYTHON_EXE") {
-        Ok(v) if std::path::Path::new(&v).is_absolute() => v,
+        Ok(v) if Path::new(&v).is_absolute() => v,
         _ => exe_resolve::resolve("python")
             .to_string_lossy()
             .into_owned(),
@@ -711,14 +702,13 @@ fn sha256_file(p: &Path) -> Result<String> {
 
 fn next_id(db: &Path, table: &str) -> Result<i64> {
     let sql = format!(
-        "SELECT MAX(TRY_CAST(id AS BIGINT)) AS m FROM \"{}\" WHERE id IS NOT NULL AND id <> '' AND regexp_matches(id, '{}')",
-        table, NUM_ID_RE
+        "SELECT MAX(TRY_CAST(id AS BIGINT)) AS m FROM \"{table}\" WHERE id IS NOT NULL AND id <> '' AND regexp_matches(id, '{NUM_ID_RE}')"
     );
     let rows = query_rows(db, &sql)?;
     let m = rows
         .first()
         .and_then(|r| r.get("m"))
-        .and_then(|v| v.as_i64())
+        .and_then(serde_json::Value::as_i64)
         .unwrap_or(0);
     Ok(m + 1)
 }

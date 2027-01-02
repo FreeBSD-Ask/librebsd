@@ -45,7 +45,7 @@ pub fn load(db: &Path) -> Result<Catalog> {
                 data_type: r.get("data_type")?.as_str()?.to_string(),
                 nullable: r
                     .get("is_nullable")
-                    .and_then(|v| v.as_bool())
+                    .and_then(serde_json::Value::as_bool)
                     .unwrap_or(true),
                 comment: r
                     .get("comment")

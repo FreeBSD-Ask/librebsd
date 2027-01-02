@@ -1,8 +1,8 @@
-//! 第七件：05-卷册大纲/目录结构自检门禁（替代 audit_index_structure.py）。
+//! 第七件：05-卷册大纲/目录结构自检门禁（替代 `audit_index_structure.py`）。
 //!
 //! 对 `05-卷册大纲/目录/index.html` 做 A／A2／B—R 组静态自检；0 异常 exit 0，有异常 exit 1。
 //! `--path <file>` 指定文件（备份件交叉验证／第十二件负向自检夹具）。
-//! 卷序索引表（SPINE／HORIZ／BIB_HAS／R_VOLS）为本件唯一源，重排卷序须同步维护。
+//! `卷序索引表（SPINE／HORIZ／BIB_HAS／R_VOLS）为本件唯一源，重排卷序须同步维护`。
 
 use anyhow::Result;
 use regex::Regex;
@@ -197,14 +197,14 @@ fn cn2int(s: &str) -> i32 {
         return 10;
     }
     if let Some(rest) = s.strip_prefix('十') {
-        return 10 + rest.chars().next().map(idx).unwrap_or(0);
+        return 10 + rest.chars().next().map_or(0, idx);
     }
     if let Some((a, b)) = s.split_once('十') {
-        let hi = a.chars().next().map(idx).unwrap_or(0);
-        let lo = b.chars().next().map(idx).unwrap_or(0);
+        let hi = a.chars().next().map_or(0, idx);
+        let lo = b.chars().next().map_or(0, idx);
         return hi * 10 + lo;
     }
-    s.chars().next().map(idx).unwrap_or(0)
+    s.chars().next().map_or(0, idx)
 }
 
 fn title_len(s: &str) -> usize {
@@ -250,7 +250,7 @@ fn py_list_int(items: &[i32]) -> String {
         "[{}]",
         items
             .iter()
-            .map(|x| x.to_string())
+            .map(ToString::to_string)
             .collect::<Vec<_>>()
             .join(", ")
     )
@@ -286,18 +286,18 @@ fn py_list_ii(items: &[(i32, i32)]) -> String {
         "[{}]",
         items
             .iter()
-            .map(|(a, b)| format!("({}, {})", a, b))
+            .map(|(a, b)| format!("({a}, {b})"))
             .collect::<Vec<_>>()
             .join(", ")
     )
 }
 
-/// 复刻 `<ul` 配对收尾（对应 Python `_match_ul_end`，text[open_pos:] 以 `<ul` 开头）。
+/// 复刻 `<ul` 配对收尾（对应 Python `_match_ul_end`，text[`open_pos`:] 以 `<ul` 开头）。
 fn match_ul_end(text: &str, open_pos: usize) -> usize {
     let mut depth = 0i32;
     let mut i = open_pos;
     loop {
-        let no = text[i..].find("<ul").map(|x| x + i).unwrap_or(usize::MAX);
+        let no = text[i..].find("<ul").map_or(usize::MAX, |x| x + i);
         let nc = text[i..].find("</ul>").map(|x| x + i);
         let nc = match nc {
             Some(x) => x,
@@ -307,8 +307,7 @@ fn match_ul_end(text: &str, open_pos: usize) -> usize {
             depth += 1;
             i = text[no..]
                 .find('>')
-                .map(|x| x + no + 1)
-                .unwrap_or(text.len());
+                .map_or(text.len(), |x| x + no + 1);
         } else {
             depth -= 1;
             i = nc + 5;
@@ -410,7 +409,7 @@ fn slice(s: &str, a: usize, b: usize) -> String {
     s.chars().skip(a).take(b - a).collect()
 }
 
-/// 按字节区间切片。regex match 的 start()／end() 是字节偏移，此类调用点须用本函数。
+/// 按字节区间切片。regex match 的 `start()／end()` 是字节偏移，此类调用点须用本函数。
 fn slice_bytes(s: &str, a: usize, b: usize) -> &str {
     if a >= b || a >= s.len() {
         return "";
@@ -571,7 +570,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
         + h.matches('\u{300E}').count()
         + h.matches('\u{300F}').count();
     if n_corner > 0 {
-        bad.push(format!("含直角/白角引号 {} 处", n_corner));
+        bad.push(format!("含直角/白角引号 {n_corner} 处"));
     }
     println!(
         "A 编码: {}",
@@ -587,8 +586,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
     let n_u3000 = h.matches('\u{3000}').count();
     if n_u3000 > 0 {
         sp_bad.push(format!(
-            "含全角空格 U+3000 {} 处（禁用；卷题应用 2 个半角空格）",
-            n_u3000
+            "含全角空格 U+3000 {n_u3000} 处（禁用；卷题应用 2 个半角空格）"
         ));
     }
     let h2_static: Vec<String> = rx("(?s)<h2>(.*?)</h2>")
@@ -627,8 +625,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
         h.matches("</span>  ").count() + rx(&format!(r"章  (?:[^<]|{lsp})")).find_iter(&h).count();
     if n_dbl > 0 {
         sp_bad.push(format!(
-            "序号或章题后连空两格 {} 处（应有且只有 1 个半角空格）",
-            n_dbl
+            "序号或章题后连空两格 {n_dbl} 处（应有且只有 1 个半角空格）"
         ));
     }
     println!(
@@ -656,7 +653,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
             )
         })
         .collect();
-    vols.push(("END".into(), "".into(), h.chars().count()));
+    vols.push(("END".into(), String::new(), h.chars().count()));
     let vno: Vec<i32> = vols[..vols.len() - 1]
         .iter()
         .map(|v| v.0.split('-').nth(1).unwrap().parse().unwrap())
@@ -668,8 +665,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
     for (i, (_vid, t, _)) in vols[..vols.len() - 1].iter().enumerate() {
         let ok = vt_re
             .captures(t)
-            .map(|m| cn2int(&m[1]) == vno[i])
-            .unwrap_or(false);
+            .is_some_and(|m| cn2int(&m[1]) == vno[i]);
         if !ok {
             vtitle_bad.push(t.clone());
         }
@@ -682,7 +678,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
         vtitle_bad.len()
     );
     for t in &vtitle_bad {
-        println!("   ❌ {}", t);
+        println!("   ❌ {t}");
     }
 
     // ── C/D/E ───────────────────────────────────────────────────────────
@@ -734,9 +730,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
                 ch_bad.push((cid.clone(), ChBad::Text(t.clone())));
             }
             let t2 = m
-                .as_ref()
-                .map(|x| x[2].trim().to_string())
-                .unwrap_or_else(|| t.clone());
+                .as_ref().map_or_else(|| t.clone(), |x| x[2].trim().to_string());
             if seen_in_vol.contains_key(&t2) {
                 dup_ch.push((t2.clone(), seen_in_vol[&t2].clone(), cid.clone()));
             }
@@ -820,7 +814,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
                     }
                 }
             }
-            let want: Vec<String> = (1..=lis.len()).map(|k| format!("{}.{}", cn_, k)).collect();
+            let want: Vec<String> = (1..=lis.len()).map(|k| format!("{cn_}.{k}")).collect();
             if snums != want {
                 sec_bad.push((
                     cid.clone(),
@@ -848,8 +842,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
             let txts: Vec<String> = lis.iter().map(|x| de_sentinel(&strip_tags(x))).collect();
             let last = txts
                 .last()
-                .map(|x| x.trim().to_string())
-                .unwrap_or_default();
+                .map_or_default(|x| x.trim().to_string());
             let has_bib = txts.iter().any(|x| x.contains("本章书目述评"));
             if has_bib && !last.contains("本章书目述评") {
                 bib_bad.push((cid.clone(), last.chars().take(40).collect()));
@@ -910,7 +903,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
         bib_none.len()
     );
     for (cid, x) in bib_none.iter().take(6) {
-        println!("     · {} {}", cid, x);
+        println!("     · {cid} {x}");
     }
 
     // ── F 口径 ──────────────────────────────────────────────────────────
@@ -922,20 +915,16 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
     );
     let dm = rx(r"<span>总卷数</span><strong>(\d+)</strong>")
         .captures(&h)
-        .map(|m| m[1].parse::<i64>().unwrap())
-        .unwrap_or(-1);
+        .map_or(-1, |m| m[1].parse::<i64>().unwrap());
     let dmc = rx(r"<span>总章数</span><strong>(\d+)</strong>")
         .captures(&h)
-        .map(|m| m[1].parse::<i64>().unwrap())
-        .unwrap_or(-1);
+        .map_or(-1, |m| m[1].parse::<i64>().unwrap());
     let dms = rx(r"<span>总节数</span><strong>(\d+)</strong>")
         .captures(&h)
-        .map(|m| m[1].parse::<i64>().unwrap())
-        .unwrap_or(-1);
+        .map_or(-1, |m| m[1].parse::<i64>().unwrap());
     let dmsub = rx(r"<span>总小节数</span><strong>(\d+)</strong>")
         .captures(&h)
-        .map(|m| m[1].parse::<i64>().unwrap())
-        .unwrap_or(-1);
+        .map_or(-1, |m| m[1].parse::<i64>().unwrap());
     let og = rx(r#"og:description" content="(\d+) 卷 (\d+) 章 (\d+) 节 (\d+) 小节"#)
         .captures(&h)
         .unwrap();
@@ -1011,8 +1000,8 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
     // ── G 标签平衡 ──────────────────────────────────────────────────────
     let mut imbal: Vec<(String, (i64, i64))> = Vec::new();
     for t in ["section", "ul", "li", "span", "h3", "div", "h2", "p"] {
-        let open = rx(&format!(r"<{}[\s>]", t)).find_iter(&h).count() as i64;
-        let close = h.matches(&format!("</{}>", t)).count() as i64;
+        let open = rx(&format!(r"<{t}[\s>]")).find_iter(&h).count() as i64;
+        let close = h.matches(&format!("</{t}>")).count() as i64;
         if open != close {
             imbal.push((t.to_string(), (open, close)));
         }
@@ -1046,7 +1035,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
         .collect::<BTreeSet<_>>()
         .into_iter()
         .collect();
-    let idset: HashSet<&str> = ids.iter().map(|s| s.as_str()).collect();
+    let idset: HashSet<&str> = ids.iter().map(String::as_str).collect();
     let miss: Vec<String> = static_hrefs
         .iter()
         .filter(|x| !idset.contains(x.as_str()))
@@ -1086,18 +1075,17 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
     let no_sec_ch = tri_bad.iter().filter(|(_, x)| x == "无节之章").count();
     let orphan = tri_bad.iter().filter(|(_, x)| x.contains("孤立")).count();
     println!(
-        "K 三级结构（卷→章→节）: 无章之卷 {} | 无节之章 {} | 章外孤立节行 {}",
-        no_ch_vol, no_sec_ch, orphan
+        "K 三级结构（卷→章→节）: 无章之卷 {no_ch_vol} | 无节之章 {no_sec_ch} | 章外孤立节行 {orphan}"
     );
     for (vid, x) in tri_bad.iter().take(10) {
-        println!("   ❌ {}, {}", vid, x);
+        println!("   ❌ {vid}, {x}");
     }
     println!(
         "L 不设附录（章题不得以「附录」起首）: 命中 {} 处",
         appx_bad.len()
     );
     for (cid, t) in appx_bad.iter().take(10) {
-        println!("   ❌ {}, {}", cid, t);
+        println!("   ❌ {cid}, {t}");
     }
     println!(
         "M OS 比较节位次（须居述评前一位或章末）: 命中 {} 处，违规 {} 处",
@@ -1125,7 +1113,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
             static_cls.insert(c.to_string());
         }
     }
-    #[allow(clippy::needless_late_init)]
+    #[expect(clippy::needless_late_init)]
     let j_undef: bool;
     if css_all.trim().is_empty() {
         println!("J 内容层 class ↔ 格式层: INFO 副本模式——同目录无 assets/，本组跳过（不改判定）");
@@ -1174,7 +1162,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
         || !n_res.q2_bad.is_empty()
         || !n_res.r_bad.is_empty();
     println!("\n总判定: {}", if all_bad { "FAIL" } else { "PASS" });
-    Ok(ExitCode::from(if all_bad { 1 } else { 0 }))
+    Ok(ExitCode::from(u8::from(all_bad)))
 }
 
 fn format_tuple4(t: (i64, i64, i64, i64)) -> String {
@@ -1199,8 +1187,7 @@ fn css_has_class(css: &str, cls: &str) -> bool {
         let ok = rest
             .chars()
             .next()
-            .map(|c| !(c.is_alphanumeric() || c == '_' || c == '-'))
-            .unwrap_or(true);
+            .is_none_or(|c| !(c.is_alphanumeric() || c == '_' || c == '-'));
         if ok {
             return true;
         }
@@ -1374,7 +1361,7 @@ fn run_n_o_p_q_r(h: &str, vols: &[(String, String, usize)]) -> NRes {
             "N-a3 横向／专题卷缺分工注：{}",
             miss_note
                 .iter()
-                .map(|x| x.to_string())
+                .map(ToString::to_string)
                 .collect::<Vec<_>>()
                 .join(", ")
         ));
@@ -1397,7 +1384,7 @@ fn run_n_o_p_q_r(h: &str, vols: &[(String, String, usize)]) -> NRes {
             no_ov.len(),
             no_ov
                 .iter()
-                .map(|x| x.to_string())
+                .map(ToString::to_string)
                 .collect::<Vec<_>>()
                 .join(", ")
         ));
@@ -1406,7 +1393,7 @@ fn run_n_o_p_q_r(h: &str, vols: &[(String, String, usize)]) -> NRes {
 
     // N-b2
     let mut bib: BTreeMap<i32, String> = BTreeMap::new();
-    for &vn in BIB_HAS.iter() {
+    for &vn in BIB_HAS {
         bib.insert(vn, "有".into());
     }
     for &vn in vidx.keys() {
@@ -1423,9 +1410,9 @@ fn run_n_o_p_q_r(h: &str, vols: &[(String, String, usize)]) -> NRes {
             }
         }
     }
-    has_bib.sort();
+    has_bib.sort_unstable();
     has_bib.dedup();
-    if bib.keys().cloned().collect::<BTreeSet<_>>() != vidx.keys().cloned().collect::<BTreeSet<_>>()
+    if bib.keys().copied().collect::<BTreeSet<_>>() != vidx.keys().copied().collect::<BTreeSet<_>>()
     {
         n_bad.push(format!(
             "N-b2 述评登记表未覆盖全部卷：缺 {}",
@@ -1495,7 +1482,7 @@ fn run_n_o_p_q_r(h: &str, vols: &[(String, String, usize)]) -> NRes {
                 let clo: i32 = cm[1].parse().unwrap();
                 let chi: i32 = cm[2].parse().unwrap();
                 if clo < lo || chi > hi {
-                    b4_bad.push((*vi, format!("{}–{}", lo, hi), ct.chars().take(30).collect()));
+                    b4_bad.push((*vi, format!("{lo}–{hi}"), ct.chars().take(30).collect()));
                 }
             }
         }
@@ -1653,7 +1640,7 @@ fn run_n_o_p_q_r(h: &str, vols: &[(String, String, usize)]) -> NRes {
                 let body_li = &li[3];
                 let mm2 =
                     rx(r#"(?s)<span class="sec-num">([^<]+)</span>\s*(.*)"#).captures(body_li);
-                let title_html = mm2.as_ref().map(|m| m[2].to_string()).unwrap_or_default();
+                let title_html = mm2.as_ref().map_or_default(|m| m[2].to_string());
                 let mut title = de_sentinel(&strip_span_src(&title_html));
                 title = strip_tags(&title).trim().to_string();
                 title = rx(r"〔[^〕]*〕")
@@ -1664,7 +1651,7 @@ fn run_n_o_p_q_r(h: &str, vols: &[(String, String, usize)]) -> NRes {
                 secs.push((num.clone(), title.clone()));
                 if title.chars().count() >= 12 {
                     if let Some(e) = sec_titles.iter_mut().find(|x| x.0 == title) {
-                        e.1.push(format!("卷{}.第{}章", vi, cno));
+                        e.1.push(format!("卷{vi}.第{cno}章"));
                     } else {
                         sec_titles.push((title, vec![format!("卷{}.第{}章", vi, cno)]));
                     }
@@ -1740,13 +1727,11 @@ fn run_n_o_p_q_r(h: &str, vols: &[(String, String, usize)]) -> NRes {
                 if !(is_cmp || is_aes || t.contains("参照：美学史")) {
                     if w > 60 {
                         n_f_warn.push(format!(
-                            "N-f WARN（软限·逾 60）卷{} 第{}章 {}（{} 字）",
-                            vi, cno, num, w
+                            "N-f WARN（软限·逾 60）卷{vi} 第{cno}章 {num}（{w} 字）"
                         ));
                     } else if w > 50 {
                         n_f_warn.push(format!(
-                            "N-f WARN（软限·逾 50）卷{} 第{}章 {}（{} 字）",
-                            vi, cno, num, w
+                            "N-f WARN（软限·逾 50）卷{vi} 第{cno}章 {num}（{w} 字）"
                         ));
                     }
                 }
@@ -1789,7 +1774,7 @@ fn run_n_o_p_q_r(h: &str, vols: &[(String, String, usize)]) -> NRes {
         if locs.len() < 2 {
             continue;
         }
-        let chapters_hit: BTreeSet<&str> = locs.iter().map(|s| s.as_str()).collect();
+        let chapters_hit: BTreeSet<&str> = locs.iter().map(String::as_str).collect();
         if DUP_OK.iter().any(|p| title.contains(p)) {
             continue;
         }
@@ -1809,13 +1794,13 @@ fn run_n_o_p_q_r(h: &str, vols: &[(String, String, usize)]) -> NRes {
         }
     }
     for _x in &o_warn {
-        println!("   ⚠ {}", _x);
+        println!("   ⚠ {_x}");
     }
     for _x in &o_bad {
-        println!("   ❌ {}", _x);
+        println!("   ❌ {_x}");
     }
     for _x in &n_f_warn {
-        println!("   ⚠ {}", _x);
+        println!("   ⚠ {_x}");
     }
     for _x in n_e_bad
         .iter()
@@ -1823,7 +1808,7 @@ fn run_n_o_p_q_r(h: &str, vols: &[(String, String, usize)]) -> NRes {
         .chain(n_h_bad.iter().take(6))
         .chain(n_i_bad.iter().take(6))
     {
-        println!("   ❌ {}", _x);
+        println!("   ❌ {_x}");
     }
     n_info.push(format!(
         "O 标题计数概括式／集合名词：卷／章题命中 {}（FAIL）｜节题与注文软示 {}（WARN）",
@@ -1839,7 +1824,7 @@ fn run_n_o_p_q_r(h: &str, vols: &[(String, String, usize)]) -> NRes {
         n_i_bad.len()
     ));
     for _x in &n_info {
-        println!("{}", _x);
+        println!("{_x}");
     }
     let all_sub: Vec<&String> = n_bad
         .iter()
@@ -1849,7 +1834,7 @@ fn run_n_o_p_q_r(h: &str, vols: &[(String, String, usize)]) -> NRes {
         .chain(n_i_bad.iter())
         .collect();
     for _x in all_sub.iter().take(14) {
-        println!("   ❌ {}", _x);
+        println!("   ❌ {_x}");
     }
 
     // P
@@ -1876,7 +1861,7 @@ fn run_n_o_p_q_r(h: &str, vols: &[(String, String, usize)]) -> NRes {
         }
     );
     for _x in p_bad.iter().take(10) {
-        println!("   ❌ {}", _x);
+        println!("   ❌ {_x}");
     }
 
     // Q
@@ -1921,7 +1906,7 @@ fn run_n_o_p_q_r(h: &str, vols: &[(String, String, usize)]) -> NRes {
         }
     );
     for _x in q_bad.iter().take(10) {
-        println!("   ❌ {}", _x);
+        println!("   ❌ {_x}");
     }
     println!(
         "Q2 『谱系』禁用: {}",
@@ -1932,7 +1917,7 @@ fn run_n_o_p_q_r(h: &str, vols: &[(String, String, usize)]) -> NRes {
         }
     );
     for _x in q2_bad.iter().take(10) {
-        println!("   ❌ {}", _x);
+        println!("   ❌ {_x}");
     }
 
     // R
@@ -1948,7 +1933,7 @@ fn run_n_o_p_q_r(h: &str, vols: &[(String, String, usize)]) -> NRes {
             None => continue,
         };
         if R_VOLS.contains(&v) && !blk.contains("〔主体声明〕") {
-            r_bad.push(format!("R 卷头缺〔主体声明〕：卷 {}", v));
+            r_bad.push(format!("R 卷头缺〔主体声明〕：卷 {v}"));
         }
     }
     println!(
@@ -1960,7 +1945,7 @@ fn run_n_o_p_q_r(h: &str, vols: &[(String, String, usize)]) -> NRes {
         }
     );
     for _x in r_bad.iter().take(10) {
-        println!("   ❌ {}", _x);
+        println!("   ❌ {_x}");
     }
 
     NRes {
@@ -1979,7 +1964,7 @@ fn run_n_o_p_q_r(h: &str, vols: &[(String, String, usize)]) -> NRes {
 
 fn sorted(v: &[i32]) -> Vec<i32> {
     let mut x = v.to_vec();
-    x.sort();
+    x.sort_unstable();
     x
 }
 

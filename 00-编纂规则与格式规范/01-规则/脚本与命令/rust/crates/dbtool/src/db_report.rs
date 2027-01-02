@@ -6,7 +6,7 @@
 //! 与 Python 版等价：同一库清单与顺序、同 `information_schema.tables` 口径
 //! （`table_schema='main'`、按表名排序）、同 `duckdb_databases().tags` 取
 //! `storage_version`、同分组／明细／分布／汇总段落与列宽、同退出码（版本不一致 2）。
-//! 差异：版本探测改读 DuckDB CLI 版本（Python 版读 duckdb 模块版本），二者在
+//! 差异：版本探测改读 `DuckDB` CLI 版本（Python 版读 duckdb 模块版本），二者在
 //! 基线一致时同值。
 
 use anyhow::Result;
@@ -202,7 +202,7 @@ fn audit_db(root: &Path, name: &str, rel: &str, label: &'static str) -> DbReport
                     let n = v
                         .as_object()
                         .and_then(|o| o.get("row_count"))
-                        .and_then(|x| x.as_i64());
+                        .and_then(serde_json::Value::as_i64);
                     counts.push(n);
                 }
                 counts.resize(names.len(), None);
@@ -218,7 +218,7 @@ fn audit_db(root: &Path, name: &str, rel: &str, label: &'static str) -> DbReport
                         rows.first().and_then(|v| {
                             v.as_object()
                                 .and_then(|o| o.get("row_count"))
-                                .and_then(|x| x.as_i64())
+                                .and_then(serde_json::Value::as_i64)
                         })
                     });
                     counts.push(one);
@@ -244,8 +244,7 @@ fn audit_db(root: &Path, name: &str, rel: &str, label: &'static str) -> DbReport
     .unwrap_or_else(|| "unknown".into());
 
     r.size_mb = std::fs::metadata(&full)
-        .map(|m| (m.len() as f64 / 1_048_576.0 * 10.0).round() / 10.0)
-        .unwrap_or(0.0);
+        .map_or(0.0, |m| (m.len() as f64 / 1_048_576.0 * 10.0).round() / 10.0);
     r.table_count = names.len();
     for (t, c) in names.iter().zip(counts.iter()) {
         if let Some(n) = c {
@@ -265,7 +264,9 @@ fn py_list(items: &[String]) -> String {
 }
 
 pub fn run(root: &Path, skip_version_check: bool) -> Result<u8> {
-    if !skip_version_check {
+    if skip_version_check {
+        println!("[INFO] duckdb 版本探测已跳过（--skip-version-check）");
+    } else {
         let expected = crate::baseline_version(root)?;
         let actual = cli_version()?;
         let fp = crate::paths::baseline_path(root);
@@ -280,8 +281,6 @@ pub fn run(root: &Path, skip_version_check: bool) -> Result<u8> {
             return Ok(2);
         }
         println!("[INFO] duckdb 版本 {actual} 与基线一致（{}）", fp.display());
-    } else {
-        println!("[INFO] duckdb 版本探测已跳过（--skip-version-check）");
     }
 
     let mut results: Vec<DbReport> = Vec::new();
@@ -433,8 +432,8 @@ pub fn run(root: &Path, skip_version_check: bool) -> Result<u8> {
         ]
         .into_iter()
         .collect();
-        let missing: Vec<String> = design.difference(&actual).map(|s| s.to_string()).collect();
-        let extra: Vec<String> = actual.difference(&design).map(|s| s.to_string()).collect();
+        let missing: Vec<String> = design.difference(&actual).map(ToString::to_string).collect();
+        let extra: Vec<String> = actual.difference(&design).map(ToString::to_string).collect();
         println!("  Design tables: {}", design.len());
         println!("  Actual tables: {}", actual.len());
         println!("  Matching: {}", design.intersection(&actual).count());
