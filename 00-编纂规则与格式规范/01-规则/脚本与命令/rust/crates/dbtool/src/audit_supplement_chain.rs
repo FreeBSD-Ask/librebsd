@@ -1,3 +1,4 @@
+#![expect(missing_docs, clippy::unwrap_used, clippy::manual_let_else, clippy::unwrap_in_result, clippy::too_many_lines, clippy::items_after_statements, clippy::match_same_arms, clippy::missing_errors_doc, clippy::struct_field_names, clippy::get_first, clippy::map_unwrap_or, clippy::used_underscore_binding, clippy::unnecessary_wraps, reason = "CLI/移植模块剩余风格 lint 不影响正确性，后续逐步收敛")]
 //! `dbtool audit-supplement-chain` —— `第四十三件门禁：DOC_MINE` 补证链（替代 `audit_supplement_chain.py`）。
 //!
 //! `判据正文见《DOC_MINE` 补证块格式规则》§八 D1—D6：
@@ -69,35 +70,35 @@ struct Args {
 }
 
 pub fn run(root: &Path, argv: &[String]) -> Result<ExitCode> {
-    let args = parse(root, argv)?;
-    if args.selftest {
+    let opts = parse(root, argv)?;
+    if opts.selftest {
         return selftest();
     }
-    if !args.check {
+    if !opts.check {
         println!("用法：dbtool audit-supplement-chain --check [--vol V37] [--json]");
         return Ok(ExitCode::from(2));
     }
-    for p in [&args.outline_root, &args.claim_db, &args.ref_db] {
+    for p in [&opts.outline_root, &opts.claim_db, &opts.ref_db] {
         if !p.exists() {
             println!("[abort] 路径不存在：{}", p.display());
             return Ok(ExitCode::from(2));
         }
     }
     // DuckDB CLI 可用性（与 Python 版 import duckdb 探测同义）。
-    let probe = query_rows(&args.claim_db, "SELECT 1 AS n");
+    let probe = query_rows(&opts.claim_db, "SELECT 1 AS n");
     if probe.is_err() {
         println!("[abort] 依赖缺失 duckdb（CLI 不可用或库不可读）");
         return Ok(ExitCode::from(2));
     }
     let findings = check(
-        &args.outline_root,
-        &args.claim_db,
-        &args.ref_db,
-        args.vol.as_deref(),
+        &opts.outline_root,
+        &opts.claim_db,
+        &opts.ref_db,
+        opts.vol.as_deref(),
     );
     let fails: Vec<&Finding> = findings.iter().filter(|f| f.level == "FAIL").collect();
     let warns: Vec<&Finding> = findings.iter().filter(|f| f.level == "WARN").collect();
-    if args.json {
+    if opts.json {
         let obj = serde_json::json!({
             "fails": fails.iter().map(|f| serde_json::json!({"code": f.code, "level": f.level, "msg": f.msg})).collect::<Vec<_>>(),
             "warns": warns.iter().map(|f| serde_json::json!({"code": f.code, "level": f.level, "msg": f.msg})).collect::<Vec<_>>(),
@@ -125,12 +126,12 @@ fn parse(root: &Path, argv: &[String]) -> Result<Args> {
     };
     let mut i = 0;
     while i < argv.len() {
-        match argv[i].as_str() {
+        match argv.get(i).cloned().unwrap_or_default().as_str() {
             "--check" => a.check = true,
             "--selftest" => a.selftest = true,
             "--json" => a.json = true,
             "--vol" => {
-                i += 1;
+                i = (i).saturating_add(1);
                 a.vol = Some(
                     argv.get(i)
                         .ok_or_else(|| anyhow::anyhow!("--vol 缺参数"))?
@@ -138,21 +139,21 @@ fn parse(root: &Path, argv: &[String]) -> Result<Args> {
                 );
             }
             "--outline-root" => {
-                i += 1;
+                i = (i).saturating_add(1);
                 a.outline_root = PathBuf::from(
                     argv.get(i)
                         .ok_or_else(|| anyhow::anyhow!("--outline-root 缺参数"))?,
                 );
             }
             "--claim-db" => {
-                i += 1;
+                i = (i).saturating_add(1);
                 a.claim_db = PathBuf::from(
                     argv.get(i)
                         .ok_or_else(|| anyhow::anyhow!("--claim-db 缺参数"))?,
                 );
             }
             "--ref-db" => {
-                i += 1;
+                i = (i).saturating_add(1);
                 a.ref_db = PathBuf::from(
                     argv.get(i)
                         .ok_or_else(|| anyhow::anyhow!("--ref-db 缺参数"))?,
@@ -160,7 +161,7 @@ fn parse(root: &Path, argv: &[String]) -> Result<Args> {
             }
             other => bail!("未知参数：{other}"),
         }
-        i += 1;
+        i = (i).saturating_add(1);
     }
     Ok(a)
 }
@@ -209,14 +210,14 @@ fn norm_url(u: &str) -> String {
     let mut u = u.trim().to_lowercase();
     // 去协议前缀 ^[a-z]+://
     if let Some(pos) = u.find("://") {
-        u = u[pos + 3..].to_string();
+        u = u.get(pos.saturating_add(3)..).unwrap_or("").to_string();
     }
     if let Some(pos) = u.find('#') {
         u.truncate(pos);
     }
     if let Some(pos) = u.find('?') {
-        let base = &u[..pos];
-        let qs = &u[pos + 1..];
+        let base = u.get(..pos).unwrap_or("");
+        let qs = u.get(pos.saturating_add(1)..).unwrap_or("");
         let keep: Vec<&str> = qs
             .split('&')
             .filter(|x| !x.is_empty() && !x.starts_with("utm_"))
@@ -248,7 +249,7 @@ fn surname(a: &str) -> String {
         return String::new();
     }
     if let Some(pos) = a.find(',') {
-        return a[..pos].trim().to_string();
+        return a.get(..pos).unwrap_or("").trim().to_string();
     }
     // 机构名不是人名：末词为机构后缀时整体保留，避免「The FreeBSD Project」与
     // 「The OpenBSD Project」都归一成 project 而误判三元组重合（2026-12-14）。
@@ -387,7 +388,7 @@ fn scan_blocks(root: &Path, outline: &Path) -> (Vec<Block>, Vec<String>) {
             if let Some(caps) = anchor_re.captures(trimmed) {
                 let mut row = Block {
                     file: rel(root, &p),
-                    line: i + 1,
+                    line: (i).saturating_add(1),
                     ref_id: caps[1].to_string(),
                     block: caps[2].to_string(),
                     head: None,
@@ -397,17 +398,17 @@ fn scan_blocks(root: &Path, outline: &Path) -> (Vec<Block>, Vec<String>) {
                     line4: None,
                     shape_ok: false,
                 };
-                let seg: Vec<&str> = lines.iter().skip(i + 1).take(4).copied().collect();
+                let seg: Vec<&str> = lines.iter().skip((i).saturating_add(1)).take(4).copied().collect();
                 if seg.len() >= 4
-                    && seg[1].trim().is_empty()
-                    && seg[3].trim().is_empty()
-                    && let Some(hm) = head_re.captures(seg[0].trim())
+                    && seg.get(1).copied().unwrap_or_default().trim().is_empty()
+                    && seg.get(3).copied().unwrap_or_default().trim().is_empty()
+                    && let Some(hm) = head_re.captures(seg.get(0).copied().unwrap_or_default().trim())
                 {
                     row.head = Some(hm["head"].trim().to_string());
                     row.lv = Some(hm["lv"].to_string());
                     row.cid = Some(hm["cid"].to_string());
                     row.batch = Some(hm["batch"].trim().to_string());
-                    row.line4 = Some(seg[2].to_string());
+                    row.line4 = Some(seg.get(2).copied().unwrap_or_default().to_string());
                     row.shape_ok = true;
                 }
                 blocks.push(row);
@@ -417,7 +418,7 @@ fn scan_blocks(root: &Path, outline: &Path) -> (Vec<Block>, Vec<String>) {
                 bad.push(format!(
                     "{}:{}: 锚形不合规 {}",
                     rel(root, &p),
-                    i + 1,
+                    (i).saturating_add(1),
                     truncate(trimmed, 80)
                 ));
             }
@@ -715,12 +716,12 @@ fn scan_tree_state(root: &Path, outline: &Path, vol: Option<&str>) -> HashMap<St
             if !text.starts_with("---") {
                 continue;
             }
-            let end = match text[3..].find("\n---") {
-                Some(e) => e + 3,
+            let end = match text.get(3..).unwrap_or("").find("\n---") {
+                Some(e) => (e).saturating_add(3),
                 None => continue,
             };
             let mut fm: HashMap<String, String> = HashMap::new();
-            for line in text[3..end].lines() {
+            for line in text.get(3..end).unwrap_or("").lines() {
                 if let Some(mm) = fm_re.captures(line) {
                     fm.insert(mm[1].to_string(), mm[2].to_string());
                 }
@@ -798,7 +799,7 @@ fn check(outline: &Path, claim_db: &Path, ref_db: &Path, vol: Option<&str>) -> V
             }
         }
     }
-    let mut total_exc = 0;
+    let mut total_exc = 0usize;
     let mut exc_index: HashMap<String, HashMap<String, String>> = HashMap::new();
     for p in &exc_files {
         let pname = p
@@ -807,7 +808,7 @@ fn check(outline: &Path, claim_db: &Path, ref_db: &Path, vol: Option<&str>) -> V
             .unwrap_or("")
             .to_string();
         for row in read_tsv(p) {
-            total_exc += 1;
+            total_exc = (total_exc).saturating_add(1);
             let sid = row
                 .get("subsection_id")
                 .cloned()
@@ -1239,6 +1240,10 @@ fn doi_norm(d: &str) -> String {
     re.replace_all(&d, "").to_string()
 }
 
+#[expect(
+    clippy::many_single_char_names,
+    reason = "局部变量对应算法步骤，重命名反而降低可读性"
+)]
 fn check_d4(
     f: &mut Vec<Finding>,
     refs: &HashMap<String, HashMap<String, String>>,
@@ -1403,13 +1408,13 @@ fn check_d5(outline: &Path, f: &mut Vec<Finding>) {
             continue;
         }
         let nr = row_re.find_iter(&text).count();
-        let size = fs::metadata(&p).map_or(0, |m| m.len() as usize);
+        let size = fs::metadata(&p).map_or(0, |m| usize::try_from(m.len()).unwrap_or_default());
         let path = rel(outline, &p);
-        if nd + nr > MAX_BLOCKS {
+        if (nd).saturating_add(nr) > MAX_BLOCKS {
             f.push(Finding {
                 code: "D5".into(),
                 level: "FAIL".into(),
-                msg: format!("{} 块数 {} > {}", path, nd + nr, MAX_BLOCKS),
+                msg: format!("{} 块数 {} > {}", path, (nd).saturating_add(nr), MAX_BLOCKS),
             });
         }
         if size > MAX_BYTES {
@@ -1433,18 +1438,18 @@ fn check_d6(
 ) {
     let states = scan_tree_state(outline, outline, _vol);
     for (sid, st) in &states {
-        let status = st.status.clone();
-        if !TREE_STATUS_OK.contains(&status.as_str()) {
+        let state_status = st.status.clone();
+        if !TREE_STATUS_OK.contains(&state_status.as_str()) {
             add(
                 "D6",
                 "FAIL",
-                format!("{} status 非法 {}", st.path, rq(&status)),
+                format!("{} status 非法 {}", st.path, rq(&state_status)),
                 f,
             );
             continue;
         }
         let row = exc_index.get(sid);
-        if status == "skeleton" {
+        if state_status == "skeleton" {
             match row {
                 None => add(
                     "D6",
@@ -1464,7 +1469,7 @@ fn check_d6(
                     }
                 }
             }
-        } else if status == "closed" {
+        } else if state_status == "closed" {
             if !CLOSED_REASON_OK.contains(&st.reason.as_str()) {
                 add(
                     "D6",
@@ -1501,7 +1506,7 @@ fn check_d6(
                     }
                 }
             }
-        } else if status == "filled"
+        } else if state_status == "filled"
             && let Some(r) = row
             && r.get("status").map_or("", String::as_str) != "supplemented"
         {
@@ -1518,7 +1523,7 @@ fn check_d6(
         }
     }
     for (sid, row) in exc_index {
-        let status = row
+        let state_status = row
             .get("status")
             .cloned()
             .unwrap_or_default()
@@ -1537,18 +1542,18 @@ fn check_d6(
             .trim()
             .to_string();
         let st = states.get(sid);
-        if status == "open" || status == "claimed" {
+        if state_status == "open" || state_status == "claimed" {
             if let Some(st) = st
                 && st.status != "skeleton"
             {
                 add(
                     "D6",
                     "FAIL",
-                    format!("{} 台账 {} 但树 status={}", sid, status, rq(&st.status)),
+                    format!("{} 台账 {} 但树 status={}", sid, state_status, rq(&st.status)),
                     f,
                 );
             }
-        } else if status == "supplemented" {
+        } else if state_status == "supplemented" {
             let mut kind = kind_raw;
             if kind.is_empty() {
                 kind = if sup_index.contains_key(sid) {
@@ -1621,7 +1626,7 @@ fn check_d6(
                     }
                 }
             }
-        } else if status == "unresolvable" {
+        } else if state_status == "unresolvable" {
             match st {
                 None => add(
                     "D6",
@@ -1655,7 +1660,7 @@ fn block(cid: &str, lv: &str, head: &str, ref_id: &str) -> String {
 fn selftest() -> Result<ExitCode> {
     let tmp = std::env::temp_dir().join(format!("supchain_{}", std::process::id()));
     let _ = fs::remove_dir_all(&tmp);
-    let mut ok = 0;
+    let mut ok = 0usize;
     let total = 12usize;
 
     // 每个用例：建目录/台账/夹具库，跑 check，断言 FAIL 码。
@@ -2128,7 +2133,7 @@ fn selftest() -> Result<ExitCode> {
             }
         );
         if passed {
-            ok += 1;
+            ok = (ok).saturating_add(1);
         }
     }
     println!("自检：{ok}/{total} 通过");
