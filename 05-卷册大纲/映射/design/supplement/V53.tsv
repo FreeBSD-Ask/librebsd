@@ -310,3 +310,51 @@ V53.9.5.5	corpus_gap	4	CL-RM-510198	academic_work	primary	D1	w2g3-b126	supplemen
 V53.9.5.5	corpus_gap	4	CL-RM-509899	academic_work	primary	D1	w2g3-b126	supplemented	DOC_MINE ref4#829（先拿出对的一半使之传播）
 V53.3.7.6	corpus_gap	4	CL-RM-510199	academic_work	primary	D1	w2g3-b126	supplemented	DOC_MINE ref4#827（实现简单最高优先、易移植）
 V53.3.7.6	corpus_gap	4	CL-RM-510200	academic_work	primary	D1	w2g3-b126	supplemented	DOC_MINE ref4#827（一半机器低于中位数）
+V53.1.5.1	corpus_gap	1875	CL-RM-510535	academic_work	primary	D1	w2g3-b127	supplemented	DOC_MINE ref1875#34（《FreeBSD Journal》2023 年 ）
+V53.1.5.1	corpus_gap	10139	CL-RM-510536	web_archive	primary	D1	w2g3-b127	supplemented	DOC_MINE ref10139#0（DragonFly 官网 GSoC 项目创意页（）
+V53.1.6.6	corpus_gap	60	CL-RM-510537	academic_work	primary	D1	w2g3-b127	supplemented	DOC_MINE ref60#5193（FreeBSD 手册 NIS 一节载：NIS 用）
+V53.1.6.6	corpus_gap	636	CL-RM-510538	academic_work	primary	D1	w2g3-b127	supplemented	DOC_MINE ref636#929（NLUUG 2018 年 ZFS 引导环境讲稿载）
+V53.1.6.6	corpus_gap	85	CL-RM-510539	academic_work	primary	D1	w2g3-b127	supplemented	DOC_MINE ref85#127（EuroBSDCon 2008 传感器 GSoC）
+V53.1.7.2	corpus_gap	10139	CL-RM-510540	web_archive	primary	D1	w2g3-b127	supplemented	DOC_MINE ref10139#0（DragonFly wiki 的 GSoC 项目）
+V53.1.7.2	corpus_gap	636	CL-RM-510541	academic_work	primary	D1	w2g3-b127	supplemented	DOC_MINE ref636#930（2018 年 EuroBSDcon 讲稿摘要载：）
+V53.2.1.4	corpus_gap	2147	CL-RM-510542	official_doc	primary	D1	w2g3-b127	supplemented	DOC_MINE ref2147#0（NetBSD 项目史页载：NetBSD 源自 U）
+V53.2.1.4	corpus_gap	1586	CL-RM-510543	academic_work	primary	D1	w2g3-b127	supplemented	DOC_MINE ref1586#53（同一项目史页载：NetBSD 被用作其他衍生系统）
+V53.2.3.2	corpus_gap	11604	CL-RM-508927	official_doc	primary	D1	w2g3-b127	supplemented	DOC_MINE ref11604#8（DragonFly history 页载：自 2）
+V53.2.3.2	corpus_gap	10139	CL-RM-510544	web_archive	primary	D1	w2g3-b127	supplemented	DOC_MINE ref10139#0（DragonFly GSoC 项目清单页载：Dr）
+V53.2.3.2	corpus_gap	10509	CL-RM-510890	official_doc	primary	D1	w2g3-b127	supplemented	DOC_MINE ref10509#0（DragonFly 项目首页载：6.4.2 发行）
+V53.2.5.3	corpus_gap	12563	CL-RM-511659	official_doc	primary	D1	w2g3-b127	supplemented	DOC_MINE ref12563#0（OpenBSD FAQ 引言载：支持项目的方式包）
+V53.2.5.3	corpus_gap	62	CL-RM-510546	academic_work	primary	D1	w2g3-b127	supplemented	DOC_MINE ref62#7（OpenBSD 开发者 Andrew Hewus）
+V53.2.5.4	corpus_gap	4225	CL-RM-510547	academic_work	primary	D1	w2g3-b127	supplemented	DOC_MINE ref4225#0（NetBSD Foundation 章程载：法团）
+V53.2.5.4	corpus_gap	12756	CL-RM-510548	official_doc	primary	D1	w2g3-b127	supplemented	DOC_MINE ref12756#44（NetBSD 8.0 发行公告载：项目日常运作由）
+V53.2.5.4	corpus_gap	12227	CL-RM-510549	web_archive	primary	D1	w2g3-b127	supplemented	DOC_MINE ref12227#6（NetBSD Foundation 章程（201）
+V53.2.6.5	corpus_gap	60	CL-RM-510550	academic_work	primary	D1	w2g3-b127	supplemented	DOC_MINE ref60#5526（FreeBSD 手册 PF 一节载：自 Free）
+V53.2.6.5	corpus_gap	60	CL-RM-510551	academic_work	primary	D1	w2g3-b127	supplemented	DOC_MINE ref60#6191（FreeBSD 手册附录 B.2“Securit）
+V53.2.6.5	corpus_gap	62	CL-RM-510552	academic_work	primary	D1	w2g3-b127	supplemented	DOC_MINE ref62#1（2024 年讲题页《Why rewrite fw）
+V53.2.7.2	corpus_gap	62	CL-RM-510553	academic_work	primary	D1	w2g3-b127	supplemented	DOC_MINE ref62#1（BSDCan 2024 演讲《Why rewri）
+V53.2.7.2	corpus_gap	60	CL-RM-510554	academic_work	primary	D1	w2g3-b127	supplemented	DOC_MINE ref60#5526（FreeBSD Handbook 载：自 Fre）
+V53.2.7.3	corpus_gap	2073	CL-RM-511446	official_doc	primary	D1	w2g3-b127	supplemented	DOC_MINE ref2073#0（DragonFly BSD 项目历史页载：HAM）
+V53.2.7.3	corpus_gap	12760	CL-RM-511447	official_doc	primary	D1	w2g3-b127	supplemented	DOC_MINE ref12760#1（DragonFly 项目对外报道清单载：Drag）
+V53.2.7.3	corpus_gap	12760	CL-RM-511448	official_doc	primary	D1	w2g3-b127	supplemented	DOC_MINE ref12760#0（DragonFly 项目演讲与访谈清单载：BSD）
+V53.2.7.6	corpus_gap	3422	CL-RM-511389	academic_work	primary	D1	w2g3-b128	supplemented	DOC_MINE ref3422#0（《AUUGN》第 21 卷第 2 期（2000 ）
+V53.2.7.6	corpus_gap	12563	CL-RM-511390	official_doc	primary	D1	w2g3-b128	supplemented	DOC_MINE ref12563#0（OpenBSD FAQ 第 1 章载：OpenB）
+V53.2.7.6	corpus_gap	190	CL-RM-511391	academic_work	primary	D1	w2g3-b128	supplemented	DOC_MINE ref190#46（OpenBSD 讲义幻灯载：默认仅启用的网络服务）
+V53.3.1.3	corpus_gap	12563	CL-RM-511392	official_doc	primary	D1	w2g3-b128	supplemented	DOC_MINE ref12563#0（OpenBSD FAQ 载：基本系统随附若干第三）
+V53.3.1.3	corpus_gap	11641	CL-RM-511393	official_doc	primary	D1	w2g3-b128	supplemented	DOC_MINE ref11641#0（OpenBSD Porter's Handboo）
+V53.3.1.3	corpus_gap	62	CL-RM-511394	academic_work	primary	D1	w2g3-b128	supplemented	DOC_MINE ref62#10（2024 年 BSDCan 演讲载：基本系统内仍）
+V53.3.2.2	corpus_gap	1759	CL-RM-511395	academic_work	primary	D1	w2g3-b128	supplemented	DOC_MINE ref1759#113（Kevin R. Smith 2002 年技术报）
+V53.3.2.2	corpus_gap	171	CL-RM-511396	academic_work	primary	D1	w2g3-b128	supplemented	DOC_MINE ref171#7（匿名 CVS 论文载：OpenBSD 匿名 CV）
+V53.3.2.6	corpus_gap	11175	CL-RM-511397	official_doc	primary	D1	w2g3-b128	supplemented	DOC_MINE ref11175#1（OpenBSD 官方 FAQ 第 5 章载：Op）
+V53.3.2.6	corpus_gap	11175	CL-RM-511398	official_doc	primary	D1	w2g3-b128	supplemented	DOC_MINE ref11175#3（OpenBSD 官方 FAQ 第 5 章载：构建）
+V53.3.2.6	corpus_gap	4264	CL-RM-511399	academic_work	primary	D1	w2g3-b128	supplemented	DOC_MINE ref4264#0（OpenBSD Jumpstart 讲义载：项目）
+V53.3.3.2	corpus_gap	4091	CL-RM-511400	academic_work	primary	D1	w2g3-b128	supplemented	DOC_MINE ref4091#0（FreeBSD 10.0 发行说明载：在 cla）
+V53.3.3.2	corpus_gap	1087	CL-RM-511401	academic_work	primary	D1	w2g3-b128	supplemented	DOC_MINE ref1087#22（FreeBSD/sparc64 状态报告载：Cl）
+V53.3.3.2	corpus_gap	1875	CL-RM-511402	academic_work	primary	D1	w2g3-b128	supplemented	DOC_MINE ref1875#102（FreeBSD Journal 载：FreeBS）
+V53.3.3.5	corpus_gap	1810	CL-RM-511403	academic_work	primary	D1	w2g3-b128	supplemented	DOC_MINE ref1810#21（FreeBSD Journal 2022 年 5）
+V53.3.3.5	corpus_gap	993	CL-RM-511404	academic_work	primary	D1	w2g3-b128	supplemented	DOC_MINE ref993#7（BSD Magazine 2011 年 12 月）
+V53.3.3.5	corpus_gap	62	CL-RM-511405	academic_work	primary	D1	w2g3-b128	supplemented	DOC_MINE ref62#10（BSDCan 2024 讲稿 OpenBSD i）
+V53.3.3.6	corpus_gap	170	CL-RM-511406	academic_work	primary	D1	w2g3-b128	supplemented	DOC_MINE ref170#11（OpenBSD 讲稿载：src/gnu 内可导入）
+V53.3.3.6	corpus_gap	993	CL-RM-511407	academic_work	primary	D1	w2g3-b128	supplemented	DOC_MINE ref993#7（FreeBSD 基金会通报载：基金会自 Path）
+V53.3.3.6	corpus_gap	60	CL-RM-511408	academic_work	primary	D1	w2g3-b128	supplemented	DOC_MINE ref60#4512（FreeBSD 手册载：Xen 为 GPLv2 ）
+V53.3.5.3	corpus_gap	2789	CL-RM-511443	academic_work	primary	D1	w2g3-b128	supplemented	DOC_MINE ref2789#0（OpenBSD 2.0 发行公告（Theo de）
+V53.3.5.3	corpus_gap	91	CL-RM-511444	academic_work	primary	D1	w2g3-b128	supplemented	DOC_MINE ref91#127（Ingo Schwarze 的 EuroBSDC）
+V53.3.5.3	corpus_gap	109	CL-RM-511445	academic_work	primary	D1	w2g3-b128	supplemented	DOC_MINE ref109#51（Ingo Schwarze 的 EuroBSDC）
