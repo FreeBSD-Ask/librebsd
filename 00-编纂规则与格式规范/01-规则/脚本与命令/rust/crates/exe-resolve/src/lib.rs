@@ -108,7 +108,7 @@ mod tests {
     fn ignores_empty_and_relative_path_entries() {
         // 纯函数层面无副作用；此处断言扩展名候选构造不产生空串重复项。
         let exts = extensions("git");
-        assert_eq!(exts[0], "");
+        assert_eq!(exts.first().expect("bare name extension"), "");
         assert!(exts.iter().skip(1).all(|e| !e.is_empty()));
         assert_eq!(extensions("git.exe"), vec![String::new()]);
     }

@@ -1,4 +1,4 @@
-use crate::model::{ColumnMeta, ConstraintMeta, ContractDoc, Finding, TableMeta};
+use crate::model::{ColumnMeta, ConstraintMeta, ContractDoc, ContractTable, Finding, TableMeta};
 use std::collections::{BTreeMap, BTreeSet};
 
 fn actual_constraints(constraints: &[ConstraintMeta], table: &str) -> BTreeSet<String> {
@@ -7,6 +7,39 @@ fn actual_constraints(constraints: &[ConstraintMeta], table: &str) -> BTreeSet<S
         .filter(|c| c.table == table)
         .map(|c| format!("{}|{}", c.constraint_type, c.constraint_text))
         .collect()
+}
+
+fn compare_constraints(
+    db: &str,
+    table: &str,
+    constraints: &[ConstraintMeta],
+    contract: &ContractTable,
+    out: &mut Vec<Finding>,
+) {
+    let actual_set = actual_constraints(constraints, table);
+    let contract_set: BTreeSet<String> = contract
+        .constraints
+        .iter()
+        .map(|c| format!("{}|{}", c.constraint_type, c.constraint_text))
+        .collect();
+    for item in contract_set.difference(&actual_set) {
+        out.push(Finding::fail(
+            db,
+            table,
+            "",
+            "SCHEMA_CONSTRAINT_MISSING",
+            item,
+        ));
+    }
+    for item in actual_set.difference(&contract_set) {
+        out.push(Finding::fail(
+            db,
+            table,
+            "",
+            "SCHEMA_CONSTRAINT_EXTRA",
+            item,
+        ));
+    }
 }
 
 /// schema 契约门禁：实际结构 == 契约；无未登记表／列／约束。
@@ -106,30 +139,7 @@ pub fn audit_schema_contract(
             }
         }
 
-        let actual_cons = actual_constraints(constraints, &ct.name);
-        let contract_cons: BTreeSet<String> = ct
-            .constraints
-            .iter()
-            .map(|c| format!("{}|{}", c.constraint_type, c.constraint_text))
-            .collect();
-        for c in contract_cons.difference(&actual_cons) {
-            out.push(Finding::fail(
-                db,
-                &ct.name,
-                "",
-                "SCHEMA_CONSTRAINT_MISSING",
-                c,
-            ));
-        }
-        for c in actual_cons.difference(&contract_cons) {
-            out.push(Finding::fail(
-                db,
-                &ct.name,
-                "",
-                "SCHEMA_CONSTRAINT_EXTRA",
-                c,
-            ));
-        }
+        compare_constraints(db, &ct.name, constraints, ct, &mut out);
     }
     out
 }
@@ -221,6 +231,6 @@ mod tests {
     fn missing_contract_warns() {
         let out = audit_schema_contract("db", &[table()], &[col("VARCHAR", false)], &[], None);
         assert_eq!(out.len(), 1);
-        assert_eq!(out[0].code, "CONTRACT_MISSING");
+        assert_eq!(out.first().expect("contract finding").code, "CONTRACT_MISSING");
     }
 }

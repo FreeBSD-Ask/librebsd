@@ -36,7 +36,7 @@ mod tests {
         }];
         let out = audit_orphans("db", &[], &[], &rows);
         assert_eq!(out.len(), 1);
-        assert_eq!(out[0].code, "ORPHAN_ROWS");
+        assert_eq!(out.first().expect("orphan finding").code, "ORPHAN_ROWS");
     }
 
     #[test]

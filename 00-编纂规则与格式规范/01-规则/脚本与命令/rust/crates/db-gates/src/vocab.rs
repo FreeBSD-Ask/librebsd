@@ -36,7 +36,10 @@ mod tests {
         }];
         let out = audit_vocab("db", &[], &[], &rows);
         assert_eq!(out.len(), 1);
-        assert_eq!(out[0].code, "VOCAB_OUT_OF_LIST");
+        assert_eq!(
+            out.first().expect("vocab finding").code,
+            "VOCAB_OUT_OF_LIST"
+        );
     }
 
     #[test]
