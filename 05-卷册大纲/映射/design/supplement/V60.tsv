@@ -1133,3 +1133,83 @@ V60.14.1.1	corpus_gap	13678	CL-RM-512406	official_doc	primary	D2	w2g8-b259	suppl
 V60.14.1.1	corpus_gap	13680	CL-RM-512407	official_doc	primary	D2	w2g8-b259	supplemented	OpenBSD 2.6 发行注“What's New”OpenSSH 段第 4 句。
 V60.14.1.1	corpus_gap	10982	CL-RM-512408	official_doc	primary	D2	w2g8-b259	supplemented	OpenSSH 项目史首段第 2—4 句（“OpenSSH is a derivative…”至“…that release.”）。
 V60.14.1.1	corpus_gap	13679	CL-RM-512409	official_doc	primary	D2	w2g8-b259	supplemented	OpenSSH Goals 页首段首句。
+V60.8.8.2	corpus_gap	13692	CL-RM-512442	official_doc	primary	D2	w2g8-b256	supplemented	FreeBSD 15.2 rc.conf(5) 手册页 DESCRIPTION 节。
+V60.8.8.2	corpus_gap	13692	CL-RM-512443	official_doc	primary	D2	w2g8-b256	supplemented	FreeBSD 15.2 rc.conf(5) 手册页 DESCRIPTION 节。
+V60.8.8.2	corpus_gap	13693	CL-RM-512444	official_doc	primary	D2	w2g8-b256	supplemented	OpenBSD rc.conf(8) 手册页 DESCRIPTION 节。
+V60.8.8.2	corpus_gap	10568	CL-RM-512445	official_doc	primary	D2	w2g8-b256	supplemented	FreeBSD 15.1 hier(7) 手册页 /etc/ 条。
+V60.8.8.3	corpus_gap	13694	CL-RM-512446	official_doc	primary	D2	w2g8-b256	supplemented	FreeBSD 15.2 man(1) 手册页 DESCRIPTION 节。
+V60.8.8.3	corpus_gap	13695	CL-RM-512447	official_doc	primary	D2	w2g8-b256	supplemented	FreeBSD 15.2 intro(8) 手册页 DESCRIPTION 节。
+V60.8.8.3	corpus_gap	13696	CL-RM-512448	official_doc	primary	D2	w2g8-b256	supplemented	FreeBSD 15.2 mdoc(7) 手册页 DESCRIPTION 节。
+V60.8.8.3	corpus_gap	10385	CL-RM-512449	official_doc	primary	D2	w2g8-b256	supplemented	FreeBSD 13.0-RELEASE 发行说明 Userland Application Changes 节。
+V60.8.8.5	corpus_gap	13697	CL-RM-512450	official_doc	primary	D2	w2g8-b256	supplemented	FreeBSD 13.2-RELEASE 发行说明 Deprecated Applications 节。
+V60.8.8.5	corpus_gap	12928	CL-RM-512451	official_doc	primary	D2	w2g8-b256	supplemented	FreeBSD 14.0-RELEASE 发行说明 Deprecated Applications 节。
+V60.8.8.5	corpus_gap	13699	CL-RM-512452	official_doc	primary	D2	w2g8-b256	supplemented	FreeBSD 15.2 mergemaster(8) 手册页 DESCRIPTION 节首段。
+V60.8.8.5	corpus_gap	13698	CL-RM-512453	official_doc	primary	D2	w2g8-b256	supplemented	FreeBSD 15.0-RELEASE 发行说明 Deprecated Applications 节。
+V60.9.1.1	corpus_gap	13700	CL-RM-512454	academic_work	primary	D2	w2g8-b256	supplemented	Ylönen 1996 论文 1 Introduction 节。
+V60.9.1.1	corpus_gap	13700	CL-RM-512455	academic_work	primary	D2	w2g8-b256	supplemented	Ylönen 1996 论文 1 Introduction 节威胁列表。
+V60.9.1.1	corpus_gap	13700	CL-RM-512456	academic_work	primary	D2	w2g8-b256	supplemented	Ylönen 1996 论文摘要。
+V60.9.1.1	corpus_gap	13701	CL-RM-512457	official_doc	primary	D2	w2g8-b256	supplemented	RFC 4251 第 1 节 Introduction。
+V60.9.1.2	corpus_gap	13104	CL-RM-512458	official_doc	primary	D2	w2g8-b256	supplemented	RFC 4253 第 5 节 Compatibility With Old SSH Versions。
+V60.9.1.2	corpus_gap	13104	CL-RM-512459	official_doc	primary	D2	w2g8-b256	supplemented	RFC 4253 第 5.1 节 Old Client, New Server。
+V60.9.1.2	corpus_gap	13103	CL-RM-512460	official_doc	primary	D2	w2g8-b256	supplemented	OpenSSH 7.5（2017-03-20）发行说明首段。
+V60.9.1.2	corpus_gap	13103	CL-RM-512461	official_doc	primary	D2	w2g8-b256	supplemented	OpenSSH 5.4（2010-03-08）发行说明 Features 节。
+V60.9.4.1	corpus_gap	13702	CL-RM-512462	academic_work	primary	D2	w2g8-b258	supplemented	论文 §3：认证前阶段之定义
+V60.9.4.1	corpus_gap	13704	CL-RM-512463	official_doc	primary	D2	w2g8-b258	supplemented	README.privsep（V_9_8_P1）：认证前降权的设计条文
+V60.9.4.1	corpus_gap	13103	CL-RM-512464	official_doc	primary	D2	w2g8-b258	supplemented	OpenSSH 3.2.2 发行注（Security Changes，Changes between OpenSSH 3.1 and OpenSSH 3.2.2 段）
+V60.9.4.1	corpus_gap	12984	CL-RM-512465	official_doc	primary	D2	w2g8-b258	supplemented	privsep 项目页：2002-03-11 进展条
+V60.9.4.2	corpus_gap	13702	CL-RM-512466	academic_work	primary	D2	w2g8-b258	supplemented	论文 §4：子进程 chroot 到空目录
+V60.9.4.2	corpus_gap	13704	CL-RM-512467	official_doc	primary	D2	w2g8-b258	supplemented	README.privsep（V_9_8_P1）：隔离目录的准备命令与空目录条文
+V60.9.4.2	corpus_gap	13705	CL-RM-512468	official_doc	primary	D2	w2g8-b258	supplemented	FreeBSD 15.2 sshd(8) FILES 段：/var/empty
+V60.9.4.2	corpus_gap	13703	CL-RM-512469	official_doc	primary	D2	w2g8-b258	supplemented	README.privsep（master）：--with-privsep-path 条文
+V60.9.4.3	corpus_gap	13702	CL-RM-512470	academic_work	primary	D2	w2g8-b258	supplemented	论文 §5：降权从进程的只读空目录
+V60.9.4.3	corpus_gap	13703	CL-RM-512471	official_doc	primary	D2	w2g8-b258	supplemented	README.privsep（master）：--with-privsep-user 条文
+V60.9.4.3	corpus_gap	12984	CL-RM-512472	official_doc	primary	D2	w2g8-b258	supplemented	privsep 项目页：两进程结构与 chroot() 至 /var/empty
+V60.9.4.3	corpus_gap	13702	CL-RM-512473	academic_work	primary	D2	w2g8-b258	supplemented	论文 §4.1：从进程无权访问文件系统（以 /etc/moduli 为例）
+V60.9.4.4	corpus_gap	13702	CL-RM-512474	academic_work	primary	D2	w2g8-b258	supplemented	论文摘要：非特权部分错误不再导致特权提升
+V60.9.4.4	corpus_gap	12984	CL-RM-512475	official_doc	primary	D2	w2g8-b258	supplemented	privsep 项目页：设计目标（contain and restrict）
+V60.9.4.4	corpus_gap	13703	CL-RM-512476	official_doc	primary	D2	w2g8-b258	supplemented	README.privsep（master）：目的四条
+V60.9.4.4	corpus_gap	13702	CL-RM-512477	academic_work	primary	D2	w2g8-b258	supplemented	论文 §5：历史漏洞在分离下的影响
+V60.9.4.5	corpus_gap	13702	CL-RM-512478	academic_work	primary	D2	w2g8-b258	supplemented	论文 §4.3：平台设施对分离程度的约束
+V60.9.4.5	corpus_gap	13704	CL-RM-512479	official_doc	primary	D2	w2g8-b258	supplemented	README.privsep（V_9_8_P1）：平台支持面
+V60.9.4.5	corpus_gap	13103	CL-RM-512480	official_doc	primary	D2	w2g8-b258	supplemented	OpenSSH 4.7 发行注（Changes since OpenSSH 4.6）：QNX 分离限制
+V60.9.4.5	corpus_gap	13703	CL-RM-512481	official_doc	primary	D2	w2g8-b258	supplemented	README.privsep（master）：平台支持面
+V60.14.1.2	corpus_gap	12311	CL-RM-512482	official_doc	primary	D2	w2g8-b260	supplemented	14.1.2｜OpenSSH 可移植版页：纯版本与可移植版之派生关系。
+V60.14.1.2	corpus_gap	6201	CL-RM-512483	official_doc	primary	D2	w2g8-b260	supplemented	14.1.2｜4.4BSD-Lite 发行公告：发行件之性质与前置系统。
+V60.14.1.2	corpus_gap	13402	CL-RM-512484	official_doc	primary	D2	w2g8-b260	supplemented	14.1.2｜OpenBSD 匿名 CVS 说明页：源码仓库之划分。
+V60.14.1.2	corpus_gap	13709	CL-RM-512485	official_doc	primary	D2	w2g8-b260	supplemented	14.1.2｜FreeBSD contrib 提交源：第三方作品随系统源码树同行。
+V60.14.1.3	corpus_gap	13675	CL-RM-512486	official_doc	primary	D2	w2g8-b260	supplemented	14.1.3｜OpenSSH 许可文本：许可先决项。
+V60.14.1.3	corpus_gap	12880	CL-RM-512487	official_doc	primary	D2	w2g8-b260	supplemented	14.1.3｜OpenNTPD 可移植版页：移植层先决项。
+V60.14.1.3	corpus_gap	12311	CL-RM-512488	official_doc	primary	D2	w2g8-b260	supplemented	14.1.3｜OpenSSH 可移植版页：构建层之先决。
+V60.14.1.3	corpus_gap	12311	CL-RM-512489	official_doc	primary	D2	w2g8-b260	supplemented	14.1.3｜OpenSSH 可移植版页：自有维护先决项。
+V60.14.1.4	corpus_gap	12206	CL-RM-512490	official_doc	primary	D2	w2g8-b260	supplemented	14.1.4｜4.4BSD 版权文件：许可类史料。
+V60.14.1.4	corpus_gap	13706	CL-RM-512491	official_doc	primary	D2	w2g8-b260	supplemented	14.1.4｜OpenSSH 9.9 发行说明：公告类史料。
+V60.14.1.4	corpus_gap	13708	CL-RM-512492	official_doc	primary	D2	w2g8-b260	supplemented	14.1.4｜OpenBSD CVSWeb 的 src/usr.bin/ssh 目录页：提交类史料。
+V60.14.1.4	corpus_gap	13707	CL-RM-512493	official_doc	primary	D2	w2g8-b260	supplemented	14.1.4｜tmux 提交记录：提交类史料。
+V60.14.1.5	corpus_gap	6201	CL-RM-512494	official_doc	primary	D2	w2g8-b260	supplemented	14.1.5｜4.4BSD-Lite 发行公告：标准符合之限。
+V60.14.1.5	corpus_gap	6201	CL-RM-512495	official_doc	primary	D2	w2g8-b260	supplemented	14.1.5｜4.4BSD-Lite 发行公告：维护支持之限。
+V60.14.1.5	corpus_gap	12311	CL-RM-512496	official_doc	primary	D2	w2g8-b260	supplemented	14.1.5｜OpenSSH 可移植版页：厂商修改之限。
+V60.14.1.5	corpus_gap	13614	CL-RM-512497	official_doc	primary	D2	w2g8-b260	supplemented	14.1.5｜BIND 9.0.0 发行包：平台要求之限。
+V60.14.2.2	corpus_gap	10814	CL-RM-512498	official_doc	primary	D2	w2g8-b260	supplemented	14.2.2｜FreeBSD style(9)：风格隐含于示例。
+V60.14.2.2	corpus_gap	11625	CL-RM-512499	official_doc	primary	D2	w2g8-b260	supplemented	14.2.2｜OpenBSD style(9)：风格指南之成文。
+V60.14.2.2	corpus_gap	13708	CL-RM-512500	official_doc	primary	D2	w2g8-b260	supplemented	14.2.2｜OpenBSD CVSWeb：提交说明之个人措辞。
+V60.14.2.2	corpus_gap	13707	CL-RM-512501	official_doc	primary	D2	w2g8-b260	supplemented	14.2.2｜tmux 提交记录：nicm 提交说明之行文。
+V60.14.3.3	corpus_gap	11948	CL-RM-512502	official_doc	primary	D2	w2g8-b262	supplemented	FreeBSD 项目模型文档 5.1.4 Maintainership 节首句（HTML 去标签抽取文本，2027-01-02 复核）。
+V60.14.3.3	corpus_gap	11324	CL-RM-512503	official_doc	primary	D2	w2g8-b262	supplemented	Porter's Handbook 5.5 MAINTAINER 节维护者超时段（ref11324 同页 fulltext 第 89560 字符起，2027-01-02 复核）。
+V60.14.3.3	corpus_gap	13710	CL-RM-512504	official_doc	primary	D2	w2g8-b262	supplemented	pkgsrc 指南第 12 章组件页 MAINTAINER 段末句（新件，2027-01-02 curl 直取）。
+V60.14.3.3	corpus_gap	12731	CL-RM-512505	official_doc	primary	D2	w2g8-b262	supplemented	Core's Voting Procedures 页 Committers 节（ref12731 fulltext 第 936 字符起，2027-01-02 复核）。
+V60.14.3.4	corpus_gap	12717	CL-RM-512506	official_doc	primary	D2	w2g8-b262	supplemented	Committer's Guide 7.3 Mentors 节首段（ref12717 fulltext 第 97715 字符起，2027-01-02 复核）。
+V60.14.3.4	corpus_gap	11948	CL-RM-512507	official_doc	primary	D2	w2g8-b262	supplemented	FreeBSD 项目模型文档 5.1 General Hats 节（HTML 去标签抽取文本，2027-01-02 复核）。
+V60.14.3.4	corpus_gap	11324	CL-RM-512508	official_doc	primary	D2	w2g8-b262	supplemented	Porter's Handbook 5.5 MAINTAINER 节（ref11324 fulltext 第 89778 字符起，2027-01-02 复核）。
+V60.14.3.4	corpus_gap	11948	CL-RM-512509	official_doc	primary	D2	w2g8-b262	supplemented	FreeBSD 项目模型文档 6.1 Adding new and removing old committers 节（HTML 去标签抽取文本，2027-01-02 复核）。
+V60.14.3.5	corpus_gap	12907	CL-RM-512510	official_doc	primary	D2	w2g8-b262	supplemented	bmake 主页第 4 条（ref12907 fulltext 第 796 字符起，2027-01-02 复核）。
+V60.14.3.5	corpus_gap	12907	CL-RM-512511	official_doc	primary	D2	w2g8-b262	supplemented	bmake 主页第 3 条（ref12907 fulltext 第 578 字符起，2027-01-02 复核）。
+V60.14.3.5	corpus_gap	12717	CL-RM-512512	official_doc	primary	D2	w2g8-b262	supplemented	Committer's Guide 8 Pre-Commit Review 节首段（ref12717 fulltext 第 98807 字符起，2027-01-02 复核）。
+V60.14.3.5	corpus_gap	11948	CL-RM-512513	official_doc	primary	D2	w2g8-b262	supplemented	FreeBSD 项目模型文档 5.1.4 Maintainership 节（HTML 去标签抽取文本，2027-01-02 复核）。
+V60.14.4.1	corpus_gap	12717	CL-RM-512514	official_doc	primary	D2	w2g8-b262	supplemented	Committer's Guide 4 Commit Bit Types 节首段（ref12717 fulltext 第 9217 字符起，2027-01-02 复核）。
+V60.14.4.1	corpus_gap	11324	CL-RM-512515	official_doc	primary	D2	w2g8-b262	supplemented	Porter's Handbook 5.5 MAINTAINER 节（ref11324 fulltext 第 88521 字符起，2027-01-02 复核）。
+V60.14.4.1	corpus_gap	13710	CL-RM-512516	official_doc	primary	D2	w2g8-b262	supplemented	pkgsrc 指南第 12 章组件页 MAINTAINER 段首二句（新件，2027-01-02 curl 直取）。
+V60.14.4.1	corpus_gap	11948	CL-RM-512517	official_doc	primary	D2	w2g8-b262	supplemented	FreeBSD 项目模型文档 3 Organisational structure 节（HTML 去标签抽取文本，2027-01-02 复核）。
+V60.14.4.2	corpus_gap	11509	CL-RM-512518	official_doc	primary	D2	w2g8-b262	supplemented	NetBSD Commit Guidelines 摘录第 2 节（ref11509 fulltext 第 1974 字符起，2027-01-02 复核）。
+V60.14.4.2	corpus_gap	11509	CL-RM-512519	official_doc	primary	D2	w2g8-b262	supplemented	NetBSD Commit Guidelines 摘录第 2 节（ref11509 fulltext 第 2264 字符起，2027-01-02 复核）。
+V60.14.4.2	corpus_gap	12717	CL-RM-512520	official_doc	primary	D2	w2g8-b262	supplemented	Committer's Guide 8 Pre-Commit Review 节（ref12717 fulltext 第 99446 字符起，2027-01-02 复核）。
+V60.14.4.2	corpus_gap	11324	CL-RM-512521	official_doc	primary	D2	w2g8-b262	supplemented	Porter's Handbook 5.5 MAINTAINER 节（ref11324 fulltext 第 89455 字符起，2027-01-02 复核）。
