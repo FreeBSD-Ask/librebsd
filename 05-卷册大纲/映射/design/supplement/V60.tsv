@@ -1213,3 +1213,43 @@ V60.14.4.2	corpus_gap	11509	CL-RM-512518	official_doc	primary	D2	w2g8-b262	suppl
 V60.14.4.2	corpus_gap	11509	CL-RM-512519	official_doc	primary	D2	w2g8-b262	supplemented	NetBSD Commit Guidelines 摘录第 2 节（ref11509 fulltext 第 2264 字符起，2027-01-02 复核）。
 V60.14.4.2	corpus_gap	12717	CL-RM-512520	official_doc	primary	D2	w2g8-b262	supplemented	Committer's Guide 8 Pre-Commit Review 节（ref12717 fulltext 第 99446 字符起，2027-01-02 复核）。
 V60.14.4.2	corpus_gap	11324	CL-RM-512521	official_doc	primary	D2	w2g8-b262	supplemented	Porter's Handbook 5.5 MAINTAINER 节（ref11324 fulltext 第 89455 字符起，2027-01-02 复核）。
+V60.8.6.2	corpus_gap	13711	CL-RM-512522	official_doc	primary	D2	w2g8-b254	supplemented	sudo.ws 上游 sudoers 手册页 User specification 节首句（HTML 渲染，空白归一）。
+V60.8.6.2	corpus_gap	13711	CL-RM-512523	official_doc	primary	D2	w2g8-b254	supplemented	sudo.ws 上游 sudoers 手册页 User specification 节第二段（HTML，空白归一）。
+V60.8.6.2	corpus_gap	13711	CL-RM-512524	official_doc	primary	D2	w2g8-b254	supplemented	sudo.ws 上游 sudoers 手册页 Including other files from within sudoers 节首句（HTML，空白归一）。
+V60.8.6.2	corpus_gap	13713	CL-RM-512525	official_doc	primary	D2	w2g8-b254	supplemented	sudo.ws 官方简介页 The security policy 句（HTML，空白归一）。
+V60.8.6.3	corpus_gap	13711	CL-RM-512526	official_doc	primary	D2	w2g8-b254	supplemented	sudo.ws 上游 sudoers 手册页 Cmnd_List 段（HTML 渲染，空白归一）。
+V60.8.6.3	corpus_gap	13711	CL-RM-512527	official_doc	primary	D2	w2g8-b254	supplemented	sudo.ws 上游 sudoers 手册页 Wildcards 节（HTML，空白归一）。
+V60.8.6.3	corpus_gap	13711	CL-RM-512528	official_doc	primary	D2	w2g8-b254	supplemented	sudo.ws 上游 sudoers 手册页 Wildcards 节（HTML，空白归一）。
+V60.8.6.3	corpus_gap	13711	CL-RM-512529	official_doc	primary	D2	w2g8-b254	supplemented	sudo.ws 上游 sudoers 手册页 Defaults 节（HTML，空白归一）。
+V60.8.6.4	corpus_gap	13711	CL-RM-512530	official_doc	primary	D2	w2g8-b254	supplemented	sudo.ws 上游 sudoers 手册页 SUDOERS OPTIONS 节 logfile 项（HTML，空白归一）。
+V60.8.6.4	corpus_gap	13711	CL-RM-512531	official_doc	primary	D2	w2g8-b254	supplemented	sudo.ws 上游 sudoers 手册页 syslog_badpri 项（HTML，空白归一）。
+V60.8.6.4	corpus_gap	13711	CL-RM-512532	official_doc	primary	D2	w2g8-b254	supplemented	sudo.ws 上游 sudoers 手册页 syslog_goodpri 项（HTML，空白归一）。
+V60.8.6.4	corpus_gap	13711	CL-RM-512533	official_doc	primary	D2	w2g8-b254	supplemented	sudo.ws 上游 sudoers 手册页 Logging 节（HTML，空白归一）。
+V60.8.6.5	corpus_gap	5932	CL-RM-512534	official_doc	primary	D2	w2g8-b254	supplemented	sudo.ws《A Brief History of Sudo》页 The Early Years 段（复用 ref5932；其下载件 1985_与_Spencer_1985-12_net.sources_公告.md 含该页全文，引文逐字见于该件；标签剥离、空白归一）。
+V60.8.6.5	corpus_gap	5932	CL-RM-512535	official_doc	primary	D2	w2g8-b254	supplemented	sudo.ws《A Brief History of Sudo》页 Sudo at CU-Boulder 段（复用 ref5932；其下载件含该页全文，引文逐字见于该件）。
+V60.8.6.5	corpus_gap	5932	CL-RM-512536	official_doc	primary	D2	w2g8-b254	supplemented	sudo.ws《A Brief History of Sudo》页 CU Sudo 段（复用 ref5932；其下载件含该页全文，引文逐字见于该件）。
+V60.8.6.5	corpus_gap	2290	CL-RM-512537	official_doc	primary	D2	w2g8-b254	supplemented	OpenBSD 5.8 发行说明页 Security improvements 条（复用 ref2290；标签剥离、空白归一，doas(1) 后带空格）。
+V60.8.7.1	corpus_gap	13663	CL-RM-512538	official_doc	primary	D2	w2g8-b254	supplemented	FreeBSD 15.2 login(1) 手册页 NAME 行。
+V60.8.7.1	corpus_gap	13663	CL-RM-512539	official_doc	primary	D2	w2g8-b254	supplemented	FreeBSD 15.2 login(1) 手册页 DESCRIPTION 首句。
+V60.8.7.1	corpus_gap	13663	CL-RM-512540	official_doc	primary	D2	w2g8-b254	supplemented	FreeBSD 15.2 login(1) 手册页 DESCRIPTION 环境段（ascii 本，保留换行）。
+V60.8.7.1	corpus_gap	13712	CL-RM-512541	official_doc	primary	D2	w2g8-b254	supplemented	OpenBSD-current login(1) 手册页 DESCRIPTION（HTML，标签剥离、空白归一）。
+V60.9.1.3	corpus_gap	13715	CL-RM-512542	official_doc	primary	D2	w2g8-b257	supplemented	RFC 4251 第 4.1 节（Host Keys）第二、三段，原文双空格与换行保留。
+V60.9.1.3	corpus_gap	13715	CL-RM-512543	official_doc	primary	D2	w2g8-b257	supplemented	RFC 4251 第 4.1 节（Host Keys）关于 best effort 检查与首次连接策略段。
+V60.9.1.3	corpus_gap	12220	CL-RM-512544	official_doc	primary	D2	w2g8-b257	supplemented	OpenBSD-current ssh(1) 手册页 AUTHENTICATION 节主机密钥数据库段（webref 抽取文本，保留换行缩进）。
+V60.9.1.3	corpus_gap	12220	CL-RM-512545	official_doc	primary	D2	w2g8-b257	supplemented	OpenBSD-current ssh(1) 手册页 AUTHENTICATION 节 StrictHostKeyChecking 段。
+V60.9.1.4	corpus_gap	13716	CL-RM-512546	official_doc	primary	D2	w2g8-b257	supplemented	RFC 4254 第 1 节（Introduction）第二段，原文换行保留。
+V60.9.1.4	corpus_gap	13716	CL-RM-512547	official_doc	primary	D2	w2g8-b257	supplemented	RFC 4254 第 7.2 节（TCP/IP Forwarding Channels）末段。
+V60.9.1.4	corpus_gap	12220	CL-RM-512548	official_doc	primary	D2	w2g8-b257	supplemented	OpenBSD-current ssh(1) 手册页 TCP FORWARDING 节首段。
+V60.9.1.4	corpus_gap	13102	CL-RM-512549	official_doc	primary	D2	w2g8-b257	supplemented	OpenBSD sshd_config(5) 手册页 AllowTcpForwarding 关键词段（fulltext 抽取文本，保留原换行）。
+V60.9.1.5	corpus_gap	13104	CL-RM-512550	official_doc	primary	D2	w2g8-b257	supplemented	RFC 4253 第 7.1 节（Algorithm Negotiation）SSH_MSG_KEXINIT 报文结构末四行（fulltext 抽取文本）。
+V60.9.1.5	corpus_gap	13715	CL-RM-512551	official_doc	primary	D2	w2g8-b257	supplemented	RFC 4251 第 4.4 节（Security Properties）第三项。
+V60.9.1.5	corpus_gap	13715	CL-RM-512552	official_doc	primary	D2	w2g8-b257	supplemented	RFC 4251 第 6 节（Algorithm and Method Naming）第二项。
+V60.9.1.5	corpus_gap	13717	CL-RM-512553	official_doc	primary	D2	w2g8-b257	supplemented	RFC 8308 第 1 节（Overview and Rationale）首段。
+V60.9.2.5	corpus_gap	13720	CL-RM-512554	official_doc	primary	D2	w2g8-b257	supplemented	OpenBSD cvsweb 的 src/usr.bin/ssh/sshd.c 修订日志页 revision 1.1 条目（1999-09-26，deraadt）；日志原文换行与双空格保留。
+V60.9.2.5	corpus_gap	13720	CL-RM-512555	official_doc	primary	D2	w2g8-b257	supplemented	同页 revision 1.40 条目（1999-10-18，markus），带 2.6_BASE 标记。
+V60.9.2.5	corpus_gap	13720	CL-RM-512556	official_doc	primary	D2	w2g8-b257	supplemented	同页 revision 1.231 条目（2002-03-18，provos），权限分离整合提交。
+V60.9.2.5	corpus_gap	13103	CL-RM-512557	official_doc	primary	D2	w2g8-b257	supplemented	OpenSSH Release Notes 页 OpenSSH 3.2.2（2002-05-16）Security Changes 节 privilege separation 条。
+V60.9.3.5	corpus_gap	13719	CL-RM-512558	official_doc	primary	D2	w2g8-b257	supplemented	FreeBSD 15.2 ssh_config(5) 手册页 ascii 本 DESCRIPTION 首段（format=ascii，保留制表符与换行）。
+V60.9.3.5	corpus_gap	13719	CL-RM-512559	official_doc	primary	D2	w2g8-b257	supplemented	同页 DESCRIPTION 第 3 段（首个得到值规则）。
+V60.9.3.5	corpus_gap	12220	CL-RM-512560	official_doc	primary	D2	w2g8-b257	supplemented	OpenBSD-current ssh(1) 手册页 -F 选项段（webref 抽取文本）。
+V60.9.3.5	corpus_gap	13718	CL-RM-512561	official_doc	primary	D2	w2g8-b257	supplemented	OpenBSD-current sshd(8) 手册页 -o 选项段（页面文本抽取）。
