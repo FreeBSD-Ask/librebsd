@@ -398,3 +398,28 @@ V18.6.8.1	corpus_gap	4267	CL-RM-510886	mailing_list	primary	B	supp-V18-w2g4-b143
 V18.6.8.1	corpus_gap	3346	CL-RM-510887	mailing_list	primary	B	supp-V18-w2g4-b143	supplemented	V18.6.8.1：Miguel Ojeda 发出最后提醒，称五个空缺席位的候选名单当时为七人，提名当日截止、投票随后开始（ksummit 3346）
 V18.6.8.1	corpus_gap	4919	CL-RM-510888	mailing_list	primary	B	supp-V18-w2g4-b143	supplemented	V18.6.8.1：Miguel Ojeda 宣布投票开始，称最终共有九项提名并列出九名候选人，投票开放至 12 月 20 日（ksummit 4919）
 V18.6.8.1	corpus_gap	2957	CL-RM-510889	mailing_list	primary	B	supp-V18-w2g4-b143	supplemented	V18.6.8.1：Miguel Ojeda 公布结果：登记选民 1054 人、265 人投票，前五名 Greg Kroah-Hartman（ksummit 2957）
+V18.6.8.3	corpus_gap	5210	CL-RM-511206	mailing_list	primary	B	supp-V18-w2g4-b144	supplemented	V18.6.8.3：Jiri Kosina 提议把 tip.git 文档中 SOB 链与 Co-developed-by 的说明推广为全部内（ksummit 5210）
+V18.6.8.3	corpus_gap	8539	CL-RM-511207	mailing_list	primary	B	supp-V18-w2g4-b144	supplemented	V18.6.8.3：Dan Carpenter 提议在 --- 截断线之下写一行 Patch generated with AI 即可，并举（ksummit 8539）
+V18.6.8.3	corpus_gap	1456	CL-RM-511208	mailing_list	primary	B	supp-V18-w2g4-b144	supplemented	V18.6.8.3：Mark Brown 赞同要求使用者说明所用 AI 工具的建议，认为便于发现好工具并追踪某类错误规律（ksummit 1456）
+V18.6.8.3	corpus_gap	7700	CL-RM-511209	mailing_list	primary	B	supp-V18-w2g4-b144	supplemented	V18.6.8.3：Krzysztof Kozlowski 主张 AI 辅助与既有工具存在差异、值得标注，并支持强制标注 AI-assist（ksummit 7700）
+V18.6.8.3	corpus_gap	9480	CL-RM-511210	mailing_list	primary	B	supp-V18-w2g4-b144	supplemented	V18.6.8.3：Paul E. McKenney 表示不清楚 Generated-by 标签是否好主意，对两个方向的风险均无有据看法（ksummit 9480）
+V18.6.8.4	corpus_gap	5498	CL-RM-511211	mailing_list	primary	B	supp-V18-w2g4-b144	supplemented	V18.6.8.4：Vlastimil Babka 将 v2 文档补丁抄送 ksummit 与 workflows，称相关讨论此前在 ksu（ksummit 5498）
+V18.6.8.4	corpus_gap	300	CL-RM-511212	mailing_list	primary	B	supp-V18-w2g4-b144	supplemented	V18.6.8.4：Dave Hansen 提交生成内容指引 v3 补丁，以 show your work 概括文档主旨并要求贡献便于审查（ksummit 300）
+V18.6.8.4	corpus_gap	7543	CL-RM-511213	mailing_list	primary	B	supp-V18-w2g4-b144	supplemented	V18.6.8.4：Sasha Levin 在维护者峰会前汇总 AI 相关讨论的共识、分歧与待议问题（ksummit 7543）
+V18.6.8.4	corpus_gap	1081	CL-RM-511214	mailing_list	primary	B	supp-V18-w2g4-b144	supplemented	V18.6.8.4：Greg Kroah-Hartman 追问 v3 文档补丁为何未进 linux-next 及其应走的树（ksummit 1081）
+V18.6.8.4	corpus_gap	8088	CL-RM-511215	mailing_list	primary	B	supp-V18-w2g4-b144	supplemented	V18.6.8.4：Dave Hansen 确认补丁未被搁置，待能专注处理邮件后再发下一版（ksummit 8088）
+V18.6.8.5	corpus_gap	4882	CL-RM-511216	mailing_list	primary	B	supp-V18-w2g4-b144	supplemented	V18.6.8.5：Miguel Ojeda 答 Bart Van Assche：C 绑定按需自动生成，维护者若愿意只需维护基于绑定的 Ru（ksummit 4882）
+V18.6.8.5	corpus_gap	6936	CL-RM-511217	mailing_list	primary	B	supp-V18-w2g4-b144	supplemented	V18.6.8.5：Miguel Ojeda 称这类 GPIO 函数及掩码、移位、单位换算可自动生成，并可由脚本从硬件描述生成 C 代码或在（ksummit 6936）
+V18.6.8.5	corpus_gap	4867	CL-RM-511218	mailing_list	primary	B	supp-V18-w2g4-b144	supplemented	V18.6.8.5：Miguel Ojeda 说明 bindgen 不能转换 C 宏，故用辅助函数，且跨语言 LTO 尚未支持、LLVM 无（ksummit 4867）
+V18.6.8.5	corpus_gap	8564	CL-RM-511219	mailing_list	primary	B	supp-V18-w2g4-b144	supplemented	V18.6.8.5：Miguel Ojeda 称处理 unsafe 代码（如调用 C）的 Rust 抽象须如 C 代码般仔细审查与分析，并提（ksummit 8564）
+V18.6.8.5	corpus_gap	5519	CL-RM-511220	mailing_list	primary	B	supp-V18-w2g4-b144	supplemented	V18.6.8.5：Alexandre Belloni 推论：若子系统维护者不懂 Rust，该子系统就不应合入 Rust 代码（ksummit 5519）
+V18.6.8.6	corpus_gap	5076	CL-RM-511221	mailing_list	primary	B	supp-V18-w2g4-b144	supplemented	V18.6.8.6：Miguel Ojeda 发出 2025 年 LF TAB 选举投票提醒，称投票在 12 月 20 日 AoE 后结束，（ksummit 5076）
+V18.6.8.6	corpus_gap	3680	CL-RM-511222	mailing_list	primary	B	supp-V18-w2g4-b144	supplemented	V18.6.8.6：Mauro Carvalho Chehab 在项目延续性讨论中称，若上一年未举行内核峰会，TAB 可能不足正常十名成员，（ksummit 3680）
+V18.6.8.6	corpus_gap	4579	CL-RM-511223	mailing_list	primary	B	supp-V18-w2g4-b144	supplemented	V18.6.8.6：Miguel Ojeda 回复称，TAB 选举通常在 KS/LPC 期间或前后举行，但并非硬性要求，若 KS 未举行或改（ksummit 4579）
+V18.6.8.6	corpus_gap	1861	CL-RM-511224	mailing_list	primary	B	supp-V18-w2g4-b144	supplemented	V18.6.8.6：Miguel Ojeda 称据其对 TAB 讨论的理解，指南意在记录非平凡工具使用（含 LLM 使用）须披露的现行做法（ksummit 1861）
+V18.6.8.6	corpus_gap	1859	CL-RM-511225	mailing_list	primary	B	supp-V18-w2g4-b144	supplemented	V18.6.8.6：Steven Rostedt 追述讨论起点：他发现自己维护的代码中有一份 AI 生成补丁未经披露即被接受，遂要求完全透明（ksummit 1859）
+V18.6.9.1	corpus_gap	9362858	CL-RM-511226	mailing_list	primary	B	supp-V18-w2g4-b144	supplemented	V18.6.9.1：Tim Bird 重启 TAB 会议纪要公开流程，预期每次会议后约一个月发布以便成员更正与批准，并附 2018 年 12（tech-board-discuss 9362858）
+V18.6.9.1	corpus_gap	9363325	CL-RM-511227	mailing_list	primary	B	supp-V18-w2g4-b144	supplemented	V18.6.9.1：Tim Bird 发出 2019 年 1 月 3 日 TAB 会议纪要，称 12 月纪要获批、发布流程获批，并决定轮值记（tech-board-discuss 9363325）
+V18.6.9.1	corpus_gap	9362615	CL-RM-511228	mailing_list	primary	B	supp-V18-w2g4-b144	supplemented	V18.6.9.1：Tim Bird 于 2019 年 8 月 6 日发出 2019 年 3 月 7 日 TAB 会议纪要，记明对前两次会议（tech-board-discuss 9362615）
+V18.6.9.1	corpus_gap	9363029	CL-RM-511229	mailing_list	primary	B	supp-V18-w2g4-b144	supplemented	V18.6.9.1：Tim Bird 发出 2019 年 8 月 1 日 TAB 会议纪要，帖题误写 9 月 5 日会议，正文记明 6 月纪（tech-board-discuss 9363029）
+V18.6.9.1	corpus_gap	9363256	CL-RM-511230	mailing_list	primary	B	supp-V18-w2g4-b144	supplemented	V18.6.9.1：Sasha Levin 宣布 TAB 除在邮件列表发布月度会议纪要外，另在 git.kernel.org 的 tab 仓（tech-board-discuss 9363256）
