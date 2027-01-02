@@ -423,3 +423,28 @@ V18.6.9.1	corpus_gap	9363325	CL-RM-511227	mailing_list	primary	B	supp-V18-w2g4-b
 V18.6.9.1	corpus_gap	9362615	CL-RM-511228	mailing_list	primary	B	supp-V18-w2g4-b144	supplemented	V18.6.9.1：Tim Bird 于 2019 年 8 月 6 日发出 2019 年 3 月 7 日 TAB 会议纪要，记明对前两次会议（tech-board-discuss 9362615）
 V18.6.9.1	corpus_gap	9363029	CL-RM-511229	mailing_list	primary	B	supp-V18-w2g4-b144	supplemented	V18.6.9.1：Tim Bird 发出 2019 年 8 月 1 日 TAB 会议纪要，帖题误写 9 月 5 日会议，正文记明 6 月纪（tech-board-discuss 9363029）
 V18.6.9.1	corpus_gap	9363256	CL-RM-511230	mailing_list	primary	B	supp-V18-w2g4-b144	supplemented	V18.6.9.1：Sasha Levin 宣布 TAB 除在邮件列表发布月度会议纪要外，另在 git.kernel.org 的 tab 仓（tech-board-discuss 9363256）
+V18.6.9.2	corpus_gap	9362851	CL-RM-511418	mailing_list	primary	B	supp-V18-w2g4-b145	supplemented	V18.6.9.2：Dan Williams 重发 Inclusive Terminology 补丁第三版，帖头列五条 Acked-by、一（tech-board-discuss 9362851）
+V18.6.9.2	corpus_gap	9362654	CL-RM-511419	mailing_list	primary	B	supp-V18-w2g4-b145	supplemented	V18.6.9.2：Daniel Vetter 回复第三版帖，称此前回复发在旧版、在此重贴以免遗失，并附 Acked-by（tech-board-discuss 9362654）
+V18.6.9.2	corpus_gap	9362925	CL-RM-511420	mailing_list	primary	B	supp-V18-w2g4-b145	supplemented	V18.6.9.2：Takashi Iwai 就第三版提出 whitelisted、blacklisted 等被动用法的替换问题，同时给出 （tech-board-discuss 9362925）
+V18.6.9.2	corpus_gap	9362766	CL-RM-511421	mailing_list	primary	B	supp-V18-w2g4-b145	supplemented	V18.6.9.2：James Bottomley 称这些替换是对今后写法的建议而非全量改造的要求，因内核中相关词逾十万处，全改会造成大规模（tech-board-discuss 9362766）
+V18.6.9.2	corpus_gap	9363280	CL-RM-511422	mailing_list	primary	B	supp-V18-w2g4-b145	supplemented	V18.6.9.2：Pavel Machek 回复第三版帖，对 blacklist 的替换建议给出 NAK，称应先理解该词在内核中的用法再提（tech-board-discuss 9363280）
+V18.6.9.3	corpus_gap	9363204	CL-RM-511423	mailing_list	primary	B	supp-V18-w2g4-b145	supplemented	V18.6.9.3：Kees Cook 主张以 Linux 内部文档回答对术语替换的常见质疑，称其他项目已有同类辩论，不必在列表上重复，将文（tech-board-discuss 9363204）
+V18.6.9.3	corpus_gap	9362861	CL-RM-511424	mailing_list	primary	B	supp-V18-w2g4-b145	supplemented	V18.6.9.3：Stephen Hemminger 称网络代码中的 master/slave 多出自 IEEE 802 标准，现行标准已（tech-board-discuss 9362861）
+V18.6.9.3	corpus_gap	9363138	CL-RM-511425	mailing_list	primary	B	supp-V18-w2g4-b145	supplemented	V18.6.9.3：Pavel Begunkov 称与规范、代码保持一致可使工作更容易，是支持改动的有力理由，并称自己在意的是论据逻辑是否成（tech-board-discuss 9363138）
+V18.6.9.3	corpus_gap	9362697	CL-RM-511426	mailing_list	primary	B	supp-V18-w2g4-b145	supplemented	V18.6.9.3：Mauro Carvalho Chehab 称媒体子系统多数用语源自 I2C master/slave 与 DiSEqC（tech-board-discuss 9362697）
+V18.6.9.3	corpus_gap	9363093	CL-RM-511427	mailing_list	primary	B	supp-V18-w2g4-b145	supplemented	V18.6.9.3：Daniel Palmer 以日语技术文档的音译为例，担心替换使用已久、已被他语种吸收的术语反而排除无法解读英语同义词的（tech-board-discuss 9363093）
+V18.6.9.4	corpus_gap	351125	CL-RM-511428	mailing_list	primary	B	supp-V18-w2g4-b145	supplemented	V18.6.9.4：Laura Abbott 重发 2020 年 TAB 选举投票程序公告并附去年虚拟投票 FAQ，说明投票用康奈尔 CIV（ksummit-discuss 351125）
+V18.6.9.4	corpus_gap	351126	CL-RM-511429	mailing_list	primary	B	supp-V18-w2g4-b145	supplemented	V18.6.9.4：Johannes Berg 问选票凭证是否发放及何时发放，并称已申请选票但未收到回复（ksummit-discuss 351126）
+V18.6.9.4	corpus_gap	351127	CL-RM-511430	mailing_list	primary	B	supp-V18-w2g4-b145	supplemented	V18.6.9.4：Laura Abbott 答投票在 8 月 24 至 28 日那一周进行，选票发出时会另行邮件通知（ksummit-discuss 351127）
+V18.6.9.4	corpus_gap	351128	CL-RM-511431	mailing_list	primary	B	supp-V18-w2g4-b145	supplemented	V18.6.9.4：Johannes Berg 建议加发确认信，以免去重复提问并及早发现邮件未送达等技术故障（ksummit-discuss 351128）
+V18.6.9.4	corpus_gap	351136	CL-RM-511432	mailing_list	primary	B	supp-V18-w2g4-b145	supplemented	V18.6.9.4：Jonathan Corbet 末次催告称选票周一发出，发给 LPC 出席者及明确申请过的社区成员（ksummit-discuss 351136）
+V18.6.9.5	corpus_gap	9363014	CL-RM-511433	mailing_list	primary	B	supp-V18-w2g4-b145	supplemented	V18.6.9.5：2 月 7 日 TAB 纪要载电子投票议题因 Laura 缺席而延后，讨论转至邮件列表继续（tech-board-discuss 9363014）
+V18.6.9.5	corpus_gap	9362859	CL-RM-511434	mailing_list	primary	B	supp-V18-w2g4-b145	supplemented	V18.6.9.5：4 月 4 日 TAB 纪要载 Laura 研究投票系统未得新候选、Tim 研究改用简单计票法（tech-board-discuss 9362859）
+V18.6.9.5	corpus_gap	9362835	CL-RM-511435	mailing_list	primary	B	supp-V18-w2g4-b145	supplemented	V18.6.9.5：6 月 6 日 TAB 纪要载选举流程变更仍在讨论，Laura Abbott 准备公告，部分变更未必当年实施（tech-board-discuss 9362835）
+V18.6.9.5	corpus_gap	9363405	CL-RM-511436	mailing_list	primary	B	supp-V18-w2g4-b145	supplemented	V18.6.9.5：8 月 1 日 TAB 纪要载新在线投票系统、Plumbers 期间投票在线进行并提前截止（tech-board-discuss 9363405）
+V18.6.9.5	corpus_gap	9363433	CL-RM-511437	mailing_list	primary	B	supp-V18-w2g4-b145	supplemented	V18.6.9.5：2020 年 TAB 提名公告写明任何人皆可参选，并指向 TAB 纪要仓库（tech-board-discuss 9363433）
+V18.6.9.6	corpus_gap	9363014	CL-RM-511438	mailing_list	primary	B	supp-V18-w2g4-b145	supplemented	V18.6.9.6：Tim Bird 发布 2019 年 2 月 7 日 TAB 电话会议纪要，称 1 月纪要的批准将通过邮件列表进行（tech-board-discuss 9363014）
+V18.6.9.6	corpus_gap	9362859	CL-RM-511439	mailing_list	primary	B	supp-V18-w2g4-b145	supplemented	V18.6.9.6：Tim Bird 发布 2019 年 4 月 4 日 TAB 电话会议纪要，称 3 月纪要有一处需更正，随后在列表表决批（tech-board-discuss 9362859）
+V18.6.9.6	corpus_gap	9362835	CL-RM-511440	mailing_list	primary	B	supp-V18-w2g4-b145	supplemented	V18.6.9.6：Tim Bird 发布 2019 年 6 月 6 日 TAB 电话会议纪要，称 5 月纪要已获批准（tech-board-discuss 9362835）
+V18.6.9.6	corpus_gap	9363405	CL-RM-511441	mailing_list	primary	B	supp-V18-w2g4-b145	supplemented	V18.6.9.6：Tim Bird 更正 2019 年 9 月 5 日纪要帖标题，说明纪事实为 8 月 1 日电话会议纪要，并保留列表归档（tech-board-discuss 9363405）
+V18.6.9.6	corpus_gap	9363387	CL-RM-511442	mailing_list	primary	B	supp-V18-w2g4-b145	supplemented	V18.6.9.6：Frank Rowand 在 2020 年 TAB 选举自荐帖中承诺定期发布纪要与更新 TAB wiki（tech-board-discuss 9363387）
