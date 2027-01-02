@@ -594,3 +594,63 @@ V60.5.1.3	corpus_gap	13373	CL-RM-511182	official_doc	primary	D2	w2g8-b228	supple
 V60.5.1.3	corpus_gap	13373	CL-RM-511183	official_doc	primary	D2	w2g8-b228	supplemented	socket(2) 手册页：type 参数定语义
 V60.5.1.3	corpus_gap	13373	CL-RM-511184	official_doc	primary	D2	w2g8-b228	supplemented	socket(2) 手册页：protocol 参数选具体协议
 V60.5.1.3	corpus_gap	13373	CL-RM-511185	official_doc	primary	D2	w2g8-b228	supplemented	socket(2) 手册页：SOCK_STREAM 的协议族支持面
+V60.5.4.4	corpus_gap	13378	CL-RM-511186	talk_interview	primary	D2	w2g8-b231	supplemented	Muuss 故事页：ping 起于 1983 年 12 月 BRL 的排障
+V60.5.4.4	corpus_gap	13378	CL-RM-511187	talk_interview	primary	D2	w2g8-b231	supplemented	Muuss 故事页：声码器用法，ping 转入运维的例证
+V60.5.4.4	corpus_gap	13376	CL-RM-511188	official_doc	primary	D2	w2g8-b231	supplemented	ping(8)：故障隔离的逐段次序
+V60.5.4.4	corpus_gap	13376	CL-RM-511189	official_doc	primary	D2	w2g8-b231	supplemented	ping(8)：负载之限，不宜日常运行或自动脚本
+V60.5.4.5	corpus_gap	13376	CL-RM-511190	official_doc	primary	D2	w2g8-b231	supplemented	ping(8)：IPv4 用 ICMP 强制的 ECHO_REQUEST
+V60.5.4.5	corpus_gap	13375	CL-RM-511191	official_doc	primary	D2	w2g8-b231	supplemented	RFC 792：ICMP 为 IP 的一体部分，须由每个 IP 模块实现
+V60.5.4.5	corpus_gap	13375	CL-RM-511192	official_doc	primary	D2	w2g8-b231	supplemented	RFC 792：回显应答的构造规则
+V60.5.4.5	corpus_gap	13376	CL-RM-511193	official_doc	primary	D2	w2g8-b231	supplemented	ping(8)：IPv6 目标改用 ICMP6_ECHO_REQUEST
+V60.5.5.1	corpus_gap	13377	CL-RM-511194	official_doc	primary	D2	w2g8-b231	supplemented	traceroute(8)：UDP 探测、TTL 逐跳递增
+V60.5.5.1	corpus_gap	13377	CL-RM-511195	official_doc	primary	D2	w2g8-b231	supplemented	traceroute(8)：目的端口取不常见值
+V60.5.5.1	corpus_gap	13378	CL-RM-511196	talk_interview	primary	D2	w2g8-b231	supplemented	Muuss 故事页：TTL 调制与 UDP 之由
+V60.5.5.1	corpus_gap	13375	CL-RM-511197	official_doc	primary	D2	w2g8-b231	supplemented	RFC 792：TTL 逐机递减，应不小于所穿网关数
+V60.5.5.2	corpus_gap	13377	CL-RM-511198	official_doc	primary	D2	w2g8-b231	supplemented	traceroute(8)：追踪路径不易，借 TTL 引出 TIME_EXCEEDED
+V60.5.5.2	corpus_gap	13377	CL-RM-511199	official_doc	primary	D2	w2g8-b231	supplemented	traceroute(8)：每跳三探与输出行格式
+V60.5.5.2	corpus_gap	13377	CL-RM-511200	official_doc	primary	D2	w2g8-b231	supplemented	traceroute(8)：名称转换缺失，路径须猜
+V60.5.5.2	corpus_gap	13377	CL-RM-511201	official_doc	primary	D2	w2g8-b231	supplemented	traceroute(8)：人工排障之用，不宜日常或自动使用
+V60.5.5.3	corpus_gap	13377	CL-RM-511202	official_doc	primary	D2	w2g8-b231	supplemented	traceroute(8)：静默网关与 MIT C Gateway 代码
+V60.5.5.3	corpus_gap	13377	CL-RM-511203	official_doc	primary	D2	w2g8-b231	supplemented	traceroute(8)：4.[23]BSD 的 TTL 缺陷
+V60.5.5.3	corpus_gap	13377	CL-RM-511204	official_doc	primary	D2	w2g8-b231	supplemented	traceroute(8)：TTL=1 线索与“!”标注
+V60.5.5.3	corpus_gap	13379	CL-RM-511205	official_doc	primary	D2	w2g8-b231	supplemented	RFC 1812 §5.2.7.3：须发 Time Exceeded，可逐接口禁用
+V60.5.6.5	corpus_gap	12928	CL-RM-511253	official_doc	primary	D2	w2g8-b233	supplemented	FreeBSD 14.0 relnotes：telnetd(8) 已移除，port 可用，客户端不受影响
+V60.5.6.5	corpus_gap	13384	CL-RM-511254	official_doc	primary	D2	w2g8-b233	supplemented	ssh(1)：远程登录与执行命令，意在提供安全加密通信
+V60.5.6.5	corpus_gap	13385	CL-RM-511255	official_doc	primary	D2	w2g8-b233	supplemented	sftp(1)：与 ftp(1) 类似，操作经加密 ssh(1) 传输
+V60.5.6.5	corpus_gap	10982	CL-RM-511256	official_doc	primary	D2	w2g8-b233	supplemented	OpenSSH 项目史：1.2.2 随 OpenBSD 2.6 于 1999-12-01 发布
+V60.5.7.1	corpus_gap	10557	CL-RM-511257	official_doc	primary	D2	w2g8-b233	supplemented	netstat(1) NAME 行：netstat -- show network status and statistics
+V60.5.7.1	corpus_gap	10557	CL-RM-511258	official_doc	primary	D2	w2g8-b233	supplemented	netstat(1) DESCRIPTION：显示网络相关数据结构的内容
+V60.5.7.1	corpus_gap	10557	CL-RM-511259	official_doc	primary	D2	w2g8-b233	supplemented	netstat(1)：列出每个协议的活动套接字（协议控制块）
+V60.5.7.1	corpus_gap	13386	CL-RM-511260	official_doc	primary	D2	w2g8-b233	supplemented	4.4BSD netstat.1：第一形式列活动套接字，第二形式显示其他数据结构
+V60.5.7.2	corpus_gap	10557	CL-RM-511261	official_doc	primary	D2	w2g8-b233	supplemented	netstat(1)：地址格式 host.port／network.port，-n 数字打印
+V60.5.7.2	corpus_gap	10557	CL-RM-511262	official_doc	primary	D2	w2g8-b233	supplemented	netstat(1) --libxo：经 libxo(3) 提供机器可读格式
+V60.5.7.2	corpus_gap	13389	CL-RM-511263	official_doc	primary	D2	w2g8-b233	supplemented	inet(3)：inet_ntoa() 返回点分记号（.'）ASCII 字符串
+V60.5.7.2	corpus_gap	13386	CL-RM-511264	official_doc	primary	D2	w2g8-b233	supplemented	4.4BSD netstat.1：地址格式 host.port／network.port
+V60.5.7.3	corpus_gap	10557	CL-RM-511265	official_doc	primary	D2	w2g8-b233	supplemented	netstat(1)：默认显示地址、队列、协议与状态
+V60.5.7.3	corpus_gap	10557	CL-RM-511266	official_doc	primary	D2	w2g8-b233	supplemented	netstat(1) -L：监听队列三数（未接受、未完成、上限）
+V60.5.7.3	corpus_gap	13388	CL-RM-511267	official_doc	primary	D2	w2g8-b233	supplemented	tcp_fsm.h：TCP 状态名表十一态
+V60.5.7.3	corpus_gap	13391	CL-RM-511268	official_doc	primary	D2	w2g8-b233	supplemented	sockstat(1) -s：显示协议状态（SCTP／TCP）
+V60.5.7.4	corpus_gap	10557	CL-RM-511269	official_doc	primary	D2	w2g8-b233	supplemented	netstat(1) -M／-N：从 core／system 取名表，默认 /dev/kmem 与启动内核映像
+V60.5.7.4	corpus_gap	13387	CL-RM-511270	official_doc	primary	D2	w2g8-b233	supplemented	4.4BSD netstat main.c：kvm_open／kvm_nlist 取名表，失败报 no namelist
+V60.5.7.4	corpus_gap	2718	CL-RM-511271	official_doc	primary	D2	w2g8-b233	supplemented	4.4BSD Networking Implementation Notes：struct socket 字段（注：库内 ref2718 登记题名作 The 4.2BSD TCP/IP Primer，其 fulltext 实为 4.4BSD Networking Implementation Notes）
+V60.5.7.4	corpus_gap	13390	CL-RM-511272	official_doc	primary	D2	w2g8-b233	supplemented	FreeBSD netstat main.c：live 走 sysctlbyname()，否则 kreadfn()；pr_usesysctl 注 sysctl 非 kvm
+V60.6.1.1	corpus_gap	13394	CL-RM-511273	official_doc	primary	D2	w2g8-b235	supplemented	"RFC 733 §III.D 地址语法：address = host-phrase（Machine mailbox）；host-phrase = phrase host-indicator；host-indicator = 1*((""at"" / ""@"") node)。"
+V60.6.1.1	corpus_gap	13394	CL-RM-511274	official_doc	primary	D2	w2g8-b235	supplemented	RFC 733 §IV.A.1.a 地址语义：phrase 部分为 host's name for the mailbox，由接收 FTP Server 决定，TENEX 不认带空格名字。
+V60.6.1.1	corpus_gap	13397	CL-RM-511275	official_doc	primary	D2	w2g8-b235	supplemented	intro.me 导言：简单网络中以 host-resource pair 标识资源，邮件以 host-username pair 指称用户；主机名集中管理、用户名本地分配。
+V60.6.1.1	corpus_gap	13395	CL-RM-511276	official_doc	primary	D2	w2g8-b235	supplemented	4.2BSD mailaddr(7) Compatibility 段：host:user 转为 user@host；同页另记 host!user 转为 user@host.UUCP。
+V60.6.1.2	corpus_gap	13392	CL-RM-511277	official_doc	primary	D2	w2g8-b235	supplemented	RFC 821 §3.6 RELAYING：forward-path 可为源路由 @ONE,@TWO:JOE@THREE；mailbox 为绝对地址，route 为如何到达之信息。
+V60.6.1.2	corpus_gap	13393	CL-RM-511278	official_doc	primary	D2	w2g8-b235	supplemented	RFC 822 §6.2.7 EXPLICIT PATH SPECIFICATION 注：source routing is discouraged，路径选择留给 mail transport service。
+V60.6.1.2	corpus_gap	13395	CL-RM-511279	official_doc	primary	D2	w2g8-b235	supplemented	4.2BSD mailaddr(7)：当前实现不能自动经 UUCP 网路由，须显式告知经哪些主机。
+V60.6.1.2	corpus_gap	13397	CL-RM-511280	official_doc	primary	D2	w2g8-b235	supplemented	intro.me EVALUATIONS 段：nonuniform address space 使所有地址带路径，回信极难。
+V60.6.1.3	corpus_gap	13393	CL-RM-511281	official_doc	primary	D2	w2g8-b235	supplemented	RFC 822 §6.2 SEMANTICS：mailbox 为 conceptual entity，does not necessarily pertain to file storage。
+V60.6.1.3	corpus_gap	13397	CL-RM-511282	official_doc	primary	D2	w2g8-b235	supplemented	intro.me EVALUATIONS 段：location and format of local mail is built in；location and format of mailboxes varies widely from system to system。
+V60.6.1.3	corpus_gap	13396	CL-RM-511283	official_doc	primary	D2	w2g8-b235	supplemented	4.2BSD sendmail(8) FILES 节：除 /usr/lib/sendmail.cf 外路径名皆由 sendmail.cf 指定，故只是近似；同节列 /usr/spool/mqueue/*。
+V60.6.1.3	corpus_gap	13398	CL-RM-511284	official_doc	primary	D2	w2g8-b235	supplemented	FreeBSD mail.local(8) DESCRIPTION：读标准输入至 EOF，追加到各用户邮件文件；FILES 列 /var/mail/user。
+V60.6.1.4	corpus_gap	13396	CL-RM-511285	official_doc	primary	D2	w2g8-b235	supplemented	4.2BSD sendmail(8) DESCRIPTION：sendmail 非 user interface routine，只投递 pre-formatted messages。
+V60.6.1.4	corpus_gap	13397	CL-RM-511286	official_doc	primary	D2	w2g8-b235	supplemented	intro.me §2.1 System Organization：sendmail 不接触用户、不亲自投递，由 UIP 生成消息、mailer 投递；insertion of new mailers at minimum cost。
+V60.6.1.4	corpus_gap	13397	CL-RM-511287	official_doc	primary	D2	w2g8-b235	supplemented	intro.me EVALUATIONS 段：decision to avoid doing any type of delivery where possible；location/format/locking 由 other programs 决定。
+V60.6.1.4	corpus_gap	13393	CL-RM-511288	official_doc	primary	D2	w2g8-b235	supplemented	RFC 822 §1.1 注：NOT intended to dictate internal formats、message system features、user interface programs characteristics。
+V60.6.1.5	corpus_gap	13393	CL-RM-511289	official_doc	primary	D2	w2g8-b235	supplemented	RFC 822 §1.1：messages 有 envelope 与 contents；标准只管 contents 的格式与部分语义，envelope 未规定。
+V60.6.1.5	corpus_gap	13393	CL-RM-511290	official_doc	primary	D2	w2g8-b235	supplemented	RFC 822 §1.1：some message systems 存储格式不同；specification 为 passed BETWEEN hosts 的内容格式定义。
+V60.6.1.5	corpus_gap	13397	CL-RM-511291	official_doc	primary	D2	w2g8-b235	supplemented	intro.me 设计目标（2）Reliability：anomalous message formats、improperly formated addresses、blanks in names、field semantics 解释不同；obscure features 难以支持却必须支持。
+V60.6.1.5	corpus_gap	13395	CL-RM-511292	official_doc	primary	D2	w2g8-b235	supplemented	4.2BSD mailaddr(7) Differences with ARPA Protocols：ARPA 顶层域只有 .ARPA、主机说明一级；eric@monet.Berkeley.ARPA 不合 ARPA 规程，输出 ARPANET 时转为 eric%monet@Berkeley.ARPA。
