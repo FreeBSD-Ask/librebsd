@@ -56,7 +56,7 @@ fn frontmatter(text: &str) -> HashMap<String, String> {
     if !text.starts_with("---") {
         return out;
     }
-    let Some(end) = text[3..].find("\n---").map(|i| i + 3) else {
+    let Some(end) = text[3..].find("\n---").map(|i| i.saturating_add(3)) else {
         return out;
     };
     let block = &text[3..end];
@@ -75,10 +75,10 @@ fn frontmatter(text: &str) -> HashMap<String, String> {
         let mut value = v.trim().to_string();
         let chars: Vec<char> = value.chars().collect();
         if chars.len() >= 2
-            && chars[0] == chars[chars.len() - 1]
+            && chars[0] == chars[chars.len().saturating_sub(1)]
             && (chars[0] == '"' || chars[0] == '\'')
         {
-            value = chars[1..chars.len() - 1].iter().collect();
+            value = chars[1..chars.len().saturating_sub(1)].iter().collect();
         }
         if !key.is_empty() {
             out.insert(key, value);
@@ -459,26 +459,26 @@ fn selftest() -> Result<u8> {
     let mut total = 0usize;
 
     // 正向
-    total += 1;
+    total = total.saturating_add(1);
     let tmp = base.join("positive");
     fs::create_dir_all(&tmp)?;
     positive(&tmp)?;
     if validate(&tmp).is_empty() {
-        passed += 1;
+        passed = passed.saturating_add(1);
         println!("[PASS] 正向夹具零问题");
     } else {
         println!("[FAIL] 正向夹具仍有问题");
     }
 
     let mut case = |name: &str, mutate: &dyn Fn(&Path) -> Result<()>, expect: &str| -> Result<()> {
-        total += 1;
+        total = total.saturating_add(1);
         let tmp = base.join(format!("case{total}"));
         fs::create_dir_all(&tmp)?;
         positive(&tmp)?;
         mutate(&tmp)?;
         let cs = codes(&tmp);
         if cs.contains(&expect) {
-            passed += 1;
+            passed = passed.saturating_add(1);
             println!("[PASS] {name} 命中 {expect}");
         } else {
             println!("[FAIL] {name} 期望 {expect}，实得 {}", py_sorted_codes(&cs));
@@ -601,12 +601,12 @@ pub fn run(root: &Path, argv: &[String]) -> Result<ExitCode> {
             "--selftest" => selftest_flag = true,
             "--check" => {}
             "--root" => {
-                i += 1;
+                i = i.saturating_add(1);
                 scan_root = Some(argv.get(i).context("--root 缺参数值")?.clone());
             }
             other => bail!("未知参数：{other}"),
         }
-        i += 1;
+        i = i.saturating_add(1);
     }
     if selftest_flag {
         return Ok(ExitCode::from(selftest()?));

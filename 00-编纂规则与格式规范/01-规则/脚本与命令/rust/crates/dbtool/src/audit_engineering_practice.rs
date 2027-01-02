@@ -190,7 +190,7 @@ fn parse_debt(text: &str) -> (Vec<String>, Vec<Vec<String>>, Option<String>) {
     };
     let header = strip_cells(lines[hi]);
     let mut rows: Vec<Vec<String>> = Vec::new();
-    for line in lines.iter().skip(hi + 1) {
+    for line in lines.iter().skip(hi.saturating_add(1)) {
         if !line.trim().starts_with('|') {
             break;
         }
@@ -278,7 +278,7 @@ fn h2_section(text: &str, needle: &str) -> String {
         None => return String::new(),
     };
     let mut end = lines.len();
-    for (j, line) in lines.iter().enumerate().skip(start + 1) {
+    for (j, line) in lines.iter().enumerate().skip(start.saturating_add(1)) {
         if is_h2_line(line) {
             end = j;
             break;
@@ -493,12 +493,12 @@ fn flow_index00_check(flow_dir: &Path) -> (bool, String) {
     let mut hcount: BTreeMap<String, usize> = BTreeMap::new();
     for hs in h2map.values() {
         for h in hs {
-            *hcount.entry(h.clone()).or_insert(0) += 1;
+            *hcount.entry(h.clone()).or_insert(0) = (*hcount.entry(h.clone()).or_insert(0)).saturating_add(1);
         }
     }
     let mut bcount: BTreeMap<String, usize> = BTreeMap::new();
     for b in &bullets {
-        *bcount.entry(b.clone()).or_insert(0) += 1;
+        *bcount.entry(b.clone()).or_insert(0) = (*bcount.entry(b.clone()).or_insert(0)).saturating_add(1);
     }
     let bextra = counter_sub(&bcount, &hcount);
     let bmiss = counter_sub(&hcount, &bcount);
@@ -686,7 +686,7 @@ fn run_checks(root: &Path) -> (Vec<Check>, Option<String>) {
             e3_bad.push("无技术债数据行".to_string());
         }
         for (i, cells) in debt_rows.iter().enumerate() {
-            let i = i + 1;
+            let i = i.saturating_add(1);
             if cells.len() != DEBT_COLUMNS.len() {
                 e3_bad.push(format!(
                     "第 {} 行列数 {}≠{}",
@@ -1174,14 +1174,14 @@ fn run_checks(root: &Path) -> (Vec<Check>, Option<String>) {
 fn has_intent_goal(text: &str) -> bool {
     let chars: Vec<char> = text.chars().collect();
     let mut i = 0;
-    while i + 1 < chars.len() {
-        if chars[i] == '目' && chars[i + 1] == '标' {
-            let preceded_by_fei = i >= 1 && chars[i - 1] == '非';
+    while i.saturating_add(1) < chars.len() {
+        if chars[i] == '目' && chars[i.saturating_add(1)] == '标' {
+            let preceded_by_fei = i >= 1 && chars[i.saturating_sub(1)] == '非';
             if !preceded_by_fei {
                 return true;
             }
         }
-        i += 1;
+        i = i.saturating_add(1);
     }
     false
 }
@@ -1210,7 +1210,7 @@ fn report(rows: &[Check], title: &str) -> usize {
         println!("  [{}] {:<4} {}", status, c.code, c.name);
         println!("           {}", c.detail);
         if !c.ok {
-            fails += 1;
+            fails = fails.saturating_add(1);
         }
     }
     println!("{}", "-".repeat(72));
@@ -1628,7 +1628,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
             "--selftest" => selftest = true,
             "--list" => list = true,
             "--root" => {
-                i += 1;
+                i = i.saturating_add(1);
                 if i < args.len() {
                     root =
                         std::fs::canonicalize(&args[i]).unwrap_or_else(|_| PathBuf::from(&args[i]));
@@ -1636,7 +1636,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
             }
             _ => {}
         }
-        i += 1;
+        i = i.saturating_add(1);
     }
 
     if selftest {
@@ -1673,7 +1673,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
     if let Some(rd) = rule_date {
         if let Ok(d) = chrono::NaiveDate::parse_from_str(&rd, "%Y-%m-%d") {
             let today = chrono::Local::now().date_naive();
-            if (today - d).num_days() > 0 {
+            if (today.saturating_sub(d)).num_days() > 0 {
                 println!(
                     "  [WARN] E6 复审日期已过：{rd}（不判 FAIL，但应在下批前复审）"
                 );

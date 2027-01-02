@@ -103,7 +103,7 @@ fn read_tsv(path: &Path) -> Result<Vec<Row>> {
         }
         let f: Vec<&str> = line.split('\t').collect();
         if f.len() != 12 {
-            bail!("第 {} 行列数为 {}，应为 12：{line}", i + 1, f.len());
+            bail!("第 {} 行列数为 {}，应为 12：{line}", i.saturating_add(1), f.len());
         }
         rows.push(Row {
             target_uid: f[0].to_string(),
@@ -111,7 +111,7 @@ fn read_tsv(path: &Path) -> Result<Vec<Row>> {
             candidate_no: f[2]
                 .trim()
                 .parse()
-                .with_context(|| format!("第 {} 行 candidate_no 非整数：{}", i + 1, f[2]))?,
+                .with_context(|| format!("第 {} 行 candidate_no 非整数：{}", i.saturating_add(1), f[2]))?,
             title: f[3].to_string(),
             t: f[4].to_string(),
             c: f[5].to_string(),
@@ -122,7 +122,7 @@ fn read_tsv(path: &Path) -> Result<Vec<Row>> {
             selected: f[10]
                 .trim()
                 .parse()
-                .with_context(|| format!("第 {} 行 selected 非整数：{}", i + 1, f[10]))?,
+                .with_context(|| format!("第 {} 行 selected 非整数：{}", i.saturating_add(1), f[10]))?,
             reason: f[11].to_string(),
         });
     }
@@ -225,11 +225,11 @@ fn cmd_append(root: &Path, data: &Path, file: &str, batch: &str, write: bool) ->
     for r in &rows {
         let k = r.idem_key(batch);
         if existing.contains(&k) {
-            skipped += 1;
+            skipped = skipped.saturating_add(1);
             continue;
         }
         if !seen.insert(k) {
-            skipped += 1;
+            skipped = skipped.saturating_add(1);
             continue;
         }
         to_write.push(r.to_tsv(batch));
@@ -267,7 +267,7 @@ fn cmd_append(root: &Path, data: &Path, file: &str, batch: &str, write: bool) ->
 
     // 回读断言：本批行数应等于既有 + 新增
     let after = existing_keys(&target, batch)?.len();
-    let expect = existing.len() + to_write.len();
+    let expect = existing.len().saturating_add(to_write.len());
     if after != expect {
         bail!("回读行数不符：期望 {expect}，实得 {after}");
     }
@@ -315,7 +315,7 @@ fn cmd_selftest() -> Result<u8> {
                 println!("  PASS  {}", $name);
             } else {
                 println!("  FAIL  {}", $name);
-                fail += 1;
+                fail = fail.saturating_add(1);
             }
         };
     }
@@ -395,7 +395,7 @@ impl<'a> Lexer<'a> {
 
     fn skip_ws(&mut self) {
         while self.i < self.s.len() && (self.s[self.i] as char).is_whitespace() {
-            self.i += 1;
+            self.i = self.i.saturating_add(1);
         }
     }
 
@@ -407,7 +407,7 @@ impl<'a> Lexer<'a> {
     fn eat(&mut self, ch: u8) -> bool {
         self.skip_ws();
         if self.s.get(self.i) == Some(&ch) {
-            self.i += 1;
+            self.i = self.i.saturating_add(1);
             true
         } else {
             false
@@ -430,21 +430,21 @@ impl<'a> Lexer<'a> {
             let b = self.s[self.i];
             match b {
                 b'"' => {
-                    self.i += 1;
+                    self.i = self.i.saturating_add(1);
                     return Ok(out);
                 }
                 b'\\' => {
-                    self.i += 1;
+                    self.i = self.i.saturating_add(1);
                     let e = *self.s.get(self.i).context("字符串转义越界")?;
                     out.push(e as char);
-                    self.i += 1;
+                    self.i = self.i.saturating_add(1);
                 }
                 _ => {
                     // 逐字节收集后按 UTF-8 重组
                     let start = self.i;
                     while self.i < self.s.len() && self.s[self.i] != b'"' && self.s[self.i] != b'\\'
                     {
-                        self.i += 1;
+                        self.i = self.i.saturating_add(1);
                     }
                     out.push_str(
                         std::str::from_utf8(&self.s[start..self.i])
@@ -461,11 +461,11 @@ impl<'a> Lexer<'a> {
         self.skip_ws();
         let start = self.i;
         if self.s.get(self.i) == Some(&b'-') {
-            self.i += 1;
+            self.i = self.i.saturating_add(1);
         }
         let digits_from = self.i;
         while self.i < self.s.len() && self.s[self.i].is_ascii_digit() {
-            self.i += 1;
+            self.i = self.i.saturating_add(1);
         }
         if self.i == digits_from {
             bail!("位置 {start} 处期望整数");
@@ -481,7 +481,7 @@ impl<'a> Lexer<'a> {
             Some(b'[' | b'(') => {
                 let open = self.peek().unwrap();
                 let close = if open == b'[' { b']' } else { b')' };
-                self.i += 1;
+                self.i = self.i.saturating_add(1);
                 let mut items = Vec::new();
                 if self.eat(close) {
                     return Ok(Val::List(items));
@@ -533,9 +533,9 @@ fn vint(v: &Val) -> Result<i64> {
 ///   候选项 8 元组，`total` 由 `T+C+S+D+R` 现算（与旧脚本写入逻辑一致）。
 fn extract_rows_from_py(src: &str) -> Result<Vec<Row>> {
     let (var, at) = match src.find("ROWS =") {
-        Some(i) => ("ROWS", i + "ROWS =".len()),
+        Some(i) => ("ROWS", i.saturating_add("ROWS =".len())),
         None => match src.find("DATA =") {
-            Some(i) => ("DATA", i + "DATA =".len()),
+            Some(i) => ("DATA", i.saturating_add("DATA =".len())),
             None => bail!("未找到 `ROWS =` 或 `DATA =`；该脚本不属可退役形态"),
         },
     };
@@ -565,14 +565,14 @@ fn extract_rows_from_py(src: &str) -> Result<Vec<Row>> {
                     let s = vint(&f[3])?;
                     let d = vint(&f[4])?;
                     let r = vint(&f[5])?;
-                    ((t + cc + s + d + r).to_string(), vint(&f[6])?, vstr(&f[7])?)
+                    ((t.saturating_add(cc).saturating_add(s).saturating_add(d).saturating_add(r)).to_string(), vint(&f[6])?, vstr(&f[7])?)
                 }
-                n => bail!("{sub}#{} 候选项应为 8 或 9 项，实得 {n} 项", i + 1),
+                n => bail!("{sub}#{} 候选项应为 8 或 9 项，实得 {n} 项", i.saturating_add(1)),
             };
             rows.push(Row {
                 target_uid: uid.clone(),
                 subsection_id: sub.clone(),
-                candidate_no: (i + 1) as i64,
+                candidate_no: (i.saturating_add(1)) as i64,
                 title: vstr(&f[0])?,
                 t: vstr(&f[1])?,
                 c: vstr(&f[2])?,
@@ -591,7 +591,7 @@ fn extract_rows_from_py(src: &str) -> Result<Vec<Row>> {
 /// 从脚本源码取 BATCH 常量。
 fn extract_batch(src: &str) -> Option<String> {
     let i = src.find("BATCH = \"")?;
-    let rest = &src[i + 9..];
+    let rest = &src[i.saturating_add(9)..];
     let end = rest.find('"')?;
     Some(rest[..end].to_string())
 }
@@ -658,7 +658,7 @@ fn cmd_retire(
     for r in &rows {
         match tgt_map.get(&(r.subsection_id.clone(), r.candidate_no)) {
             None => {
-                missing += 1;
+                missing = missing.saturating_add(1);
                 diffs.push(format!(
                     "{}#{}：目标缺失该行",
                     r.subsection_id, r.candidate_no
@@ -685,7 +685,7 @@ fn cmd_retire(
             }
         }
     }
-    let extra = tgt_rows.len().saturating_sub(rows.len() + missing);
+    let extra = tgt_rows.len().saturating_sub(rows.len().saturating_add(missing));
     println!(
         "[info] 交叉校验：脚本 {} 行，目标同批 {} 行，差异 {} 项，目标多出 {} 行{}",
         rows.len(),
@@ -703,7 +703,7 @@ fn cmd_retire(
             eprintln!("[DIFF] {d}");
         }
         if diffs.len() > 20 {
-            eprintln!("[DIFF] …其余 {} 项省略", diffs.len() - 20);
+            eprintln!("[DIFF] …其余 {} 项省略", diffs.len().saturating_sub(20));
         }
         bail!(
             "脚本与目标有 {} 项差异。目标为权威版本，请以目标为准导出数据；\
@@ -869,21 +869,21 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
         match args[i].as_str() {
             "append" | "verify" | "selftest" | "retire" => sub = args[i].clone(),
             "--data" => {
-                i += 1;
+                i = i.saturating_add(1);
                 let v = args.get(i).context("--data 缺参数")?;
                 let p = PathBuf::from(v);
                 data = Some(if p.is_absolute() { p } else { root.join(p) });
             }
             "--file" => {
-                i += 1;
+                i = i.saturating_add(1);
                 file = Some(args.get(i).context("--file 缺参数")?.clone());
             }
             "--batch" => {
-                i += 1;
+                i = i.saturating_add(1);
                 batch = args.get(i).context("--batch 缺参数")?.clone();
             }
             "--py" => {
-                i += 1;
+                i = i.saturating_add(1);
                 let v = args.get(i).context("--py 缺参数")?;
                 let p = PathBuf::from(v);
                 py = Some(if p.is_absolute() { p } else { root.join(p) });
@@ -905,7 +905,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
             }
             other => bail!("未知参数：{other}"),
         }
-        i += 1;
+        i = i.saturating_add(1);
     }
 
     let code = match sub.as_str() {

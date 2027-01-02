@@ -61,7 +61,7 @@ fn cn2int(s: &str) -> Option<i32> {
         } else {
             single_cn(right)?
         };
-        return Some(a * 10 + b);
+        return Some(a.saturating_mul(10).saturating_add(b));
     }
     single_cn(s)
 }
@@ -119,7 +119,7 @@ fn check_static(lines: &[&str]) -> Vec<(usize, String)> {
             if sec_ch != ch {
                 let vol = cur_vol.map_or_else(|| "None".to_string(), |v| v.to_string());
                 bad.push((
-                    idx + 1,
+                    idx.saturating_add(1),
                     format!(
                         "卷 {vol}：章题「第 {ch} 章」之下出现 {}.{} 节",
                         &c[1], &c[2]
@@ -150,15 +150,15 @@ fn check_renamed(lines: &[&str], mappings: &[(i32, i32)]) -> Result<Vec<(usize, 
                         continue;
                     }
                     let char_start = ln[..m.start()].chars().count();
-                    let char_end = char_start + frag.chars().count();
+                    let char_end = char_start.saturating_add(frag.chars().count());
                     let lo = char_start.saturating_sub(25);
-                    let hi = (char_end + 25).min(chars.len());
+                    let hi = (char_end.saturating_add(25)).min(chars.len());
                     let st: String = chars[lo..hi].iter().collect();
                     if hist_re().is_match(&st) {
                         continue;
                     }
                     let head: String = chars[..90.min(chars.len())].iter().collect();
-                    bad.push((idx + 1, frag.to_string(), head));
+                    bad.push((idx.saturating_add(1), frag.to_string(), head));
                 }
             }
         }

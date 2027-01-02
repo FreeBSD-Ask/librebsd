@@ -237,11 +237,11 @@ fn apply(root: &Path, hosts: &[String], dry_run: bool) -> (i64, i64, i64) {
             }
             let fb = if let Some(f) = fetch.get(key.as_str()) { f } else {
                 eprintln!("  ! 无 fetch 档案: {key}");
-                n_err += 1;
+                n_err = n_err.saturating_add(1);
                 continue;
             };
             let fbo = if let Some(o) = as_obj(fb) { o } else {
-                n_err += 1;
+                n_err = n_err.saturating_add(1);
                 continue;
             };
             let ln = if let Some(l) = r_int(fbo, "line") { l } else {
@@ -250,7 +250,7 @@ fn apply(root: &Path, hosts: &[String], dry_run: bool) -> (i64, i64, i64) {
                     key,
                     lines.len()
                 );
-                n_err += 1;
+                n_err = n_err.saturating_add(1);
                 continue;
             };
             if ln < 1 || ln as usize > lines.len() {
@@ -260,14 +260,14 @@ fn apply(root: &Path, hosts: &[String], dry_run: bool) -> (i64, i64, i64) {
                     ln,
                     lines.len()
                 );
-                n_err += 1;
+                n_err = n_err.saturating_add(1);
                 continue;
             }
-            let li = (ln as usize) - 1;
+            let li = (ln as usize).saturating_sub(1);
             let anchor = r_str(fbo, "anchor_line").unwrap_or_default();
             if lines[li] != anchor {
                 eprintln!("  ! 锚点行不匹配: {key} line {ln}");
-                n_err += 1;
+                n_err = n_err.saturating_add(1);
                 continue;
             }
             let block_type = r_str(fbo, "block_type").unwrap_or_default();
@@ -275,38 +275,38 @@ fn apply(root: &Path, hosts: &[String], dry_run: bool) -> (i64, i64, i64) {
             if inline {
                 let orig = lines[li].clone();
                 let mut idx = orig.find("<!--").map_or(-1, |i| i as i64);
-                if idx > 0 && orig.as_bytes()[(idx - 1) as usize] == b'`' {
-                    idx -= 1;
+                if idx > 0 && orig.as_bytes()[(idx.saturating_sub(1)) as usize] == b'`' {
+                    idx = idx.saturating_sub(1);
                 }
                 if idx >= 0 {
                     let tail = orig[idx as usize..].to_string();
                     let mut ns_trim = ns.trim_end().to_string();
                     if ns_trim.ends_with('`') {
-                        ns_trim = ns_trim[..ns_trim.len() - 1].trim_end().to_string();
+                        ns_trim = ns_trim[..ns_trim.len().saturating_sub(1)].trim_end().to_string();
                     }
                     lines[li] = format!("{ns_trim}{tail}");
                 } else {
                     lines[li] = ns;
                 }
-                n_apply += 1;
+                n_apply = n_apply.saturating_add(1);
                 continue;
             }
             // 独立行锚型：锚点向下 5 行内找摘要行，窗口止于下一个 ROW_MINE 锚点
             let mut nxt = lines.len();
-            for j in (li + 1)..lines.len() {
+            for j in (li.saturating_add(1))..lines.len() {
                 if lines[j].trim_start().starts_with("<!--") {
                     nxt = j;
                     break;
                 }
             }
-            let hi = std::cmp::min(li + 6, nxt); // Python: ln+5 (ln 1-based) == (li+1)+5 = li+6
+            let hi = std::cmp::min(li.saturating_add(6), nxt); // Python: ln+5 (ln 1-based) == (li+1)+5 = li+6
             let summ = r_str(fbo, "summ_line")
                 .unwrap_or_default()
                 .trim()
                 .to_string();
             let mut si: i64 = -1;
             if !summ.is_empty() {
-                for j in (li + 1)..hi {
+                for j in (li.saturating_add(1))..hi {
                     if lines[j].trim() == summ {
                         si = j as i64;
                         break;
@@ -314,7 +314,7 @@ fn apply(root: &Path, hosts: &[String], dry_run: bool) -> (i64, i64, i64) {
                 }
             }
             if si < 0 {
-                for j in (li + 1)..hi {
+                for j in (li.saturating_add(1))..hi {
                     if lines[j].contains(TAIL) {
                         si = j as i64;
                         break;
@@ -322,7 +322,7 @@ fn apply(root: &Path, hosts: &[String], dry_run: bool) -> (i64, i64, i64) {
                 }
             }
             if si < 0 {
-                for j in (li + 1)..hi {
+                for j in (li.saturating_add(1))..hi {
                     if lines[j].contains(ALT_TAIL) {
                         si = j as i64;
                         break;
@@ -331,7 +331,7 @@ fn apply(root: &Path, hosts: &[String], dry_run: bool) -> (i64, i64, i64) {
             }
             if si < 0 {
                 eprintln!("  ! 摘要行（纪律串）未找到: {key} line {ln}");
-                n_err += 1;
+                n_err = n_err.saturating_add(1);
                 continue;
             }
             let siu = si as usize;
@@ -343,13 +343,13 @@ fn apply(root: &Path, hosts: &[String], dry_run: bool) -> (i64, i64, i64) {
                 eprintln!(
                     "  ! 摘要行落点与 fetch summ_line 不一致: {key} line {ln}"
                 );
-                n_err += 1;
+                n_err = n_err.saturating_add(1);
                 continue;
             }
             // 双重摘要防护：块内若已有另一份非结构性摘要行，拒绝写入
             if !summ.is_empty() && lines[siu].trim() == summ {
                 let mut dup: i64 = -1;
-                for j in (li + 1)..siu {
+                for j in (li.saturating_add(1))..siu {
                     let s = lines[j].trim();
                     if is_structural(s) {
                         continue;
@@ -364,9 +364,9 @@ fn apply(root: &Path, hosts: &[String], dry_run: bool) -> (i64, i64, i64) {
                     eprintln!(
                         "  ! 块内已有另一份摘要行，拒绝写入避免双重摘要: {} line {}",
                         key,
-                        dup + 1
+                        dup.saturating_add(1)
                     );
-                    n_err += 1;
+                    n_err = n_err.saturating_add(1);
                     continue;
                 }
             }
@@ -383,7 +383,7 @@ fn apply(root: &Path, hosts: &[String], dry_run: bool) -> (i64, i64, i64) {
                 format!("{ns}{tail}")
             };
             if new_line == lines[siu] {
-                n_skip += 1;
+                n_skip = n_skip.saturating_add(1);
                 continue;
             }
             // 纪律串守恒
@@ -397,15 +397,15 @@ fn apply(root: &Path, hosts: &[String], dry_run: bool) -> (i64, i64, i64) {
                         new_line.matches(mk).count(),
                         key
                     );
-                    n_err += 1;
+                    n_err = n_err.saturating_add(1);
                     break;
                 }
             }
             lines[siu] = new_line;
-            n_apply += 1;
+            n_apply = n_apply.saturating_add(1);
         }
         if n_err > 0 {
-            tot_abandon += 1;
+            tot_abandon = tot_abandon.saturating_add(1);
             if dry_run {
                 emit(&format!(
                     "{rel}: 有 {n_err} 处错误，放弃宿主（dry-run 未写盘）"
@@ -415,8 +415,8 @@ fn apply(root: &Path, hosts: &[String], dry_run: bool) -> (i64, i64, i64) {
             }
             continue;
         }
-        tot_apply += n_apply;
-        tot_skip += n_skip;
+        tot_apply = tot_apply.saturating_add(n_apply);
+        tot_skip = tot_skip.saturating_add(n_skip);
         if dry_run {
             println!(
                 "{rel}: 将写入 {n_apply} 条（dry-run 未写盘）｜ 幂等跳过 {n_skip} 条｜ 行数守恒 {orig_n}"
@@ -579,7 +579,7 @@ fn run_selftest() -> i32 {
     let mut bad_n = 0;
     for (title, ok, detail) in &cases {
         if !ok {
-            bad_n += 1;
+            bad_n = bad_n.saturating_add(1);
         }
         println!(
             "[{}] {}｜ {}",
@@ -591,7 +591,7 @@ fn run_selftest() -> i32 {
     println!(
         "== selftest {}：{}/{} 用例通过 ==",
         if bad_n == 0 { "PASS" } else { "FAIL" },
-        cases.len() - bad_n,
+        cases.len().saturating_sub(bad_n),
         cases.len()
     );
     0

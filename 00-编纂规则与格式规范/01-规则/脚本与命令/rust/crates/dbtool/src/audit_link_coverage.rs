@@ -145,7 +145,7 @@ fn cmd_selftest() -> Result<u8> {
                 println!("  PASS  {}", $name);
             } else {
                 println!("  FAIL  {}", $name);
-                fail += 1;
+                fail = fail.saturating_add(1);
             }
         };
     }
@@ -200,14 +200,14 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
     while i < args.len() {
         match args[i].as_str() {
             "--db" => {
-                i += 1;
+                i = i.saturating_add(1);
                 let v = args.get(i).context("--db 缺参数")?;
                 let p = PathBuf::from(v);
                 db = Some(if p.is_absolute() { p } else { root.join(p) });
             }
             "--json" => json = true,
             "--list" => {
-                i += 1;
+                i = i.saturating_add(1);
                 list = args
                     .get(i)
                     .context("--list 缺参数")?
@@ -234,7 +234,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
             }
             other => bail!("未知参数：{other}"),
         }
-        i += 1;
+        i = i.saturating_add(1);
     }
 
     let db = db.unwrap_or_else(|| root.join(DB_REL));

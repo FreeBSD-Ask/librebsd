@@ -72,11 +72,11 @@ fn cn2int(s: &str) -> Option<i64> {
         if !a.is_empty() && cn_digit(a).is_none() {
             return None;
         }
-        let av = if a.is_empty() { 1 } else { cn_digit(a)? } * 100;
+        let av = (if a.is_empty() {1} else {cn_digit(a)?}).saturating_mul(100);
         if b.is_empty() {
             return Some(av);
         }
-        return Some(av + cn2int(b)?);
+        return Some(av.saturating_add(cn2int(b)?));
     }
     if let Some(pos) = s.find('十') {
         let (a, rest) = s.split_at(pos);
@@ -86,7 +86,7 @@ fn cn2int(s: &str) -> Option<i64> {
         }
         let av = if a.is_empty() { 1 } else { cn_digit(a)? };
         let bv = if b.is_empty() { 0 } else { cn_digit(b)? };
-        return Some(av * 10 + bv);
+        return Some(av.saturating_mul(10).saturating_add(bv));
     }
     if s.chars().count() == 1 {
         return cn_digit(s);
@@ -251,7 +251,7 @@ fn clauses(seg: &str, chars: &[char]) -> Vec<(i64, usize, String)> {
     let n = chars.len();
     let mut out = Vec::with_capacity(vr.len());
     for (k, &(v, p)) in vr.iter().enumerate() {
-        let end = vr.get(k + 1).map_or(n, |x| x.1);
+        let end = vr.get(k.saturating_add(1)).map_or(n, |x| x.1);
         let lo = p.min(n);
         let hi = end.min(n);
         let tail = if lo >= hi {
@@ -269,7 +269,7 @@ fn live_from(chars: &[char], end_char: usize) -> bool {
     if end_char >= chars.len() {
         return false;
     }
-    let hi = (end_char + 16).min(chars.len());
+    let hi = (end_char.saturating_add(16)).min(chars.len());
     let window: String = chars[end_char..hi].iter().collect();
     live_re().is_match(&window)
 }
@@ -354,7 +354,7 @@ fn scan(o: &Outline, lines: &[&str]) -> Hits {
         {
             continue;
         }
-        let i = idx + 1;
+        let i = idx.saturating_add(1);
         let own = o.vol_by_ln.get(idx).copied().flatten();
         let line_chars: Vec<char> = line.chars().collect();
 
@@ -373,7 +373,7 @@ fn scan(o: &Outline, lines: &[&str]) -> Hits {
                     continue;
                 };
                 let whole = cm.get(0).expect("整匹配");
-                let m_end = head[..whole.start()].chars().count() + whole.as_str().chars().count();
+                let m_end = head[..whole.start()].chars().count().saturating_add(whole.as_str().chars().count());
                 if !live_from(&tc, m_end) {
                     continue;
                 }
@@ -416,7 +416,7 @@ fn scan(o: &Outline, lines: &[&str]) -> Hits {
                     let head = take_chars(tail, 28);
                     if let Some(cm) = ch_ref_re().captures(&head) {
                         let w = cm.get(0).expect("整匹配");
-                        let c_end = head[..w.start()].chars().count() + w.as_str().chars().count();
+                        let c_end = head[..w.start()].chars().count().saturating_add(w.as_str().chars().count());
                         if live_from(&tc, c_end)
                             && let Ok(c) = cm[1].parse::<u32>()
                             && o.has_ch(*v, c)
@@ -476,7 +476,7 @@ fn scan_refs(
             }
             let vol = o.and_then(|o| o.vol_by_ln.get(idx).copied().flatten());
             let label = vol.map_or_else(|| "?".into(), |v| format!("卷{v}"));
-            bad.entry(rid).or_default().push((idx + 1, label));
+            bad.entry(rid).or_default().push((idx.saturating_add(1), label));
         }
     }
     bad
@@ -491,7 +491,7 @@ fn scan_subject_agency(lines: &[&str]) -> Vec<(usize, String, String)> {
         }
         for (rx, why) in subject_patterns() {
             if rx.is_match(line) {
-                out.push((idx + 1, why.to_string(), take_chars(line.trim(), 140)));
+                out.push((idx.saturating_add(1), why.to_string(), take_chars(line.trim(), 140)));
             }
         }
     }

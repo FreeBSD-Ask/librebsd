@@ -46,7 +46,7 @@ pub(crate) fn sha1_hex(data: &[u8]) -> String {
         0x1032_5476,
         0xC3D2_E1F0,
     ];
-    let ml = (data.len() as u64) * 8;
+    let ml = (data.len() as u64).saturating_mul(8);
     let mut msg = data.to_vec();
     msg.push(0x80);
     while msg.len() % 64 != 56 {
@@ -57,14 +57,14 @@ pub(crate) fn sha1_hex(data: &[u8]) -> String {
         let mut w = [0u32; 80];
         for i in 0..16 {
             w[i] = u32::from_be_bytes([
-                chunk[i * 4],
-                chunk[i * 4 + 1],
-                chunk[i * 4 + 2],
-                chunk[i * 4 + 3],
+                chunk[i.saturating_mul(4)],
+                chunk[i.saturating_mul(4).saturating_add(1)],
+                chunk[i.saturating_mul(4).saturating_add(2)],
+                chunk[i.saturating_mul(4).saturating_add(3)],
             ]);
         }
         for i in 16..80 {
-            w[i] = (w[i - 3] ^ w[i - 8] ^ w[i - 14] ^ w[i - 16]).rotate_left(1);
+            w[i] = (w[i.saturating_sub(3)] ^ w[i.saturating_sub(8)] ^ w[i.saturating_sub(14)] ^ w[i.saturating_sub(16)]).rotate_left(1);
         }
         let (mut a, mut b, mut c, mut d, mut e) = (h[0], h[1], h[2], h[3], h[4]);
         for (i, &wi) in w.iter().enumerate() {
@@ -144,7 +144,7 @@ pub(crate) fn py_dumps_indent(v: &JVal, indent: usize) -> String {
     out
 }
 fn pad(out: &mut String, level: usize, indent: usize) {
-    for _ in 0..(level * indent) {
+    for _ in 0..(level.saturating_mul(indent)) {
         out.push(' ');
     }
 }
@@ -164,8 +164,8 @@ fn ser(v: &JVal, level: usize, indent: usize, out: &mut String) {
                     if i > 0 {
                         out.push_str(",\n");
                     }
-                    pad(out, level + 1, indent);
-                    ser(item, level + 1, indent, out);
+                    pad(out, level.saturating_add(1), indent);
+                    ser(item, level.saturating_add(1), indent, out);
                 }
                 out.push('\n');
                 pad(out, level, indent);
@@ -181,10 +181,10 @@ fn ser(v: &JVal, level: usize, indent: usize, out: &mut String) {
                     if i > 0 {
                         out.push_str(",\n");
                     }
-                    pad(out, level + 1, indent);
+                    pad(out, level.saturating_add(1), indent);
                     out.push_str(&py_str(k));
                     out.push_str(": ");
-                    ser(val, level + 1, indent, out);
+                    ser(val, level.saturating_add(1), indent, out);
                 }
                 out.push('\n');
                 pad(out, level, indent);
@@ -194,7 +194,7 @@ fn ser(v: &JVal, level: usize, indent: usize, out: &mut String) {
     }
 }
 fn py_str(s: &str) -> String {
-    let mut out = String::with_capacity(s.len() + 2);
+    let mut out = String::with_capacity(s.len().saturating_add(2));
     out.push('"');
     for c in s.chars() {
         match c {
@@ -398,7 +398,7 @@ fn scan_tree(root: &Path) -> Result<Volumes, Fatal> {
                 key: format!("V{vnum:02}-C{chnum:03}"),
                 slug: slug.clone(),
                 first: ci == 0,
-                last: ci == chdirs.len() - 1,
+                last: ci == chdirs.len().saturating_sub(1),
                 sections,
             });
         }
@@ -560,7 +560,7 @@ fn extract_projects(text: &str, vocab: &JVal) -> Vec<String> {
             if let Some(arr) = as_arr(aliases) {
                 for a in arr {
                     if let Some(as_) = as_str(a) {
-                        n += low.matches(&as_.to_lowercase()).count() as i64;
+                        n = n.saturating_add(low.matches(&as_.to_lowercase()).count() as i64);
                     }
                 }
             }
@@ -582,10 +582,10 @@ fn tech_boundary_match(low: &str, tl: &str) -> bool {
         return false;
     }
     let is_alnum = |c: char| c.is_ascii_lowercase() || c.is_ascii_digit();
-    for i in 0..=(chars.len() - tlc.len()) {
-        if chars[i..i + tlc.len()] == tlc[..] {
-            let before_ok = i == 0 || !is_alnum(chars[i - 1]);
-            let after = i + tlc.len();
+    for i in 0..=(chars.len().saturating_sub(tlc.len())) {
+        if chars[i..i.saturating_add(tlc.len())] == tlc[..] {
+            let before_ok = i == 0 || !is_alnum(chars[i.saturating_sub(1)]);
+            let after = i.saturating_add(tlc.len());
             let after_ok = after >= chars.len() || !is_alnum(chars[after]);
             if before_ok && after_ok {
                 return true;
@@ -666,7 +666,7 @@ fn doc_counts(
         let tv = t.get(cid).copied().unwrap_or(0);
         let bv = b.get(cid).copied().unwrap_or(0);
         let yv = y.get(cid).copied().unwrap_or(0);
-        merged.insert(cid.clone(), 3 * tv + bv + yv);
+        merged.insert(cid.clone(), 3.saturating_mul(tv).saturating_add(bv).saturating_add(yv));
     }
     let tset: HashSet<String> = t.into_keys().collect();
     (merged, tset)
@@ -834,9 +834,9 @@ fn scan_text_rec(
         let mut j = i;
         loop {
             for cid in &cur.term {
-                *ids.entry(cid.clone()).or_insert(0) += 1;
+                *ids.entry(cid.clone()).or_insert(0) = (*ids.entry(cid.clone()).or_insert(0)).saturating_add(1);
             }
-            j += 1;
+            j = j.saturating_add(1);
             if j >= n {
                 break;
             }
@@ -849,7 +849,7 @@ fn scan_text_rec(
     for m in lat_re().find_iter(text) {
         if let Some(cids) = latin.get(&m.as_str().to_lowercase()) {
             for cid in cids {
-                *ids.entry(cid.clone()).or_insert(0) += 1;
+                *ids.entry(cid.clone()).or_insert(0) = (*ids.entry(cid.clone()).or_insert(0)).saturating_add(1);
             }
         }
     }
@@ -927,7 +927,7 @@ fn build_docs(
                     let raw: HashMap<String, i64> =
                         raw.into_iter().filter(|(_, n)| *n > 0).collect();
                     for cid in raw.keys() {
-                        *df.entry(cid.clone()).or_insert(0) += 1;
+                        *df.entry(cid.clone()).or_insert(0) = (*df.entry(cid.clone()).or_insert(0)).saturating_add(1);
                     }
                     sub_docs.push(SubDoc {
                         vi,
@@ -990,7 +990,7 @@ fn build_docs(
                 let mut sec_score: HashMap<String, f64> = HashMap::new();
                 for x in &s.subs {
                     for cid in sub_pick.get(&x.key).cloned().unwrap_or_default() {
-                        *sec_df.entry(cid.clone()).or_insert(0) += 1;
+                        *sec_df.entry(cid.clone()).or_insert(0) = (*sec_df.entry(cid.clone()).or_insert(0)).saturating_add(1);
                         *sec_score.entry(cid.clone()).or_insert(0.0) += weights
                             .get(&x.key)
                             .and_then(|w| w.get(&cid))
@@ -1048,14 +1048,14 @@ fn build_docs(
                 let mut tech_n: HashMap<String, i64> = HashMap::new();
                 for x in &s.subs {
                     for p in extract_projects(&x.title, vocab) {
-                        *proj_n.entry(p).or_insert(0) += 1;
+                        *proj_n.entry(p).or_insert(0) = (*proj_n.entry(p).or_insert(0)).saturating_add(1);
                     }
                     for t in extract_tech(
                         &x.title,
                         sub_pick.get(&x.key).map(Vec::as_slice).unwrap_or(&[]),
                         &by_id,
                     ) {
-                        *tech_n.entry(t).or_insert(0) += 1;
+                        *tech_n.entry(t).or_insert(0) = (*tech_n.entry(t).or_insert(0)).saturating_add(1);
                     }
                 }
                 let projects = topn(proj_n, MAX_PROJ);
@@ -1088,13 +1088,13 @@ fn build_docs(
             for s in &c.sections {
                 if let Some(row) = sections_out.get(&s.key) {
                     for cid in &row.themes {
-                        *themes.entry(cid.clone()).or_insert(0) += 1;
+                        *themes.entry(cid.clone()).or_insert(0) = (*themes.entry(cid.clone()).or_insert(0)).saturating_add(1);
                     }
                     for d in &row.domains {
-                        *doms.entry(d.clone()).or_insert(0) += 1;
+                        *doms.entry(d.clone()).or_insert(0) = (*doms.entry(d.clone()).or_insert(0)).saturating_add(1);
                     }
                     for p in &row.projects {
-                        *proj.entry(p.clone()).or_insert(0) += 1;
+                        *proj.entry(p.clone()).or_insert(0) = (*proj.entry(p.clone()).or_insert(0)).saturating_add(1);
                     }
                 }
             }
@@ -1123,7 +1123,7 @@ fn build_docs(
         for c in &v.chapters {
             if let Some(ch) = chapters_out.get(&c.key) {
                 for cid in &ch.themes {
-                    *agg.entry(cid.clone()).or_insert(0) += 1;
+                    *agg.entry(cid.clone()).or_insert(0) = (*agg.entry(cid.clone()).or_insert(0)).saturating_add(1);
                 }
             }
         }
@@ -1160,7 +1160,7 @@ fn build_docs(
                         if domain_of(row.themes.last().unwrap(), &by_id).as_deref()
                             == Some(META_DOMAIN)
                         {
-                            his_n += 1;
+                            his_n = his_n.saturating_add(1);
                         }
                         if (row.themes.len() as i64) >= need {
                             break;
@@ -1183,7 +1183,7 @@ fn build_docs(
                         if domain_of(row.themes.last().unwrap(), &by_id).as_deref()
                             == Some(META_DOMAIN)
                         {
-                            his_n += 1;
+                            his_n = his_n.saturating_add(1);
                         }
                         if (row.themes.len() as i64) >= need {
                             break;
@@ -1221,12 +1221,12 @@ fn build_docs(
                 }
                 if !row.meta && (row.themes.len() as i64) < MIN_T {
                     let mut auto = auto_terms(&s.slug, &row.themes, &banned, &vocab_labels);
-                    auto.truncate((MIN_T - row.themes.len() as i64) as usize);
+                    auto.truncate((MIN_T.saturating_sub(row.themes.len() as i64)) as usize);
                     if !auto.is_empty() {
                         row.auto = auto;
                     }
                 }
-                while (row.themes.len() as i64 + row.auto.len() as i64) < need {
+                while ((row.themes.len() as i64).saturating_add(row.auto.len() as i64)) < need {
                     let before = row.themes.len();
                     let ch_themes = chapters_out
                         .get(&c.key)
@@ -1235,7 +1235,7 @@ fn build_docs(
                         if !row.themes.contains(&cid) {
                             row.themes.push(cid.clone());
                         }
-                        if (row.themes.len() as i64 + row.auto.len() as i64) >= need {
+                        if ((row.themes.len() as i64).saturating_add(row.auto.len() as i64)) >= need {
                             break;
                         }
                     }
@@ -2039,14 +2039,14 @@ pub(crate) fn list_stats(out_dir: &Path) -> Result<i32, Fatal> {
         .iter()
         .map(|(_, r)| {
             let ro = as_obj(r).cloned().unwrap_or_default();
-            arr_strings(&ro, "themes").len() + arr_strings(&ro, "auto").len()
+            arr_strings(&ro, "themes").len().saturating_add(arr_strings(&ro, "auto").len())
         })
         .collect();
     let mut share: HashMap<String, i64> = HashMap::new();
     for (_, r) in &sections {
         let ro = as_obj(r).cloned().unwrap_or_default();
         for cid in arr_strings(&ro, "themes") {
-            *share.entry(cid).or_insert(0) += 1;
+            *share.entry(cid).or_insert(0) = (*share.entry(cid).or_insert(0)).saturating_add(1);
         }
     }
     let mut top: Vec<(String, i64)> = share.into_iter().collect();
@@ -2214,7 +2214,7 @@ pub(crate) fn run_selftest(root: &Path) -> i32 {
         if obj_get(sec_21, "meta").and_then(as_bool) != Some(false) {
             return Err("2.1 meta".into());
         }
-        let n21 = arr_strings(sec_21, "themes").len() + arr_strings(sec_21, "auto").len();
+        let n21 = arr_strings(sec_21, "themes").len().saturating_add(arr_strings(sec_21, "auto").len());
         if !(3..=6).contains(&n21) {
             return Err(format!("2.1 n={n21}"));
         }

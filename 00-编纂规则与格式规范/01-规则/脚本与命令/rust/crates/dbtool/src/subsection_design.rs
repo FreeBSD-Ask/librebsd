@@ -95,26 +95,26 @@ fn cn2int(s: &str) -> Option<u32> {
         return s.parse().ok();
     }
     if let Some(i) = cn2_index(s) {
-        return Some(i as u32 + 1);
+        return Some((i as u32).saturating_add(1));
     }
     if s.starts_with('十') {
         let rest: Vec<char> = s.chars().skip(1).collect();
         if let Some(c) = rest.first()
             && let Some(i) = cn2_index(&c.to_string())
         {
-            return Some(10 + i as u32 + 1);
+            return Some(10.saturating_add(i as u32).saturating_add(1));
         }
         return None;
     }
     if let Some(pos) = s.find('十') {
         let a = &s[..pos];
-        let b = &s[pos + '十'.len_utf8()..];
+        let b = &s[pos.saturating_add('十'.len_utf8())..];
         if a.is_empty() {
             return None;
         }
         if let (Some(ai), Some(bi)) = (cn2_index(a), cn2_index(b)) {
-            let bpart = if b.is_empty() { 0 } else { bi as u32 + 1 };
-            return Some((ai as u32 + 1) * 10 + bpart);
+            let bpart = if b.is_empty() { 0 } else { (bi as u32).saturating_add(1) };
+            return Some(((ai as u32).saturating_add(1)).saturating_mul(10).saturating_add(bpart));
         }
     }
     None
@@ -126,7 +126,7 @@ fn py_str_repr(s: &str) -> String {
     } else {
         '\''
     };
-    let mut out = String::with_capacity(s.len() + 2);
+    let mut out = String::with_capacity(s.len().saturating_add(2));
     out.push(quote);
     for c in s.chars() {
         match c {
@@ -648,7 +648,7 @@ fn selftest() -> u8 {
     for x in &bad {
         println!("  [FAIL] {x}");
     }
-    println!("自检 {} 项，失败 {} 项", ok.len() + bad.len(), bad.len());
+    println!("自检 {} 项，失败 {} 项", ok.len().saturating_add(bad.len()), bad.len());
     let _ = fs::remove_dir_all(&base);
     u8::from(!bad.is_empty())
 }
@@ -661,18 +661,18 @@ pub fn run(root: &Path, argv: &[String]) -> Result<ExitCode> {
     while i < argv.len() {
         match argv[i].as_str() {
             "--scan-root" => {
-                i += 1;
+                i = i.saturating_add(1);
                 root_arg = argv.get(i).cloned();
             }
             "--map" => {
-                i += 1;
+                i = i.saturating_add(1);
                 map_arg = argv.get(i).cloned();
             }
             "--check" => {}
             "--selftest" => selftest_flag = true,
             other => anyhow::bail!("未知参数：{other}"),
         }
-        i += 1;
+        i = i.saturating_add(1);
     }
     if selftest_flag {
         return Ok(ExitCode::from(selftest()));
@@ -685,13 +685,13 @@ pub fn run(root: &Path, argv: &[String]) -> Result<ExitCode> {
     for (no, st, detail) in &res {
         println!("  {st} {no} {detail}");
         if st == "FAIL" {
-            n_fail += 1;
+            n_fail = n_fail.saturating_add(1);
         }
     }
     println!(
         "合计 {} 条：PASS {}／FAIL {}",
         res.len(),
-        res.len() - n_fail,
+        res.len().saturating_sub(n_fail),
         n_fail
     );
     Ok(ExitCode::from(u8::from(n_fail > 0)))

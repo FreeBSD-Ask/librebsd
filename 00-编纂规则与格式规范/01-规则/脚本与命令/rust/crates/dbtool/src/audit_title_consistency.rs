@@ -177,7 +177,7 @@ fn cn_vol(s: &str) -> i32 {
         } else {
             b.chars().next().and_then(cn_digit).unwrap_or(0)
         };
-        return hi * 10 + lo;
+        return hi.saturating_mul(10).saturating_add(lo);
     }
     s.chars().next().and_then(cn_digit).unwrap_or(0)
 }
@@ -318,7 +318,7 @@ fn title_len(t: &str) -> usize {
     fn flush(word: &mut String, n: &mut usize) {
         if !word.is_empty() {
             if word.chars().any(|c| c.is_ascii_alphabetic()) {
-                *n += 1;
+                *n = (*n).saturating_add(1);
             }
             word.clear();
         }
@@ -332,7 +332,7 @@ fn title_len(t: &str) -> usize {
             flush(&mut word, &mut n);
         } else {
             flush(&mut word, &mut n);
-            n += 1;
+            n = n.saturating_add(1);
         }
     }
     flush(&mut word, &mut n);
@@ -652,32 +652,32 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
             "--json" => json = true,
             "--check" => check = true,
             "--baseline" => {
-                i += 1;
+                i = i.saturating_add(1);
                 if i < args.len() {
                     baseline = Some(PathBuf::from(&args[i]));
                 }
             }
             "--write-baseline" => {
-                i += 1;
+                i = i.saturating_add(1);
                 if i < args.len() {
                     write_baseline = Some(PathBuf::from(&args[i]));
                 }
             }
             "--root" => {
-                i += 1;
+                i = i.saturating_add(1);
                 if i < args.len() {
                     root_override = Some(PathBuf::from(&args[i]));
                 }
             }
             "--json-out" => {
-                i += 1;
+                i = i.saturating_add(1);
                 if i < args.len() {
                     json_out = Some(PathBuf::from(&args[i]));
                 }
             }
             _ => {}
         }
-        i += 1;
+        i = i.saturating_add(1);
     }
     if selftest {
         return Ok(ExitCode::from(selftest_impl() as u8));
@@ -800,7 +800,7 @@ fn apply_baseline(rows: &mut [Check], collect: &mut BTreeMap<String, Ind>, path:
         let mut exempt = 0usize;
         for it in &old_items {
             match baseline_key(it) {
-                Some(k) if reg.contains(&k) => exempt += 1,
+                Some(k) if reg.contains(&k) => exempt = exempt.saturating_add(1),
                 _ => kept.push(it.clone()),
             }
         }
@@ -870,7 +870,7 @@ fn report(rows: &[Check], title: &str) -> usize {
         println!("         {}", c.name);
         println!("         {}", c.detail);
         if c.ok == Tri::Fail {
-            fails += 1;
+            fails = fails.saturating_add(1);
         }
     }
     println!("{}", "-".repeat(78));
@@ -999,7 +999,7 @@ fn run_gate(
     for (vol, (p, hdr, body)) in &design {
         let sp_idx = hdr.iter().position(|h| h == "status_pre008");
         for (idx, c) in body.iter().enumerate() {
-            let ln = idx + 2;
+            let ln = idx.saturating_add(2);
             if c.len() != hdr.len() || c.len() < DESIGN_HDR.len() {
                 return Err(format!(
                     "{} 第 {} 行列数 {} ≠ {}",
@@ -1554,7 +1554,7 @@ fn run_gate(
             if line.trim().is_empty() {
                 continue;
             }
-            let ln = i + 1;
+            let ln = i.saturating_add(1);
             let parts: Vec<&str> = line.split('\t').collect();
             if !hdr_seen {
                 hdr_seen = true;
@@ -1629,7 +1629,7 @@ fn run_gate(
             && let Some(c) = caps.get(tail)
         {
             limit = *c;
-            c8b_reg_hits += 1;
+            c8b_reg_hits = c8b_reg_hits.saturating_add(1);
         }
         if ids.len() > limit {
             bad_c8b.push(format!(
@@ -1933,8 +1933,8 @@ fn run_gate(
         if !lens.is_empty() {
             let mx = *lens.iter().max().unwrap();
             let mn = *lens.iter().min().unwrap();
-            if mx - mn > 14 {
-                let item = format!("V{}.{}.{}（极差 {}）", k.0, k.1, k.2, mx - mn);
+            if mx.saturating_sub(mn) > 14 {
+                let item = format!("V{}.{}.{}（极差 {}）", k.0, k.1, k.2, mx.saturating_sub(mn));
                 if d3_exempt_vols().contains(k.0.trim()) {
                     exempt_d3.push(item);
                 } else {
@@ -2293,7 +2293,7 @@ fn run_gate(
         for base in order {
             let flags = &groups[&base];
             let n_cross = flags.iter().filter(|&&x| x).count();
-            let n_bare = flags.len() - n_cross;
+            let n_bare = flags.len().saturating_sub(n_cross);
             if n_bare > 1 || n_cross > 1 || (n_cross > 0 && n_bare == 0) {
                 let b26: String = base.chars().take(26).collect();
                 bad_g2.push(format!(
@@ -2520,7 +2520,7 @@ fn run_gate(
             .parse()
             .map_err(|_| format!("invalid literal for int() with base 10: '{}'", r.vol))?;
         let k = (v, format!("{}.{}", r.chapter, r.section));
-        *led_all.entry(k).or_insert(0) += 1;
+        *led_all.entry(k).or_insert(0) = (*led_all.entry(k).or_insert(0)).saturating_add(1);
     }
     let mut bad_j3: Vec<String> = Vec::new();
     for (v, items) in &j_all {
@@ -2632,7 +2632,7 @@ fn run_gate(
             if line.trim().is_empty() {
                 continue;
             }
-            let ln = i + 1;
+            let ln = i.saturating_add(1);
             let parts: Vec<&str> = line.split('\t').collect();
             if ln == 1 {
                 if parts.len() != 8 || parts[0].trim() != "vol" {
@@ -2871,13 +2871,13 @@ fn build(a: BuildArgs<'_>) -> PathBuf {
         .id_secs.map_or_else(|| secs.clone(), <[i64]>::to_vec);
     let mut lines: Vec<String> = vec![tab(&DESIGN_HDR)];
     for (i, t) in a.titles.iter().enumerate() {
-        let o = a.orders.map_or((i + 1) as i64, |v| v[i]);
+        let o = a.orders.map_or((i.saturating_add(1)) as i64, |v| v[i]);
         let n_src = a
             .sources
             .split(';')
             .filter(|x| !x.trim().is_empty())
             .count();
-        let sid = format!("V{}.1.{}.{}", a.vol, id_secs[i], i + 1);
+        let sid = format!("V{}.1.{}.{}", a.vol, id_secs[i], i.saturating_add(1));
         lines.push(tab(&[
             &sid,
             a.vol,
@@ -2896,7 +2896,7 @@ fn build(a: BuildArgs<'_>) -> PathBuf {
 
     let mut ev: Vec<String> = vec![tab(&EVID_HDR)];
     for (i, idsec) in id_secs.iter().enumerate().take(n) {
-        let sid = format!("V{}.1.{}.{}", a.vol, idsec, i + 1);
+        let sid = format!("V{}.1.{}.{}", a.vol, idsec, i.saturating_add(1));
         ev.push(tab(&[
             &sid,
             "q",

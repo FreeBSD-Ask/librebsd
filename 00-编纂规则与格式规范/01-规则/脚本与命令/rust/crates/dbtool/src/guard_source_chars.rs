@@ -40,30 +40,30 @@ fn split_lines(s: &str) -> Vec<&str> {
         let b = bytes[i];
         let mut width = 0usize;
         if b == b'\r' {
-            width = if i + 1 < bytes.len() && bytes[i + 1] == b'\n' {
+            width = if i.saturating_add(1) < bytes.len() && bytes[i.saturating_add(1)] == b'\n' {
                 2
             } else {
                 1
             };
         } else if b == b'\n' || b == 0x0b || b == 0x0c || (0x1c..=0x1e).contains(&b) {
             width = 1;
-        } else if b == 0xc2 && i + 1 < bytes.len() && bytes[i + 1] == 0x85 {
+        } else if b == 0xc2 && i.saturating_add(1) < bytes.len() && bytes[i.saturating_add(1)] == 0x85 {
             // U+0085 NEL
             width = 2;
         } else if b == 0xe2
-            && i + 2 < bytes.len()
-            && bytes[i + 1] == 0x80
-            && (bytes[i + 2] == 0xa8 || bytes[i + 2] == 0xa9)
+            && i.saturating_add(2) < bytes.len()
+            && bytes[i.saturating_add(1)] == 0x80
+            && (bytes[i.saturating_add(2)] == 0xa8 || bytes[i.saturating_add(2)] == 0xa9)
         {
             // U+2028 LINE SEPARATOR / U+2029 PARAGRAPH SEPARATOR
             width = 3;
         }
         if width > 0 {
             out.push(&s[start..i]);
-            i += width;
+            i = i.saturating_add(width);
             start = i;
         } else {
-            i += 1;
+            i = i.saturating_add(1);
         }
     }
     if start < bytes.len() {
@@ -101,7 +101,7 @@ fn selftest() -> Result<ExitCode> {
         if cond {
             println!("  [PASS] {name}");
         } else {
-            fails += 1;
+            fails = fails.saturating_add(1);
             println!("  [FAIL] {name}");
         }
     };
@@ -168,7 +168,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
             };
             println!("  ✅ {rel:<26} 通过{suffix}");
         } else {
-            bad_total += 1;
+            bad_total = bad_total.saturating_add(1);
             println!("  🔴 {:<26} {}", rel, issues.join(" ｜ "));
             if fix && (s.contains('\u{300c}') || s.contains('\u{300d}')) {
                 let s2 = s

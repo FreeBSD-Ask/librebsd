@@ -155,7 +155,7 @@ fn push_finding(
     rule: &str,
     message: &str,
 ) {
-    let col = line[..start].chars().count() + 1;
+    let col = line[..start].chars().count().saturating_add(1);
     let text: String = line[start..end].chars().take(60).collect();
     out.push(Finding {
         file: path_disp.to_string(),
@@ -176,7 +176,7 @@ fn scan_file(path: &Path) -> Vec<Finding> {
         .replace('/', std::path::MAIN_SEPARATOR_STR);
     let mut findings: Vec<Finding> = Vec::new();
     for (idx, line) in mask(&text).iter().enumerate() {
-        let no = idx + 1;
+        let no = idx.saturating_add(1);
         // P1：数值＋单位（手工复刻 Python 前后环视）。
         for m in p1_re().captures_iter(line) {
             let whole = m.get(0).expect("whole match");
@@ -383,7 +383,7 @@ pub fn run(root: &Path, argv: &[String]) -> Result<ExitCode> {
     while i < argv.len() {
         match argv[i].as_str() {
             "--root" => {
-                i += 1;
+                i = i.saturating_add(1);
                 scan_root = Some(argv.get(i).context("--root 缺参数值")?.clone());
             }
             "--all" => all = true,
@@ -391,7 +391,7 @@ pub fn run(root: &Path, argv: &[String]) -> Result<ExitCode> {
             "--selftest" => selftest_flag = true,
             other => bail!("未知参数：{other}"),
         }
-        i += 1;
+        i = i.saturating_add(1);
     }
     if selftest_flag {
         return Ok(ExitCode::from(selftest()));

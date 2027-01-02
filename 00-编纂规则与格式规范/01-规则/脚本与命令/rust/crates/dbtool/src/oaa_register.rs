@@ -120,22 +120,22 @@ fn top_level_keys(line: &str) -> Vec<String> {
     while i < b.len() {
         match b[i] {
             '{' => {
-                depth += 1;
+                depth = depth.saturating_add(1);
                 if depth == 1 {
                     expect = true;
                 }
-                i += 1;
+                i = i.saturating_add(1);
             }
             '[' => {
-                depth += 1;
-                i += 1;
+                depth = depth.saturating_add(1);
+                i = i.saturating_add(1);
             }
             '}' | ']' => {
-                depth -= 1;
-                i += 1;
+                depth = depth.saturating_sub(1);
+                i = i.saturating_add(1);
             }
             '"' => {
-                let mut j = i + 1;
+                let mut j = i.saturating_add(1);
                 let mut esc = false;
                 while j < b.len() {
                     if esc {
@@ -145,22 +145,22 @@ fn top_level_keys(line: &str) -> Vec<String> {
                     } else if b[j] == '"' {
                         break;
                     }
-                    j += 1;
+                    j = j.saturating_add(1);
                 }
                 if depth == 1 && expect {
-                    let raw: String = b[i + 1..j].iter().collect();
+                    let raw: String = b[i.saturating_add(1)..j].iter().collect();
                     out.push(json_unescape(&raw));
                     expect = false;
                 }
-                i = j + 1;
+                i = j.saturating_add(1);
             }
             ',' => {
                 if depth == 1 {
                     expect = true;
                 }
-                i += 1;
+                i = i.saturating_add(1);
             }
-            _ => i += 1,
+            _ => i = i.saturating_add(1),
         }
     }
     out
@@ -299,7 +299,7 @@ fn now_iso() -> String {
         let mut b = c.borrow_mut();
         match b.as_mut() {
             Some(n) => {
-                *n += 1;
+                *n = (*n).saturating_add(1);
                 Some(*n)
             }
             None => None,
@@ -401,7 +401,7 @@ fn register(
                 }
             }
             touched.insert(key);
-            n_in += 1;
+            n_in = n_in.saturating_add(1);
         }
     }
     let n_new = touched.difference(&orig_keys).count();
@@ -660,7 +660,7 @@ fn cmd_selftest() -> i32 {
     let mut bad_n = 0;
     for (title, ok, detail) in &cases {
         if !ok {
-            bad_n += 1;
+            bad_n = bad_n.saturating_add(1);
         }
         say!(
             "[{}] {}｜ {}",
@@ -675,7 +675,7 @@ fn cmd_selftest() -> i32 {
     say!(
         "== selftest {}：{}/{} 用例通过 ==",
         if bad_n == 0 { "PASS" } else { "FAIL" },
-        cases.len() - bad_n,
+        cases.len().saturating_sub(bad_n),
         cases.len()
     );
     i32::from(bad_n != 0)
@@ -706,16 +706,16 @@ fn parse_args(args: &[String]) -> Opts {
             "--selftest" => o.selftest = true,
             "-h" | "--help" => o.help = true,
             "--ledger" => {
-                if i + 1 < args.len() {
-                    o.ledger = Some(args[i + 1].clone());
-                    i += 1;
+                if i.saturating_add(1) < args.len() {
+                    o.ledger = Some(args[i.saturating_add(1)].clone());
+                    i = i.saturating_add(1);
                 } else {
                     o.ledger = Some("\u{0}missing".into());
                 }
             }
             other => o.paths.push(other.to_string()),
         }
-        i += 1;
+        i = i.saturating_add(1);
     }
     o
 }
