@@ -11,6 +11,7 @@
 //! 口径要点：`"at"` 混杂 `YYYY-MM-DD HH:MM:SS` 与 ISO `T` 形态，字符串比较会因分隔符
 //! 码位错序，故日期比较一律 `SUBSTR("at",1,10)`；裁定日默认 2026-10-17。
 //! 退出码：0 干净／1 任一 FAIL／2 依赖或表缺失。
+#![expect(clippy::print_stdout, reason = "CLI 工具正常输出")]
 
 use anyhow::Result;
 use serde_json::Value;

@@ -12,6 +12,7 @@
 //!
 //! DB 写入走 `DuckDB` CLI；PDF／EPUB 文本层经 `PYTHON_EXE` 子进程，不 import duckdb。
 //! 缺 PDF／EPUB `依赖时对应格式计为「无文本/待OCR」（no_text），不中断整批，与` Python 一致。
+#![expect(clippy::print_stdout, reason = "CLI 工具正常输出")]
 
 use anyhow::{Context, Result, bail};
 use regex::Regex;

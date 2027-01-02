@@ -9,6 +9,7 @@
 //!
 //! 退出码：0＝A/B 零命中；1＝任一 A 或 B 命中；2＝扫描根缺失。
 //! `--csv` 落明细；`--selftest` 七例逐例校验退出码与计数。
+#![expect(clippy::print_stdout, reason = "CLI 工具正常输出")]
 
 use anyhow::{Context, Result, bail};
 use regex::Regex;

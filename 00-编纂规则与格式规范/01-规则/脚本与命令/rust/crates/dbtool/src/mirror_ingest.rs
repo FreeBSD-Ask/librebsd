@@ -12,6 +12,7 @@
 //!
 //! 退出码：0＝全部通过；1＝任一判据失败；2＝git 不可用／自身异常。
 //! `--list` 打印三件四项状态；`--selftest` 判据非空（夹具命中 E1／E2／E3／E4）。
+#![expect(clippy::print_stdout, clippy::print_stderr, reason = "CLI 工具正常输出")]
 
 use anyhow::{Context, Result, bail};
 use std::fs;

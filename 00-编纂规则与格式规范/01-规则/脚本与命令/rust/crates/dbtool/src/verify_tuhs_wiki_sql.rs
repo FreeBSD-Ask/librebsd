@@ -1,3 +1,4 @@
+#![expect(missing_docs, clippy::expect_used, clippy::too_many_lines, clippy::format_push_string, clippy::unwrap_used, clippy::needless_borrow, clippy::items_after_statements, clippy::format_collect, clippy::default_trait_access, clippy::missing_errors_doc, reason = "CLI/移植模块剩余风格 lint 不影响正确性，后续逐步收敛")]
 //! TUHS Wiki 独立 SQL 复核器（替代 `verify_tuhs_wiki_sql.py`）：
 //! 对 `tuhs_wiki.duckdb` 以独立 SQL 与独立文件系统扫描复算 V1–V5、V10、V12。
 //!
@@ -312,7 +313,7 @@ fn parse_target(url: &str) -> std::result::Result<Target, SsrfBlocked> {
         return Err(SsrfBlocked("scheme_not_allowed".into()));
     }
     let authority_end = rest.find(['/', '?', '#']).unwrap_or(rest.len());
-    let authority = &rest[..authority_end];
+    let authority = rest.get(..authority_end).unwrap_or("");
     let (userinfo, hostport) = match authority.rsplit_once('@') {
         Some((u, h)) => (Some(u), h),
         None => (None, authority),
@@ -325,8 +326,8 @@ fn parse_target(url: &str) -> std::result::Result<Target, SsrfBlocked> {
     let (host, port_str) = if hostport.starts_with('[') {
         match hostport.find(']') {
             Some(end) => {
-                let host = &hostport[1..end];
-                let after = &hostport[end + 1..];
+                let host = &hostport.get(1..end).unwrap_or("");
+                let after = &hostport.get((end).saturating_add(1)..).unwrap_or("");
                 let port = after.strip_prefix(':').map(ToString::to_string);
                 (host.to_string(), port)
             }
@@ -366,7 +367,7 @@ fn is_global_v4(a: Ipv4Addr) -> bool {
         let mask = if prefix == 0 {
             0
         } else {
-            u32::MAX << (32 - prefix)
+            u32::MAX << (32usize.saturating_sub(usize::try_from(prefix).unwrap_or(usize::MAX)))
         };
         ip & mask == n & mask
     };
@@ -395,7 +396,7 @@ fn is_global_v6(a: Ipv6Addr) -> bool {
         let mask = if prefix == 0 {
             0
         } else {
-            u128::MAX << (128 - prefix)
+            u128::MAX << (128usize.saturating_sub(usize::try_from(prefix).unwrap_or(usize::MAX)))
         };
         ip & mask == n & mask
     };
@@ -430,7 +431,7 @@ fn embedded_ipv4(a: Ipv6Addr) -> Option<Ipv4Addr> {
     let nat64_known = seg[0] == 0x64 && seg[1] == 0xff9b && seg[2..6].iter().all(|x| *x == 0);
     let nat64_local = seg[0] == 0x64 && seg[1] == 0xff9b && seg[2] == 1;
     if nat64_known || nat64_local {
-        return Some(Ipv4Addr::from((val & 0xFFFF_FFFF) as u32));
+        return Some(Ipv4Addr::from(u32::try_from(val & 0xFFFF_FFFF).unwrap_or_default()));
     }
     if seg[0] == 0x2002 {
         let v4 = (u32::from(seg[1]) << 16) | u32::from(seg[2]);
@@ -541,11 +542,11 @@ fn http_unescape(s: &str) -> String {
             "quot" => Some("\"".to_string()),
             "apos" => Some("'".to_string()),
             "nbsp" => Some("\u{a0}".to_string()),
-            e if e.starts_with("#x") || e.starts_with("#X") => u32::from_str_radix(&e[2..], 16)
+            e if e.starts_with("#x") || e.starts_with("#X") => u32::from_str_radix(&e.get(2..).unwrap_or(""), 16)
                 .ok()
                 .and_then(char::from_u32)
                 .map(|c| c.to_string()),
-            e if e.starts_with('#') => e[1..]
+            e if e.starts_with('#') => e.get(1..).unwrap_or("")
                 .parse::<u32>()
                 .ok()
                 .and_then(char::from_u32)
@@ -565,16 +566,16 @@ fn percent_decode(s: &str) -> String {
     let mut out: Vec<u8> = Vec::new();
     let mut i = 0;
     while i < b.len() {
-        if b[i] == b'%' && i + 2 < b.len() {
-            let h = u8::from_str_radix(&s[i + 1..i + 3], 16);
+        if b.get(i).copied().unwrap_or_default() == b'%' && (i).saturating_add(2) < b.len() {
+            let h = u8::from_str_radix(&s.get((i).saturating_add(1)..(i).saturating_add(3)).unwrap_or(""), 16);
             if let Ok(v) = h {
                 out.push(v);
-                i += 3;
+                i = (i).saturating_add(3);
                 continue;
             }
         }
-        out.push(b[i]);
-        i += 1;
+        out.push(b.get(i).copied().unwrap_or_default());
+        i = (i).saturating_add(1);
     }
     String::from_utf8_lossy(&out).to_string()
 }
@@ -583,7 +584,7 @@ fn percent_encode(s: &str) -> String {
     let mut out = String::new();
     for b in s.bytes() {
         if b.is_ascii_alphanumeric() || b"-._~".contains(&b) {
-            out.push(b as char);
+            out.push(char::from(b));
         } else {
             out.push_str(&format!("%{b:02X}"));
         }
@@ -610,7 +611,7 @@ fn urljoin(base: &str, loc: &str) -> String {
         .split_once('/')
         .map_or("", |x| x.1);
     let dir = match path.rfind('/') {
-        Some(i) => &path[..=i],
+        Some(i) => &path.get(..=i).unwrap_or(""),
         None => "",
     };
     format!("{scheme}://{authority}/{dir}{loc}")
@@ -647,7 +648,7 @@ fn http_get_checked(
     for _hop in 0..=max_redirects {
         let target = parse_target(&current).map_err(|e| e.0)?;
         let addresses =
-            resolve_global(&target.host, target.port, (timeout as f64).min(DNS_TIMEOUT))
+            resolve_global(&target.host, target.port, (f64::from(u32::try_from(timeout).unwrap_or(u32::MAX))).min(DNS_TIMEOUT))
                 .map_err(|e| e.0)?;
         let mut next_url: Option<String> = None;
         let mut last_error: Option<String> = None;
@@ -775,7 +776,7 @@ impl IndexClient {
             );
             match res {
                 Ok((body, _final_url)) => {
-                    self.requests += 1;
+                    self.requests = (self.requests).saturating_add(1);
                     return Ok(String::from_utf8_lossy(&body).to_string());
                 }
                 Err(e) => {
@@ -794,8 +795,8 @@ impl IndexClient {
                     }
                 }
             }
-            if attempt + 1 < self.retries {
-                std::thread::sleep(Duration::from_secs(1 << (attempt + 1)));
+            if (attempt).saturating_add(1) < self.retries {
+                std::thread::sleep(Duration::from_secs(1 << (attempt.saturating_add(1))));
             }
         }
         Err(format!(
@@ -842,7 +843,7 @@ struct Derived {
 fn counts_of(pages: &BTreeSet<String>, namespaces: &[String]) -> BTreeMap<String, i64> {
     let mut c: BTreeMap<String, i64> = BTreeMap::new();
     for k in pages {
-        *c.entry(namespace_of(k, namespaces)).or_insert(0) += 1;
+        *c.entry(namespace_of(k, namespaces)).or_insert(0) = (*c.entry(namespace_of(k, namespaces)).or_insert(0)).saturating_add(1);
     }
     c
 }
@@ -1022,10 +1023,10 @@ fn check_v1(db: &Db, derived: Option<&Derived>, derive_error: Option<&str>) -> C
     let actual_sha = sha256_page_set(&page_set);
     let mut actual_counts: BTreeMap<String, i64> = BTreeMap::new();
     for r in &page_rows {
-        *actual_counts.entry(v_str(r.get("namespace"))).or_insert(0) += 1;
+        *actual_counts.entry(v_str(r.get("namespace"))).or_insert(0) = (*actual_counts.entry(v_str(r.get("namespace"))).or_insert(0)).saturating_add(1);
     }
     let mut problems: Vec<String> = Vec::new();
-    if baseline.as_ref().map_or(-1, |b| v_i64(Some(b))) != page_keys.len() as i64 {
+    if baseline.as_ref().map_or(-1, |b| v_i64(Some(b))) != i64::try_from(page_keys.len()).unwrap_or_default() {
         problems.push(format!(
             "基线页数 {} != 实测 {}",
             v_disp(baseline.as_ref()),
@@ -1078,7 +1079,7 @@ fn check_v1(db: &Db, derived: Option<&Derived>, derive_error: Option<&str>) -> C
                 fmt_items(&d.errors, 10)
             ));
         }
-        if Some(d.baseline as i64) != baseline.as_ref().map(|b| v_i64(Some(b))) {
+        if Some(i64::try_from(d.baseline).unwrap_or_default()) != baseline.as_ref().map(|b| v_i64(Some(b))) {
             problems.push(format!(
                 "派生页数 {} != 基线 {}",
                 d.baseline,
@@ -1173,7 +1174,7 @@ fn check_v2(db: &Db, root: &Path) -> CheckResult {
             continue;
         }
         let digest = sha256_file(&md).unwrap_or_default();
-        checked += 1;
+        checked = (checked).saturating_add(1);
         if recorded.is_empty() {
             bad_hash.push(format!(
                 "{key}：sha256_markdown 为空，实测 {}…",
@@ -1405,7 +1406,7 @@ fn check_v4(db: &Db) -> CheckResult {
     let actual = format!(
         "links 外链 {} 个；覆盖 {}，未覆盖 {}；pages 外链 {}，无对应链接 {}",
         link_urls.len(),
-        link_urls.len() - uncovered.len(),
+        (link_urls.len()).saturating_sub(uncovered.len()),
         uncovered.len(),
         page_urls.len(),
         orphan.len()
@@ -1577,7 +1578,7 @@ fn check_v10(root: &Path, db_path: &Path) -> CheckResult {
             transient.push(format!("{}（库临时件）", rel_display(root, &path)));
             continue;
         }
-        file_count += 1;
+        file_count = (file_count).saturating_add(1);
         if !ALLOWED_TEXT_EXT.contains(&suffix.as_str()) {
             violations_ext.push(format!(
                 "{}（{}）",
@@ -1589,7 +1590,7 @@ fn check_v10(root: &Path, db_path: &Path) -> CheckResult {
                 }
             ));
         }
-        let head = fs::read(&path).map(|b| b[..b.len().min(8)].to_vec());
+        let head = fs::read(&path).map(|b| b.get(..b.len().min(8)).unwrap_or(&[]).to_vec());
         match head {
             Err(e) => {
                 violations_magic.push(format!("{}（读取失败：{e}）", rel_display(root, &path)));
@@ -1838,7 +1839,7 @@ fn write_verification(
     let stamp = now_iso();
     let mut sql = String::new();
     for item in results {
-        next_id += 1;
+        next_id = (next_id).saturating_add(1);
         sql.push_str(&format!(
             "INSERT INTO verification (id, run_id, round, check_id, check_name, expected, actual, passed, detail, verified_at) VALUES ({}, {}, {}, {}, {}, {}, {}, {}, {}, {});\n",
             next_id,
@@ -1895,9 +1896,9 @@ fn check_runtime(db: &Db, repo: &Path) -> (Option<String>, Option<String>) {
             }
             Some(Value::String(s)) => {
                 if let Some(pos) = s.find("storage_version") {
-                    let rest = &s[pos..];
+                    let rest = &s.get(pos..).unwrap_or("");
                     if let Some(eq) = rest.find('=') {
-                        let val: String = rest[eq + 1..]
+                        let val: String = rest.get((eq).saturating_add(1)..).unwrap_or("")
                             .chars()
                             .take_while(|c| *c != ',' && *c != '}' && *c != ']')
                             .collect();
@@ -2066,7 +2067,7 @@ fn build_fixture(db_path: &Path, root: &Path, schema_text: &str, drop_block_uniq
             ("status", s_lit("active")),
             ("md_path", s_lit(md)),
             ("sha256_markdown", s_lit(&sha256_bytes(md_text.as_bytes()))),
-            ("char_count", n_lit(char_len(md_text) as i64)),
+            ("char_count", n_lit(i64::try_from(char_len(md_text)).unwrap_or_default())),
             ("fetch_mode", s_lit("live")),
             (
                 "extraction_method",
@@ -2096,10 +2097,10 @@ fn build_fixture(db_path: &Path, root: &Path, schema_text: &str, drop_block_uniq
         sql.push_str(&insert_sql(
             "fulltext",
             &[
-                ("id", n_lit(i as i64 + 1)),
+                ("id", n_lit((i64::try_from(i).unwrap_or(i64::MAX)).saturating_add(1))),
                 ("page_key", s_lit(key)),
                 ("content", s_lit(body)),
-                ("char_count", n_lit(char_len(body) as i64)),
+                ("char_count", n_lit(i64::try_from(char_len(body)).unwrap_or_default())),
                 ("extraction_method", s_lit("wikitext")),
                 ("encoding", s_lit("utf-8")),
                 ("line_ending", s_lit("lf")),
@@ -2115,7 +2116,7 @@ fn build_fixture(db_path: &Path, root: &Path, schema_text: &str, drop_block_uniq
         sql.push_str(&insert_sql(
             "fulltext_blocks",
             &[
-                ("id", n_lit(i as i64 + 1)),
+                ("id", n_lit((i64::try_from(i).unwrap_or(i64::MAX)).saturating_add(1))),
                 ("page_key", s_lit(key)),
                 ("block_index", n_lit(0)),
                 ("block_type", s_lit("heading")),
@@ -2173,7 +2174,7 @@ fn build_fixture(db_path: &Path, root: &Path, schema_text: &str, drop_block_uniq
         sql.push_str(&insert_sql(
             "conversions",
             &[
-                ("id", n_lit(i as i64 + 1)),
+                ("id", n_lit((i64::try_from(i).unwrap_or(i64::MAX)).saturating_add(1))),
                 ("page_key", s_lit(key)),
                 ("converter", s_lit(converter)),
                 ("converter_version", s_lit("tuhs-md/1.0")),
@@ -2284,7 +2285,7 @@ fn cmd_selftest(repo: &Path) -> i32 {
 
     macro_rules! check {
         ($label:expr, $cond:expr, $detail:expr) => {{
-            checks += 1;
+            checks = (checks).saturating_add(1);
             if $cond {
                 say!("  PASS {}", $label);
             } else {
@@ -2486,10 +2487,10 @@ fn parse_args(args: &[String]) -> Result<Opts, String> {
     };
     let mut i = 0;
     while i < args.len() {
-        match args[i].as_str() {
+        match args.get(i).cloned().unwrap_or_default().as_str() {
             "--db" | "--root" | "--round" => {
-                let key = args[i].clone();
-                let v = match args.get(i + 1) {
+                let key = args.get(i).cloned().unwrap_or_default().clone();
+                let v = match args.get((i).saturating_add(1)) {
                     Some(v) => v.clone(),
                     None => return Err(format!("argument {key}: expected one argument")),
                 };
@@ -2498,7 +2499,7 @@ fn parse_args(args: &[String]) -> Result<Opts, String> {
                     "--root" => o.root = Some(v),
                     _ => o.round = v,
                 }
-                i += 1;
+                i = (i).saturating_add(1);
             }
             "--offline" => o.offline = true,
             "--selftest" => o.selftest = true,
@@ -2510,7 +2511,7 @@ fn parse_args(args: &[String]) -> Result<Opts, String> {
             }
             other => return Err(format!("unrecognized arguments: {other}")),
         }
-        i += 1;
+        i = (i).saturating_add(1);
     }
     Ok(o)
 }
@@ -2620,7 +2621,7 @@ fn main_flow(repo: &Path, o: &Opts) -> i32 {
     );
     say!(
         "[summary] PASS {}／FAIL {}{}",
-        results.len() - failed.len(),
+        (results.len()).saturating_sub(failed.len()),
         failed.len(),
         if failed.is_empty() {
             String::new()
@@ -2661,7 +2662,7 @@ fn py_path_display(p: &Path) -> String {
 
 pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
     match parse_args(args) {
-        Ok(o) => Ok(ExitCode::from(main_flow(root, &o) as u8)),
+        Ok(o) => Ok(ExitCode::from(u8::try_from(main_flow(root, &o)).unwrap_or_default())),
         Err(msg) if msg.is_empty() => Ok(ExitCode::SUCCESS),
         Err(msg) => {
             esay!("dbtool verify-tuhs-wiki-sql: error: {msg}");

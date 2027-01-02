@@ -3,6 +3,7 @@
 //! 来源：101 号文 §九 P3-12。判据 A—J 十组：卷数／卷题／七条卷序约束（按内容关键词独立识别）／
 //! 独立计数与口径串比对／卷导言与分工注／述评恒末／章节号连续性／迁移留痕反向枚举／台账条数／
 //! 关键卷结构抽查。只读；输出与 Python 版逐字节同构。
+#![expect(clippy::print_stdout, reason = "CLI 工具正常输出")]
 
 use anyhow::Result;
 use regex::Regex;

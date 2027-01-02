@@ -9,6 +9,7 @@
 //!
 //! 退出码：0＝无 FAIL；1＝有 FAIL；2＝范围目录缺失。
 //! `--selftest` 正样本＋四类负向夹具＋白名单正例；`--list` 打印检查对象。
+#![expect(clippy::print_stdout, reason = "CLI 工具正常输出")]
 
 use anyhow::{Context, Result, bail};
 use regex::Regex;
