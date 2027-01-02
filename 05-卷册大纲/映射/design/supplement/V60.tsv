@@ -955,3 +955,23 @@ V60.6.8.4	corpus_gap	13583	CL-RM-512102	official_doc	primary	D2	w2g8-b241	supple
 V60.6.8.4	corpus_gap	13584	CL-RM-512103	official_doc	primary	D2	w2g8-b241	supplemented	sendmail 8.12.11 LICENSE 第 3 条：版权声明改为 1998-2003 Sendmail, Inc.（Revision 8.11.2.1，2003-04-19）
 V60.6.8.4	corpus_gap	13587	CL-RM-512104	official_doc	primary	D2	w2g8-b241	supplemented	sendmail 8.14.9 LICENSE 第 6 条：免责声明仍写 SENDMAIL, INC.（同件第 3 条已改 Proofpoint, Inc.）
 V60.6.8.4	corpus_gap	13587	CL-RM-512105	official_doc	primary	D2	w2g8-b241	supplemented	sendmail 8.14.9 sendmail.h：文件头为 1998-2013 Proofpoint, Inc.，与 LICENSE 的 1998-2014 不一致
+V60.7.5.2	corpus_gap	13588	CL-RM-512137	official_doc	primary	D2	w2g8-b246	supplemented	ISC BIND 9 页 Why use BIND 9?：熟悉 BIND 9 的工程师多于任何其他系统
+V60.7.5.2	corpus_gap	13588	CL-RM-512138	official_doc	primary	D2	w2g8-b246	supplemented	ISC BIND 9 页：多数操作系统提供 BIND 9 发行包，默认值可能不同
+V60.7.5.2	corpus_gap	13589	CL-RM-512139	official_doc	primary	D2	w2g8-b246	supplemented	NIST SP 800-81-2 §7.2.6：许多 Unix 版本默认安装 BIND
+V60.7.5.2	corpus_gap	13590	CL-RM-512140	official_doc	primary	D2	w2g8-b246	supplemented	BIND Forum 通讯（2004-03）HISTORY 栏：简单许可允许无费再分发、鼓励嵌入
+V60.7.5.3	corpus_gap	13591	CL-RM-512141	official_doc	primary	D2	w2g8-b246	supplemented	RFC 4033 Abstract：DNSSEC 增加数据来源认证与数据完整性
+V60.7.5.3	corpus_gap	13591	CL-RM-512142	official_doc	primary	D2	w2g8-b246	supplemented	RFC 4033 §1：来源认证与完整性保护，不提供保密性
+V60.7.5.3	corpus_gap	13591	CL-RM-512143	official_doc	primary	D2	w2g8-b246	supplemented	RFC 4033 §3：来源认证与完整性保证服务，含认证性否定存在
+V60.7.5.3	corpus_gap	13591	CL-RM-512144	official_doc	primary	D2	w2g8-b246	supplemented	RFC 4033 §3：四类新资源记录与两个新头位
+V60.7.5.4	corpus_gap	13592	CL-RM-512145	official_doc	primary	D2	w2g8-b246	supplemented	RFC 6781 §3.1：验证协议不区分 DNSKEY 类型，区分动机纯属运维
+V60.7.5.4	corpus_gap	13592	CL-RM-512146	official_doc	primary	D2	w2g8-b246	supplemented	RFC 6781 §3.1：KSK 只签区顶点 DNSKEY RRset，ZSK 签其余 RRset
+V60.7.5.4	corpus_gap	13593	CL-RM-512147	official_doc	primary	D2	w2g8-b246	supplemented	RFC 4035 §2.4：DS 记录在区之间建立认证链
+V60.7.5.4	corpus_gap	13593	CL-RM-512148	official_doc	primary	D2	w2g8-b246	supplemented	RFC 4035 §2.1：区顶点 DNSKEY 作安全入口，供父区 DS 指向
+V60.7.5.5	corpus_gap	13590	CL-RM-512149	official_doc	primary	D2	w2g8-b246	supplemented	BIND Forum 通讯（2004-03）HISTORY 栏：BIND 运行 ISC 域名调查所发现服务器的 80%
+V60.7.5.5	corpus_gap	13594	CL-RM-512150	official_doc	primary	D2	w2g8-b246	supplemented	Measurement Factory 2007-10 调查 Dataset II：BIND 9 84.60%、BIND 8 6.58%
+V60.7.5.5	corpus_gap	13594	CL-RM-512151	official_doc	primary	D2	w2g8-b246	supplemented	Measurement Factory 2007-10 调查注记：61,684 台未能识别，百分比只按可识别者计
+V60.7.5.5	corpus_gap	13595	CL-RM-512152	official_doc	primary	D2	w2g8-b246	supplemented	Measurement Factory 2008-10 调查：BIND 占 Dataset I 42.54%、Dataset II 58.65%
+V60.7.6.1	corpus_gap	2512	CL-RM-512153	official_doc	primary	D2	w2g8-b246	supplemented	ISC 史页 ref2512：伯克利研究生项目，初建团队四人
+V60.7.6.1	corpus_gap	2512	CL-RM-512154	official_doc	primary	D2	w2g8-b246	supplemented	ISC 史页 ref2512：4.9／4.9.1 由 DEC 发布，DEC 雇员 Vixie 成为主要看护人
+V60.7.6.1	corpus_gap	2512	CL-RM-512155	official_doc	primary	D2	w2g8-b246	supplemented	ISC 史页 ref2512：Vixie 以自办公司 Vixie Enterprises 赞助 4.9.2
+V60.7.6.1	corpus_gap	2512	CL-RM-512156	official_doc	primary	D2	w2g8-b246	supplemented	ISC 史页 ref2512：初建团队仅 Mark Andrews 仍在，Evan Hunt 2007 年加入
