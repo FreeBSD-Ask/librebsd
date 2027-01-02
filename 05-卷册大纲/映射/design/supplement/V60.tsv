@@ -654,3 +654,103 @@ V60.6.1.5	corpus_gap	13393	CL-RM-511289	official_doc	primary	D2	w2g8-b235	supple
 V60.6.1.5	corpus_gap	13393	CL-RM-511290	official_doc	primary	D2	w2g8-b235	supplemented	RFC 822 §1.1：some message systems 存储格式不同；specification 为 passed BETWEEN hosts 的内容格式定义。
 V60.6.1.5	corpus_gap	13397	CL-RM-511291	official_doc	primary	D2	w2g8-b235	supplemented	intro.me 设计目标（2）Reliability：anomalous message formats、improperly formated addresses、blanks in names、field semantics 解释不同；obscure features 难以支持却必须支持。
 V60.6.1.5	corpus_gap	13395	CL-RM-511292	official_doc	primary	D2	w2g8-b235	supplemented	4.2BSD mailaddr(7) Differences with ARPA Protocols：ARPA 顶层域只有 .ARPA、主机说明一级；eric@monet.Berkeley.ARPA 不合 ARPA 规程，输出 ARPANET 时转为 eric%monet@Berkeley.ARPA。
+V60.5.5.4	corpus_gap	13420	CL-RM-511449	official_doc	primary	D2	w2g8-b232	supplemented	5.5.4｜OpenBSD traceroute(8)：datalen 默认值随协议而异。
+V60.5.5.4	corpus_gap	13420	CL-RM-511450	official_doc	primary	D2	w2g8-b232	supplemented	5.5.4｜OpenBSD traceroute(8)：-l 与不对称路由。
+V60.5.5.4	corpus_gap	13377	CL-RM-511451	official_doc	primary	D2	w2g8-b232	supplemented	5.5.4｜FreeBSD traceroute(8)：多网关回应之印。
+V60.5.5.4	corpus_gap	13421	CL-RM-511452	official_doc	primary	D2	w2g8-b232	supplemented	5.5.4｜RFC 1393：既有算法缺点清单。
+V60.5.5.5	corpus_gap	13420	CL-RM-511453	official_doc	primary	D2	w2g8-b232	supplemented	5.5.5｜OpenBSD traceroute(8) HISTORY：探测协议的三段沿革。
+V60.5.5.5	corpus_gap	13420	CL-RM-511454	official_doc	primary	D2	w2g8-b232	supplemented	5.5.5｜OpenBSD traceroute(8)：-P 改协议。
+V60.5.5.5	corpus_gap	13420	CL-RM-511455	official_doc	primary	D2	w2g8-b232	supplemented	5.5.5｜OpenBSD traceroute(8) HISTORY：IPv6 版本之出。
+V60.5.5.5	corpus_gap	13421	CL-RM-511456	official_doc	primary	D2	w2g8-b232	supplemented	5.5.5｜RFC 1393：协议替代提案之旨。
+V60.5.6.2	corpus_gap	13422	CL-RM-511457	official_doc	primary	D2	w2g8-b232	supplemented	5.6.2｜RFC 854：NVT 之定义。
+V60.5.6.2	corpus_gap	13422	CL-RM-511458	official_doc	primary	D2	w2g8-b232	supplemented	5.6.2｜RFC 854：选项未启用时的 NVT 底态。
+V60.5.6.2	corpus_gap	13423	CL-RM-511459	official_doc	primary	D2	w2g8-b232	supplemented	5.6.2｜FreeBSD telnetd(8)：伪终端之接。
+V60.5.6.2	corpus_gap	13424	CL-RM-511460	official_doc	primary	D2	w2g8-b232	supplemented	5.6.2｜FreeBSD telnet(1)：LINEMODE 回退之约。
+V60.5.6.3	corpus_gap	10975	CL-RM-511461	official_doc	primary	D2	w2g8-b232	supplemented	5.6.3｜FreeBSD rlogind(8) BUGS：信任前提之自白。
+V60.5.6.3	corpus_gap	10975	CL-RM-511462	official_doc	primary	D2	w2g8-b232	supplemented	5.6.3｜FreeBSD rlogind(8)：受信主机特权端口认证。
+V60.5.6.3	corpus_gap	13126	CL-RM-511463	official_doc	primary	D2	w2g8-b232	supplemented	5.6.3｜FreeBSD 手册安全章：未加密之险。
+V60.5.6.3	corpus_gap	12220	CL-RM-511464	official_doc	primary	D2	w2g8-b232	supplemented	5.6.3｜OpenBSD ssh(1)：加密通信之旨。
+V60.5.6.4	corpus_gap	10976	CL-RM-511465	official_doc	primary	D2	w2g8-b232	supplemented	5.6.4｜FreeBSD rsh(1)：执行命令与标准流对接。
+V60.5.6.4	corpus_gap	13424	CL-RM-511466	official_doc	primary	D2	w2g8-b232	supplemented	5.6.4｜FreeBSD telnet(1)：命令模式。
+V60.5.6.4	corpus_gap	13424	CL-RM-511467	official_doc	primary	D2	w2g8-b232	supplemented	5.6.4｜FreeBSD telnet(1)：-r 仿 rlogin。
+V60.5.6.4	corpus_gap	12220	CL-RM-511468	official_doc	primary	D2	w2g8-b232	supplemented	5.6.4｜OpenBSD ssh(1)：登录与执行命令之自述。
+V60.5.7.5	corpus_gap	13428	CL-RM-511469	official_doc	primary	D2	w2g8-b234	supplemented	Handbook 7.7.1 节原文记 No route to host 与 ping 权限错误两症的着手点。
+V60.5.7.5	corpus_gap	10557	CL-RM-511470	official_doc	primary	D2	w2g8-b234	supplemented	复用 ref10557 的 fulltext（FreeBSD 15.1 netstat(1)）逐字引文。
+V60.5.7.5	corpus_gap	13377	CL-RM-511471	official_doc	primary	D2	w2g8-b234	supplemented	复用 ref13377（b231 已建 traceroute(8) 卡，同 URL）；引文为该页 DESCRIPTION 原文。
+V60.5.7.5	corpus_gap	13427	CL-RM-511472	official_doc	primary	D2	w2g8-b234	supplemented	ifconfig(8) DESCRIPTION 原文记配置职责。
+V60.5.9.1	corpus_gap	13425	CL-RM-511473	official_doc	primary	D2	w2g8-b234	supplemented	FreeBSD nc(1) NAME 行与 DESCRIPTION 原文。
+V60.5.9.1	corpus_gap	13425	CL-RM-511474	official_doc	primary	D2	w2g8-b234	supplemented	FreeBSD nc(1) -l 选项原文。
+V60.5.9.1	corpus_gap	13426	CL-RM-511475	official_doc	primary	D2	w2g8-b234	supplemented	OpenBSD nc(1) DESCRIPTION 原文（与 FreeBSD 页同文）。
+V60.5.9.1	corpus_gap	13425	CL-RM-511476	official_doc	primary	D2	w2g8-b234	supplemented	FreeBSD nc(1) CLIENT/SERVER MODEL 段原文。
+V60.5.9.3	corpus_gap	13425	CL-RM-511477	official_doc	primary	D2	w2g8-b234	supplemented	FreeBSD nc(1) PORT SCANNING 段原文。
+V60.5.9.3	corpus_gap	13426	CL-RM-511478	official_doc	primary	D2	w2g8-b234	supplemented	OpenBSD nc(1) -z 选项原文。
+V60.5.9.3	corpus_gap	13429	CL-RM-511479	official_doc	primary	D2	w2g8-b234	supplemented	Nmap 官方文档 Port Scanning Techniques 页 -sT 段原文。
+V60.5.9.3	corpus_gap	13425	CL-RM-511480	official_doc	primary	D2	w2g8-b234	supplemented	FreeBSD nc(1) CAVEATS 段原文。
+V60.5.9.4	corpus_gap	13425	CL-RM-511481	official_doc	primary	D2	w2g8-b234	supplemented	FreeBSD nc(1) -x 选项原文。
+V60.5.9.4	corpus_gap	13425	CL-RM-511482	official_doc	primary	D2	w2g8-b234	supplemented	FreeBSD nc(1) -X 选项原文。
+V60.5.9.4	corpus_gap	13432	CL-RM-511483	official_doc	primary	D2	w2g8-b234	supplemented	OpenBSD ssh_config(5) ProxyCommand 段原文。
+V60.5.9.4	corpus_gap	13431	CL-RM-511484	official_doc	primary	D2	w2g8-b234	supplemented	MITRE ATT&CK T1095 页软件使用表原文。
+V60.5.9.5	corpus_gap	13425	CL-RM-511485	official_doc	primary	D2	w2g8-b234	supplemented	FreeBSD nc(1) Common uses 段原文。
+V60.5.9.5	corpus_gap	13430	CL-RM-511486	official_doc	primary	D2	w2g8-b234	supplemented	Nmap 官方 Ncat 项目页原文。
+V60.5.9.5	corpus_gap	13425	CL-RM-511487	official_doc	primary	D2	w2g8-b234	supplemented	FreeBSD nc(1) AUTHORS 段原文。
+V60.5.9.5	corpus_gap	13426	CL-RM-511488	official_doc	primary	D2	w2g8-b234	supplemented	OpenBSD nc(1) -c 选项原文。
+V60.6.3.2	corpus_gap	2713	CL-RM-511489	official_doc	primary	D2	w2g8-b237	supplemented	SENDMAIL 论文 §3.7.4：地址解析的核心为改写规则，有序模式—替换表，逐条作用；连字断痕照录
+V60.6.3.2	corpus_gap	1550	CL-RM-511490	official_doc	primary	D2	w2g8-b237	supplemented	SMM:8 §5.1：改写规则为有序产生式系统，LHS 匹配、RHS 替换
+V60.6.3.2	corpus_gap	1550	CL-RM-511491	official_doc	primary	D2	w2g8-b237	supplemented	SMM:8 §5.1.3：规则集三化为规范形式，先于任何地址处理
+V60.6.3.2	corpus_gap	11531	CL-RM-511492	official_doc	primary	D2	w2g8-b237	supplemented	FreeBSD sendmail(8) -bt：地址测试模式显示解析步骤
+V60.6.3.3	corpus_gap	13396	CL-RM-511493	official_doc	primary	D2	w2g8-b237	supplemented	4.2BSD sendmail(8)：无标志时读标准输入至 control-D 或单点行，投递
+V60.6.3.3	corpus_gap	11531	CL-RM-511494	official_doc	primary	D2	w2g8-b237	supplemented	FreeBSD sendmail(8)：-bd 后台守护监听 25 端口，-bD 同而前台
+V60.6.3.3	corpus_gap	13433	CL-RM-511495	official_doc	primary	D2	w2g8-b237	supplemented	SMM 8.12 §3.2 Daemon Mode：-bd 由 /etc/rc 启动，可与 -q 合并
+V60.6.3.3	corpus_gap	13435	CL-RM-511496	official_doc	primary	D2	w2g8-b237	supplemented	SMM 8.12 §1.3.12：mailq 链接模拟 -bp 打印队列
+V60.6.3.4	corpus_gap	13396	CL-RM-511497	official_doc	primary	D2	w2g8-b237	supplemented	4.2BSD sendmail(8)：不作界面例程，只投递预先格式化报文
+V60.6.3.4	corpus_gap	2713	CL-RM-511498	official_doc	primary	D2	w2g8-b237	supplemented	SENDMAIL 论文 §2.1：sendmail 既不与用户交互，也不实际投递
+V60.6.3.4	corpus_gap	11531	CL-RM-511499	official_doc	primary	D2	w2g8-b237	supplemented	FreeBSD sendmail(8)：不作界面例程，只投递预先格式化报文（换行连字符照录）
+V60.6.3.4	corpus_gap	1550	CL-RM-511500	official_doc	primary	D2	w2g8-b237	supplemented	SMM:8 UserSubmission：直接来自 Mail User Agent 的初始提交
+V60.6.3.5	corpus_gap	2713	CL-RM-511501	official_doc	primary	D2	w2g8-b237	supplemented	SENDMAIL 论文 Features(5)：队列存待重试邮件，作崩溃缓冲；连字断痕照录
+V60.6.3.5	corpus_gap	2713	CL-RM-511502	official_doc	primary	D2	w2g8-b237	supplemented	SENDMAIL 论文 §3.6：临时失败入队，控制文件存头、数据文件为原临时文件；连字断痕照录
+V60.6.3.5	corpus_gap	13435	CL-RM-511503	official_doc	primary	D2	w2g8-b237	supplemented	SMM 8.12 §1.3.9 /etc/rc：重启启动守护，监听 SMTP 并周期处理队列
+V60.6.3.5	corpus_gap	11531	CL-RM-511504	official_doc	primary	D2	w2g8-b237	supplemented	FreeBSD sendmail(8) CheckpointInterval：队列检查点，避免崩溃后过度重投
+V60.6.4.1	corpus_gap	13434	CL-RM-511505	official_doc	primary	D2	w2g8-b237	supplemented	cf/README：.mc 须经 m4 处理产生 .cf，预载 cf.m4
+V60.6.4.1	corpus_gap	13434	CL-RM-511506	official_doc	primary	D2	w2g8-b237	supplemented	cf/README：M4 宏处理器“编译”配置文件，M4 流式
+V60.6.4.1	corpus_gap	13435	CL-RM-511507	official_doc	primary	D2	w2g8-b237	supplemented	SMM 8.12 §1.2：发行版含 m4 配置包，cf 目录源文件由 m4 处理
+V60.6.4.1	corpus_gap	2713	CL-RM-511508	official_doc	primary	D2	w2g8-b237	supplemented	SENDMAIL 论文 §2.5：配置于运行时读 ASCII 文件，内含宏定义、信头声明、邮件器定义与改写规则
+V60.4.1.1	corpus_gap	13333	CL-RM-511555	official_doc	primary	D2	w2g8-b223	supplemented	4.1.1｜4.3BSD termcap(5)：9600 baud 插入行填充实测。
+V60.4.1.1	corpus_gap	13332	CL-RM-511556	official_doc	primary	D2	w2g8-b223	supplemented	4.1.1｜FreeBSD terminfo(5)：$<..> 毫秒延迟与 tputs 填充。
+V60.4.1.1	corpus_gap	2696	CL-RM-511557	official_doc	primary	D2	w2g8-b223	supplemented	4.1.1｜curses 论文（PSD 19）：移动优化与最优屏幕更新（引文归一化空白与断行连字）。
+V60.4.1.1	corpus_gap	10821	CL-RM-511558	official_doc	primary	D2	w2g8-b223	supplemented	4.1.1｜4.4BSD curses(3)：合理优化与屏幕映像（引文照录双空格）。
+V60.4.1.2	corpus_gap	13332	CL-RM-511559	official_doc	primary	D2	w2g8-b223	supplemented	4.1.2｜FreeBSD terminfo(5)：HP2645 行列倒置与两位十进制。
+V60.4.1.2	corpus_gap	13447	CL-RM-511560	official_doc	primary	D2	w2g8-b223	supplemented	4.1.2｜xterm 控制序列文档：CUP 与 CHA、CHT。
+V60.4.1.2	corpus_gap	13333	CL-RM-511561	official_doc	primary	D2	w2g8-b223	supplemented	4.1.2｜4.3BSD termcap(5)：参数化字符串与 cm 两参数（引文按 roff 句读渲染）。
+V60.4.1.2	corpus_gap	2696	CL-RM-511562	official_doc	primary	D2	w2g8-b223	supplemented	4.1.2｜curses 论文（PSD 19）：tgoto() 与绝对寻址（引文归一化空白与断行连字）。
+V60.4.1.3	corpus_gap	13333	CL-RM-511563	official_doc	primary	D2	w2g8-b223	supplemented	4.1.3｜4.3BSD termcap(5)：仿写相似终端、以 vi 逐步检验（引文按 roff 句读渲染）。
+V60.4.1.3	corpus_gap	13340	CL-RM-511564	official_doc	primary	D2	w2g8-b223	supplemented	4.1.3｜terminfo.src 文件头：汇集多家文件与厂商条目。
+V60.4.1.3	corpus_gap	13350	CL-RM-511565	official_doc	primary	D2	w2g8-b223	supplemented	4.1.3｜Writing Programs with NCURSES：数以千计的终端。
+V60.4.1.3	corpus_gap	13341	CL-RM-511566	official_doc	primary	D2	w2g8-b223	supplemented	4.1.3｜ncurses FAQ：1807 处差异与 325 条不在 master 库。
+V60.4.1.5	corpus_gap	2696	CL-RM-511567	official_doc	primary	D2	w2g8-b223	supplemented	4.1.5｜curses 论文（PSD 19）：endwin() 与 curses_termios（引文归一化空白与断行连字）。
+V60.4.1.5	corpus_gap	13333	CL-RM-511568	official_doc	primary	D2	w2g8-b223	supplemented	4.1.5｜4.3BSD termcap(5)：ti 与 te 进出特殊模式（引文按 roff 句读渲染）。
+V60.4.1.5	corpus_gap	13448	CL-RM-511569	official_doc	primary	D2	w2g8-b223	supplemented	4.1.5｜curs_initscr(3x)：endwin 之必需。
+V60.4.1.5	corpus_gap	13449	CL-RM-511570	official_doc	primary	D2	w2g8-b223	supplemented	4.1.5｜tset(1)：reset 命令与 <LF>reset<LF>。
+V60.4.2.1	corpus_gap	13333	CL-RM-511571	official_doc	primary	D2	w2g8-b223	supplemented	4.2.1｜4.3BSD termcap(5)：三类能力与两字母代码（引文按 roff 句读渲染）。
+V60.4.2.1	corpus_gap	13333	CL-RM-511572	official_doc	primary	D2	w2g8-b223	supplemented	4.2.1｜4.3BSD termcap(5)：续行与空字段（引文按 roff 句读渲染）。
+V60.4.2.1	corpus_gap	13332	CL-RM-511573	official_doc	primary	D2	w2g8-b223	supplemented	4.2.1｜FreeBSD terminfo(5)：换行与空白可利读。
+V60.4.2.1	corpus_gap	13340	CL-RM-511574	official_doc	primary	D2	w2g8-b223	supplemented	4.2.1｜terminfo.src 文件头：注释之制。
+V60.6.2.2	corpus_gap	13450	CL-RM-511575	official_doc	primary	D2	w2g8-b236	supplemented	sendmail(8) 手册页修订行：sendmail.8 6.2（5/22/86）与 4.2（7/28/83）
+V60.6.2.2	corpus_gap	13450	CL-RM-511576	official_doc	primary	D2	w2g8-b236	supplemented	sendmail(8)：本地地址查表别名化，反斜杠阻止别名化
+V60.6.2.2	corpus_gap	13451	CL-RM-511577	official_doc	primary	D2	w2g8-b236	supplemented	aliases(5)：别名后按 .forward 转发
+V60.6.2.2	corpus_gap	2713	CL-RM-511578	official_doc	primary	D2	w2g8-b236	supplemented	论文 §3.3：别名／转发／包含三法
+V60.6.2.3	corpus_gap	2713	CL-RM-511579	official_doc	primary	D2	w2g8-b236	supplemented	论文 §2.1：收、编、派三职合于一身
+V60.6.2.3	corpus_gap	2713	CL-RM-511580	official_doc	primary	D2	w2g8-b236	supplemented	论文 §4.2：提交与投递合于一程序
+V60.6.2.3	corpus_gap	11531	CL-RM-511581	official_doc	primary	D2	w2g8-b236	supplemented	FreeBSD sendmail(8)：五个调用名，一个程序
+V60.6.2.3	corpus_gap	11531	CL-RM-511582	official_doc	primary	D2	w2g8-b236	supplemented	FreeBSD sendmail(8)：-bd 守护进程监听 25 端口
+V60.6.2.4	corpus_gap	11531	CL-RM-511583	official_doc	primary	D2	w2g8-b236	supplemented	FreeBSD sendmail(8)：无旗标读标准输入至单句点行
+V60.6.2.4	corpus_gap	11531	CL-RM-511584	official_doc	primary	D2	w2g8-b236	supplemented	FreeBSD sendmail(8)：非用户界面例程
+V60.6.2.4	corpus_gap	13450	CL-RM-511585	official_doc	primary	D2	w2g8-b236	supplemented	4.3BSD sendmail(8)：同一句（roff 源）
+V60.6.2.4	corpus_gap	2713	CL-RM-511586	official_doc	primary	D2	w2g8-b236	supplemented	论文 §2.2.1：收件人作参数、正文走标准输入
+V60.6.2.5	corpus_gap	2713	CL-RM-511587	official_doc	primary	D2	w2g8-b236	supplemented	论文 §4.1：outgrowth 与差异表
+V60.6.2.5	corpus_gap	2713	CL-RM-511588	official_doc	primary	D2	w2g8-b236	supplemented	论文致谢：同事力劝改名
+V60.6.2.5	corpus_gap	2713	CL-RM-511589	official_doc	primary	D2	w2g8-b236	supplemented	论文 §4.1 第 5 项：队列为 sendmail 所增
+V60.6.2.5	corpus_gap	11531	CL-RM-511590	official_doc	primary	D2	w2g8-b236	supplemented	FreeBSD sendmail(8) HISTORY：命令出现于 4.2BSD
+V60.6.3.1	corpus_gap	2713	CL-RM-511591	official_doc	primary	D2	w2g8-b236	supplemented	论文 §3.6：临时失败入队，控制文件记参数
+V60.6.3.1	corpus_gap	13450	CL-RM-511592	official_doc	primary	D2	w2g8-b236	supplemented	4.3BSD sendmail(8) 选项 s：先实例化队列文件
+V60.6.3.1	corpus_gap	11531	CL-RM-511593	official_doc	primary	D2	w2g8-b236	supplemented	FreeBSD sendmail(8)：-q[time] 按间隔巡行队列
+V60.6.3.1	corpus_gap	10866	CL-RM-511594	official_doc	primary	D2	w2g8-b236	supplemented	RFC 1123 §5.3.1.1：失败后延迟重试，间隔至少 30 分钟
