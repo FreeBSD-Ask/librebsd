@@ -1,0 +1,11 @@
+# terminfo(5) — FreeBSD 手册页（终端能力数据库） 引用卡
+
+- **性质**：The FreeBSD Project 页面（`https://man.freebsd.org/cgi/man.cgi?query=terminfo&sektion=5`）
+- **数据库**：新建 ref（2027-01-01 V60 补证批 b224；source_url 四键查重见考据注）
+- **source_url**：<https://man.freebsd.org/cgi/man.cgi?query=terminfo&sektion=5>
+- **quote（逐字，3 处）**：
+  1. The infocmp -f and -W options rely on this to format if-then-else expressions, or to enforce maximum line-width. The resulting formatted terminal description can be read by tic
+  2. The environment variable TERMINFO is checked first, for a terminal database containing the terminal description. * Next, ncurses looks in $HOME/.terminfo for a compiled description. This is an optional feature which may be omitted entirely from the library, or limited to prevent accidental use by privileged applications. * Next, if the environment variable TERMINFO_DIRS is set, ncurses interprets the contents of that variable as a list of colon-separated pathnames of terminal databases to be searched. An empty pathname (i.e., if the variable begins or ends with a colon, or contains adjacent colons) is interpreted as the system location /usr/share/misc/terminfo. * Finally, ncurses searches these compiled-in locations: * a list of directories (@TERMINFO_DIRS@), and * the system terminfo directory, /usr/share/misc/terminfo
+  3. columns cols co number of columns in a line init_tabs it it tabs initially every # spaces lines lines li number of lines on screen or page lines_of_memory lm lm lines of memory if > line. 0 means varies magic_cookie_glitch xmc sg number of blank characters left by smso or rmso padding_baud_rate pb pb lowest baud rate where padding needed virtual_terminal vt vt virtual terminal number (CB/unix) width_status_line wsl ws number of columns in status line
+- **考据注**：FreeBSD man.cgi 的 terminfo(5) 渲染页（页面署 ncurses 6.6，2025-08-16 版；2027-01-01 curl 直取，pre 段抽取）。查重：库内 query=terminfo&sektion=5 零行（既有 ref13243 为 invisible-island 的 terminfo(5)，URL 不同），故新建。引文为 HTML 抽取后连续空白并作单空格，逐字未改。记命名规则（primary name／long name／aliases）、后缀表（十三项）、能力表（columns／lines／lines_of_memory／width_status_line）、检索顺序（TERMINFO／$HOME/.terminfo／TERMINFO_DIRS／编译内目录／系统目录）与 infocmp 格式可由 tic 读取。
+- **考据日期**：2027-01-01（V60 补证批 b224；official_doc／L3）

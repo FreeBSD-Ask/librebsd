@@ -1,0 +1,18 @@
+# termcap(5) — FreeBSD 手册页（终端能力数据库） 引用卡
+
+- **性质**：The FreeBSD Project 页面（`https://man.freebsd.org/cgi/man.cgi?query=termcap&sektion=5`）
+- **数据库**：新建 ref（2027-01-01 V60 补证批 b216；source_url 四键查重见考据注）
+- **source_url**：<https://man.freebsd.org/cgi/man.cgi?query=termcap&sektion=5>
+- **quote（逐字，10 处）**：
+  1. The termcap file is a data base describing terminals, used, for example, by vi(1) and ncurses(3). Terminals are described in termcap by giving a set of capabilities that they have and by describing how operations are performed. Padding requirements and initialization sequences are included in termcap.
+  2. Capabilities in termcap are of three types: Boolean capabilities, which indicate particular features that the terminal has; numeric capabilities, giving the size of the display or the size of other attributes; and string capabilities, which give character sequences that can be used to perform particular terminal operations. All capabilities have two-letter codes.
+  3. A delay in milliseconds may appear after the `=' in such a capability, which causes padding characters to be supplied by tputs(3) after the remainder of the string is sent to provide this delay. The delay can be either a number, such as `20', or a number followed by an `*', such as `3*'. An `*' indicates that the padding required is proportional to the number of lines affected by the operation, and the amount given is the per-affected-line padding required.
+  4. Other capabilities include is, an initialization string for the terminal, and if, the name of a file containing long initialization strings. These strings are expected to set the terminal into modes consistent with the rest of the termcap description. They are normally sent to the terminal by the tset(1) program each time the user logs in.
+  5. To get the padding for insert-line right (if the terminal manufacturer did not document it), a severe test is to use vi(1) to edit /etc/passwd at 9600 baud, delete roughly 16 lines from the middle of the screen, then hit the `u' key several times quickly. If the display messes up, more padding is usually needed.
+  6. Entries in termcap consist of a number of `:'-separated fields. The first entry for each terminal gives the names that are known for the terminal, separated by `|' characters. The first name given is the most common abbreviation for the terminal. The last name given should be a long name fully identifying the terminal, and all others are understood as synonyms for the terminal name.
+  7. If it is necessary to place a : in a capability it must be escaped as \: or be encoded as \072.
+  8. Certain capabilities control padding in the terminal driver. These are primarily needed by hardcopy terminals and are used by the tset(1) program to set terminal driver modes appropriately. Delays embedded in the capabilities cr, sf, le, ff, and ta will cause the appropriate delay bits to be set in the terminal driver. If pb (padding baud rate) is given, these values can be ignored at baud rates below the value of pb.
+  9. The termcap file format appeared in 3BSD.
+  10. The vi(1) program allows only 256 characters for string capabilities, and the routines in termlib(3) do not check for overflow of this buffer. The total length of a single entry (excluding only escaped newlines) may not exceed 1024.
+- **考据注**：本件为 FreeBSD man.cgi 的 termcap(5) 手册页（ASCII 与 HTML 双取核对；页面署 FreeBSD 15.2，December 13, 2009 版）。查重：库内无 man.freebsd.org 的 termcap(5) 条目；既有 ref10769 为 TUHS 收录的 4.4BSD termcap(3)、ref5796 为无 URL 的 Termcap Manual，均不同源，故新建。HTML 抽取后连续空白与换行并作单空格，引文逐字未改。
+- **考据日期**：2027-01-01（V60 补证批 b216；official_doc／L3）

@@ -255,3 +255,342 @@ V60.13.6.4	corpus_gap	13191	CL-RM-510587	official_doc	primary	D2	w2g8-b212	suppl
 V60.13.6.4	corpus_gap	13191	CL-RM-510588	official_doc	primary	D2	w2g8-b212	supplemented	13.6.4｜ports 框架 bdb.mk：BerkeleyDB 6 因 AGPL 不入默认版本集。
 V60.13.6.4	corpus_gap	13193	CL-RM-510589	reference_book	primary	D2	w2g8-b212	supplemented	13.6.4｜FreshPorts db5：废弃之由（EOL upstream, potential security issues）与到期日。
 V60.13.6.4	corpus_gap	13194	CL-RM-510590	reference_book	primary	D2	w2g8-b212	supplemented	13.6.4｜FreshPorts db4：旧版已于 2014-08-31 过期。
+V60.13.4.3	corpus_gap	13197	CL-RM-510622	web_archive	primary	D2	w2g8-b211	supplemented	13.4.3｜Olson 访谈：1996 年 Netscape NLDAP 服务器与 Sleepycat 成立之由
+V60.13.4.3	corpus_gap	13196	CL-RM-510623	academic_work	primary	D2	w2g8-b211	supplemented	13.4.3｜USENIX 1999 论文：LIBTP 原型事务系统未发布
+V60.13.4.3	corpus_gap	13196	CL-RM-510624	academic_work	primary	D2	w2g8-b211	supplemented	13.4.3｜USENIX 1999 论文：2.1 版（1997 年中）加并发访问
+V60.13.4.3	corpus_gap	13198	CL-RM-510625	official_doc	primary	D2	w2g8-b211	supplemented	13.4.3｜Oracle 12c 产品页：Transactional Data Store 加事务与恢复
+V60.13.4.4	corpus_gap	13119	CL-RM-510626	official_doc	primary	D2	w2g8-b211	supplemented	13.4.4｜Oracle BDB 产品页：嵌入式 key-value 数据库库家族
+V60.13.4.4	corpus_gap	13197	CL-RM-510627	web_archive	primary	D2	w2g8-b211	supplemented	13.4.4｜Olson 访谈：Berkeley DB 旨在嵌入应用随其分发
+V60.13.4.4	corpus_gap	13197	CL-RM-510628	web_archive	primary	D2	w2g8-b211	supplemented	13.4.4｜Olson 访谈：邮件系统内部用 BDB 而用户不知
+V60.13.4.4	corpus_gap	13197	CL-RM-510629	web_archive	primary	D2	w2g8-b211	supplemented	13.4.4｜Olson 访谈：Amazon 个性化页面命中 BDB 800 余次
+V60.13.4.5	corpus_gap	13203	CL-RM-510630	web_archive	primary	D2	w2g8-b211	supplemented	13.4.5｜Sleepycat 4.3.29 文档索引：Building Berkeley DB 三平台
+V60.13.4.5	corpus_gap	13202	CL-RM-510631	official_doc	primary	D2	w2g8-b211	supplemented	13.4.5｜Oracle 11g R2 文档索引：仍列 Berkeley DB Porting Guide
+V60.13.4.5	corpus_gap	13200	CL-RM-510632	official_doc	primary	D2	w2g8-b211	supplemented	13.4.5｜Oracle 12c 移植指南前言：移植指南之用途
+V60.13.4.5	corpus_gap	13201	CL-RM-510633	official_doc	primary	D2	w2g8-b211	supplemented	13.4.5｜Oracle 18.1 文档索引：仍列 Berkeley DB Porting Guide
+V60.13.5.1	corpus_gap	13197	CL-RM-510634	web_archive	primary	D2	w2g8-b211	supplemented	13.5.1｜Olson 访谈：Netscape 所建为 NLDAP 服务器（非浏览器）
+V60.13.5.1	corpus_gap	13196	CL-RM-510635	academic_work	primary	D2	w2g8-b211	supplemented	13.5.1｜USENIX 1999 论文：Netscape 的 LDAP 服务器用 BDB
+V60.13.5.1	corpus_gap	13206	CL-RM-510636	official_doc	primary	D2	w2g8-b211	supplemented	13.5.1｜Mozilla NSS 旧文档：key3.db 与 cert8.db
+V60.13.5.1	corpus_gap	13207	CL-RM-510637	official_doc	primary	D2	w2g8-b211	supplemented	13.5.1｜Mozilla NSS 第三方代码表：BerkleyDB（/lib/dbm）
+V60.13.5.2	corpus_gap	13197	CL-RM-510638	web_archive	primary	D2	w2g8-b211	supplemented	13.5.2｜Olson 访谈：新特性与新服务源码由 Sleepycat 自写
+V60.13.5.2	corpus_gap	13196	CL-RM-510639	academic_work	primary	D2	w2g8-b211	supplemented	13.5.2｜USENIX 1999 论文：收费的二进制分发
+V60.13.5.2	corpus_gap	13198	CL-RM-510640	official_doc	primary	D2	w2g8-b211	supplemented	13.5.2｜Oracle 12c 产品页：单一分发含四产品
+V60.13.5.2	corpus_gap	13198	CL-RM-510641	official_doc	primary	D2	w2g8-b211	supplemented	13.5.2｜Oracle 12c 产品页：再分发按所用产品许可
+V60.13.6.5	corpus_gap	13121	CL-RM-510642	official_doc	primary	D2	w2g8-b213	supplemented	V60 补证批 b213；13.6.5 补证；r91 逐字引文。
+V60.13.6.5	corpus_gap	13208	CL-RM-510643	official_doc	primary	D2	w2g8-b213	supplemented	V60 补证批 b213；13.6.5 补证；r1 逐字引文。
+V60.13.6.5	corpus_gap	13208	CL-RM-510644	official_doc	primary	D2	w2g8-b213	supplemented	V60 补证批 b213；13.6.5 补证；r1 逐字引文。
+V60.13.6.5	corpus_gap	13209	CL-RM-510645	official_doc	primary	D2	w2g8-b213	supplemented	V60 补证批 b213；13.6.5 补证；r2 逐字引文。
+V60.13.7.1	corpus_gap	13209	CL-RM-510646	official_doc	primary	D2	w2g8-b213	supplemented	V60 补证批 b213；13.7.1 补证；r2 逐字引文。
+V60.13.7.1	corpus_gap	13209	CL-RM-510647	official_doc	primary	D2	w2g8-b213	supplemented	V60 补证批 b213；13.7.1 补证；r2 逐字引文。
+V60.13.7.1	corpus_gap	13209	CL-RM-510648	official_doc	primary	D2	w2g8-b213	supplemented	V60 补证批 b213；13.7.1 补证；r2 逐字引文。
+V60.13.7.1	corpus_gap	13216	CL-RM-510649	official_doc	primary	D2	w2g8-b213	supplemented	V60 补证批 b213；13.7.1 补证；r9 逐字引文。
+V60.13.7.2	corpus_gap	13210	CL-RM-510650	official_doc	primary	D2	w2g8-b213	supplemented	V60 补证批 b213；13.7.2 补证；r3 逐字引文。
+V60.13.7.2	corpus_gap	13211	CL-RM-510651	official_doc	primary	D2	w2g8-b213	supplemented	V60 补证批 b213；13.7.2 补证；r4 逐字引文。
+V60.13.7.2	corpus_gap	13211	CL-RM-510652	official_doc	primary	D2	w2g8-b213	supplemented	V60 补证批 b213；13.7.2 补证；r4 逐字引文。
+V60.13.7.2	corpus_gap	13211	CL-RM-510653	official_doc	primary	D2	w2g8-b213	supplemented	V60 补证批 b213；13.7.2 补证；r4 逐字引文。
+V60.13.7.3	corpus_gap	13213	CL-RM-510654	official_doc	primary	D2	w2g8-b213	supplemented	V60 补证批 b213；13.7.3 补证；r6 逐字引文。
+V60.13.7.3	corpus_gap	13214	CL-RM-510655	official_doc	primary	D2	w2g8-b213	supplemented	V60 补证批 b213；13.7.3 补证；r7 逐字引文。
+V60.13.7.3	corpus_gap	13208	CL-RM-510656	official_doc	primary	D2	w2g8-b213	supplemented	V60 补证批 b213；13.7.3 补证；r1 逐字引文。
+V60.13.7.3	corpus_gap	13208	CL-RM-510657	official_doc	primary	D2	w2g8-b213	supplemented	V60 补证批 b213；13.7.3 补证；r1 逐字引文。
+V60.13.7.4	corpus_gap	13212	CL-RM-510658	official_doc	primary	D2	w2g8-b213	supplemented	V60 补证批 b213；13.7.4 补证；r5 逐字引文。
+V60.13.7.4	corpus_gap	13215	CL-RM-510659	official_doc	primary	D2	w2g8-b213	supplemented	V60 补证批 b213；13.7.4 补证；r8 逐字引文。
+V60.13.7.4	corpus_gap	13215	CL-RM-510660	official_doc	primary	D2	w2g8-b213	supplemented	V60 补证批 b213；13.7.4 补证；r8 逐字引文。
+V60.13.7.4	corpus_gap	13209	CL-RM-510661	official_doc	primary	D2	w2g8-b213	supplemented	V60 补证批 b213；13.7.4 补证；r2 逐字引文。
+V60.13.7.5	corpus_gap	13119	CL-RM-510662	official_doc	primary	D2	w2g8-b214	supplemented	自研库层：伯克利自研的嵌入式库（Oracle 产品页）。
+V60.13.7.5	corpus_gap	13217	CL-RM-510663	official_doc	primary	D2	w2g8-b214	supplemented	自研库层：基础系统 libc 内的 dbopen(3) 接口。
+V60.13.7.5	corpus_gap	13218	CL-RM-510664	reference_book	primary	D2	w2g8-b214	supplemented	移植库层：MySQL 服务器以 FreeBSD ports 端口形式移植与打包。
+V60.13.7.5	corpus_gap	13219	CL-RM-510665	reference_book	primary	D2	w2g8-b214	supplemented	客户端库层：仅有客户端库，且厂商不背书。
+V60.13.8.1	corpus_gap	13221	CL-RM-510666	web_archive	primary	D2	w2g8-b214	supplemented	起源时（2009 年）的项目首页无起源自述。
+V60.13.8.1	corpus_gap	13222	CL-RM-510667	web_archive	primary	D2	w2g8-b214	supplemented	起源时的 FAQ 以功能比较作答，无起源自述。
+V60.13.8.1	corpus_gap	13223	CL-RM-510668	web_archive	primary	D2	w2g8-b214	supplemented	本批所取最早的自述：只到 scale LLOOGG 一句，未展开实时统计页面需求。
+V60.13.8.1	corpus_gap	13224	CL-RM-510669	official_doc	primary	D2	w2g8-b214	supplemented	事后追述补出动因与场景（README 另记访问实时显示）。
+V60.13.8.2	corpus_gap	13225	CL-RM-510670	official_doc	primary	D2	w2g8-b214	supplemented	分叉版本按版本条目持续发行（大版本线）。
+V60.13.8.2	corpus_gap	13225	CL-RM-510671	official_doc	primary	D2	w2g8-b214	supplemented	分叉首发版本 7.2.5 的发行日。
+V60.13.8.2	corpus_gap	13226	CL-RM-510672	official_doc	primary	D2	w2g8-b214	supplemented	发行节奏的成文口径。
+V60.13.8.2	corpus_gap	13227	CL-RM-510673	news	primary	D2	w2g8-b214	supplemented	大版本年度节奏的预告（Releases 页记 8.0.0 于 2024-09-16 发行）。
+V60.13.8.3	corpus_gap	13228	CL-RM-510674	official_doc	primary	D2	w2g8-b214	supplemented	触发：许可变更（自 7.4 起）。
+V60.13.8.3	corpus_gap	13229	CL-RM-510675	news	primary	D2	w2g8-b214	supplemented	承接：以 Redis 7.2.4 为基线的分叉与 BSD 3-clause 许可。
+V60.13.8.3	corpus_gap	13230	CL-RM-510676	official_doc	primary	D2	w2g8-b214	supplemented	动因：共同体对继续自由使用（BSD 许可）的需求。
+V60.13.8.3	corpus_gap	13230	CL-RM-510677	official_doc	primary	D2	w2g8-b214	supplemented	许可定性：新许可不满足开源许可判据。
+V60.13.8.4	corpus_gap	13231	CL-RM-510678	official_doc	primary	D2	w2g8-b214	supplemented	商业库入 Linux：SQL Server 2017。
+V60.13.8.4	corpus_gap	13232	CL-RM-510679	official_doc	primary	D2	w2g8-b214	supplemented	同引擎：SQL Server 2017 起 Linux 与 Windows 同引擎。
+V60.13.8.4	corpus_gap	13233	CL-RM-510680	web_archive	primary	D2	w2g8-b214	supplemented	商业库入 Linux：Oracle 的 1999—2000 条目（同页另有 11/10/99 与 Red Hat 联合条目）。
+V60.13.8.4	corpus_gap	13234	CL-RM-510681	web_archive	primary	D2	w2g8-b214	supplemented	商业库入 Linux：IBM 页面有而年份无（年表缺口）。
+V60.2.5.5	corpus_gap	2724	CL-RM-510682	official_doc	primary	D2	w2g8-b218	supplemented	nvi 参考手册（ref2724 全文）Additional Features 节首段。
+V60.2.5.5	corpus_gap	2724	CL-RM-510683	official_doc	primary	D2	w2g8-b218	supplemented	nvi 参考手册（ref2724 全文）Startup Information 节。
+V60.2.5.5	corpus_gap	13252	CL-RM-510684	official_doc	primary	D2	w2g8-b218	supplemented	FreeBSD vi(1) 手册页 SET OPTIONS 节。
+V60.2.5.5	corpus_gap	13252	CL-RM-510685	official_doc	primary	D2	w2g8-b218	supplemented	FreeBSD vi(1) 手册页 SET OPTIONS 节 extended 条。
+V60.2.7.2	corpus_gap	13255	CL-RM-510686	official_doc	primary	D2	w2g8-b218	supplemented	OpenBSD cvsweb usr.bin/vi/README 纯文本（HEAD）。
+V60.2.7.2	corpus_gap	13259	CL-RM-510687	official_doc	primary	D2	w2g8-b218	supplemented	FreeBSD usr.bin/vi/Makefile（cgit plain）。
+V60.2.7.2	corpus_gap	13257	CL-RM-510688	official_doc	primary	D2	w2g8-b218	supplemented	NetBSD external/bsd/nvi/nvi2netbsd 导入说明。
+V60.2.7.2	corpus_gap	13252	CL-RM-510689	official_doc	primary	D2	w2g8-b218	supplemented	FreeBSD vi(1) 手册页 DESCRIPTION 段。
+V60.2.7.4	corpus_gap	13260	CL-RM-510690	official_doc	primary	D2	w2g8-b218	supplemented	FreeBSD vipw(8) 手册页 DESCRIPTION 段。
+V60.2.7.4	corpus_gap	13261	CL-RM-510691	official_doc	primary	D2	w2g8-b218	supplemented	NetBSD vipw(8) 手册页 DESCRIPTION 段。
+V60.2.7.4	corpus_gap	13262	CL-RM-510692	official_doc	primary	D2	w2g8-b218	supplemented	OpenBSD vipw(8) 手册页 DESCRIPTION 段。
+V60.2.7.4	corpus_gap	13263	CL-RM-510693	official_doc	primary	D2	w2g8-b218	supplemented	git-var(1) GIT_EDITOR 条。
+V60.2.7.5	corpus_gap	11456	CL-RM-510694	official_doc	primary	D2	w2g8-b218	supplemented	POSIX.1-2017 vi 规格页 DESCRIPTION 段。
+V60.2.7.5	corpus_gap	11456	CL-RM-510695	official_doc	primary	D2	w2g8-b218	supplemented	POSIX.1-2017 vi 规格页 DESCRIPTION 段。
+V60.2.7.5	corpus_gap	11456	CL-RM-510696	official_doc	primary	D2	w2g8-b218	supplemented	POSIX.1-2017 vi 规格页 RATIONALE 段。
+V60.2.7.5	corpus_gap	13252	CL-RM-510697	official_doc	primary	D2	w2g8-b218	supplemented	FreeBSD vi(1) 手册页 STANDARDS 段。
+V60.3.3.2	corpus_gap	13264	CL-RM-510698	official_doc	primary	D2	w2g8-b218	supplemented	2.8BSD csh(1) 手册页 Alias substitution 节。
+V60.3.3.2	corpus_gap	13264	CL-RM-510699	official_doc	primary	D2	w2g8-b218	supplemented	2.8BSD csh(1) 手册页 Alias substitution 节。
+V60.3.3.2	corpus_gap	13264	CL-RM-510700	official_doc	primary	D2	w2g8-b218	supplemented	2.8BSD csh(1) 手册页 Variable substitution 节。
+V60.3.3.2	corpus_gap	13265	CL-RM-510701	official_doc	primary	D2	w2g8-b218	supplemented	FreeBSD csh(1) 手册页 Quoting 段。
+V60.13.8.5	corpus_gap	13235	CL-RM-510891	official_doc	primary	D2	w2g8-b215	supplemented	b215 13.8.5 新 ref r1；当事公司一方文本（Redis 博客）。
+V60.13.8.5	corpus_gap	13235	CL-RM-510892	official_doc	primary	D2	w2g8-b215	supplemented	b215 13.8.5 新 ref r1 同页；立场自陈，非第三方裁定。
+V60.13.8.5	corpus_gap	13236	CL-RM-510893	news	primary	D2	w2g8-b215	supplemented	b215 13.8.5 新 ref r2；共同体一方文本（基金会与支持方云厂商）。
+V60.13.8.5	corpus_gap	13237	CL-RM-510894	official_doc	primary	D2	w2g8-b215	supplemented	b215 13.8.5 新 ref r3；当事公司对分叉结果的追述。
+V60.13.9.1	corpus_gap	13081	CL-RM-510895	official_doc	primary	D2	w2g8-b215	supplemented	b215 13.9.1 复用 ref13081（fulltext 含此句）；代码来源判据例（系统线）。
+V60.13.9.1	corpus_gap	13238	CL-RM-510896	official_doc	primary	D2	w2g8-b215	supplemented	b215 13.9.1 新 ref r4；许可判据（条文可核）。
+V60.13.9.1	corpus_gap	13238	CL-RM-510897	official_doc	primary	D2	w2g8-b215	supplemented	b215 13.9.1 新 ref r4 同页；作者判据（版权人与机构可核）。
+V60.13.9.1	corpus_gap	13240	CL-RM-510898	official_doc	primary	D2	w2g8-b215	supplemented	b215 13.9.1 新 ref r6；许可判据在 BDB 案上的同判据。
+V60.13.9.2	corpus_gap	13241	CL-RM-510899	official_doc	primary	D2	w2g8-b215	supplemented	b215 13.9.2 新 ref r7（docs/17 版历史章）；科研项目因维护负担而终结。
+V60.13.9.2	corpus_gap	13123	CL-RM-510900	official_doc	primary	D2	w2g8-b215	supplemented	b215 13.9.2 复用 ref13123（卡片引文 3）；论文载体与发布并行。
+V60.13.9.2	corpus_gap	13239	CL-RM-510901	official_doc	primary	D2	w2g8-b215	supplemented	b215 13.9.2 新 ref r5；长期维护的周期承诺。
+V60.13.9.2	corpus_gap	13152	CL-RM-510902	official_doc	primary	D2	w2g8-b215	supplemented	b215 13.9.2 复用 ref13152（卡片引文 1）；长期开发事实。
+V60.13.9.3	corpus_gap	13081	CL-RM-510903	official_doc	primary	D2	w2g8-b215	supplemented	b215 13.9.3 复用 ref13081（fulltext 含此句）；系统线继承。
+V60.13.9.3	corpus_gap	2281	CL-RM-510904	official_doc	primary	D2	w2g8-b215	supplemented	b215 13.9.3 复用 ref2281（fulltext 含此句）；系统线另一支。
+V60.13.9.3	corpus_gap	13123	CL-RM-510905	official_doc	primary	D2	w2g8-b215	supplemented	b215 13.9.3 复用 ref13123（卡片引文 1）；作品线继承。
+V60.13.9.3	corpus_gap	13119	CL-RM-510906	official_doc	primary	D2	w2g8-b215	supplemented	b215 13.9.3 复用 ref13119（卡片引文 1）；作品线以商业产品为形态。
+V60.13.9.4	corpus_gap	13240	CL-RM-510907	official_doc	primary	D2	w2g8-b215	supplemented	b215 13.9.4 新 ref r6；BDB 案许可名与版权人。
+V60.13.9.4	corpus_gap	13238	CL-RM-510908	official_doc	primary	D2	w2g8-b215	supplemented	b215 13.9.4 新 ref r4 同页；PostgreSQL 案许可稳定。
+V60.13.9.4	corpus_gap	13235	CL-RM-510909	official_doc	primary	D2	w2g8-b215	supplemented	b215 13.9.4 新 ref r1 同页；Redis 案许可变更。
+V60.13.9.4	corpus_gap	13236	CL-RM-510910	news	primary	D2	w2g8-b215	supplemented	b215 13.9.4 新 ref r2 同页；Valkey 案代码来源与许可。
+V60.2.4.1	corpus_gap	13242	CL-RM-510911	official_doc	primary	D2	w2g8-b216	supplemented	termcap(5) 手册页（FreeBSD 15.2）DESCRIPTION 段；补证 2.4.1 能力数据库定位。
+V60.2.4.1	corpus_gap	13242	CL-RM-510912	official_doc	primary	D2	w2g8-b216	supplemented	termcap(5) 手册页（FreeBSD 15.2）Types of Capabilities 段；补证 2.4.1 能力表三类字段。
+V60.2.4.1	corpus_gap	13245	CL-RM-510913	official_doc	primary	D2	w2g8-b216	supplemented	curs_termcap(3X) 手册页（FreeBSD 15.2）Initialization 段；补证 2.4.1 程序按名取用。
+V60.2.4.1	corpus_gap	1575	CL-RM-510914	academic_work	primary	D2	w2g8-b216	supplemented	McKusick 1999《Twenty Years of Berkeley Unix》第 4 块引文；补证 2.4.1 描述驱动之由来。
+V60.2.4.2	corpus_gap	13242	CL-RM-510915	official_doc	primary	D2	w2g8-b216	supplemented	termcap(5) 手册页（FreeBSD 15.2）字符串能力时延段；补证 2.4.2 时延填充写入描述。
+V60.2.4.2	corpus_gap	13242	CL-RM-510916	official_doc	primary	D2	w2g8-b216	supplemented	termcap(5) 手册页（FreeBSD 15.2）Tabs and Initialization 段；补证 2.4.2 初始化序列。
+V60.2.4.2	corpus_gap	13242	CL-RM-510917	official_doc	primary	D2	w2g8-b216	supplemented	termcap(5) 手册页（FreeBSD 15.2）Preparing Descriptions 段；补证 2.4.2 vi 与慢速填充之校准。
+V60.2.4.2	corpus_gap	13243	CL-RM-510918	official_doc	primary	D2	w2g8-b216	supplemented	ncurses terminfo(5) 手册页（6.6）Delays and Padding 段；补证 2.4.2 慢速设备之时序。
+V60.2.4.3	corpus_gap	2696	CL-RM-510919	academic_work	primary	D2	w2g8-b216	supplemented	Arnold 1986／Amir 1992《Screen Updating and Cursor Movement Optimization》致谢；补证 2.4.3 抽象层源自 vi。
+V60.2.4.3	corpus_gap	2696	CL-RM-510920	academic_work	primary	D2	w2g8-b216	supplemented	Arnold 1986／Amir 1992 论文摘要；补证 2.4.3 库内差异。
+V60.2.4.3	corpus_gap	13243	CL-RM-510921	official_doc	primary	D2	w2g8-b216	supplemented	ncurses terminfo(5) 手册页（6.6）DESCRIPTION 段；补证 2.4.3 设备差异收进库内。
+V60.2.4.3	corpus_gap	2696	CL-RM-510922	academic_work	primary	D2	w2g8-b216	supplemented	Arnold 1986／Amir 1992 论文 1.1 Terminology；补证 2.4.3 屏幕概念。
+V60.2.4.4	corpus_gap	13242	CL-RM-510923	official_doc	primary	D2	w2g8-b216	supplemented	termcap(5) 手册页（FreeBSD 15.2）DESCRIPTION 段；补证 2.4.4 冒号分隔字段与短长名并存。
+V60.2.4.4	corpus_gap	13242	CL-RM-510924	official_doc	primary	D2	w2g8-b216	supplemented	termcap(5) 手册页（FreeBSD 15.2）字符串能力转义段；补证 2.4.4 字段分隔符之避让。
+V60.2.4.4	corpus_gap	13244	CL-RM-510925	official_doc	primary	D2	w2g8-b216	supplemented	NetBSD capfile(5) 手册页（termcap.5 请求渲染）DESCRIPTION 段；补证 2.4.4 格式之沿用。
+V60.2.4.4	corpus_gap	13243	CL-RM-510926	official_doc	primary	D2	w2g8-b216	supplemented	ncurses terminfo(5) 手册页（6.6）转义说明段；补证 2.4.4 字段结构决定兼容方式。
+V60.13.9.5	corpus_gap	13081	CL-RM-510927	official_doc	primary	D2	w2g8-b216	supplemented	FreeBSD Handbook 第 1 章 1.2 节；补证 13.9.5 软件源流之接续。
+V60.13.9.5	corpus_gap	2281	CL-RM-510928	official_doc	primary	D2	w2g8-b216	supplemented	About NetBSD 页（2026-11-21 快照）；补证 13.9.5 源流之社区形态。
+V60.13.9.5	corpus_gap	3778	CL-RM-510929	academic_work	primary	D2	w2g8-b216	supplemented	McKusick 1999《Twenty Years of Berkeley Unix》结尾段；补证 13.9.5 科研传统之收束。
+V60.13.9.5	corpus_gap	3778	CL-RM-510930	academic_work	primary	D2	w2g8-b216	supplemented	McKusick 1999《Twenty Years of Berkeley Unix》结尾段；补证 13.9.5 多群体并存与不判优劣。
+V60.2.4.5	corpus_gap	13248	CL-RM-510931	official_doc	primary	D2	w2g8-b217	supplemented	termcap(5) 首段：终端能力库的用家举例 vi(1) 与 curses(3)。
+V60.2.4.5	corpus_gap	13248	CL-RM-510932	official_doc	primary	D2	w2g8-b217	supplemented	termcap(5)“Preparing Descriptions”节：以 vi(1) 检验描述，描述之误与程序之误同现于应用层。
+V60.2.4.5	corpus_gap	13248	CL-RM-510933	official_doc	primary	D2	w2g8-b217	supplemented	termcap(5) 填充实测法：填充不足的症状是 vi 的屏幕错乱。
+V60.2.4.5	corpus_gap	13250	CL-RM-510934	official_doc	primary	D2	w2g8-b217	supplemented	nvi FAQ：屏幕症状归因于系统 terminfo/termcap 条目；依赖 curses 者受其累。
+V60.2.5.1	corpus_gap	13254	CL-RM-510935	official_doc	primary	D2	w2g8-b217	supplemented	vi(1) 首段：bug-for-bug compatible replacements 明文见于手册页（thesis“查无官方说明”在手册面不成立）。
+V60.2.5.1	corpus_gap	11750	CL-RM-510936	official_doc	primary	D2	w2g8-b217	supplemented	nvi 项目页：兼容范围以 all the historic ex/vi features except… 表述，未用 bug-for-bug；复用 ref11750（其 fulltext 为空，引文于 2027-01-01 对 live 页逐字核）。
+V60.2.5.1	corpus_gap	13249	CL-RM-510937	official_doc	primary	D2	w2g8-b217	supplemented	nvi README“Status”：兼容缺口两项。
+V60.2.5.1	corpus_gap	13250	CL-RM-510938	official_doc	primary	D2	w2g8-b217	supplemented	nvi FAQ：put 后光标位置改从 POSIX 1003.2，非逐缺陷兼容。
+V60.2.5.2	corpus_gap	13251	CL-RM-510939	official_doc	primary	D2	w2g8-b217	supplemented	4.4BSD contrib/nvi/nvi/README（0.4，1993-06-09）：nex/nvi 双名与 freely redistributable replacement。
+V60.2.5.2	corpus_gap	13249	CL-RM-510940	official_doc	primary	D2	w2g8-b217	supplemented	nvi README 1.79 首句：nex/nvi。
+V60.2.5.2	corpus_gap	13249	CL-RM-510941	official_doc	primary	D2	w2g8-b217	supplemented	nvi README 调试节：配置层双名（.exrc/.nexrc，EXINIT/NEXINIT）。
+V60.2.5.2	corpus_gap	13253	CL-RM-510942	official_doc	primary	D2	w2g8-b217	supplemented	NetBSD vi(1) 文档节：nvi/USD.doc 与 nex/nvi 源码树目录名。
+V60.2.5.3	corpus_gap	13254	CL-RM-510943	official_doc	primary	D2	w2g8-b217	supplemented	vi(1) 首段：今本与旧本的称谓与用法写在首段（甄别基准）。
+V60.2.5.3	corpus_gap	13253	CL-RM-510944	official_doc	primary	D2	w2g8-b217	supplemented	NetBSD vi(1) 首段：与 OpenBSD 版同文（Nex/nvi 大写起首）。
+V60.2.5.3	corpus_gap	13253	CL-RM-510945	official_doc	primary	D2	w2g8-b217	supplemented	NetBSD vi(1) HISTORY：替代起于 4.4BSD。
+V60.2.5.3	corpus_gap	13254	CL-RM-510946	official_doc	primary	D2	w2g8-b217	supplemented	vi(1) STANDARDS：以 POSIX.1 为基准列偏离项。
+V60.2.5.4	corpus_gap	6201	CL-RM-510947	official_doc	primary	D2	w2g8-b217	supplemented	4.4BSD-Lite 发布信（ref6201 全文逐字）：许可负担的解除为这一代发行的前提。
+V60.2.5.4	corpus_gap	13251	CL-RM-510948	official_doc	primary	D2	w2g8-b217	supplemented	4.4BSD contrib/nvi/nvi/README：freely redistributable replacement；随 4.4BSD 发行时为 ALPHA。
+V60.2.5.4	corpus_gap	13254	CL-RM-510949	official_doc	primary	D2	w2g8-b217	supplemented	vi(1) HISTORY：ex 始于 1BSD，nvi 替代起于 4.4BSD。
+V60.2.5.4	corpus_gap	11750	CL-RM-510950	official_doc	primary	D2	w2g8-b217	supplemented	nvi 项目页：维护者二人（维护线）；复用 ref11750（其 fulltext 为空，引文于 2027-01-01 对 live 页逐字核）。
+V60.3.3.3	corpus_gap	13308	CL-RM-510951	official_doc	primary	D2	w2g8-b219	supplemented	2BSD csh(1) 手册 History substitutions 一节：历史替换重新引入前命令的词序列并可作修改
+V60.3.3.3	corpus_gap	13308	CL-RM-510952	official_doc	primary	D2	w2g8-b219	supplemented	2BSD csh(1) 手册 History substitutions 一节：含历史替换的输入行执行前先回显
+V60.3.3.3	corpus_gap	13308	CL-RM-510953	official_doc	primary	D2	w2g8-b219	supplemented	2BSD csh(1) 手册 History substitutions 一节：替换左部为字符串而非编辑器正则
+V60.3.3.3	corpus_gap	2719	CL-RM-510954	academic_work	primary	D2	w2g8-b219	supplemented	Joy 导论 3.4 节：输入行先分词、再做历史替换、后解析
+V60.3.3.4	corpus_gap	13307	CL-RM-510955	official_doc	primary	D2	w2g8-b219	supplemented	tcsh(1) History substitution 一节：history 内建命令与 savehist／histfile 的自动存取
+V60.3.3.4	corpus_gap	13307	CL-RM-510956	official_doc	primary	D2	w2g8-b219	supplemented	tcsh(1) history 内建命令 -S 条：存入 filename 与 savehist 行数上限
+V60.3.3.4	corpus_gap	13307	CL-RM-510957	official_doc	primary	D2	w2g8-b219	supplemented	tcsh(1) history 内建命令末段：登录 shell 的 -L／-S 时机
+V60.3.3.4	corpus_gap	13307	CL-RM-510958	official_doc	primary	D2	w2g8-b219	supplemented	tcsh(1) histfile 变量条：history -S／-L 的默认位置
+V60.3.3.5	corpus_gap	2719	CL-RM-510959	academic_work	primary	D2	w2g8-b219	supplemented	Joy 导论 Acknowledgements：Ubell 指出历史命令可在词结构上做并实现原型
+V60.3.3.5	corpus_gap	2719	CL-RM-510960	academic_work	primary	D2	w2g8-b219	supplemented	Joy 导论 ABSTRACT：历史机制类似 INTERLISP 的 redo
+V60.3.3.5	corpus_gap	2719	CL-RM-510961	academic_work	primary	D2	w2g8-b219	supplemented	Joy 导论 2.3 节：历史列表存放前命令的词并可以记法复用
+V60.3.3.5	corpus_gap	13308	CL-RM-510962	official_doc	primary	D2	w2g8-b219	supplemented	2BSD csh(1) 手册 DESCRIPTION：词序列存入命令历史列表后再解析
+V60.3.4.1	corpus_gap	2719	CL-RM-510963	academic_work	primary	D2	w2g8-b219	supplemented	Joy 导论 2.6 节：& 启动后台作业，shell 不等待而立即提示
+V60.3.4.1	corpus_gap	2719	CL-RM-510964	academic_work	primary	D2	w2g8-b219	supplemented	Joy 导论 2.6 节：前台一次一个，后台或挂起可多个
+V60.3.4.1	corpus_gap	13306	CL-RM-510965	official_doc	primary	D2	w2g8-b219	supplemented	NetBSD csh(1) Jobs 一节：后台作业读终端即停与 stty tostop
+V60.3.4.1	corpus_gap	13308	CL-RM-510966	official_doc	primary	D2	w2g8-b219	supplemented	2BSD csh(1) 手册 Commands 一节：管线序列后加 & 不必等待
+V60.3.4.2	corpus_gap	13306	CL-RM-510967	official_doc	primary	D2	w2g8-b219	supplemented	NetBSD csh(1) Jobs 一节：^Z 发 STOP 信号，Stopped 提示，bg／fg 恢复
+V60.3.4.2	corpus_gap	2719	CL-RM-510968	academic_work	primary	D2	w2g8-b219	supplemented	Joy 导论术语表 suspended 条：STOP 信号致挂起，前台 ^Z、后台 stop
+V60.3.4.2	corpus_gap	13307	CL-RM-510969	official_doc	primary	D2	w2g8-b219	supplemented	tcsh(1) Jobs 一节末段：stty new 选项与 tty 驱动
+V60.3.4.2	corpus_gap	13307	CL-RM-510970	official_doc	primary	D2	w2g8-b219	supplemented	tcsh(1) BUGS 一节：内建函数不可停／续，命令序列停止时失常
+V60.13.3.3	corpus_gap	13123	CL-RM-510971	official_doc	primary	D2	w2g8-b210	supplemented	13.3.3｜PostgreSQL 历史章：维护负担与研究组项目之终。
+V60.13.3.3	corpus_gap	13309	CL-RM-510972	official_doc	primary	D2	w2g8-b210	supplemented	13.3.3｜PostgreSQL 项目治理目录：Core Team 定位。
+V60.13.3.3	corpus_gap	13310	CL-RM-510973	official_doc	primary	D2	w2g8-b210	supplemented	13.3.3｜PostgreSQL Core Team 页：核心团队构成。
+V60.13.3.3	corpus_gap	13311	CL-RM-510974	official_doc	primary	D2	w2g8-b210	supplemented	13.3.3｜PostgreSQL Committers 页：提交者增补。
+V60.13.3.4	corpus_gap	13312	CL-RM-510975	official_doc	primary	D2	w2g8-b210	supplemented	13.3.4｜Release 6.0：Migration from version 1.09 to version 6.0。
+V60.13.3.4	corpus_gap	13312	CL-RM-510976	official_doc	primary	D2	w2g8-b210	supplemented	13.3.4｜Release 6.0：发行日与迁移要求。
+V60.13.3.4	corpus_gap	13313	CL-RM-510977	official_doc	primary	D2	w2g8-b210	supplemented	13.3.4｜Release 6.1：Migration to version 6.1。
+V60.13.3.4	corpus_gap	13314	CL-RM-510978	official_doc	primary	D2	w2g8-b210	supplemented	13.3.4｜Release 6.2：Migration from version 6.1 to version 6.2。
+V60.13.3.5	corpus_gap	13315	CL-RM-510979	official_doc	primary	D2	w2g8-b210	supplemented	13.3.5｜PostgreSQL 文档 Regression Tests 章：回归测试之定位。
+V60.13.3.5	corpus_gap	13313	CL-RM-510980	official_doc	primary	D2	w2g8-b210	supplemented	13.3.5｜Release 6.1：回归测试之改编。
+V60.13.3.5	corpus_gap	13152	CL-RM-510981	official_doc	primary	D2	w2g8-b210	supplemented	13.3.5｜PostgreSQL About 页：可靠性之誉。
+V60.13.3.5	corpus_gap	13152	CL-RM-510982	official_doc	primary	D2	w2g8-b210	supplemented	13.3.5｜PostgreSQL About 页：ACID 合规自 2001。
+V60.13.4.1	corpus_gap	13316	CL-RM-510983	web_archive	primary	D2	w2g8-b210	supplemented	13.4.1｜Sleepycat 1999 About Us：Keith Bostic 创始人兼总裁。
+V60.13.4.1	corpus_gap	13316	CL-RM-510984	web_archive	primary	D2	w2g8-b210	supplemented	13.4.1｜Sleepycat 1999 About Us：Margo Seltzer 创始人兼 CTO。
+V60.13.4.1	corpus_gap	13317	CL-RM-510985	web_archive	primary	D2	w2g8-b210	supplemented	13.4.1｜Sleepycat 2003 About：1996 年创办、盈利。
+V60.13.4.1	corpus_gap	13318	CL-RM-510986	web_archive	primary	D2	w2g8-b210	supplemented	13.4.1｜Sleepycat 2005 Management：Bostic 联合创始人。
+V60.13.4.2	corpus_gap	13120	CL-RM-510987	official_doc	primary	D2	w2g8-b210	supplemented	13.4.2｜Berkeley DB 12c 文档集首页：Programmatic APIs。
+V60.13.4.2	corpus_gap	13319	CL-RM-510988	official_doc	primary	D2	w2g8-b210	supplemented	13.4.2｜Berkeley DB C API Reference Preface。
+V60.13.4.2	corpus_gap	13320	CL-RM-510989	official_doc	primary	D2	w2g8-b210	supplemented	13.4.2｜Berkeley DB Programmer's Reference Guide：文档许可。
+V60.13.4.2	corpus_gap	13121	CL-RM-510990	official_doc	primary	D2	w2g8-b210	supplemented	13.4.2｜FreeBSD dbopen(3)：接口手册页。
+V60.3.5.4	corpus_gap	13163	CL-RM-510991	official_doc	primary	D2	w2g8-b221	supplemented	tcsh(1)：compat_expr 为旧求值次序留开关
+V60.3.5.4	corpus_gap	13163	CL-RM-510992	official_doc	primary	D2	w2g8-b221	supplemented	tcsh(1)：~/.cshrc 与 ~/.tcshrc 两套启动文件并存
+V60.3.5.4	corpus_gap	13163	CL-RM-510993	official_doc	primary	D2	w2g8-b221	supplemented	tcsh(1)：非 `#' 起首的旧脚本交标准 shell
+V60.3.5.4	corpus_gap	13163	CL-RM-510994	official_doc	primary	D2	w2g8-b221	supplemented	tcsh(1)：csh 成功而 tcsh 失败的改写式
+V60.3.5.5	corpus_gap	13163	CL-RM-510995	official_doc	primary	D2	w2g8-b221	supplemented	tcsh(1)：VERSION 段 6.22.04／2021-04-26
+V60.3.5.5	corpus_gap	13163	CL-RM-510996	official_doc	primary	D2	w2g8-b221	supplemented	tcsh(1)：AUTHORS 段 Placeway 1983-1993
+V60.3.5.5	corpus_gap	13324	CL-RM-510997	official_doc	primary	D2	w2g8-b221	supplemented	tcsh-org/tcsh 发行 Atom 源：TCSH6_24_16 2025-07-09
+V60.3.5.5	corpus_gap	13325	CL-RM-510998	official_doc	primary	D2	w2g8-b221	supplemented	tcsh-org/tcsh README：维护渠道
+V60.3.6.1	corpus_gap	2719	CL-RM-510999	academic_work	primary	D2	w2g8-b221	supplemented	USD:4 Joy 导论：csh 的首要目的在终端命令行
+V60.3.6.1	corpus_gap	13322	CL-RM-511000	official_doc	primary	D2	w2g8-b221	supplemented	POSIX.1-2017 第 2 章：Shell Command Language 之定义
+V60.3.6.1	corpus_gap	13321	CL-RM-511001	newsgroup-post	primary	D2	w2g8-b221	supplemented	csh-whynot：判决句
+V60.3.6.1	corpus_gap	13163	CL-RM-511002	official_doc	primary	D2	w2g8-b221	supplemented	tcsh(1)：DESCRIPTION 自称两用
+V60.3.6.2	corpus_gap	13321	CL-RM-511003	newsgroup-post	primary	D2	w2g8-b221	supplemented	csh-whynot：seductive 与 lost cause
+V60.3.6.2	corpus_gap	13321	CL-RM-511004	newsgroup-post	primary	D2	w2g8-b221	supplemented	csh-whynot：Bourne shell 之可移植
+V60.3.6.2	corpus_gap	13321	CL-RM-511005	newsgroup-post	primary	D2	w2g8-b221	supplemented	csh-whynot：rc 之取舍
+V60.3.6.2	corpus_gap	13321	CL-RM-511006	newsgroup-post	primary	D2	w2g8-b221	supplemented	csh-whynot：1003.2 与标准
+V60.3.6.3	corpus_gap	13323	CL-RM-511007	official_doc	primary	D2	w2g8-b221	supplemented	FreeBSD Handbook 3.9：自带 sh(1) 与 tcsh(1)
+V60.3.6.3	corpus_gap	13323	CL-RM-511008	official_doc	primary	D2	w2g8-b221	supplemented	FreeBSD Handbook 3.9：口味与出身
+V60.3.6.3	corpus_gap	13321	CL-RM-511009	newsgroup-post	primary	D2	w2g8-b221	supplemented	csh-whynot：系统脚本作者须用 Bourne shell
+V60.3.6.3	corpus_gap	13322	CL-RM-511010	official_doc	primary	D2	w2g8-b221	supplemented	POSIX.1-2017 第 2 章：输入三源
+V60.3.6.4	corpus_gap	13326	CL-RM-511011	official_doc	primary	D2	w2g8-b222	supplemented	3.6.4 补证：POSIX.1-2017 第 2 章 2.1 范围句
+V60.3.6.4	corpus_gap	13327	CL-RM-511012	official_doc	primary	D2	w2g8-b222	supplemented	3.6.4 补证：POSIX.1-2017 sh DESCRIPTION
+V60.3.6.4	corpus_gap	13328	CL-RM-511013	official_doc	primary	D2	w2g8-b222	supplemented	3.6.4 补证：POSIX.1-2017 理由书 C.2.1 选型与排除
+V60.3.6.4	corpus_gap	13327	CL-RM-511014	official_doc	primary	D2	w2g8-b222	supplemented	3.6.4 补证：POSIX.1-2017 sh OPTIONS 交互式判定
+V60.3.6.5	corpus_gap	13328	CL-RM-511015	official_doc	primary	D2	w2g8-b222	supplemented	3.6.5 补证：理由书 C.2.1 第一条排除理由（脚本用例）
+V60.3.6.5	corpus_gap	13328	CL-RM-511016	official_doc	primary	D2	w2g8-b222	supplemented	3.6.5 补证：理由书 C.2.1 第二条排除理由（教程材料）
+V60.3.6.5	corpus_gap	13163	CL-RM-511017	official_doc	primary	D2	w2g8-b222	supplemented	3.6.5 补证：tcsh(1) -f 选项的性能定性句（无计时数据）
+V60.3.6.5	corpus_gap	13329	CL-RM-511018	web_archive	primary	D2	w2g8-b222	supplemented	3.6.5 补证：csh-whynot 1996 末节建议句（主张非记录）
+V60.3.7.3	corpus_gap	13329	CL-RM-511019	web_archive	primary	D2	w2g8-b222	supplemented	3.7.3 补证：csh-whynot 1996 开篇问答句式
+V60.3.7.3	corpus_gap	13329	CL-RM-511020	web_archive	primary	D2	w2g8-b222	supplemented	3.7.3 补证：csh-whynot 1996 决议句
+V60.3.7.3	corpus_gap	13329	CL-RM-511021	web_archive	primary	D2	w2g8-b222	supplemented	3.7.3 补证：csh-whynot 1996 第 1 节 FILE DESCRIPTORS 正文
+V60.3.7.3	corpus_gap	13329	CL-RM-511022	web_archive	primary	D2	w2g8-b222	supplemented	3.7.3 补证：csh-whynot 1996 第 8 节 SUMMARY 正文
+V60.3.7.4	corpus_gap	13163	CL-RM-511023	official_doc	primary	D2	w2g8-b222	supplemented	3.7.4 补证：tcsh(1) DESCRIPTION 双重定位句
+V60.3.7.4	corpus_gap	13163	CL-RM-511024	official_doc	primary	D2	w2g8-b222	supplemented	3.7.4 补证：tcsh(1) DESCRIPTION includes 清单句
+V60.3.7.4	corpus_gap	13163	CL-RM-511025	official_doc	primary	D2	w2g8-b222	supplemented	3.7.4 补证：tcsh(1) NEW FEATURES 首条
+V60.3.7.4	corpus_gap	13328	CL-RM-511026	official_doc	primary	D2	w2g8-b222	supplemented	3.7.4 补证：POSIX 理由书 C.2 交互用户与别名句（对照）
+V60.3.7.5	corpus_gap	13329	CL-RM-511027	web_archive	primary	D2	w2g8-b222	supplemented	3.7.5 补证：csh-whynot 1996 匿名 FTP 取用句
+V60.3.7.5	corpus_gap	13330	CL-RM-511028	web_archive	primary	D2	w2g8-b222	supplemented	3.7.5 补证：csh-whynot 1993 匿名 FTP 取用句
+V60.3.7.5	corpus_gap	13330	CL-RM-511029	web_archive	primary	D2	w2g8-b222	supplemented	3.7.5 补证：csh-whynot 1993 头部 Archive-name 与 Version
+V60.3.7.5	corpus_gap	13331	CL-RM-511030	web_archive	primary	D2	w2g8-b222	supplemented	3.7.5 补证：rtfm.mit.edu 镜像副本头部 Archive-name 与 Version
+V60.4.2.2	corpus_gap	13333	CL-RM-511031	official_doc	primary	D2	w2g8-b224	supplemented	4.3BSD termcap(5) 手册：首名两字符供 16 位字旧系统，末名长名，余为同义名
+V60.4.2.2	corpus_gap	13333	CL-RM-511032	official_doc	primary	D2	w2g8-b224	supplemented	4.3BSD termcap(5) 手册：除首末名字小写无空格，末名可含大写与空格
+V60.4.2.2	corpus_gap	13334	CL-RM-511033	official_doc	primary	D2	w2g8-b224	supplemented	4.3BSD termcap 源文件头：两字符码为 version 6 而设，极易变动
+V60.4.2.2	corpus_gap	13242	CL-RM-511034	official_doc	primary	D2	w2g8-b224	supplemented	FreeBSD termcap(5)：首名改为最常见缩写，末名仍为长名
+V60.4.2.3	corpus_gap	13333	CL-RM-511035	official_doc	primary	D2	w2g8-b224	supplemented	4.3BSD termcap(5) 手册：七种型号后缀表
+V60.4.2.3	corpus_gap	13334	CL-RM-511036	official_doc	primary	D2	w2g8-b224	supplemented	4.3BSD termcap 源文件：vt100-am 条目
+V60.4.2.3	corpus_gap	13334	CL-RM-511037	official_doc	primary	D2	w2g8-b224	supplemented	4.3BSD termcap 源文件：vt100-nam 条目
+V60.4.2.3	corpus_gap	13334	CL-RM-511038	official_doc	primary	D2	w2g8-b224	supplemented	4.3BSD termcap 源文件：vt100-w 与 vt100-w-nam 条目
+V60.4.2.4	corpus_gap	13333	CL-RM-511039	official_doc	primary	D2	w2g8-b224	supplemented	4.3BSD termcap(5) 手册：TERMCAP 设为绝对路径覆盖系统路径
+V60.4.2.4	corpus_gap	13333	CL-RM-511040	official_doc	primary	D2	w2g8-b224	supplemented	4.3BSD termcap(5) 手册：TERMCAP 可设为条目本身
+V60.4.2.4	corpus_gap	13332	CL-RM-511041	official_doc	primary	D2	w2g8-b224	supplemented	FreeBSD terminfo(5) 手册：编译描述的检索顺序
+V60.4.2.5	corpus_gap	13333	CL-RM-511042	official_doc	primary	D2	w2g8-b224	supplemented	4.3BSD termcap(5) 手册：co 列数与 li 行数
+V60.4.2.5	corpus_gap	13334	CL-RM-511043	official_doc	primary	D2	w2g8-b224	supplemented	4.3BSD termcap 源文件：vt100 条目 co#80、li#24
+V60.4.2.5	corpus_gap	13333	CL-RM-511044	official_doc	primary	D2	w2g8-b224	supplemented	4.3BSD termcap(5) 手册：-n 行数与 -np 内存页数
+V60.4.2.5	corpus_gap	13332	CL-RM-511045	official_doc	primary	D2	w2g8-b224	supplemented	FreeBSD terminfo(5) 手册：columns、lines、lines_of_memory、width_status_line
+V60.4.4.1	corpus_gap	13336	CL-RM-511046	official_doc	primary	D2	w2g8-b224	supplemented	FreeBSD term(5) 手册：tic(1) 编译、setupterm(3X) 读取，两种格式
+V60.4.4.1	corpus_gap	13335	CL-RM-511047	official_doc	primary	D2	w2g8-b224	supplemented	FreeBSD tic(1) 手册：源格式译为编译格式，目录树或散列数据库
+V60.4.4.1	corpus_gap	13336	CL-RM-511048	official_doc	primary	D2	w2g8-b224	supplemented	FreeBSD term(5) 手册：魔数 01036 与高位字节
+V60.4.4.1	corpus_gap	13244	CL-RM-511049	official_doc	primary	D2	w2g8-b224	supplemented	NetBSD capfile(5)：termcap 已被 terminfo(5) 取代
+V60.4.4.2	corpus_gap	13244	CL-RM-511050	official_doc	primary	D2	w2g8-b225	supplemented	capfile(5)（NetBSD）：termcap 已取代而格式仍在用
+V60.4.4.2	corpus_gap	13242	CL-RM-511051	official_doc	primary	D2	w2g8-b225	supplemented	termcap(5)（FreeBSD 15.2）：termcap 仍在役，vi(1) 与 ncurses(3) 仍用
+V60.4.4.2	corpus_gap	13337	CL-RM-511052	official_doc	primary	D2	w2g8-b225	supplemented	terminfo(5)（FreeBSD 15.2）：ncurses 可配置读 termcap 描述
+V60.4.4.2	corpus_gap	13341	CL-RM-511053	official_doc	primary	D2	w2g8-b225	supplemented	ncurses FAQ：UCB 至 4.3BSD 仍沿用 termcap
+V60.4.4.3	corpus_gap	13337	CL-RM-511054	official_doc	primary	D2	w2g8-b225	supplemented	terminfo(5)（FreeBSD 15.2）EXTENSIONS 段：商业移植的差异总述
+V60.4.4.3	corpus_gap	13337	CL-RM-511055	official_doc	primary	D2	w2g8-b225	supplemented	terminfo(5)（FreeBSD 15.2）EXTENSIONS 段：HP/UX 之扩
+V60.4.4.3	corpus_gap	13337	CL-RM-511056	official_doc	primary	D2	w2g8-b225	supplemented	terminfo(5)（FreeBSD 15.2）PORTABILITY 段：二进制格式相撞
+V60.4.4.3	corpus_gap	13341	CL-RM-511057	official_doc	primary	D2	w2g8-b225	supplemented	ncurses FAQ：termcap 无标准，能力多以 terminfo 定义
+V60.4.4.4	corpus_gap	13340	CL-RM-511058	official_doc	primary	D2	w2g8-b225	supplemented	terminfo.src 首部：维护者为 Thomas E. Dickey（TD）
+V60.4.4.4	corpus_gap	13340	CL-RM-511059	official_doc	primary	D2	w2g8-b225	supplemented	terminfo.src 首部：收编诸源，现存最长最全
+V60.4.4.4	corpus_gap	13341	CL-RM-511060	official_doc	primary	D2	w2g8-b225	supplemented	ncurses FAQ：汇总之效与弊（改正旧错、引入新错）
+V60.4.4.4	corpus_gap	13341	CL-RM-511061	official_doc	primary	D2	w2g8-b225	supplemented	ncurses FAQ：与另一 master 数据库之差（1807 处差异／325 独有条目）
+V60.4.4.5	corpus_gap	13245	CL-RM-511062	official_doc	primary	D2	w2g8-b225	supplemented	termcap(3)（FreeBSD 15.2）：API 相同而以 terminfo 数据库模拟
+V60.4.4.5	corpus_gap	13339	CL-RM-511063	official_doc	primary	D2	w2g8-b225	supplemented	ncurses(3x)：库的接口面列 terminfo 数据库访问与 termcap 兼容接口
+V60.4.4.5	corpus_gap	13339	CL-RM-511064	official_doc	primary	D2	w2g8-b225	supplemented	ncurses(3x)：终端信息管理属 terminfo(3x) API
+V60.4.4.5	corpus_gap	13338	CL-RM-511065	official_doc	primary	D2	w2g8-b225	supplemented	curs_termcap(3x)：接口同而底层存储异（bp 指针与编译形式）
+V60.4.6.1	corpus_gap	10857	CL-RM-511066	official_doc	primary	D2	w2g8-b225	supplemented	ncurses 公告页：作者分工链（Ben-Halim／Curtis／Raymond／Pfeifer／Dickey）
+V60.4.6.1	corpus_gap	13341	CL-RM-511067	official_doc	primary	D2	w2g8-b225	supplemented	ncurses FAQ“Who wrote ncurses?”：首版 1.8.1 于 1993 年 11 月
+V60.4.6.1	corpus_gap	13341	CL-RM-511068	official_doc	primary	D2	w2g8-b225	supplemented	ncurses FAQ：Raymond 续任约 1993 年末或 1994 年初（apparently）
+V60.4.6.1	corpus_gap	13337	CL-RM-511069	official_doc	primary	D2	w2g8-b225	supplemented	terminfo(5)（FreeBSD 15.2）AUTHORS 段：三人署名、基于 pcurses、无年份
+V60.4.6.2	corpus_gap	13346	CL-RM-511070	official_doc	primary	D2	w2g8-b226	supplemented	ncurses 许可页：1996 年前后以源码补丁交换为主，偶以 tar 归档同步
+V60.4.6.2	corpus_gap	13346	CL-RM-511071	official_doc	primary	D2	w2g8-b226	supplemented	ncurses 许可页：首个补丁针对自建归档，开始更新 NEWS
+V60.4.6.2	corpus_gap	13346	CL-RM-511072	official_doc	primary	D2	w2g8-b226	supplemented	ncurses 许可页：补丁归档被改认为官方仓库
+V60.4.6.2	corpus_gap	13342	CL-RM-511073	official_doc	primary	D2	w2g8-b226	supplemented	ncurses 项目总览页：pcurses 源流（约 1982—1986）
+V60.4.6.3	corpus_gap	10857	CL-RM-511074	official_doc	primary	D2	w2g8-b226	supplemented	ncurses 公告页：自由系统侧的让位声明
+V60.4.6.3	corpus_gap	13345	CL-RM-511075	official_doc	primary	D2	w2g8-b226	supplemented	ncurses 5.8 公告页：自由系统侧采用形态与 OS/2 移植
+V60.4.6.3	corpus_gap	13342	CL-RM-511076	official_doc	primary	D2	w2g8-b226	supplemented	ncurses 项目总览页：需求来自 System V curses 一侧
+V60.4.6.3	corpus_gap	10858	CL-RM-511077	official_doc	primary	D2	w2g8-b226	supplemented	ncurses FAQ：需求方向由 BSD 转向 AT&T curses
+V60.4.6.4	corpus_gap	13344	CL-RM-511078	official_doc	primary	D2	w2g8-b226	supplemented	terminfo.src 源文件页：随 ncurses 分发、由单一维护者维护
+V60.4.6.4	corpus_gap	13346	CL-RM-511079	official_doc	primary	D2	w2g8-b226	supplemented	ncurses 许可页：数据库副本独立与项目独立
+V60.4.6.4	corpus_gap	13346	CL-RM-511080	official_doc	primary	D2	w2g8-b226	supplemented	ncurses 许可页：数据库副本随库移交
+V60.4.6.4	corpus_gap	10857	CL-RM-511081	official_doc	primary	D2	w2g8-b226	supplemented	ncurses 公告页：terminfo 格式为共享接口
+V60.4.6.5	corpus_gap	10857	CL-RM-511082	official_doc	primary	D2	w2g8-b226	supplemented	ncurses 公告页：作者分工链与现任维护者
+V60.4.6.5	corpus_gap	13342	CL-RM-511083	official_doc	primary	D2	w2g8-b226	supplemented	ncurses 项目总览页：自 1.8.1 起的工作范围
+V60.4.6.5	corpus_gap	13346	CL-RM-511084	official_doc	primary	D2	w2g8-b226	supplemented	ncurses 许可页：原作者维护权之终
+V60.4.6.5	corpus_gap	13346	CL-RM-511085	official_doc	primary	D2	w2g8-b226	supplemented	ncurses 许可页：接班尝试未竟
+V60.4.7.1	corpus_gap	13343	CL-RM-511086	official_doc	primary	D2	w2g8-b226	supplemented	ncurses(3x) 手册页：terminal-independent 定位
+V60.4.7.1	corpus_gap	13343	CL-RM-511087	official_doc	primary	D2	w2g8-b226	supplemented	ncurses(3x) 手册页：库承载的抽象清单
+V60.4.7.1	corpus_gap	13343	CL-RM-511088	official_doc	primary	D2	w2g8-b226	supplemented	ncurses(3x) 手册页：非标准化差异由库吸收
+V60.4.7.1	corpus_gap	13342	CL-RM-511089	official_doc	primary	D2	w2g8-b226	supplemented	ncurses 项目总览页：成本并未消失，仍在库侧
+V60.4.7.2	corpus_gap	13243	CL-RM-511090	official_doc	primary	D2	w2g8-b227	supplemented	terminfo(5)（invisible-island 版）：数据库编目能力与填充之适配
+V60.4.7.2	corpus_gap	13242	CL-RM-511091	official_doc	primary	D2	w2g8-b227	supplemented	termcap(5)：数据库、能力集与填充
+V60.4.7.2	corpus_gap	13337	CL-RM-511092	official_doc	primary	D2	w2g8-b227	supplemented	terminfo(5)：变体以 use 继承基型
+V60.4.7.2	corpus_gap	13337	CL-RM-511093	official_doc	primary	D2	w2g8-b227	supplemented	terminfo(5)：用户自定义能力
+V60.4.7.3	corpus_gap	13347	CL-RM-511094	official_doc	primary	D2	w2g8-b227	supplemented	ncurses(3X)：应用—库—terminfo 三分
+V60.4.7.3	corpus_gap	13347	CL-RM-511095	official_doc	primary	D2	w2g8-b227	supplemented	ncurses(3X)：重叠窗口归应用
+V60.4.7.3	corpus_gap	13347	CL-RM-511096	official_doc	primary	D2	w2g8-b227	supplemented	ncurses(3X)：流控归应用
+V60.4.7.3	corpus_gap	13347	CL-RM-511097	official_doc	primary	D2	w2g8-b227	supplemented	ncurses(3X)：屏幕尺寸归应用
+V60.4.7.4	corpus_gap	13337	CL-RM-511098	official_doc	primary	D2	w2g8-b227	supplemented	terminfo(5)：老终端的填充
+V60.4.7.4	corpus_gap	13347	CL-RM-511099	official_doc	primary	D2	w2g8-b227	supplemented	ncurses(3X)：模拟器未复制硬件限制
+V60.4.7.4	corpus_gap	13347	CL-RM-511100	official_doc	primary	D2	w2g8-b227	supplemented	ncurses(3X)：旧式描述错记行列
+V60.4.7.4	corpus_gap	13347	CL-RM-511101	official_doc	primary	D2	w2g8-b227	supplemented	ncurses(3X)：先例与惰性
+V60.4.7.5	corpus_gap	13337	CL-RM-511102	official_doc	primary	D2	w2g8-b227	supplemented	terminfo(5)：复用者名录
+V60.4.7.5	corpus_gap	13350	CL-RM-511103	official_doc	primary	D2	w2g8-b227	supplemented	ncurses 简介页：vi 例程→库
+V60.4.7.5	corpus_gap	13350	CL-RM-511104	official_doc	primary	D2	w2g8-b227	supplemented	ncurses 简介页：测试游戏
+V60.4.7.5	corpus_gap	13347	CL-RM-511105	official_doc	primary	D2	w2g8-b227	supplemented	ncurses(3X)：库 API 的复用面
+V60.4.8.1	corpus_gap	13348	CL-RM-511106	official_doc	primary	D2	w2g8-b227	supplemented	tmux(1)：分离与重连
+V60.4.8.1	corpus_gap	13348	CL-RM-511107	official_doc	primary	D2	w2g8-b227	supplemented	tmux(1)：会话持久
+V60.4.8.1	corpus_gap	13348	CL-RM-511108	official_doc	primary	D2	w2g8-b227	supplemented	tmux(1)：客户端／服务器结构
+V60.4.8.1	corpus_gap	13349	CL-RM-511109	official_doc	primary	D2	w2g8-b227	supplemented	screen(1)：窗口程序续行
+V60.5.1.5	corpus_gap	11533	CL-RM-511110	official_doc	primary	D2	w2g8-b229	supplemented	socket(2)：流式套接字收发可用 read(2)／write(2)，记录边界不保留
+V60.5.1.5	corpus_gap	11533	CL-RM-511111	official_doc	primary	D2	w2g8-b229	supplemented	socket(2)：套接字描述符即文件描述符，fcntl(2) 与事件引擎通用
+V60.5.1.5	corpus_gap	10694	CL-RM-511112	official_doc	primary	D2	w2g8-b229	supplemented	POSIX socket()：创建未绑定套接字并返回文件描述符
+V60.5.1.5	corpus_gap	12362	CL-RM-511113	official_doc	primary	D2	w2g8-b229	supplemented	4.2BSD socket(2)：SOCK_STREAM 与管道相似，read(2)／write(2)／close(2) 可用（引文按 roff 宏渲染读出，同 ref10841 先例）
+V60.5.2.1	corpus_gap	11533	CL-RM-511114	official_doc	primary	D2	w2g8-b229	supplemented	socket(2)：type 参数指定通信语义与四型列举
+V60.5.2.1	corpus_gap	12362	CL-RM-511115	official_doc	primary	D2	w2g8-b229	supplemented	4.2BSD socket(2)：SOCK_STREAM 界说（库内 ref12362 逐字句）
+V60.5.2.1	corpus_gap	11533	CL-RM-511116	official_doc	primary	D2	w2g8-b229	supplemented	socket(2)：SOCK_STREAM 语义
+V60.5.2.1	corpus_gap	10694	CL-RM-511117	official_doc	primary	D2	w2g8-b229	supplemented	POSIX socket()：SOCK_STREAM／SOCK_DGRAM 界说
+V60.5.2.2	corpus_gap	13351	CL-RM-511118	official_doc	primary	D2	w2g8-b229	supplemented	connect(2)：SOCK_DGRAM 指定对端，SOCK_STREAM 建连
+V60.5.2.2	corpus_gap	13352	CL-RM-511119	official_doc	primary	D2	w2g8-b229	supplemented	listen(2)：socket→listen→accept 三步
+V60.5.2.2	corpus_gap	13353	CL-RM-511120	official_doc	primary	D2	w2g8-b229	supplemented	shutdown(2)：SHUT_RD／SHUT_WR 语义
+V60.5.2.2	corpus_gap	13353	CL-RM-511121	official_doc	primary	D2	w2g8-b229	supplemented	shutdown(2) HISTORY：4.2BSD 首见，常量后入 POSIX
+V60.5.2.3	corpus_gap	13354	CL-RM-511122	official_doc	primary	D2	w2g8-b229	supplemented	4.2BSD socket.h：AF_ 常量编号
+V60.5.2.3	corpus_gap	10840	CL-RM-511123	official_doc	primary	D2	w2g8-b229	supplemented	POSIX <sys/socket.h>：AF_ 常量须以互异值定义，AF_UNSPEC=0
+V60.5.2.3	corpus_gap	13355	CL-RM-511124	official_doc	primary	D2	w2g8-b229	supplemented	FreeBSD socket.h：AF_MAX 47 与厂商号段保留
+V60.5.2.3	corpus_gap	11523	CL-RM-511125	official_doc	primary	D2	w2g8-b229	supplemented	RFC 3493：AF_INET6／PF_INET6 定义于 <sys/socket.h>
+V60.5.2.4	corpus_gap	13356	CL-RM-511126	official_doc	primary	D2	w2g8-b229	supplemented	Python socket 文档：直译 Unix 系统调用与库接口
+V60.5.2.4	corpus_gap	13357	CL-RM-511127	official_doc	primary	D2	w2g8-b229	supplemented	Java Socket 类文档：客户端套接字由 SocketImpl 实例完成
+V60.5.2.4	corpus_gap	13358	CL-RM-511128	official_doc	primary	D2	w2g8-b229	supplemented	Go net 文档：可移植接口与 Dial／Listen／Accept
+V60.5.2.4	corpus_gap	13359	CL-RM-511129	official_doc	primary	D2	w2g8-b229	supplemented	Perl Socket 文档：低层模块与 IO::Socket 高层 API
+V60.4.8.2	corpus_gap	13348	CL-RM-511166	official_doc	primary	D2	w2g8-b228	supplemented	tmux(1) 手册页：会话、窗口、窗格三级与伪终端
+V60.4.8.2	corpus_gap	13374	CL-RM-511167	official_doc	primary	D2	w2g8-b228	supplemented	pts(4) 手册页：伪终端主从结构
+V60.4.8.2	corpus_gap	13348	CL-RM-511168	official_doc	primary	D2	w2g8-b228	supplemented	tmux(1) 手册页：客户端与服务器经 /tmp 套接字通信
+V60.4.8.2	corpus_gap	13370	CL-RM-511169	official_doc	primary	D2	w2g8-b228	supplemented	Getting Started：tmux 服务器持有全部状态
+V60.4.8.3	corpus_gap	13348	CL-RM-511170	official_doc	primary	D2	w2g8-b228	supplemented	tmux(1) 手册页 CLIENTS AND SESSIONS 节：四级管理对象
+V60.4.8.3	corpus_gap	13370	CL-RM-511171	official_doc	primary	D2	w2g8-b228	supplemented	Getting Started：窗口与会话的归属
+V60.4.8.3	corpus_gap	13370	CL-RM-511172	official_doc	primary	D2	w2g8-b228	supplemented	Getting Started：术语小结七条
+V60.4.8.3	corpus_gap	13372	CL-RM-511173	official_doc	primary	D2	w2g8-b228	supplemented	tmux README：Documentation 段未列三级组织单位
+V60.4.8.4	corpus_gap	13348	CL-RM-511174	official_doc	primary	D2	w2g8-b228	supplemented	tmux(1) 手册页：会话持久与重接
+V60.4.8.4	corpus_gap	13370	CL-RM-511175	official_doc	primary	D2	w2g8-b228	supplemented	Getting Started：主要用途之抗连接中断
+V60.4.8.4	corpus_gap	13370	CL-RM-511176	official_doc	primary	D2	w2g8-b228	supplemented	Getting Started：远程重接示例
+V60.4.8.4	corpus_gap	13371	CL-RM-511177	official_doc	primary	D2	w2g8-b228	supplemented	tmux FAQ：no sessions 与套接字之失
+V60.4.8.5	corpus_gap	13348	CL-RM-511178	official_doc	primary	D2	w2g8-b228	supplemented	tmux(1) 手册页：TERM=screen 之约
+V60.4.8.5	corpus_gap	13348	CL-RM-511179	official_doc	primary	D2	w2g8-b228	supplemented	tmux(1) 手册页：default-terminal 选项
+V60.4.8.5	corpus_gap	13337	CL-RM-511180	official_doc	primary	D2	w2g8-b228	supplemented	terminfo(5) 手册页：数据库的描述对象
+V60.4.8.5	corpus_gap	13371	CL-RM-511181	official_doc	primary	D2	w2g8-b228	supplemented	tmux FAQ：为何在 tmux 内用 screen 描述
+V60.5.1.3	corpus_gap	13373	CL-RM-511182	official_doc	primary	D2	w2g8-b228	supplemented	socket(2) 手册页：domain 参数选协议族
+V60.5.1.3	corpus_gap	13373	CL-RM-511183	official_doc	primary	D2	w2g8-b228	supplemented	socket(2) 手册页：type 参数定语义
+V60.5.1.3	corpus_gap	13373	CL-RM-511184	official_doc	primary	D2	w2g8-b228	supplemented	socket(2) 手册页：protocol 参数选具体协议
+V60.5.1.3	corpus_gap	13373	CL-RM-511185	official_doc	primary	D2	w2g8-b228	supplemented	socket(2) 手册页：SOCK_STREAM 的协议族支持面
