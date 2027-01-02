@@ -11,12 +11,12 @@ V09	120	120	94	TR-SUBMITTED	8	1	—	待 ykla 验收（120 题）	—	定稿 120�
 V10	280	280	0	TR-SUBMITTED	6	1	—	待 ykla 验收（280 题）	—	定稿 280（filled 279／closed 1）／skeleton 0
 V11	204	204	0	TR-SUBMITTED	4	1	—	待 ykla 验收（204 题）	—	定稿 204（filled 204／closed 0）／skeleton 0
 V12	234	234	0	TR-SUBMITTED	5	1	—	待 ykla 验收（234 题）	—	定稿 234（filled 234／closed 0）／skeleton 0
-V13	258	258	2	TR-SUBMITTED	7	1	—	待 ykla 验收（258 题）	—	定稿 258（filled 258／closed 0）／skeleton 0；2027-01-02 正序开线：filled_scope 240→258 订正；补遗 18（c4 4.9／4.10／4.11）＋回炉 10（c3 3.3.3；c4 4.6／4.8）；2 批（c3 b002 1／c4 b003 27）合并，全卷 258／258，KEEP 11／REPLACE 247，gate=0／flag=0／face=1（柱面 实词）／C8b=0；疑义 28 条＋转办单 V13（责任组 008-8）
+V13	258	258	2	TR-DRAFTING	5	0	—	V13 补遗 18（c4 4.9／4.10／4.11）＋回炉 10（c3 3.3.3；c4 4.6／4.8）；5 槽在途（2027-01-02）	—	定稿 258（filled 258／closed 0）／skeleton 0；2027-01-02 正序开线：filled_scope 240→258 订正；补遗 18＋回炉 10；todo V13-c3-b002 1／V13-c4-b003 27；协议 _tmp_008_21_v13_agent_protocol.md
 V14	306	306	0	TR-SUBMITTED	6	1	—	待 ykla 验收（306 题；自动模板拟题待人工精修）	—	定稿 306（filled 306／closed 0）／skeleton 0；整卷由自动模板生成，需回炉精修
 V15	114	114	106	TR-SUBMITTED	4	1	—	待 ykla 验收（114 题；自动模板拟题待人工精修）	—	定稿 114（filled 114／closed 0）／skeleton 0；整卷自动模板生成，需回炉精修
 V16	240	240	0	TR-SUBMITTED	6	1	—	待 ykla 验收（240 题；自动模板拟题待人工精修）	—	定稿 240（filled 240／closed 0）／skeleton 0；整卷自动模板生成，需回炉精修
 V17	60	60	0	TR-SUBMITTED	4	1	—	待 ykla 验收（60 题；自动模板拟题待人工精修）	—	定稿 60（filled 60／closed 0）／skeleton 0；整卷自动模板生成，需回炉精修
-V18	267	608	219	TR-SUBMITTED	12	1	—	待 ykla 验收（267 题）	—	定稿 267（filled 267／closed 0）／skeleton 341；2027-01-02 正序开线：filled_scope 215→267 订正；补遗 37＋回炉 155＋补遗续批 15（c6 b003 10／b004 5）；12 批合并，全卷 267／267，KEEP 41／REPLACE 226，gate=0／flag=0／face=1／C8b=0；疑义 132 条＋转办单 V18（责任组 008-4）
+V18	215	608	180	TR-SUBMITTED	8	1	—	待 ykla 验收（215 题；自动模板拟题待人工精修）	—	定稿 215（filled 215／closed 0）／skeleton 393；整卷（已定稿部分）自动模板生成，需回炉精修
 V19	150	150	84	TR-SUBMITTED	4	1	—	待 ykla 验收（150 题；自动模板拟题待人工精修）	—	定稿 150／skeleton 0；整卷自动模板生成，需回炉精修
 V20	114	114	0	TR-SUBMITTED	3	1	—	待 ykla 验收（114 题；自动模板拟题待人工精修）	—	定稿 114（filled 114／closed 0）／skeleton 0；整卷自动模板生成，需回炉精修
 V21	114	114	0	TR-SUBMITTED	5	1	—	待 ykla 验收（114 题；自动模板拟题待人工精修）	—	定稿 114（filled 114／closed 0）／skeleton 0；整卷自动模板生成，需回炉精修

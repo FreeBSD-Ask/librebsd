@@ -854,3 +854,104 @@ V60.6.9.4	corpus_gap	13523	CL-RM-511822	official_doc	primary	D2	w2g8-b242	supple
 V60.6.9.4	corpus_gap	13522	CL-RM-511823	official_doc	primary	D2	w2g8-b242	supplemented	RFC 7489 第 6.7 节 Policy Enforcement Considerations 第二段。
 V60.6.9.4	corpus_gap	13522	CL-RM-511824	official_doc	primary	D2	w2g8-b242	supplemented	RFC 7489 第 6.7 节第四段。
 V60.6.9.4	corpus_gap	13522	CL-RM-511825	official_doc	primary	D2	w2g8-b242	supplemented	RFC 7489 第 7 节 DMARC Feedback 首段。
+V60.6.4.3	corpus_gap	13435	CL-RM-511701	official_doc	primary	D2	w2g8-b238	supplemented	8.12 安装与操作指南 Basic Installation 章：配置文件经 m4 处理以便本地定制
+V60.7.2.2	corpus_gap	2714	CL-RM-512006	official_doc	primary	D2	w2g8-b244	supplemented	ref2714：BIND 的两件之分（服务器与解析器库）
+V60.7.2.2	corpus_gap	2714	CL-RM-512007	official_doc	primary	D2	w2g8-b244	supplemented	ref2714：解析器驻系统库，不入内核
+V60.7.2.2	corpus_gap	13545	CL-RM-512008	official_doc	primary	D2	w2g8-b244	supplemented	BIND 9 README：高度可移植的完整实现
+V60.7.2.2	corpus_gap	13549	CL-RM-512009	official_doc	primary	D2	w2g8-b244	supplemented	ISC 2018 回顾：BIND 9 初写的多操作系统面
+V60.7.2.3	corpus_gap	2512	CL-RM-512010	official_doc	primary	D2	w2g8-b244	supplemented	ref2512：研究组维护至 4.8.3
+V60.7.2.3	corpus_gap	2512	CL-RM-512011	official_doc	primary	D2	w2g8-b244	supplemented	ref2512：ISC 设立与 BIND 维护归属
+V60.7.2.3	corpus_gap	2715	CL-RM-512012	official_doc	primary	D2	w2g8-b244	supplemented	ref2715：BIND 4.9 的赞助链（DEC—Vixie Enterprises—ISC）
+V60.7.2.3	corpus_gap	2714	CL-RM-512013	official_doc	primary	D2	w2g8-b244	supplemented	ref2714：44doc 系统文档集所载 BIND 4.9.5 指南，版本与系统发行同卷
+V60.7.2.4	corpus_gap	2512	CL-RM-512014	official_doc	primary	D2	w2g8-b244	supplemented	ref2512：DEC 借调 CSRG 两年
+V60.7.2.4	corpus_gap	2715	CL-RM-512015	official_doc	primary	D2	w2g8-b244	supplemented	ref2715：Dunlap 借调注记（作者自述）
+V60.7.2.4	corpus_gap	2715	CL-RM-512016	official_doc	primary	D2	w2g8-b244	supplemented	ref2715：Vixie 任职 DEC NBL 期间主持 4.9
+V60.7.2.4	corpus_gap	2512	CL-RM-512017	official_doc	primary	D2	w2g8-b244	supplemented	ref2512：Vixie 由在职主持转个人公司赞助
+V60.7.2.5	corpus_gap	13548	CL-RM-512018	official_doc	primary	D2	w2g8-b244	supplemented	ISC 2017 回顾：2017 年 9 月人事更替
+V60.7.2.5	corpus_gap	13547	CL-RM-512019	official_doc	primary	D2	w2g8-b244	supplemented	ISC 工程师志：更替后的发布节奏改变
+V60.7.2.5	corpus_gap	13549	CL-RM-512020	official_doc	primary	D2	w2g8-b244	supplemented	ISC 2018 回顾：团队与发布策略之变
+V60.7.2.5	corpus_gap	13546	CL-RM-512021	official_doc	primary	D2	w2g8-b244	supplemented	BIND 9.16.0 发行说明：版本形态改变（libuv）
+V60.7.4.1	corpus_gap	13551	CL-RM-512022	official_doc	primary	D2	w2g8-b244	supplemented	BIND 8.4.7 README：旧版之终（未述代码来源）
+V60.7.4.1	corpus_gap	13550	CL-RM-512023	official_doc	primary	D2	w2g8-b244	supplemented	BIND 8.4.7-REL：BIND 8 与 BIND 9 并存期的功能边界
+V60.7.4.1	corpus_gap	13552	CL-RM-512024	official_doc	primary	D2	w2g8-b244	supplemented	BIND 9.0.0 README：改写之说（BIND 9 自身文档）
+V60.7.4.1	corpus_gap	13552	CL-RM-512025	official_doc	primary	D2	w2g8-b244	supplemented	BIND 9.0.0 migration：兼容之说（BIND 9 自身文档）
+V60.7.6.2	corpus_gap	13555	CL-RM-512026	official_doc	primary	D2	w2g8-b247	supplemented	aa-00896 记 BIND 9 四类大版本：Development／Stable／ESV／-S
+V60.7.6.2	corpus_gap	13555	CL-RM-512027	official_doc	primary	D2	w2g8-b247	supplemented	aa-00896 记偶数号版本四年寿命与 Stable→ESV→只收漏洞修补的阶段
+V60.7.6.2	corpus_gap	13556	CL-RM-512028	official_doc	primary	D2	w2g8-b247	supplemented	isc.org/bind 记同时支持 Stable／ESV／Development 三条分支
+V60.7.6.2	corpus_gap	13557	CL-RM-512029	news	primary	D2	w2g8-b247	supplemented	ISC 博客 2026-06-10 记 BIND 9.18 停维：四年半后、2026-06-17
+V60.7.6.3	corpus_gap	13559	CL-RM-512030	official_doc	primary	D2	w2g8-b247	supplemented	aa-00861 记 Type I 第一阶段：支持客户与 OEM 提前 3—5 个工作日获通知与预发布代码快照
+V60.7.6.3	corpus_gap	13559	CL-RM-512031	official_doc	primary	D2	w2g8-b247	supplemented	aa-00861 记第二阶段：OS 维护者最多提前 24 小时经 distros@vs.openwall.org 获知
+V60.7.6.3	corpus_gap	13559	CL-RM-512032	official_doc	primary	D2	w2g8-b247	supplemented	aa-00861 记 Type II：可能时 24 小时内发布修补代码
+V60.7.6.3	corpus_gap	13558	CL-RM-512033	news	primary	D2	w2g8-b247	supplemented	ISC 博客 2026-05-12 记每月维护发布均预期含安全修复
+V60.7.6.4	corpus_gap	13560	CL-RM-512034	official_doc	primary	D2	w2g8-b247	supplemented	BIND 9.20.32 README 记 ARM 随源码发行与 HTML 自动生成
+V60.7.6.4	corpus_gap	13561	CL-RM-512035	official_doc	primary	D2	w2g8-b247	supplemented	ARM 9.20.32 第 1.1 节 Scope of Document 记手册定位为系统管理员参考
+V60.7.6.4	corpus_gap	13556	CL-RM-512036	official_doc	primary	D2	w2g8-b247	supplemented	isc.org/bind 记 ARM 为配置首要参考、最佳实践另见知识库
+V60.7.6.4	corpus_gap	13562	CL-RM-512037	official_doc	primary	D2	w2g8-b247	supplemented	isc.org/technicalservices 记配置审计对支持订阅客户免费
+V60.7.6.5	corpus_gap	13563	CL-RM-512038	official_doc	primary	D2	w2g8-b247	supplemented	isc.org/about 记 ISC 1994 年成立与 CSRG／DEC／Vixie Enterprises 的维护沿革
+V60.7.6.5	corpus_gap	13563	CL-RM-512039	official_doc	primary	D2	w2g8-b247	supplemented	isc.org/about 记 2004 年转入 501(c)(3) 非营利公司
+V60.7.6.5	corpus_gap	13564	CL-RM-512040	official_doc	primary	D2	w2g8-b247	supplemented	isc.org/support 记专业支持收入用于提供与维护开源
+V60.7.6.5	corpus_gap	13560	CL-RM-512041	official_doc	primary	D2	w2g8-b247	supplemented	BIND 9.20.32 README 致谢章列出 BIND 9 最初开发的十一家出资机构
+V60.7.7.1	corpus_gap	11188	CL-RM-512042	official_doc	primary	D2	w2g8-b247	supplemented	OpenBSD 5.7 发布说明记 BIND 退役，改用 nsd(8) 与 unbound(8)
+V60.7.7.1	corpus_gap	2197	CL-RM-512043	official_doc	primary	D2	w2g8-b247	supplemented	NetBSD 10.0 发布说明记 named(8) 更新至 9.18.24（基本系统含 BIND）
+V60.7.7.1	corpus_gap	13566	CL-RM-512044	official_doc	primary	D2	w2g8-b247	supplemented	FreeBSD 手册 33.7.3 记基本系统不提供权威名称服务器软件，BIND 由 dns/bind920 等包或移植提供
+V60.7.7.1	corpus_gap	13568	CL-RM-512045	official_doc	primary	D2	w2g8-b247	supplemented	Debian sources API 记 bookworm 的 bind9 版本 1:9.18.49-1~deb12u1
+V60.8.1.2	corpus_gap	3271	CL-RM-512046	official_doc	primary	D2	w2g8-b249	supplemented	ref3271 全文 DESCRIPTION 节（PA-1C600-01，Issue 1, 1 October 1977）。
+V60.8.1.2	corpus_gap	13574	CL-RM-512047	official_doc	primary	D2	w2g8-b249	supplemented	TUHS utree 所载 4.4BSD cron.8 roff 源（@(#)cron.8 8.1 (Berkeley) 6/6/93）。
+V60.8.1.2	corpus_gap	13569	CL-RM-512048	official_doc	primary	D2	w2g8-b249	supplemented	FreeBSD 15.2 cron(8) 手册页 DESCRIPTION 节（ascii 本）。
+V60.8.1.2	corpus_gap	13570	CL-RM-512049	official_doc	primary	D2	w2g8-b249	supplemented	FreeBSD 15.2 crontab(5) 手册页 DESCRIPTION 节（ascii 本）。
+V60.8.1.3	corpus_gap	13569	CL-RM-512050	official_doc	primary	D2	w2g8-b249	supplemented	FreeBSD 15.2 cron(8) 手册页 DESCRIPTION 节（ascii 本）。
+V60.8.1.3	corpus_gap	13573	CL-RM-512051	official_doc	primary	D2	w2g8-b249	supplemented	FreeBSD 源码树 usr.sbin/cron/cron/do_command.c（cgit plain，2027-01-02 直取）。
+V60.8.1.3	corpus_gap	13573	CL-RM-512052	official_doc	primary	D2	w2g8-b249	supplemented	do_command.c 中 PAM 账户管理段（pam_acct_mgmt 调用与判定）。
+V60.8.1.3	corpus_gap	13573	CL-RM-512053	official_doc	primary	D2	w2g8-b249	supplemented	do_command.c 中 u->name 与 usernm 一致性校验段。
+V60.8.1.4	corpus_gap	13569	CL-RM-512054	official_doc	primary	D2	w2g8-b249	supplemented	FreeBSD 15.2 cron(8) 手册页 DESCRIPTION 节（ascii 本）。
+V60.8.1.4	corpus_gap	13570	CL-RM-512055	official_doc	primary	D2	w2g8-b249	supplemented	FreeBSD 15.2 crontab(5) 手册页 DESCRIPTION 节 MAILTO／MAILFROM 段（ascii 本）。
+V60.8.1.4	corpus_gap	13570	CL-RM-512056	official_doc	primary	D2	w2g8-b249	supplemented	FreeBSD 15.2 crontab(5) 手册页 DESCRIPTION 节命令选项段（ascii 本）。
+V60.8.1.4	corpus_gap	13573	CL-RM-512057	official_doc	primary	D2	w2g8-b249	supplemented	do_command.c 中读取输出段注释。
+V60.8.1.5	corpus_gap	13570	CL-RM-512058	official_doc	primary	D2	w2g8-b249	supplemented	FreeBSD 15.2 crontab(5) 手册页 DESCRIPTION 节（ascii 本）。
+V60.8.1.5	corpus_gap	13571	CL-RM-512059	official_doc	primary	D2	w2g8-b249	supplemented	FreeBSD 15.2 crontab(1) 手册页 DESCRIPTION 节（ascii 本）。
+V60.8.1.5	corpus_gap	13570	CL-RM-512060	official_doc	primary	D2	w2g8-b249	supplemented	FreeBSD 15.2 crontab(5) 手册页 DESCRIPTION 节（ascii 本）。
+V60.8.1.5	corpus_gap	13569	CL-RM-512061	official_doc	primary	D2	w2g8-b249	supplemented	FreeBSD 15.2 cron(8) 手册页 DESCRIPTION 节（ascii 本）。
+V60.8.2.1	corpus_gap	13572	CL-RM-512062	official_doc	primary	D2	w2g8-b249	supplemented	FreeBSD 15.2 at(1) 手册页 NAME 节整行（ascii 本）。
+V60.8.2.1	corpus_gap	13572	CL-RM-512063	official_doc	primary	D2	w2g8-b249	supplemented	FreeBSD 15.2 at(1) 手册页 DESCRIPTION 节（ascii 本）。
+V60.8.2.1	corpus_gap	13572	CL-RM-512064	official_doc	primary	D2	w2g8-b249	supplemented	FreeBSD 15.2 at(1) 手册页 IMPLEMENTATION NOTES 节（ascii 本）。
+V60.8.2.1	corpus_gap	13572	CL-RM-512065	official_doc	primary	D2	w2g8-b249	supplemented	FreeBSD 15.2 at(1) 手册页 OPTIONS 节 -q queue 段（ascii 本）。
+V60.8.2.2	corpus_gap	13572	CL-RM-512066	official_doc	primary	D2	w2g8-b250	supplemented	FreeBSD at(1) 手册页 OPTIONS 节 -t 项首段（ascii 本，保留制表符与换行）。
+V60.8.2.2	corpus_gap	13572	CL-RM-512067	official_doc	primary	D2	w2g8-b250	supplemented	FreeBSD at(1) 手册页 BUGS 节末句。
+V60.8.2.2	corpus_gap	13572	CL-RM-512068	official_doc	primary	D2	w2g8-b250	supplemented	FreeBSD at(1) 手册页 FILES 节（ascii 本，行内为制表符对齐）。
+V60.8.2.2	corpus_gap	13572	CL-RM-512069	official_doc	primary	D2	w2g8-b250	supplemented	FreeBSD at(1) 手册页 OPTIONS 节 -v 项。
+V60.8.2.3	corpus_gap	13572	CL-RM-512070	official_doc	primary	D2	w2g8-b250	supplemented	FreeBSD at(1) 手册页 NAME 节整行。
+V60.8.2.3	corpus_gap	13572	CL-RM-512071	official_doc	primary	D2	w2g8-b250	supplemented	FreeBSD at(1) 手册页 DESCRIPTION 节 batch 项（ascii 本，续行含制表符）。
+V60.8.2.3	corpus_gap	13572	CL-RM-512072	official_doc	primary	D2	w2g8-b250	supplemented	FreeBSD at(1) 手册页 OPTIONS 节 -q 项（ascii 本，续行含制表符）。
+V60.8.2.3	corpus_gap	13575	CL-RM-512073	official_doc	primary	D2	w2g8-b250	supplemented	FreeBSD atrun(8) 手册页 DESCRIPTION 节第三段。
+V60.8.2.4	corpus_gap	13572	CL-RM-512074	official_doc	primary	D2	w2g8-b250	supplemented	FreeBSD at(1) 手册页 IMPLEMENTATION NOTES 节首段。
+V60.8.2.4	corpus_gap	13570	CL-RM-512075	official_doc	primary	D2	w2g8-b250	supplemented	FreeBSD crontab(5) 手册页 DESCRIPTION 节首段（原文用 ASCII 双反引号与双单引号）。
+V60.8.2.4	corpus_gap	13569	CL-RM-512076	official_doc	primary	D2	w2g8-b250	supplemented	FreeBSD cron(8) 手册页 DESCRIPTION 节第三段首句。
+V60.8.2.4	corpus_gap	13576	CL-RM-512077	official_doc	primary	D2	w2g8-b250	supplemented	FreeBSD periodic(8) 手册页 DESCRIPTION 节首段。
+V60.8.2.5	corpus_gap	13572	CL-RM-512078	official_doc	primary	D2	w2g8-b250	supplemented	FreeBSD at(1) 手册页 DESCRIPTION 节权限段首句（ascii 本，句中含制表符）。
+V60.8.2.5	corpus_gap	13572	CL-RM-512079	official_doc	primary	D2	w2g8-b250	supplemented	FreeBSD at(1) 手册页 DESCRIPTION 节权限段第二段。
+V60.8.2.5	corpus_gap	13572	CL-RM-512080	official_doc	primary	D2	w2g8-b250	supplemented	FreeBSD at(1) 手册页 DESCRIPTION 节权限段第三段。
+V60.8.2.5	corpus_gap	13572	CL-RM-512081	official_doc	primary	D2	w2g8-b250	supplemented	FreeBSD at(1) 手册页 DESCRIPTION 节权限段末段。
+V60.8.3.1	corpus_gap	13577	CL-RM-512082	official_doc	primary	D2	w2g8-b250	supplemented	FreeBSD inetd(8) 手册页 NAME 节与 SYNOPSIS 节（ascii 本，续行含制表符）。
+V60.8.3.1	corpus_gap	13577	CL-RM-512083	official_doc	primary	D2	w2g8-b250	supplemented	FreeBSD inetd(8) 手册页 DESCRIPTION 节首段（ascii 本，句中含制表符）。
+V60.8.3.1	corpus_gap	13577	CL-RM-512084	official_doc	primary	D2	w2g8-b250	supplemented	FreeBSD inetd(8) 手册页 DESCRIPTION 节首段末句。
+V60.8.3.1	corpus_gap	13577	CL-RM-512085	official_doc	primary	D2	w2g8-b250	supplemented	FreeBSD inetd(8) 手册页 HISTORY 节首句起（ascii 本，句中含制表符）。
+V60.6.7.5	corpus_gap	12928	CL-RM-512086	official_doc	primary	D2	w2g8-b241	supplemented	FreeBSD 14.0-RELEASE 发行说明：默认 MTA 由 sendmail(8) 改为 dma(8)，配置经 mailer.conf(5)
+V60.6.7.5	corpus_gap	13578	CL-RM-512087	official_doc	primary	D2	w2g8-b241	supplemented	NetBSD 4.0 发行公告：Sendmail 已移除，Postfix 为 MTA 并提供 sendmail(1)
+V60.6.7.5	corpus_gap	13579	CL-RM-512088	official_doc	primary	D2	w2g8-b241	supplemented	OpenBSD 5.7 升级指南：Sendmail 已移出基本系统，标准 MTA 为 smtpd(8)
+V60.6.7.5	corpus_gap	13580	CL-RM-512089	official_doc	primary	D2	w2g8-b241	supplemented	DragonFly BSD 手册 MTA 章：截至 4.0 以 Sendmail 为 MTA，2015-03-15 默认 MTA 改为 DMA
+V60.6.8.1	corpus_gap	13581	CL-RM-512090	official_doc	primary	D2	w2g8-b241	supplemented	Sendmail, Inc. 管理团队页（2002 快照）：Allman 1981 年在伯克利写出 sendmail，带领 sendmail.org 志愿者团队
+V60.6.8.1	corpus_gap	13582	CL-RM-512091	official_doc	primary	D2	w2g8-b241	supplemented	sendmail.org 首页（2003 快照）：本站由 Sendmail Consortium 维护，是 freeware 版 sendmail 的资源
+V60.6.8.1	corpus_gap	13583	CL-RM-512092	official_doc	primary	D2	w2g8-b241	supplemented	sendmail 8.9.3 发行包 README：本目录为 Sendmail, Inc. 的最新 sendmail(TM) 软件
+V60.6.8.1	corpus_gap	13584	CL-RM-512093	official_doc	primary	D2	w2g8-b241	supplemented	sendmail 8.12.11 sendmail.h 文件头：三重版权并列（Sendmail, Inc. 与供应商、Allman、加州大学董事会）
+V60.6.8.2	corpus_gap	13585	CL-RM-512094	official_doc	primary	D2	w2g8-b241	supplemented	sendmail 8.7.6 发行包 READ_ME：本目录为伯克利最新的 sendmail 软件
+V60.6.8.2	corpus_gap	13583	CL-RM-512095	official_doc	primary	D2	w2g8-b241	supplemented	sendmail 8.9.3 发行包 README：来源由 Berkeley 换为 Sendmail, Inc.
+V60.6.8.2	corpus_gap	13583	CL-RM-512096	official_doc	primary	D2	w2g8-b241	supplemented	sendmail 8.9.3 LICENSE 第 4 条：sendmail 为 Sendmail, Inc. 商标，Sendmail, Inc. 与加州大学之名不得作背书
+V60.6.8.2	corpus_gap	13583	CL-RM-512097	official_doc	primary	D2	w2g8-b241	supplemented	sendmail 8.9.3 LICENSE 第 5 条：内嵌代码版权为 1988、1993 加州大学董事会，再分发须遵守其条件
+V60.6.8.3	corpus_gap	13586	CL-RM-512098	official_doc	primary	D2	w2g8-b241	supplemented	CIPO 商标记录（0890112／TMA631578）：所有权 2015-07-06 由 SENDMAIL, INC. 转至 ProofPoint, Inc.（2017-09-07 登记）
+V60.6.8.3	corpus_gap	13518	CL-RM-512099	official_doc	primary	D2	w2g8-b241	supplemented	sendmail LICENSE（cgit）第 4 条：sendmail 为 Proofpoint, Inc. 商标，Proofpoint 与加州大学之名不得作背书
+V60.6.8.3	corpus_gap	13518	CL-RM-512100	official_doc	primary	D2	w2g8-b241	supplemented	sendmail LICENSE（cgit）第 5 条：内嵌代码版权为 1988、1993 加州大学董事会
+V60.6.8.3	corpus_gap	13584	CL-RM-512101	official_doc	primary	D2	w2g8-b241	supplemented	sendmail 8.12.11 sendmail.h：三重版权并列，并声明使用本文件即同意顶层 LICENSE 条款
+V60.6.8.4	corpus_gap	13583	CL-RM-512102	official_doc	primary	D2	w2g8-b241	supplemented	sendmail 8.9.3 LICENSE 第 3 条：版权声明为 Copyright (c) 1998 Sendmail, Inc.
+V60.6.8.4	corpus_gap	13584	CL-RM-512103	official_doc	primary	D2	w2g8-b241	supplemented	sendmail 8.12.11 LICENSE 第 3 条：版权声明改为 1998-2003 Sendmail, Inc.（Revision 8.11.2.1，2003-04-19）
+V60.6.8.4	corpus_gap	13587	CL-RM-512104	official_doc	primary	D2	w2g8-b241	supplemented	sendmail 8.14.9 LICENSE 第 6 条：免责声明仍写 SENDMAIL, INC.（同件第 3 条已改 Proofpoint, Inc.）
+V60.6.8.4	corpus_gap	13587	CL-RM-512105	official_doc	primary	D2	w2g8-b241	supplemented	sendmail 8.14.9 sendmail.h：文件头为 1998-2013 Proofpoint, Inc.，与 LICENSE 的 1998-2014 不一致
