@@ -220,7 +220,7 @@ fn parse_table(
                 }
             }
             let mut rows: Vec<TblRow> = Vec::new();
-            for line2 in lines.iter().skip(idx + 1) {
+            for line2 in lines.iter().skip(idx.saturating_add(1)) {
                 if !line2.trim().starts_with('|') {
                     break;
                 }
@@ -1428,7 +1428,7 @@ fn selftest() -> i32 {
     let _ = std::fs::remove_dir_all(root);
     println!(
         "-- 自检：{}/{} --",
-        cases.len() - usize::from(!ok_all),
+        cases.len().saturating_sub(usize::from(!ok_all)),
         cases.len()
     );
     i32::from(!ok_all)
@@ -1444,7 +1444,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
             "--selftest" => selftest_flag = true,
             "--list" => list = true,
             "--root" => {
-                i += 1;
+                i = i.saturating_add(1);
                 if i < args.len() {
                     root =
                         std::fs::canonicalize(&args[i]).unwrap_or_else(|_| PathBuf::from(&args[i]));
@@ -1452,7 +1452,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
             }
             _ => {}
         }
-        i += 1;
+        i = i.saturating_add(1);
     }
 
     if selftest_flag {

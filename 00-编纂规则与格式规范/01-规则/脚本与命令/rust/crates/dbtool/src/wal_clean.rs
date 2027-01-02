@@ -42,7 +42,7 @@ fn parse(args: &[String]) -> Result<Args> {
         match args[i].as_str() {
             "--apply" => apply = true,
             "--root" => {
-                i += 1;
+                i = i.saturating_add(1);
                 root = std::path::PathBuf::from(
                     args.get(i)
                         .ok_or_else(|| anyhow::anyhow!("--root 缺参数"))?,
@@ -50,7 +50,7 @@ fn parse(args: &[String]) -> Result<Args> {
             }
             other => anyhow::bail!("未知参数：{other}"),
         }
-        i += 1;
+        i = i.saturating_add(1);
     }
     Ok(Args { apply, root })
 }
@@ -75,16 +75,16 @@ fn walk(dir: &Path, cleaned: &mut usize, skipped: &mut usize, apply: bool) -> Re
                 match std::fs::remove_file(&path) {
                     Ok(()) => {
                         println!("  删除：{}", path.display());
-                        *cleaned += 1;
+                        *cleaned = (*cleaned).saturating_add(1);
                     }
                     Err(e) => {
                         println!("  跳过：{}：{e}", path.display());
-                        *skipped += 1;
+                        *skipped = (*skipped).saturating_add(1);
                     }
                 }
             } else {
                 println!("  将删除：{}", path.display());
-                *cleaned += 1;
+                *cleaned = (*cleaned).saturating_add(1);
             }
         }
     }

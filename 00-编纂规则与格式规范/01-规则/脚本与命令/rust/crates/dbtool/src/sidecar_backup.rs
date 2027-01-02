@@ -415,7 +415,7 @@ fn selftest() -> Result<ExitCode> {
             ),
             (
                 "T9 违规文件计数",
-                (hits.iter().filter(|r| !r.is_dir).count() == viol.len() + 2),
+                (hits.iter().filter(|r| !r.is_dir).count() == viol.len().saturating_add(2)),
                 true,
             ),
             (
@@ -435,7 +435,7 @@ fn selftest() -> Result<ExitCode> {
                 want
             );
             if !ok {
-                bad += 1;
+                bad = bad.saturating_add(1);
             }
         }
         // 根守卫：无 .git 也无 AGENTS.md 的目录必须被拒绝（首版曾误扫整盘）。
@@ -451,7 +451,7 @@ fn selftest() -> Result<ExitCode> {
         );
         let _ = fs::remove_dir_all(&bare);
         if !ok {
-            bad += 1;
+            bad = bad.saturating_add(1);
         }
         Ok(bad)
     })();
@@ -521,7 +521,7 @@ fn run_scan(
     for r in &hits {
         for f in &r.families {
             if let Some(slot) = fam_count.iter_mut().find(|(k, _)| k == f) {
-                slot.1 += 1;
+                slot.1 = slot.1.saturating_add(1);
             } else {
                 fam_count.push((f.clone(), 1));
             }
@@ -585,7 +585,7 @@ fn run_scan(
             );
         }
         if hits.len() > limit {
-            println!("  …另有 {} 件未列出（--json 取全量）", hits.len() - limit);
+            println!("  …另有 {} 件未列出（--json 取全量）", hits.len().saturating_sub(limit));
         }
     }
 
@@ -608,7 +608,7 @@ pub fn run(root: &Path, argv: &[String]) -> Result<ExitCode> {
     while i < argv.len() {
         match argv[i].as_str() {
             "--root" => {
-                i += 1;
+                i = i.saturating_add(1);
                 let v = argv.get(i).context("--root 缺参数值")?;
                 scan_root = Some(PathBuf::from(v));
             }
@@ -616,18 +616,18 @@ pub fn run(root: &Path, argv: &[String]) -> Result<ExitCode> {
             "--json" => as_json = true,
             "--quiet" => quiet = true,
             "--limit" => {
-                i += 1;
+                i = i.saturating_add(1);
                 let v = argv.get(i).context("--limit 缺参数值")?;
                 limit = v.parse().with_context(|| format!("--limit 非法：{v}"))?;
             }
             "--dump" => {
-                i += 1;
+                i = i.saturating_add(1);
                 let v = argv.get(i).context("--dump 缺参数值")?;
                 dump = Some(PathBuf::from(v));
             }
             other => bail!("未知参数：{other}"),
         }
-        i += 1;
+        i = i.saturating_add(1);
     }
     if selftest_flag {
         return selftest();

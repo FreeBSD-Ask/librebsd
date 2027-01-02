@@ -54,13 +54,13 @@ fn parse_claim(rel: &str) -> Option<(i32, String, String, bool)> {
         return None;
     }
     let v = vol_no(parts[1])?;
-    let mids = &parts[2..parts.len() - 1];
+    let mids = &parts[2..parts.len().saturating_sub(1)];
     let chap = if mids.is_empty() {
         String::new()
     } else {
         strip_chap(mids[0])
     };
-    let sect = strip_num(stem(parts[parts.len() - 1]));
+    let sect = strip_num(stem(parts[parts.len().saturating_sub(1)]));
     Some((v, chap, sect, !mids.is_empty()))
 }
 
@@ -144,14 +144,14 @@ fn resolve_all(repo: &Path, claims_file: &Path, root_name: &str) -> Option<(Reso
             results.push((l.to_string(), Some(l.to_string())));
             continue;
         }
-        st.total += 1;
+        st.total = st.total.saturating_add(1);
         if repo.join(s).exists() {
-            st.exist += 1;
+            st.exist = st.exist.saturating_add(1);
             results.push((l.to_string(), Some(s.to_string())));
             continue;
         }
         let Some((v, chap, sect, has_chap)) = parse_claim(s) else {
-            st.unmatch += 1;
+            st.unmatch = st.unmatch.saturating_add(1);
             results.push((l.to_string(), None));
             continue;
         };
@@ -162,15 +162,15 @@ fn resolve_all(repo: &Path, claims_file: &Path, root_name: &str) -> Option<(Reso
         };
         match cands.len() {
             1 => {
-                st.unique += 1;
+                st.unique = st.unique.saturating_add(1);
                 results.push((l.to_string(), Some(cands[0].clone())));
             }
             n if n > 1 => {
-                st.amb += 1;
+                st.amb = st.amb.saturating_add(1);
                 results.push((l.to_string(), None));
             }
             _ => {
-                st.unmatch += 1;
+                st.unmatch = st.unmatch.saturating_add(1);
                 results.push((l.to_string(), None));
             }
         }
@@ -307,12 +307,12 @@ fn check(repo: &Path, claims_file: &Path, root_name: &str) -> (i32, Vec<String>)
     let (mut n_exist, mut n_unique, mut n_amb, mut n_unmatch) = (0usize, 0, 0, 0);
     for rel in &rels {
         if repo.join(rel).exists() {
-            n_exist += 1;
+            n_exist = n_exist.saturating_add(1);
             lines.push(format!("{rel} → EXISTS"));
             continue;
         }
         let Some((v, chap, sect, has_chap)) = parse_claim(rel) else {
-            n_unmatch += 1;
+            n_unmatch = n_unmatch.saturating_add(1);
             lines.push(format!("{rel} → UNMATCHED（无法解析卷/章/节）"));
             continue;
         };
@@ -323,21 +323,21 @@ fn check(repo: &Path, claims_file: &Path, root_name: &str) -> (i32, Vec<String>)
         };
         match cands.len() {
             0 => {
-                n_unmatch += 1;
+                n_unmatch = n_unmatch.saturating_add(1);
                 lines.push(format!("{rel} → UNMATCHED"));
             }
             1 => {
-                n_unique += 1;
+                n_unique = n_unique.saturating_add(1);
                 lines.push(format!("{rel} → {}", cands[0]));
             }
             n => {
-                n_amb += 1;
+                n_amb = n_amb.saturating_add(1);
                 lines.push(format!("{rel} → AMBIGUOUS({n}): {}", cands.join(" | ")));
             }
         }
     }
     let total = rels.len();
-    let resolved = n_exist + n_unique;
+    let resolved = n_exist.saturating_add(n_unique);
     let exist_rate = if total > 0 {
         n_exist as f64 / total as f64
     } else {
@@ -507,7 +507,7 @@ fn parse_args(args: &[String]) -> std::result::Result<Opts, ParseFail> {
         let a = args[i].as_str();
         match a {
             "--claims" | "--group" | "--root" | "--stamp" | "--report" => {
-                let v = match args.get(i + 1) {
+                let v = match args.get(i.saturating_add(1)) {
                     Some(v) => v.clone(),
                     None => {
                         return Err(ParseFail::Msg(format!(
@@ -522,7 +522,7 @@ fn parse_args(args: &[String]) -> std::result::Result<Opts, ParseFail> {
                     "--stamp" => o.stamp = v,
                     _ => o.report = Some(v),
                 }
-                i += 1;
+                i = i.saturating_add(1);
             }
             "--check" => o.check = true,
             "--write" => o.write = true,
@@ -531,7 +531,7 @@ fn parse_args(args: &[String]) -> std::result::Result<Opts, ParseFail> {
             "-h" | "--help" => return Err(ParseFail::Code(0)),
             other => return Err(ParseFail::Msg(format!("unrecognized arguments: {other}"))),
         }
-        i += 1;
+        i = i.saturating_add(1);
     }
     Ok(o)
 }

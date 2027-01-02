@@ -64,7 +64,7 @@ fn star_pair_spans(s: &str) -> Vec<(usize, usize, String)> {
         // 字符索引（Python 口径）
         let ci = s[..start].chars().count();
         let cj = s[..end].chars().count();
-        let prev = if ci > 0 { Some(chars[ci - 1]) } else { None };
+        let prev = if ci > 0 { Some(chars[ci.saturating_sub(1)]) } else { None };
         let next = chars.get(cj).copied();
         if prev == Some('/') {
             continue;
@@ -74,7 +74,7 @@ fn star_pair_spans(s: &str) -> Vec<(usize, usize, String)> {
         {
             continue;
         }
-        out.push((ci, cj - 1, m[1].to_string()));
+        out.push((ci, cj.saturating_sub(1), m[1].to_string()));
     }
     out
 }
@@ -92,16 +92,16 @@ fn pairs_and_roles(s: &str) -> (Vec<(usize, usize)>, StarRoles) {
         .collect();
     let mut pairs = Vec::new();
     let mut i = 0;
-    while i + 1 < ms.len() {
-        pairs.push((ms[i], ms[i + 1] + 2));
-        i += 2;
+    while i.saturating_add(1) < ms.len() {
+        pairs.push((ms[i], ms[i.saturating_add(1)].saturating_add(2)));
+        i = i.saturating_add(2);
     }
     let mut role = std::collections::HashMap::new();
     for (pid, (a, b)) in pairs.iter().enumerate() {
         role.insert(*a, (pid, "open"));
-        role.insert(a + 1, (pid, "open"));
-        role.insert(b - 2, (pid, "close"));
-        role.insert(b - 1, (pid, "close"));
+        role.insert(a.saturating_add(1), (pid, "open"));
+        role.insert(b.saturating_sub(2), (pid, "close"));
+        role.insert(b.saturating_sub(1), (pid, "close"));
     }
     (pairs, role)
 }
@@ -135,8 +135,8 @@ fn violation_stars(s: &str) -> std::collections::HashSet<usize> {
         if *c != '*' {
             continue;
         }
-        let prev = if i > 0 { Some(chars[i - 1]) } else { None };
-        let next = chars.get(i + 1).copied();
+        let prev = if i > 0 { Some(chars[i.saturating_sub(1)]) } else { None };
+        let next = chars.get(i.saturating_add(1)).copied();
         if let (Some(p), Some(n)) = (prev, next)
             && (p as u32) > 0x2E7F
             && (n as u32) > 0x2E7F
@@ -260,7 +260,7 @@ fn parse_args(args: &[String]) -> std::result::Result<Opts, String> {
         let a = args[i].as_str();
         match a {
             "--baseline" | "--db-claim" | "--db-ce" | "--db-ev" | "--max-fails" => {
-                let v = match args.get(i + 1) {
+                let v = match args.get(i.saturating_add(1)) {
                     Some(v) => v.clone(),
                     None => return Err(format!("argument {a}: expected one argument")),
                 };
@@ -274,7 +274,7 @@ fn parse_args(args: &[String]) -> std::result::Result<Opts, String> {
                     "--db-ev" => o.db_ev = Some(n),
                     _ => o.max_fails = n,
                 }
-                i += 1;
+                i = i.saturating_add(1);
             }
             "--len-flex" => o.len_flex = true,
             "--full-dump" => o.full_dump = true,
@@ -287,7 +287,7 @@ fn parse_args(args: &[String]) -> std::result::Result<Opts, String> {
             }
             other => o.hosts.push(other.to_string()),
         }
-        i += 1;
+        i = i.saturating_add(1);
     }
     Ok(o)
 }
@@ -321,7 +321,7 @@ fn main_flow(root: &Path, o: &Opts) -> i32 {
     let mut n_all = 0usize;
     for f in md_files_recursive(&ps.outline) {
         let text = fs::read_to_string(&f).unwrap_or_default();
-        n_all += rm.find_iter(&text).count();
+        n_all = n_all.saturating_add(rm.find_iter(&text).count());
     }
     match o.baseline {
         Some(b) if n_all as i64 != b => fails.push(format!("G2 锚点总数漂移: {b} → {n_all}")),
@@ -344,7 +344,7 @@ fn main_flow(root: &Path, o: &Opts) -> i32 {
         let mut n_blk = 0usize;
         for (i, ln) in lines.iter().enumerate() {
             let Some(m) = rm.captures(ln) else { continue };
-            n_blk += 1;
+            n_blk = n_blk.saturating_add(1);
             let key = format!("{}|{}|{}", &m[1], &m[3], rel.replace('\\', "/"));
             if !done.contains(&key) {
                 fails.push(format!("G1 未登记判定: {key}"));
@@ -359,10 +359,10 @@ fn main_flow(root: &Path, o: &Opts) -> i32 {
                 let narr = &ln[..start];
                 if rx(r"[「」『』＊]").is_match(narr) || narr.contains('"') || is_bad_star(narr)
                 {
-                    fails.push(format!("G3 inline 禁字符: {rel}:{}", i + 1));
+                    fails.push(format!("G3 inline 禁字符: {rel}:{}", i.saturating_add(1)));
                 }
             } else {
-                let summ = lines.get(i + 3).copied().unwrap_or("");
+                let summ = lines.get(i.saturating_add(3)).copied().unwrap_or("");
                 let body = summ
                     .split("引用时按")
                     .next()
@@ -371,32 +371,32 @@ fn main_flow(root: &Path, o: &Opts) -> i32 {
                     .to_string();
                 let (c, l) = (cjk(&body), body.chars().count());
                 if c < 30 {
-                    fails.push(format!("G3 字数不足 CJK={c} 总={l}: {rel}:{}", i + 4));
+                    fails.push(format!("G3 字数不足 CJK={c} 总={l}: {rel}:{}", i.saturating_add(4)));
                 } else if !o.len_flex && (c > 120 || l > 200) {
-                    fails.push(format!("G3 字数 CJK={c} 总={l}: {rel}:{}", i + 4));
+                    fails.push(format!("G3 字数 CJK={c} 总={l}: {rel}:{}", i.saturating_add(4)));
                 } else if o.len_flex && (c > 120 || l > 200) {
-                    say!("  长度超限(备案): {rel}:{} CJK={c} 总={l}", i + 4);
+                    say!("  长度超限(备案): {rel}:{} CJK={c} 总={l}", i.saturating_add(4));
                 }
                 if rx(r"[「」『』＊]").is_match(summ) || summ.contains('"') || is_bad_star(summ)
                 {
-                    fails.push(format!("G3 禁字符: {rel}:{}", i + 4));
+                    fails.push(format!("G3 禁字符: {rel}:{}", i.saturating_add(4)));
                 }
                 if !summ.contains("引用时按") {
-                    fails.push(format!("G3 纪律串缺失: {rel}:{}", i + 4));
+                    fails.push(format!("G3 纪律串缺失: {rel}:{}", i.saturating_add(4)));
                 } else if summ.matches("引用时按").count() != 1 {
                     fails.push(format!(
                         "G3 纪律串重复 {} 次: {rel}:{}",
                         summ.matches("引用时按").count(),
-                        i + 4
+                        i.saturating_add(4)
                     ));
                 }
             }
             if let Some(level) = fb.and_then(|v| v.get("level").and_then(|x| x.as_str())) {
-                let next = lines.get(i + 1).copied().unwrap_or("");
+                let next = lines.get(i.saturating_add(1)).copied().unwrap_or("");
                 if let Some(hm) = rx(r"证据等级：(L\d)").captures(next)
                     && &hm[1] != level
                 {
-                    fails.push(format!("G4 等级不符 DB 真值 {level}: {rel}:{}", i + 2));
+                    fails.push(format!("G4 等级不符 DB 真值 {level}: {rel}:{}", i.saturating_add(2)));
                 }
             }
         }
@@ -450,7 +450,7 @@ fn main_flow(root: &Path, o: &Opts) -> i32 {
                 if fails.len() > n {
                     say!(
                         "  ……其余 {} 项已省略（--full-dump 或 --max-fails N）",
-                        fails.len() - n
+                        fails.len().saturating_sub(n)
                     );
                 }
             }
@@ -792,7 +792,7 @@ fn cmd_selftest() -> i32 {
             && marks.iter().all(|mk| out.contains(mk))
             && check.is_none_or(|f| f(&out));
         if !ok {
-            bad += 1;
+            bad = bad.saturating_add(1);
         }
         let detail = if hit.is_empty() {
             let joined: String = out
@@ -824,7 +824,7 @@ fn cmd_selftest() -> i32 {
     say!(
         "== selftest {}：{}/{} 用例通过 ==",
         if bad == 0 { "PASS" } else { "FAIL" },
-        n_cases - bad,
+        n_cases.saturating_sub(bad),
         n_cases
     );
     let _ = n_cases;

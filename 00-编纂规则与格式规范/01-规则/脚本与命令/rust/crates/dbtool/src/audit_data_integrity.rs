@@ -175,7 +175,7 @@ fn selftest() -> anyhow::Result<ExitCode> {
         if cond {
             println!("  [PASS] {name}");
         } else {
-            fails += 1;
+            fails = fails.saturating_add(1);
             println!("  [FAIL] {name}");
         }
     };

@@ -157,7 +157,7 @@ fn build_gates(p: &Paths) -> Vec<Gate> {
         if line.is_empty() || line.starts_with('#') {
             continue;
         }
-        let n = idx + 1;
+        let n = idx.saturating_add(1);
         let cols: Vec<&str> = line.split('|').collect();
         assert_eq!(cols.len(), 6, "门禁表第 {n} 行列数错误");
         let (group, id, kind, args, cwd, timeout) =
@@ -422,14 +422,14 @@ fn parse(args: &[String]) -> Parse {
                 Some("--list") => list = true,
                 Some("--selftest") => selftest = true,
                 Some("--help") => return Parse::Help,
-                Some("--out") => match args.get(i + 1) {
+                Some("--out") => match args.get(i.saturating_add(1)) {
                     None => return Parse::Err("argument --out: expected one argument".into()),
                     Some(v) if v.starts_with('-') && v != "-" && !is_neg_int(v) => {
                         return Parse::Err("argument --out: expected one argument".into());
                     }
                     Some(v) => {
                         out = Some(v.clone());
-                        i += 1;
+                        i = i.saturating_add(1);
                     }
                 },
                 _ if is_flaglike => unknown.push(a.to_string()),
@@ -443,7 +443,7 @@ fn parse(args: &[String]) -> Parse {
                 }
             }
         }
-        i += 1;
+        i = i.saturating_add(1);
     }
     if !unknown.is_empty() {
         return Parse::Err(format!("unrecognized arguments: {}", unknown.join(" ")));
@@ -550,7 +550,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
             &format!("[{}] {} exit={} {:.1}s\n", gt.group, gt.id, code, dur_s),
             "",
         );
-        ran += 1;
+        ran = ran.saturating_add(1);
     }
     flush(
         &format!("本批实跑 {} 项；结果 {}\n", ran, results.display()),

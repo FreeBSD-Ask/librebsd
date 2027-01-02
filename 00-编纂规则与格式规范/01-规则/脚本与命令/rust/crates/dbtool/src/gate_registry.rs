@@ -934,7 +934,7 @@ fn run_checks(
         }
         let name = basename(e.script);
         if SELFTEST_DEBT.iter().any(|d| *d == name) {
-            debt += 1;
+            debt = debt.saturating_add(1);
         } else {
             no_st.push(format!("{} {}", e.no, name));
         }
@@ -1061,7 +1061,7 @@ fn report(rows: &[Row], title: &str) -> usize {
         );
         println!("           {}", r.detail);
         if !r.ok {
-            fails += 1;
+            fails = fails.saturating_add(1);
         }
     }
     println!("{}", "-".repeat(72));

@@ -75,20 +75,20 @@ fn base64_decode(s: &str) -> Option<Vec<u8>> {
     let mut bits = 0u32;
     for c in s.bytes() {
         let v = u32::from(match c {
-            b'A'..=b'Z' => c - b'A',
-            b'a'..=b'z' => c - b'a' + 26,
-            b'0'..=b'9' => c - b'0' + 52,
+            b'A'..=b'Z' => c.saturating_sub(b'A'),
+            b'a'..=b'z' => c.saturating_sub(b'a').saturating_add(26),
+            b'0'..=b'9' => c.saturating_sub(b'0').saturating_add(52),
             b'+' => 62,
             b'/' => 63,
             b'=' => break,
             _ => continue,
         });
         buf = (buf << 6) | v;
-        bits += 6;
+        bits = bits.saturating_add(6);
         if bits >= 8 {
-            bits -= 8;
+            bits = bits.saturating_sub(8);
             out.push((buf >> bits) as u8);
-            buf &= (1 << bits) - 1;
+            buf &= (1 << bits).saturating_sub(1);
         }
     }
     Some(out)
@@ -96,7 +96,7 @@ fn base64_decode(s: &str) -> Option<Vec<u8>> {
 
 fn base64_encode(data: &[u8]) -> String {
     const TBL: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
-    let mut s = String::with_capacity(data.len().div_ceil(3) * 4);
+    let mut s = String::with_capacity(data.len().div_ceil(3).saturating_mul(4));
     for chunk in data.chunks(3) {
         let b = [
             chunk[0],
@@ -142,7 +142,7 @@ fn extract_visible_chars(src: &str, root: &Path) -> Vec<char> {
     let mut chars: BTreeSet<char> = BTreeSet::new();
     if let Some(bs) = src.find("<body") {
         let be = src[bs..]
-            .find("</body>").map_or_else(|| src.len().saturating_sub(1), |x| x + bs);
+            .find("</body>").map_or_else(|| src.len().saturating_sub(1), |x| x.saturating_add(bs));
         let mut body = src[bs..be].to_string();
         body = rx(r"(?s)<script[^>]*>.*?</script>")
             .replace_all(&body, "")
@@ -214,13 +214,13 @@ fn count_pending_decl(text: &str) -> usize {
         }
         let mut rest = ln;
         while let Some(p) = rest.find("@@") {
-            let after = &rest[p + 2..];
+            let after = &rest[p.saturating_add(2)..];
             let (seg, next) = match after.find("@@") {
                 Some(q) => (&after[..q], Some(&after[q..])),
                 None => (after, None),
             };
             if seg.starts_with("〔待补") || seg.starts_with("〔待重建") {
-                n += 1;
+                n = n.saturating_add(1);
             }
             match next {
                 Some(r) => rest = r,
@@ -448,8 +448,8 @@ fn main_flow(ctx: &mut Ctx) -> i32 {
             c2_bad.push(format!("ICO 头非法（reserved={res} type={typ}）"));
         }
         for i in 0..n {
-            let o = 6 + i * 16;
-            if o + 2 > ico.len() {
+            let o = 6.saturating_add(i.saturating_mul(16));
+            if o.saturating_add(2) > ico.len() {
                 c2_bad.push("ICO 解析失败：帧表越界".into());
                 break;
             }
@@ -629,7 +629,7 @@ fn main_flow(ctx: &mut Ctx) -> i32 {
                 Some(declared) => {
                     let end = h[e..]
                         .find("</script>")
-                        .map_or(h.len() - 1, |x| e + x);
+                        .map_or(h.len().saturating_sub(1), |x| e.saturating_add(x));
                     let payload: String =
                         h[e..end].chars().filter(|c| !c.is_whitespace()).collect();
                     let got = base64_encode(&Sha256::digest(payload.as_bytes()));
@@ -868,9 +868,9 @@ pub fn run(repo_root: &Path, args: &[String]) -> Result<ExitCode> {
     while i < args.len() {
         match args[i].as_str() {
             "--root" => {
-                if i + 1 < args.len() {
-                    root = PathBuf::from(&args[i + 1]);
-                    i += 2;
+                if i.saturating_add(1) < args.len() {
+                    root = PathBuf::from(&args[i.saturating_add(1)]);
+                    i = i.saturating_add(2);
                     continue;
                 }
             }
@@ -884,7 +884,7 @@ pub fn run(repo_root: &Path, args: &[String]) -> Result<ExitCode> {
             }
             _ => {}
         }
-        i += 1;
+        i = i.saturating_add(1);
     }
     if selftest {
         return Ok(ExitCode::from(cmd_selftest() as u8));

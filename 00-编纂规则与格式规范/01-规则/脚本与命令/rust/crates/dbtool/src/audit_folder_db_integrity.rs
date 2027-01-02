@@ -266,7 +266,7 @@ fn audit_one_db(root: &Path, cfg: &DbCfg) -> Results {
         if file_path.is_empty() {
             // DuckDB 迁移后遗留的 orphaned 空路径行：不属「登记但磁盘不存在」，
             // 单列跳过（孤儿处置归 audit guard／db-report 一线）。
-            res.empty_path += 1;
+            res.empty_path = res.empty_path.saturating_add(1);
             continue;
         }
         let abs = if Path::new(&file_path).is_absolute() {
@@ -395,9 +395,9 @@ fn format_report(results: &std::collections::BTreeMap<&str, Results>, mode_label
     let (mut td, mut tu, mut tm) = (0usize, 0usize, 0usize);
     for name in DB_BUILD_ORDER {
         let Some(r) = results.get(name) else { continue };
-        td += r.dangling.len();
-        tu += r.unindexed.len();
-        tm += r.mismatch.len();
+        td = td.saturating_add(r.dangling.len());
+        tu = tu.saturating_add(r.unindexed.len());
+        tm = tm.saturating_add(r.mismatch.len());
         lines.push(format!(
             "| {name} | {} | {} | {} |",
             r.dangling.len(),
@@ -478,10 +478,10 @@ fn parse(args: &[String]) -> std::result::Result<Opts, String> {
     let mut i = 0;
     while i < args.len() {
         match args[i].as_str() {
-            "--db" => match args.get(i + 1) {
+            "--db" => match args.get(i.saturating_add(1)) {
                 Some(v) => {
                     o.db = v.clone();
-                    i += 1;
+                    i = i.saturating_add(1);
                 }
                 None => return Err("argument --db: expected one argument".into()),
             },
@@ -493,7 +493,7 @@ fn parse(args: &[String]) -> std::result::Result<Opts, String> {
             }
             other => return Err(format!("unrecognized arguments: {other}")),
         }
-        i += 1;
+        i = i.saturating_add(1);
     }
     if !o.all && o.db.is_empty() {
         return Err("请指定 --all 或 --db <db_name>".into());
@@ -560,7 +560,7 @@ fn selftest() -> Result<ExitCode> {
         if cond {
             println!("  [PASS] {name}");
         } else {
-            fails += 1;
+            fails = fails.saturating_add(1);
             println!("  [FAIL] {name}");
         }
     };

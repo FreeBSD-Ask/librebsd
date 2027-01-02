@@ -513,7 +513,7 @@ fn scan_anchors(scan_root: &Path) -> Scan {
         };
         for m in anchor_re().captures_iter(&txt) {
             let k = (m[1].to_string(), m[2].to_string());
-            *counts.entry(k.clone()).or_insert(0) += 1;
+            *counts.entry(k.clone()).or_insert(0) = (*counts.entry(k.clone()).or_insert(0)).saturating_add(1);
             where_.entry(k.clone()).or_insert_with(|| abspath(&p));
             let tail: String = txt[m.get(0).unwrap().end()..].chars().take(300).collect();
             if let Some(mc) = rx(r"claim\.(CL-RM-\d+)").captures(&tail) {
@@ -1094,7 +1094,7 @@ fn build_plan(a: &A) -> std::result::Result<State, Abort> {
             let txt = read_raw(host).unwrap_or_default();
             for m in anchor_re().captures_iter(&txt) {
                 let k = (m[1].to_string(), m[2].to_string());
-                *counts.entry(k.clone()).or_insert(0) += 1;
+                *counts.entry(k.clone()).or_insert(0) = (*counts.entry(k.clone()).or_insert(0)).saturating_add(1);
                 where_.entry(k.clone()).or_insert_with(|| abspath(host));
                 let tail: String = txt[m.get(0).unwrap().end()..].chars().take(300).collect();
                 if let Some(mc) = rx(r"claim\.(CL-RM-\d+)").captures(&tail) {
@@ -1119,11 +1119,11 @@ fn build_plan(a: &A) -> std::result::Result<State, Abort> {
         for it in items {
             let k = (it.lib.clone(), it.pk.clone());
             if counts.contains_key(&k) {
-                have += 1;
+                have = have.saturating_add(1);
                 let seen = cids.get(&k).cloned().unwrap_or_default();
                 let loc = where_.get(&k).cloned().unwrap_or_default();
                 if normcase(&loc) != normcase(&abspath(&host)) {
-                    crossfile += 1;
+                    crossfile = crossfile.saturating_add(1);
                     if crossfile <= 8 {
                         say!(
                             "[info] 已存在锚点在非权威文件（跳过不写）：{}.messages.{} @ {}",
@@ -1144,7 +1144,7 @@ fn build_plan(a: &A) -> std::result::Result<State, Abort> {
                         it.pk
                     );
                 } else if !seen.contains(&it.claim_id) {
-                    mismatch += 1;
+                    mismatch = mismatch.saturating_add(1);
                     say!(
                         "[warn] 已存在锚点 claim_id 不符：{}.messages.{} 现存 {}／本批 {}",
                         it.lib,
@@ -1157,7 +1157,7 @@ fn build_plan(a: &A) -> std::result::Result<State, Abort> {
                 keep.push(it);
             }
         }
-        new_total += keep.len();
+        new_total = new_total.saturating_add(keep.len());
         by_host.insert(host, keep);
     }
     say!(
@@ -1317,9 +1317,9 @@ fn do_write(st: &State, a: &A) -> std::result::Result<i32, Abort> {
                 blocks.len(),
                 new_text.matches("<!-- ROW_MINE:").count()
             );
-            total += blocks.len();
+            total = total.saturating_add(blocks.len());
             if !blocks.is_empty() {
-                hosts_written += 1;
+                hosts_written = hosts_written.saturating_add(1);
             }
             for it in &items {
                 log_rows.push(vec![
@@ -1489,7 +1489,9 @@ fn post_assert(
     for m in anchor_re().captures_iter(&now) {
         *new_counts
             .entry((m[1].to_string(), m[2].to_string()))
-            .or_insert(0) += 1;
+            .or_insert(0) = (*new_counts
+            .entry((m[1].to_string(), m[2].to_string()))
+            .or_insert(0)).saturating_add(1);
     }
     for it in items {
         let n = new_counts
@@ -1503,7 +1505,7 @@ fn post_assert(
             )));
         }
     }
-    let delta = new_counts.values().sum::<usize>() - old_anchors.len();
+    let delta = (new_counts.values().sum::<usize>()).saturating_sub(old_anchors.len());
     if delta != blocks.len() {
         return Err(Abort::new(format!(
             "[check] 写后断言失败：{rel} 锚点增量 {delta}≠计划 {}",
@@ -1587,7 +1589,7 @@ fn parse_args(repo: &Path, args: &[String]) -> std::result::Result<A, String> {
             | "--lib" | "--root" | "--work" | "--ledger" | "--allow-root" | "--input-root"
             | "--scan-root" | "--host" | "--anchor" | "--tag" | "--ts" | "--labels"
             | "--label-map" => {
-                let v = match args.get(i + 1) {
+                let v = match args.get(i.saturating_add(1)) {
                     Some(v) => v.clone(),
                     None => return Err(format!("argument {key}: expected one argument")),
                 };
@@ -1612,7 +1614,7 @@ fn parse_args(repo: &Path, args: &[String]) -> std::result::Result<A, String> {
                     "--labels" => a.labels = v,
                     _ => a.label_map = Some(v),
                 }
-                i += 1;
+                i = i.saturating_add(1);
             }
             "--allow-empty-scan" => a.allow_empty_scan = true,
             "--allow-narr-host" => a.allow_narr_host = true,
@@ -1622,7 +1624,7 @@ fn parse_args(repo: &Path, args: &[String]) -> std::result::Result<A, String> {
             "-h" | "--help" => return Err(String::new()),
             other => return Err(format!("unrecognized arguments: {other}")),
         }
-        i += 1;
+        i = i.saturating_add(1);
     }
     Ok(a)
 }
@@ -1688,9 +1690,9 @@ fn cmd_selftest(_repo: &Path) -> i32 {
         let mut cmap = serde_json::Map::new();
         for i in 1..=n {
             cmap.insert(
-                (1000 + i).to_string(),
+                (1000.saturating_add(i)).to_string(),
                 serde_json::json!({
-                    "claim_id": format!("CL-RM-{:06}", 900000 + i),
+                    "claim_id": format!("CL-RM-{:06}", 900000.saturating_add(i)),
                     "hosts": [hostrel],
                     "lib": "stlib",
                 }),
@@ -1704,7 +1706,7 @@ fn cmd_selftest(_repo: &Path) -> i32 {
             .map(|i| {
                 format!(
                     "{}\t{}\t第 {} 条演练叙述，用于自检判据非空。",
-                    1000 + i,
+                    1000.saturating_add(i),
                     hostrel,
                     i
                 )
@@ -1719,7 +1721,7 @@ fn cmd_selftest(_repo: &Path) -> i32 {
         }
         let _ = fs::write(inp.join("narr.tsv"), rows.join("\n") + "\n");
         let mut cands: Vec<String> = (1..=n)
-            .map(|i| format!("{}|L4|第 {} 条演练候选摘要。", 1000 + i, i))
+            .map(|i| format!("{}|L4|第 {} 条演练候选摘要。", 1000.saturating_add(i), i))
             .collect();
         if bad_key {
             cands.push("9999999|L4|坏 key 候选。".into());

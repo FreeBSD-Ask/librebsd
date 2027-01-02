@@ -68,17 +68,17 @@ fn cn2int(s: &str) -> Option<u32> {
         let av = if a.is_empty() {
             1u32
         } else {
-            (cn2_index(a)? as u32) + 1
+            (cn2_index(a)? as u32).saturating_add(1)
         };
         let bv = if b.is_empty() {
             0u32
         } else {
-            (cn2_index(b)? as u32) + 1
+            (cn2_index(b)? as u32).saturating_add(1)
         };
-        return Some(av * 10 + bv);
+        return Some(av.saturating_mul(10).saturating_add(bv));
     }
     if let Some(i) = cn2_index(s) {
-        return Some(i as u32 + 1);
+        return Some((i as u32).saturating_add(1));
     }
     None
 }
@@ -190,16 +190,16 @@ pub fn run(root: &Path, args: &[String]) -> Result<ExitCode> {
     while i < args.len() {
         match args[i].as_str() {
             "--root" => {
-                i += 1;
+                i = i.saturating_add(1);
                 root_arg = args.get(i).cloned();
             }
             "--vol" => {
-                i += 1;
+                i = i.saturating_add(1);
                 vol_arg = args.get(i).cloned();
             }
             other => anyhow::bail!("未知参数：{other}"),
         }
-        i += 1;
+        i = i.saturating_add(1);
     }
     let vol_root: PathBuf = match root_arg {
         Some(r) => {

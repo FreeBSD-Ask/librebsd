@@ -142,7 +142,7 @@ fn py_str_repr(s: &str) -> String {
     } else {
         '\''
     };
-    let mut out = String::with_capacity(s.len() + 2);
+    let mut out = String::with_capacity(s.len().saturating_add(2));
     out.push(quote);
     for c in s.chars() {
         match c {
@@ -239,20 +239,20 @@ fn seg_to_regex(seg: &str) -> Option<Regex> {
             '*' => re.push_str(".*"),
             '?' => re.push('.'),
             '[' => {
-                let mut j = i + 1;
+                let mut j = i.saturating_add(1);
                 if j < chars.len() && (chars[j] == '!' || chars[j] == '^') {
-                    j += 1;
+                    j = j.saturating_add(1);
                 }
                 if j < chars.len() && chars[j] == ']' {
-                    j += 1;
+                    j = j.saturating_add(1);
                 }
                 while j < chars.len() && chars[j] != ']' {
-                    j += 1;
+                    j = j.saturating_add(1);
                 }
                 if j >= chars.len() {
                     re.push_str("\\[");
                 } else {
-                    let inner: String = chars[i + 1..j].iter().collect();
+                    let inner: String = chars[i.saturating_add(1)..j].iter().collect();
                     let neg = inner.starts_with('!') || inner.starts_with('^');
                     let body = if neg { &inner[1..] } else { &inner[..] };
                     let mut cls = String::from("[");
@@ -279,7 +279,7 @@ fn seg_to_regex(seg: &str) -> Option<Regex> {
                 re.push(other);
             }
         }
-        i += 1;
+        i = i.saturating_add(1);
     }
     re.push('$');
     Regex::new(&re).ok()
@@ -417,7 +417,7 @@ fn run_lint(exe: &Path, root: &Path, files: &[String]) -> (Option<u64>, String) 
     let mut texts: Vec<String> = Vec::new();
     let mut i = 0;
     while i < files.len() {
-        let end = (i + LINT_BATCH).min(files.len());
+        let end = (i.saturating_add(LINT_BATCH)).min(files.len());
         let batch = &files[i..end];
         let mut cmd = Command::new(exe);
         cmd.args(batch);
@@ -433,7 +433,7 @@ fn run_lint(exe: &Path, root: &Path, files: &[String]) -> (Option<u64>, String) 
         let Some(m) = summary_re().captures(&text) else {
             return (None, text);
         };
-        total += m.get(1).unwrap().as_str().parse::<u64>().unwrap_or(0);
+        total = total.saturating_add(m.get(1).unwrap().as_str().parse::<u64>().unwrap_or(0));
         texts.push(text);
         i = end;
     }

@@ -125,22 +125,22 @@ fn json_key_order(line: &str) -> Vec<String> {
     while i < b.len() {
         match b[i] {
             '{' => {
-                depth += 1;
+                depth = depth.saturating_add(1);
                 if depth == 1 {
                     expect_key = true;
                 }
-                i += 1;
+                i = i.saturating_add(1);
             }
             '[' => {
-                depth += 1;
-                i += 1;
+                depth = depth.saturating_add(1);
+                i = i.saturating_add(1);
             }
             '}' | ']' => {
-                depth -= 1;
-                i += 1;
+                depth = depth.saturating_sub(1);
+                i = i.saturating_add(1);
             }
             '"' => {
-                let mut j = i + 1;
+                let mut j = i.saturating_add(1);
                 let mut esc = false;
                 while j < b.len() {
                     if esc {
@@ -150,22 +150,22 @@ fn json_key_order(line: &str) -> Vec<String> {
                     } else if b[j] == '"' {
                         break;
                     }
-                    j += 1;
+                    j = j.saturating_add(1);
                 }
                 if depth == 1 && expect_key {
-                    let raw: String = b[i + 1..j].iter().collect();
+                    let raw: String = b[i.saturating_add(1)..j].iter().collect();
                     out.push(json_unescape(&raw));
                     expect_key = false;
                 }
-                i = j + 1;
+                i = j.saturating_add(1);
             }
             ',' => {
                 if depth == 1 {
                     expect_key = true;
                 }
-                i += 1;
+                i = i.saturating_add(1);
             }
-            _ => i += 1,
+            _ => i = i.saturating_add(1),
         }
     }
     out
@@ -230,8 +230,8 @@ fn read_jsonl(path: &Path) -> (Vec<Rec>, usize, Vec<(usize, String)>) {
     for (i, line) in lines.iter().enumerate() {
         match serde_json::from_str::<Value>(line) {
             Ok(Value::Object(_)) => recs.push(rec_from_line(line)),
-            Ok(other) => errors.push((i + 1, format!("非 JSON 对象：{}", json_type_name(&other)))),
-            Err(e) => errors.push((i + 1, format!("JSON 非法：{e}"))),
+            Ok(other) => errors.push((i.saturating_add(1), format!("非 JSON 对象：{}", json_type_name(&other)))),
+            Err(e) => errors.push((i.saturating_add(1), format!("JSON 非法：{e}"))),
         }
     }
     (recs, lines.len(), errors)
@@ -281,7 +281,7 @@ fn read_shard(path: &Path) -> (Vec<Rec>, usize, Option<String>) {
                 }
             })
             .collect();
-        (recs, lines.len() - 1, None)
+        (recs, lines.len().saturating_sub(1), None)
     } else {
         let (recs, n, errors) = read_jsonl(path);
         (recs, n, errors.first().map(|(_, m)| m.clone()))
@@ -441,13 +441,13 @@ fn key_set_diff(
         let mut j_keys: Vec<(String, String)> = Vec::new();
         for r in srecs {
             match r.get(field) {
-                None => null_s += 1,
+                None => null_s = null_s.saturating_add(1),
                 Some(v) => s_keys.push((val_canon(v), val_disp(v))),
             }
         }
         for r in jrecs {
             match r.get(field) {
-                None => null_j += 1,
+                None => null_j = null_j.saturating_add(1),
                 Some(v) => j_keys.push((val_canon(v), val_disp(v))),
             }
         }
@@ -658,10 +658,10 @@ fn audit(
     for (shard, mate) in &pairs {
         let (recs, n_lines, err) = read_shard(shard);
         shard_data.insert(shard.clone(), (recs, n_lines, err));
-        stats.shard_rows += n_lines;
+        stats.shard_rows = stats.shard_rows.saturating_add(n_lines);
         let (jrecs, jn, jerrs) = read_jsonl(mate);
         judg_data.insert(mate.clone(), (jrecs, jn, Some(format!("{jerrs:?}"))));
-        stats.judg_rows += jn;
+        stats.judg_rows = stats.judg_rows.saturating_add(jn);
     }
 
     // S3
@@ -987,7 +987,7 @@ fn report(rows: &[Row], title: &str) -> usize {
         );
         println!("           {}", r.detail);
         if !r.ok {
-            fails += 1;
+            fails = fails.saturating_add(1);
         }
     }
     println!("{}", "-".repeat(72));
@@ -1106,12 +1106,12 @@ fn anchors_from_outline(directory: &Path) -> (AnchorSet, Vec<String>) {
             .map_or_default(|r| r.to_string_lossy().replace('\\', "/"));
         for m in rm_pat.captures_iter(&txt) {
             let k = anchor_key(&m[1], &m[3], &rel);
-            *occ.entry(k).or_insert(0) += 1;
-            *per_host.entry(rel.clone()).or_insert(0) += 1;
+            *occ.entry(k).or_insert(0) = (*occ.entry(k).or_insert(0)).saturating_add(1);
+            *per_host.entry(rel.clone()).or_insert(0) = (*per_host.entry(rel.clone()).or_insert(0)).saturating_add(1);
         }
         for m in mi_pat.captures_iter(&txt) {
             let k = anchor_key("MAIL_INSIGHT", m[1].trim(), &rel);
-            *occ.entry(k.clone()).or_insert(0) += 1;
+            *occ.entry(k.clone()).or_insert(0) = (*occ.entry(k.clone()).or_insert(0)).saturating_add(1);
             mi_keys.insert(k);
         }
     }
@@ -1182,12 +1182,12 @@ fn anchors_from_file(path: &Path) -> (AnchorSet, Vec<String>) {
                 );
             }
         };
-        *occ.entry(k.clone()).or_insert(0) += 1;
+        *occ.entry(k.clone()).or_insert(0) = (*occ.entry(k.clone()).or_insert(0)).saturating_add(1);
         if k.starts_with("MAIL_INSIGHT|") {
             mi_keys.insert(k);
         } else {
             let host = k.splitn(3, '|').nth(2).unwrap_or("").to_string();
-            *per_host.entry(host).or_insert(0) += 1;
+            *per_host.entry(host).or_insert(0) = (*per_host.entry(host).or_insert(0)).saturating_add(1);
         }
     }
     (
@@ -1266,8 +1266,8 @@ fn anchors_from_git(rev: &str, repo_root: &Path) -> (AnchorSet, Vec<String>) {
                     continue;
                 };
                 let key = anchor_key(&m[1], &m[3], &rel);
-                *per_host.entry(rel).or_insert(0) += 1;
-                *occ.entry(key).or_insert(0) += 1;
+                *per_host.entry(rel).or_insert(0) = (*per_host.entry(rel).or_insert(0)).saturating_add(1);
+                *occ.entry(key).or_insert(0) = (*occ.entry(key).or_insert(0)).saturating_add(1);
             } else {
                 let mid = mtch
                     .split_once("MAIL_INSIGHT:")
@@ -1277,7 +1277,7 @@ fn anchors_from_git(rev: &str, repo_root: &Path) -> (AnchorSet, Vec<String>) {
                 }
                 let key = anchor_key("MAIL_INSIGHT", mid, &rel);
                 mi_keys.insert(key.clone());
-                *occ.entry(key).or_insert(0) += 1;
+                *occ.entry(key).or_insert(0) = (*occ.entry(key).or_insert(0)).saturating_add(1);
             }
         }
     }
@@ -1386,7 +1386,7 @@ fn classify_key(
         let m = host_keys.get(rel).copied().unwrap_or(0);
         let evidence = format!(
             "宿主组={group}；快照宿主锚点 n={n}；台账该宿主 key M={m}；M−n={:+}",
-            (m as i64) - (n as i64)
+            (m as i64).saturating_sub((n as i64))
         );
         return ("orphan-key", group, evidence);
     }
@@ -1578,7 +1578,7 @@ fn cmd_reconcile(
         let rel = key.splitn(3, '|').nth(2).unwrap_or("");
         for g in CLAIM_GROUPS {
             if claims.get(g).is_some_and(|s| s.contains(rel)) {
-                *occ_done.get_mut(g).unwrap() += *n as i64;
+                *occ_done.get_mut(g).unwrap() = (*occ_done.get_mut(g).unwrap()).saturating_add(*n as i64);
                 break;
             }
         }
@@ -1598,7 +1598,7 @@ fn cmd_reconcile(
     println!(
         "  重建已审（去重 key）：{}｜浮标重复计：{}",
         counted.len(),
-        occ_done.values().sum::<i64>() - counted.len() as i64
+        (occ_done.values().sum::<i64>()).saturating_sub(counted.len() as i64)
     );
     if occ_done.values().sum::<i64>() != report_total {
         fails.push(format!(
@@ -1615,7 +1615,7 @@ fn cmd_reconcile(
         if k.matches('|').count() >= 2
             && let Some(host) = k.splitn(3, '|').nth(2)
         {
-            *host_keys.entry(host.to_string()).or_insert(0) += 1;
+            *host_keys.entry(host.to_string()).or_insert(0) = (*host_keys.entry(host.to_string()).or_insert(0)).saturating_add(1);
         }
     }
     let per_host_map: BTreeMap<String, usize> = as_.per_host.clone();
@@ -1640,7 +1640,7 @@ fn cmd_reconcile(
                 batch: String::new(),
             }]
         });
-        *cat.get_mut(category).unwrap() += 1;
+        *cat.get_mut(category).unwrap() = (*cat.get_mut(category).unwrap()).saturating_add(1);
         let mut names: Vec<String> = rec
             .iter()
             .map(|r| r.name.clone())
@@ -1703,8 +1703,8 @@ fn cmd_reconcile(
     for category in CAT_ORDER {
         println!("  [{:<23}] {:6} 条", category, cat[category]);
     }
-    let net = merged.len() as i64 - report_total;
-    let dup = occ_done.values().sum::<i64>() - counted.len() as i64;
+    let net = (merged.len() as i64).saturating_sub(report_total);
+    let dup = (occ_done.values().sum::<i64>()).saturating_sub(counted.len() as i64);
     println!(
         "  未计入 key 合计 {} ＝ {}",
         rows.len(),
@@ -1724,7 +1724,7 @@ fn cmd_reconcile(
         println!("  重复计明细：{key} 在宿主内出现 {n} 次");
     }
 
-    if rows.len() as i64 - dup == net {
+    if (rows.len() as i64).saturating_sub(dup) == net {
         println!(
             "  结算闭合：未计入 {} − 重复计 {} ＝ 净差 {} ✅",
             rows.len(),
@@ -1783,7 +1783,7 @@ fn row_json(pk: i64) -> String {
     format!(
         "{{\"key\": {}, \"line\": {}, \"db\": \"host-a\", \"pk\": {}, \"anchor_line\": {}, \"summ_line\": {}}}",
         jstr(&format!("host-a|{pk}|05-卷册大纲/x.md")),
-        pk * 5,
+        pk.saturating_mul(5),
         pk,
         jstr(&format!("<!-- ROW_MINE: host-a.messages.{pk} -->")),
         jstr(&format!("样例行 {pk}。"))
@@ -1794,7 +1794,7 @@ fn judg_json(pk: i64) -> String {
     format!(
         "{{\"key\": {}, \"line\": {}, \"判定\": \"keep\", \"理由\": \"样例\", \"问题\": []}}",
         jstr(&format!("host-a|{pk}|05-卷册大纲/x.md")),
-        pk * 5
+        pk.saturating_mul(5)
     )
 }
 
@@ -1905,7 +1905,7 @@ fn mutate_key_ambiguous(shards: &Path, judg: &Path) {
         rewrite_recs(&sp, |r| {
             let mut v = r.vals.clone();
             let pk = r.get("pk").and_then(Value::as_i64).unwrap_or(0);
-            v.push(("id".into(), Value::from(1000 + pk)));
+            v.push(("id".into(), Value::from(1000.saturating_add(pk))));
             v
         });
         let jp = judg.join(name);
@@ -1918,7 +1918,7 @@ fn mutate_key_ambiguous(shards: &Path, judg: &Path) {
                 .and_then(|x| x.parse().ok())
                 .unwrap_or(0);
             v.push(("pk".into(), Value::from(pk)));
-            v.push(("id".into(), Value::from(1000 + pk)));
+            v.push(("id".into(), Value::from(1000.saturating_add(pk))));
             v
         });
     }
@@ -1939,7 +1939,7 @@ fn mutate_key_all_mismatch(shards: &Path, judg: &Path) {
         rewrite_recs(&sp, |r| {
             let mut v = r.vals.clone();
             let pk = r.get("pk").and_then(Value::as_i64).unwrap_or(0);
-            v.push(("id".into(), Value::from(1000 + pk)));
+            v.push(("id".into(), Value::from(1000.saturating_add(pk))));
             v
         });
         let jp = judg.join(name);
@@ -1955,14 +1955,14 @@ fn mutate_key_all_mismatch(shards: &Path, judg: &Path) {
                 if k == "key" {
                     vals.push((
                         k.clone(),
-                        Value::from(format!("host-a|{}|05-卷册大纲/x.md", pk + 500)),
+                        Value::from(format!("host-a|{}|05-卷册大纲/x.md", pk.saturating_add(500))),
                     ));
                 } else {
                     vals.push((k.clone(), val.clone()));
                 }
             }
-            vals.push(("pk".into(), Value::from(pk + 100)));
-            vals.push(("id".into(), Value::from(2000 + pk)));
+            vals.push(("pk".into(), Value::from(pk.saturating_add(100))));
+            vals.push(("id".into(), Value::from(2000.saturating_add(pk))));
             vals
         });
     }
@@ -2370,7 +2370,7 @@ fn expect_reconcile(title: &str, case_dir: &Path, failures: &mut Vec<String>) {
     let mut cats: BTreeMap<String, usize> = BTreeMap::new();
     for r in body {
         if r.len() > 1 {
-            *cats.entry(r[1].clone()).or_insert(0) += 1;
+            *cats.entry(r[1].clone()).or_insert(0) = (*cats.entry(r[1].clone()).or_insert(0)).saturating_add(1);
         }
     }
     for (category, n) in want {
@@ -2646,7 +2646,7 @@ fn parse(args: &[String]) -> std::result::Result<Opts, String> {
             "--shards" | "--judgements" | "--ledger" | "--batch" | "--key-field"
             | "--ledger-dir" | "--beacon-dir" | "--anchors" | "--snapshot-rev" | "--outline"
             | "--csv" => {
-                let v = match args.get(i + 1) {
+                let v = match args.get(i.saturating_add(1)) {
                     Some(v) => v.clone(),
                     None => {
                         return Err(format!("argument {a}: expected one argument"));
@@ -2665,7 +2665,7 @@ fn parse(args: &[String]) -> std::result::Result<Opts, String> {
                     "--outline" => o.outline = Some(PathBuf::from(v)),
                     _ => o.csv = Some(PathBuf::from(v)),
                 }
-                i += 1;
+                i = i.saturating_add(1);
             }
             "--reject-synthetic" => o.reject_synthetic = true,
             "--selftest" => o.selftest = true,
@@ -2677,7 +2677,7 @@ fn parse(args: &[String]) -> std::result::Result<Opts, String> {
             }
             other => return Err(format!("unrecognized arguments: {other}")),
         }
-        i += 1;
+        i = i.saturating_add(1);
     }
     Ok(o)
 }

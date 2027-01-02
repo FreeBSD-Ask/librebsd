@@ -203,7 +203,7 @@ fn check(root: &Path, tracked: Option<&HashSet<String>>) -> Result<CheckOut> {
     let mut seen_ids: HashMap<String, usize> = HashMap::new();
     let mut seen_paths: HashMap<String, usize> = HashMap::new();
     for (i, r) in rows.iter().enumerate() {
-        let no = i + 2;
+        let no = i.saturating_add(2);
         let field = |k: &str| r.get(k).cloned().unwrap_or_default();
         for f in REQUIRED {
             if field(f).trim().is_empty() {
@@ -246,8 +246,8 @@ fn check(root: &Path, tracked: Option<&HashSet<String>>) -> Result<CheckOut> {
                 ));
             }
         }
-        *seen_ids.entry(field("tool_id")).or_insert(0) += 1;
-        *seen_paths.entry(rel).or_insert(0) += 1;
+        *seen_ids.entry(field("tool_id")).or_insert(0) = (*seen_ids.entry(field("tool_id")).or_insert(0)).saturating_add(1);
+        *seen_paths.entry(rel).or_insert(0) = (*seen_paths.entry(rel).or_insert(0)).saturating_add(1);
     }
 
     let dup_ids: Vec<&String> = seen_ids
@@ -593,12 +593,12 @@ pub fn run_cli(root: &Path, argv: &[String]) -> Result<ExitCode> {
             "--check" => {}
             "--selftest" => selftest_flag = true,
             "--root" => {
-                i += 1;
+                i = i.saturating_add(1);
                 scan_root = Some(argv.get(i).context("--root 缺参数值")?.clone());
             }
             other => bail!("未知参数：{other}"),
         }
-        i += 1;
+        i = i.saturating_add(1);
     }
     if selftest_flag {
         return Ok(ExitCode::from(selftest()?));

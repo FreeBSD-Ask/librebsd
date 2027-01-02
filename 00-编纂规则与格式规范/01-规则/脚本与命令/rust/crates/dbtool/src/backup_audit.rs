@@ -58,7 +58,7 @@ pub fn run(root: &Path, args: AuditArgs) -> Result<ExitCode> {
     let log = backup_root(root).join("backup_log.jsonl");
     let text = fs::read_to_string(&log).unwrap_or_default();
     let now = Local::now().naive_local();
-    let window_start = now - Duration::hours(args.window_hours);
+    let window_start = now.saturating_sub(Duration::hours(args.window_hours));
 
     let mut latest: BTreeMap<String, Latest> = BTreeMap::new();
     for line in text.lines() {
@@ -84,7 +84,7 @@ pub fn run(root: &Path, args: AuditArgs) -> Result<ExitCode> {
             entry.integrity = integrity.clone();
         }
         if integrity != "ok" && stamp.is_some_and(|s| s >= window_start) {
-            entry.window_failures += 1;
+            entry.window_failures = entry.window_failures.saturating_add(1);
         }
     }
 
@@ -169,7 +169,7 @@ fn build_row(name: &str, latest: Option<&Latest>, now: NaiveDateTime, stale_hour
             problem: Some("无任何备份记录"),
         };
     };
-    let age_hours = l.stamp.map(|s| (now - s).num_minutes() as f64 / 60.0);
+    let age_hours = l.stamp.map(|s| (now.saturating_sub(s)).num_minutes() as f64 / 60.0);
     let problem = if l.integrity != "ok" {
         Some("最新归档失败")
     } else if age_hours.is_some_and(|h| h > stale_hours as f64) {

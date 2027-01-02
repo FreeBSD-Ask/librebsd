@@ -158,7 +158,7 @@ fn short_list(items: &[String], limit: usize) -> String {
         .collect::<Vec<_>>()
         .join("、");
     if items.len() > limit {
-        text.push_str(&format!(" …另有 {} 条", items.len() - limit));
+        text.push_str(&format!(" …另有 {} 条", items.len().saturating_sub(limit)));
     }
     text
 }
@@ -253,7 +253,7 @@ fn parse_target(url: &str) -> std::result::Result<Target, SsrfBlocked> {
         match hostport.find(']') {
             Some(end) => {
                 let host = &hostport[1..end];
-                let after = &hostport[end + 1..];
+                let after = &hostport[end.saturating_add(1)..];
                 let port = after.strip_prefix(':').map(ToString::to_string);
                 (host.to_string(), port)
             }
@@ -293,7 +293,7 @@ fn is_global_v4(a: Ipv4Addr) -> bool {
         let mask = if prefix == 0 {
             0
         } else {
-            u32::MAX << (32 - prefix)
+            u32::MAX << (32.saturating_sub(prefix))
         };
         ip & mask == n & mask
     };
@@ -322,7 +322,7 @@ fn is_global_v6(a: Ipv6Addr) -> bool {
         let mask = if prefix == 0 {
             0
         } else {
-            u128::MAX << (128 - prefix)
+            u128::MAX << (128.saturating_sub(prefix))
         };
         ip & mask == n & mask
     };
@@ -492,16 +492,16 @@ fn percent_decode(s: &str) -> String {
     let mut out: Vec<u8> = Vec::new();
     let mut i = 0;
     while i < b.len() {
-        if b[i] == b'%' && i + 2 < b.len() {
-            let h = u8::from_str_radix(&s[i + 1..i + 3], 16);
+        if b[i] == b'%' && i.saturating_add(2) < b.len() {
+            let h = u8::from_str_radix(&s[i.saturating_add(1)..i.saturating_add(3)], 16);
             if let Ok(v) = h {
                 out.push(v);
-                i += 3;
+                i = i.saturating_add(3);
                 continue;
             }
         }
         out.push(b[i]);
-        i += 1;
+        i = i.saturating_add(1);
     }
     String::from_utf8_lossy(&out).to_string()
 }
@@ -707,11 +707,11 @@ impl NetClient {
             );
             match res {
                 Ok((_st, body, _final_url)) => {
-                    self.requests += 1;
+                    self.requests = self.requests.saturating_add(1);
                     return (Some(body), None);
                 }
                 Err(e) => {
-                    self.failures += 1;
+                    self.failures = self.failures.saturating_add(1);
                     if e.starts_with("http_") {
                         let code: u32 = e.trim_start_matches("http_").parse().unwrap_or(0);
                         last_error = Some(format!("http_{code}"));
@@ -729,7 +729,7 @@ impl NetClient {
                 }
             }
             if attempt < self.attempts {
-                let delay = RETRY_DELAYS[(attempt - 1).min(RETRY_DELAYS.len() - 1)];
+                let delay = RETRY_DELAYS[(attempt.saturating_sub(1)).min(RETRY_DELAYS.len().saturating_sub(1))];
                 std::thread::sleep(Duration::from_secs(delay));
             }
         }
@@ -932,7 +932,7 @@ fn print_result(result: &Check, verbose: bool, limit: usize) {
     say!("{line}");
     for (index, item) in result.lines.iter().enumerate() {
         if index >= limit {
-            say!("    …另有 {} 条明细", result.lines.len() - limit);
+            say!("    …另有 {} 条明细", result.lines.len().saturating_sub(limit));
             break;
         }
         say!("    {item}");
@@ -965,7 +965,7 @@ fn inline_link_count(text: &str) -> usize {
         {
             return " ".to_string();
         }
-        links += 1;
+        links = links.saturating_add(1);
         " ".to_string()
     });
     let mut bare = 0usize;
@@ -975,10 +975,10 @@ fn inline_link_count(text: &str) -> usize {
             Some(c) => !(c.is_alphanumeric() || c == '_' || c == '"' || c == '\'' || c == '='),
         };
         if ok {
-            bare += 1;
+            bare = bare.saturating_add(1);
         }
     }
-    images + links + bare
+    images.saturating_add(links).saturating_add(bare)
 }
 
 fn wikitext_table_cells(line: &str) -> Option<Vec<String>> {
@@ -994,7 +994,7 @@ fn wikitext_table_cells(line: &str) -> Option<Vec<String>> {
         stripped
     };
     if body.ends_with('|') || body.ends_with('^') {
-        body = &body[..body.len() - 1];
+        body = &body[..body.len().saturating_sub(1)];
     }
     let cells: Vec<String> = body
         .split(separator)
@@ -1011,12 +1011,12 @@ fn consume_wikitext_table(lines: &[String], mut index: usize) -> (usize, usize, 
     let mut links = 0usize;
     while index < lines.len() && rx(r"^\s*[|^]").is_match(&lines[index]) {
         if let Some(cells) = wikitext_table_cells(&lines[index]) {
-            rows += 1;
+            rows = rows.saturating_add(1);
             for cell in cells {
-                links += inline_link_count(&cell);
+                links = links.saturating_add(inline_link_count(&cell));
             }
         }
-        index += 1;
+        index = index.saturating_add(1);
     }
     (rows, links, index)
 }
@@ -1032,7 +1032,7 @@ fn wikitext_heading(line: &str) -> Option<String> {
     if trail < lead {
         return None;
     }
-    let inner = &t[lead..t.len() - trail];
+    let inner = &t[lead..t.len().saturating_sub(trail)];
     Some(inner.trim().to_string())
 }
 
@@ -1052,38 +1052,38 @@ fn wikitext_structure(text: &str) -> BTreeMap<&'static str, usize> {
         let line = &lines[index];
         if let Some(opened) = rx(r"(?i)^\s*<(code|file)([^>]*)>(.*)$").captures(line) {
             let tag = opened[1].to_lowercase();
-            *counts.get_mut("code_blocks").unwrap() += 1;
+            *counts.get_mut("code_blocks").unwrap() = (*counts.get_mut("code_blocks").unwrap()).saturating_add(1);
             let rest = &opened[3];
             if rx(&format!(r"(?i)</{tag}>\s*$")).is_match(rest) {
-                index += 1;
+                index = index.saturating_add(1);
                 continue;
             }
-            index += 1;
+            index = index.saturating_add(1);
             while index < lines.len() {
                 if rx(&format!(r"(?i)</{tag}>")).is_match(&lines[index]) {
-                    index += 1;
+                    index = index.saturating_add(1);
                     break;
                 }
-                index += 1;
+                index = index.saturating_add(1);
             }
             continue;
         }
         if rx(r"(?is)^\s*<nowiki>.*?</nowiki>\s*$").is_match(line) {
-            index += 1;
+            index = index.saturating_add(1);
             continue;
         }
         if let Some(heading) = wikitext_heading(line)
             && !heading.is_empty()
         {
-            *counts.get_mut("headings").unwrap() += 1;
-            *counts.get_mut("links").unwrap() += inline_link_count(&heading);
-            index += 1;
+            *counts.get_mut("headings").unwrap() = (*counts.get_mut("headings").unwrap()).saturating_add(1);
+            *counts.get_mut("links").unwrap() = (*counts.get_mut("links").unwrap()).saturating_add(inline_link_count(&heading));
+            index = index.saturating_add(1);
             continue;
         }
         if rx(r"^\s*[|^]").is_match(line) {
             let (rows, links, next) = consume_wikitext_table(&lines, index);
-            *counts.get_mut("table_rows").unwrap() += rows;
-            *counts.get_mut("links").unwrap() += links;
+            *counts.get_mut("table_rows").unwrap() = (*counts.get_mut("table_rows").unwrap()).saturating_add(rows);
+            *counts.get_mut("links").unwrap() = (*counts.get_mut("links").unwrap()).saturating_add(links);
             index = next;
             continue;
         }
@@ -1092,20 +1092,20 @@ fn wikitext_structure(text: &str) -> BTreeMap<&'static str, usize> {
                 && (rx(r"^\s*(?:\*|-)\s+").is_match(&lines[index])
                     || rx(r"^\s{0,2}\d+\.\s+").is_match(&lines[index]))
             {
-                *counts.get_mut("links").unwrap() += inline_link_count(&lines[index]);
-                index += 1;
+                *counts.get_mut("links").unwrap() = (*counts.get_mut("links").unwrap()).saturating_add(inline_link_count(&lines[index]));
+                index = index.saturating_add(1);
             }
             continue;
         }
         if rx(r"^ {2,}\S").is_match(line) {
-            *counts.get_mut("code_blocks").unwrap() += 1;
+            *counts.get_mut("code_blocks").unwrap() = (*counts.get_mut("code_blocks").unwrap()).saturating_add(1);
             while index < lines.len() && rx(r"^ {2,}\S").is_match(&lines[index]) {
-                index += 1;
+                index = index.saturating_add(1);
             }
             continue;
         }
         if line.trim().is_empty() {
-            index += 1;
+            index = index.saturating_add(1);
             continue;
         }
         let mut paragraph: Vec<String> = Vec::new();
@@ -1117,13 +1117,13 @@ fn wikitext_structure(text: &str) -> BTreeMap<&'static str, usize> {
             && !rx(r"^ {2,}\S").is_match(&lines[index])
         {
             paragraph.push(lines[index].clone());
-            index += 1;
+            index = index.saturating_add(1);
         }
         if paragraph.is_empty() {
             paragraph.push(line.clone());
-            index += 1;
+            index = index.saturating_add(1);
         }
-        *counts.get_mut("links").unwrap() += inline_link_count(&paragraph.join("\n"));
+        *counts.get_mut("links").unwrap() = (*counts.get_mut("links").unwrap()).saturating_add(inline_link_count(&paragraph.join("\n")));
     }
     counts
 }
@@ -1141,7 +1141,7 @@ fn md_structure(markdown: &str) -> BTreeMap<&'static str, usize> {
     for line in normalize_newlines(markdown).split('\n') {
         if line.trim().starts_with("```") {
             if !in_fence {
-                *counts.get_mut("code_blocks").unwrap() += 1;
+                *counts.get_mut("code_blocks").unwrap() = (*counts.get_mut("code_blocks").unwrap()).saturating_add(1);
             }
             in_fence = !in_fence;
             continue;
@@ -1150,13 +1150,12 @@ fn md_structure(markdown: &str) -> BTreeMap<&'static str, usize> {
             continue;
         }
         if rx(r"^#{1,6}\s+").is_match(line) {
-            *counts.get_mut("headings").unwrap() += 1;
+            *counts.get_mut("headings").unwrap() = (*counts.get_mut("headings").unwrap()).saturating_add(1);
         }
         if rx(r"^\s*[|^]").is_match(line) && !rx(r"^\s*\|[\s:\-|]+\|\s*$").is_match(line) {
-            *counts.get_mut("table_rows").unwrap() += 1;
+            *counts.get_mut("table_rows").unwrap() = (*counts.get_mut("table_rows").unwrap()).saturating_add(1);
         }
-        *counts.get_mut("links").unwrap() +=
-            line.matches("](").count() + rx(r"<https?://[^>\s]+>").find_iter(line).count();
+        *counts.get_mut("links").unwrap() = (*counts.get_mut("links").unwrap()).saturating_add(line.matches("](").count().saturating_add(rx(r"<https?://[^>\s]+>").find_iter(line).count()));
     }
     counts
 }
@@ -1199,17 +1198,17 @@ impl HtmlStructure {
         let tag = tag.to_lowercase();
         if self.skip_depth > 0 {
             if !VOID_TAGS.contains(&tag.as_str()) {
-                self.skip_depth += 1;
+                self.skip_depth = self.skip_depth.saturating_add(1);
             }
             return;
         }
         if SKIP_TAGS.contains(&tag.as_str()) {
-            self.skip_depth += 1;
+            self.skip_depth = self.skip_depth.saturating_add(1);
             return;
         }
         if tag == "pre" {
-            self.pre_depth += 1;
-            *self.counts.get_mut("code_blocks").unwrap() += 1;
+            self.pre_depth = self.pre_depth.saturating_add(1);
+            *self.counts.get_mut("code_blocks").unwrap() = (*self.counts.get_mut("code_blocks").unwrap()).saturating_add(1);
             return;
         }
         if self.pre_depth > 0 {
@@ -1220,9 +1219,9 @@ impl HtmlStructure {
                 self.in_heading = true;
                 self.heading_parts = Vec::new();
             }
-            "a" | "img" => *self.counts.get_mut("links").unwrap() += 1,
+            "a" | "img" => *self.counts.get_mut("links").unwrap() = (*self.counts.get_mut("links").unwrap()).saturating_add(1),
             "tr" => self.row_cells = 0,
-            "td" | "th" => self.row_cells += 1,
+            "td" | "th" => self.row_cells = self.row_cells.saturating_add(1),
             _ => {}
         }
     }
@@ -1236,20 +1235,20 @@ impl HtmlStructure {
     fn end_tag(&mut self, tag: &str) {
         let tag = tag.to_lowercase();
         if self.skip_depth > 0 {
-            self.skip_depth -= 1;
+            self.skip_depth = self.skip_depth.saturating_sub(1);
             return;
         }
         if tag == "pre" {
-            self.pre_depth = (self.pre_depth - 1).max(0);
+            self.pre_depth = (self.pre_depth.saturating_sub(1)).max(0);
             return;
         }
         if tag == "tr" && self.row_cells > 0 {
-            *self.counts.get_mut("table_rows").unwrap() += 1;
+            *self.counts.get_mut("table_rows").unwrap() = (*self.counts.get_mut("table_rows").unwrap()).saturating_add(1);
             self.row_cells = 0;
         }
         if ["h1", "h2", "h3", "h4", "h5", "h6"].contains(&tag.as_str()) && self.in_heading {
             if !self.heading_parts.join("").trim().is_empty() {
-                *self.counts.get_mut("headings").unwrap() += 1;
+                *self.counts.get_mut("headings").unwrap() = (*self.counts.get_mut("headings").unwrap()).saturating_add(1);
             }
             self.in_heading = false;
             self.heading_parts = Vec::new();
@@ -1268,13 +1267,13 @@ fn html_structure(source: &str) -> BTreeMap<&'static str, usize> {
     while i < b.len() {
         if b[i] != '<' {
             text.push(b[i]);
-            i += 1;
+            i = i.saturating_add(1);
             continue;
         }
         // 注释／声明／CDATA
         if b[i..].starts_with(&['<', '!', '-', '-']) {
-            if let Some(end) = s[i + 4..].find("-->") {
-                i = i + 4 + end + 3;
+            if let Some(end) = s[i.saturating_add(4)..].find("-->") {
+                i = i.saturating_add(4).saturating_add(end).saturating_add(3);
             } else {
                 i = b.len();
             }
@@ -1282,16 +1281,16 @@ fn html_structure(source: &str) -> BTreeMap<&'static str, usize> {
         }
         if b[i..].starts_with(&['<', '!']) || b[i..].starts_with(&['<', '?']) {
             match b[i..].iter().position(|c| *c == '>') {
-                Some(off) => i += off + 1,
+                Some(off) => i = i.saturating_add(off.saturating_add(1)),
                 None => i = b.len(),
             }
             continue;
         }
-        let closing = b.get(i + 1) == Some(&'/');
-        let mut j = i + 1 + usize::from(closing);
+        let closing = b.get(i.saturating_add(1)) == Some(&'/');
+        let mut j = i.saturating_add(1).saturating_add(usize::from(closing));
         let name_start = j;
         while j < b.len() && (b[j].is_ascii_alphanumeric() || b[j] == '-') {
-            j += 1;
+            j = j.saturating_add(1);
         }
         let name: String = b[name_start..j].iter().collect::<String>().to_lowercase();
         // 找标签结束（跳过引号内）
@@ -1313,7 +1312,7 @@ fn html_structure(source: &str) -> BTreeMap<&'static str, usize> {
                     }
                 }
             }
-            k += 1;
+            k = k.saturating_add(1);
         }
         let self_closing = k > 0 && b.get(k.wrapping_sub(1)) == Some(&'/');
         if !text.is_empty() {
@@ -1322,24 +1321,24 @@ fn html_structure(source: &str) -> BTreeMap<&'static str, usize> {
         }
         if closing {
             st.end_tag(&name);
-            i = k + 1;
+            i = k.saturating_add(1);
             continue;
         }
         st.start_tag(&name);
-        i = k + 1;
+        i = k.saturating_add(1);
         if rawtext.contains(&name.as_str()) && !self_closing {
             // 吞到配对结束标签
             let close = format!("</{name}");
             if let Some(off) = s[i..].to_lowercase().find(&close) {
-                let inner = &s[i..i + off];
+                let inner = &s[i..i.saturating_add(off)];
                 st.data(inner);
-                i = i + off + close.len();
+                i = i.saturating_add(off).saturating_add(close.len());
                 // 跳过 >
                 while i < b.len() && b[i] != '>' {
-                    i += 1;
+                    i = i.saturating_add(1);
                 }
                 st.end_tag(&name);
-                i += 1;
+                i = i.saturating_add(1);
             } else {
                 st.data(&s[i..]);
                 i = b.len();
@@ -1372,12 +1371,12 @@ impl Mt {
         let mut j = 0usize;
         let mut k = 624.max(key.len());
         while k > 0 {
-            let prev = m.mt[i - 1];
+            let prev = m.mt[i.saturating_sub(1)];
             m.mt[i] = (m.mt[i] ^ ((prev ^ (prev >> 30)).wrapping_mul(1664525)))
                 .wrapping_add(key[j])
                 .wrapping_add(j as u32);
-            i += 1;
-            j += 1;
+            i = i.saturating_add(1);
+            j = j.saturating_add(1);
             if i >= 624 {
                 m.mt[0] = m.mt[623];
                 i = 1;
@@ -1385,19 +1384,19 @@ impl Mt {
             if j >= key.len() {
                 j = 0;
             }
-            k -= 1;
+            k = k.saturating_sub(1);
         }
         let mut k = 623;
         while k > 0 {
-            let prev = m.mt[i - 1];
+            let prev = m.mt[i.saturating_sub(1)];
             m.mt[i] =
                 (m.mt[i] ^ ((prev ^ (prev >> 30)).wrapping_mul(1566083941))).wrapping_sub(i as u32);
-            i += 1;
+            i = i.saturating_add(1);
             if i >= 624 {
                 m.mt[0] = m.mt[623];
                 i = 1;
             }
-            k -= 1;
+            k = k.saturating_sub(1);
         }
         m.mt[0] = 0x8000_0000;
         m
@@ -1407,7 +1406,7 @@ impl Mt {
         self.mt[0] = s;
         for i in 1..624 {
             self.mt[i] = 1812433253u32
-                .wrapping_mul(self.mt[i - 1] ^ (self.mt[i - 1] >> 30))
+                .wrapping_mul(self.mt[i.saturating_sub(1)] ^ (self.mt[i.saturating_sub(1)] >> 30))
                 .wrapping_add(i as u32);
         }
         self.idx = 624;
@@ -1416,8 +1415,8 @@ impl Mt {
     fn next_u32(&mut self) -> u32 {
         if self.idx >= 624 {
             for i in 0..624 {
-                let y = (self.mt[i] & 0x8000_0000) | (self.mt[(i + 1) % 624] & 0x7fff_ffff);
-                let mut next = self.mt[(i + 397) % 624] ^ (y >> 1);
+                let y = (self.mt[i] & 0x8000_0000) | (self.mt[(i.saturating_add(1)) % 624] & 0x7fff_ffff);
+                let mut next = self.mt[(i.saturating_add(397)) % 624] ^ (y >> 1);
                 if y & 1 != 0 {
                     next ^= 0x9908_b0df;
                 }
@@ -1426,7 +1425,7 @@ impl Mt {
             self.idx = 0;
         }
         let mut y = self.mt[self.idx];
-        self.idx += 1;
+        self.idx = self.idx.saturating_add(1);
         y ^= y >> 11;
         y ^= (y << 7) & 0x9d2c_5680;
         y ^= (y << 15) & 0xefc6_0000;
@@ -1438,7 +1437,7 @@ impl Mt {
         if k == 0 {
             return 0;
         }
-        self.next_u32() >> (32 - k)
+        self.next_u32() >> (32.saturating_sub(k))
     }
 
     fn randbelow(&mut self, n: usize) -> usize {
@@ -1458,15 +1457,15 @@ impl Mt {
         let mut result: Vec<Option<T>> = vec![None; k];
         let mut setsize = 21usize;
         if k > 5 {
-            let val = (k * 3) as f64;
-            setsize += 4usize.pow((val.log(4.0)).ceil() as u32);
+            let val = (k.saturating_mul(3)) as f64;
+            setsize = setsize.saturating_add(4usize.pow((val.log(4.0)).ceil() as u32));
         }
         if n <= setsize {
             let mut pool: Vec<T> = population.to_vec();
             for (i, slot) in result.iter_mut().enumerate() {
-                let j = self.randbelow(n - i);
+                let j = self.randbelow(n.saturating_sub(i));
                 *slot = Some(pool[j].clone());
-                pool[j] = pool[n - i - 1].clone();
+                pool[j] = pool[n.saturating_sub(i).saturating_sub(1)].clone();
             }
         } else {
             let mut selected: HashSet<usize> = HashSet::new();
@@ -1533,7 +1532,7 @@ fn derive_page_set(
                     pages.insert(item.clone());
                 }
             }
-            *index_counts.entry(ns.clone()).or_insert(0) += ids.len();
+            *index_counts.entry(ns.clone()).or_insert(0) = (*index_counts.entry(ns.clone()).or_insert(0)).saturating_add(ids.len());
             for cap in rx(r#"idx=([^"&'>]+)"#).captures_iter(&text) {
                 let sub = percent_decode(&cap[1]).trim().to_string();
                 if !sub.is_empty()
@@ -1684,7 +1683,7 @@ fn check_v1(ctx: &mut VerifyContext) -> Check {
         if ns != want {
             r.fail(&format!("命名空间归属不符：{key} 库内={ns} 期望={want}"));
         }
-        *computed.entry(ns).or_insert(0) += 1;
+        *computed.entry(ns).or_insert(0) = (*computed.entry(ns).or_insert(0)).saturating_add(1);
     }
     let all_keys: BTreeSet<String> = computed
         .keys()
@@ -1771,7 +1770,7 @@ fn check_v2(ctx: &mut VerifyContext) -> Check {
                 r.fail(&format!("{key}: status=failed（无落盘，验证器不得放行）"));
                 continue;
             }
-            wiki_checked += 1;
+            wiki_checked = wiki_checked.saturating_add(1);
             for (label, rel) in [("wikitext", &wikitext_rel), ("md", &md_rel)] {
                 if rel.is_empty() {
                     r.fail(&format!("{key}: {label}_path 为空"));
@@ -1791,7 +1790,7 @@ fn check_v2(ctx: &mut VerifyContext) -> Check {
                 }
             }
         } else if status == "active" {
-            external_checked += 1;
+            external_checked = external_checked.saturating_add(1);
             if md_rel.is_empty() {
                 r.fail(&format!("{key}: external active 页 md_path 为空"));
                 continue;
@@ -1934,7 +1933,7 @@ fn check_v4(ctx: &mut VerifyContext) -> Check {
         let url = val_str(row.get("target_url").unwrap_or(&Value::Null));
         let status = val_str(row.get("resolution_status").unwrap_or(&Value::Null));
         if !ALLOWED_LINK_STATUS.contains(&status.as_str()) {
-            bad_status += 1;
+            bad_status = bad_status.saturating_add(1);
             bad_pairs.push(format!("{url}→{status}"));
         }
     }
@@ -1992,7 +1991,7 @@ fn check_v4(ctx: &mut VerifyContext) -> Check {
     let mut status_counts: BTreeMap<String, usize> = BTreeMap::new();
     for row in &links {
         let status = val_str(row.get("resolution_status").unwrap_or(&Value::Null));
-        *status_counts.entry(status).or_insert(0) += 1;
+        *status_counts.entry(status).or_insert(0) = (*status_counts.entry(status).or_insert(0)).saturating_add(1);
     }
     let mut actual = format!(
         "外链 {} 条；状态分布 {}",
@@ -2145,7 +2144,7 @@ fn check_v6(ctx: &mut VerifyContext) -> Check {
         if let Some(sz) = size
             && sz > MAX_EXTERNAL_REFETCH_BYTES as i64
         {
-            skipped_large += 1;
+            skipped_large = skipped_large.saturating_add(1);
             continue;
         }
         let (body, error) = ctx.net.fetch(&url);
@@ -2153,7 +2152,7 @@ fn check_v6(ctx: &mut VerifyContext) -> Check {
             None => failed.push(format!("{key}: {}", error.unwrap_or_default())),
             Some(body) => {
                 if sha256_hex(&body) != stored {
-                    changed += 1;
+                    changed = changed.saturating_add(1);
                     r.info(&format!("changed_since_crawl：{key}（{url}）"));
                 }
             }
@@ -2260,7 +2259,7 @@ fn check_v7(ctx: &mut VerifyContext, repo: &Path) -> Check {
                 if let Some(pos) = sv.find("storage_version") {
                     let rest = &sv[pos..];
                     if let Some(eq) = rest.find('=') {
-                        let val: String = rest[eq + 1..]
+                        let val: String = rest[eq.saturating_add(1)..]
                             .chars()
                             .take_while(|c| *c != ',' && *c != '}' && *c != ']')
                             .collect();
@@ -2428,7 +2427,7 @@ fn check_v8(ctx: &mut VerifyContext) -> Check {
                 for table in EXPECTED_TABLES {
                     let before = ctx.db.table_count(table).unwrap_or(0);
                     let after = imported.table_count(table).unwrap_or(0);
-                    compared += 1;
+                    compared = compared.saturating_add(1);
                     if before != after {
                         r.fail(&format!("{table} 行数不符：主库 {before}／导入 {after}"));
                     }
@@ -2656,19 +2655,17 @@ fn check_v10(ctx: &mut VerifyContext) -> Check {
         if name.starts_with("tuhs_wiki.duckdb") {
             continue;
         }
-        inspected += 1;
+        inspected = inspected.saturating_add(1);
         let suffix = path
             .extension()
             .and_then(|s| s.to_str())
             .unwrap_or("")
             .to_lowercase();
         *ext_counts
-            .entry(if suffix.is_empty() {
-                "（无扩展名）".to_string()
-            } else {
-                format!(".{suffix}")
-            })
-            .or_insert(0) += 1;
+            .entry(if suffix.is_empty() {"（无扩展名）".to_string()} else {format!(".{suffix}")})
+            .or_insert(0) = (*ext_counts
+            .entry(if suffix.is_empty() {"（无扩展名）".to_string()} else {format!(".{suffix}")})
+            .or_insert(0)).saturating_add(1);
         let allowed = ALLOWED_TEXT_EXT.contains(&suffix.as_str())
             || (IMAGE_EXT.contains(&suffix.as_str()) && relative.contains("raw/media"));
         if !allowed {
@@ -2770,15 +2767,15 @@ fn check_v11(ctx: &mut VerifyContext) -> Check {
                 continue;
             }
             source_counts = wikitext_structure(&read_text(&ctx.root.join(&wikitext_rel)));
-            wiki_compared += 1;
+            wiki_compared = wiki_compared.saturating_add(1);
         } else {
             if ctx.skip_network {
-                external_skipped += 1;
+                external_skipped = external_skipped.saturating_add(1);
                 continue;
             }
             let ctype = content_type.to_lowercase();
             if !ctype.contains("html") {
-                external_skipped += 1;
+                external_skipped = external_skipped.saturating_add(1);
                 continue;
             }
             let (body, error) = ctx.net.fetch(&canonical_url);
@@ -2792,7 +2789,7 @@ fn check_v11(ctx: &mut VerifyContext) -> Check {
                 }
                 Some(body) => {
                     source_counts = html_structure(&String::from_utf8_lossy(&body));
-                    external_compared += 1;
+                    external_compared = external_compared.saturating_add(1);
                 }
             }
         }
@@ -2805,7 +2802,7 @@ fn check_v11(ctx: &mut VerifyContext) -> Check {
             }
             if field == "table_rows"
                 && kind == "external"
-                && (dst as i64 - src as i64).abs() <= std::cmp::max(2, (src as f64 * 0.2) as i64)
+                && ((dst as i64).saturating_sub(src as i64)).abs() <= std::cmp::max(2, (src as f64 * 0.2) as i64)
             {
                 {
                     r.info(&format!(
@@ -2936,7 +2933,7 @@ fn check_v12(ctx: &mut VerifyContext) -> Check {
             if status == "active" {
                 bad_hash.push(format!("{key}: active 页 md_sha256 为空"));
             } else {
-                unchecked += 1;
+                unchecked = unchecked.saturating_add(1);
             }
             continue;
         }
@@ -3063,7 +3060,7 @@ fn write_verification(
             sql_str(round_name),
             sql_str(&result.check_id)
         ))?;
-        seq += 1;
+        seq = seq.saturating_add(1);
         let passed = match result.status.as_str() {
             "PASS" => "TRUE",
             "FAIL" => "FALSE",
@@ -3088,7 +3085,7 @@ fn write_verification(
             detail,
             sql_str(&now_iso())
         ))?;
-        written += 1;
+        written = written.saturating_add(1);
     }
     Ok(written)
 }
@@ -3289,14 +3286,14 @@ fn build_fixture(case_dir: &Path, repo: &Path) -> (Db, PathBuf, PathBuf) {
     for (index, (key, content)) in contents.iter().enumerate() {
         sql.push_str(&format!(
             "INSERT INTO fulltext (id, page_key, content, char_count, extraction_method) VALUES ({}, {}, {}, {}, 'wikitext');\n",
-            index + 1,
+            index.saturating_add(1),
             sql_str(key),
             sql_str(content),
             content.chars().count()
         ));
         sql.push_str(&format!(
             "INSERT INTO fulltext_blocks (id, page_key, block_index, block_type, block_content) VALUES ({}, {}, 0, 'paragraph', 'fixture');\n",
-            index + 1,
+            index.saturating_add(1),
             sql_str(key)
         ));
     }
@@ -3400,7 +3397,7 @@ fn cmd_selftest(repo: &Path) -> i32 {
     let mut failures: Vec<String> = Vec::new();
     macro_rules! check {
         ($label:expr, $cond:expr, $detail:expr) => {{
-            checks += 1;
+            checks = checks.saturating_add(1);
             if $cond {
                 say!("  PASS {}", $label);
             } else {
@@ -3698,7 +3695,7 @@ fn parse_args(args: &[String]) -> std::result::Result<Opts, String> {
         match args[i].as_str() {
             "--db" | "--root" | "--round" | "--sample" => {
                 let key = args[i].clone();
-                let v = match args.get(i + 1) {
+                let v = match args.get(i.saturating_add(1)) {
                     Some(v) => v.clone(),
                     None => return Err(format!("argument {key}: expected one argument")),
                 };
@@ -3713,7 +3710,7 @@ fn parse_args(args: &[String]) -> std::result::Result<Opts, String> {
                         }
                     },
                 }
-                i += 1;
+                i = i.saturating_add(1);
             }
             "--skip-network" => o.skip_network = true,
             "--selftest" => o.selftest = true,
@@ -3725,7 +3722,7 @@ fn parse_args(args: &[String]) -> std::result::Result<Opts, String> {
             }
             other => return Err(format!("unrecognized arguments: {other}")),
         }
-        i += 1;
+        i = i.saturating_add(1);
     }
     Ok(o)
 }
@@ -3792,7 +3789,7 @@ fn main_flow(repo: &Path, o: &Opts) -> i32 {
     say!(
         "[summary] 轮次 {}｜PASS {}／FAIL {}／SKIP {}；verification 写入 {} 行",
         o.round,
-        results.len() - fails.len() - skips,
+        results.len().saturating_sub(fails.len()).saturating_sub(skips),
         fails.len(),
         skips,
         written

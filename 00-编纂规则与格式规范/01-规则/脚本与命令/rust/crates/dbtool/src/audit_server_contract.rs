@@ -104,7 +104,7 @@ fn http_request(
             }
         }
     }
-    let mut body: Vec<u8> = buf[hdr_end + 4..].to_vec();
+    let mut body: Vec<u8> = buf[hdr_end.saturating_add(4)..].to_vec();
     if chunked {
         let _ = stream.read_to_end(&mut body);
     } else if let Some(cl) = clen {
@@ -151,7 +151,7 @@ fn assert_404(port: u16, paths: &[&str], timeout: Duration) -> Vec<String> {
 fn parse_response(raw: &[u8]) -> Option<Resp> {
     let sep = find_subslice(raw, b"\r\n\r\n")?;
     let head = &raw[..sep];
-    let body_all = &raw[sep + 4..];
+    let body_all = &raw[sep.saturating_add(4)..];
     let head_str = String::from_utf8_lossy(head);
     let mut lines = head_str.split("\r\n");
     let status_line = lines.next()?;
@@ -167,7 +167,7 @@ fn parse_response(raw: &[u8]) -> Option<Resp> {
         }
         if let Some(idx) = line.find(':') {
             let k = line[..idx].trim().to_string();
-            let v = line[idx + 1..].trim().to_string();
+            let v = line[idx.saturating_add(1)..].trim().to_string();
             if k.eq_ignore_ascii_case("content-length") {
                 content_length = v.parse().ok();
             }
@@ -194,21 +194,21 @@ fn dechunk(data: &[u8]) -> Vec<u8> {
     let mut i = 0;
     while i < data.len() {
         let mut j = i;
-        while j + 1 < data.len() && !(data[j] == b'\r' && data[j + 1] == b'\n') {
-            j += 1;
+        while j.saturating_add(1) < data.len() && !(data[j] == b'\r' && data[j.saturating_add(1)] == b'\n') {
+            j = j.saturating_add(1);
         }
         let size_str = String::from_utf8_lossy(&data[i..j]);
         let size = usize::from_str_radix(size_str.trim(), 16).unwrap_or(0);
-        i = j + 2;
+        i = j.saturating_add(2);
         if size == 0 {
             break;
         }
-        if i + size > data.len() {
+        if i.saturating_add(size) > data.len() {
             out.extend_from_slice(&data[i..]);
             break;
         }
-        out.extend_from_slice(&data[i..i + size]);
-        i += size + 2;
+        out.extend_from_slice(&data[i..i.saturating_add(size)]);
+        i = i.saturating_add(size.saturating_add(2));
     }
     out
 }
@@ -217,7 +217,7 @@ fn find_subslice(haystack: &[u8], needle: &[u8]) -> Option<usize> {
     if needle.is_empty() || haystack.len() < needle.len() {
         return None;
     }
-    (0..=haystack.len() - needle.len()).find(|&i| &haystack[i..i + needle.len()] == needle)
+    (0..=haystack.len().saturating_sub(needle.len())).find(|&i| &haystack[i..i.saturating_add(needle.len())] == needle)
 }
 
 fn hdr_get<'a>(headers: &'a [(String, String)], name: &str) -> Option<&'a str> {
@@ -270,10 +270,10 @@ impl<'a> BitReader<'a> {
             return None;
         }
         let b = (self.data[self.byte_pos] >> self.bit_pos) & 1;
-        self.bit_pos += 1;
+        self.bit_pos = self.bit_pos.saturating_add(1);
         if self.bit_pos == 8 {
             self.bit_pos = 0;
-            self.byte_pos += 1;
+            self.byte_pos = self.byte_pos.saturating_add(1);
         }
         Some(u32::from(b))
     }
@@ -287,7 +287,7 @@ impl<'a> BitReader<'a> {
     fn align_byte(&mut self) {
         if self.bit_pos != 0 {
             self.bit_pos = 0;
-            self.byte_pos += 1;
+            self.byte_pos = self.byte_pos.saturating_add(1);
         }
     }
 }
@@ -307,14 +307,14 @@ fn build_huffman(lengths: &[u8]) -> Option<Huffman> {
         if l as usize > MAXBITLEN {
             return None; // 码长非法（损坏输入）：防越界，直接降级为失败
         }
-        count[l as usize] += 1;
+        count[l as usize] = count[l as usize].saturating_add(1);
     }
     count[0] = 0;
     // 超额（over-subscribed）校验：zlib 的 left 法；不足（incomplete）允许。
     let mut left: i32 = 1;
     for (len, c) in count.iter().enumerate().skip(1) {
         left <<= 1;
-        left -= i32::from(*c);
+        left = left.saturating_sub(i32::from(*c));
         if left < 0 {
             return None;
         }
@@ -323,13 +323,13 @@ fn build_huffman(lengths: &[u8]) -> Option<Huffman> {
     // canonical 起始偏移：offs[len] = Σ(count[1..len])；offs[1] = 0。
     let mut offs = [0u16; MAXBITLEN + 1];
     for len in 1..MAXBITLEN {
-        offs[len + 1] = offs[len] + count[len];
+        offs[len.saturating_add(1)] = offs[len].saturating_add(count[len]);
     }
     let mut symbol = vec![0u16; n];
     for (s, &l) in lengths.iter().enumerate() {
         if l != 0 {
             symbol[offs[l as usize] as usize] = s as u16;
-            offs[l as usize] += 1;
+            offs[l as usize] = offs[l as usize].saturating_add(1);
         }
     }
     Some(Huffman { count, symbol })
@@ -342,11 +342,11 @@ fn decode(br: &mut BitReader, h: &Huffman) -> Option<u16> {
     for len in 1..=MAXBITLEN {
         code |= br.bit()? as i32;
         let cnt = i32::from(h.count[len]);
-        if code - first < cnt {
-            return Some(h.symbol[(index + (code - first)) as usize]);
+        if code.saturating_sub(first) < cnt {
+            return Some(h.symbol[(index.saturating_add((code.saturating_sub(first)))) as usize]);
         }
-        index += cnt;
-        first += cnt;
+        index = index.saturating_add(cnt);
+        first = first.saturating_add(cnt);
         first <<= 1;
         code <<= 1;
     }
@@ -399,22 +399,22 @@ fn inflate_block(
         } else if sym < 256 {
             out.push(sym as u8);
         } else {
-            let idx = (sym - 257) as usize;
+            let idx = (sym.saturating_sub(257)) as usize;
             if idx >= 29 {
                 return None;
             }
-            let length = LENGTH_BASE[idx] as usize + br.bits(u32::from(LENGTH_EXTRA[idx]))? as usize;
+            let length = (LENGTH_BASE[idx] as usize).saturating_add(br.bits(u32::from(LENGTH_EXTRA[idx]))? as usize);
             let dsym = decode(br, dist)? as usize;
             if dsym >= 30 {
                 return None;
             }
-            let distance = DIST_BASE[dsym] as usize + br.bits(u32::from(DIST_EXTRA[dsym]))? as usize;
+            let distance = (DIST_BASE[dsym] as usize).saturating_add(br.bits(u32::from(DIST_EXTRA[dsym]))? as usize);
             if distance == 0 || distance > out.len() {
                 return None;
             }
-            let start = out.len() - distance;
+            let start = out.len().saturating_sub(distance);
             for k in 0..length {
-                let b = out[start + k];
+                let b = out[start.saturating_add(k)];
                 out.push(b);
             }
         }
@@ -456,7 +456,7 @@ fn inflate(data: &[u8]) -> Option<Vec<u8>> {
                     cl[ORDER[i]] = br.bits(3)? as u8;
                 }
                 let clh = build_huffman(&cl)?;
-                let total = hlit + hdist;
+                let total = hlit.saturating_add(hdist);
                 let mut lengths = vec![0u8; total];
                 let mut i = 0;
                 while i < total {
@@ -464,7 +464,7 @@ fn inflate(data: &[u8]) -> Option<Vec<u8>> {
                     match sym {
                         0..=15 => {
                             lengths[i] = sym as u8;
-                            i += 1;
+                            i = i.saturating_add(1);
                         }
                         16 => {
                             let prev = *lengths.get(i.checked_sub(1)?).unwrap_or(&0);
@@ -474,7 +474,7 @@ fn inflate(data: &[u8]) -> Option<Vec<u8>> {
                                     return None;
                                 }
                                 lengths[i] = prev;
-                                i += 1;
+                                i = i.saturating_add(1);
                             }
                         }
                         17 => {
@@ -484,7 +484,7 @@ fn inflate(data: &[u8]) -> Option<Vec<u8>> {
                                     return None;
                                 }
                                 lengths[i] = 0;
-                                i += 1;
+                                i = i.saturating_add(1);
                             }
                         }
                         18 => {
@@ -494,7 +494,7 @@ fn inflate(data: &[u8]) -> Option<Vec<u8>> {
                                     return None;
                                 }
                                 lengths[i] = 0;
-                                i += 1;
+                                i = i.saturating_add(1);
                             }
                         }
                         _ => return None,
@@ -522,29 +522,29 @@ fn gzip_decompress(data: &[u8]) -> Option<Vec<u8>> {
     let mut pos = 10usize;
     if flg & 0x04 != 0 {
         // FEXTRA
-        if pos + 2 > data.len() {
+        if pos.saturating_add(2) > data.len() {
             return None;
         }
-        let xlen = data[pos] as usize | (data[pos + 1] as usize) << 8;
-        pos += 2 + xlen;
+        let xlen = data[pos] as usize | (data[pos.saturating_add(1)] as usize) << 8;
+        pos = pos.saturating_add(2.saturating_add(xlen));
     }
     if flg & 0x08 != 0 {
         // FNAME
         while pos < data.len() && data[pos] != 0 {
-            pos += 1;
+            pos = pos.saturating_add(1);
         }
-        pos += 1;
+        pos = pos.saturating_add(1);
     }
     if flg & 0x10 != 0 {
         // FCOMMENT
         while pos < data.len() && data[pos] != 0 {
-            pos += 1;
+            pos = pos.saturating_add(1);
         }
-        pos += 1;
+        pos = pos.saturating_add(1);
     }
     if flg & 0x02 != 0 {
         // FHCRC
-        pos += 2;
+        pos = pos.saturating_add(2);
     }
     if pos > data.len() {
         return None;
@@ -855,7 +855,7 @@ fn check_freshness() -> Row {
         // mtime 前进 2 秒
         let t = SystemTime::now()
             .duration_since(UNIX_EPOCH)
-            .map_or(0, |d| d.as_secs() as i64 + 2);
+            .map_or(0, |d| (d.as_secs() as i64).saturating_add(2));
         set_file_mtime(&idx, t);
         let _ = std::fs::write(&idx, "<html>v2</html>");
         set_file_mtime(&idx, t);
@@ -905,7 +905,7 @@ fn set_file_mtime(path: &Path, epoch_secs: i64) {
 // 简化 filetime：用 std::fs::File 的时间戳。这里用 platform set_file_times via
 // std::fs::FileTimes（stable since 1.75）。
 fn filetime_from_unix(secs: i64) -> std::fs::FileTimes {
-    let t = SystemTime::UNIX_EPOCH + Duration::from_secs(secs.max(0) as u64);
+    let t = SystemTime::UNIX_EPOCH.saturating_add(Duration::from_secs(secs.max(0) as u64));
     std::fs::FileTimes::new().set_modified(t)
 }
 
@@ -1040,24 +1040,24 @@ fn url_decode(s: &str) -> String {
     let mut i = 0;
     while i < bytes.len() {
         match bytes[i] {
-            b'%' if i + 2 < bytes.len() => {
-                let h = hex_val(bytes[i + 1]);
-                let l = hex_val(bytes[i + 2]);
+            b'%' if i.saturating_add(2) < bytes.len() => {
+                let h = hex_val(bytes[i.saturating_add(1)]);
+                let l = hex_val(bytes[i.saturating_add(2)]);
                 if let (Some(h), Some(l)) = (h, l) {
-                    out.push(h * 16 + l);
-                    i += 3;
+                    out.push(h.saturating_mul(16).saturating_add(l));
+                    i = i.saturating_add(3);
                 } else {
                     out.push(bytes[i]);
-                    i += 1;
+                    i = i.saturating_add(1);
                 }
             }
             b'+' => {
                 out.push(b' ');
-                i += 1;
+                i = i.saturating_add(1);
             }
             c => {
                 out.push(c);
-                i += 1;
+                i = i.saturating_add(1);
             }
         }
     }
@@ -1066,9 +1066,9 @@ fn url_decode(s: &str) -> String {
 
 fn hex_val(b: u8) -> Option<u8> {
     match b {
-        b'0'..=b'9' => Some(b - b'0'),
-        b'a'..=b'f' => Some(b - b'a' + 10),
-        b'A'..=b'F' => Some(b - b'A' + 10),
+        b'0'..=b'9' => Some(b.saturating_sub(b'0')),
+        b'a'..=b'f' => Some(b.saturating_sub(b'a').saturating_add(10)),
+        b'A'..=b'F' => Some(b.saturating_sub(b'A').saturating_add(10)),
         _ => None,
     }
 }
@@ -1090,7 +1090,7 @@ fn report(rows: &[Row], title: &str) -> (usize, String) {
             tag, r.code, r.name, r.detail
         ));
         if !r.ok {
-            fails += 1;
+            fails = fails.saturating_add(1);
         }
     }
     s.push_str(&"-".repeat(72));
@@ -1123,35 +1123,35 @@ fn parse(args: &[String]) -> Parse {
             "-h" | "--help" => return Parse::Help,
             "--selftest" => selftest = true,
             "--keep" => keep = true,
-            "--port" => match args.get(i + 1) {
+            "--port" => match args.get(i.saturating_add(1)) {
                 None => return Parse::Err("argument --port: expected one argument".into()),
                 Some(v) => match v.parse::<u16>() {
                     Ok(p) => {
                         port = Some(p);
-                        i += 1;
+                        i = i.saturating_add(1);
                     }
                     Err(_) => {
                         return Parse::Err(format!("argument --port: invalid int value: '{v}'"));
                     }
                 },
             },
-            "--base" => match args.get(i + 1) {
+            "--base" => match args.get(i.saturating_add(1)) {
                 None => return Parse::Err("argument --base: expected one argument".into()),
                 Some(v) => {
                     base = v.clone();
-                    i += 1;
+                    i = i.saturating_add(1);
                 }
             },
-            "--record" => match args.get(i + 1) {
+            "--record" => match args.get(i.saturating_add(1)) {
                 None => return Parse::Err("argument --record: expected one argument".into()),
                 Some(v) => {
                     record = v.clone();
-                    i += 1;
+                    i = i.saturating_add(1);
                 }
             },
             _ => unknown.push(a.to_string()),
         }
-        i += 1;
+        i = i.saturating_add(1);
     }
     if !unknown.is_empty() {
         return Parse::Err(format!("unrecognized arguments: {}", unknown.join(" ")));
