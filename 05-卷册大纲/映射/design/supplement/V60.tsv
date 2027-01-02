@@ -794,3 +794,63 @@ V60.6.5.2	corpus_gap	13393	CL-RM-511714	official_doc	primary	D2	w2g8-b238	supple
 V60.6.5.2	corpus_gap	13484	CL-RM-511715	official_doc	primary	D2	w2g8-b238	supplemented	RFC 5321 第 4.1.1.3 节：中继改写信封 RCPT 路径的示例
 V60.6.5.2	corpus_gap	13484	CL-RM-511716	official_doc	primary	D2	w2g8-b238	supplemented	RFC 5321 第 7.2 节：信封地址与信头地址无固有关系
 V60.6.5.2	corpus_gap	1550	CL-RM-511717	official_doc	primary	D2	w2g8-b238	supplemented	ref1550 安装与操作指南：Errors-To: 信头为 UUCP 不识信封／信头区别时的 hack
+V60.6.5.3	corpus_gap	13434	CL-RM-511766	official_doc	primary	D2	w2g8-b239	supplemented	cf/README MASQUERADING AND RELAYING 节：全部出站邮件送中心中继站点、SMART_HOST／MAIL_HUB／LOCAL_RELAY 三者分工
+V60.6.5.3	corpus_gap	13434	CL-RM-511767	official_doc	primary	D2	w2g8-b239	supplemented	cf/README promiscuous_relay 条：默认不许中继、更宜以 access map／class {R}／认证控制
+V60.6.5.3	corpus_gap	13484	CL-RM-511768	official_doc	primary	D2	w2g8-b239	supplemented	RFC 5321 第 3.6.2 节：中继可接受或拒绝中继之责
+V60.6.5.3	corpus_gap	13434	CL-RM-511769	official_doc	primary	D2	w2g8-b239	supplemented	cf/README LOCAL_RELAY 条：中心别名库只在小站点可行
+V60.6.5.5	corpus_gap	13484	CL-RM-511770	official_doc	primary	D2	w2g8-b239	supplemented	RFC 5321 第 4.4 节 Trace Information：Received 行不得更改删除、只能前置
+V60.6.5.5	corpus_gap	13498	CL-RM-511771	official_doc	primary	D2	w2g8-b239	supplemented	RFC 6409 摘要：提交与中继分家，中继不受影响
+V60.6.5.5	corpus_gap	13484	CL-RM-511772	official_doc	primary	D2	w2g8-b239	supplemented	RFC 5321 第 6.2 节：可投递的邮件就应投递，不论内容
+V60.6.5.5	corpus_gap	13484	CL-RM-511773	official_doc	primary	D2	w2g8-b239	supplemented	RFC 5321 第 7.8 节 Resistance to Attacks：抵御之法超出本标准范围
+V60.6.6.1	corpus_gap	1550	CL-RM-511774	official_doc	primary	D2	w2g8-b239	supplemented	44doc 指南 4.7.1 To suid or not to suid?：sendmail 可安全设为 setuid root
+V60.6.6.1	corpus_gap	13500	CL-RM-511775	official_doc	primary	D2	w2g8-b239	supplemented	FreeBSD-SA-03:04：信头解析缓冲区溢出与 ident 缓冲缺陷，可致 root 权限任意代码执行
+V60.6.6.1	corpus_gap	13499	CL-RM-511776	official_doc	primary	D2	w2g8-b239	supplemented	FreeBSD-SA-01:57：调试参数处理有符号整数之误，-d 开关在降权前被处理
+V60.6.6.1	corpus_gap	13501	CL-RM-511777	official_doc	primary	D2	w2g8-b239	supplemented	FreeBSD-SA-14:11：sendmail(8) 未正确设置 close-on-exec
+V60.6.6.2	corpus_gap	13052	CL-RM-511778	official_doc	primary	D2	w2g8-b239	supplemented	FreeBSD 安全漏洞报告页：OS 级安全问题报安全团队、保密用 PGP
+V60.6.6.2	corpus_gap	13051	CL-RM-511779	official_doc	primary	D2	w2g8-b239	supplemented	FreeBSD 安全官章程 2. Responsibilities：监听适当渠道的报告
+V60.6.6.2	corpus_gap	13503	CL-RM-511780	official_doc	primary	D2	w2g8-b239	supplemented	sendmail README：缺陷报告地址 sendmail-bugs-YYYY@support.sendmail.org（按年轮换）
+V60.6.6.2	corpus_gap	13504	CL-RM-511781	official_doc	primary	D2	w2g8-b239	supplemented	CERT/CC 报告页：向 CERT 报告前先联系厂商
+V60.6.6.4	corpus_gap	13057	CL-RM-511782	official_doc	primary	D2	w2g8-b239	supplemented	FreeBSD 安全公告列表页：2003 年四条 sendmail 公告夹于其他公告之间
+V60.6.6.4	corpus_gap	13482	CL-RM-511783	official_doc	primary	D2	w2g8-b239	supplemented	sendmail RELEASE_NOTES 8.12.9（2003/03/29）：首条 SECURITY 条目
+V60.6.6.4	corpus_gap	13482	CL-RM-511784	official_doc	primary	D2	w2g8-b239	supplemented	sendmail RELEASE_NOTES 8.13.6（2006/03/22）：首条 SECURITY 条目
+V60.6.6.4	corpus_gap	13502	CL-RM-511785	official_doc	primary	D2	w2g8-b239	supplemented	FreeBSD-SA-96:03（1996-04-20）：sendmail 安全问题名声与后续发现之诫
+V60.6.6.5	corpus_gap	13515	CL-RM-511786	official_doc	primary	D2	w2g8-b240	supplemented	cr.yp.to/surveys.html 记 1996—2001 年 SMTP 服务器软件调查：sendmail 由 80% 降至 42%，qmail 由 9% 升至 17%
+V60.6.6.5	corpus_gap	13511	CL-RM-511787	official_doc	primary	D2	w2g8-b240	supplemented	cr.yp.to/qmail/guarantee.html 引 1995 年 12 月文字：CERT 每隔数月发布 sendmail 漏洞，41000 行代码中任何小错皆成重大安全风险
+V60.6.6.5	corpus_gap	13510	CL-RM-511788	official_doc	primary	D2	w2g8-b240	supplemented	cr.yp.to/qmail.html Secure 条：安全为绝对要求，写 qmail 起因是 sendmail 等 MTA 的安全漏洞
+V60.6.6.5	corpus_gap	13506	CL-RM-511789	official_doc	primary	D2	w2g8-b240	supplemented	postfix.org/goals.html Wide dissemination 条：须被大量采用方能对互联网邮件性能与安全产生显著影响，故免费赠送
+V60.6.7.1	corpus_gap	13510	CL-RM-511790	official_doc	primary	D2	w2g8-b240	supplemented	cr.yp.to/qmail.html 开篇：qmail is a secure, reliable, efficient, simple message transfer agent
+V60.6.7.1	corpus_gap	13505	CL-RM-511791	official_doc	primary	D2	w2g8-b240	supplemented	postfix.org/motivation.html：替代 Sendmail 的尝试；fast, easy to administer, and hopefully secure，兼保持兼容
+V60.6.7.1	corpus_gap	13506	CL-RM-511792	official_doc	primary	D2	w2g8-b240	supplemented	postfix.org/goals.html：The goal of the Postfix project is to implement a viable alternative to the UNIX Sendmail program
+V60.6.7.1	corpus_gap	13507	CL-RM-511793	official_doc	primary	D2	w2g8-b240	supplemented	postfix.org/security.html 导言：邮件软件处理潜在不可信来源的信息，须审慎书写
+V60.6.7.2	corpus_gap	13508	CL-RM-511794	official_doc	primary	D2	w2g8-b240	supplemented	vdukhovni/postfix LICENSE：EPL 2.0 与 IBM Public License 1.0 双许可，收件人任选
+V60.6.7.2	corpus_gap	13516	CL-RM-511795	official_doc	primary	D2	w2g8-b240	supplemented	FreeBSD contrib/sendmail/LICENSE：再分发须符合 freeware 或 Open Source Software 条件
+V60.6.7.2	corpus_gap	13513	CL-RM-511796	web_archive	primary	D2	w2g8-b240	supplemented	web.archive.org 2005-04-21 快照 cr.yp.to/qmail/dist.html：分发修改版（含移植）须作者批准、逐包细审
+V60.6.7.2	corpus_gap	13512	CL-RM-511797	official_doc	primary	D2	w2g8-b240	supplemented	cr.yp.to/qmail/dist.html 现行文本：置入公有领域，可自由修改分发，但不鼓励修改、要求接口一致
+V60.6.7.3	corpus_gap	13507	CL-RM-511798	official_doc	primary	D2	w2g8-b240	supplemented	postfix.org/security.html Insulation 节：分离进程隔离各项活动，优于共享地址空间的多线程
+V60.6.7.3	corpus_gap	13506	CL-RM-511799	official_doc	primary	D2	w2g8-b240	supplemented	postfix.org/goals.html Flexibility 条：由十几个小程序构成，站点可替换其中一个或多个
+V60.6.7.3	corpus_gap	13511	CL-RM-511800	official_doc	primary	D2	w2g8-b240	supplemented	cr.yp.to/qmail/guarantee.html：Move separate functions into mutually untrusting programs，各程序互不信任
+V60.6.7.3	corpus_gap	2713	CL-RM-511801	official_doc	primary	D2	w2g8-b240	supplemented	ref2713（SENDMAIL -- An Internetwork Mail Router）：sendmail 把提交与投递两阶段整合在一个程序中，MMDF 拆为两个程序
+V60.6.7.4	corpus_gap	13506	CL-RM-511802	official_doc	primary	D2	w2g8-b240	supplemented	postfix.org/goals.html Compatibility 条：兼容 /etc/aliases、~/.forward 等，但不使用 sendmail.cf
+V60.6.7.4	corpus_gap	13514	CL-RM-511803	official_doc	primary	D2	w2g8-b240	supplemented	cr.yp.to/qmail/sendmail.html /etc/aliases 条：fastforward 读 /etc/aliases，不支持文件投递须另设 .qmail
+V60.6.7.4	corpus_gap	13509	CL-RM-511804	official_doc	primary	D2	w2g8-b240	supplemented	postfix.org/aliases.5.html：别名表为文本文件，经 postalias(1) 生成索引文件
+V60.6.7.4	corpus_gap	13517	CL-RM-511805	official_doc	primary	D2	w2g8-b240	supplemented	exim.org 首页：Exim can be installed in place of Sendmail, although the configuration of Exim is quite different
+V60.6.8.5	corpus_gap	2713	CL-RM-511806	official_doc	primary	D2	w2g8-b242	supplemented	ref2713 全文开头署名页（论文标题下作者行，保留制表符空白）。
+V60.6.8.5	corpus_gap	13518	CL-RM-511807	official_doc	primary	D2	w2g8-b242	supplemented	FreeBSD 源码树 contrib/sendmail/LICENSE 第 5 条（a）项。
+V60.6.8.5	corpus_gap	13518	CL-RM-511808	official_doc	primary	D2	w2g8-b242	supplemented	FreeBSD 源码树 contrib/sendmail/LICENSE 第 4 条。
+V60.6.8.5	corpus_gap	13519	CL-RM-511809	official_doc	primary	D2	w2g8-b242	supplemented	FreeBSD 源码树 contrib/sendmail/README 引言末两行。
+V60.6.9.1	corpus_gap	13520	CL-RM-511810	official_doc	primary	D2	w2g8-b242	supplemented	RFC 7208 摘要段。
+V60.6.9.1	corpus_gap	13520	CL-RM-511811	official_doc	primary	D2	w2g8-b242	supplemented	RFC 7208 第 1.1 节 Introduction 段。
+V60.6.9.1	corpus_gap	13520	CL-RM-511812	official_doc	primary	D2	w2g8-b242	supplemented	RFC 7208 第 4 节 The check_host() Function 首段。
+V60.6.9.1	corpus_gap	13520	CL-RM-511813	official_doc	primary	D2	w2g8-b242	supplemented	RFC 7208 第 5 节 Mechanism Definitions 第二段与机制清单。
+V60.6.9.2	corpus_gap	13521	CL-RM-511814	official_doc	primary	D2	w2g8-b242	supplemented	RFC 6376 摘要段前半。
+V60.6.9.2	corpus_gap	13521	CL-RM-511815	official_doc	primary	D2	w2g8-b242	supplemented	RFC 6376 第 1.2 节 Signing Identity 首段。
+V60.6.9.2	corpus_gap	13521	CL-RM-511816	official_doc	primary	D2	w2g8-b242	supplemented	RFC 6376 第 1.2 节 INFORMATIVE RATIONALE 段。
+V60.6.9.2	corpus_gap	13521	CL-RM-511817	official_doc	primary	D2	w2g8-b242	supplemented	RFC 6376 第 3.5 节 DKIM-Signature Header Fields 的 d= 标签定义。
+V60.6.9.3	corpus_gap	13522	CL-RM-511818	official_doc	primary	D2	w2g8-b242	supplemented	RFC 7489 摘要首段。
+V60.6.9.3	corpus_gap	13522	CL-RM-511819	official_doc	primary	D2	w2g8-b242	supplemented	RFC 7489 第 1 节 Introduction 段（旧法对照）。
+V60.6.9.3	corpus_gap	13522	CL-RM-511820	official_doc	primary	D2	w2g8-b242	supplemented	RFC 7489 第 6.1 节 DMARC Policy Record 首段。
+V60.6.9.3	corpus_gap	13522	CL-RM-511821	official_doc	primary	D2	w2g8-b242	supplemented	RFC 7489 第 6.3 节 p= 标签取值定义。
+V60.6.9.4	corpus_gap	13523	CL-RM-511822	official_doc	primary	D2	w2g8-b242	supplemented	RFC 3464 Abstract 末段。
+V60.6.9.4	corpus_gap	13522	CL-RM-511823	official_doc	primary	D2	w2g8-b242	supplemented	RFC 7489 第 6.7 节 Policy Enforcement Considerations 第二段。
+V60.6.9.4	corpus_gap	13522	CL-RM-511824	official_doc	primary	D2	w2g8-b242	supplemented	RFC 7489 第 6.7 节第四段。
+V60.6.9.4	corpus_gap	13522	CL-RM-511825	official_doc	primary	D2	w2g8-b242	supplemented	RFC 7489 第 7 节 DMARC Feedback 首段。
