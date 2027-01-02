@@ -448,3 +448,18 @@ V18.6.9.6	corpus_gap	9362859	CL-RM-511439	mailing_list	primary	B	supp-V18-w2g4-b
 V18.6.9.6	corpus_gap	9362835	CL-RM-511440	mailing_list	primary	B	supp-V18-w2g4-b145	supplemented	V18.6.9.6：Tim Bird 发布 2019 年 6 月 6 日 TAB 电话会议纪要，称 5 月纪要已获批准（tech-board-discuss 9362835）
 V18.6.9.6	corpus_gap	9363405	CL-RM-511441	mailing_list	primary	B	supp-V18-w2g4-b145	supplemented	V18.6.9.6：Tim Bird 更正 2019 年 9 月 5 日纪要帖标题，说明纪事实为 8 月 1 日电话会议纪要，并保留列表归档（tech-board-discuss 9363405）
 V18.6.9.6	corpus_gap	9363387	CL-RM-511442	mailing_list	primary	B	supp-V18-w2g4-b145	supplemented	V18.6.9.6：Frank Rowand 在 2020 年 TAB 选举自荐帖中承诺定期发布纪要与更新 TAB wiki（tech-board-discuss 9363387）
+V18.6.10.1	corpus_gap	9363293	CL-RM-511842	mailing_list	primary	B	supp-V18-w2g4-b146	supplemented	V18.6.10.1：结果帖按名次列出前五名当选者，组成 2025 年 LF TAB 选举后的理事会名单（tech-board-discuss 9363293）
+V18.6.10.1	corpus_gap	9363278	CL-RM-511843	mailing_list	primary	B	supp-V18-w2g4-b146	supplemented	V18.6.10.1：Steven Rostedt 自荐争取连任 Linux Foundation TAB 成员，声明以争取再任一个任期开篇（tech-board-discuss 9363278）
+V18.6.10.1	corpus_gap	9363145	CL-RM-511844	mailing_list	primary	B	supp-V18-w2g4-b146	supplemented	V18.6.10.1：Greg Kroah-Hartman 自荐竞选连任 TAB，称若连任将继续处理社区与公司间的议题（tech-board-discuss 9363145）
+V18.6.10.1	corpus_gap	9363368	CL-RM-511845	mailing_list	primary	B	supp-V18-w2g4-b146	supplemented	V18.6.10.1：Julia Lawall 自荐竞选 TAB，自述开发维护 Coccinelle 并参与内核贡献（tech-board-discuss 9363368）
+V18.6.10.1	corpus_gap	9363252	CL-RM-511846	mailing_list	primary	B	supp-V18-w2g4-b146	supplemented	V18.6.10.1：David Hildenbrand 自述首次自荐竞选 TAB，内核经历始于虚拟化与内存管理（tech-board-discuss 9363252）
+V18.6.10.2	corpus_gap	9362931	CL-RM-511847	mailing_list	primary	B	supp-V18-w2g4-b146	supplemented	V18.6.10.2：Miguel Ojeda 在 2025 年 LF TAB 选举候选人征集公告中写明 TAB 会议公开纪要存放于 git.（tech-board-discuss 9362931）
+V18.6.10.2	corpus_gap	9363135	CL-RM-511848	mailing_list	primary	B	supp-V18-w2g4-b146	supplemented	V18.6.10.2：Miguel Ojeda 发出 2025 年 LF TAB 选举更新帖，重发公告全文并改订 TAB 问答场次时间，纪要公（tech-board-discuss 9363135）
+V18.6.10.2	corpus_gap	9363069	CL-RM-511849	mailing_list	primary	B	supp-V18-w2g4-b146	supplemented	V18.6.10.2：Jiri Kosina 在连续性文档跟帖中称公开写明预案是为澄清 Linux Foundation 深处藏有不公开遗言的（tech-board-discuss 9363069）
+V18.6.10.2	corpus_gap	9363407	CL-RM-511850	mailing_list	primary	B	supp-V18-w2g4-b146	supplemented	V18.6.10.2：Christian Brauner 在列表发帖谈 LLM 改写代码库，并追问 Linux 基金会与 TAB 是否在跟进该（tech-board-discuss 9363407）
+V18.6.10.2	corpus_gap	9362614	CL-RM-511851	mailing_list	primary	B	supp-V18-w2g4-b146	supplemented	V18.6.10.2：Steven Rostedt 答称将把该议题列入下次 TAB 会议议程，同时说明能做的有限（tech-board-discuss 9362614）
+V18.6.10.3	corpus_gap	9362894	CL-RM-511852	mailing_list	primary	B	supp-V18-w2g4-b146	supplemented	V18.6.10.3：Dan Williams 发出补丁帖，拟将内核项目连续性程序写入 Documentation/process/concl（tech-board-discuss 9362894）
+V18.6.10.3	corpus_gap	3680	CL-RM-511853	mailing_list	primary	B	supp-V18-w2g4-b146	supplemented	V18.6.10.3：Mauro Carvalho Chehab 批评预案过于乐观，指最坏情形下主持者与 TAB 可能都不存在，主张替补者任期（ksummit 3680）
+V18.6.10.3	corpus_gap	9363051	CL-RM-511854	mailing_list	primary	B	supp-V18-w2g4-b146	supplemented	V18.6.10.3：Greg Kroah-Hartman 回应 Mauro 的批评，称文本不穷举所有场景，而是写明出问题时将采取哪些步骤形成（tech-board-discuss 9363051）
+V18.6.10.3	corpus_gap	4579	CL-RM-511855	mailing_list	primary	B	supp-V18-w2g4-b146	supplemented	V18.6.10.3：Miguel Ojeda 注记 TAB 选举通常在峰会与 Linux Plumbers Conference 前后举行但（ksummit 4579）
+V18.6.10.3	corpus_gap	9363357	CL-RM-511856	mailing_list	primary	B	supp-V18-w2g4-b146	supplemented	V18.6.10.3：Linus Torvalds 决定将补丁原样直接提交，不经文档树常规流程，并称此后修改再走文档树（tech-board-discuss 9363357）
