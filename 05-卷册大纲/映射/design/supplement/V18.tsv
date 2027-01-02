@@ -298,3 +298,198 @@ V18.6.4.5	corpus_gap	9363237	CL-RM-510252	mailing_list	primary	B	supp-V18-w2g4-b
 V18.6.4.5	corpus_gap	9363237	CL-RM-510253	mailing_list	primary	B	supp-V18-w2g4-b137	supplemented	V18.6.4.5：同帖称选举方案已是能找到的最好办法，若有人提出替代建议，欢迎提出；这段话是资格条款成因的当事人说明：选举办法的设计源于对（tech-board-discuss 9363237）
 V18.6.4.5	corpus_gap	9362597	CL-RM-510254	mailing_list	primary	B	supp-V18-w2g4-b137	supplemented	V18.6.4.5：James Bottomley 回帖称希望流程简单透明：选在内核峰会投票，因为多数与会者满足对 Linux 有显著贡献的（tech-board-discuss 9362597）
 V18.6.4.5	corpus_gap	9362753	CL-RM-510255	mailing_list	primary	B	supp-V18-w2g4-b137	supplemented	V18.6.4.5：James Bottomley 回帖称并不宣称现行制度完美，但列表上无人提出更好的方案，正说明问题之难；若有人提出提案请（tech-board-discuss 9362753）
+V18.6.4.6	corpus_gap	9363392	CL-RM-510395	mailing_list	primary	B	supp-V18-w2g4-b140	supplemented	V18.6.4.6：Dave Jones 回复选举公告，帖首逐字引录公告全文，并追问投票前是否存在提名陈述（tech-board-discuss 9363392）
+V18.6.4.6	corpus_gap	9362919	CL-RM-510396	mailing_list	primary	B	supp-V18-w2g4-b140	supplemented	V18.6.4.6：Chris Wright 答 Dave Jones：上一年每位提名人在投票前、投票会现场作陈述（tech-board-discuss 9362919）
+V18.6.4.6	corpus_gap	9363136	CL-RM-510397	mailing_list	primary	B	supp-V18-w2g4-b140	supplemented	V18.6.4.6：Jonathan Corbet 自提名 TAB，帖首逐字引公告的资格句与收件地址后声明参选（tech-board-discuss 9363136）
+V18.6.4.6	corpus_gap	9362648	CL-RM-510398	mailing_list	primary	B	supp-V18-w2g4-b140	supplemented	V18.6.4.6：James Bottomley 答 Corbet：陈述在峰会 BOF 当日作，提前发到列表亦受欢迎（tech-board-discuss 9362648）
+V18.6.4.6	corpus_gap	9363431	CL-RM-510399	mailing_list	primary	B	supp-V18-w2g4-b140	supplemented	V18.6.4.6：James Morris 自提名 TAB（帖题标 fwd），声明后列内核开发背景六项与个人陈述（tech-board-discuss 9363431）
+V18.6.5.1	corpus_gap	3946	CL-RM-510400	mailing_list	primary	B	supp-V18-w2g4-b140	supplemented	V18.6.5.1：Corbet 称正在 profiling 内核文档构建，猜测近 7 亿次 C 域符号列表迭代器调用与变慢有关（ksummit 3946）
+V18.6.5.1	corpus_gap	501	CL-RM-510401	mailing_list	primary	B	supp-V18-w2g4-b140	supplemented	V18.6.5.1：Mauro 称 Python 版 kernel-doc 比现行版约大 23%，认为改写为 Python 对复杂度影响有限（ksummit 501）
+V18.6.5.1	corpus_gap	4821	CL-RM-510402	mailing_list	primary	B	supp-V18-w2g4-b140	supplemented	V18.6.5.1：Corbet 报告 Sphinx 5.0.2 下字典查找使 htmldocs 构建约快 20%，叠加 automarku（ksummit 4821）
+V18.6.5.1	corpus_gap	3876	CL-RM-510403	mailing_list	primary	B	supp-V18-w2g4-b140	supplemented	V18.6.5.1：Mauro 称三条文档检查命令在 i5-10210U 笔记本上约耗时 8 秒，可拦下约 100 条 htmldocs 告（ksummit 3876）
+V18.6.5.1	corpus_gap	9942	CL-RM-510404	mailing_list	primary	B	supp-V18-w2g4-b140	supplemented	V18.6.5.1：Mauro 列出 next-20220627 的 32 条交叉引用告警、4 个重复 ABI 符号、60 条 kernel（ksummit 9942）
+V18.6.5.2	corpus_gap	9342	CL-RM-510405	mailing_list	primary	B	supp-V18-w2g4-b140	supplemented	V18.6.5.2：Mauro 回应提速试验，称线性查找改字典查找的收益取决于仓库已定义的符号数量，20% 提速值得欢迎但幅度随符号数浮动（ksummit 9342）
+V18.6.5.2	corpus_gap	3632	CL-RM-510406	mailing_list	primary	B	supp-V18-w2g4-b140	supplemented	V18.6.5.2：Linus 称文档构建的问题不在性能，而在噪声与工具；即使构建只需五秒他也不会去构建，因为对他没有用处（ksummit 3632）
+V18.6.5.2	corpus_gap	486	CL-RM-510407	mailing_list	primary	B	supp-V18-w2g4-b140	supplemented	V18.6.5.2：Mauro 称其笔记本上 get_abi.pl 列出 2815 个未文档化或描述不当的 sysfs ABI 符号，并称新（ksummit 486）
+V18.6.5.2	corpus_gap	139	CL-RM-510408	mailing_list	primary	B	supp-V18-w2g4-b140	supplemented	V18.6.5.2：Mark Brown 转引 Mauro 帖：三条文档检查命令在 i5-10210U 笔记本上约 8 秒，可避免约 100（ksummit 139）
+V18.6.5.2	corpus_gap	1986	CL-RM-510409	mailing_list	primary	B	supp-V18-w2g4-b140	supplemented	V18.6.5.2：Linus 称装错 sphinx 会让文档构建难以理解，Fedora 上名为 sphinx 的包实为搜索引擎，另有 CM（ksummit 1986）
+V18.6.5.3	corpus_gap	6279	CL-RM-510410	mailing_list	primary	B	supp-V18-w2g4-b140	supplemented	V18.6.5.3：Jonathan Corbet 公告 2022 年 Linux 基金会 TAB 选举于 9 月 12 日至 14 日在 （ksummit 6279）
+V18.6.5.3	corpus_gap	4700	CL-RM-510411	mailing_list	primary	B	supp-V18-w2g4-b140	supplemented	V18.6.5.3：Corbet 更新帖称自动选票通知上周已发出，未收到者可直接联系，并称有相当数量的通知被退回（ksummit 4700）
+V18.6.5.3	corpus_gap	2531	CL-RM-510412	mailing_list	primary	B	supp-V18-w2g4-b140	supplemented	V18.6.5.3：Corbet 提醒帖称 2022 年 TAB 选举将于 9 月 12 日至 14 日举行，提名截止 9 月 12 日、仅（ksummit 2531）
+V18.6.5.3	corpus_gap	4792	CL-RM-510413	mailing_list	primary	B	supp-V18-w2g4-b140	supplemented	V18.6.5.3：Corbet 最后提醒帖称 2022 年 TAB 选举次日（周一）上午开始，仍可提名与申请选票（ksummit 4792）
+V18.6.5.3	corpus_gap	2221	CL-RM-510414	mailing_list	primary	B	supp-V18-w2g4-b140	supplemented	V18.6.5.3：Corbet 公布 2022 年 TAB 选举结果：合格选民 960 人、投票 267 人，前五名 Kees Cook （ksummit 2221）
+V18.6.5.4	corpus_gap	4700	CL-RM-510415	mailing_list	primary	B	supp-V18-w2g4-b140	supplemented	V18.6.5.4：2022 年 8 月 31 日 Corbet 在 TAB 选举更新帖中称，部分雇用内核开发者的公司以垃圾邮件管理拦截 C（ksummit 4700）
+V18.6.5.4	corpus_gap	4637	CL-RM-510416	mailing_list	primary	B	supp-V18-w2g4-b140	supplemented	V18.6.5.4：2022 年 9 月 10 日 Theodore Ts'o 在 ksummit 列表发出维护者峰会的计划议程帖，称议程可（ksummit 4637）
+V18.6.5.4	corpus_gap	3499	CL-RM-510417	mailing_list	primary	B	supp-V18-w2g4-b140	supplemented	V18.6.5.4：2022 年 9 月 29 日 Konstantin Ryabitsev 回帖称，LF IT 正有人把 bugzilla（ksummit 3499）
+V18.6.5.4	corpus_gap	2639	CL-RM-510418	mailing_list	primary	B	supp-V18-w2g4-b140	supplemented	V18.6.5.4：同日 Konstantin Ryabitsev 回帖称，隐藏或删除 bugzilla.kernel.org 的垃圾每天花（ksummit 2639）
+V18.6.5.4	corpus_gap	10116	CL-RM-510419	mailing_list	primary	B	supp-V18-w2g4-b140	supplemented	V18.6.5.4：2022 年 10 月 3 日 Steven Rostedt 在帖链中称，其邮件文件夹存最近 10 周共 78,109 （ksummit 10116）
+V18.6.5.5	corpus_gap	10063	CL-RM-510453	mailing_list	primary	B	supp-V18-w2g4-b141	supplemented	V18.6.5.5：2022 年 6 月 23 日 Mauro Carvalho Chehab 回帖称，现有 Python 扩展每次均调用 （ksummit 10063）
+V18.6.5.5	corpus_gap	9342	CL-RM-510454	mailing_list	primary	B	supp-V18-w2g4-b141	supplemented	V18.6.5.5：2022 年 6 月 25 日 Mauro Carvalho Chehab 回帖称，把 700 million 次线性查（ksummit 9342）
+V18.6.5.5	corpus_gap	4538	CL-RM-510455	mailing_list	primary	B	supp-V18-w2g4-b141	supplemented	V18.6.5.5：2022 年 6 月 25 日 Jonathan Corbet 回帖限定，20% 提速来自部分列表查找的原型改动，符号查（ksummit 4538）
+V18.6.5.5	corpus_gap	6955	CL-RM-510456	mailing_list	primary	B	supp-V18-w2g4-b141	supplemented	V18.6.5.5：2022 年 6 月 27 日 Liam Howlett 回帖引 Mauro 实测：i5-10210U 笔记本上三项检查（ksummit 6955）
+V18.6.5.5	corpus_gap	9663	CL-RM-510457	mailing_list	primary	B	supp-V18-w2g4-b141	supplemented	V18.6.5.5：2022 年 7 月 2 日 Stephen Rothwell 更正 Debian Bullseye 的版本号：pyth（ksummit 9663）
+V18.6.5.6	corpus_gap	6279	CL-RM-510458	mailing_list	primary	B	supp-V18-w2g4-b141	supplemented	V18.6.5.6：Jonathan Corbet 公告 2022 年 Linux 基金会 TAB 选举于 9 月 12 日至 14 日在 （ksummit 6279）
+V18.6.5.6	corpus_gap	7076	CL-RM-510459	mailing_list	primary	B	supp-V18-w2g4-b141	supplemented	V18.6.5.6：Chris Mason 回帖致谢选举主持者与 Laura Abbott 的线上化工作，称线上流程运转良好，不再需要随身携（ksummit 7076）
+V18.6.5.6	corpus_gap	9980	CL-RM-510460	mailing_list	primary	B	supp-V18-w2g4-b141	supplemented	V18.6.5.6：Vlastimil Babka 回帖称会议期间错过 CIVS 关键邮件、未能激活投票，建议把投票移到 LPC 前一周（ksummit 9980）
+V18.6.5.6	corpus_gap	9287	CL-RM-510461	mailing_list	primary	B	supp-V18-w2g4-b141	supplemented	V18.6.5.6：Jonathan Corbet 回帖称现行章程把投票与内核峰会挂钩，线上化后解释为在 LPC 期间举行，并称改期需修改章（ksummit 9287）
+V18.6.5.6	corpus_gap	4916	CL-RM-510462	mailing_list	primary	B	supp-V18-w2g4-b141	supplemented	V18.6.5.6：Tim Bird 回帖赞同把投票与活动解耦，称现场投票曾使在场候选人占优，并建议提名截止相对投票提前（ksummit 4916）
+V18.6.6.1	corpus_gap	1198	CL-RM-510463	mailing_list	primary	B	supp-V18-w2g4-b141	supplemented	V18.6.6.1：Kent Overstreet 称借用检查器的设计根源是 Rice 定理，并主张只给 C 添加安全特性而不重写代码的路线（ksummit 1198）
+V18.6.6.1	corpus_gap	2069	CL-RM-510464	mailing_list	primary	B	supp-V18-w2g4-b141	supplemented	V18.6.6.1：Ventura Jack 追问 Rust 的运行时检查（如 panic 处）如何与 Rice 定理相容，并提到 rust（ksummit 2069）
+V18.6.6.1	corpus_gap	8486	CL-RM-510465	mailing_list	primary	B	supp-V18-w2g4-b141	supplemented	V18.6.6.1：Kent Overstreet 回应称 Rust 无法完成全部定理证明，编译器证明不了的部分需运行时检查，安全代码消除未（ksummit 8486）
+V18.6.6.1	corpus_gap	2033	CL-RM-510466	mailing_list	primary	B	supp-V18-w2g4-b141	supplemented	V18.6.6.1：Linus Torvalds 称别名模型问题中有些事不可判定，理论与实践皆然，并批评认为别名问题必有可行模型的想法（ksummit 2033）
+V18.6.6.1	corpus_gap	4192	CL-RM-510467	mailing_list	primary	B	supp-V18-w2g4-b141	supplemented	V18.6.6.1：Ventura Jack 称 unsafe Rust 的别名规则比 C 严格得多，不适应 C 别名规则者最好避开 uns（ksummit 4192）
+V18.6.6.2	corpus_gap	1459	CL-RM-510468	mailing_list	primary	B	supp-V18-w2g4-b141	supplemented	V18.6.6.2：Alexey Dobriyan 称 C 的类型系统薄弱迫使开发者使用更弱的预处理器语言，主张应使用能力更强的语言（ksummit 1459）
+V18.6.6.2	corpus_gap	5702	CL-RM-510469	mailing_list	primary	B	supp-V18-w2g4-b141	supplemented	V18.6.6.2：Bart Van Assche 引述 Kent Overstreet 的银弹与正确路径之说，并列出 DMA 配置、权限提（ksummit 5702）
+V18.6.6.2	corpus_gap	7657	CL-RM-510470	mailing_list	primary	B	supp-V18-w2g4-b141	supplemented	V18.6.6.2：Martin Uecker 称 C 也可以有泛型类型，给出 Option<T> 与带边界检查的向量两个例子，反驳 C 无（ksummit 7657）
+V18.6.6.2	corpus_gap	1512	CL-RM-510471	mailing_list	primary	B	supp-V18-w2g4-b141	supplemented	V18.6.6.2：Linus Torvalds 反驳以类型与语法抽象描述内存模型，称语义应以行为而非语法和类型定义（ksummit 1512）
+V18.6.6.2	corpus_gap	2289	CL-RM-510472	mailing_list	primary	B	supp-V18-w2g4-b141	supplemented	V18.6.6.2：Martin Uecker 称 C 与 Rust 在未定义行为问题上处境相同，差别只在 Rust 让开发者更难意外触发 （ksummit 2289）
+V18.6.6.3	corpus_gap	1138	CL-RM-510473	mailing_list	primary	B	supp-V18-w2g4-b141	supplemented	V18.6.6.3：Theodore Ts'o 发出 2025 年维护者峰会征文公告，称峰会 12 月 10 日在东京举行、仅限受邀、限 3（ksummit 1138）
+V18.6.6.3	corpus_gap	4737	CL-RM-510474	mailing_list	primary	B	supp-V18-w2g4-b141	supplemented	V18.6.6.3：Jiri Kosina 提议以 [MAINTAINERS SUMMIT] 征文讨论 AI 辅助代码的补丁标注，主张注明 （ksummit 4737）
+V18.6.6.3	corpus_gap	8292	CL-RM-510475	mailing_list	primary	B	supp-V18-w2g4-b141	supplemented	V18.6.6.3：Lorenzo Stoakes 提议在维护者峰会讨论 AI 与 LLM 在核开发流程中的规则及 opt-in 或 opt（ksummit 8292）
+V18.6.6.3	corpus_gap	1160	CL-RM-510476	mailing_list	primary	B	supp-V18-w2g4-b141	supplemented	V18.6.6.3：Jiri Kosina 称 -stable 合入邮件过多，提议讨论改为 opt-in 或 opt-out 以便个人与子系（ksummit 1160）
+V18.6.6.3	corpus_gap	9151	CL-RM-510477	mailing_list	primary	B	supp-V18-w2g4-b141	supplemented	V18.6.6.3：Jonathan Corbet 以 [TECH TOPIC] 投稿讨论内核文档的进展与未来方向（ksummit 9151）
+V18.6.6.4	corpus_gap	8158	CL-RM-510702	mailing_list	primary	B	supp-V18-w2g4-b142	supplemented	V18.6.6.4：Christoph Hellwig 回应 Rust 内核政策页面，称网页形态无效，政策须落在内核树内并获广泛同意（ksummit 8158）
+V18.6.6.4	corpus_gap	10044	CL-RM-510703	mailing_list	primary	B	supp-V18-w2g4-b142	supplemented	V18.6.6.4：Greg KH 称多数内核缺陷源于 C 的边角情形，Rust 可使这些缺陷消失，主张新代码与驱动采用 Rust（ksummit 10044）
+V18.6.6.4	corpus_gap	503	CL-RM-510704	mailing_list	primary	B	supp-V18-w2g4-b142	supplemented	V18.6.6.4：Miguel Ojeda 援引 2022 年维护者峰会的请求，称灵活性是维护者自行决定是否接纳 Rust 的对偶安排（ksummit 503）
+V18.6.6.4	corpus_gap	5043	CL-RM-510705	mailing_list	primary	B	supp-V18-w2g4-b142	supplemented	V18.6.6.4：James Bottomley 提议讨论功能纳入与移除的正规化，主张设试用期并建立超越 Linus 的正式程序（ksummit 5043）
+V18.6.6.4	corpus_gap	898	CL-RM-510706	mailing_list	primary	B	supp-V18-w2g4-b142	supplemented	V18.6.6.4：Steven Rostedt 引用征文公告，称 Kernel Summit 轨与其他 track 并行运行，并判定该投稿（ksummit 898）
+V18.6.6.5	corpus_gap	292	CL-RM-510707	mailing_list	primary	B	supp-V18-w2g4-b142	supplemented	V18.6.6.5：Kent Overstreet 称 unsafe 用于编译器所检查模型之外的工作，模型能对全部输入证明无 UB，但不存在（ksummit 292）
+V18.6.6.5	corpus_gap	6539	CL-RM-510708	mailing_list	primary	B	supp-V18-w2g4-b142	supplemented	V18.6.6.5：Kent Overstreet 反驳别名问题无解之说，称生命期注解即跨函数表达 provenance，Tree Borr（ksummit 6539）
+V18.6.6.5	corpus_gap	1843	CL-RM-510709	mailing_list	primary	B	supp-V18-w2g4-b142	supplemented	V18.6.6.5：Ralf Jung 称形式化证明只以源程序与生成汇编的可见行为一致为限，某些未定义行为无从约束（ksummit 1843）
+V18.6.6.5	corpus_gap	8609	CL-RM-510710	mailing_list	primary	B	supp-V18-w2g4-b142	supplemented	V18.6.6.5：Ralf Jung 称优化依赖遍及程序的普适性质，允许最小例外即推理瓦解，安全代码的别名要求不能在 unsafe 块中打（ksummit 8609）
+V18.6.6.5	corpus_gap	9823	CL-RM-510711	mailing_list	primary	B	supp-V18-w2g4-b142	supplemented	V18.6.6.5：Ralf Jung 称 Linux 内核并发模型 LKMM 未见与 C++ 模型同等严格的形式研究，形式化使用属开放问题（ksummit 9823）
+V18.6.6.6	corpus_gap	2867	CL-RM-510712	mailing_list	primary	B	supp-V18-w2g4-b142	supplemented	V18.6.6.6：Theodore Ts'o 发出 2023 年维护者峰会征文公告：峰会 11 月 16 日在里士满举行，紧随 LPC，邀（ksummit 2867）
+V18.6.6.6	corpus_gap	6135	CL-RM-510713	mailing_list	primary	B	supp-V18-w2g4-b142	supplemented	V18.6.6.6：Theodore Ts'o 发出 2024 年维护者峰会征文公告：峰会 9 月 17 日在维也纳举行，另设向 LPC 注（ksummit 6135）
+V18.6.6.6	corpus_gap	4575	CL-RM-510714	mailing_list	primary	B	supp-V18-w2g4-b142	supplemented	V18.6.6.6：Theodore Ts'o 回复 2024 年征文公告，把 Kernel Summit 提案截止延后一周至 6 月 23（ksummit 4575）
+V18.6.6.6	corpus_gap	1282	CL-RM-510715	mailing_list	primary	B	supp-V18-w2g4-b142	supplemented	V18.6.6.6：Theodore Ts'o 发出 2026 年维护者峰会征文公告：峰会 10 月 8 日在布拉格举行，受邀者由 Linu（ksummit 1282）
+V18.6.6.6	corpus_gap	7806	CL-RM-510716	mailing_list	primary	B	supp-V18-w2g4-b142	supplemented	V18.6.6.6：Jonathan Corbet 以 [MAINTAINERS SUMMIT] 前缀投稿，提出 LLM 相关议题：Assi（ksummit 7806）
+V18.6.7.1	corpus_gap	351118	CL-RM-510717	mailing_list	primary	B	supp-V18-w2g4-b142	supplemented	V18.6.7.1：Jonathan Corbet 发出 2020 年 LF TAB 选举提名征集，称选举随 2020 内核峰会与 LPC （ksummit-discuss 351118）
+V18.6.7.1	corpus_gap	351129	CL-RM-510718	mailing_list	primary	B	supp-V18-w2g4-b142	supplemented	V18.6.7.1：Laura Abbott 回复提名征集帖，提醒提名截止临近并请尽快提交，回复引用原公告全文（ksummit-discuss 351129）
+V18.6.7.1	corpus_gap	351136	CL-RM-510719	mailing_list	primary	B	supp-V18-w2g4-b142	supplemented	V18.6.7.1：Jonathan Corbet 发出 LAST CALL，称候选征集本周末后结束，并说明选票将于周一分发给 LPC 参会（ksummit-discuss 351136）
+V18.6.7.1	corpus_gap	351138	CL-RM-510720	mailing_list	primary	B	supp-V18-w2g4-b142	supplemented	V18.6.7.1：Jonathan Corbet 发出投票提醒，称选举将于次日周四晚间山区时间截止，结果将在投票结束后发到列表（ksummit-discuss 351138）
+V18.6.7.1	corpus_gap	351141	CL-RM-510721	mailing_list	primary	B	supp-V18-w2g4-b142	supplemented	V18.6.7.1：Jonathan Corbet 公布 2020 年 TAB 选举结果：955 名授权选民、235 人投票，前五名当选，任（ksummit-discuss 351141）
+V18.6.7.2	corpus_gap	351114	CL-RM-510722	mailing_list	primary	B	supp-V18-w2g4-b142	supplemented	V18.6.7.2：Arnd Bergmann 在 ksummit-discuss 提出建立 Documentation 文件追踪可归为过时（ksummit-discuss 351114）
+V18.6.7.2	corpus_gap	351115	CL-RM-510723	mailing_list	primary	B	supp-V18-w2g4-b142	supplemented	V18.6.7.2：Josh Triplett 称 feature-removal-schedule.txt 曾存在且已被删除，认为谨慎移除（ksummit-discuss 351115）
+V18.6.7.2	corpus_gap	351116	CL-RM-510724	mailing_list	primary	B	supp-V18-w2g4-b142	supplemented	V18.6.7.2：Tim Bird 认为 Arnd 所提更像说明某物为何仍在的文档，调查仍在使用者可为维护或移除决定提供依据，但邮件不如源（ksummit-discuss 351116）
+V18.6.7.2	corpus_gap	351117	CL-RM-510725	mailing_list	primary	B	supp-V18-w2g4-b142	supplemented	V18.6.7.2：Josh Triplett 澄清提案不是列想要移除的特性，而是记录可能被认为应移除、文档却说明为何未移除的特性，并比作 （ksummit-discuss 351117）
+V18.6.7.2	corpus_gap	351130	CL-RM-510726	mailing_list	primary	B	supp-V18-w2g4-b142	supplemented	V18.6.7.2：Michael Ellerman 认为提案有用，Documentation/ 是显然位置，硬件特性宜记制造与购买背景，粒（ksummit-discuss 351130）
+V18.6.7.3	corpus_gap	351114	CL-RM-510865	mailing_list	primary	B	supp-V18-w2g4-b143	supplemented	V18.6.7.3：Arnd Bergmann 提交 TECH TOPIC 帖，提议新增一份 Documentation 文档登记可归为 o（ksummit-discuss 351114）
+V18.6.7.3	corpus_gap	351115	CL-RM-510866	mailing_list	primary	B	supp-V18-w2g4-b143	supplemented	V18.6.7.3：Josh Triplett 回帖称 feature-removal-schedule.txt 曾承担同类用途且已被移除，（ksummit-discuss 351115）
+V18.6.7.3	corpus_gap	351116	CL-RM-510867	mailing_list	primary	B	supp-V18-w2g4-b143	supplemented	V18.6.7.3：Tim Bird 回帖称 Arnd 所提更像一份说明某特性为何仍在的文档，谁在用、为何用的信息可供日后维护与移除决策参考（ksummit-discuss 351116）
+V18.6.7.3	corpus_gap	351124	CL-RM-510868	mailing_list	primary	B	supp-V18-w2g4-b143	supplemented	V18.6.7.3：Olof Johansson 回帖指出设备最后一位用户寄给 Pavel 后永久受支持，与一整群人在旧设备上使用主线、由 （ksummit-discuss 351124）
+V18.6.7.3	corpus_gap	351130	CL-RM-510869	mailing_list	primary	B	supp-V18-w2g4-b143	supplemented	V18.6.7.3：Michael Ellerman 回帖支持提案，建议为具体硬件补充最后制造时间、制造者与当年购得方式等信息，并同意信息放（ksummit-discuss 351130）
+V18.6.7.4	corpus_gap	351146	CL-RM-510870	mailing_list	primary	B	supp-V18-w2g4-b143	supplemented	V18.6.7.4：Vlastimil Babka 在 ksummit-discuss 提出折叠修复会丢失署名与元数据，建议约定格式写入 m（ksummit-discuss 351146）
+V18.6.7.4	corpus_gap	351150	CL-RM-510871	mailing_list	primary	B	supp-V18-w2g4-b143	supplemented	V18.6.7.4：Dan Carpenter 提议为发现补丁缺陷的人设 Fixes-from: Name email 标签，并认为不应为风（ksummit-discuss 351150）
+V18.6.7.4	corpus_gap	351153	CL-RM-510872	mailing_list	primary	B	supp-V18-w2g4-b143	supplemented	V18.6.7.4：James Bottomley 把争论拆为是否执着干净提交历史与如何让邮件往来同等重要两问，认为增加标签承认补丁演化是错（ksummit-discuss 351153）
+V18.6.7.4	corpus_gap	351163	CL-RM-510873	mailing_list	primary	B	supp-V18-w2g4-b143	supplemented	V18.6.7.4：Theodore Y. Ts'o 反对固定僵硬的署名规则，主张由维护者裁量，认为执着计算署名不健康且规则会诱人钻空子（ksummit-discuss 351163）
+V18.6.7.4	corpus_gap	351164	CL-RM-510874	mailing_list	primary	B	supp-V18-w2g4-b143	supplemented	V18.6.7.4：Kees Cook 主张记录被折叠修复的贡献者，提出类似 Adjusted-by 的标签，并指出仅有 Link 标签可检（ksummit-discuss 351164）
+V18.6.7.5	corpus_gap	351114	CL-RM-510875	mailing_list	primary	B	supp-V18-w2g4-b143	supplemented	V18.6.7.5：Arnd Bergmann 提交代码退役规划技术议题，提议增设 Documentation 文件追踪过时特性并列七项属性（ksummit-discuss 351114）
+V18.6.7.5	corpus_gap	351115	CL-RM-510876	mailing_list	primary	B	supp-V18-w2g4-b143	supplemented	V18.6.7.5：Josh Triplett 指出 feature-removal-schedule.txt 是先例且其本身已被提交 9c（ksummit-discuss 351115）
+V18.6.7.5	corpus_gap	351116	CL-RM-510877	mailing_list	primary	B	supp-V18-w2g4-b143	supplemented	V18.6.7.5：Tim Bird 认为 Arnd 提议的更像说明功能为何仍在的文档，邮件比内核源码文件更难找，而 feature-rem（ksummit-discuss 351116）
+V18.6.7.5	corpus_gap	351124	CL-RM-510878	mailing_list	primary	B	supp-V18-w2g4-b143	supplemented	V18.6.7.5：Olof Johansson 区分最后一位用户寄来设备而永久受支持，与一群人仍在内核主线使用旧设备两种情形（ksummit-discuss 351124）
+V18.6.7.5	corpus_gap	351130	CL-RM-510879	mailing_list	primary	B	supp-V18-w2g4-b143	supplemented	V18.6.7.5：Michael Ellerman 答 Yes!，认为 Documentation/ 是显而易见的位置、也可放 wiki.（ksummit-discuss 351130）
+V18.6.7.6	corpus_gap	351110	CL-RM-510880	mailing_list	primary	B	supp-V18-w2g4-b143	supplemented	V18.6.7.6：Laura Abbott 以 TAB 名义在 ksummit-discuss 发布 2020 年 TAB 选举投票程序公（ksummit-discuss 351110）
+V18.6.7.6	corpus_gap	351112	CL-RM-510881	mailing_list	primary	B	supp-V18-w2g4-b143	supplemented	V18.6.7.6：Tim Bird 回帖全文引录 7 月 27 日的投票程序公告，并在引录后表态支持这一新程序（ksummit-discuss 351112）
+V18.6.7.6	corpus_gap	351113	CL-RM-510882	mailing_list	primary	B	supp-V18-w2g4-b143	supplemented	V18.6.7.6：Daniel Vetter 回帖引录 Tim Bird 的回帖，公告原文在引用前缀下叠成两层，并附上对贡献者与维护者痛点（ksummit-discuss 351113）
+V18.6.7.6	corpus_gap	351119	CL-RM-510883	mailing_list	primary	B	supp-V18-w2g4-b143	supplemented	V18.6.7.6：Pavel Machek 回帖只引录退役提案的开头段与七项属性中的一项（最后已知可用的内核版本），并附上自己为旧硬件收集（ksummit-discuss 351119）
+V18.6.7.6	corpus_gap	351121	CL-RM-510884	mailing_list	primary	B	supp-V18-w2g4-b143	supplemented	V18.6.7.6：Pavel Machek 再回一帖，引录 Geert Uytterhoeven 的回帖，公告原文叠到三层引用前缀，答称还（ksummit-discuss 351121）
+V18.6.8.1	corpus_gap	8568	CL-RM-510885	mailing_list	primary	B	supp-V18-w2g4-b143	supplemented	V18.6.8.1：Miguel Ojeda 发布 2025 年 LF TAB 选举征集公告，称 TAB 有十名成员、任期两年、每年改选一半（ksummit 8568）
+V18.6.8.1	corpus_gap	4267	CL-RM-510886	mailing_list	primary	B	supp-V18-w2g4-b143	supplemented	V18.6.8.1：Miguel Ojeda 发布选举更新帖，写明本次改选五个席位、提名截止为 12 月 13 日 17:00 JST，并通（ksummit 4267）
+V18.6.8.1	corpus_gap	3346	CL-RM-510887	mailing_list	primary	B	supp-V18-w2g4-b143	supplemented	V18.6.8.1：Miguel Ojeda 发出最后提醒，称五个空缺席位的候选名单当时为七人，提名当日截止、投票随后开始（ksummit 3346）
+V18.6.8.1	corpus_gap	4919	CL-RM-510888	mailing_list	primary	B	supp-V18-w2g4-b143	supplemented	V18.6.8.1：Miguel Ojeda 宣布投票开始，称最终共有九项提名并列出九名候选人，投票开放至 12 月 20 日（ksummit 4919）
+V18.6.8.1	corpus_gap	2957	CL-RM-510889	mailing_list	primary	B	supp-V18-w2g4-b143	supplemented	V18.6.8.1：Miguel Ojeda 公布结果：登记选民 1054 人、265 人投票，前五名 Greg Kroah-Hartman（ksummit 2957）
+V18.6.8.3	corpus_gap	5210	CL-RM-511206	mailing_list	primary	B	supp-V18-w2g4-b144	supplemented	V18.6.8.3：Jiri Kosina 提议把 tip.git 文档中 SOB 链与 Co-developed-by 的说明推广为全部内（ksummit 5210）
+V18.6.8.3	corpus_gap	8539	CL-RM-511207	mailing_list	primary	B	supp-V18-w2g4-b144	supplemented	V18.6.8.3：Dan Carpenter 提议在 --- 截断线之下写一行 Patch generated with AI 即可，并举（ksummit 8539）
+V18.6.8.3	corpus_gap	1456	CL-RM-511208	mailing_list	primary	B	supp-V18-w2g4-b144	supplemented	V18.6.8.3：Mark Brown 赞同要求使用者说明所用 AI 工具的建议，认为便于发现好工具并追踪某类错误规律（ksummit 1456）
+V18.6.8.3	corpus_gap	7700	CL-RM-511209	mailing_list	primary	B	supp-V18-w2g4-b144	supplemented	V18.6.8.3：Krzysztof Kozlowski 主张 AI 辅助与既有工具存在差异、值得标注，并支持强制标注 AI-assist（ksummit 7700）
+V18.6.8.3	corpus_gap	9480	CL-RM-511210	mailing_list	primary	B	supp-V18-w2g4-b144	supplemented	V18.6.8.3：Paul E. McKenney 表示不清楚 Generated-by 标签是否好主意，对两个方向的风险均无有据看法（ksummit 9480）
+V18.6.8.4	corpus_gap	5498	CL-RM-511211	mailing_list	primary	B	supp-V18-w2g4-b144	supplemented	V18.6.8.4：Vlastimil Babka 将 v2 文档补丁抄送 ksummit 与 workflows，称相关讨论此前在 ksu（ksummit 5498）
+V18.6.8.4	corpus_gap	300	CL-RM-511212	mailing_list	primary	B	supp-V18-w2g4-b144	supplemented	V18.6.8.4：Dave Hansen 提交生成内容指引 v3 补丁，以 show your work 概括文档主旨并要求贡献便于审查（ksummit 300）
+V18.6.8.4	corpus_gap	7543	CL-RM-511213	mailing_list	primary	B	supp-V18-w2g4-b144	supplemented	V18.6.8.4：Sasha Levin 在维护者峰会前汇总 AI 相关讨论的共识、分歧与待议问题（ksummit 7543）
+V18.6.8.4	corpus_gap	1081	CL-RM-511214	mailing_list	primary	B	supp-V18-w2g4-b144	supplemented	V18.6.8.4：Greg Kroah-Hartman 追问 v3 文档补丁为何未进 linux-next 及其应走的树（ksummit 1081）
+V18.6.8.4	corpus_gap	8088	CL-RM-511215	mailing_list	primary	B	supp-V18-w2g4-b144	supplemented	V18.6.8.4：Dave Hansen 确认补丁未被搁置，待能专注处理邮件后再发下一版（ksummit 8088）
+V18.6.8.5	corpus_gap	4882	CL-RM-511216	mailing_list	primary	B	supp-V18-w2g4-b144	supplemented	V18.6.8.5：Miguel Ojeda 答 Bart Van Assche：C 绑定按需自动生成，维护者若愿意只需维护基于绑定的 Ru（ksummit 4882）
+V18.6.8.5	corpus_gap	6936	CL-RM-511217	mailing_list	primary	B	supp-V18-w2g4-b144	supplemented	V18.6.8.5：Miguel Ojeda 称这类 GPIO 函数及掩码、移位、单位换算可自动生成，并可由脚本从硬件描述生成 C 代码或在（ksummit 6936）
+V18.6.8.5	corpus_gap	4867	CL-RM-511218	mailing_list	primary	B	supp-V18-w2g4-b144	supplemented	V18.6.8.5：Miguel Ojeda 说明 bindgen 不能转换 C 宏，故用辅助函数，且跨语言 LTO 尚未支持、LLVM 无（ksummit 4867）
+V18.6.8.5	corpus_gap	8564	CL-RM-511219	mailing_list	primary	B	supp-V18-w2g4-b144	supplemented	V18.6.8.5：Miguel Ojeda 称处理 unsafe 代码（如调用 C）的 Rust 抽象须如 C 代码般仔细审查与分析，并提（ksummit 8564）
+V18.6.8.5	corpus_gap	5519	CL-RM-511220	mailing_list	primary	B	supp-V18-w2g4-b144	supplemented	V18.6.8.5：Alexandre Belloni 推论：若子系统维护者不懂 Rust，该子系统就不应合入 Rust 代码（ksummit 5519）
+V18.6.8.6	corpus_gap	5076	CL-RM-511221	mailing_list	primary	B	supp-V18-w2g4-b144	supplemented	V18.6.8.6：Miguel Ojeda 发出 2025 年 LF TAB 选举投票提醒，称投票在 12 月 20 日 AoE 后结束，（ksummit 5076）
+V18.6.8.6	corpus_gap	3680	CL-RM-511222	mailing_list	primary	B	supp-V18-w2g4-b144	supplemented	V18.6.8.6：Mauro Carvalho Chehab 在项目延续性讨论中称，若上一年未举行内核峰会，TAB 可能不足正常十名成员，（ksummit 3680）
+V18.6.8.6	corpus_gap	4579	CL-RM-511223	mailing_list	primary	B	supp-V18-w2g4-b144	supplemented	V18.6.8.6：Miguel Ojeda 回复称，TAB 选举通常在 KS/LPC 期间或前后举行，但并非硬性要求，若 KS 未举行或改（ksummit 4579）
+V18.6.8.6	corpus_gap	1861	CL-RM-511224	mailing_list	primary	B	supp-V18-w2g4-b144	supplemented	V18.6.8.6：Miguel Ojeda 称据其对 TAB 讨论的理解，指南意在记录非平凡工具使用（含 LLM 使用）须披露的现行做法（ksummit 1861）
+V18.6.8.6	corpus_gap	1859	CL-RM-511225	mailing_list	primary	B	supp-V18-w2g4-b144	supplemented	V18.6.8.6：Steven Rostedt 追述讨论起点：他发现自己维护的代码中有一份 AI 生成补丁未经披露即被接受，遂要求完全透明（ksummit 1859）
+V18.6.9.1	corpus_gap	9362858	CL-RM-511226	mailing_list	primary	B	supp-V18-w2g4-b144	supplemented	V18.6.9.1：Tim Bird 重启 TAB 会议纪要公开流程，预期每次会议后约一个月发布以便成员更正与批准，并附 2018 年 12（tech-board-discuss 9362858）
+V18.6.9.1	corpus_gap	9363325	CL-RM-511227	mailing_list	primary	B	supp-V18-w2g4-b144	supplemented	V18.6.9.1：Tim Bird 发出 2019 年 1 月 3 日 TAB 会议纪要，称 12 月纪要获批、发布流程获批，并决定轮值记（tech-board-discuss 9363325）
+V18.6.9.1	corpus_gap	9362615	CL-RM-511228	mailing_list	primary	B	supp-V18-w2g4-b144	supplemented	V18.6.9.1：Tim Bird 于 2019 年 8 月 6 日发出 2019 年 3 月 7 日 TAB 会议纪要，记明对前两次会议（tech-board-discuss 9362615）
+V18.6.9.1	corpus_gap	9363029	CL-RM-511229	mailing_list	primary	B	supp-V18-w2g4-b144	supplemented	V18.6.9.1：Tim Bird 发出 2019 年 8 月 1 日 TAB 会议纪要，帖题误写 9 月 5 日会议，正文记明 6 月纪（tech-board-discuss 9363029）
+V18.6.9.1	corpus_gap	9363256	CL-RM-511230	mailing_list	primary	B	supp-V18-w2g4-b144	supplemented	V18.6.9.1：Sasha Levin 宣布 TAB 除在邮件列表发布月度会议纪要外，另在 git.kernel.org 的 tab 仓（tech-board-discuss 9363256）
+V18.6.9.2	corpus_gap	9362851	CL-RM-511418	mailing_list	primary	B	supp-V18-w2g4-b145	supplemented	V18.6.9.2：Dan Williams 重发 Inclusive Terminology 补丁第三版，帖头列五条 Acked-by、一（tech-board-discuss 9362851）
+V18.6.9.2	corpus_gap	9362654	CL-RM-511419	mailing_list	primary	B	supp-V18-w2g4-b145	supplemented	V18.6.9.2：Daniel Vetter 回复第三版帖，称此前回复发在旧版、在此重贴以免遗失，并附 Acked-by（tech-board-discuss 9362654）
+V18.6.9.2	corpus_gap	9362925	CL-RM-511420	mailing_list	primary	B	supp-V18-w2g4-b145	supplemented	V18.6.9.2：Takashi Iwai 就第三版提出 whitelisted、blacklisted 等被动用法的替换问题，同时给出 （tech-board-discuss 9362925）
+V18.6.9.2	corpus_gap	9362766	CL-RM-511421	mailing_list	primary	B	supp-V18-w2g4-b145	supplemented	V18.6.9.2：James Bottomley 称这些替换是对今后写法的建议而非全量改造的要求，因内核中相关词逾十万处，全改会造成大规模（tech-board-discuss 9362766）
+V18.6.9.2	corpus_gap	9363280	CL-RM-511422	mailing_list	primary	B	supp-V18-w2g4-b145	supplemented	V18.6.9.2：Pavel Machek 回复第三版帖，对 blacklist 的替换建议给出 NAK，称应先理解该词在内核中的用法再提（tech-board-discuss 9363280）
+V18.6.9.3	corpus_gap	9363204	CL-RM-511423	mailing_list	primary	B	supp-V18-w2g4-b145	supplemented	V18.6.9.3：Kees Cook 主张以 Linux 内部文档回答对术语替换的常见质疑，称其他项目已有同类辩论，不必在列表上重复，将文（tech-board-discuss 9363204）
+V18.6.9.3	corpus_gap	9362861	CL-RM-511424	mailing_list	primary	B	supp-V18-w2g4-b145	supplemented	V18.6.9.3：Stephen Hemminger 称网络代码中的 master/slave 多出自 IEEE 802 标准，现行标准已（tech-board-discuss 9362861）
+V18.6.9.3	corpus_gap	9363138	CL-RM-511425	mailing_list	primary	B	supp-V18-w2g4-b145	supplemented	V18.6.9.3：Pavel Begunkov 称与规范、代码保持一致可使工作更容易，是支持改动的有力理由，并称自己在意的是论据逻辑是否成（tech-board-discuss 9363138）
+V18.6.9.3	corpus_gap	9362697	CL-RM-511426	mailing_list	primary	B	supp-V18-w2g4-b145	supplemented	V18.6.9.3：Mauro Carvalho Chehab 称媒体子系统多数用语源自 I2C master/slave 与 DiSEqC（tech-board-discuss 9362697）
+V18.6.9.3	corpus_gap	9363093	CL-RM-511427	mailing_list	primary	B	supp-V18-w2g4-b145	supplemented	V18.6.9.3：Daniel Palmer 以日语技术文档的音译为例，担心替换使用已久、已被他语种吸收的术语反而排除无法解读英语同义词的（tech-board-discuss 9363093）
+V18.6.9.4	corpus_gap	351125	CL-RM-511428	mailing_list	primary	B	supp-V18-w2g4-b145	supplemented	V18.6.9.4：Laura Abbott 重发 2020 年 TAB 选举投票程序公告并附去年虚拟投票 FAQ，说明投票用康奈尔 CIV（ksummit-discuss 351125）
+V18.6.9.4	corpus_gap	351126	CL-RM-511429	mailing_list	primary	B	supp-V18-w2g4-b145	supplemented	V18.6.9.4：Johannes Berg 问选票凭证是否发放及何时发放，并称已申请选票但未收到回复（ksummit-discuss 351126）
+V18.6.9.4	corpus_gap	351127	CL-RM-511430	mailing_list	primary	B	supp-V18-w2g4-b145	supplemented	V18.6.9.4：Laura Abbott 答投票在 8 月 24 至 28 日那一周进行，选票发出时会另行邮件通知（ksummit-discuss 351127）
+V18.6.9.4	corpus_gap	351128	CL-RM-511431	mailing_list	primary	B	supp-V18-w2g4-b145	supplemented	V18.6.9.4：Johannes Berg 建议加发确认信，以免去重复提问并及早发现邮件未送达等技术故障（ksummit-discuss 351128）
+V18.6.9.4	corpus_gap	351136	CL-RM-511432	mailing_list	primary	B	supp-V18-w2g4-b145	supplemented	V18.6.9.4：Jonathan Corbet 末次催告称选票周一发出，发给 LPC 出席者及明确申请过的社区成员（ksummit-discuss 351136）
+V18.6.9.5	corpus_gap	9363014	CL-RM-511433	mailing_list	primary	B	supp-V18-w2g4-b145	supplemented	V18.6.9.5：2 月 7 日 TAB 纪要载电子投票议题因 Laura 缺席而延后，讨论转至邮件列表继续（tech-board-discuss 9363014）
+V18.6.9.5	corpus_gap	9362859	CL-RM-511434	mailing_list	primary	B	supp-V18-w2g4-b145	supplemented	V18.6.9.5：4 月 4 日 TAB 纪要载 Laura 研究投票系统未得新候选、Tim 研究改用简单计票法（tech-board-discuss 9362859）
+V18.6.9.5	corpus_gap	9362835	CL-RM-511435	mailing_list	primary	B	supp-V18-w2g4-b145	supplemented	V18.6.9.5：6 月 6 日 TAB 纪要载选举流程变更仍在讨论，Laura Abbott 准备公告，部分变更未必当年实施（tech-board-discuss 9362835）
+V18.6.9.5	corpus_gap	9363405	CL-RM-511436	mailing_list	primary	B	supp-V18-w2g4-b145	supplemented	V18.6.9.5：8 月 1 日 TAB 纪要载新在线投票系统、Plumbers 期间投票在线进行并提前截止（tech-board-discuss 9363405）
+V18.6.9.5	corpus_gap	9363433	CL-RM-511437	mailing_list	primary	B	supp-V18-w2g4-b145	supplemented	V18.6.9.5：2020 年 TAB 提名公告写明任何人皆可参选，并指向 TAB 纪要仓库（tech-board-discuss 9363433）
+V18.6.9.6	corpus_gap	9363014	CL-RM-511438	mailing_list	primary	B	supp-V18-w2g4-b145	supplemented	V18.6.9.6：Tim Bird 发布 2019 年 2 月 7 日 TAB 电话会议纪要，称 1 月纪要的批准将通过邮件列表进行（tech-board-discuss 9363014）
+V18.6.9.6	corpus_gap	9362859	CL-RM-511439	mailing_list	primary	B	supp-V18-w2g4-b145	supplemented	V18.6.9.6：Tim Bird 发布 2019 年 4 月 4 日 TAB 电话会议纪要，称 3 月纪要有一处需更正，随后在列表表决批（tech-board-discuss 9362859）
+V18.6.9.6	corpus_gap	9362835	CL-RM-511440	mailing_list	primary	B	supp-V18-w2g4-b145	supplemented	V18.6.9.6：Tim Bird 发布 2019 年 6 月 6 日 TAB 电话会议纪要，称 5 月纪要已获批准（tech-board-discuss 9362835）
+V18.6.9.6	corpus_gap	9363405	CL-RM-511441	mailing_list	primary	B	supp-V18-w2g4-b145	supplemented	V18.6.9.6：Tim Bird 更正 2019 年 9 月 5 日纪要帖标题，说明纪事实为 8 月 1 日电话会议纪要，并保留列表归档（tech-board-discuss 9363405）
+V18.6.9.6	corpus_gap	9363387	CL-RM-511442	mailing_list	primary	B	supp-V18-w2g4-b145	supplemented	V18.6.9.6：Frank Rowand 在 2020 年 TAB 选举自荐帖中承诺定期发布纪要与更新 TAB wiki（tech-board-discuss 9363387）
+V18.6.10.1	corpus_gap	9363293	CL-RM-511842	mailing_list	primary	B	supp-V18-w2g4-b146	supplemented	V18.6.10.1：结果帖按名次列出前五名当选者，组成 2025 年 LF TAB 选举后的理事会名单（tech-board-discuss 9363293）
+V18.6.10.1	corpus_gap	9363278	CL-RM-511843	mailing_list	primary	B	supp-V18-w2g4-b146	supplemented	V18.6.10.1：Steven Rostedt 自荐争取连任 Linux Foundation TAB 成员，声明以争取再任一个任期开篇（tech-board-discuss 9363278）
+V18.6.10.1	corpus_gap	9363145	CL-RM-511844	mailing_list	primary	B	supp-V18-w2g4-b146	supplemented	V18.6.10.1：Greg Kroah-Hartman 自荐竞选连任 TAB，称若连任将继续处理社区与公司间的议题（tech-board-discuss 9363145）
+V18.6.10.1	corpus_gap	9363368	CL-RM-511845	mailing_list	primary	B	supp-V18-w2g4-b146	supplemented	V18.6.10.1：Julia Lawall 自荐竞选 TAB，自述开发维护 Coccinelle 并参与内核贡献（tech-board-discuss 9363368）
+V18.6.10.1	corpus_gap	9363252	CL-RM-511846	mailing_list	primary	B	supp-V18-w2g4-b146	supplemented	V18.6.10.1：David Hildenbrand 自述首次自荐竞选 TAB，内核经历始于虚拟化与内存管理（tech-board-discuss 9363252）
+V18.6.10.2	corpus_gap	9362931	CL-RM-511847	mailing_list	primary	B	supp-V18-w2g4-b146	supplemented	V18.6.10.2：Miguel Ojeda 在 2025 年 LF TAB 选举候选人征集公告中写明 TAB 会议公开纪要存放于 git.（tech-board-discuss 9362931）
+V18.6.10.2	corpus_gap	9363135	CL-RM-511848	mailing_list	primary	B	supp-V18-w2g4-b146	supplemented	V18.6.10.2：Miguel Ojeda 发出 2025 年 LF TAB 选举更新帖，重发公告全文并改订 TAB 问答场次时间，纪要公（tech-board-discuss 9363135）
+V18.6.10.2	corpus_gap	9363069	CL-RM-511849	mailing_list	primary	B	supp-V18-w2g4-b146	supplemented	V18.6.10.2：Jiri Kosina 在连续性文档跟帖中称公开写明预案是为澄清 Linux Foundation 深处藏有不公开遗言的（tech-board-discuss 9363069）
+V18.6.10.2	corpus_gap	9363407	CL-RM-511850	mailing_list	primary	B	supp-V18-w2g4-b146	supplemented	V18.6.10.2：Christian Brauner 在列表发帖谈 LLM 改写代码库，并追问 Linux 基金会与 TAB 是否在跟进该（tech-board-discuss 9363407）
+V18.6.10.2	corpus_gap	9362614	CL-RM-511851	mailing_list	primary	B	supp-V18-w2g4-b146	supplemented	V18.6.10.2：Steven Rostedt 答称将把该议题列入下次 TAB 会议议程，同时说明能做的有限（tech-board-discuss 9362614）
+V18.6.10.3	corpus_gap	9362894	CL-RM-511852	mailing_list	primary	B	supp-V18-w2g4-b146	supplemented	V18.6.10.3：Dan Williams 发出补丁帖，拟将内核项目连续性程序写入 Documentation/process/concl（tech-board-discuss 9362894）
+V18.6.10.3	corpus_gap	3680	CL-RM-511853	mailing_list	primary	B	supp-V18-w2g4-b146	supplemented	V18.6.10.3：Mauro Carvalho Chehab 批评预案过于乐观，指最坏情形下主持者与 TAB 可能都不存在，主张替补者任期（ksummit 3680）
+V18.6.10.3	corpus_gap	9363051	CL-RM-511854	mailing_list	primary	B	supp-V18-w2g4-b146	supplemented	V18.6.10.3：Greg Kroah-Hartman 回应 Mauro 的批评，称文本不穷举所有场景，而是写明出问题时将采取哪些步骤形成（tech-board-discuss 9363051）
+V18.6.10.3	corpus_gap	4579	CL-RM-511855	mailing_list	primary	B	supp-V18-w2g4-b146	supplemented	V18.6.10.3：Miguel Ojeda 注记 TAB 选举通常在峰会与 Linux Plumbers Conference 前后举行但（ksummit 4579）
+V18.6.10.3	corpus_gap	9363357	CL-RM-511856	mailing_list	primary	B	supp-V18-w2g4-b146	supplemented	V18.6.10.3：Linus Torvalds 决定将补丁原样直接提交，不经文档树常规流程，并称此后修改再走文档树（tech-board-discuss 9363357）
+V18.6.10.4	corpus_gap	9363135	CL-RM-512107	mailing_list	primary	B	supp-V18-w2g4-b147	supplemented	V18.6.10.4：Miguel Ojeda 以 LF TAB 选举团队名义发出 2025 年选举更新帖，公告写明 TAB 十席、两年任期、（tech-board-discuss 9363135）
+V18.6.10.4	corpus_gap	9879	CL-RM-512108	mailing_list	primary	B	supp-V18-w2g4-b147	supplemented	V18.6.10.4：James Bottomley 按最坏情形重读连续性文档，称若无独立维护者峰会，TAB 主席应出任 $ORGANIZER（ksummit 9879）
+V18.6.10.4	corpus_gap	10084	CL-RM-512109	mailing_list	primary	B	supp-V18-w2g4-b147	supplemented	V18.6.10.4：James Bottomley 在 DCO 与 AI 生成代码的争论中自述曾任 TAB 主席约十年、向业界推销 DCO，（ksummit 10084）
+V18.6.10.4	corpus_gap	4396	CL-RM-512110	mailing_list	primary	B	supp-V18-w2g4-b147	supplemented	V18.6.10.4：James Bottomley 指维护者峰会无人投票却因 conclave.rst 被视为代表性文件，峰会结论被当作可直（ksummit 4396）
+V18.6.10.4	corpus_gap	8291	CL-RM-512111	mailing_list	primary	B	supp-V18-w2g4-b147	supplemented	V18.6.10.4：Theodore Tso 说明维护者峰会出席人选的现行程序：向 Linus 要名单、征集议题、程序委员会五分制评分划线、（ksummit 8291）
+V18.6.10.5	corpus_gap	9362931	CL-RM-512112	mailing_list	primary	B	supp-V18-w2g4-b147	supplemented	V18.6.10.5：Miguel Ojeda 在 tech-board-discuss 发出 2025 年 TAB 选举征集公告，交代 12（tech-board-discuss 9362931）
+V18.6.10.5	corpus_gap	9363135	CL-RM-512113	mailing_list	primary	B	supp-V18-w2g4-b147	supplemented	V18.6.10.5：Miguel Ojeda 更新选举安排：自动选票已发出、提名期截至 12 月 13 日、TAB 公开问答改期至 12 月（tech-board-discuss 9363135）
+V18.6.10.5	corpus_gap	9362836	CL-RM-512114	mailing_list	primary	B	supp-V18-w2g4-b147	supplemented	V18.6.10.5：Miguel Ojeda 发出最后提醒：选举 12 月 13 日至 20 日举行、提名当日晚些时候截止，并列出五席候选人（tech-board-discuss 9362836）
+V18.6.10.5	corpus_gap	9362849	CL-RM-512115	mailing_list	primary	B	supp-V18-w2g4-b147	supplemented	V18.6.10.5：Miguel Ojeda 宣布投票开始：本届共九项提名，合资格选民与申请者应已收到 CIVS 投票指引，并列出三项故障排（tech-board-discuss 9362849）
+V18.6.10.5	corpus_gap	9363200	CL-RM-512116	mailing_list	primary	B	supp-V18-w2g4-b147	supplemented	V18.6.10.5：Miguel Ojeda 发出投票提醒：投票于 12 月 20 日 AoE 结束后截止，结果随后公布，并称此后不再就选举（tech-board-discuss 9363200）
+V18.6.10.6	corpus_gap	9363003	CL-RM-512117	mailing_list	primary	B	supp-V18-w2g4-b147	supplemented	V18.6.10.6：Mauro 回帖引 diffstat，列预案文本路径 Documentation/process/conclave.rs（tech-board-discuss 9363003）
+V18.6.10.6	corpus_gap	574	CL-RM-512118	mailing_list	primary	B	supp-V18-w2g4-b147	supplemented	V18.6.10.6：Greg KH 回帖称预案不穷举各情形，只说明现行计划出问题时按步骤形成未来计划（ksummit 574）
+V18.6.10.6	corpus_gap	9363069	CL-RM-512119	mailing_list	primary	B	supp-V18-w2g4-b147	supplemented	V18.6.10.6：Jiri Kosina 回帖称写明存在计划比细节重要，并称文本澄清了秘密遗嘱传闻（tech-board-discuss 9363069）
+V18.6.10.6	corpus_gap	9362758	CL-RM-512120	mailing_list	primary	B	supp-V18-w2g4-b147	supplemented	V18.6.10.6：Miguel Ojeda 回帖补注 TAB 选举通常在 KS/LPC 前后举行但非硬性要求，曾讨论改期（tech-board-discuss 9362758）
+V18.6.10.6	corpus_gap	9412	CL-RM-512121	mailing_list	primary	B	supp-V18-w2g4-b147	supplemented	V18.6.10.6：Shuah Khan 回帖引同一 diffstat 并给 Reviewed-by 署名，文本位置与复核记录并置（ksummit 9412）
+V18.6.11.1	corpus_gap	350880	CL-RM-512122	mailing_list	primary	B	supp-V18-w2g4-b147	supplemented	V18.6.11.1：Laura Abbott 代表 TAB 宣布章程修订：第 2b 条选民由邀请者改为全体与会者，并新增缺席投票条款，附 d（ksummit-discuss 350880）
+V18.6.11.1	corpus_gap	350903	CL-RM-512123	mailing_list	primary	B	supp-V18-w2g4-b147	supplemented	V18.6.11.1：James Bottomley 追述章程沿革：2006 年章程为防提名被操纵，选民限定内核开发者；OSDL 转 LF 后（ksummit-discuss 350903）
+V18.6.11.1	corpus_gap	350885	CL-RM-512124	mailing_list	primary	B	supp-V18-w2g4-b147	supplemented	V18.6.11.1：Ted Ts'o 称与内核峰会合办的活动由 TAB 临时决定、章程并无规定，多年与章程不一致；2019 年先试验电子投票（ksummit-discuss 350885）
+V18.6.11.1	corpus_gap	350907	CL-RM-512125	mailing_list	primary	B	supp-V18-w2g4-b147	supplemented	V18.6.11.1：Steven Rostedt 记 2019 年首行电子投票、不必到场出席选举会但须出席大会，并取消候选人演讲只留书面声明（ksummit-discuss 350907）
+V18.6.11.1	corpus_gap	350882	CL-RM-512126	mailing_list	primary	B	supp-V18-w2g4-b147	supplemented	V18.6.11.1：Laura Abbott 解释新增条款措辞：TAB 可不开放缺席投票，标准谈不成即沿用现行程序；称此议已讨论数月，非因会（ksummit-discuss 350882）
+V18.6.11.2	corpus_gap	9363150	CL-RM-512127	mailing_list	primary	B	supp-V18-w2g4-b147	supplemented	V18.6.11.2：Dan Williams 回帖称 coding-style 的改动才是实践中最要紧的部分，该改动可让已部署相关政策的组织（tech-board-discuss 9363150）
+V18.6.11.2	corpus_gap	2728	CL-RM-512128	mailing_list	primary	B	supp-V18-w2g4-b147	supplemented	V18.6.11.2：Olof Johansson 回帖明确支持提案，同意总体路径与动机，并愿提供 Signed-off-by 或其他标签（ksummit 2728）
+V18.6.11.2	corpus_gap	7646	CL-RM-512129	mailing_list	primary	B	supp-V18-w2g4-b147	supplemented	V18.6.11.2：James Bottomley 主张删去整份 inclusive-terminology.rst，称该文件会招致对历史细（ksummit 7646）
+V18.6.11.2	corpus_gap	9362717	CL-RM-512130	mailing_list	primary	B	supp-V18-w2g4-b147	supplemented	V18.6.11.2：Linus Torvalds 同意 James Bottomley 的删稿主张，称该文件除引发激烈讨论与非建设性骂战外没（tech-board-discuss 9362717）
+V18.6.11.2	corpus_gap	9363093	CL-RM-512131	mailing_list	primary	B	supp-V18-w2g4-b147	supplemented	V18.6.11.2：Daniel Palmer 从非母语者角度提出顾虑：master/slave 等词已被直接音译进他国语言，改换术语可能让（tech-board-discuss 9363093）
+V18.6.11.3	corpus_gap	350404	CL-RM-512132	mailing_list	primary	B	supp-V18-w2g4-b147	supplemented	V18.6.11.3：Laura Abbott 代表 TAB 宣布更改 2019 年 TAB 选举投票程序，由纸质选票改走电子投票系统，选型为（ksummit-discuss 350404）
+V18.6.11.3	corpus_gap	350435	CL-RM-512133	mailing_list	primary	B	supp-V18-w2g4-b147	supplemented	V18.6.11.3：Matthew Wilcox 回帖认可更改，自述是现行举手表决制度的设计者，称现行制度为会场举手表决优化且允许重复投票，（ksummit-discuss 350435）
+V18.6.11.3	corpus_gap	350625	CL-RM-512134	mailing_list	primary	B	supp-V18-w2g4-b147	supplemented	V18.6.11.3：Laura Abbott 公布 2019 年 8 月试投票结果，两个胜出选项为 Applied, Thanks! 与 T（ksummit-discuss 350625）
+V18.6.11.3	corpus_gap	350713	CL-RM-512135	mailing_list	primary	B	supp-V18-w2g4-b147	supplemented	V18.6.11.3：Laura Abbott 发布 2019 年 TAB 选举投票程序公告与问答，写明 CIVS 托管版本、选举监督者职责、（ksummit-discuss 350713）
+V18.6.11.3	corpus_gap	9363162	CL-RM-512136	mailing_list	primary	B	supp-V18-w2g4-b147	supplemented	V18.6.11.3：Laura Abbott 在 tech-board-discuss 通知 2021 年 TAB 选举沿用 CIVS，并称（tech-board-discuss 9363162）
