@@ -1073,3 +1073,63 @@ V60.8.5.1	corpus_gap	10955	CL-RM-512314	official_doc	primary	D2	w2g8-b252	supple
 V60.8.5.1	corpus_gap	10955	CL-RM-512315	official_doc	primary	D2	w2g8-b252	supplemented	FreeBSD su(1) 手册页 DESCRIPTION 首段（复用 ref10955）。
 V60.8.5.1	corpus_gap	10955	CL-RM-512316	official_doc	primary	D2	w2g8-b252	supplemented	FreeBSD su(1) 手册页 DESCRIPTION 环境段（复用 ref10955）。
 V60.8.5.1	corpus_gap	10955	CL-RM-512317	official_doc	primary	D2	w2g8-b252	supplemented	FreeBSD su(1) 手册页 OPTIONS 节 -l 项全段（复用 ref10955）。
+V60.8.5.2	corpus_gap	13658	CL-RM-512350	official_doc	primary	D2	w2g8-b253	supplemented	FreeBSD 15.2 su(1) 手册页 DESCRIPTION 节第 2 段首句（ascii 本，制表符与换行照录）。
+V60.8.5.2	corpus_gap	13658	CL-RM-512351	official_doc	primary	D2	w2g8-b253	supplemented	FreeBSD 15.2 su(1) 手册页 OPTIONS 节 -l 项首段。
+V60.8.5.2	corpus_gap	13658	CL-RM-512352	official_doc	primary	D2	w2g8-b253	supplemented	FreeBSD 15.2 su(1) 手册页 OPTIONS 节末段。
+V60.8.5.2	corpus_gap	13659	CL-RM-512353	official_doc	primary	D2	w2g8-b253	supplemented	OpenBSD su(1) 手册页 DESCRIPTION 节默认环境段末两句（HTML 去标签抽取文本，行结构照录）。
+V60.8.5.3	corpus_gap	13659	CL-RM-512354	official_doc	primary	D2	w2g8-b253	supplemented	OpenBSD su(1) 手册页 DESCRIPTION 节首段。
+V60.8.5.3	corpus_gap	10955	CL-RM-512355	official_doc	primary	D2	w2g8-b253	supplemented	复用 ref10955（20261118_ref_b001_su1_man.md 引文池第 3 条，FreeBSD 13.2 su(1) 手册页正文照录）。
+V60.8.5.3	corpus_gap	13658	CL-RM-512356	official_doc	primary	D2	w2g8-b253	supplemented	FreeBSD 15.2 su(1) 手册页 DESCRIPTION 节第 2 段。
+V60.8.5.3	corpus_gap	13662	CL-RM-512357	official_doc	primary	D2	w2g8-b253	supplemented	NetBSD su(1) 手册页 DESCRIPTION 节首段（HTML 去标签抽取文本，行结构照录）。
+V60.8.5.4	corpus_gap	13662	CL-RM-512358	official_doc	primary	D2	w2g8-b253	supplemented	NetBSD su(1) 手册页 OPTIONS 节 -l 项末段。
+V60.8.5.4	corpus_gap	13042	CL-RM-512359	official_doc	primary	D2	w2g8-b253	supplemented	复用 ref13042（FreeBSD Handbook Chapter 16.3.4 节正文；fulltext 行结构照录）。
+V60.8.5.4	corpus_gap	13660	CL-RM-512360	official_doc	primary	D2	w2g8-b253	supplemented	sudo(8) 手册页 DESCRIPTION 节末段。
+V60.8.5.4	corpus_gap	13661	CL-RM-512361	official_doc	primary	D2	w2g8-b253	supplemented	sudoers(5) 手册页 Logging 节首段。
+V60.8.5.5	corpus_gap	13042	CL-RM-512362	official_doc	primary	D2	w2g8-b253	supplemented	复用 ref13042（FreeBSD Handbook Chapter 16.3.4 节正文；fulltext 行结构照录）。
+V60.8.5.5	corpus_gap	13042	CL-RM-512363	official_doc	primary	D2	w2g8-b253	supplemented	复用 ref13042（FreeBSD Handbook Chapter 16.3.4 节正文；fulltext 行结构照录）。
+V60.8.5.5	corpus_gap	13658	CL-RM-512364	official_doc	primary	D2	w2g8-b253	supplemented	FreeBSD 15.2 su(1) 手册页 EXAMPLES 节首例。
+V60.8.5.5	corpus_gap	13661	CL-RM-512365	official_doc	primary	D2	w2g8-b253	supplemented	sudoers(5) 手册页 SUDOERS FILE FORMAT 节第 2 段。
+V60.8.6.1	corpus_gap	13661	CL-RM-512366	official_doc	primary	D2	w2g8-b253	supplemented	sudoers(5) 手册页 DESCRIPTION 节首段（FreeBSD ports 手册页，路径为 /usr/local/etc/sudoers）。
+V60.8.6.1	corpus_gap	13661	CL-RM-512367	official_doc	primary	D2	w2g8-b253	supplemented	sudoers(5) 手册页 SUDOERS FILE FORMAT 节首段。
+V60.8.6.1	corpus_gap	13661	CL-RM-512368	official_doc	primary	D2	w2g8-b253	supplemented	sudoers(5) 手册页 SUDOERS FILE FORMAT 节第 3 段。
+V60.8.6.1	corpus_gap	13660	CL-RM-512369	official_doc	primary	D2	w2g8-b253	supplemented	sudo(8) 手册页 DESCRIPTION 节第 6 段。
+V60.8.7.2	corpus_gap	13664	CL-RM-512370	official_doc	primary	D2	w2g8-b255	supplemented	FreeBSD passwd(1) 手册页 DESCRIPTION 第二段（ascii 本，保留换行与双空格）。
+V60.8.7.2	corpus_gap	13664	CL-RM-512371	official_doc	primary	D2	w2g8-b255	supplemented	FreeBSD passwd(1) 手册页 DESCRIPTION 第一段（ascii 本）。
+V60.8.7.2	corpus_gap	13663	CL-RM-512372	official_doc	primary	D2	w2g8-b255	supplemented	FreeBSD login(1) 手册页 DESCRIPTION 第二段（ascii 本）。
+V60.8.7.2	corpus_gap	13666	CL-RM-512373	official_doc	primary	D2	w2g8-b255	supplemented	FreeBSD login.conf(5) 手册页 AUTHENTICATION 节 login-backoff 与 login-retries 两行（ascii 本，保留制表符）。
+V60.8.7.3	corpus_gap	13663	CL-RM-512374	official_doc	primary	D2	w2g8-b255	supplemented	FreeBSD login(1) 手册页 DESCRIPTION 中段（ascii 本）。
+V60.8.7.3	corpus_gap	13666	CL-RM-512375	official_doc	primary	D2	w2g8-b255	supplemented	FreeBSD login.conf(5) 手册页 AUTHENTICATION 节 times.allow/times.deny 说明段（ascii 本）。
+V60.8.7.3	corpus_gap	13666	CL-RM-512376	official_doc	primary	D2	w2g8-b255	supplemented	FreeBSD login.conf(5) 手册页 AUTHENTICATION 节 host.allow/host.deny 说明段（ascii 本）。
+V60.8.7.3	corpus_gap	13665	CL-RM-512377	official_doc	primary	D2	w2g8-b255	supplemented	FreeBSD login.access(5) 手册页 DESCRIPTION 第三字段段（ascii 本，含制表符）。
+V60.8.7.4	corpus_gap	13667	CL-RM-512378	official_doc	primary	D2	w2g8-b255	supplemented	FreeBSD passwd(5) 手册页 DESCRIPTION 中段（ascii 本）。
+V60.8.7.4	corpus_gap	13667	CL-RM-512379	official_doc	primary	D2	w2g8-b255	supplemented	FreeBSD passwd(5) 手册页 DESCRIPTION 中段（ascii 本）。
+V60.8.7.4	corpus_gap	13668	CL-RM-512380	official_doc	primary	D2	w2g8-b255	supplemented	FreeBSD pwd_mkdb(8) 手册页 DESCRIPTION 第一段（ascii 本）。
+V60.8.7.4	corpus_gap	13668	CL-RM-512381	official_doc	primary	D2	w2g8-b255	supplemented	FreeBSD pwd_mkdb(8) 手册页 BUGS 节第二段（ascii 本）。
+V60.8.7.5	corpus_gap	13669	CL-RM-512382	official_doc	primary	D2	w2g8-b255	supplemented	FreeBSD chpass(1) 手册页 DESCRIPTION 第二段（ascii 本）。
+V60.8.7.5	corpus_gap	13669	CL-RM-512383	official_doc	primary	D2	w2g8-b255	supplemented	FreeBSD chpass(1) 手册页 DESCRIPTION 末段（ascii 本）。
+V60.8.7.5	corpus_gap	13670	CL-RM-512384	official_doc	primary	D2	w2g8-b255	supplemented	FreeBSD pw(8) 手册页 DESCRIPTION 第一段（ascii 本）。
+V60.8.7.5	corpus_gap	13671	CL-RM-512385	official_doc	primary	D2	w2g8-b255	supplemented	FreeBSD adduser(8) 手册页 DESCRIPTION 第一段（ascii 本）。
+V60.8.8.1	corpus_gap	13663	CL-RM-512386	official_doc	primary	D2	w2g8-b255	supplemented	FreeBSD login(1) 手册页 HISTORY 节（ascii 本）。
+V60.8.8.1	corpus_gap	13672	CL-RM-512387	official_doc	primary	D2	w2g8-b255	supplemented	FreeBSD usr.sbin/pw/README 首版（提交 d6f907dc，1996-12-09；纯文本逐字）。
+V60.8.8.1	corpus_gap	13668	CL-RM-512388	official_doc	primary	D2	w2g8-b255	supplemented	FreeBSD pwd_mkdb(8) 手册页 COMPATIBILITY 节（ascii 本）。
+V60.8.8.1	corpus_gap	13667	CL-RM-512389	official_doc	primary	D2	w2g8-b255	supplemented	FreeBSD passwd(5) 手册页 HISTORY 节（ascii 本，含空行与制表符）。
+V60.9.8.2	corpus_gap	10982	CL-RM-512390	official_doc	primary	D2	w2g8-b259	supplemented	OpenSSH 项目史（openssh.com/history.html）第 6 段（“Therefore, we decided to immediately fork…”句）。
+V60.9.8.2	corpus_gap	13673	CL-RM-512391	official_doc	primary	D2	w2g8-b259	supplemented	OpenSSH 安全页面首段首句（“OpenSSH is developed with the same rigorous security process…”）。
+V60.9.8.2	corpus_gap	13673	CL-RM-512392	official_doc	primary	D2	w2g8-b259	supplemented	OpenSSH 安全页面 2025-02-18 条目全文（自日期起至“who discovered the bug.”止）。
+V60.9.8.2	corpus_gap	13103	CL-RM-512393	official_doc	primary	D2	w2g8-b259	supplemented	OpenSSH 发布注页（openssh.com/releasenotes.html）10.7 节第 3 段。
+V60.9.8.3	corpus_gap	13674	CL-RM-512394	official_doc	primary	D2	w2g8-b259	supplemented	OpenSSH 特性页“Completely open source project with free licensing”段第 3 句起（“OpenSSH is not covered…”）。
+V60.9.8.3	corpus_gap	13675	CL-RM-512395	official_doc	primary	D2	w2g8-b259	supplemented	openssh-portable 的 LICENCE 文件第 2—5 行（原文换行与双空格照录）。
+V60.9.8.3	corpus_gap	10982	CL-RM-512396	official_doc	primary	D2	w2g8-b259	supplemented	OpenSSH 项目史“The following team members participated”段 Niels Provos 句。
+V60.9.8.3	corpus_gap	10672	CL-RM-512397	official_doc	primary	D2	w2g8-b259	supplemented	OpenBSD Copyright Policy 页“Goal”节首段首句。
+V60.9.8.4	corpus_gap	13676	CL-RM-512398	official_doc	primary	D2	w2g8-b259	supplemented	openssh-portable 的 CREDITS 文件第 1—4 行（原文换行照录）。
+V60.9.8.4	corpus_gap	13677	CL-RM-512399	official_doc	primary	D2	w2g8-b259	supplemented	OpenSSH Problem Reports 页“Sending in bug reports”节（“New features are accepted…”句）。
+V60.9.8.4	corpus_gap	12311	CL-RM-512400	official_doc	primary	D2	w2g8-b259	supplemented	OpenSSH Portable Release 页“Building”节末两句。
+V60.9.8.4	corpus_gap	13103	CL-RM-512401	official_doc	primary	D2	w2g8-b259	supplemented	OpenSSH 发布注页 10.7 节“Once again, we would like to thank…”段。
+V60.9.8.5	corpus_gap	12311	CL-RM-512402	official_doc	primary	D2	w2g8-b259	supplemented	OpenSSH Portable Release 页首段首两句。
+V60.9.8.5	corpus_gap	13674	CL-RM-512403	official_doc	primary	D2	w2g8-b259	supplemented	OpenSSH 特性页“Strong authentication”条末句。
+V60.9.8.5	corpus_gap	10982	CL-RM-512404	official_doc	primary	D2	w2g8-b259	supplemented	OpenSSH 项目史“The following team members participated”段首句（Theo de Raadt 句）。
+V60.9.8.5	corpus_gap	12311	CL-RM-512405	official_doc	primary	D2	w2g8-b259	supplemented	OpenSSH Portable Release 页“Reporting bugs”节末段。
+V60.14.1.1	corpus_gap	13678	CL-RM-512406	official_doc	primary	D2	w2g8-b259	supplemented	OpenSSH for OpenBSD 页首段首句。
+V60.14.1.1	corpus_gap	13680	CL-RM-512407	official_doc	primary	D2	w2g8-b259	supplemented	OpenBSD 2.6 发行注“What's New”OpenSSH 段第 4 句。
+V60.14.1.1	corpus_gap	10982	CL-RM-512408	official_doc	primary	D2	w2g8-b259	supplemented	OpenSSH 项目史首段第 2—4 句（“OpenSSH is a derivative…”至“…that release.”）。
+V60.14.1.1	corpus_gap	13679	CL-RM-512409	official_doc	primary	D2	w2g8-b259	supplemented	OpenSSH Goals 页首段首句。
